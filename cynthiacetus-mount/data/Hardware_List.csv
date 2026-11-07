@@ -1,0 +1,20 @@
+id,use,material,diameter_mm,cut_length_mm,notch_from_tip_mm,notch,from_xyz_mm,to_xyz_mm
+W_PS_L,"pectoral sling, left (yoke T3 -> left scapula sleeve)",1.2 mm spring-steel wire (1.4310),1.2,35.2,3.5,"flat, 0.6 mm wide x 0.30 mm deep","[-0.4, -4.49, 2.32]","[34.12, -11.58, 2.9]"
+W_PS_R,"pectoral sling, right",1.2 mm spring-steel wire (1.4310),1.2,46.2,3.5,"flat, 0.6 mm wide x 0.30 mm deep","[0.12, 2.1, 3.37]","[-42.53, -15.42, 5.52]"
+W_ST,sternal drop (root T5 -> sternum sleeve),1.2 mm spring-steel wire (1.4310),1.2,82.8,3.5,"flat, 0.6 mm wide x 0.30 mm deep","[0.13, 11.29, 9.48]","[-2.87, 39.88, -68.18]"
+W_PV_L,"pelvic sling, left (yoke L17 -> innominate sleeve)",1.0 mm spring-steel wire (1.4310),1.0,15.4,2.5,"flat, 0.6 mm wide x 0.25 mm deep","[2.89, 463.73, 3.34]","[11.19, 467.2, -9.22]"
+W_PV_R,"pelvic sling, right",1.0 mm spring-steel wire (1.4310),1.0,17.1,2.5,"flat, 0.6 mm wide x 0.25 mm deep","[-2.92, 468.4, 3.32]","[-11.91, 463.84, -10.43]"
+PIN_G_L,"glenoid pin, left (bonded in scapula, arm slides on)","1.0 mm steel pin (1.4310), filed notch 0.2 mm deep",1.0,7.0,1.2,"flat, 0.6 mm wide x 0.20 mm deep","[37.26, -7.94, -0.65]","[43.61, -5.03, -1.16]"
+PIN_G_R,"glenoid pin, right","1.0 mm steel pin (1.4310), filed notch 0.2 mm deep",1.0,8.0,1.7,"flat, 0.6 mm wide x 0.20 mm deep","[-42.38, -9.8, 1.3]","[-48.25, -4.39, 1.8]"
+PIN_TMJ_L,"TMJ pin, left (bonded in skull, mandible slides on)","1.0 mm steel pin (1.4310), filed notch 0.2 mm deep",1.0,7.0,1.2,"flat, 0.6 mm wide x 0.20 mm deep","[19.13, -63.7, 6.55]","[18.46, -70.32, 4.36]"
+PIN_TMJ_R,"TMJ pin, right (crosses the printed spacer)","1.0 mm steel pin (1.4310), filed notch 0.2 mm deep",1.0,10.4,1.2,"flat, 0.6 mm wide x 0.20 mm deep","[-19.14, -62.63, 7.12]","[-20.15, -72.51, 3.85]"
+RC_PS_L,R-clip for PS_L,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~14,,,,
+RC_PS_R,R-clip for PS_R,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~14,,,,
+RC_ST,R-clip for ST,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~14,,,,
+RC_PV_L,R-clip for PV_L,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~12,,,,
+RC_PV_R,R-clip for PV_R,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~12,,,,
+RC_G_L,R-clip for G_L,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~12,,,,
+RC_G_R,R-clip for G_R,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~12,,,,
+RC_TMJ_L,R-clip for TMJ_L,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~12,,,,
+RC_TMJ_R,R-clip for TMJ_R,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~12,,,,
+J0_RClip,"head lock latch (printed, see PrintReady/J0_RClip.stl)","PLA, printed flat",,,,,,

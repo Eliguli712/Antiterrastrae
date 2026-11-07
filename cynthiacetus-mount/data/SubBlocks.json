@@ -1,0 +1,1044 @@
+[
+ {
+  "id": "A1",
+  "module": "A",
+  "zh": "头骨",
+  "en": "Skull",
+  "bones": [
+   "B099"
+  ],
+  "bone_labels": [
+   "Skull"
+  ],
+  "lock_parts": [
+   "J0_Tongue",
+   "A1_TMJ_Spacer_R"
+  ],
+  "hardware": [
+   "PIN_TMJ_L",
+   "PIN_TMJ_R"
+  ],
+  "note": "opal ArchaeoceteAsym, retrodeformed; J0 tongue bonded under the basioccipital",
+  "n_bones": 1,
+  "mass_g": 25.79,
+  "extent_mm": [
+   47.8,
+   122.8,
+   35.5
+  ],
+  "bbox_mount": [
+   [
+    -24.19,
+    -166.35,
+    -4.55
+   ],
+   [
+    23.57,
+    -43.6,
+    30.99
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "A2",
+  "module": "A",
+  "zh": "下颌",
+  "en": "Mandible",
+  "bones": [
+   "B100"
+  ],
+  "bone_labels": [
+   "Mandible"
+  ],
+  "lock_parts": [],
+  "hardware": [
+   "RC_TMJ_L",
+   "RC_TMJ_R"
+  ],
+  "note": "opal ArchaeoceteAsym; slides onto the two TMJ pins",
+  "n_bones": 1,
+  "mass_g": 9.71,
+  "extent_mm": [
+   42.6,
+   97.1,
+   53.6
+  ],
+  "bbox_mount": [
+   [
+    -21.99,
+    -161.66,
+    -36.57
+   ],
+   [
+    20.58,
+    -64.57,
+    17.02
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "A3",
+  "module": "A",
+  "zh": "舌骨器",
+  "en": "Hyoid apparatus",
+  "bones": [
+   "B101",
+   "B102",
+   "B103",
+   "B104",
+   "B105"
+  ],
+  "bone_labels": [
+   "Hyoid Element",
+   "Hyoid Element",
+   "Hyoid Element",
+   "Hyoid Element",
+   "Hyoid Element"
+  ],
+  "lock_parts": [],
+  "hardware": [],
+  "note": "five elements bonded as one; hangs on two 0.5 mm NiTi pins",
+  "n_bones": 5,
+  "mass_g": 0.36,
+  "extent_mm": [
+   32.8,
+   27.2,
+   24.8
+  ],
+  "bbox_mount": [
+   [
+    -20.47,
+    -82.75,
+    -26.78
+   ],
+   [
+    12.37,
+    -55.5,
+    -1.93
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "A4",
+  "module": "A",
+  "zh": "寰椎 + 头部双滑锁座",
+  "en": "Atlas + head lock saddle",
+  "bones": [
+   "B098"
+  ],
+  "bone_labels": [
+   "C1"
+  ],
+  "lock_parts": [
+   "J0_Saddle",
+   "J0_RClip"
+  ],
+  "hardware": [],
+  "note": "J0 saddle bonded under the ventral arch; R-clip latch",
+  "n_bones": 1,
+  "mass_g": 1.82,
+  "extent_mm": [
+   24.6,
+   16.7,
+   20.8
+  ],
+  "bbox_mount": [
+   [
+    -12.64,
+    -57.43,
+    -5.75
+   ],
+   [
+    12.01,
+    -40.75,
+    15.05
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B1",
+  "module": "B",
+  "zh": "颈椎段 C2–C7",
+  "en": "Neck C2–C7",
+  "bones": [
+   "B097",
+   "B096",
+   "B095",
+   "B094",
+   "B093",
+   "B092"
+  ],
+  "bone_labels": [
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7"
+  ],
+  "lock_parts": [],
+  "hardware": [],
+  "note": "bonded rigid block on the core",
+  "n_bones": 6,
+  "mass_g": 2.51,
+  "extent_mm": [
+   21.7,
+   30.4,
+   27.2
+  ],
+  "bbox_mount": [
+   [
+    -10.51,
+    -50.47,
+    -5.25
+   ],
+   [
+    11.16,
+    -20.06,
+    21.92
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B2",
+  "module": "B",
+  "zh": "前胸段 T1–T6 + 肋 1–6",
+  "en": "Thorax I T1–T6 + ribs 1–6",
+  "bones": [
+   "B017",
+   "B018",
+   "B019",
+   "B020",
+   "B021",
+   "B022",
+   "B065",
+   "B066",
+   "B067",
+   "B068",
+   "B069",
+   "B070",
+   "B071",
+   "B072",
+   "B073",
+   "B074",
+   "B075",
+   "B076"
+  ],
+  "bone_labels": [
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T5",
+   "T6",
+   "Rib 6 L",
+   "Rib 6 R",
+   "Rib 5 L",
+   "Rib 5 R",
+   "Rib 4 R",
+   "Rib 4 L",
+   "Rib 3 L",
+   "Rib 3 R",
+   "Rib 2 R",
+   "Rib 2 L",
+   "Rib 1 L",
+   "Rib 1 R"
+  ],
+  "lock_parts": [],
+  "hardware": [],
+  "note": "rigid block; H1 hanger at T6|T7",
+  "n_bones": 18,
+  "mass_g": 11.8,
+  "extent_mm": [
+   87.8,
+   59.8,
+   87.1
+  ],
+  "bbox_mount": [
+   [
+    -44.54,
+    -26.31,
+    -45.08
+   ],
+   [
+    43.29,
+    33.53,
+    41.99
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B3",
+  "module": "B",
+  "zh": "中胸段 T7–T13 + 肋 7–13",
+  "en": "Thorax II T7–T13 + ribs 7–13",
+  "bones": [
+   "B023",
+   "B024",
+   "B025",
+   "B026",
+   "B027",
+   "B028",
+   "B029",
+   "B051",
+   "B052",
+   "B053",
+   "B054",
+   "B055",
+   "B056",
+   "B057",
+   "B058",
+   "B059",
+   "B060",
+   "B061",
+   "B062",
+   "B063",
+   "B064"
+  ],
+  "bone_labels": [
+   "T7",
+   "T8",
+   "T9",
+   "T10",
+   "T11",
+   "T12",
+   "T13",
+   "Rib 13 R",
+   "Rib 13 L",
+   "Rib 12 R",
+   "Rib 12 L",
+   "Rib 11 R",
+   "Rib 11 L",
+   "Rib 10 L",
+   "Rib 10 R",
+   "Rib 9 R",
+   "Rib 9 L",
+   "Rib 8 R",
+   "Rib 8 L",
+   "Rib 7 R",
+   "Rib 7 L"
+  ],
+  "lock_parts": [],
+  "hardware": [],
+  "note": "costal discs, rib clips",
+  "n_bones": 21,
+  "mass_g": 17.26,
+  "extent_mm": [
+   99.9,
+   79.8,
+   87.4
+  ],
+  "bbox_mount": [
+   [
+    -52.19,
+    26.29,
+    -43.01
+   ],
+   [
+    47.72,
+    106.14,
+    44.38
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B4",
+  "module": "B",
+  "zh": "后胸段 T14–T20 + 肋 14–20",
+  "en": "Thorax III T14–T20 + ribs 14–20",
+  "bones": [
+   "B030",
+   "B031",
+   "B032",
+   "B033",
+   "B034",
+   "B035",
+   "B036",
+   "B037",
+   "B038",
+   "B039",
+   "B040",
+   "B041",
+   "B042",
+   "B043",
+   "B044",
+   "B045",
+   "B046",
+   "B047",
+   "B048",
+   "B049",
+   "B050"
+  ],
+  "bone_labels": [
+   "T14",
+   "T15",
+   "T16",
+   "T17",
+   "T18",
+   "T19",
+   "T20",
+   "Rib 20 L",
+   "Rib 20 R",
+   "Rib 19 R",
+   "Rib 19 L",
+   "Rib 18 R",
+   "Rib 18 L",
+   "Rib 17 R",
+   "Rib 17 L",
+   "Rib 16 L",
+   "Rib 16 R",
+   "Rib 15 R",
+   "Rib 15 L",
+   "Rib 14 R",
+   "Rib 14 L"
+  ],
+  "lock_parts": [],
+  "hardware": [],
+  "note": "fall-arrest collar at T20|L1",
+  "n_bones": 21,
+  "mass_g": 23.07,
+  "extent_mm": [
+   94.6,
+   99.3,
+   84.1
+  ],
+  "bbox_mount": [
+   [
+    -49.18,
+    103.48,
+    -40.44
+   ],
+   [
+    45.46,
+    202.79,
+    43.69
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B5",
+  "module": "B",
+  "zh": "腰椎前段 L1–L9",
+  "en": "Lumbar I L1–L9",
+  "bones": [
+   "B106",
+   "B107",
+   "B108",
+   "B109",
+   "B110",
+   "B111",
+   "B112",
+   "B113",
+   "B114"
+  ],
+  "bone_labels": [
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7",
+   "L8",
+   "L9"
+  ],
+  "lock_parts": [],
+  "hardware": [],
+  "note": "living-arch region; J2 sleeve at L9",
+  "n_bones": 9,
+  "mass_g": 31.04,
+  "extent_mm": [
+   37.8,
+   142.2,
+   42.2
+  ],
+  "bbox_mount": [
+   [
+    -19.28,
+    198.16,
+    -3.31
+   ],
+   [
+    18.51,
+    340.38,
+    38.88
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B6",
+  "module": "B",
+  "zh": "胸骨组",
+  "en": "Sternal set",
+  "bones": [
+   "B077",
+   "B078",
+   "B079",
+   "B080",
+   "B081",
+   "B082",
+   "B083",
+   "B084",
+   "B085",
+   "B086",
+   "B087",
+   "B088",
+   "B089",
+   "B090",
+   "B091"
+  ],
+  "bone_labels": [
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element",
+   "Ventral Thorax Element"
+  ],
+  "lock_parts": [
+   "B6_SternalDrop_Root_T5",
+   "B6_Sternum_Sleeve"
+  ],
+  "hardware": [
+   "W_ST",
+   "RC_ST"
+  ],
+  "note": "sternebrae + sternal ribs bonded as one; hangs on the sternal drop from T5",
+  "n_bones": 15,
+  "mass_g": 6.37,
+  "extent_mm": [
+   75.1,
+   69.5,
+   83.6
+  ],
+  "bbox_mount": [
+   [
+    -38.16,
+    -25.03,
+    -71.55
+   ],
+   [
+    36.9,
+    44.46,
+    12.0
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B7",
+  "module": "B",
+  "zh": "肩带（胸带吊挂）",
+  "en": "Pectoral sling (shoulder girdle strap)",
+  "bones": [],
+  "bone_labels": [],
+  "lock_parts": [
+   "B7_PectoralSling_Yoke_T3"
+  ],
+  "hardware": [
+   "W_PS_L",
+   "W_PS_R"
+  ],
+  "note": "replaces the clavicle whales do not have; yoke bonded under T3",
+  "n_bones": 0,
+  "mass_g": 0.73,
+  "extent_mm": [
+   9.0,
+   11.0,
+   7.5
+  ],
+  "bbox_mount": [
+   [
+    -4.5,
+    -8.0,
+    1.0
+   ],
+   [
+    4.5,
+    3.0,
+    8.5
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B8L",
+  "module": "B",
+  "zh": "左肩胛骨",
+  "en": "Left scapula",
+  "bones": [
+   "B001"
+  ],
+  "bone_labels": [
+   "Left Scapula"
+  ],
+  "lock_parts": [
+   "B8L_Scapula_Sleeve"
+  ],
+  "hardware": [
+   "RC_PS_L",
+   "PIN_G_L"
+  ],
+  "note": "slides onto the left strap wire",
+  "n_bones": 1,
+  "mass_g": 1.0,
+  "extent_mm": [
+   23.7,
+   32.9,
+   30.8
+  ],
+  "bbox_mount": [
+   [
+    20.09,
+    -26.18,
+    -6.72
+   ],
+   [
+    43.76,
+    6.68,
+    24.08
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B8R",
+  "module": "B",
+  "zh": "右肩胛骨",
+  "en": "Right scapula",
+  "bones": [
+   "B009"
+  ],
+  "bone_labels": [
+   "Right Scapula"
+  ],
+  "lock_parts": [
+   "B8R_Scapula_Sleeve"
+  ],
+  "hardware": [
+   "RC_PS_R",
+   "PIN_G_R"
+  ],
+  "note": "slides onto the right strap wire",
+  "n_bones": 1,
+  "mass_g": 1.02,
+  "extent_mm": [
+   18.7,
+   35.3,
+   31.8
+  ],
+  "bbox_mount": [
+   [
+    -47.28,
+    -27.99,
+    -4.51
+   ],
+   [
+    -28.6,
+    7.34,
+    27.33
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B9L",
+  "module": "B",
+  "zh": "左手臂（肱骨–前鳍）",
+  "en": "Left arm (humerus to flipper)",
+  "bones": [
+   "B002",
+   "B003",
+   "B004",
+   "B005",
+   "B006",
+   "B007",
+   "B008"
+  ],
+  "bone_labels": [
+   "Left Humerus",
+   "Left Radius",
+   "Left Ulna",
+   "Left Distal Manus Complex",
+   "Left Distal Manus Element",
+   "Left Distal Manus Element",
+   "Left Distal Manus Element"
+  ],
+  "lock_parts": [],
+  "hardware": [
+   "RC_G_L"
+  ],
+  "note": "humerus, radius, ulna and manus bonded; glenoid pin",
+  "n_bones": 7,
+  "mass_g": 1.89,
+  "extent_mm": [
+   72.0,
+   56.0,
+   17.6
+  ],
+  "bbox_mount": [
+   [
+    38.47,
+    -9.49,
+    -9.52
+   ],
+   [
+    110.51,
+    46.54,
+    8.06
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "B9R",
+  "module": "B",
+  "zh": "右手臂（肱骨–前鳍）",
+  "en": "Right arm (humerus to flipper)",
+  "bones": [
+   "B010",
+   "B011",
+   "B012",
+   "B013",
+   "B014",
+   "B015",
+   "B016"
+  ],
+  "bone_labels": [
+   "Right Humerus",
+   "Right Radius",
+   "Right Ulna",
+   "Right Distal Manus Complex",
+   "Right Distal Manus Element",
+   "Right Distal Manus Element",
+   "Right Distal Manus Element"
+  ],
+  "lock_parts": [],
+  "hardware": [
+   "RC_G_R"
+  ],
+  "note": "humerus, radius, ulna and manus bonded; glenoid pin",
+  "n_bones": 7,
+  "mass_g": 1.76,
+  "extent_mm": [
+   70.4,
+   54.7,
+   19.3
+  ],
+  "bbox_mount": [
+   [
+    -113.14,
+    -9.76,
+    -9.21
+   ],
+   [
+    -42.7,
+    44.93,
+    10.07
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "C1",
+  "module": "C",
+  "zh": "腰椎后段 L10–L17",
+  "en": "Lumbar II L10–L17",
+  "bones": [
+   "B115",
+   "B116",
+   "B117",
+   "B118",
+   "B119",
+   "B120",
+   "B121",
+   "B122"
+  ],
+  "bone_labels": [
+   "L10",
+   "L11",
+   "L12",
+   "L13",
+   "L14",
+   "L15",
+   "L16",
+   "L17"
+  ],
+  "lock_parts": [
+   "C1_PelvicSling_Yoke_L17"
+  ],
+  "hardware": [
+   "W_PV_L",
+   "W_PV_R"
+  ],
+  "note": "J2 hinge at L9|L10; pelvic yoke bonded under L17",
+  "n_bones": 8,
+  "mass_g": 32.75,
+  "extent_mm": [
+   38.1,
+   137.0,
+   41.2
+  ],
+  "bbox_mount": [
+   [
+    -18.89,
+    337.32,
+    -3.76
+   ],
+   [
+    19.2,
+    474.32,
+    37.44
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "C2",
+  "module": "C",
+  "zh": "尾椎前段 Ca1–Ca10 + 脉弧",
+  "en": "Caudal I Ca1–Ca10 + chevrons",
+  "bones": [
+   "B133",
+   "B135",
+   "B137",
+   "B139",
+   "B141",
+   "B143",
+   "B145",
+   "B147",
+   "B149",
+   "B151",
+   "B134",
+   "B136",
+   "B138",
+   "B140",
+   "B142",
+   "B144",
+   "B146",
+   "B148",
+   "B150",
+   "B152"
+  ],
+  "bone_labels": [
+   "Ca1",
+   "Ca2",
+   "Ca3",
+   "Ca4",
+   "Ca5",
+   "Ca6",
+   "Ca7",
+   "Ca8",
+   "Ca9",
+   "Ca10",
+   "Tail Element",
+   "Tail Element",
+   "Tail Element",
+   "Tail Element",
+   "Tail Element",
+   "Tail Element",
+   "Tail Element",
+   "Tail Element",
+   "Tail Element",
+   "Tail Element"
+  ],
+  "lock_parts": [],
+  "hardware": [],
+  "note": "H3 hanger at Ca4|Ca5",
+  "n_bones": 20,
+  "mass_g": 35.13,
+  "extent_mm": [
+   34.8,
+   170.8,
+   34.2
+  ],
+  "bbox_mount": [
+   [
+    -17.4,
+    469.32,
+    -4.81
+   ],
+   [
+    17.39,
+    640.13,
+    29.4
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "C3",
+  "module": "C",
+  "zh": "尾椎后段 Ca11–Ca21 + 脉弧",
+  "en": "Caudal II Ca11–Ca21 + chevrons",
+  "bones": [
+   "B153",
+   "B155",
+   "B157",
+   "B159",
+   "B161",
+   "B162",
+   "B163",
+   "B164",
+   "B165",
+   "B166",
+   "B167",
+   "B154",
+   "B156",
+   "B158",
+   "B160"
+  ],
+  "bone_labels": [
+   "Ca11",
+   "Ca12",
+   "Ca13",
+   "Ca14",
+   "Ca15",
+   "Ca16",
+   "Ca17",
+   "Ca18",
+   "Ca19",
+   "Ca20",
+   "Ca21",
+   "Tail Element",
+   "Tail Element",
+   "Tail Element",
+   "Tail Element"
+  ],
+  "lock_parts": [],
+  "hardware": [],
+  "note": "1.0 mm core from Ca18; Ca19–Ca21 glued",
+  "n_bones": 15,
+  "mass_g": 4.15,
+  "extent_mm": [
+   12.6,
+   80.0,
+   16.8
+  ],
+  "bbox_mount": [
+   [
+    -6.24,
+    638.5,
+    -1.49
+   ],
+   [
+    6.33,
+    718.53,
+    15.32
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "C4L",
+  "module": "C",
+  "zh": "左骨盆–后肢",
+  "en": "Left pelvic limb",
+  "bones": [
+   "B123",
+   "B129",
+   "B130",
+   "B131",
+   "B132"
+  ],
+  "bone_labels": [
+   "Pelvis Hindlimb Element",
+   "Pelvis Hindlimb Element",
+   "Pelvis Hindlimb Element",
+   "Pelvis Hindlimb Element",
+   "Pelvis Hindlimb Element"
+  ],
+  "lock_parts": [
+   "C4L_Innominate_Sleeve"
+  ],
+  "hardware": [
+   "RC_PV_L"
+  ],
+  "note": "innominate + hind-limb elements bonded",
+  "n_bones": 5,
+  "mass_g": 0.48,
+  "extent_mm": [
+   38.2,
+   46.3,
+   19.8
+  ],
+  "bbox_mount": [
+   [
+    0.02,
+    457.83,
+    -19.63
+   ],
+   [
+    38.19,
+    504.15,
+    0.18
+   ]
+  ],
+  "plates": 1
+ },
+ {
+  "id": "C4R",
+  "module": "C",
+  "zh": "右骨盆–后肢",
+  "en": "Right pelvic limb",
+  "bones": [
+   "B124",
+   "B125",
+   "B126",
+   "B127",
+   "B128"
+  ],
+  "bone_labels": [
+   "Pelvis Hindlimb Element",
+   "Pelvis Hindlimb Element",
+   "Pelvis Hindlimb Element",
+   "Pelvis Hindlimb Element",
+   "Pelvis Hindlimb Element"
+  ],
+  "lock_parts": [
+   "C4R_Innominate_Sleeve"
+  ],
+  "hardware": [
+   "RC_PV_R"
+  ],
+  "note": "innominate + hind-limb elements bonded",
+  "n_bones": 5,
+  "mass_g": 0.47,
+  "extent_mm": [
+   42.7,
+   43.6,
+   18.6
+  ],
+  "bbox_mount": [
+   [
+    -42.79,
+    457.67,
+    -18.32
+   ],
+   [
+    -0.11,
+    501.22,
+    0.25
+   ]
+  ],
+  "plates": 1
+ }
+]

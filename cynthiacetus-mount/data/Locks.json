@@ -1,0 +1,277 @@
+{
+ "J0": {
+  "type": "D (tunnel slide + printed R-clip)",
+  "params": {
+   "seat_offset_mm": 1.45,
+   "clearance": 0.2,
+   "tongue": [
+    6.0,
+    3.0
+   ],
+   "tunnel": [
+    6.4,
+    3.2
+   ],
+   "wall": 1.4,
+   "roof_min": 1.0,
+   "floor": 1.2,
+   "saddle_width": 9.2,
+   "y_mouth": -56.6,
+   "y_stop": -43.6,
+   "y_end": -42.1,
+   "y_latch": -46.1,
+   "z_tongue": [
+    -4.55,
+    -1.5499999999999998
+   ],
+   "z_saddle_bottom": -5.75,
+   "latch_inner": [
+    2.0,
+    1.5
+   ],
+   "slot": [
+    2.3,
+    1.8
+   ],
+   "lip": [
+    0.5,
+    30.0
+   ],
+   "outer_leg": 1.2,
+   "pad_y": [
+    -65.0,
+    -57.0
+   ]
+  },
+  "checks": {
+   "saddle_vs_C2": 0.18627416997969523,
+   "saddle_vs_head(skull,mandible,hyoid)": 1.094195750300626,
+   "tongue_vs_C1": 1.141185844818672,
+   "tongue_vs_C2": 2.68,
+   "tongue_vs_mandible_hyoid": 9.9,
+   "rclip_vs_C1C2": 9.9,
+   "rclip_vs_head": 9.9,
+   "saddle_vs_C3C4": 0.2898484500494129,
+   "tongue_sweep_vs_saddle": -0.025,
+   "skull_sweep_vs_C1_min": 0.18713203435596426,
+   "rclip_inner_sweep_vs_tongue": 0.12500000000000003
+  },
+  "mech": {
+   "head_mass_g": 35.83056681146984,
+   "head_weight_N": 0.3514978604205191,
+   "head_cg": [
+    0.84,
+    -95.68,
+    8.42
+   ],
+   "lever_mm": 45.57967194917011,
+   "moment_Nmm": 16.021157168802446,
+   "engagement_mm": 13.0,
+   "contact_force_N": 1.848595057938744,
+   "sigma_tongue_mouth_MPa": 1.7801285743113828,
+   "sigma_tongue_notch_MPa": 2.1395776133550273,
+   "play_rotation_deg": 0.8814735309704973,
+   "snout_drop_if_unshimmed_mm": 1.7885088025754565,
+   "rclip_arm_mm": 10.999999999999998,
+   "rclip_strain": 0.007401011471567783,
+   "strain_limit_frequent": 0.013859999999999999,
+   "strain_limit_single": 0.0231,
+   "rclip_deflection_force_N": 0.5683573118629246,
+   "rclip_push_force_N": {
+    "0.3": 0.6031101896650691,
+    "0.5": 0.860816109082061
+   },
+   "latch_shear_area_mm2": 6.0,
+   "latch_shear_MPa_at_10N": 1.6666666666666667
+  }
+ },
+ "PS_L": {
+  "type": "P",
+  "fixed": "B7 yoke (T3)",
+  "moving": "B8L scapula",
+  "axis": [
+   0.9794,
+   -0.2012,
+   0.0165
+  ],
+  "wire_exit": [
+   4.5,
+   -5.5,
+   2.4
+  ],
+  "tip": [
+   34.12,
+   -11.584,
+   2.898
+  ],
+  "clearance_mm": 4.48,
+  "wire_length_mm": 35.2,
+  "notch_from_tip_mm": 3.5
+ },
+ "PS_R": {
+  "type": "P",
+  "fixed": "B7 yoke (T3)",
+  "moving": "B8R scapula",
+  "axis": [
+   -0.924,
+   -0.3795,
+   0.0466
+  ],
+  "wire_exit": [
+   -4.5,
+   0.2,
+   3.6
+  ],
+  "tip": [
+   -42.53,
+   -15.419,
+   5.518
+  ],
+  "clearance_mm": 3.86,
+  "wire_length_mm": 46.2,
+  "notch_from_tip_mm": 3.5
+ },
+ "ST": {
+  "type": "P",
+  "fixed": "B6 sternal root (T5)",
+  "moving": "B6 sternal set",
+  "axis": [
+   -0.0361,
+   0.3453,
+   -0.9378
+  ],
+  "wire_exit": [
+   0.0,
+   12.5,
+   6.2
+  ],
+  "tip": [
+   -2.865,
+   39.884,
+   -68.177
+  ],
+  "clearance_mm": 9.77,
+  "wire_length_mm": 82.8,
+  "notch_from_tip_mm": 3.5
+ },
+ "PV_L": {
+  "type": "P",
+  "fixed": "C1 pelvic yoke (L17)",
+  "moving": "C4L pelvic limb",
+  "axis": [
+   0.5372,
+   0.2247,
+   -0.8129
+  ],
+  "wire_exit": [
+   4.5,
+   464.4,
+   0.9
+  ],
+  "tip": [
+   11.186,
+   467.197,
+   -9.218
+  ],
+  "clearance_mm": 5.63,
+  "wire_length_mm": 15.4,
+  "notch_from_tip_mm": 2.5
+ },
+ "PV_R": {
+  "type": "P",
+  "fixed": "C1 pelvic yoke (L17)",
+  "moving": "C4R pelvic limb",
+  "axis": [
+   -0.5277,
+   -0.2676,
+   -0.8062
+  ],
+  "wire_exit": [
+   -4.5,
+   467.6,
+   0.9
+  ],
+  "tip": [
+   -11.914,
+   463.841,
+   -10.428
+  ],
+  "clearance_mm": 5.37,
+  "wire_length_mm": 17.1,
+  "notch_from_tip_mm": 2.5
+ },
+ "G_L": {
+  "type": "P",
+  "axis": [
+   0.9069,
+   0.415,
+   -0.073
+  ],
+  "centre": [
+   40.438,
+   -6.486,
+   -0.901
+  ],
+  "pin_length_mm": 7.0,
+  "inside_fixed": 0.92,
+  "inside_moving": 1.0,
+  "fixed": "B8L scapula",
+  "moving": "B9L arm"
+ },
+ "G_R": {
+  "type": "P",
+  "axis": [
+   -0.7334,
+   0.6769,
+   0.0625
+  ],
+  "centre": [
+   -45.315,
+   -7.094,
+   1.553
+  ],
+  "pin_length_mm": 8.0,
+  "inside_fixed": 1.0,
+  "inside_moving": 1.0,
+  "fixed": "B8R scapula",
+  "moving": "B9R arm"
+ },
+ "TMJ_L": {
+  "type": "P",
+  "axis": [
+   -0.0958,
+   -0.9451,
+   -0.3125
+  ],
+  "centre": [
+   18.8,
+   -67.012,
+   5.453
+  ],
+  "gap_mm": 0.0,
+  "pin_length_mm": 7.0,
+  "inside_fixed": 1.0,
+  "inside_moving": 1.0,
+  "fixed": "A1 skull",
+  "moving": "A2 mandible"
+ },
+ "TMJ_R": {
+  "type": "P",
+  "axis": [
+   -0.0958,
+   -0.9451,
+   -0.3125
+  ],
+  "centre": [
+   -19.81,
+   -69.202,
+   4.945
+  ],
+  "gap_mm": 3.45,
+  "pin_length_mm": 10.4,
+  "inside_fixed": 1.0,
+  "inside_moving": 1.0,
+  "fixed": "A1 skull",
+  "moving": "A2 mandible"
+ }
+}
