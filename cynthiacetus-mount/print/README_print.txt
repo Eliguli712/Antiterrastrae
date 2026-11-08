@@ -1,0 +1,121 @@
+Cynthiacetus peruvianus 1:10 装架 · 打印件说明（Bambu Lab，0.4 mm 喷嘴，PLA）
+
+一、文件
+  B1_Neck_C1-C7.stl                                    B1         34 x    34 x    27 mm  背面朝上
+  B2_Thorax-I_T1-T6.stl                                B2         50 x    48 x    41 mm  背面朝上
+  B3_Thorax-II_T7-T13.stl                              B3         69 x    72 x    33 mm  背面朝上
+  B4_Thorax-III_T14-T20.stl                            B4         87 x    87 x    49 mm  背面朝上
+  B5_Lumbar-I_L1-L9_print-in-place.stl                 B5        132 x   133 x    38 mm  侧放（右侧贴床）
+  C1_Lumbar-II_L10-L17_print-in-place.stl              C1        128 x   124 x    38 mm  侧放（右侧贴床）
+  C2_Caudal-I_Ca1-Ca10_print-in-place.stl              C2        148 x   145 x    35 mm  侧放（右侧贴床）
+  C3_Caudal-II_Ca11-Ca21.stl                           C3         62 x    63 x    13 mm  侧放（右侧贴床）
+  Ribs_plate_*.stl                                    肋骨（平放，已排在 256 × 256 mm 盘上）
+  Coupon_print-in-place_joint_0.15-0.25-0.35.stl     校准试件（先打这个）
+每个脊柱段是一个 STL：椎骨、融合盘、吊环、肋夹和肋头杯在相接处互相重叠 0.3 mm，切片软件会把它们打成一体。不要在切片软件里“拆分为对象”。
+
+二、切片设置（Bambu Studio）
+  层高 0.16 mm（可动段 B5、C1、C2）；其他段 0.2 mm 也可以
+  墙 3 圈，顶/底 4 层，填充 15% 螺旋体（gyroid）
+  支撑：树状（自动），阈值 45°，务必选“仅在热床上生成”（关节腔是封闭的，不能让支撑长进去）
+  支撑与模型 Z 间距 0.2 mm、XY 间距 0.35 mm；象脚补偿 0.15 mm
+  先用 Bambu 的流量校准；挤出偏多会让 0.35 mm 的打印间隙粘住
+
+三、校准试件
+  三个关节和脊柱里的完全一样（球半径 3.3 mm），抱紧过盈分别是 0.15 / 0.25 / 0.35 mm（顶面 1 / 2 / 3 道槽）。
+  侧放打印，拆支撑后把每个关节沿轴线推到底：应当“咔”一下进座，然后能用手掰弯并停在任意角度。
+  脊柱用的是 0.25 mm。如果 0.15 都推不进去，说明挤出偏多；如果 0.35 还松，说明挤出偏少。
+
+四、可动段（L1–L9、L10–L17、Ca1–Ca10）怎样“激活”
+  1. 这三段是在“拉开”的姿态下打印的：每个关节比装好时长 2.5–2.9 mm（整段分别长 21.6 / 19.3 / 25.0 mm）。
+     打印时每个球在后一节椎体里的“打印腔”中，四周留 0.35 mm 间隙，所以能一次打出来、互相不粘。
+  2. 拆掉支撑后，捏住相邻两节椎体，沿脊柱方向对推，直到“咔”一声（约 10–20 N）：球越过腰部进入前方的座，
+     四瓣弹指以 0.25 mm 过盈抱紧。也可以把整段竖着，两端对压一次推完。
+  3. 推好后每个关节能向任意方向弯 ±9° 以上并停住；矢状面摩擦力矩 5.5–16.1 N·mm。
+  4. 拉开时球会退回打印腔，但出不来（口比球小 0.45 mm），再推一次即可复位。
+
+五、段与段的连接
+  T20|L1、L9|L10、L17|Ca1、Ca10|Ca11：可拆卡扣球。把前一段末节的球对准后一段首节端面的孔，按进去“咔”一声；
+    用力直拔即可拆开（喉口过盈约 0.35 mm）。
+  C7|T1、T6|T7、T13|T14：方形插榫（边长 3.5, 3.1, 5.6 mm），四面带 0.2 mm 压紧筋，压入即可；
+    要永久固定可在榫上点一滴胶。胸部和颈部整体打印、不可动（这些小椎体上的关节扛不住挂起时的弯矩）。
+
+六、肋骨
+  肋 1（左右）粘在 T1 上。肋 2–20 直接卡上去：每根肋沿自己的直线方向推入椎骨上打印出来的 U 形夹，
+  两臂上的倒钩（深 0.18 mm，入口 30° 斜面、保持面 45°）卡进肋颈上对应的小缺口，“咔”一声到位。
+  推入力约 0.6–4.0 N，拔出力约 1.0–6.9 N：不用工具，沿原方向直拔即可取下。
+  10 根肋的夹只有一侧能弯（另一侧紧贴骨面），力减半：R02R, R03L, R03R, R04L, R04R, R07R, R08R, R15L, R16L, R18L。
+
+七、吊挂
+  6 个吊环（孔径 1.6 mm）在 C4|C5, T20|L1, L6|L7, L14|L15, Ca3|Ca4, Ca11|Ca12 处的神经棘顶上。用 0.5 mm 编织鱼线或尼龙线吊挂，
+  按装架姿态调好长度。按这个吊点布置，每个关节和接口承受的弯矩不超过其（按 PLA 松弛打七折后）承载力的 0.36。
+
+八、其他
+  头骨、下颌、舌骨、胸骨组、肩带、肩胛骨、手臂和骨盆后肢仍按原来的分块和锁件打印（见各分块的说明）；
+  那些接口目前仍用钢丝、钢销和镍钛 R 形卡扣。
+
+模型来源：MorphoMuseuM M3#1130（Bianucci 等 2023），CC BY-NC 4.0，仅限非商业用途。
+装架与打印设计：Eliguli Han / Vrontiki Synaisthesma。https://github.com/Eliguli712/Antiterrastrae
+
+====================================================================================================
+
+Cynthiacetus peruvianus 1:10 mount - print set (Bambu Lab, 0.4 mm nozzle, PLA)
+
+1. Files
+  B1_Neck_C1-C7.stl                                    B1         34 x    34 x    27 mm  dorsal side up
+  B2_Thorax-I_T1-T6.stl                                B2         50 x    48 x    41 mm  dorsal side up
+  B3_Thorax-II_T7-T13.stl                              B3         69 x    72 x    33 mm  dorsal side up
+  B4_Thorax-III_T14-T20.stl                            B4         87 x    87 x    49 mm  dorsal side up
+  B5_Lumbar-I_L1-L9_print-in-place.stl                 B5        132 x   133 x    38 mm  left side up (lies on its right side)
+  C1_Lumbar-II_L10-L17_print-in-place.stl              C1        128 x   124 x    38 mm  left side up (lies on its right side)
+  C2_Caudal-I_Ca1-Ca10_print-in-place.stl              C2        148 x   145 x    35 mm  left side up (lies on its right side)
+  C3_Caudal-II_Ca11-Ca21.stl                           C3         62 x    63 x    13 mm  left side up (lies on its right side)
+  Ribs_plate_*.stl                                    ribs, flat, packed on 256 x 256 mm plates
+  Coupon_print-in-place_joint_0.15-0.25-0.35.stl     calibration coupon (print this first)
+Each spine segment is one STL: vertebrae, fusion plugs, eyelets, rib clips and head cups overlap by 0.3 mm where they meet,
+so the slicer prints the segment as one piece. Do not "split to objects".
+
+2. Slicer (Bambu Studio)
+  Layer 0.16 mm for the articulated segments (B5, C1, C2); 0.2 mm is fine for the others
+  3 walls, 4 top/bottom layers, 15 % gyroid infill
+  Supports: tree (auto), threshold 45 deg, "on build plate only" (the joint chambers are closed; supports must not grow in them)
+  Support Z gap 0.2 mm, XY gap 0.35 mm; elephant-foot compensation 0.15 mm
+  Run the flow calibration first: over-extrusion closes the 0.35 mm print-in-place gaps
+
+3. Calibration coupon
+  Three joints exactly like the spine's (ball radius 3.3 mm) with 0.15 / 0.25 / 0.35 mm grip interference (1 / 2 / 3 grooves).
+  Print it on its side, remove the supports and push each joint home along its axis: it should click into the seat and
+  then bend by hand and stay at any angle. The spine uses 0.25 mm. If even 0.15 will not go home the printer over-extrudes;
+  if 0.35 is still loose it under-extrudes.
+
+4. Activating the articulated segments (L1-L9, L10-L17, Ca1-Ca10)
+  a. They are printed pulled apart: every joint 2.5–2.9 mm longer than seated (segments 21.6 / 19.3 / 25.0 mm longer).
+     Each ball is printed in a chamber inside the next vertebra with 0.35 mm clearance all round, so nothing fuses.
+  b. After removing the supports, hold two neighbouring vertebrae and press them together along the spine until it clicks
+     (about 10-20 N): the ball passes the waist into the seat ahead and its four fingers grip with 0.25 mm interference.
+     Standing the segment on end and pressing both ends together does all joints at once.
+  c. Each joint then bends at least +-9 deg in any direction and holds; sagittal friction torque 5.5–16.1 N mm.
+  d. Pulled apart, a ball drops back into its chamber but cannot come out (the mouth is 0.45 mm narrower); push it home again.
+
+5. Joining the segments
+  T20|L1, L9|L10, L17|Ca1, Ca10|Ca11: removable snap balls. Press the ball on the last vertebra into the socket of the next
+    segment until it clicks; pull straight to separate (about 0.35 mm throat interference).
+  C7|T1, T6|T7, T13|T14: square tongues (3.5, 3.1, 5.6 mm) with 0.2 mm crush ribs; press in, add a drop of glue
+    for a permanent joint. Neck and thorax are printed rigid (joints on those small vertebrae cannot carry the hanging moments).
+
+6. Ribs
+  Rib 1 (both sides) is glued to T1. Ribs 2-20 clip straight on: push each rib along its own straight path into the
+  U-clip printed on its vertebra; the hooks on the clip arms (0.18 mm deep, 30 deg ramp, 45 deg retaining face) drop into
+  matching notches on the rib neck. Push-in about 0.6–4.0 N, pull-out about 1.0–6.9 N: no tools, pull straight back to remove.
+  10 clip(s) have only one flexing arm (the other lies against bone) and half the force: R02R, R03L, R03R, R04L, R04R, R07R, R08R, R15L, R16L, R18L.
+
+7. Hanging
+  Six eyelets (1.6 mm hole) on the neural spine tops at C4|C5, T20|L1, L6|L7, L14|L15, Ca3|Ca4, Ca11|Ca12. Hang on 0.5 mm braided fishing line or nylon
+  and set the lengths to the mount pose. With these hangers no joint or junction sees more than 0.36 of its holding
+  capacity (capacity derated to 70 % for PLA stress relaxation).
+
+8. Everything else
+  Skull, mandible, hyoid, sternal set, sling, scapulae, arms and pelvic limbs print as before (see their block notes);
+  those joints still use steel wires, steel pins and NiTi R-clips.
+
+Source data: MorphoMuseuM M3#1130 (Bianucci et al. 2023), CC BY-NC 4.0, non-commercial use only.
+Mount and print design: Eliguli Han / Vrontiki Synaisthesma. https://github.com/Eliguli712/Antiterrastrae

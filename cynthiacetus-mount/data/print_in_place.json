@@ -1,0 +1,3062 @@
+{
+ "units": "mm, N, N*mm, deg",
+ "material": "PLA, E 2346.5 MPa (Ultimaker TDS), friction 0.25",
+ "nozzle": 0.4,
+ "constants": {
+  "print_gap": 0.35,
+  "fit": 0.1,
+  "grip_interference": 0.25,
+  "slot": 0.45,
+  "swing_deg": 6.0,
+  "band_behind_deg": 8.0,
+  "band_ahead_deg": 20.0,
+  "crush_rib": 0.2
+ },
+ "segments": {
+  "B1": {
+   "vertebrae": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+   ],
+   "print_up": "dorsal side up",
+   "size": [
+    34.4,
+    34.2,
+    27.2
+   ],
+   "file": "B1_Neck_C1-C7.stl"
+  },
+  "B2": {
+   "vertebrae": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "print_up": "dorsal side up",
+   "size": [
+    49.5,
+    48.3,
+    40.6
+   ],
+   "file": "B2_Thorax-I_T1-T6.stl"
+  },
+  "B3": {
+   "vertebrae": [
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "T11",
+    "T12",
+    "T13"
+   ],
+   "print_up": "dorsal side up",
+   "size": [
+    69.1,
+    71.6,
+    33.0
+   ],
+   "file": "B3_Thorax-II_T7-T13.stl"
+  },
+  "B4": {
+   "vertebrae": [
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20"
+   ],
+   "print_up": "dorsal side up",
+   "size": [
+    86.9,
+    87.3,
+    48.8
+   ],
+   "file": "B4_Thorax-III_T14-T20.stl"
+  },
+  "B5": {
+   "vertebrae": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9"
+   ],
+   "print_up": "left side up (lies on its right side)",
+   "size": [
+    132.2,
+    133.1,
+    38.0
+   ],
+   "file": "B5_Lumbar-I_L1-L9_print-in-place.stl"
+  },
+  "C1": {
+   "vertebrae": [
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16",
+    "L17"
+   ],
+   "print_up": "left side up (lies on its right side)",
+   "size": [
+    128.2,
+    124.3,
+    38.2
+   ],
+   "file": "C1_Lumbar-II_L10-L17_print-in-place.stl"
+  },
+  "C2": {
+   "vertebrae": [
+    "Ca1",
+    "Ca2",
+    "Ca3",
+    "Ca4",
+    "Ca5",
+    "Ca6",
+    "Ca7",
+    "Ca8",
+    "Ca9",
+    "Ca10"
+   ],
+   "print_up": "left side up (lies on its right side)",
+   "size": [
+    147.8,
+    145.0,
+    34.8
+   ],
+   "file": "C2_Caudal-I_Ca1-Ca10_print-in-place.stl"
+  },
+  "C3": {
+   "vertebrae": [
+    "Ca11",
+    "Ca12",
+    "Ca13",
+    "Ca14",
+    "Ca15",
+    "Ca16",
+    "Ca17",
+    "Ca18",
+    "Ca19",
+    "Ca20",
+    "Ca21"
+   ],
+   "print_up": "left side up (lies on its right side)",
+   "size": [
+    61.6,
+    63.3,
+    12.6
+   ],
+   "file": "C3_Caudal-II_Ca11-Ca21.stl"
+  }
+ },
+ "joints": {
+  "T20|L1": {
+   "type": "snap",
+   "size": {
+    "R": 3.5414,
+    "r_t": 2.4414,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 0.8854,
+    "e": 0.0,
+    "r_lip": 3.1701,
+    "w": 2.1283,
+    "F": 5.0537,
+    "T": 8.9485,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.54,
+    "e": 0.0,
+    "T": 8.9,
+    "grip_interf": [
+     -9.0,
+     0.047
+    ],
+    "grip_share": 0.23,
+    "T_sag_lat": [
+     8.1,
+     9.7
+    ],
+    "fingers_in_contact": 3,
+    "other_max": -0.015,
+    "range": {
+     "sag": [
+      15.0,
+      15.0
+     ],
+     "lat": [
+      15.0,
+      15.0
+     ]
+    },
+    "wall_b": 1.17,
+    "wall_b_at": [
+     -3.14,
+     2.44,
+     0.61
+    ],
+    "wall_a": 0.99,
+    "wall_a_at": [
+     2.34,
+     -1.44,
+     -4.88
+    ]
+   },
+   "rom": null
+  },
+  "L1|L2": {
+   "type": "collet",
+   "size": {
+    "R": 3.6084,
+    "r_t": 2.2066,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.2502,
+    "e": 2.6641,
+    "r_lip": 3.1584,
+    "w": 1.7594,
+    "F": 4.1778,
+    "T": 7.5375,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.61,
+    "e": 2.66,
+    "T": 7.5,
+    "grip_interf": [
+     -0.206,
+     0.228
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     9.2,
+     5.8
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.072,
+    "other_at": [
+     3.24,
+     -1.46,
+     -0.76
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.302,
+    "grip_mean_sin": 0.058,
+    "range": {
+     "sag": [
+      10.0,
+      10.0
+     ],
+     "lat": [
+      10.0,
+      10.0
+     ]
+    },
+    "wall_b": 1.55,
+    "wall_b_at": [
+     0.79,
+     4.29,
+     -3.75
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.5,
+     10.0
+    ],
+    "flex_bone": [
+     9.5,
+     15.0
+    ],
+    "lat": [
+     4.5,
+     10.0
+    ],
+    "lat_bone": [
+     4.5,
+     14.0
+    ]
+   }
+  },
+  "L2|L3": {
+   "type": "collet",
+   "size": {
+    "R": 3.6666,
+    "r_t": 2.26,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.2957,
+    "e": 2.6902,
+    "r_lip": 3.2166,
+    "w": 1.8433,
+    "F": 4.377,
+    "T": 8.0244,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.67,
+    "e": 2.69,
+    "T": 8.0,
+    "grip_interf": [
+     -0.218,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     9.7,
+     6.2
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.064,
+    "other_at": [
+     3.33,
+     1.38,
+     -0.79
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.301,
+    "grip_mean_sin": 0.06,
+    "range": {
+     "sag": [
+      10.0,
+      9.0
+     ],
+     "lat": [
+      10.0,
+      9.0
+     ]
+    },
+    "wall_b": 0.92,
+    "wall_b_at": [
+     -0.55,
+     -4.49,
+     -3.8
+    ]
+   },
+   "rom": {
+    "flex": [
+     10.0,
+     9.0
+    ],
+    "flex_bone": [
+     15.0,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     9.0
+    ],
+    "lat_bone": [
+     14.5,
+     15.0
+    ]
+   }
+  },
+  "L3|L4": {
+   "type": "collet",
+   "size": {
+    "R": 3.804,
+    "r_t": 2.3862,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.4021,
+    "e": 2.7513,
+    "r_lip": 3.354,
+    "w": 2.0417,
+    "F": 4.8479,
+    "T": 9.2209,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.8,
+    "e": 2.75,
+    "T": 9.2,
+    "grip_interf": [
+     -0.234,
+     0.228
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     11.2,
+     7.2
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.068,
+    "other_at": [
+     3.75,
+     0.05,
+     -0.8
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.304,
+    "grip_mean_sin": 0.065,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      9.0,
+      10.0
+     ]
+    },
+    "wall_b": 1.43,
+    "wall_b_at": [
+     1.48,
+     -4.62,
+     0.9
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     9.0,
+     15.0
+    ],
+    "lat": [
+     9.0,
+     10.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "L4|L5": {
+   "type": "collet",
+   "size": {
+    "R": 3.804,
+    "r_t": 2.3862,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.4021,
+    "e": 2.7513,
+    "r_lip": 3.354,
+    "w": 2.0417,
+    "F": 4.8479,
+    "T": 9.2209,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.8,
+    "e": 2.75,
+    "T": 9.2,
+    "grip_interf": [
+     -0.234,
+     0.228
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     11.2,
+     7.2
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.068,
+    "other_at": [
+     3.75,
+     0.05,
+     -0.8
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.304,
+    "grip_mean_sin": 0.065,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      9.0,
+      10.0
+     ]
+    },
+    "wall_b": 1.2,
+    "wall_b_at": [
+     1.48,
+     -4.62,
+     0.9
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     15.0,
+     15.0
+    ],
+    "lat": [
+     9.0,
+     10.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "L5|L6": {
+   "type": "collet",
+   "size": {
+    "R": 3.7723,
+    "r_t": 2.357,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.3777,
+    "e": 2.7372,
+    "r_lip": 3.3223,
+    "w": 1.9958,
+    "F": 4.739,
+    "T": 8.9383,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.77,
+    "e": 2.74,
+    "T": 8.9,
+    "grip_interf": [
+     -0.23,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     10.9,
+     7.0
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.057,
+    "other_at": [
+     3.43,
+     -1.42,
+     -0.81
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.305,
+    "grip_mean_sin": 0.066,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      9.0,
+      10.0
+     ]
+    },
+    "wall_b": 1.35,
+    "wall_b_at": [
+     -3.93,
+     -0.75,
+     -3.88
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     15.0,
+     15.0
+    ],
+    "lat": [
+     9.0,
+     10.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "L6|L7": {
+   "type": "collet",
+   "size": {
+    "R": 3.7723,
+    "r_t": 2.357,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.3777,
+    "e": 2.7372,
+    "r_lip": 3.3223,
+    "w": 1.9958,
+    "F": 4.739,
+    "T": 8.9383,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.77,
+    "e": 2.74,
+    "T": 8.9,
+    "grip_interf": [
+     -0.23,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     10.9,
+     7.0
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.057,
+    "other_at": [
+     3.43,
+     -1.42,
+     -0.81
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.305,
+    "grip_mean_sin": 0.066,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      9.0,
+      10.0
+     ]
+    },
+    "wall_b": 1.35,
+    "wall_b_at": [
+     0.79,
+     -4.43,
+     -3.88
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     11.0,
+     15.0
+    ],
+    "lat": [
+     9.0,
+     10.0
+    ],
+    "lat_bone": [
+     13.0,
+     15.0
+    ]
+   }
+  },
+  "L7|L8": {
+   "type": "collet",
+   "size": {
+    "R": 3.5702,
+    "r_t": 2.1715,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.2202,
+    "e": 2.647,
+    "r_lip": 3.1202,
+    "w": 1.7044,
+    "F": 4.047,
+    "T": 7.2243,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.57,
+    "e": 2.65,
+    "T": 7.2,
+    "grip_interf": [
+     -0.215,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     8.8,
+     5.6
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.065,
+    "other_at": [
+     3.03,
+     1.78,
+     -0.77
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.302,
+    "grip_mean_sin": 0.059,
+    "range": {
+     "sag": [
+      10.0,
+      10.0
+     ],
+     "lat": [
+      10.0,
+      10.0
+     ]
+    },
+    "wall_b": 1.13,
+    "wall_b_at": [
+     0.51,
+     -4.39,
+     -3.72
+    ]
+   },
+   "rom": {
+    "flex": [
+     10.0,
+     10.0
+    ],
+    "flex_bone": [
+     11.0,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     10.0
+    ],
+    "lat_bone": [
+     15.0,
+     11.0
+    ]
+   }
+  },
+  "L8|L9": {
+   "type": "collet",
+   "size": {
+    "R": 3.5702,
+    "r_t": 2.1715,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.2202,
+    "e": 2.647,
+    "r_lip": 3.1202,
+    "w": 1.7044,
+    "F": 4.047,
+    "T": 7.2243,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.57,
+    "e": 2.65,
+    "T": 7.2,
+    "grip_interf": [
+     -0.215,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     8.8,
+     5.6
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.065,
+    "other_at": [
+     3.03,
+     1.78,
+     -0.77
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.302,
+    "grip_mean_sin": 0.059,
+    "range": {
+     "sag": [
+      10.0,
+      10.0
+     ],
+     "lat": [
+      10.0,
+      10.0
+     ]
+    },
+    "wall_b": 0.99,
+    "wall_b_at": [
+     -0.45,
+     4.25,
+     -3.72
+    ]
+   },
+   "rom": {
+    "flex": [
+     10.0,
+     10.0
+    ],
+    "flex_bone": [
+     11.5,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     10.0
+    ],
+    "lat_bone": [
+     14.0,
+     11.0
+    ]
+   }
+  },
+  "L9|L10": {
+   "type": "snap",
+   "size": {
+    "R": 3.625,
+    "r_t": 2.525,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 0.9062,
+    "e": 0.0,
+    "r_lip": 3.251,
+    "w": 2.2596,
+    "F": 5.3654,
+    "T": 9.7247,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.62,
+    "e": 0.0,
+    "T": 9.7,
+    "grip_interf": [
+     -9.0,
+     0.138
+    ],
+    "grip_share": 0.23,
+    "T_sag_lat": [
+     11.8,
+     7.5
+    ],
+    "fingers_in_contact": 3,
+    "other_max": -0.104,
+    "range": {
+     "sag": [
+      15.0,
+      15.0
+     ],
+     "lat": [
+      15.0,
+      15.0
+     ]
+    },
+    "wall_b": 1.73,
+    "wall_b_at": [
+     -2.9,
+     1.56,
+     0.59
+    ],
+    "wall_a": 1.37,
+    "wall_a_at": [
+     1.22,
+     2.8,
+     -6.12
+    ]
+   },
+   "rom": null
+  },
+  "L10|L11": {
+   "type": "collet",
+   "size": {
+    "R": 3.8349,
+    "r_t": 2.4146,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.4258,
+    "e": 2.7649,
+    "r_lip": 3.3849,
+    "w": 2.0862,
+    "F": 4.9537,
+    "T": 9.4983,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.83,
+    "e": 2.76,
+    "T": 9.5,
+    "grip_interf": [
+     -0.233,
+     0.228
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     11.6,
+     7.4
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.048,
+    "other_at": [
+     3.77,
+     -0.18,
+     -0.84
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.304,
+    "grip_mean_sin": 0.067,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      10.0,
+      9.0
+     ]
+    },
+    "wall_b": 1.56,
+    "wall_b_at": [
+     1.37,
+     4.07,
+     -3.93
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     15.0,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     9.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "L11|L12": {
+   "type": "collet",
+   "size": {
+    "R": 3.5662,
+    "r_t": 2.1679,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.2171,
+    "e": 2.6452,
+    "r_lip": 3.1162,
+    "w": 1.6987,
+    "F": 4.0335,
+    "T": 7.1922,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.57,
+    "e": 2.65,
+    "T": 7.2,
+    "grip_interf": [
+     -0.206,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     8.7,
+     5.6
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.068,
+    "other_at": [
+     3.43,
+     0.73,
+     -0.76
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.301,
+    "grip_mean_sin": 0.06,
+    "range": {
+     "sag": [
+      10.0,
+      10.0
+     ],
+     "lat": [
+      10.0,
+      10.0
+     ]
+    },
+    "wall_b": 1.81,
+    "wall_b_at": [
+     -3.73,
+     -0.15,
+     1.32
+    ]
+   },
+   "rom": {
+    "flex": [
+     10.0,
+     10.0
+    ],
+    "flex_bone": [
+     15.0,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     10.0
+    ],
+    "lat_bone": [
+     15.0,
+     14.5
+    ]
+   }
+  },
+  "L12|L13": {
+   "type": "collet",
+   "size": {
+    "R": 3.5662,
+    "r_t": 2.1679,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.2171,
+    "e": 2.6452,
+    "r_lip": 3.1162,
+    "w": 1.6987,
+    "F": 4.0335,
+    "T": 7.1922,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.57,
+    "e": 2.65,
+    "T": 7.2,
+    "grip_interf": [
+     -0.206,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     8.7,
+     5.6
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.068,
+    "other_at": [
+     3.43,
+     0.73,
+     -0.76
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.301,
+    "grip_mean_sin": 0.06,
+    "range": {
+     "sag": [
+      10.0,
+      10.0
+     ],
+     "lat": [
+      10.0,
+      10.0
+     ]
+    },
+    "wall_b": 1.65,
+    "wall_b_at": [
+     1.07,
+     4.01,
+     -3.72
+    ]
+   },
+   "rom": {
+    "flex": [
+     10.0,
+     10.0
+    ],
+    "flex_bone": [
+     15.0,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     10.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "L13|L14": {
+   "type": "collet",
+   "size": {
+    "R": 3.6443,
+    "r_t": 2.2395,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.2783,
+    "e": 2.6802,
+    "r_lip": 3.1943,
+    "w": 1.8112,
+    "F": 4.3006,
+    "T": 7.8363,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.64,
+    "e": 2.68,
+    "T": 7.8,
+    "grip_interf": [
+     -0.214,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     9.5,
+     6.1
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.059,
+    "other_at": [
+     3.31,
+     -1.34,
+     -0.76
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.303,
+    "grip_mean_sin": 0.065,
+    "range": {
+     "sag": [
+      10.0,
+      10.0
+     ],
+     "lat": [
+      10.0,
+      10.0
+     ]
+    },
+    "wall_b": 1.59,
+    "wall_b_at": [
+     0.44,
+     -4.46,
+     -3.78
+    ]
+   },
+   "rom": {
+    "flex": [
+     10.0,
+     10.0
+    ],
+    "flex_bone": [
+     10.5,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     10.0
+    ],
+    "lat_bone": [
+     14.0,
+     10.0
+    ]
+   }
+  },
+  "L14|L15": {
+   "type": "collet",
+   "size": {
+    "R": 3.8571,
+    "r_t": 2.4351,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.4428,
+    "e": 2.7747,
+    "r_lip": 3.4071,
+    "w": 2.1183,
+    "F": 5.03,
+    "T": 9.7006,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.86,
+    "e": 2.77,
+    "T": 9.7,
+    "grip_interf": [
+     -0.241,
+     0.228
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     11.8,
+     7.5
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.065,
+    "other_at": [
+     -2.91,
+     2.44,
+     -0.82
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.306,
+    "grip_mean_sin": 0.062,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      10.0,
+      9.0
+     ]
+    },
+    "wall_b": 1.75,
+    "wall_b_at": [
+     1.74,
+     -4.68,
+     0.22
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     15.0,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     9.0
+    ],
+    "lat_bone": [
+     15.0,
+     13.0
+    ]
+   }
+  },
+  "L15|L16": {
+   "type": "collet",
+   "size": {
+    "R": 4.0986,
+    "r_t": 2.6573,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.6254,
+    "e": 2.8802,
+    "r_lip": 3.6486,
+    "w": 2.4675,
+    "F": 5.8591,
+    "T": 12.0071,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 4.1,
+    "e": 2.88,
+    "T": 12.0,
+    "grip_interf": [
+     -0.262,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     14.6,
+     9.3
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.057,
+    "other_at": [
+     -3.9,
+     1.0,
+     -0.86
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.306,
+    "grip_mean_sin": 0.067,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      9.0,
+      9.0
+     ]
+    },
+    "wall_b": 1.65,
+    "wall_b_at": [
+     2.22,
+     3.72,
+     -4.13
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     15.0,
+     15.0
+    ],
+    "lat": [
+     9.0,
+     9.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "L16|L17": {
+   "type": "collet",
+   "size": {
+    "R": 4.0986,
+    "r_t": 2.6573,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.6254,
+    "e": 2.8802,
+    "r_lip": 3.6486,
+    "w": 2.4675,
+    "F": 5.8591,
+    "T": 12.0071,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 4.1,
+    "e": 2.88,
+    "T": 12.0,
+    "grip_interf": [
+     -0.262,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     14.6,
+     9.3
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.057,
+    "other_at": [
+     -3.9,
+     1.0,
+     -0.86
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.306,
+    "grip_mean_sin": 0.067,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      9.0,
+      9.0
+     ]
+    },
+    "wall_b": 1.41,
+    "wall_b_at": [
+     0.86,
+     -4.76,
+     -4.13
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     13.0,
+     15.0
+    ],
+    "lat": [
+     9.0,
+     9.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "L17|Ca1": {
+   "type": "snap",
+   "size": {
+    "R": 4.1412,
+    "r_t": 3.0412,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 1.0353,
+    "e": 0.0,
+    "r_lip": 3.751,
+    "w": 3.0705,
+    "F": 7.2908,
+    "T": 15.0964,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 4.14,
+    "e": 0.0,
+    "T": 15.1,
+    "grip_interf": [
+     -9.0,
+     0.152
+    ],
+    "grip_share": 0.24,
+    "T_sag_lat": [
+     18.4,
+     11.8
+    ],
+    "fingers_in_contact": 3,
+    "other_max": -0.12,
+    "range": {
+     "sag": [
+      15.0,
+      15.0
+     ],
+     "lat": [
+      15.0,
+      15.0
+     ]
+    },
+    "wall_b": 1.41,
+    "wall_b_at": [
+     1.3,
+     -4.96,
+     0.46
+    ],
+    "wall_a": 1.41,
+    "wall_a_at": [
+     -3.22,
+     -1.0,
+     -6.02
+    ]
+   },
+   "rom": null
+  },
+  "Ca1|Ca2": {
+   "type": "collet",
+   "size": {
+    "R": 4.1412,
+    "r_t": 2.6966,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.6572,
+    "e": 2.8987,
+    "r_lip": 3.6912,
+    "w": 2.5292,
+    "F": 6.0056,
+    "T": 12.4351,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 4.14,
+    "e": 2.9,
+    "T": 12.4,
+    "grip_interf": [
+     -0.277,
+     0.228
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     15.2,
+     9.6
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.04,
+    "other_at": [
+     3.86,
+     -1.29,
+     -0.91
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.306,
+    "grip_mean_sin": 0.065,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      9.0,
+      9.0
+     ]
+    },
+    "wall_b": 0.99,
+    "wall_b_at": [
+     1.38,
+     4.48,
+     -4.16
+    ]
+   },
+   "rom": {
+    "flex": [
+     8.0,
+     9.0
+    ],
+    "flex_bone": [
+     8.0,
+     15.0
+    ],
+    "lat": [
+     9.0,
+     9.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "Ca2|Ca3": {
+   "type": "collet",
+   "size": {
+    "R": 4.1666,
+    "r_t": 2.72,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.676,
+    "e": 2.9096,
+    "r_lip": 3.7166,
+    "w": 2.5659,
+    "F": 6.0928,
+    "T": 12.6931,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 4.17,
+    "e": 2.91,
+    "T": 12.7,
+    "grip_interf": [
+     -0.275,
+     0.228
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     15.5,
+     9.9
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.055,
+    "other_at": [
+     -3.67,
+     1.83,
+     -0.89
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.309,
+    "grip_mean_sin": 0.067,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      9.0,
+      9.0
+     ]
+    },
+    "wall_b": 1.18,
+    "wall_b_at": [
+     -4.33,
+     -0.11,
+     -4.18
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     12.5,
+     15.0
+    ],
+    "lat": [
+     9.0,
+     9.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "Ca3|Ca4": {
+   "type": "collet",
+   "size": {
+    "R": 4.2174,
+    "r_t": 2.7669,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.7137,
+    "e": 2.9315,
+    "r_lip": 3.7674,
+    "w": 2.6395,
+    "F": 6.2676,
+    "T": 13.2164,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 4.22,
+    "e": 2.93,
+    "T": 13.2,
+    "grip_interf": [
+     -0.287,
+     0.23
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     16.1,
+     10.2
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.055,
+    "other_at": [
+     -3.62,
+     2.03,
+     -0.9
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.31,
+    "grip_mean_sin": 0.065,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      9.0,
+      9.0
+     ]
+    },
+    "wall_b": 1.53,
+    "wall_b_at": [
+     1.86,
+     -5.04,
+     -0.37
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     11.5,
+     15.0
+    ],
+    "lat": [
+     9.0,
+     9.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "Ca4|Ca5": {
+   "type": "collet",
+   "size": {
+    "R": 4.1003,
+    "r_t": 2.6589,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.6267,
+    "e": 2.881,
+    "r_lip": 3.6503,
+    "w": 2.47,
+    "F": 5.865,
+    "T": 12.0242,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 4.1,
+    "e": 2.88,
+    "T": 12.0,
+    "grip_interf": [
+     -0.261,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     14.7,
+     9.3
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.062,
+    "other_at": [
+     -3.8,
+     -1.35,
+     -0.86
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.306,
+    "grip_mean_sin": 0.067,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      10.0,
+      9.0
+     ]
+    },
+    "wall_b": 1.53,
+    "wall_b_at": [
+     1.82,
+     -4.92,
+     -0.37
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     11.5,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     9.0
+    ],
+    "lat_bone": [
+     15.0,
+     12.5
+    ]
+   }
+  },
+  "Ca5|Ca6": {
+   "type": "collet",
+   "size": {
+    "R": 3.9165,
+    "r_t": 2.4896,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.4881,
+    "e": 2.8008,
+    "r_lip": 3.4665,
+    "w": 2.2041,
+    "F": 5.2336,
+    "T": 10.2485,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.92,
+    "e": 2.8,
+    "T": 10.2,
+    "grip_interf": [
+     -0.248,
+     0.228
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     12.5,
+     8.0
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.058,
+    "other_at": [
+     -3.47,
+     1.68,
+     -0.84
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.305,
+    "grip_mean_sin": 0.064,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      10.0,
+      9.0
+     ]
+    },
+    "wall_b": 1.43,
+    "wall_b_at": [
+     1.76,
+     -4.74,
+     -0.23
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     12.5,
+     13.0
+    ],
+    "lat": [
+     10.0,
+     9.0
+    ],
+    "lat_bone": [
+     15.0,
+     9.5
+    ]
+   }
+  },
+  "Ca6|Ca7": {
+   "type": "collet",
+   "size": {
+    "R": 3.9165,
+    "r_t": 2.4896,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.4881,
+    "e": 2.8008,
+    "r_lip": 3.4665,
+    "w": 2.2041,
+    "F": 5.2336,
+    "T": 10.2485,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.92,
+    "e": 2.8,
+    "T": 10.2,
+    "grip_interf": [
+     -0.248,
+     0.228
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     12.5,
+     8.0
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.058,
+    "other_at": [
+     -3.47,
+     1.68,
+     -0.84
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.305,
+    "grip_mean_sin": 0.064,
+    "range": {
+     "sag": [
+      9.0,
+      9.0
+     ],
+     "lat": [
+      10.0,
+      9.0
+     ]
+    },
+    "wall_b": 1.35,
+    "wall_b_at": [
+     -3.28,
+     -2.5,
+     -3.99
+    ]
+   },
+   "rom": {
+    "flex": [
+     9.0,
+     9.0
+    ],
+    "flex_bone": [
+     11.5,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     9.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "Ca7|Ca8": {
+   "type": "collet",
+   "size": {
+    "R": 3.586,
+    "r_t": 2.186,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.2326,
+    "e": 2.6541,
+    "r_lip": 3.136,
+    "w": 1.7271,
+    "F": 4.101,
+    "T": 7.353,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.59,
+    "e": 2.65,
+    "T": 7.4,
+    "grip_interf": [
+     -0.198,
+     0.226
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     8.9,
+     5.7
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.055,
+    "other_at": [
+     -3.39,
+     -0.99,
+     -0.79
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.301,
+    "grip_mean_sin": 0.064,
+    "range": {
+     "sag": [
+      10.0,
+      10.0
+     ],
+     "lat": [
+      10.0,
+      10.0
+     ]
+    },
+    "wall_b": 1.08,
+    "wall_b_at": [
+     -3.75,
+     -0.73,
+     -3.73
+    ]
+   },
+   "rom": {
+    "flex": [
+     10.0,
+     10.0
+    ],
+    "flex_bone": [
+     11.5,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     10.0
+    ],
+    "lat_bone": [
+     15.0,
+     11.0
+    ]
+   }
+  },
+  "Ca8|Ca9": {
+   "type": "collet",
+   "size": {
+    "R": 3.4444,
+    "r_t": 2.0562,
+    "t": 1.6,
+    "L": 6.3246,
+    "z_eq": 5.1205,
+    "e": 2.59,
+    "r_lip": 2.9944,
+    "w": 1.5233,
+    "F": 3.6171,
+    "T": 6.2294,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.44,
+    "e": 2.59,
+    "T": 6.2,
+    "grip_interf": [
+     -0.199,
+     0.227
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     7.5,
+     4.8
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.055,
+    "other_at": [
+     3.21,
+     -1.09,
+     -0.76
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.301,
+    "grip_mean_sin": 0.059,
+    "range": {
+     "sag": [
+      10.0,
+      10.0
+     ],
+     "lat": [
+      10.0,
+      10.0
+     ]
+    },
+    "wall_b": 0.93,
+    "wall_b_at": [
+     -3.12,
+     1.98,
+     -3.62
+    ]
+   },
+   "rom": {
+    "flex": [
+     10.0,
+     10.0
+    ],
+    "flex_bone": [
+     10.5,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     9.0
+    ],
+    "lat_bone": [
+     11.5,
+     9.0
+    ]
+   }
+  },
+  "Ca9|Ca10": {
+   "type": "collet",
+   "size": {
+    "R": 3.272,
+    "r_t": 1.8984,
+    "t": 1.4,
+    "L": 5.9161,
+    "z_eq": 4.9815,
+    "e": 2.511,
+    "r_lip": 2.822,
+    "w": 1.4325,
+    "F": 2.784,
+    "T": 4.5546,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 3.27,
+    "e": 2.51,
+    "T": 4.6,
+    "grip_interf": [
+     -0.169,
+     0.224
+    ],
+    "grip_share": 0.17,
+    "T_sag_lat": [
+     5.5,
+     3.6
+    ],
+    "fingers_in_contact": 3,
+    "other_max": 0.081,
+    "other_at": [
+     -3.02,
+     1.13,
+     -0.69
+    ],
+    "printed_clear": 0.323,
+    "path_max": 0.3,
+    "grip_mean_sin": 0.062,
+    "range": {
+     "sag": [
+      10.0,
+      10.0
+     ],
+     "lat": [
+      10.0,
+      10.0
+     ]
+    },
+    "wall_b": 0.93,
+    "wall_b_at": [
+     -0.47,
+     -4.09,
+     -3.48
+    ]
+   },
+   "rom": {
+    "flex": [
+     10.0,
+     10.0
+    ],
+    "flex_bone": [
+     15.0,
+     15.0
+    ],
+    "lat": [
+     10.0,
+     10.0
+    ],
+    "lat_bone": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "Ca10|Ca11": {
+   "type": "snap",
+   "size": {
+    "R": 2.683,
+    "r_t": 1.583,
+    "t": 1.2,
+    "L": 5.4772,
+    "z_eq": 0.6708,
+    "e": 0.0,
+    "r_lip": 2.3388,
+    "w": 1.0942,
+    "F": 1.6875,
+    "T": 2.2638,
+    "strain": 0.015
+   },
+   "check": {
+    "R": 2.68,
+    "e": 0.0,
+    "T": 2.3,
+    "grip_interf": [
+     -9.0,
+     0.088
+    ],
+    "grip_share": 0.22,
+    "T_sag_lat": [
+     2.7,
+     1.8
+    ],
+    "fingers_in_contact": 3,
+    "other_max": -0.062,
+    "range": {
+     "sag": [
+      15.0,
+      15.0
+     ],
+     "lat": [
+      15.0,
+      15.0
+     ]
+    },
+    "wall_b": 1.23,
+    "wall_b_at": [
+     -2.28,
+     -0.46,
+     0.83
+    ],
+    "wall_a": 1.35,
+    "wall_a_at": [
+     0.8,
+     -1.7,
+     -4.48
+    ]
+   },
+   "rom": null
+  }
+ },
+ "keyed": {
+  "C7|T1": {
+   "w": 3.5477,
+   "h": 3.5477,
+   "l": 4.5276,
+   "z_af": -1.3575,
+   "z_bf": 0.0,
+   "depth_b": 6.0368,
+   "face_a": 1.2576,
+   "root": 2.5
+  },
+  "T6|T7": {
+   "w": 3.1234,
+   "h": 3.1234,
+   "l": 6.0,
+   "z_af": -1.4794,
+   "z_bf": 0.0,
+   "depth_b": 8.2138,
+   "face_a": 0.8521,
+   "root": 2.5
+  },
+  "T13|T14": {
+   "w": 5.5715,
+   "h": 5.5715,
+   "l": 6.0,
+   "z_af": -1.5067,
+   "z_bf": 0.0,
+   "depth_b": 12.0438,
+   "face_a": 0.965,
+   "root": 2.5
+  }
+ },
+ "hangers": [
+  "C4|C5",
+  "T20|L1",
+  "L6|L7",
+  "L14|L15",
+  "Ca3|Ca4",
+  "Ca11|Ca12"
+ ],
+ "hanger_worst_ratio": 0.36,
+ "rib_clips": {
+  "R01L": {
+   "type": "bonded",
+   "rib": "B075",
+   "host": null,
+   "note": "glued to T1 at the head and tubercle facets (filed to 0.15 mm from C6/C7 and T1); no clip"
+  },
+  "R01R": {
+   "type": "bonded",
+   "rib": "B076",
+   "host": null,
+   "note": "glued to T1 at the head and tubercle facets (filed to 0.15 mm from C6/C7 and T1); no clip"
+  },
+  "R02L": {
+   "type": "A",
+   "rib": "B074",
+   "host": "T2",
+   "a_root": 3.8546,
+   "a_free": -7.1199,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 3.6753,
+   "arm_+1": "flex",
+   "free_-1": 2.9754,
+   "arm_-1": "flex",
+   "seated_interf": -0.0216,
+   "retain_interf": 0.1059,
+   "insert_max": 0.1059,
+   "flex_arms": 2
+  },
+  "R02R": {
+   "type": "A",
+   "rib": "B073",
+   "host": "T2",
+   "a_root": 7.5578,
+   "a_free": 0.6576,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 2.01,
+   "F_out": 3.47,
+   "post": true,
+   "free_+1": 0.6458,
+   "arm_+1": "flex",
+   "free_-1": -1.6461,
+   "arm_-1": "wall",
+   "seated_interf": -0.0203,
+   "retain_interf": 0.0991,
+   "insert_max": 0.0991,
+   "flex_arms": 1
+  },
+  "R03L": {
+   "type": "A",
+   "rib": "B071",
+   "host": "T3",
+   "a_root": 5.4396,
+   "a_free": -5.6821,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 2.01,
+   "F_out": 3.47,
+   "post": true,
+   "free_+1": -1.312,
+   "arm_+1": "wall",
+   "free_-1": 7.2834,
+   "arm_-1": "flex",
+   "seated_interf": -0.0165,
+   "retain_interf": 0.1,
+   "insert_max": 0.1,
+   "flex_arms": 1
+  },
+  "R03R": {
+   "type": "A",
+   "rib": "B072",
+   "host": "T3",
+   "a_root": 7.7856,
+   "a_free": -3.5203,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 2.01,
+   "F_out": 3.47,
+   "post": true,
+   "free_+1": -1.138,
+   "arm_+1": "wall",
+   "free_-1": 8.0809,
+   "arm_-1": "flex",
+   "seated_interf": -0.0183,
+   "retain_interf": 0.097,
+   "insert_max": 0.097,
+   "flex_arms": 1
+  },
+  "R04L": {
+   "type": "A",
+   "rib": "B070",
+   "host": "T4",
+   "a_root": 3.5702,
+   "a_free": -5.9094,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 2.01,
+   "F_out": 3.47,
+   "post": true,
+   "free_+1": -0.1621,
+   "arm_+1": "wall",
+   "free_-1": 3.0036,
+   "arm_-1": "flex",
+   "seated_interf": -0.0177,
+   "retain_interf": 0.0686,
+   "insert_max": 0.0686,
+   "flex_arms": 1
+  },
+  "R04R": {
+   "type": "A",
+   "rib": "B069",
+   "host": "T4",
+   "a_root": 9.6074,
+   "a_free": -0.2071,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 2.01,
+   "F_out": 3.47,
+   "post": true,
+   "free_+1": -0.7576,
+   "arm_+1": "wall",
+   "free_-1": 1.1771,
+   "arm_-1": "flex",
+   "seated_interf": -0.0139,
+   "retain_interf": 0.1124,
+   "insert_max": 0.1124,
+   "flex_arms": 1
+  },
+  "R05L": {
+   "type": "A",
+   "rib": "B067",
+   "host": "T5",
+   "a_root": 7.3889,
+   "a_free": 3.0525,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 0.3286,
+   "arm_+1": "flex",
+   "free_-1": 2.5817,
+   "arm_-1": "flex",
+   "seated_interf": -0.0148,
+   "retain_interf": 0.1233,
+   "insert_max": 0.1233,
+   "flex_arms": 2
+  },
+  "R05R": {
+   "type": "A",
+   "rib": "B068",
+   "host": "T5",
+   "a_root": 8.055,
+   "a_free": 0.0568,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 0.47,
+   "arm_+1": "flex",
+   "free_-1": 2.4189,
+   "arm_-1": "flex",
+   "seated_interf": 0.01,
+   "retain_interf": 0.095,
+   "insert_max": 0.0955,
+   "flex_arms": 2
+  },
+  "R06L": {
+   "type": "A",
+   "rib": "B065",
+   "host": "T6",
+   "a_root": 8.0767,
+   "a_free": 1.2573,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 1.2028,
+   "arm_+1": "flex",
+   "free_-1": 1.0795,
+   "arm_-1": "flex",
+   "seated_interf": -0.005,
+   "retain_interf": 0.0599,
+   "insert_max": 0.0864,
+   "flex_arms": 2
+  },
+  "R06R": {
+   "type": "A",
+   "rib": "B066",
+   "host": "T6",
+   "a_root": 8.0549,
+   "a_free": 0.9711,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 1.0462,
+   "arm_+1": "flex",
+   "free_-1": 0.9184,
+   "arm_-1": "flex",
+   "seated_interf": -0.005,
+   "retain_interf": 0.045,
+   "insert_max": 0.095,
+   "flex_arms": 2
+  },
+  "R07L": {
+   "type": "A",
+   "rib": "B064",
+   "host": "T7",
+   "a_root": 7.4893,
+   "a_free": 0.002,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 1.7243,
+   "arm_+1": "flex",
+   "free_-1": 1.175,
+   "arm_-1": "flex",
+   "seated_interf": -0.0196,
+   "retain_interf": 0.0863,
+   "insert_max": 0.101,
+   "flex_arms": 2
+  },
+  "R07R": {
+   "type": "A",
+   "rib": "B063",
+   "host": "T7",
+   "a_root": 4.1765,
+   "a_free": -5.3586,
+   "L": 7.7755,
+   "T": 1.2,
+   "F_arm": 0.621,
+   "strain": 0.0054,
+   "F_in": 0.6,
+   "F_out": 1.04,
+   "post": false,
+   "free_+1": -0.8819,
+   "arm_+1": "wall",
+   "free_-1": 7.4698,
+   "arm_-1": "flex",
+   "seated_interf": -0.0165,
+   "retain_interf": 0.1,
+   "insert_max": 0.1,
+   "flex_arms": 1
+  },
+  "R08L": {
+   "type": "A",
+   "rib": "B062",
+   "host": "T8",
+   "a_root": 7.6038,
+   "a_free": 2.4984,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 1.6955,
+   "arm_+1": "flex",
+   "free_-1": 1.9199,
+   "arm_-1": "flex",
+   "seated_interf": -0.0178,
+   "retain_interf": 0.1188,
+   "insert_max": 0.1188,
+   "flex_arms": 2
+  },
+  "R08R": {
+   "type": "A",
+   "rib": "B061",
+   "host": "T8",
+   "a_root": 3.869,
+   "a_free": -1.8012,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 2.01,
+   "F_out": 3.47,
+   "post": true,
+   "free_+1": -1.0997,
+   "arm_+1": "wall",
+   "free_-1": 0.8983,
+   "arm_-1": "flex",
+   "seated_interf": -0.0165,
+   "retain_interf": 0.0452,
+   "insert_max": 0.0452,
+   "flex_arms": 1
+  },
+  "R09L": {
+   "type": "A",
+   "rib": "B060",
+   "host": "T9",
+   "a_root": 8.2791,
+   "a_free": -0.8658,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 0.0,
+   "F_out": 0.0,
+   "post": true,
+   "free_+1": 4.7239,
+   "arm_+1": "flex",
+   "free_-1": -1.4181,
+   "arm_-1": "wall",
+   "mode": "press",
+   "seated_interf": 0.0957,
+   "retain_interf": 0.1116,
+   "insert_max": 0.175,
+   "flex_arms": 0
+  },
+  "R09R": {
+   "type": "A",
+   "rib": "B059",
+   "host": "T9",
+   "a_root": 8.3295,
+   "a_free": 2.1942,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 2.7759,
+   "arm_+1": "flex",
+   "free_-1": 2.275,
+   "arm_-1": "flex",
+   "seated_interf": -0.0173,
+   "retain_interf": 0.102,
+   "insert_max": 0.102,
+   "flex_arms": 2
+  },
+  "R10L": {
+   "type": "A",
+   "rib": "B057",
+   "host": "T10",
+   "a_root": 5.8297,
+   "a_free": -1.8043,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 0.0,
+   "F_out": 0.0,
+   "post": true,
+   "free_+1": -1.1771,
+   "arm_+1": "wall",
+   "free_-1": -1.045,
+   "arm_-1": "wall",
+   "mode": "press",
+   "seated_interf": 0.0957,
+   "retain_interf": 0.125,
+   "insert_max": 0.125,
+   "flex_arms": 0
+  },
+  "R10R": {
+   "type": "A",
+   "rib": "B058",
+   "host": "T10",
+   "a_root": 9.789,
+   "a_free": 2.1362,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 4.5734,
+   "arm_+1": "flex",
+   "free_-1": 1.2788,
+   "arm_-1": "flex",
+   "seated_interf": -0.005,
+   "retain_interf": 0.045,
+   "insert_max": 0.0502,
+   "flex_arms": 2
+  },
+  "R11L": {
+   "type": "B",
+   "rib": "B056",
+   "host": "T11",
+   "a_root": 0.8593,
+   "a_free": -6.8013,
+   "L": 4.3634,
+   "T": 0.8388,
+   "F_arm": 1.2,
+   "strain": 0.0119,
+   "F_in": 2.32,
+   "F_out": 4.0,
+   "post": false,
+   "free_+1": 4.3733,
+   "arm_+1": "flex",
+   "free_-1": 4.325,
+   "arm_-1": "flex",
+   "seated_interf": -0.0184,
+   "retain_interf": 0.1022,
+   "insert_max": 0.1022,
+   "flex_arms": 2
+  },
+  "R11R": {
+   "type": "B",
+   "rib": "B055",
+   "host": "T11",
+   "a_root": 1.9115,
+   "a_free": -6.4445,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 2.4453,
+   "arm_+1": "flex",
+   "free_-1": 4.8989,
+   "arm_-1": "flex",
+   "seated_interf": -0.0207,
+   "retain_interf": 0.1092,
+   "insert_max": 0.1092,
+   "flex_arms": 2
+  },
+  "R12L": {
+   "type": "B",
+   "rib": "B054",
+   "host": "T12",
+   "a_root": 1.5311,
+   "a_free": -6.9796,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 0.2443,
+   "arm_+1": "flex",
+   "free_-1": 3.603,
+   "arm_-1": "flex",
+   "seated_interf": -0.0165,
+   "retain_interf": 0.0951,
+   "insert_max": 0.0951,
+   "flex_arms": 2
+  },
+  "R12R": {
+   "type": "B",
+   "rib": "B053",
+   "host": "T12",
+   "a_root": 1.3641,
+   "a_free": -7.6172,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 4.1163,
+   "arm_+1": "flex",
+   "free_-1": 4.9399,
+   "arm_-1": "flex",
+   "seated_interf": -0.0165,
+   "retain_interf": 0.1,
+   "insert_max": 0.1,
+   "flex_arms": 2
+  },
+  "R13L": {
+   "type": "B",
+   "rib": "B052",
+   "host": "T13",
+   "a_root": 3.1398,
+   "a_free": -5.496,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 5.2326,
+   "arm_+1": "flex",
+   "free_-1": 0.98,
+   "arm_-1": "flex",
+   "seated_interf": -0.0152,
+   "retain_interf": 0.0982,
+   "insert_max": 0.0982,
+   "flex_arms": 2
+  },
+  "R13R": {
+   "type": "B",
+   "rib": "B051",
+   "host": "T13",
+   "a_root": 0.4478,
+   "a_free": -5.2403,
+   "L": 3.7809,
+   "T": 0.8,
+   "F_arm": 1.6004,
+   "strain": 0.0151,
+   "F_in": 3.09,
+   "F_out": 5.33,
+   "post": false,
+   "free_+1": 4.119,
+   "arm_+1": "flex",
+   "free_-1": 3.9111,
+   "arm_-1": "flex",
+   "seated_interf": -0.016,
+   "retain_interf": 0.1102,
+   "insert_max": 0.1102,
+   "flex_arms": 2
+  },
+  "R14L": {
+   "type": "B",
+   "rib": "B050",
+   "host": "T14",
+   "a_root": 1.5688,
+   "a_free": -5.6458,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 2.8529,
+   "arm_+1": "flex",
+   "free_-1": 2.7264,
+   "arm_-1": "flex",
+   "seated_interf": -0.0165,
+   "retain_interf": 0.0518,
+   "insert_max": 0.0518,
+   "flex_arms": 2
+  },
+  "R14R": {
+   "type": "B",
+   "rib": "B049",
+   "host": "T14",
+   "a_root": 2.353,
+   "a_free": -2.8956,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 0.0,
+   "F_out": 0.0,
+   "post": true,
+   "free_+1": 0.9923,
+   "arm_+1": "flex",
+   "free_-1": 0.8265,
+   "arm_-1": "flex",
+   "mode": "press",
+   "seated_interf": 0.0957,
+   "retain_interf": 0.0957,
+   "insert_max": 0.1,
+   "flex_arms": 0
+  },
+  "R15L": {
+   "type": "B",
+   "rib": "B048",
+   "host": "T15",
+   "a_root": 2.6058,
+   "a_free": -7.2489,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 2.01,
+   "F_out": 3.47,
+   "post": true,
+   "free_+1": 2.7159,
+   "arm_+1": "flex",
+   "free_-1": -0.0868,
+   "arm_-1": "wall",
+   "seated_interf": -0.0243,
+   "retain_interf": 0.044,
+   "insert_max": 0.044,
+   "flex_arms": 1
+  },
+  "R15R": {
+   "type": "B",
+   "rib": "B047",
+   "host": "T15",
+   "a_root": 1.1091,
+   "a_free": -7.6906,
+   "L": 3.6828,
+   "T": 0.8,
+   "F_arm": 1.7317,
+   "strain": 0.0159,
+   "F_in": 3.35,
+   "F_out": 5.77,
+   "post": false,
+   "free_+1": 2.1733,
+   "arm_+1": "flex",
+   "free_-1": 2.9524,
+   "arm_-1": "flex",
+   "seated_interf": -0.016,
+   "retain_interf": 0.1206,
+   "insert_max": 0.1206,
+   "flex_arms": 2
+  },
+  "R16L": {
+   "type": "B",
+   "rib": "B045",
+   "host": "T16",
+   "a_root": 2.776,
+   "a_free": -5.197,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 2.01,
+   "F_out": 3.47,
+   "post": true,
+   "free_+1": -0.875,
+   "arm_+1": "wall",
+   "free_-1": 3.2522,
+   "arm_-1": "flex",
+   "seated_interf": -0.0165,
+   "retain_interf": 0.0459,
+   "insert_max": 0.0518,
+   "flex_arms": 1
+  },
+  "R16R": {
+   "type": "B",
+   "rib": "B046",
+   "host": "T16",
+   "a_root": 1.2105,
+   "a_free": -7.3577,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": false,
+   "free_+1": 3.9034,
+   "arm_+1": "flex",
+   "free_-1": 2.3335,
+   "arm_-1": "flex",
+   "seated_interf": -0.0153,
+   "retain_interf": 0.1105,
+   "insert_max": 0.1105,
+   "flex_arms": 2
+  },
+  "R17L": {
+   "type": "B",
+   "rib": "B044",
+   "host": "T17",
+   "a_root": 4.0705,
+   "a_free": -3.7636,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 2.2228,
+   "arm_+1": "flex",
+   "free_-1": 2.575,
+   "arm_-1": "flex",
+   "seated_interf": -0.0157,
+   "retain_interf": 0.1026,
+   "insert_max": 0.1026,
+   "flex_arms": 2
+  },
+  "R17R": {
+   "type": "B",
+   "rib": "B043",
+   "host": "T17",
+   "a_root": 3.8248,
+   "a_free": -5.3133,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 1.0298,
+   "arm_+1": "flex",
+   "free_-1": 0.9302,
+   "arm_-1": "flex",
+   "seated_interf": -0.0177,
+   "retain_interf": 0.0713,
+   "insert_max": 0.0713,
+   "flex_arms": 2
+  },
+  "R18L": {
+   "type": "B",
+   "rib": "B042",
+   "host": "T18",
+   "a_root": 3.747,
+   "a_free": -7.7092,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 2.01,
+   "F_out": 3.47,
+   "post": true,
+   "free_+1": 1.7868,
+   "arm_+1": "flex",
+   "free_-1": -0.2578,
+   "arm_-1": "wall",
+   "seated_interf": -0.0201,
+   "retain_interf": 0.0799,
+   "insert_max": 0.0799,
+   "flex_arms": 1
+  },
+  "R18R": {
+   "type": "B",
+   "rib": "B041",
+   "host": "T18",
+   "a_root": 3.8375,
+   "a_free": -4.1223,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 1.155,
+   "arm_+1": "flex",
+   "free_-1": 0.425,
+   "arm_-1": "flex",
+   "seated_interf": -0.014,
+   "retain_interf": 0.1,
+   "insert_max": 0.1,
+   "flex_arms": 2
+  },
+  "R19L": {
+   "type": "B",
+   "rib": "B040",
+   "host": "T19",
+   "a_root": 2.3446,
+   "a_free": -6.9562,
+   "L": 6.6278,
+   "T": 1.2,
+   "F_arm": 1.0027,
+   "strain": 0.0074,
+   "F_in": 1.94,
+   "F_out": 3.34,
+   "post": false,
+   "free_+1": 5.6429,
+   "arm_+1": "flex",
+   "free_-1": 6.0654,
+   "arm_-1": "flex",
+   "seated_interf": -0.0165,
+   "retain_interf": 0.1,
+   "insert_max": 0.1,
+   "flex_arms": 2
+  },
+  "R19R": {
+   "type": "B",
+   "rib": "B039",
+   "host": "T19",
+   "a_root": 3.7138,
+   "a_free": -0.5111,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 2.3383,
+   "arm_+1": "flex",
+   "free_-1": 2.6141,
+   "arm_-1": "flex",
+   "seated_interf": -0.0165,
+   "retain_interf": 0.1175,
+   "insert_max": 0.1175,
+   "flex_arms": 2
+  },
+  "R20L": {
+   "type": "B",
+   "rib": "B037",
+   "host": "T20",
+   "a_root": 4.8467,
+   "a_free": -5.6946,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 2.6401,
+   "arm_+1": "flex",
+   "free_-1": 2.1395,
+   "arm_-1": "flex",
+   "seated_interf": -0.0165,
+   "retain_interf": 0.1225,
+   "insert_max": 0.1225,
+   "flex_arms": 2
+  },
+  "R20R": {
+   "type": "B",
+   "rib": "B038",
+   "host": "T20",
+   "a_root": 3.9858,
+   "a_free": -1.8285,
+   "L": 3.4641,
+   "T": 0.8,
+   "F_arm": 2.0809,
+   "strain": 0.018,
+   "F_in": 4.02,
+   "F_out": 6.94,
+   "post": true,
+   "free_+1": 0.725,
+   "arm_+1": "flex",
+   "free_-1": 0.8294,
+   "arm_-1": "flex",
+   "seated_interf": -0.0182,
+   "retain_interf": 0.1181,
+   "insert_max": 0.1181,
+   "flex_arms": 2
+  }
+ }
+}

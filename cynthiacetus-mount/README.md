@@ -1,12 +1,12 @@
-# Cynthiacetus 1:10 mount: print blocks and double-slide locks
+# Cynthiacetus 1:10 mount: print blocks, a print-in-place spine and snaps
 
 Supplement to *Modular Vertebral Articulation and Living Postures in a 1:10 Cynthiacetus peruvianus Mount* (Eliguli Han, 2026; [paper](paper/Cynthiacetus_1-10_mount_paper.pdf), [LaTeX source](paper/Cynthiacetus_paper_LaTeX.zip)).
 
-**Interactive viewer:** [eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/](https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/) — one page with no external scripts. It colours the mount by module, by print block, by the opal texture or by the head residual, explodes the 20 blocks and animates eight lock sequences (six double-slide locks, one type-A and one type-B rib clip). Select a block to download its print-ready STL files, one part at a time or the whole block as a zip; the files are written in the page from `parts/<block>.bin` and match the release files. With a block selected, drag it in the view to pull it away; **Undo** (or Ctrl/Cmd+Z) puts it back step by step and **Reset all** returns everything.
+**Interactive viewer:** [eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/](https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/) — one page with no external scripts. It colours the mount by module, by print block, by the opal texture or by the head residual, explodes the 20 blocks and animates eight assembly sequences (six double-slide locks, one type-A and one type-B rib clip). Select a block to download its print-ready STL files for a 256 × 256 mm Bambu Lab bed, one part at a time or the whole block as a zip; the files are written in the page from `parts/<block>.bin` and match the release files. With a block selected, drag it in the view to pull it away; **Undo** (or Ctrl/Cmd+Z) puts it back step by step and **Reset all** returns everything.
 
 ![The 20 print blocks, exploded](img/blocks_exploded.png)
 
-The three transport modules of the paper (A head, B trunk, C locomotor unit) are split further into 20 print blocks. Every block fits one 220 × 220 mm plate. The skull, mandible, hyoid, atlas, scapulae, arms, shoulder sling, sternal set and pelvic limbs are separate blocks, and each removable joint uses the same principle:
+The three transport modules of the paper (A head, B trunk, C locomotor unit) are split further into 20 print blocks. Each spine segment prints in one go on a 256 × 256 mm bed (Bambu Lab, 0.4 mm nozzle, PLA); the lumbar and caudal joints are printed in place and move, the ribs clip straight onto their vertebrae, and the spine needs no metal. The skull, mandible, hyoid, atlas, scapulae, arms, shoulder sling, sternal set and pelvic limbs are separate blocks, and each removable joint of the girdles and the head uses the same principle:
 
 * **Slide I** carries the load: a 13 mm tunnel at the head, a steel wire or pin elsewhere.
 * **Slide II** locks slide I: an R-clip leg slides across it into a notch.
@@ -19,19 +19,19 @@ The three transport modules of the paper (A head, B trunk, C locomotor unit) are
 | A1 | Skull | 头骨 | 1 | 25.8 g | J0 tongue, TMJ spacer (right) |
 | A2 | Mandible | 下颌 | 1 | 9.7 g | – |
 | A3 | Hyoid apparatus | 舌骨器 | 5 | 0.4 g | – |
-| A4 | Atlas + head lock saddle | 寰椎 + 头部双滑锁座 | 1 | 1.8 g | J0 saddle, J0 R-clip |
-| B1 | Neck C2–C7 | 颈椎段 C2–C7 | 6 | 2.5 g | – |
-| B2 | Thorax I T1–T6 + ribs 1–6 | 前胸段 T1–T6 + 肋 1–6 | 18 | 12.3 g | 10 rib clips |
-| B3 | Thorax II T7–T13 + ribs 7–13 | 中胸段 T7–T13 + 肋 7–13 | 21 | 18.5 g | 14 rib clips, 7 discs |
-| B4 | Thorax III T14–T20 + ribs 14–20 | 后胸段 T14–T20 + 肋 14–20 | 21 | 24.8 g | 14 rib clips, 7 discs |
-| B5 | Lumbar I L1–L9 | 腰椎前段 L1–L9 | 9 | 33.4 g | 9 discs |
+| A4 | Atlas + head lock saddle | 寰椎 + 头部双滑锁座 | 1 | 1.8 g | J0 saddle, J0 R-clip (the atlas itself prints with B1) |
+| B1 | Neck C2–C7 | 颈椎段 C2–C7 | 6 | 2.5 g | printed as one with the atlas: 5 fusion plugs, 2 atlas links, eyelet on C4, square tongue into T1 |
+| B2 | Thorax I T1–T6 + ribs 1–6 | 前胸段 T1–T6 + 肋 1–6 | 18 | 12.3 g | printed as one: 5 fusion plugs, 10 rib U-clips and 10 head cups |
+| B3 | Thorax II T7–T13 + ribs 7–13 | 中胸段 T7–T13 + 肋 7–13 | 21 | 18.5 g | printed as one: 6 fusion plugs, 14 rib U-clips, 8 head cups |
+| B4 | Thorax III T14–T20 + ribs 14–20 | 后胸段 T14–T20 + 肋 14–20 | 21 | 24.8 g | printed as one: 6 fusion plugs, 14 rib U-clips, eyelet on T20, snap ball into L1 |
+| B5 | Lumbar I L1–L9 | 腰椎前段 L1–L9 | 9 | 33.4 g | 8 print-in-place joints, eyelet on L6, snap ball into L10 |
 | B6 | Sternal set | 胸骨组 | 15 | 6.4 g | sternal drop root (T5), sternum sleeve |
 | B7 | Pectoral sling | 肩带 | 0 | 0.7 g | sling yoke (T3) |
 | B8L, B8R | Scapula | 肩胛骨 | 1 + 1 | 1.0 g each | scapula sleeve |
 | B9L, B9R | Arm: humerus, radius, ulna, manus | 手臂（肱骨–前鳍） | 7 + 7 | 1.9 / 1.8 g | – |
-| C1 | Lumbar II L10–L17 | 腰椎后段 L10–L17 | 8 | 35.4 g | pelvic yoke (L17), 8 discs |
-| C2 | Caudal I Ca1–Ca10 + chevrons | 尾椎前段 + 脉弧 | 20 | 37.9 g | 10 discs |
-| C3 | Caudal II Ca11–Ca21 + chevrons | 尾椎后段 + 脉弧 | 15 | 4.5 g | 8 discs |
+| C1 | Lumbar II L10–L17 | 腰椎后段 L10–L17 | 8 | 35.4 g | 7 print-in-place joints, eyelet on L14, pelvic yoke (L17), snap ball into Ca1 |
+| C2 | Caudal I Ca1–Ca10 + chevrons | 尾椎前段 + 脉弧 | 20 | 37.9 g | 9 print-in-place joints, eyelet on Ca3, snap ball into Ca11 |
+| C3 | Caudal II Ca11–Ca21 + chevrons | 尾椎后段 + 脉弧 | 15 | 4.5 g | printed as one: 10 fusion plugs, eyelet on Ca11 |
 | C4L, C4R | Pelvic limb: innominate + hind-limb elements | 骨盆–后肢 | 5 + 5 | 0.5 g each | innominate sleeve |
 
 Module masses: A 37.7 g, B 104.3 g, C 78.7 g; 221 g of PLA in total. Bones use the paper's calibrated 1.15 g/cm³; solid lock parts use 1.24 g/cm³.
@@ -75,31 +75,37 @@ Every wire and pin has one filed flat (0.6 mm wide; 0.30 mm deep on 1.2 mm wire,
 
 ## Vertebral joints and rib clips
 
-![Type-A rib clip on left rib 4](img/rib_clip_A.png)
+The print set below replaces the paper's steel core, cast discs, NiTi rib springs and rib pins with printed joints. (The girdles, jaw and sternum still hang on the wires, pins and R-clips described above.)
 
-**Discs.** Each of the 49 intervertebral discs from T6|T7 to Ca17|Ca18 is a cast of its joint space: both faces follow the two centrum end faces at 0.10 mm, so the disc holds the vertebrae in the mounted pose and does not run into them. Diameters are the paper's (4.6–12.8 mm), thickness 0.40–4.05 mm, with the bore for the core rod and the dorsal index notch. Checked on a 0.04 mm grid, the closest approach of any disc to its vertebrae is −0.02 mm, one grid cell, so at worst a touch. The arched (B) and side-bent (L) pose sets are cast the same way (113 files in all). Every vertebra C2–Ca18 has a core bore (`CORE_*` in `Drill_List.csv`; negative volumes next to the bone files).
+![Section through L4|L5 as printed and pushed home](img/joint_L4-L5.png)
 
-**Rib clips.** Ribs 2–20 are held by spring clips; rib 1 is glued.
+**Print-in-place joints (L1–L9, L10–L17, Ca1–Ca10; 24 joints).** The vertebra in front carries a tube ending in a hollow ball of radius 3.27–4.22 mm, split into four fingers by two 0.45 mm slots. The vertebra behind holds two rooms on the joint axis: a chamber, ball radius + 0.35 mm, where the ball is printed, and 2.5–2.9 mm further in a seat 0.25 mm smaller than the ball. The segment is printed with every joint pulled apart by that distance, so nothing touches during printing (checked at 0.32 mm). One push along the spine after printing moves each ball past a waist into its seat (at most 0.31 mm interference on the way); the fingers then grip with 0.25 mm interference (1.5 % strain) and the joint holds any pose by friction. Pulled apart, a ball drops back into its chamber but cannot leave it: the mouth is 0.45 mm narrower than the ball. Inside every joint, faces that look down are 45° teardrops or short flat bridges, so nothing inside needs support; the bone left round each cavity is at least 0.92 mm. The articulated segments print lying on their right side: the 45° roofs and the keel relief then sit left and right, and the fingers that grip sit dorsal and ventral, where they resist sagittal bending with their full lever arm (5.5–16.1 N·mm, about 2.3 times the dorsal-up value). Each joint bends ±9–10° in any direction; the bone limits only L1|L2 (lateral +4.5°) and Ca1|Ca2 (flexion +8°).
+
+**Rigid segments and junctions.** The neck and thoracic vertebrae are too small for a friction joint that carries the hanging moments (up to 50 N·mm at T6|T7), so neck, thorax I–III and the tail tip print as rigid pieces: every disc space carries a fusion plug of 0.36 D radius that overlaps both centra, and the atlas is joined to the axis by two short links. Segments meet at square tongues with 0.2 mm crush ribs (C7|T1, T6|T7, T13|T14; 3.1–5.6 mm square) and at removable snap balls through a throat (T20|L1, L9|L10, L17|Ca1, Ca10|Ca11; 2.7–18.4 N·mm).
+
+**Hanging.** Six eyelets on the neural spine tops at C4|C5, T20|L1, L6|L7, L14|L15, Ca3|Ca4 and Ca11|Ca12, found by a beam search over all hanger layouts: with them no joint or junction carries more than 0.36 of its holding capacity, the friction capacity taken at 70 % for PLA stress relaxation.
+
+**Rib clips.** Ribs 2–20 clip straight on; rib 1 is glued.
 
 | Ribs | Clip | Assembly | Holding |
 | --- | --- | --- | --- |
 | 1 L/R | glued to T1 | – | its head sits between C7 and T1; no straight path in reach is free |
-| 2–10 | type A: head cup on the vertebral body + neck seat on the transverse process | one straight slide, 4 mm, 35–87° below horizontal (searched per rib), so the rib's weight seats it | U-spring clicks behind the neck |
-| 11–20 | type B: bridge on the transverse process with a socket for the rib end | slide 3 mm along the bridge, then a 0.6 mm steel pin parallel to the slide, 3.0–8.0 mm long | U-spring + pin against turning |
+| 2–10 | type A: head cup on the vertebral body + U-clip on the transverse process, both printed with the vertebra | one straight slide, 4 mm, 35–87° below horizontal (searched per rib), so the rib's weight seats it | hooks on the clip arms click into notches on the rib neck |
+| 11–20 | type B: U-clip on the transverse process, printed with the vertebra | slide 3 mm along the clip axis; the clip follows the neck section, so the rib cannot turn | same hooks |
 
-The U-springs are 0.3 mm superelastic NiTi with 0.40 mm inward kinks: 0.13–0.61 N per leg at 0.42–1.19 % strain. The type-B pin runs 0.9 mm off the spring plane and clears the spring bow by at least 0.46 mm. The first type-A design dropped the head in with the rib turned 15° up and turned it down onto the seat; that path drove the neck up into the transverse process by as much as 1.5 mm, so it was replaced by the straight slide.
+Each U-clip has two arms either side of the rib neck, rooted in a base past the rib's front face; every arm carries a hook 0.18 mm deep with a 30° entry ramp and a 45° retaining face, sitting behind the rib's widest point, and the rib has a matching notch there. Pushing the rib in spreads the arms; they click back into the notches. Arms 3.5–7.8 mm long and 0.8–1.2 mm thick, at most 1.8 % strain; 0.6–4.0 N to push in and 1.0–6.9 N to pull out, by hand. On 10 ribs one arm lies against bone and only the other flexes (R02R, R03L, R03R, R04L, R04R, R07R, R08R, R15L, R16L, R18L); R09L, R10L, R14R have no free arm and hold by 0.05 mm press pads instead.
 
 **Rib fit.** The scan pose has rib tips 1–6 inside the sternal ribs (up to 1.5 mm), several rib heads and proximal ends inside their own vertebra and rib 1 inside C6/C7. Printed parts cannot overlap. On 22 ribs the contact zone was rebuilt as *rib minus (other bone grown by 0.15 mm)*, over the clip paths, over the sternal set sliding 18 mm off its drop wire and, for rib 1, over block B1 sliding onto the core, then stitched back to the untouched rest of the rib as one closed mesh. 0.1–29.3 mm³ came off per rib (the most from rib tips 1, 4 and 5). Afterwards every rib clears every bone by at least 0.09 mm when seated and along its path; the whole-surface path check at 0.1 mm steps gives at least 0.12 mm. Details per rib are in `data/Locks.json` under `rib_clips` and `rib_fit`.
 
 ## Assembly order
 
-1. Print the J0 clearance coupon (tunnels at 0.15 / 0.20 / 0.25 / 0.30 mm, stubs marked 1–4). The parts are drawn at 0.20 mm.
-2. Bond the yokes and roots: sling yoke under T3, sternal root under T5, pelvic yoke under L17, J0 saddle under the atlas, J0 tongue under the skull, and the TMJ spacer on the right glenoid fossa.
-3. Cut and file the wires and pins (`Hardware_List.csv`). Bond them into the yokes, the glenoids and the skull. Drill the bores and cross-holes listed in `Drill_List.csv`.
-4. Bond the rib clip cups, seats and bridges and glue rib 1 to T1. Thread the trunk and tail modules on their cores with the cast discs, as in the paper. Slide each rib into its clip (type A: along its own straight line until the spring clicks; type B: along the bridge, then push in the pin). Then hang the sternal set on the drop wire and lock it.
-5. Slide each scapula onto its sling wire and lock it, then slide each arm onto its glenoid pin and lock it.
-6. Slide the pelvic limbs on and lock them.
-7. Slide the mandible onto the TMJ pins and lock it. Then slide the head caudally into the J0 tunnel, push the R-clip in from the right until it clicks, and fit module A to J1.
+1. Print the coupons: the J0 clearance coupon (tunnels at 0.15 / 0.20 / 0.25 / 0.30 mm) and the print-in-place joint coupon (grip 0.15 / 0.25 / 0.35 mm, 1–3 grooves). Keep the printer settings whose joint pushes home, clicks and then holds a pose; the spine is drawn at 0.25 mm.
+2. Print the spine segments as they lie in the files (articulated ones on their right side; tree supports on the build plate only), the rib plates and the chevrons. Remove the supports and push each articulated segment together along the spine until every joint has clicked into its seat.
+3. Join the segments: tongues into their pockets (a drop of glue makes them permanent), snap balls into their sockets. Glue rib 1 to T1 and the chevrons under their caudals.
+4. Push each rib into its clip (type A: along its own straight line; type B: along the clip axis) until it clicks. Hang the spine on the six eyelets.
+5. Bond the yokes and roots (sling yoke under T3, sternal root under T5, pelvic yoke under L17, J0 saddle under the atlas, J0 tongue under the skull, TMJ spacer on the right glenoid fossa), cut and bond the wires and pins (`Hardware_List.csv`) and drill the holes in `Drill_List.csv` that are not core bores. Hang the sternal set on its drop wire and lock it.
+6. Slide each scapula onto its sling wire and lock it, then each arm onto its glenoid pin; slide the pelvic limbs on and lock them.
+7. Slide the mandible onto the TMJ pins and lock it. Then slide the head caudally into the J0 tunnel, push the R-clip in from the right until it clicks.
 
 To take the mount apart, reverse the order: arm before scapula, clip before slide, sternal set before ribs.
 
@@ -110,21 +116,25 @@ To take the mount apart, reverse the order: arm before scapula, clip before slid
 * `index.html` — the interactive viewer; `parts/*.bin` — the print-ready parts of each block, which the viewer turns into STL files.
 * `data/` — `SubBlocks.json`, `Locks.json` (parameters, clearance checks, mechanics), `Hardware_List.csv`, `Drill_List.csv`.
 * `print/Cynthiacetus_1-10_Locks_and_Hardware.zip` — every printed lock part in print orientation, the clearance coupon and the lists.
+* `print/README_print.txt` — slicer settings, the joint coupon and the push-home step for the print-in-place spine; `data/print_in_place.json` — every joint, clip and junction with its checks.
+* Release: `Cynthiacetus_1-10_PrintInPlace_Bambu.zip` — the eight spine segments, two rib plates, the chevrons and the joint coupon, laid out for a 256 × 256 mm bed.
 * `paper/` — the five-page paper and its LaTeX source.
 * Release [cynthiacetus-1-10-v1](https://github.com/Eliguli712/Antiterrastrae/releases): the full print sets. `Cynthiacetus_1-10_SubBlocks_3MF.zip` holds the 20 block plates and the module assemblies; `Cynthiacetus_1-10_SubBlocks_STL.zip` holds one STL per part. The release also carries the opal head in OBJ / STL / 3MF and the three transport modules, with SHA-256 checksums.
 
 ## 中文摘要
 
-三大段继续拆成 20 个打印分块，每块都能放进一张 220 × 220 mm 的打印盘。头骨、下颌、舌骨、寰椎、左右肩胛骨、左右手臂、肩带、胸骨组和左右骨盆后肢都可以单独取下。所有可拆接口都用“双滑锁”：滑动 I 承重，滑动 II 用 R 形卡扣横向锁住，卡扣只负责不让滑动 II 退出。
+三大段继续拆成 20 个打印分块；脊柱各段都能在 256 × 256 mm 的 Bambu 打印盘上一次打完。头骨、下颌、舌骨、寰椎、左右肩胛骨、左右手臂、肩带、胸骨组和左右骨盆后肢都可以单独取下。头部和肢带的可拆接口都用“双滑锁”：滑动 I 承重，滑动 II 用 R 形卡扣横向锁住，卡扣只负责不让滑动 II 退出。
 
 * **头骨后方支撑（J0）**：舌板粘在基枕骨下方，滑进寰椎鞍座里 13 mm 长的隧道。打印的 R 形卡扣从右侧插入，外腿应变 0.74%（频繁插拔上限 1.4%），推入力 0.6–0.9 N。
 * **肩带**：鲸类没有锁骨，这里用粘在 T3 腹面的轭件和两根 1.2 mm 弹簧钢丝代替，钢丝从肋间穿出，接到左右肩胛骨的套筒上。
 * **胸骨组**：改挂在 T5 下的吊线上，不再压在肋尖上。
 * **其他接口**：手臂、下颌和骨盆后肢都用销或钢丝，加 0.5 mm 镍钛 R 形卡扣。
-* **椎间盘**：49 个椎间关节的盘按两侧椎体端面翻模，离骨 0.10 mm，不再插进椎骨；B/L 两套姿态盘同样翻模。
-* **肋夹**：肋 1 粘在 T1；肋 2–10 用 A 型夹（肋头杯 + 肋颈座），沿各自的直线向下滑入 4 mm；肋 11–20 用 B 型夹（桥座 + 0.6 mm 止转销）。0.3 mm 镍钛 U 形弹簧每腿 0.13–0.61 N。
+* **一体打印可动脊柱**：腰椎和尾椎的 24 个关节一体打印。球在后一节椎体的打印腔里打印（四周 0.35 mm 间隙），打印时每个关节拉开 2.5–2.9 mm。打印后沿脊柱推一下，球进入前方小 0.25 mm 的座，四瓣弹指抱紧，可摆姿势并保持（矢状面 5.5–16.1 N·mm，每关节 ±9°）。这几段侧放打印，抱紧的弹指正好在背腹两侧。
+* **刚性段与段间连接**：颈、胸、尾尖整体打印（融合盘）；段间用方形插榫（C7|T1、T6|T7、T13|T14）或可拆卡扣球（T20|L1、L9|L10、L17|Ca1、Ca10|Ca11）。不再用钢芯和椎间盘。
+* **吊挂**：6 个吊环（C4|C5、T20|L1、L6|L7、L14|L15、Ca3|Ca4、Ca11|Ca12），每个关节和接口的弯矩不超过承载力的 0.36（承载力按 PLA 松弛打七折）。
+* **肋夹**：肋 1 粘在 T1；肋 2–20 直接卡进和椎骨一起打印的 U 形夹，两臂倒钩（0.18 mm 深，30° 入口、45° 保持面）卡进肋颈上的缺口；推入 0.6–4.0 N，拔出 1.0–6.9 N，不用工具。不再用镍钛弹簧和止转销。
 * **接触修整**：扫描摆位里肋尖插进胸肋、部分肋头插进椎骨。22 根肋的接触区按“对方骨外扩 0.15 mm”重建并与原网格缝合，修整后所有肋在就位和装配路径上离其他骨至少 0.09 mm。
-* **网页**：选中分块可下载直接打印的 STL（单件或整块 zip），也可按住拖开，点“撤销”逐步复位。
+* **网页**：选中分块可下载 Bambu 直接打印的 STL（单件或整块 zip），也可按住拖开，点“撤销”逐步复位。
 
 ## Sources
 
@@ -133,4 +143,4 @@ To take the mount apart, reverse the order: arm before scapula, clip before slid
 3. *Clavicula.* Lexikon der Biologie, Spektrum Akademischer Verlag (1999): the clavicle is absent in carnivores, ungulates, whales and sirenians.
 4. G. Bianucci, O. Lambert, M. Urbina et al. 3D models related to the publication: A heavyweight early whale pushes the boundaries of vertebrate morphology. *MorphoMuseuM* e187 (2023), M3#1130, doi:10.18563/m3.sf.1130.
 
-**Credit and licence.** Specimen MNHN.F.PRU10, Muséum national d'Histoire naturelle, Paris. 3D source MorphoMuseuM M3#1130, licensed CC BY-NC 4.0: these derived files are for non-commercial use only, with this credit. Mount, blocks and locks: Eliguli Han / Vrontiki Synaisthesma.
+**Credit and licence.** Specimen MNHN.F.PRU10, Muséum national d'Histoire naturelle, Paris. 3D source MorphoMuseuM M3#1130, licensed CC BY-NC 4.0: these derived files are for non-commercial use only, with this credit. Mount, blocks, locks and the print-in-place spine: Eliguli Han / Vrontiki Synaisthesma.
