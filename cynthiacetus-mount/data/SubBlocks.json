@@ -249,25 +249,57 @@
    "Rib 1 L",
    "Rib 1 R"
   ],
-  "lock_parts": [],
-  "hardware": [],
+  "lock_parts": [
+   "RC_R02L_HeadCup",
+   "RC_R02L_Seat",
+   "RC_R02R_HeadCup",
+   "RC_R02R_Seat",
+   "RC_R03L_HeadCup",
+   "RC_R03L_Seat",
+   "RC_R03R_HeadCup",
+   "RC_R03R_Seat",
+   "RC_R04L_HeadCup",
+   "RC_R04L_Seat",
+   "RC_R04R_HeadCup",
+   "RC_R04R_Seat",
+   "RC_R05L_HeadCup",
+   "RC_R05L_Seat",
+   "RC_R05R_HeadCup",
+   "RC_R05R_Seat",
+   "RC_R06L_HeadCup",
+   "RC_R06L_Seat",
+   "RC_R06R_HeadCup",
+   "RC_R06R_Seat"
+  ],
+  "hardware": [
+   "SPR_R02L",
+   "SPR_R02R",
+   "SPR_R03L",
+   "SPR_R03R",
+   "SPR_R04L",
+   "SPR_R04R",
+   "SPR_R05L",
+   "SPR_R05R",
+   "SPR_R06L",
+   "SPR_R06R"
+  ],
   "note": "rigid block; H1 hanger at T6|T7",
   "n_bones": 18,
-  "mass_g": 11.8,
+  "mass_g": 12.31,
   "extent_mm": [
    87.8,
-   59.8,
-   87.1
+   59.3,
+   86.9
   ],
   "bbox_mount": [
    [
     -44.54,
-    -26.31,
-    -45.08
+    -25.8,
+    -44.94
    ],
    [
     43.29,
-    33.53,
+    33.49,
     41.99
    ]
   ],
@@ -324,11 +356,62 @@
    "Rib 7 R",
    "Rib 7 L"
   ],
-  "lock_parts": [],
-  "hardware": [],
+  "lock_parts": [
+   "DISC_T10-T11_N",
+   "DISC_T11-T12_N",
+   "DISC_T12-T13_N",
+   "DISC_T6-T7_N",
+   "DISC_T7-T8_N",
+   "DISC_T8-T9_N",
+   "DISC_T9-T10_N",
+   "RC_R07L_HeadCup",
+   "RC_R07L_Seat",
+   "RC_R07R_HeadCup",
+   "RC_R07R_Seat",
+   "RC_R08L_HeadCup",
+   "RC_R08L_Seat",
+   "RC_R08R_HeadCup",
+   "RC_R08R_Seat",
+   "RC_R09L_HeadCup",
+   "RC_R09L_Seat",
+   "RC_R09R_HeadCup",
+   "RC_R09R_Seat",
+   "RC_R10L_HeadCup",
+   "RC_R10L_Seat",
+   "RC_R10R_HeadCup",
+   "RC_R10R_Seat",
+   "RC_R11L_Bridge",
+   "RC_R11R_Bridge",
+   "RC_R12L_Bridge",
+   "RC_R12R_Bridge",
+   "RC_R13L_Bridge",
+   "RC_R13R_Bridge"
+  ],
+  "hardware": [
+   "SPR_R07L",
+   "SPR_R07R",
+   "SPR_R08L",
+   "SPR_R08R",
+   "SPR_R09L",
+   "SPR_R09R",
+   "SPR_R10L",
+   "SPR_R10R",
+   "SPR_R11L",
+   "SPR_R11R",
+   "SPR_R12L",
+   "SPR_R12R",
+   "SPR_R13L",
+   "SPR_R13R",
+   "PIN_R11L",
+   "PIN_R11R",
+   "PIN_R12L",
+   "PIN_R12R",
+   "PIN_R13L",
+   "PIN_R13R"
+  ],
   "note": "costal discs, rib clips",
   "n_bones": 21,
-  "mass_g": 17.26,
+  "mass_g": 18.46,
   "extent_mm": [
    99.9,
    79.8,
@@ -399,11 +482,62 @@
    "Rib 14 R",
    "Rib 14 L"
   ],
-  "lock_parts": [],
-  "hardware": [],
+  "lock_parts": [
+   "DISC_T13-T14_N",
+   "DISC_T14-T15_N",
+   "DISC_T15-T16_N",
+   "DISC_T16-T17_N",
+   "DISC_T17-T18_N",
+   "DISC_T18-T19_N",
+   "DISC_T19-T20_N",
+   "RC_R14L_Bridge",
+   "RC_R14R_Bridge",
+   "RC_R15L_Bridge",
+   "RC_R15R_Bridge",
+   "RC_R16L_Bridge",
+   "RC_R16R_Bridge",
+   "RC_R17L_Bridge",
+   "RC_R17R_Bridge",
+   "RC_R18L_Bridge",
+   "RC_R18R_Bridge",
+   "RC_R19L_Bridge",
+   "RC_R19R_Bridge",
+   "RC_R20L_Bridge",
+   "RC_R20R_Bridge"
+  ],
+  "hardware": [
+   "SPR_R14L",
+   "SPR_R14R",
+   "SPR_R15L",
+   "SPR_R15R",
+   "SPR_R16L",
+   "SPR_R16R",
+   "SPR_R17L",
+   "SPR_R17R",
+   "SPR_R18L",
+   "SPR_R18R",
+   "SPR_R19L",
+   "SPR_R19R",
+   "SPR_R20L",
+   "SPR_R20R",
+   "PIN_R14L",
+   "PIN_R14R",
+   "PIN_R15L",
+   "PIN_R15R",
+   "PIN_R16L",
+   "PIN_R16R",
+   "PIN_R17L",
+   "PIN_R17R",
+   "PIN_R18L",
+   "PIN_R18R",
+   "PIN_R19L",
+   "PIN_R19R",
+   "PIN_R20L",
+   "PIN_R20R"
+  ],
   "note": "fall-arrest collar at T20|L1",
   "n_bones": 21,
-  "mass_g": 23.07,
+  "mass_g": 24.82,
   "extent_mm": [
    94.6,
    99.3,
@@ -450,11 +584,21 @@
    "L8",
    "L9"
   ],
-  "lock_parts": [],
+  "lock_parts": [
+   "DISC_L1-L2_N",
+   "DISC_L2-L3_N",
+   "DISC_L3-L4_N",
+   "DISC_L4-L5_N",
+   "DISC_L5-L6_N",
+   "DISC_L6-L7_N",
+   "DISC_L7-L8_N",
+   "DISC_L8-L9_N",
+   "DISC_T20-L1_N"
+  ],
   "hardware": [],
   "note": "living-arch region; J2 sleeve at L9",
   "n_bones": 9,
-  "mass_g": 31.04,
+  "mass_g": 33.4,
   "extent_mm": [
    37.8,
    142.2,
@@ -533,12 +677,12 @@
    [
     -38.16,
     -25.03,
-    -71.55
+    -71.56
    ],
    [
     36.9,
     44.46,
-    12.0
+    12.01
    ]
   ],
   "plates": 1
@@ -783,7 +927,15 @@
    "L17"
   ],
   "lock_parts": [
-   "C1_PelvicSling_Yoke_L17"
+   "C1_PelvicSling_Yoke_L17",
+   "DISC_L10-L11_N",
+   "DISC_L11-L12_N",
+   "DISC_L12-L13_N",
+   "DISC_L13-L14_N",
+   "DISC_L14-L15_N",
+   "DISC_L15-L16_N",
+   "DISC_L16-L17_N",
+   "DISC_L9-L10_N"
   ],
   "hardware": [
    "W_PV_L",
@@ -791,7 +943,7 @@
   ],
   "note": "J2 hinge at L9|L10; pelvic yoke bonded under L17",
   "n_bones": 8,
-  "mass_g": 32.75,
+  "mass_g": 35.35,
   "extent_mm": [
    38.1,
    137.0,
@@ -860,11 +1012,22 @@
    "Tail Element",
    "Tail Element"
   ],
-  "lock_parts": [],
+  "lock_parts": [
+   "DISC_Ca1-Ca2_N",
+   "DISC_Ca2-Ca3_N",
+   "DISC_Ca3-Ca4_N",
+   "DISC_Ca4-Ca5_N",
+   "DISC_Ca5-Ca6_N",
+   "DISC_Ca6-Ca7_N",
+   "DISC_Ca7-Ca8_N",
+   "DISC_Ca8-Ca9_N",
+   "DISC_Ca9-Ca10_N",
+   "DISC_L17-Ca1_N"
+  ],
   "hardware": [],
   "note": "H3 hanger at Ca4|Ca5",
   "n_bones": 20,
-  "mass_g": 35.13,
+  "mass_g": 37.89,
   "extent_mm": [
    34.8,
    170.8,
@@ -923,20 +1086,29 @@
    "Tail Element",
    "Tail Element"
   ],
-  "lock_parts": [],
+  "lock_parts": [
+   "DISC_Ca10-Ca11_N",
+   "DISC_Ca11-Ca12_N",
+   "DISC_Ca12-Ca13_N",
+   "DISC_Ca13-Ca14_N",
+   "DISC_Ca14-Ca15_N",
+   "DISC_Ca15-Ca16_N",
+   "DISC_Ca16-Ca17_N",
+   "DISC_Ca17-Ca18_N"
+  ],
   "hardware": [],
   "note": "1.0 mm core from Ca18; Ca19–Ca21 glued",
   "n_bones": 15,
-  "mass_g": 4.15,
+  "mass_g": 4.55,
   "extent_mm": [
    12.6,
-   80.0,
+   81.8,
    16.8
   ],
   "bbox_mount": [
    [
     -6.24,
-    638.5,
+    636.73,
     -1.49
    ],
    [

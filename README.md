@@ -24,7 +24,7 @@ The prototype combines three-dimensional surface and volumetric geometry, acoust
 
 ## Cynthiacetus 1:10 mount
 
-The [interactive mount viewer](https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/) shows the 1:10 *Cynthiacetus peruvianus* mount split into 20 print blocks, with the double-slide locks that hold the head, scapulae, arms, sternum, mandible and pelvic limbs. The [design note](cynthiacetus-mount/README.md) lists every block, lock and piece of hardware. The five-page paper and its LaTeX source are in `cynthiacetus-mount/paper/`. The full print sets are in the [cynthiacetus-1-10-v1 release](https://github.com/Eliguli712/Antiterrastrae/releases).
+The [interactive mount viewer](https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/) shows the 1:10 *Cynthiacetus peruvianus* mount split into 20 print blocks, with the double-slide locks that hold the head, scapulae, arms, sternum, mandible and pelvic limbs, the intervertebral discs cast from the centrum faces, and the type-A and type-B rib clips. Select a block to download its print-ready STL files or drag it out of the mount; Undo puts it back. The [design note](cynthiacetus-mount/README.md) lists every block, lock, disc, clip and piece of hardware. The five-page paper and its LaTeX source are in `cynthiacetus-mount/paper/`. The full print sets are in the [cynthiacetus-1-10-v1 release](https://github.com/Eliguli712/Antiterrastrae/releases).
 
 ## Research CV and visual portfolio
 

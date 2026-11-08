@@ -18,3 +18,68 @@ RC_G_R,R-clip for G_R,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~12,,,,
 RC_TMJ_L,R-clip for TMJ_L,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~12,,,,
 RC_TMJ_R,R-clip for TMJ_R,"0.5 mm NiTi (superelastic) wire, bent R-clip",0.5,~12,,,,
 J0_RClip,"head lock latch (printed, see PrintReady/J0_RClip.stl)","PLA, printed flat",,,,,,
+GLUE_R01L,rib 1 L glued to T1 at the head and tubercle facets (no clip),"CA glue, gel",,,,,,
+GLUE_R01R,rib 1 R glued to T1 at the head and tubercle facets (no clip),"CA glue, gel",,,,,,
+SPR_R02L,"rib clip type A, rib 2 L: U-spring, legs 5.8 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,13.5,,,,
+SPR_R02R,"rib clip type A, rib 2 R: U-spring, legs 6.5 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,15.1,,,,
+SPR_R03L,"rib clip type A, rib 3 L: U-spring, legs 5.7 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,13.5,,,,
+SPR_R03R,"rib clip type A, rib 3 R: U-spring, legs 6.2 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,14.5,,,,
+SPR_R04L,"rib clip type A, rib 4 L: U-spring, legs 5.8 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,13.6,,,,
+SPR_R04R,"rib clip type A, rib 4 R: U-spring, legs 5.2 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,12.4,,,,
+SPR_R05L,"rib clip type A, rib 5 L: U-spring, legs 5.0 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,12.0,,,,
+SPR_R05R,"rib clip type A, rib 5 R: U-spring, legs 5.3 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,12.6,,,,
+SPR_R06L,"rib clip type A, rib 6 L: U-spring, legs 5.0 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,12.0,,,,
+SPR_R06R,"rib clip type A, rib 6 R: U-spring, legs 5.1 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,12.1,,,,
+SPR_R07L,"rib clip type A, rib 7 L: U-spring, legs 4.8 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,11.5,,,,
+SPR_R07R,"rib clip type A, rib 7 R: U-spring, legs 6.6 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,15.1,,,,
+SPR_R08L,"rib clip type A, rib 8 L: U-spring, legs 5.1 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,12.2,,,,
+SPR_R08R,"rib clip type A, rib 8 R: U-spring, legs 5.6 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,13.2,,,,
+SPR_R09L,"rib clip type A, rib 9 L: U-spring, legs 5.5 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,13.1,,,,
+SPR_R09R,"rib clip type A, rib 9 R: U-spring, legs 5.9 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,13.8,,,,
+SPR_R10L,"rib clip type A, rib 10 L: U-spring, legs 6.6 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,15.1,,,,
+SPR_R10R,"rib clip type A, rib 10 R: U-spring, legs 5.0 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,12.0,,,,
+SPR_R11L,"rib clip type B, rib 11 L: U-spring, legs 4.2 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,10.4,,,,
+SPR_R11R,"rib clip type B, rib 11 R: U-spring, legs 4.3 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,10.7,,,,
+SPR_R12L,"rib clip type B, rib 12 L: U-spring, legs 4.4 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,10.8,,,,
+SPR_R12R,"rib clip type B, rib 12 R: U-spring, legs 4.5 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,11.0,,,,
+SPR_R13L,"rib clip type B, rib 13 L: U-spring, legs 4.5 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,11.1,,,,
+SPR_R13R,"rib clip type B, rib 13 R: U-spring, legs 4.4 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,10.8,,,,
+SPR_R14L,"rib clip type B, rib 14 L: U-spring, legs 3.9 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,9.8,,,,
+SPR_R14R,"rib clip type B, rib 14 R: U-spring, legs 4.4 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,10.8,,,,
+SPR_R15L,"rib clip type B, rib 15 L: U-spring, legs 4.5 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,11.1,,,,
+SPR_R15R,"rib clip type B, rib 15 R: U-spring, legs 4.4 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,10.9,,,,
+SPR_R16L,"rib clip type B, rib 16 L: U-spring, legs 4.6 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,11.3,,,,
+SPR_R16R,"rib clip type B, rib 16 R: U-spring, legs 5.2 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,12.3,,,,
+SPR_R17L,"rib clip type B, rib 17 L: U-spring, legs 5.8 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,13.6,,,,
+SPR_R17R,"rib clip type B, rib 17 R: U-spring, legs 6.3 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,14.6,,,,
+SPR_R18L,"rib clip type B, rib 18 L: U-spring, legs 5.9 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,13.8,,,,
+SPR_R18R,"rib clip type B, rib 18 R: U-spring, legs 6.6 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,15.1,,,,
+SPR_R19L,"rib clip type B, rib 19 L: U-spring, legs 5.3 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,12.7,,,,
+SPR_R19R,"rib clip type B, rib 19 R: U-spring, legs 5.7 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,13.4,,,,
+SPR_R20L,"rib clip type B, rib 20 L: U-spring, legs 6.3 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,14.6,,,,
+SPR_R20R,"rib clip type B, rib 20 R: U-spring, legs 6.1 mm, 0.40 mm inward kinks at the tips",0.3 mm NiTi (superelastic) wire,0.3,14.2,,,,
+PIN_R11L,"rib clip type B anti-rotation pin, rib 11L",0.6 mm steel pin (1.4310),0.6,6.2,,,"[11.29, 73.44, 21.12]","[5.3, 72.33, 20.21]"
+PIN_R11R,"rib clip type B anti-rotation pin, rib 11R",0.6 mm steel pin (1.4310),0.6,5.0,,,"[-11.15, 73.98, 22.72]","[-6.87, 71.83, 24.18]"
+PIN_R12L,"rib clip type B anti-rotation pin, rib 12L",0.6 mm steel pin (1.4310),0.6,3.3,,,"[9.0, 85.24, 20.85]","[6.65, 84.07, 22.9]"
+PIN_R12R,"rib clip type B anti-rotation pin, rib 12R",0.6 mm steel pin (1.4310),0.6,5.9,,,"[-12.34, 85.6, 20.68]","[-6.83, 84.25, 22.32]"
+PIN_R13L,"rib clip type B anti-rotation pin, rib 13L",0.6 mm steel pin (1.4310),0.6,5.5,,,"[11.18, 95.94, 18.59]","[6.29, 97.96, 17.28]"
+PIN_R13R,"rib clip type B anti-rotation pin, rib 13R",0.6 mm steel pin (1.4310),0.6,4.4,,,"[-11.13, 96.9, 19.23]","[-7.03, 97.49, 20.82]"
+PIN_R14L,"rib clip type B anti-rotation pin, rib 14L",0.6 mm steel pin (1.4310),0.6,4.9,,,"[12.53, 111.07, 17.77]","[8.17, 111.8, 19.87]"
+PIN_R14R,"rib clip type B anti-rotation pin, rib 14R",0.6 mm steel pin (1.4310),0.6,4.3,,,"[-11.9, 110.95, 18.89]","[-8.54, 111.61, 21.44]"
+PIN_R15L,"rib clip type B anti-rotation pin, rib 15L",0.6 mm steel pin (1.4310),0.6,3.5,,,"[11.44, 124.4, 14.19]","[8.11, 125.02, 14.83]"
+PIN_R15R,"rib clip type B anti-rotation pin, rib 15R",0.6 mm steel pin (1.4310),0.6,3.9,,,"[-12.33, 124.67, 14.87]","[-8.58, 123.88, 15.66]"
+PIN_R16L,"rib clip type B anti-rotation pin, rib 16L",0.6 mm steel pin (1.4310),0.6,3.0,,,"[12.38, 138.53, 10.14]","[9.77, 139.87, 10.93]"
+PIN_R16R,"rib clip type B anti-rotation pin, rib 16R",0.6 mm steel pin (1.4310),0.6,4.3,,,"[-12.75, 138.14, 10.87]","[-8.55, 138.99, 11.3]"
+PIN_R17L,"rib clip type B anti-rotation pin, rib 17L",0.6 mm steel pin (1.4310),0.6,6.7,,,"[15.1, 154.73, 6.92]","[9.8, 152.8, 10.58]"
+PIN_R17R,"rib clip type B anti-rotation pin, rib 17R",0.6 mm steel pin (1.4310),0.6,5.6,,,"[-14.75, 152.89, 8.89]","[-9.26, 152.78, 9.86]"
+PIN_R18L,"rib clip type B anti-rotation pin, rib 18L",0.6 mm steel pin (1.4310),0.6,4.8,,,"[13.3, 166.44, 5.62]","[9.32, 164.59, 7.66]"
+PIN_R18R,"rib clip type B anti-rotation pin, rib 18R",0.6 mm steel pin (1.4310),0.6,5.3,,,"[-17.32, 167.72, 8.72]","[-12.07, 168.19, 8.48]"
+PIN_R19L,"rib clip type B anti-rotation pin, rib 19L",0.6 mm steel pin (1.4310),0.6,7.0,,,"[16.57, 181.71, 2.58]","[10.32, 182.07, 5.81]"
+PIN_R19R,"rib clip type B anti-rotation pin, rib 19R",0.6 mm steel pin (1.4310),0.6,7.0,,,"[-18.87, 180.4, 3.94]","[-12.9, 183.01, 6.38]"
+PIN_R20L,"rib clip type B anti-rotation pin, rib 20L",0.6 mm steel pin (1.4310),0.6,8.0,,,"[16.56, 195.93, -0.53]","[10.2, 195.96, 4.32]"
+PIN_R20R,"rib clip type B anti-rotation pin, rib 20R",0.6 mm steel pin (1.4310),0.6,5.0,,,"[-18.13, 194.45, 3.87]","[-13.58, 195.69, 5.63]"
+CORE_B,"module B core C2 to L9 (+8 mm J1 spigot), cold-bent on the printed jig",2.0 mm spring-tempered stainless 1.4310,2.0,400.0,,,,
+CORE_C1,module C core L10 to Ca10 (+10 mm J2 spigot),2.0 mm superelastic NiTi,2.0,296.0,,,,
+CORE_C2,"module C tail core Ca10 to Ca18, through the brass reducer",1.0 mm superelastic NiTi,1.0,78.0,,,,
+TENDON_B,two tendons in the neural canal C2 to L9,0.5 mm NiTi,0.5,406.0,,x2,,
+TENDON_C,two tendons in the neural canal L10 to Ca3,0.5 mm NiTi,0.5,189.0,,x2,,

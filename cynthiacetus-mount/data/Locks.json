@@ -273,5 +273,5175 @@
   "inside_moving": 1.0,
   "fixed": "A1 skull",
   "moving": "A2 mandible"
+ },
+ "rib_clips": {
+  "R01L": {
+   "type": "bonded",
+   "rib": "B075",
+   "rib_no": 1,
+   "side": "L",
+   "mass_g": 0.411,
+   "host": "T1",
+   "head_centre": [
+    7.502,
+    -24.275,
+    4.63
+   ],
+   "head_radius": 0.87,
+   "neck_point": [
+    9.419,
+    -23.555,
+    9.398
+   ],
+   "note": "glued to T1 at the head and tubercle facets (filed to 0.15 mm from C6/C7 and T1); no clip"
+  },
+  "R01R": {
+   "type": "bonded",
+   "rib": "B076",
+   "rib_no": 1,
+   "side": "R",
+   "mass_g": 0.371,
+   "host": "T1",
+   "head_centre": [
+    -8.27,
+    -23.863,
+    4.5
+   ],
+   "head_radius": 1.01,
+   "neck_point": [
+    -9.631,
+    -22.772,
+    9.013
+   ],
+   "note": "glued to T1 at the head and tubercle facets (filed to 0.15 mm from C6/C7 and T1); no clip"
+  },
+  "R02L": {
+   "type": "A",
+   "rib": "B074",
+   "rib_no": 2,
+   "side": "L",
+   "mass_g": 0.41,
+   "head_centre": [
+    7.143,
+    -16.95,
+    8.259
+   ],
+   "head_radius": 1.43,
+   "head_hosts": [
+    "T1",
+    "T2"
+   ],
+   "seat_host": [
+    "T2"
+   ],
+   "slide_dir": [
+    -0.6621,
+    -0.2119,
+    -0.7189
+   ],
+   "slide_below_horizontal_deg": 46.0,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    9.088,
+    -18.491,
+    8.767
+   ],
+   "neck_travel": [
+    -0.6621,
+    -0.2119,
+    -0.7189
+   ],
+   "head_to_neck_mm": 2.53,
+   "gravity_moment_Nmm": 0.067,
+   "spring": {
+    "leg_length": 5.7653,
+    "deflection": 0.4,
+    "force_per_leg": 0.1867,
+    "strain": 0.0054,
+    "kink_level": -1.9296,
+    "section_half_width": 1.3544,
+    "section_depth": 3.7653
+   },
+   "cup_volume_mm3": 17.56,
+   "seat_volume_mm3": 44.33,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R02R": {
+   "type": "A",
+   "rib": "B073",
+   "rib_no": 2,
+   "side": "R",
+   "mass_g": 0.408,
+   "head_centre": [
+    -6.912,
+    -16.517,
+    6.983
+   ],
+   "head_radius": 1.32,
+   "head_hosts": [
+    "T1",
+    "T2"
+   ],
+   "seat_host": [
+    "T2"
+   ],
+   "slide_dir": [
+    0.3734,
+    0.0626,
+    -0.9256
+   ],
+   "slide_below_horizontal_deg": 67.8,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    -8.921,
+    -17.423,
+    11.259
+   ],
+   "neck_travel": [
+    0.3734,
+    0.0626,
+    -0.9256
+   ],
+   "head_to_neck_mm": 4.81,
+   "gravity_moment_Nmm": 0.071,
+   "spring": {
+    "leg_length": 6.5364,
+    "deflection": 0.4,
+    "force_per_leg": 0.1281,
+    "strain": 0.0042,
+    "kink_level": -2.4239,
+    "section_half_width": 1.4602,
+    "section_depth": 4.5364
+   },
+   "cup_volume_mm3": 21.29,
+   "seat_volume_mm3": 30.44,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R03L": {
+   "type": "A",
+   "rib": "B071",
+   "rib_no": 3,
+   "side": "L",
+   "mass_g": 0.641,
+   "head_centre": [
+    6.246,
+    -7.784,
+    10.355
+   ],
+   "head_radius": 1.43,
+   "head_hosts": [
+    "T2",
+    "T3"
+   ],
+   "seat_host": [
+    "T3"
+   ],
+   "slide_dir": [
+    -0.4567,
+    -0.0573,
+    -0.8878
+   ],
+   "slide_below_horizontal_deg": 62.6,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    7.718,
+    -8.032,
+    12.75
+   ],
+   "neck_travel": [
+    -0.4567,
+    -0.0573,
+    -0.8878
+   ],
+   "head_to_neck_mm": 2.82,
+   "gravity_moment_Nmm": 0.137,
+   "spring": {
+    "leg_length": 5.7367,
+    "deflection": 0.4,
+    "force_per_leg": 0.1895,
+    "strain": 0.0055,
+    "kink_level": -1.7753,
+    "section_half_width": 0.6365,
+    "section_depth": 3.7367
+   },
+   "cup_volume_mm3": 21.6,
+   "seat_volume_mm3": 21.73,
+   "assembly_collisions": 1,
+   "hit": {
+    "T2": 1
+   }
+  },
+  "R03R": {
+   "type": "A",
+   "rib": "B072",
+   "rib_no": 3,
+   "side": "R",
+   "mass_g": 0.674,
+   "head_centre": [
+    -7.528,
+    -7.99,
+    10.463
+   ],
+   "head_radius": 1.66,
+   "head_hosts": [
+    "T3",
+    "T2"
+   ],
+   "seat_host": [
+    "T3"
+   ],
+   "slide_dir": [
+    0.3262,
+    -0.0607,
+    -0.9433
+   ],
+   "slide_below_horizontal_deg": 70.6,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    -8.368,
+    -8.909,
+    15.085
+   ],
+   "neck_travel": [
+    0.3262,
+    -0.0607,
+    -0.9433
+   ],
+   "head_to_neck_mm": 4.79,
+   "gravity_moment_Nmm": 0.149,
+   "spring": {
+    "leg_length": 6.2492,
+    "deflection": 0.4,
+    "force_per_leg": 0.1466,
+    "strain": 0.0046,
+    "kink_level": -2.3253,
+    "section_half_width": 0.8443,
+    "section_depth": 4.2492
+   },
+   "cup_volume_mm3": 32.93,
+   "seat_volume_mm3": 26.18,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R04L": {
+   "type": "A",
+   "rib": "B070",
+   "rib_no": 4,
+   "side": "L",
+   "mass_g": 0.609,
+   "head_centre": [
+    5.772,
+    0.804,
+    13.729
+   ],
+   "head_radius": 1.29,
+   "head_hosts": [
+    "T3",
+    "T4"
+   ],
+   "seat_host": [
+    "T4"
+   ],
+   "slide_dir": [
+    -0.5742,
+    -0.3334,
+    -0.7478
+   ],
+   "slide_below_horizontal_deg": 48.4,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    7.531,
+    -0.524,
+    14.495
+   ],
+   "neck_travel": [
+    -0.5742,
+    -0.3334,
+    -0.7478
+   ],
+   "head_to_neck_mm": 2.33,
+   "gravity_moment_Nmm": 0.146,
+   "spring": {
+    "leg_length": 5.8053,
+    "deflection": 0.4,
+    "force_per_leg": 0.1829,
+    "strain": 0.0053,
+    "kink_level": -2.227,
+    "section_half_width": 1.5736,
+    "section_depth": 3.8053
+   },
+   "cup_volume_mm3": 21.24,
+   "seat_volume_mm3": 43.86,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R04R": {
+   "type": "A",
+   "rib": "B069",
+   "rib_no": 4,
+   "side": "R",
+   "mass_g": 0.575,
+   "head_centre": [
+    -7.468,
+    2.357,
+    13.096
+   ],
+   "head_radius": 1.11,
+   "head_hosts": [
+    "T4"
+   ],
+   "seat_host": [
+    "T4"
+   ],
+   "slide_dir": [
+    0.4421,
+    -0.0222,
+    -0.8967
+   ],
+   "slide_below_horizontal_deg": 63.7,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    -9.592,
+    1.334,
+    18.727
+   ],
+   "neck_travel": [
+    0.4421,
+    -0.0222,
+    -0.8967
+   ],
+   "head_to_neck_mm": 6.1,
+   "gravity_moment_Nmm": 0.143,
+   "spring": {
+    "leg_length": 5.2213,
+    "deflection": 0.4,
+    "force_per_leg": 0.2514,
+    "strain": 0.0066,
+    "kink_level": -0.8802,
+    "section_half_width": 0.8022,
+    "section_depth": 3.2213
+   },
+   "cup_volume_mm3": 24.82,
+   "seat_volume_mm3": 37.04,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R05L": {
+   "type": "A",
+   "rib": "B067",
+   "rib_no": 5,
+   "side": "L",
+   "mass_g": 0.683,
+   "head_centre": [
+    6.491,
+    10.647,
+    14.343
+   ],
+   "head_radius": 1.24,
+   "head_hosts": [
+    "T5",
+    "T4"
+   ],
+   "seat_host": [
+    "T5"
+   ],
+   "slide_dir": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "slide_below_horizontal_deg": 87.3,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    8.674,
+    9.654,
+    19.783
+   ],
+   "neck_travel": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "head_to_neck_mm": 5.94,
+   "gravity_moment_Nmm": 0.176,
+   "spring": {
+    "leg_length": 4.9944,
+    "deflection": 0.4,
+    "force_per_leg": 0.2872,
+    "strain": 0.0072,
+    "kink_level": -0.9618,
+    "section_half_width": 0.6791,
+    "section_depth": 2.9944
+   },
+   "cup_volume_mm3": 21.63,
+   "seat_volume_mm3": 35.45,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R05R": {
+   "type": "A",
+   "rib": "B068",
+   "rib_no": 5,
+   "side": "R",
+   "mass_g": 0.705,
+   "head_centre": [
+    -6.535,
+    9.82,
+    14.901
+   ],
+   "head_radius": 1.19,
+   "head_hosts": [
+    "T5",
+    "T4"
+   ],
+   "seat_host": [
+    "T5"
+   ],
+   "slide_dir": [
+    0.134,
+    -0.0441,
+    -0.99
+   ],
+   "slide_below_horizontal_deg": 81.9,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    -8.468,
+    9.305,
+    20.279
+   ],
+   "neck_travel": [
+    0.134,
+    -0.0441,
+    -0.99
+   ],
+   "head_to_neck_mm": 5.74,
+   "gravity_moment_Nmm": 0.189,
+   "spring": {
+    "leg_length": 5.2969,
+    "deflection": 0.4,
+    "force_per_leg": 0.2408,
+    "strain": 0.0064,
+    "kink_level": -0.9573,
+    "section_half_width": 0.7218,
+    "section_depth": 3.2969
+   },
+   "cup_volume_mm3": 20.33,
+   "seat_volume_mm3": 29.46,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R06L": {
+   "type": "A",
+   "rib": "B065",
+   "rib_no": 6,
+   "side": "L",
+   "mass_g": 0.828,
+   "head_centre": [
+    6.342,
+    20.966,
+    17.927
+   ],
+   "head_radius": 0.98,
+   "head_hosts": [
+    "T6",
+    "T5"
+   ],
+   "seat_host": [
+    "T6"
+   ],
+   "slide_dir": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "slide_below_horizontal_deg": 87.3,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    8.06,
+    20.896,
+    22.547
+   ],
+   "neck_travel": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "head_to_neck_mm": 4.93,
+   "gravity_moment_Nmm": 0.22,
+   "spring": {
+    "leg_length": 4.9875,
+    "deflection": 0.4,
+    "force_per_leg": 0.2884,
+    "strain": 0.0072,
+    "kink_level": -0.9642,
+    "section_half_width": 1.0389,
+    "section_depth": 2.9875
+   },
+   "cup_volume_mm3": 12.35,
+   "seat_volume_mm3": 29.36,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R06R": {
+   "type": "A",
+   "rib": "B066",
+   "rib_no": 6,
+   "side": "R",
+   "mass_g": 0.825,
+   "head_centre": [
+    -7.379,
+    20.154,
+    19.131
+   ],
+   "head_radius": 1.08,
+   "head_hosts": [
+    "T6",
+    "T5"
+   ],
+   "seat_host": [
+    "T6"
+   ],
+   "slide_dir": [
+    0.2377,
+    -0.1406,
+    -0.9611
+   ],
+   "slide_below_horizontal_deg": 74.0,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    -9.101,
+    19.965,
+    23.99
+   ],
+   "neck_travel": [
+    0.2377,
+    -0.1406,
+    -0.9611
+   ],
+   "head_to_neck_mm": 5.16,
+   "gravity_moment_Nmm": 0.222,
+   "spring": {
+    "leg_length": 5.0543,
+    "deflection": 0.4,
+    "force_per_leg": 0.2771,
+    "strain": 0.007,
+    "kink_level": -0.7959,
+    "section_half_width": 0.6825,
+    "section_depth": 3.0543
+   },
+   "cup_volume_mm3": 20.25,
+   "seat_volume_mm3": 35.37,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R07L": {
+   "type": "A",
+   "rib": "B064",
+   "rib_no": 7,
+   "side": "L",
+   "mass_g": 0.763,
+   "head_centre": [
+    7.186,
+    29.742,
+    18.392
+   ],
+   "head_radius": 1.15,
+   "head_hosts": [
+    "T7"
+   ],
+   "seat_host": [
+    "T7"
+   ],
+   "slide_dir": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "slide_below_horizontal_deg": 87.3,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    8.984,
+    29.3,
+    24.663
+   ],
+   "neck_travel": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "head_to_neck_mm": 6.54,
+   "gravity_moment_Nmm": 0.208,
+   "spring": {
+    "leg_length": 4.7662,
+    "deflection": 0.4,
+    "force_per_leg": 0.3305,
+    "strain": 0.0079,
+    "kink_level": -0.5391,
+    "section_half_width": 0.9202,
+    "section_depth": 2.7662
+   },
+   "cup_volume_mm3": 26.7,
+   "seat_volume_mm3": 37.21,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R07R": {
+   "type": "A",
+   "rib": "B063",
+   "rib_no": 7,
+   "side": "R",
+   "mass_g": 0.756,
+   "head_centre": [
+    -7.077,
+    31.7,
+    18.873
+   ],
+   "head_radius": 1.04,
+   "head_hosts": [
+    "T7"
+   ],
+   "seat_host": [
+    "T7"
+   ],
+   "slide_dir": [
+    0.3727,
+    -0.1577,
+    -0.9144
+   ],
+   "slide_below_horizontal_deg": 66.1,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    -7.666,
+    31.748,
+    21.795
+   ],
+   "neck_travel": [
+    0.3727,
+    -0.1577,
+    -0.9144
+   ],
+   "head_to_neck_mm": 2.98,
+   "gravity_moment_Nmm": 0.205,
+   "spring": {
+    "leg_length": 6.5591,
+    "deflection": 0.4,
+    "force_per_leg": 0.1268,
+    "strain": 0.0042,
+    "kink_level": -2.2786,
+    "section_half_width": 0.2712,
+    "section_depth": 4.5591
+   },
+   "cup_volume_mm3": 12.04,
+   "seat_volume_mm3": 24.61,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R08L": {
+   "type": "A",
+   "rib": "B062",
+   "rib_no": 8,
+   "side": "L",
+   "mass_g": 0.634,
+   "head_centre": [
+    7.725,
+    38.887,
+    20.397
+   ],
+   "head_radius": 1.23,
+   "head_hosts": [
+    "T8"
+   ],
+   "seat_host": [
+    "T8"
+   ],
+   "slide_dir": [
+    -0.0763,
+    0.1359,
+    -0.9878
+   ],
+   "slide_below_horizontal_deg": 81.0,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    8.629,
+    37.646,
+    25.517
+   ],
+   "neck_travel": [
+    -0.0763,
+    0.1359,
+    -0.9878
+   ],
+   "head_to_neck_mm": 5.35,
+   "gravity_moment_Nmm": 0.17,
+   "spring": {
+    "leg_length": 5.0907,
+    "deflection": 0.4,
+    "force_per_leg": 0.2712,
+    "strain": 0.0069,
+    "kink_level": -0.9501,
+    "section_half_width": 0.8636,
+    "section_depth": 3.0907
+   },
+   "cup_volume_mm3": 24.15,
+   "seat_volume_mm3": 32.82,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R08R": {
+   "type": "A",
+   "rib": "B061",
+   "rib_no": 8,
+   "side": "R",
+   "mass_g": 0.643,
+   "head_centre": [
+    -7.086,
+    41.315,
+    18.378
+   ],
+   "head_radius": 1.18,
+   "head_hosts": [
+    "T8"
+   ],
+   "seat_host": [
+    "T8"
+   ],
+   "slide_dir": [
+    0.757,
+    0.0394,
+    -0.6522
+   ],
+   "slide_below_horizontal_deg": 40.7,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    -7.821,
+    39.921,
+    24.888
+   ],
+   "neck_travel": [
+    0.757,
+    0.0394,
+    -0.6522
+   ],
+   "head_to_neck_mm": 6.7,
+   "gravity_moment_Nmm": 0.174,
+   "spring": {
+    "leg_length": 5.6185,
+    "deflection": 0.4,
+    "force_per_leg": 0.2018,
+    "strain": 0.0057,
+    "kink_level": -2.3995,
+    "section_half_width": 0.9989,
+    "section_depth": 3.6185
+   },
+   "cup_volume_mm3": 24.5,
+   "seat_volume_mm3": 33.84,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R09L": {
+   "type": "A",
+   "rib": "B060",
+   "rib_no": 9,
+   "side": "L",
+   "mass_g": 0.528,
+   "head_centre": [
+    5.564,
+    49.012,
+    20.445
+   ],
+   "head_radius": 1.17,
+   "head_hosts": [
+    "T9",
+    "T8"
+   ],
+   "seat_host": [
+    "T9"
+   ],
+   "slide_dir": [
+    -0.4196,
+    0.3244,
+    -0.8478
+   ],
+   "slide_below_horizontal_deg": 58.0,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    7.948,
+    48.713,
+    24.861
+   ],
+   "neck_travel": [
+    -0.4196,
+    0.3244,
+    -0.8478
+   ],
+   "head_to_neck_mm": 5.03,
+   "gravity_moment_Nmm": 0.135,
+   "spring": {
+    "leg_length": 5.5436,
+    "deflection": 0.4,
+    "force_per_leg": 0.21,
+    "strain": 0.0059,
+    "kink_level": -1.24,
+    "section_half_width": 1.221,
+    "section_depth": 3.5436
+   },
+   "cup_volume_mm3": 13.01,
+   "seat_volume_mm3": 20.49,
+   "assembly_collisions": 2,
+   "hit": {
+    "Rib 8 L": 2
+   }
+  },
+  "R09R": {
+   "type": "A",
+   "rib": "B059",
+   "rib_no": 9,
+   "side": "R",
+   "mass_g": 0.55,
+   "head_centre": [
+    -8.438,
+    49.598,
+    20.66
+   ],
+   "head_radius": 1.11,
+   "head_hosts": [
+    "T9"
+   ],
+   "seat_host": [
+    "T9"
+   ],
+   "slide_dir": [
+    0.2339,
+    0.0076,
+    -0.9722
+   ],
+   "slide_below_horizontal_deg": 76.5,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    -10.985,
+    48.687,
+    25.78
+   ],
+   "neck_travel": [
+    0.2339,
+    0.0076,
+    -0.9722
+   ],
+   "head_to_neck_mm": 5.79,
+   "gravity_moment_Nmm": 0.142,
+   "spring": {
+    "leg_length": 5.9172,
+    "deflection": 0.4,
+    "force_per_leg": 0.1727,
+    "strain": 0.0051,
+    "kink_level": -1.6183,
+    "section_half_width": 0.8161,
+    "section_depth": 3.9172
+   },
+   "cup_volume_mm3": 19.86,
+   "seat_volume_mm3": 34.66,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R10L": {
+   "type": "A",
+   "rib": "B057",
+   "rib_no": 10,
+   "side": "L",
+   "mass_g": 0.499,
+   "head_centre": [
+    5.57,
+    60.233,
+    20.954
+   ],
+   "head_radius": 1.04,
+   "head_hosts": [
+    "T10"
+   ],
+   "seat_host": [
+    "T10"
+   ],
+   "slide_dir": [
+    -0.8146,
+    -0.1184,
+    -0.5678
+   ],
+   "slide_below_horizontal_deg": 34.6,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    7.582,
+    60.442,
+    24.699
+   ],
+   "neck_travel": [
+    -0.8146,
+    -0.1184,
+    -0.5678
+   ],
+   "head_to_neck_mm": 4.26,
+   "gravity_moment_Nmm": 0.132,
+   "spring": {
+    "leg_length": 6.5652,
+    "deflection": 0.4,
+    "force_per_leg": 0.1265,
+    "strain": 0.0042,
+    "kink_level": -2.4169,
+    "section_half_width": 1.1425,
+    "section_depth": 4.5652
+   },
+   "cup_volume_mm3": 10.35,
+   "seat_volume_mm3": 26.74,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R10R": {
+   "type": "A",
+   "rib": "B058",
+   "rib_no": 10,
+   "side": "R",
+   "mass_g": 0.476,
+   "head_centre": [
+    -9.36,
+    61.003,
+    21.168
+   ],
+   "head_radius": 1.15,
+   "head_hosts": [
+    "T10"
+   ],
+   "seat_host": [
+    "T10"
+   ],
+   "slide_dir": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "slide_below_horizontal_deg": 87.3,
+   "slide_travel_mm": 4.0,
+   "neck_point": [
+    -11.057,
+    61.859,
+    27.1
+   ],
+   "neck_travel": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "head_to_neck_mm": 6.23,
+   "gravity_moment_Nmm": 0.116,
+   "spring": {
+    "leg_length": 5.018,
+    "deflection": 0.4,
+    "force_per_leg": 0.2832,
+    "strain": 0.0071,
+    "kink_level": -0.7426,
+    "section_half_width": 0.8245,
+    "section_depth": 3.018
+   },
+   "cup_volume_mm3": 22.18,
+   "seat_volume_mm3": 19.49,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R11L": {
+   "type": "B",
+   "rib": "B056",
+   "rib_no": 11,
+   "side": "L",
+   "mass_g": 0.496,
+   "host": "T11",
+   "gap_mm": 3.2,
+   "neck_point": [
+    10.376,
+    73.314,
+    21.891
+   ],
+   "slide_axis": [
+    -0.9726,
+    -0.179,
+    -0.1485
+   ],
+   "pin": [
+    [
+     11.294,
+     73.436,
+     21.121
+    ],
+    [
+     5.298,
+     72.332,
+     20.206
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.458,
+   "pin_length_mm": 6.17,
+   "spring": {
+    "leg_length": 4.2219,
+    "deflection": 0.4,
+    "force_per_leg": 0.4755,
+    "strain": 0.0101,
+    "kink_level": -1.977,
+    "section_half_width": 1.3201,
+    "section_depth": 2.2219
+   },
+   "bridge_volume_mm3": 54.23,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R11R": {
+   "type": "B",
+   "rib": "B055",
+   "rib_no": 11,
+   "side": "R",
+   "mass_g": 0.496,
+   "host": "T11",
+   "gap_mm": 1.9,
+   "neck_point": [
+    -10.711,
+    73.725,
+    23.816
+   ],
+   "slide_axis": [
+    0.8551,
+    -0.4292,
+    0.2911
+   ],
+   "pin": [
+    [
+     -11.149,
+     73.976,
+     22.723
+    ],
+    [
+     -6.869,
+     71.827,
+     24.18
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.601,
+   "pin_length_mm": 5.01,
+   "spring": {
+    "leg_length": 4.3457,
+    "deflection": 0.4,
+    "force_per_leg": 0.436,
+    "strain": 0.0095,
+    "kink_level": -2.2294,
+    "section_half_width": 1.4081,
+    "section_depth": 2.3457
+   },
+   "bridge_volume_mm3": 44.9,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R12R": {
+   "type": "B",
+   "rib": "B053",
+   "rib_no": 12,
+   "side": "R",
+   "mass_g": 0.424,
+   "host": "T12",
+   "gap_mm": 3.16,
+   "neck_point": [
+    -11.817,
+    85.536,
+    21.766
+   ],
+   "slide_axis": [
+    0.9331,
+    -0.229,
+    0.2774
+   ],
+   "pin": [
+    [
+     -12.336,
+     85.602,
+     20.681
+    ],
+    [
+     -6.832,
+     84.251,
+     22.318
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.471,
+   "pin_length_mm": 5.9,
+   "spring": {
+    "leg_length": 4.5178,
+    "deflection": 0.4,
+    "force_per_leg": 0.3881,
+    "strain": 0.0088,
+    "kink_level": -2.075,
+    "section_half_width": 1.4015,
+    "section_depth": 2.5178
+   },
+   "bridge_volume_mm3": 52.36,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R13L": {
+   "type": "B",
+   "rib": "B052",
+   "rib_no": 13,
+   "side": "L",
+   "mass_g": 0.432,
+   "host": "T13",
+   "gap_mm": 2.41,
+   "neck_point": [
+    10.501,
+    96.786,
+    19.109
+   ],
+   "slide_axis": [
+    -0.8968,
+    0.3705,
+    -0.2419
+   ],
+   "pin": [
+    [
+     11.18,
+     95.935,
+     18.595
+    ],
+    [
+     6.288,
+     97.956,
+     17.275
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.627,
+   "pin_length_mm": 5.46,
+   "spring": {
+    "leg_length": 4.549,
+    "deflection": 0.4,
+    "force_per_leg": 0.3802,
+    "strain": 0.0087,
+    "kink_level": -2.0883,
+    "section_half_width": 1.4697,
+    "section_depth": 2.549
+   },
+   "bridge_volume_mm3": 44.25,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R13R": {
+   "type": "B",
+   "rib": "B051",
+   "rib_no": 13,
+   "side": "R",
+   "mass_g": 0.459,
+   "host": "T13",
+   "gap_mm": 1.46,
+   "neck_point": [
+    -10.72,
+    97.514,
+    20.177
+   ],
+   "slide_axis": [
+    0.9234,
+    0.134,
+    0.3598
+   ],
+   "pin": [
+    [
+     -11.126,
+     96.896,
+     19.227
+    ],
+    [
+     -7.031,
+     97.49,
+     20.823
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.53,
+   "pin_length_mm": 4.44,
+   "spring": {
+    "leg_length": 4.4209,
+    "deflection": 0.4,
+    "force_per_leg": 0.4142,
+    "strain": 0.0092,
+    "kink_level": -2.235,
+    "section_half_width": 1.2715,
+    "section_depth": 2.4209
+   },
+   "bridge_volume_mm3": 47.35,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R14L": {
+   "type": "B",
+   "rib": "B050",
+   "rib_no": 14,
+   "side": "L",
+   "mass_g": 0.445,
+   "host": "T14",
+   "gap_mm": 1.82,
+   "neck_point": [
+    11.463,
+    110.548,
+    17.591
+   ],
+   "slide_axis": [
+    -0.8912,
+    0.1495,
+    0.4282
+   ],
+   "pin": [
+    [
+     12.535,
+     111.065,
+     17.774
+    ],
+    [
+     8.171,
+     111.797,
+     19.871
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.741,
+   "pin_length_mm": 4.9,
+   "spring": {
+    "leg_length": 3.8842,
+    "deflection": 0.4,
+    "force_per_leg": 0.6107,
+    "strain": 0.0119,
+    "kink_level": -1.6956,
+    "section_half_width": 1.3034,
+    "section_depth": 1.8842
+   },
+   "bridge_volume_mm3": 46.64,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R14R": {
+   "type": "B",
+   "rib": "B049",
+   "rib_no": 14,
+   "side": "R",
+   "mass_g": 0.445,
+   "host": "T14",
+   "gap_mm": 0.88,
+   "neck_point": [
+    -10.716,
+    110.917,
+    18.678
+   ],
+   "slide_axis": [
+    0.7862,
+    0.1556,
+    0.598
+   ],
+   "pin": [
+    [
+     -11.901,
+     110.949,
+     18.89
+    ],
+    [
+     -8.543,
+     111.613,
+     21.444
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.494,
+   "pin_length_mm": 4.27,
+   "spring": {
+    "leg_length": 4.4226,
+    "deflection": 0.4,
+    "force_per_leg": 0.4137,
+    "strain": 0.0092,
+    "kink_level": -2.1752,
+    "section_half_width": 1.4034,
+    "section_depth": 2.4226
+   },
+   "bridge_volume_mm3": 36.08,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R15L": {
+   "type": "B",
+   "rib": "B048",
+   "rib_no": 15,
+   "side": "L",
+   "mass_g": 0.438,
+   "host": "T15",
+   "gap_mm": 0.29,
+   "neck_point": [
+    10.895,
+    125.244,
+    14.854
+   ],
+   "slide_axis": [
+    -0.9661,
+    0.1789,
+    0.1863
+   ],
+   "pin": [
+    [
+     11.438,
+     124.398,
+     14.191
+    ],
+    [
+     8.105,
+     125.016,
+     14.834
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.567,
+   "pin_length_mm": 3.45,
+   "spring": {
+    "leg_length": 4.5439,
+    "deflection": 0.4,
+    "force_per_leg": 0.3814,
+    "strain": 0.0087,
+    "kink_level": -2.2769,
+    "section_half_width": 1.1914,
+    "section_depth": 2.5439
+   },
+   "bridge_volume_mm3": 34.91,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R15R": {
+   "type": "B",
+   "rib": "B047",
+   "rib_no": 15,
+   "side": "R",
+   "mass_g": 0.404,
+   "host": "T15",
+   "gap_mm": 1.16,
+   "neck_point": [
+    -11.719,
+    124.655,
+    15.903
+   ],
+   "slide_axis": [
+    0.9586,
+    -0.2017,
+    0.2013
+   ],
+   "pin": [
+    [
+     -12.332,
+     124.672,
+     14.867
+    ],
+    [
+     -8.577,
+     123.882,
+     15.655
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.482,
+   "pin_length_mm": 3.92,
+   "spring": {
+    "leg_length": 4.4287,
+    "deflection": 0.4,
+    "force_per_leg": 0.412,
+    "strain": 0.0092,
+    "kink_level": -1.8678,
+    "section_half_width": 1.3182,
+    "section_depth": 2.4287
+   },
+   "bridge_volume_mm3": 41.71,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R16L": {
+   "type": "B",
+   "rib": "B045",
+   "rib_no": 16,
+   "side": "L",
+   "mass_g": 0.346,
+   "host": "T16",
+   "gap_mm": 0.11,
+   "neck_point": [
+    12.146,
+    139.45,
+    10.873
+   ],
+   "slide_axis": [
+    -0.8581,
+    0.4423,
+    0.2608
+   ],
+   "pin": [
+    [
+     12.378,
+     138.525,
+     10.138
+    ],
+    [
+     9.767,
+     139.871,
+     10.931
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.658,
+   "pin_length_mm": 3.04,
+   "spring": {
+    "leg_length": 4.639,
+    "deflection": 0.4,
+    "force_per_leg": 0.3585,
+    "strain": 0.0084,
+    "kink_level": -2.3717,
+    "section_half_width": 1.3548,
+    "section_depth": 2.639
+   },
+   "bridge_volume_mm3": 33.87,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R16R": {
+   "type": "B",
+   "rib": "B046",
+   "rib_no": 16,
+   "side": "R",
+   "mass_g": 0.354,
+   "host": "T16",
+   "gap_mm": 1.4,
+   "neck_point": [
+    -12.142,
+    138.796,
+    11.68
+   ],
+   "slide_axis": [
+    0.9753,
+    0.1972,
+    0.0999
+   ],
+   "pin": [
+    [
+     -12.747,
+     138.138,
+     10.873
+    ],
+    [
+     -8.548,
+     138.987,
+     11.303
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.616,
+   "pin_length_mm": 4.3,
+   "spring": {
+    "leg_length": 5.1604,
+    "deflection": 0.4,
+    "force_per_leg": 0.2604,
+    "strain": 0.0068,
+    "kink_level": -2.3894,
+    "section_half_width": 1.1054,
+    "section_depth": 3.1604
+   },
+   "bridge_volume_mm3": 47.06,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R17L": {
+   "type": "B",
+   "rib": "B044",
+   "rib_no": 17,
+   "side": "L",
+   "mass_g": 0.248,
+   "host": "T17",
+   "gap_mm": 3.91,
+   "neck_point": [
+    14.956,
+    153.84,
+    7.714
+   ],
+   "slide_axis": [
+    -0.788,
+    -0.2881,
+    0.544
+   ],
+   "pin": [
+    [
+     15.096,
+     154.735,
+     6.92
+    ],
+    [
+     9.801,
+     152.799,
+     10.576
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.792,
+   "pin_length_mm": 6.72,
+   "spring": {
+    "leg_length": 5.7861,
+    "deflection": 0.4,
+    "force_per_leg": 0.1847,
+    "strain": 0.0054,
+    "kink_level": -1.9166,
+    "section_half_width": 1.6047,
+    "section_depth": 3.7861
+   },
+   "bridge_volume_mm3": 52.62,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R17R": {
+   "type": "B",
+   "rib": "B043",
+   "rib_no": 17,
+   "side": "R",
+   "mass_g": 0.261,
+   "host": "T17",
+   "gap_mm": 2.65,
+   "neck_point": [
+    -14.12,
+    152.606,
+    9.873
+   ],
+   "slide_axis": [
+    0.9845,
+    -0.0194,
+    0.1745
+   ],
+   "pin": [
+    [
+     -14.752,
+     152.885,
+     8.887
+    ],
+    [
+     -9.263,
+     152.777,
+     9.86
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.628,
+   "pin_length_mm": 5.58,
+   "spring": {
+    "leg_length": 6.2831,
+    "deflection": 0.4,
+    "force_per_leg": 0.1443,
+    "strain": 0.0046,
+    "kink_level": -2.404,
+    "section_half_width": 1.117,
+    "section_depth": 4.2831
+   },
+   "bridge_volume_mm3": 51.38,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R18L": {
+   "type": "B",
+   "rib": "B042",
+   "rib_no": 18,
+   "side": "L",
+   "mass_g": 0.202,
+   "host": "T18",
+   "gap_mm": 2.54,
+   "neck_point": [
+    13.034,
+    166.179,
+    6.766
+   ],
+   "slide_axis": [
+    -0.8228,
+    -0.3825,
+    0.4204
+   ],
+   "pin": [
+    [
+     13.301,
+     166.438,
+     5.621
+    ],
+    [
+     9.317,
+     164.585,
+     7.657
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.722,
+   "pin_length_mm": 4.84,
+   "spring": {
+    "leg_length": 5.9185,
+    "deflection": 0.4,
+    "force_per_leg": 0.1726,
+    "strain": 0.0051,
+    "kink_level": -2.2583,
+    "section_half_width": 1.6844,
+    "section_depth": 3.9185
+   },
+   "bridge_volume_mm3": 42.09,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R18R": {
+   "type": "B",
+   "rib": "B041",
+   "rib_no": 18,
+   "side": "R",
+   "mass_g": 0.192,
+   "host": "T18",
+   "gap_mm": 2.81,
+   "neck_point": [
+    -16.453,
+    167.38,
+    9.482
+   ],
+   "slide_axis": [
+    0.995,
+    0.0888,
+    -0.0451
+   ],
+   "pin": [
+    [
+     -17.322,
+     167.723,
+     8.722
+    ],
+    [
+     -12.075,
+     168.191,
+     8.485
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.681,
+   "pin_length_mm": 5.27,
+   "spring": {
+    "leg_length": 6.5708,
+    "deflection": 0.4,
+    "force_per_leg": 0.1261,
+    "strain": 0.0042,
+    "kink_level": -2.3297,
+    "section_half_width": 1.1896,
+    "section_depth": 4.5708
+   },
+   "bridge_volume_mm3": 51.38,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R19L": {
+   "type": "B",
+   "rib": "B040",
+   "rib_no": 19,
+   "side": "L",
+   "mass_g": 0.145,
+   "host": "T19",
+   "gap_mm": 4.21,
+   "neck_point": [
+    16.162,
+    181.194,
+    3.59
+   ],
+   "slide_axis": [
+    -0.8877,
+    0.0504,
+    0.4576
+   ],
+   "pin": [
+    [
+     16.574,
+     181.713,
+     2.585
+    ],
+    [
+     10.318,
+     182.068,
+     5.81
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.477,
+   "pin_length_mm": 7.05,
+   "spring": {
+    "leg_length": 5.3268,
+    "deflection": 0.4,
+    "force_per_leg": 0.2368,
+    "strain": 0.0063,
+    "kink_level": -2.1923,
+    "section_half_width": 0.8056,
+    "section_depth": 3.3268
+   },
+   "bridge_volume_mm3": 63.55,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R19R": {
+   "type": "B",
+   "rib": "B039",
+   "rib_no": 19,
+   "side": "R",
+   "mass_g": 0.136,
+   "host": "T19",
+   "gap_mm": 4.03,
+   "neck_point": [
+    -17.916,
+    179.872,
+    4.452
+   ],
+   "slide_axis": [
+    0.8581,
+    0.375,
+    0.3507
+   ],
+   "pin": [
+    [
+     -18.867,
+     180.399,
+     3.935
+    ],
+    [
+     -12.897,
+     183.008,
+     6.375
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.639,
+   "pin_length_mm": 6.96,
+   "spring": {
+    "leg_length": 5.6819,
+    "deflection": 0.4,
+    "force_per_leg": 0.1951,
+    "strain": 0.0056,
+    "kink_level": -2.2627,
+    "section_half_width": 1.0305,
+    "section_depth": 3.6819
+   },
+   "bridge_volume_mm3": 56.08,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R20L": {
+   "type": "B",
+   "rib": "B037",
+   "rib_no": 20,
+   "side": "L",
+   "mass_g": 0.155,
+   "host": "T20",
+   "gap_mm": 4.76,
+   "neck_point": [
+    16.361,
+    195.394,
+    0.529
+   ],
+   "slide_axis": [
+    -0.7953,
+    0.0037,
+    0.6062
+   ],
+   "pin": [
+    [
+     16.562,
+     195.93,
+     -0.531
+    ],
+    [
+     10.198,
+     195.959,
+     4.32
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.728,
+   "pin_length_mm": 8.0,
+   "spring": {
+    "leg_length": 6.2919,
+    "deflection": 0.4,
+    "force_per_leg": 0.1437,
+    "strain": 0.0045,
+    "kink_level": -2.1567,
+    "section_half_width": 1.4203,
+    "section_depth": 4.2919
+   },
+   "bridge_volume_mm3": 56.39,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R20R": {
+   "type": "B",
+   "rib": "B038",
+   "rib_no": 20,
+   "side": "R",
+   "mass_g": 0.151,
+   "host": "T20",
+   "gap_mm": 2.75,
+   "neck_point": [
+    -17.551,
+    194.139,
+    4.876
+   ],
+   "slide_axis": [
+    0.9033,
+    0.2471,
+    0.3507
+   ],
+   "pin": [
+    [
+     -18.13,
+     194.451,
+     3.867
+    ],
+    [
+     -13.582,
+     195.695,
+     5.633
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.596,
+   "pin_length_mm": 5.03,
+   "spring": {
+    "leg_length": 6.11,
+    "deflection": 0.4,
+    "force_per_leg": 0.1569,
+    "strain": 0.0048,
+    "kink_level": -1.9953,
+    "section_half_width": 1.2549,
+    "section_depth": 4.11
+   },
+   "bridge_volume_mm3": 42.02,
+   "assembly_collisions": 0,
+   "hit": {}
+  },
+  "R12L": {
+   "type": "B",
+   "rib": "B054",
+   "rib_no": 12,
+   "side": "L",
+   "mass_g": 0.454,
+   "host": "T12",
+   "gap_mm": 0.76,
+   "neck_point": [
+    8.875,
+    85.315,
+    22.044
+   ],
+   "slide_axis": [
+    -0.7074,
+    -0.3503,
+    0.6139
+   ],
+   "pin": [
+    [
+     9.004,
+     85.242,
+     20.849
+    ],
+    [
+     6.646,
+     84.074,
+     22.896
+    ]
+   ],
+   "pin_spring_clearance_mm": 0.47,
+   "pin_length_mm": 3.33,
+   "spring": {
+    "leg_length": 4.382,
+    "deflection": 0.4,
+    "force_per_leg": 0.4253,
+    "strain": 0.0094,
+    "kink_level": -2.1987,
+    "section_half_width": 1.473,
+    "section_depth": 2.382
+   },
+   "bridge_volume_mm3": 29.11,
+   "assembly_collisions": 0,
+   "hit": {}
+  }
+ },
+ "rib_fit": {
+  "B075": {
+   "rib": 1,
+   "side": "L",
+   "tag": "R01L",
+   "bonded": true,
+   "clear_before": -1.4574705955488,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.10535111691159994,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      0.4873,
+      0.0973,
+      0.8678
+     ],
+     "obstacles": [
+      "C7"
+     ],
+     "grid": [
+      145,
+      86,
+      150
+     ],
+     "mc_faces": 6836,
+     "ball_centre": [
+      7.622,
+      -25.218,
+      4.475
+     ],
+     "ball_r": 3.9134472844476,
+     "step": 0
+    },
+    {
+     "end": "tip",
+     "plane_n": [
+      0.5481,
+      -0.2001,
+      -0.8122
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      118,
+      101,
+      153
+     ],
+     "mc_faces": 11899,
+     "ball_centre": [
+      22.962,
+      -17.926,
+      -20.213
+     ],
+     "ball_r": 4.436279216094839,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    34161
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 22774,
+   "vol_removed_mm3": 24.11650999023567,
+   "vol_frac": 0.06320964468756149
+  },
+  "B076": {
+   "rib": 1,
+   "side": "R",
+   "tag": "R01R",
+   "bonded": true,
+   "clear_before": -1.4300431298555185,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.11598927650557084,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      -0.3511,
+      0.2437,
+      0.9041
+     ],
+     "obstacles": [
+      "C7"
+     ],
+     "grid": [
+      140,
+      104,
+      146
+     ],
+     "mc_faces": 8496,
+     "ball_centre": [
+      -8.044,
+      -24.752,
+      4.425
+     ],
+     "ball_r": 3.87251160222724,
+     "step": 0
+    },
+    {
+     "end": "tip",
+     "plane_n": [
+      -0.722,
+      -0.0752,
+      -0.6878
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      111,
+      86,
+      140
+     ],
+     "mc_faces": 9993,
+     "ball_centre": [
+      -23.375,
+      -20.368,
+      -21.197
+     ],
+     "ball_r": 4.0680477944435625,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    34236
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 22824,
+   "vol_removed_mm3": 17.63856479153128,
+   "vol_frac": 0.051898176768500996
+  },
+  "B074": {
+   "rib": 2,
+   "side": "L",
+   "tag": "R02L",
+   "bonded": false,
+   "slide_dir": [
+    -0.6621,
+    -0.2119,
+    -0.7189
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 45.962821080391805,
+   "clear_before": -0.7410368096795245,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.11769678248751023,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "tip",
+     "plane_n": [
+      0.8536,
+      0.2968,
+      -0.4282
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      123,
+      96,
+      132
+     ],
+     "mc_faces": 11338,
+     "ball_centre": [
+      29.438,
+      -10.707,
+      -20.393
+     ],
+     "ball_r": 3.8626751344251558,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    24549
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 16366,
+   "vol_removed_mm3": 6.425346183050692,
+   "vol_frac": 0.017696718602939993
+  },
+  "B073": {
+   "rib": 2,
+   "side": "R",
+   "tag": "R02R",
+   "bonded": false,
+   "slide_dir": [
+    0.3734,
+    0.0626,
+    -0.9256
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 67.75227765654796,
+   "clear_before": -0.29205451216503464,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.13519092976114477,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "tip",
+     "plane_n": [
+      -0.8707,
+      0.313,
+      -0.3794
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      112,
+      86,
+      122
+     ],
+     "mc_faces": 6985,
+     "ball_centre": [
+      -32.234,
+      -11.298,
+      -20.041
+     ],
+     "ball_r": 3.386037970532321,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    17952
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 11968,
+   "vol_removed_mm3": 1.5465672603257303,
+   "vol_frac": 0.004342361163910233
+  },
+  "B071": {
+   "rib": 3,
+   "side": "L",
+   "tag": "R03L",
+   "bonded": false,
+   "slide_dir": [
+    -0.4567,
+    -0.0573,
+    -0.8878
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 62.59531817880591,
+   "clear_before": -0.608712578779814,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.12986609477483962,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "tip",
+     "plane_n": [
+      0.521,
+      0.5522,
+      -0.6508
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      121,
+      101,
+      128
+     ],
+     "mc_faces": 10297,
+     "ball_centre": [
+      30.233,
+      0.163,
+      -34.651
+     ],
+     "ball_r": 3.651896929806199,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    26376
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 17584,
+   "vol_removed_mm3": 4.274094989556261,
+   "vol_frac": 0.007606181823875625
+  },
+  "B072": {
+   "rib": 3,
+   "side": "R",
+   "tag": "R03R",
+   "bonded": false,
+   "slide_dir": [
+    0.3262,
+    -0.0607,
+    -0.9433
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 70.61909987286373,
+   "clear_before": -0.15067442691620042,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.13429996175126982,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "tip",
+     "plane_n": [
+      -0.6395,
+      0.4043,
+      -0.6539
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      129,
+      91,
+      131
+     ],
+     "mc_faces": 10167,
+     "ball_centre": [
+      -33.573,
+      -0.731,
+      -33.966
+     ],
+     "ball_r": 3.555763929454412,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    26808
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 17872,
+   "vol_removed_mm3": 1.428135573447321,
+   "vol_frac": 0.0024307682649823267
+  },
+  "B070": {
+   "rib": 4,
+   "side": "L",
+   "tag": "R04L",
+   "bonded": false,
+   "slide_dir": [
+    -0.5742,
+    -0.3334,
+    -0.7478
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 48.398247074606196,
+   "clear_before": -1.1643542413929355,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.09983476346636962,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "tip",
+     "plane_n": [
+      0.0659,
+      0.404,
+      -0.9124
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      139,
+      101,
+      164
+     ],
+     "mc_faces": 17566,
+     "ball_centre": [
+      33.199,
+      8.328,
+      -37.171
+     ],
+     "ball_r": 4.836923298484011,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    38028
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 25352,
+   "vol_removed_mm3": 29.33567520661586,
+   "vol_frac": 0.052457632318046836
+  },
+  "B069": {
+   "rib": 4,
+   "side": "R",
+   "tag": "R04R",
+   "bonded": false,
+   "slide_dir": [
+    0.4421,
+    -0.0222,
+    -0.8967
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 63.72331686689757,
+   "clear_before": -0.4372237471861355,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.1250665842618704,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      -0.5135,
+      -0.1674,
+      0.8416
+     ],
+     "obstacles": [
+      "T4"
+     ],
+     "grid": [
+      108,
+      74,
+      151
+     ],
+     "mc_faces": 1756,
+     "ball_centre": [
+      -8.029,
+      1.668,
+      16.43
+     ],
+     "ball_r": 1.5137,
+     "step": 0
+    },
+    {
+     "end": "tip",
+     "plane_n": [
+      -0.5865,
+      0.4825,
+      -0.6506
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      131,
+      109,
+      135
+     ],
+     "mc_faces": 10387,
+     "ball_centre": [
+      -35.398,
+      11.616,
+      -38.093
+     ],
+     "ball_r": 3.9887136607600695,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    30993
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 20662,
+   "vol_removed_mm3": 2.7502161131581033,
+   "vol_frac": 0.005474582104679354
+  },
+  "B067": {
+   "rib": 5,
+   "side": "L",
+   "tag": "R05L",
+   "bonded": false,
+   "slide_dir": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 87.29880090112049,
+   "clear_before": -1.3605584135582016,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.10277640423072856,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "tip",
+     "plane_n": [
+      -0.0089,
+      0.2778,
+      -0.9606
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      124,
+      100,
+      160
+     ],
+     "mc_faces": 9692,
+     "ball_centre": [
+      34.931,
+      19.43,
+      -39.258
+     ],
+     "ball_r": 4.361727269811222,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    26847
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 17898,
+   "vol_removed_mm3": 27.135743448499056,
+   "vol_frac": 0.04371886178778721
+  },
+  "B068": {
+   "rib": 5,
+   "side": "R",
+   "tag": "R05R",
+   "bonded": false,
+   "slide_dir": [
+    0.134,
+    -0.0441,
+    -0.99
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 81.89038554400581,
+   "clear_before": -1.0411916379833337,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.10267690153006787,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      -0.5347,
+      -0.1693,
+      0.8279
+     ],
+     "obstacles": [
+      "T5"
+     ],
+     "grid": [
+      125,
+      78,
+      145
+     ],
+     "mc_faces": 2960,
+     "ball_centre": [
+      -7.201,
+      9.386,
+      16.691
+     ],
+     "ball_r": 1.7755574782265124,
+     "step": 0
+    },
+    {
+     "end": "tip",
+     "plane_n": [
+      -0.463,
+      0.3889,
+      -0.7965
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      127,
+      96,
+      140
+     ],
+     "mc_faces": 10999,
+     "ball_centre": [
+      -35.767,
+      20.044,
+      -38.517
+     ],
+     "ball_r": 3.8984872111238746,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    33852
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 22568,
+   "vol_removed_mm3": 9.345341145634166,
+   "vol_frac": 0.015021376523814618
+  },
+  "B065": {
+   "rib": 6,
+   "side": "L",
+   "tag": "R06L",
+   "bonded": false,
+   "slide_dir": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 87.29880090112049,
+   "clear_before": -1.1323995757542051,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.10131675316973716,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      0.4976,
+      -0.0607,
+      0.8653
+     ],
+     "obstacles": [
+      "T6"
+     ],
+     "grid": [
+      92,
+      83,
+      111
+     ],
+     "mc_faces": 2057,
+     "ball_centre": [
+      5.533,
+      21.484,
+      18.108
+     ],
+     "ball_r": 1.5137,
+     "step": 0
+    },
+    {
+     "end": "tip",
+     "plane_n": [
+      -0.2038,
+      0.4562,
+      -0.8662
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      118,
+      117,
+      132
+     ],
+     "mc_faces": 9912,
+     "ball_centre": [
+      33.906,
+      31.666,
+      -43.49
+     ],
+     "ball_r": 3.509178783374521,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    32211
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 21474,
+   "vol_removed_mm3": 13.698320975272168,
+   "vol_frac": 0.018680797055727703
+  },
+  "B066": {
+   "rib": 6,
+   "side": "R",
+   "tag": "R06R",
+   "bonded": false,
+   "slide_dir": [
+    0.2377,
+    -0.1406,
+    -0.9611
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 73.96872821518816,
+   "clear_before": -0.9963246967902422,
+   "clear_before_obj": "Ventral Thorax Element",
+   "clear_after": 0.12281523799541613,
+   "clear_after_obj": "Ventral Thorax Element",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      -0.4286,
+      -0.0734,
+      0.9005
+     ],
+     "obstacles": [
+      "T6"
+     ],
+     "grid": [
+      103,
+      78,
+      128
+     ],
+     "mc_faces": 2568,
+     "ball_centre": [
+      -6.795,
+      19.866,
+      19.803
+     ],
+     "ball_r": 1.8625593530063798,
+     "step": 0
+    },
+    {
+     "end": "tip",
+     "plane_n": [
+      0.0178,
+      0.4288,
+      -0.9032
+     ],
+     "obstacles": [
+      "Ventral Thorax Element"
+     ],
+     "grid": [
+      119,
+      99,
+      129
+     ],
+     "mc_faces": 7514,
+     "ball_centre": [
+      -36.04,
+      30.097,
+      -44.476
+     ],
+     "ball_r": 3.4524272624594423,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    29310
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 19540,
+   "vol_removed_mm3": 5.603606988367801,
+   "vol_frac": 0.007751359443324699
+  },
+  "B064": {
+   "rib": 7,
+   "side": "L",
+   "tag": "R07L",
+   "bonded": false,
+   "slide_dir": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 87.29880090112049,
+   "clear_before": 0.45517267086316804,
+   "clear_before_obj": "T7",
+   "clear_after": 0.45517267086316804,
+   "clear_after_obj": "T7",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    13740
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 9160,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B063": {
+   "rib": 7,
+   "side": "R",
+   "tag": "R07R",
+   "bonded": false,
+   "slide_dir": [
+    0.3727,
+    -0.1577,
+    -0.9144
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 66.12695360043067,
+   "clear_before": 0.2268498360951774,
+   "clear_before_obj": "T7",
+   "clear_after": 0.2268498360951774,
+   "clear_after_obj": "T7",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    13896
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 9264,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B062": {
+   "rib": 8,
+   "side": "L",
+   "tag": "R08L",
+   "bonded": false,
+   "slide_dir": [
+    -0.0763,
+    0.1359,
+    -0.9878
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 81.03281665381171,
+   "clear_before": 0.12387596328938477,
+   "clear_before_obj": "T8",
+   "clear_after": 0.12739552814638283,
+   "clear_after_obj": "T8",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      0.4422,
+      -0.1732,
+      0.88
+     ],
+     "obstacles": [
+      "T8"
+     ],
+     "grid": [
+      100,
+      87,
+      136
+     ],
+     "mc_faces": 2406,
+     "ball_centre": [
+      7.167,
+      39.253,
+      21.522
+     ],
+     "ball_r": 1.8302395697851273,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    18096
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 12064,
+   "vol_removed_mm3": 0.003467703096589503,
+   "vol_frac": 6.292420384253606e-06
+  },
+  "B061": {
+   "rib": 8,
+   "side": "R",
+   "tag": "R08R",
+   "bonded": false,
+   "slide_dir": [
+    0.757,
+    0.0394,
+    -0.6522
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 40.70935819594575,
+   "clear_before": -0.24054783605497995,
+   "clear_before_obj": "T8",
+   "clear_after": 0.10231720686979516,
+   "clear_after_obj": "T8",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      -0.6015,
+      -0.1584,
+      0.783
+     ],
+     "obstacles": [
+      "T8"
+     ],
+     "grid": [
+      111,
+      86,
+      153
+     ],
+     "mc_faces": 4294,
+     "ball_centre": [
+      -7.356,
+      39.784,
+      25.032
+     ],
+     "ball_r": 2.4056595869278574,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    20490
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 13660,
+   "vol_removed_mm3": 0.2911397848500883,
+   "vol_frac": 0.0005200470597089813
+  },
+  "B060": {
+   "rib": 9,
+   "side": "L",
+   "tag": "R09L",
+   "bonded": false,
+   "slide_dir": [
+    -0.4196,
+    0.3244,
+    -0.8478
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 57.9707846322399,
+   "clear_before": -0.07825544742471088,
+   "clear_before_obj": "T9",
+   "clear_after": 0.1322275000467957,
+   "clear_after_obj": "T9",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      0.7588,
+      -0.01,
+      0.6513
+     ],
+     "obstacles": [
+      "T9"
+     ],
+     "grid": [
+      102,
+      80,
+      119
+     ],
+     "mc_faces": 3443,
+     "ball_centre": [
+      4.652,
+      49.695,
+      20.562
+     ],
+     "ball_r": 2.1023280994529094,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    18249
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 12166,
+   "vol_removed_mm3": 0.13543149623518502,
+   "vol_frac": 0.0002946969168617308
+  },
+  "B059": {
+   "rib": 9,
+   "side": "R",
+   "tag": "R09R",
+   "bonded": false,
+   "slide_dir": [
+    0.2339,
+    0.0076,
+    -0.9722
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 76.46379726261887,
+   "clear_before": 0.16732566582658792,
+   "clear_before_obj": "T9",
+   "clear_after": 0.16265313053930466,
+   "clear_after_obj": "T9",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      -0.736,
+      -0.2443,
+      0.6314
+     ],
+     "obstacles": [
+      "T9"
+     ],
+     "grid": [
+      89,
+      90,
+      113
+     ],
+     "mc_faces": 1773,
+     "ball_centre": [
+      -7.175,
+      49.473,
+      20.871
+     ],
+     "ball_r": 1.6477895542902457,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    15522
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 10348,
+   "vol_removed_mm3": 0.02850909385477962,
+   "vol_frac": 5.957602735271397e-05
+  },
+  "B057": {
+   "rib": 10,
+   "side": "L",
+   "tag": "R10L",
+   "bonded": false,
+   "slide_dir": [
+    -0.8146,
+    -0.1184,
+    -0.5678
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 34.595408364718324,
+   "clear_before": -0.8522751448330617,
+   "clear_before_obj": "T10",
+   "clear_after": 0.11807961177091827,
+   "clear_after_obj": "T10",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      0.7854,
+      0.2164,
+      0.58
+     ],
+     "obstacles": [
+      "T10"
+     ],
+     "grid": [
+      188,
+      92,
+      155
+     ],
+     "mc_faces": 18395,
+     "ball_centre": [
+      6.074,
+      60.852,
+      22.693
+     ],
+     "ball_r": 6.248169225564328,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    38625
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 25750,
+   "vol_removed_mm3": 4.21156479907421,
+   "vol_frac": 0.009612887448216728
+  },
+  "B058": {
+   "rib": 10,
+   "side": "R",
+   "tag": "R10R",
+   "bonded": false,
+   "slide_dir": [
+    -0.0415,
+    0.0223,
+    -0.9989
+   ],
+   "slide_pen": 0.0,
+   "slide_below_horizontal_deg": 87.29880090112049,
+   "clear_before": 0.5945936761822581,
+   "clear_before_obj": "T10",
+   "clear_after": 0.5945936761822581,
+   "clear_after_obj": "T10",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    11568
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 7712,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B056": {
+   "rib": 11,
+   "side": "L",
+   "tag": "R11L",
+   "bonded": false,
+   "clear_before": 1.9139786641890473,
+   "clear_before_obj": "T11",
+   "clear_after": 1.9139786641890473,
+   "clear_after_obj": "T11",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    11214
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 7476,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B055": {
+   "rib": 11,
+   "side": "R",
+   "tag": "R11R",
+   "bonded": false,
+   "clear_before": 2.0723123764297107,
+   "clear_before_obj": "T11",
+   "clear_after": 2.0723123764297107,
+   "clear_after_obj": "T11",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    11253
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 7502,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B054": {
+   "rib": 12,
+   "side": "L",
+   "tag": "R12L",
+   "bonded": false,
+   "clear_before": -0.7456756724735943,
+   "clear_before_obj": "T12",
+   "clear_after": 0.131900952894118,
+   "clear_after_obj": "T12",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      -0.8709,
+      -0.1185,
+      0.4769
+     ],
+     "obstacles": [
+      "T12"
+     ],
+     "grid": [
+      119,
+      71,
+      116
+     ],
+     "mc_faces": 5114,
+     "ball_centre": [
+      7.162,
+      85.507,
+      19.679
+     ],
+     "ball_r": 3.070996236036347,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    17532
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 11688,
+   "vol_removed_mm3": 1.7612016847747327,
+   "vol_frac": 0.004439344477980863
+  },
+  "B053": {
+   "rib": 12,
+   "side": "R",
+   "tag": "R12R",
+   "bonded": false,
+   "clear_before": 2.158799574679411,
+   "clear_before_obj": "T12",
+   "clear_after": 2.158799574679411,
+   "clear_after_obj": "T12",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    9888
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 6592,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B052": {
+   "rib": 13,
+   "side": "L",
+   "tag": "R13L",
+   "bonded": false,
+   "clear_before": 1.1479587309825123,
+   "clear_before_obj": "T13",
+   "clear_after": 1.1479587309825123,
+   "clear_after_obj": "T13",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    9660
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 6440,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B051": {
+   "rib": 13,
+   "side": "R",
+   "tag": "R13R",
+   "bonded": false,
+   "clear_before": 0.7574592154851173,
+   "clear_before_obj": "T13",
+   "clear_after": 0.7574592154851173,
+   "clear_after_obj": "T13",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    9636
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 6424,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B050": {
+   "rib": 14,
+   "side": "L",
+   "tag": "R14L",
+   "bonded": false,
+   "clear_before": 1.3563166409037404,
+   "clear_before_obj": "T14",
+   "clear_after": 1.3563166409037404,
+   "clear_after_obj": "T14",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    9537
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 6358,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B049": {
+   "rib": 14,
+   "side": "R",
+   "tag": "R14R",
+   "bonded": false,
+   "clear_before": -0.29082719742151014,
+   "clear_before_obj": "T14",
+   "clear_after": 0.08922399297756924,
+   "clear_after_obj": "T14",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      0.1054,
+      0.082,
+      0.991
+     ],
+     "obstacles": [
+      "T14"
+     ],
+     "grid": [
+      109,
+      81,
+      116
+     ],
+     "mc_faces": 4235,
+     "ball_centre": [
+      -9.397,
+      109.949,
+      16.999
+     ],
+     "ball_r": 2.652854535087682,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    16065
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 10710,
+   "vol_removed_mm3": 0.3915123460660652,
+   "vol_frac": 0.001010089617835302
+  },
+  "B048": {
+   "rib": 15,
+   "side": "L",
+   "tag": "R15L",
+   "bonded": false,
+   "clear_before": 0.22499565153515072,
+   "clear_before_obj": "T15",
+   "clear_after": 0.22499565153515072,
+   "clear_after_obj": "T15",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    8964
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 5976,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B047": {
+   "rib": 15,
+   "side": "R",
+   "tag": "R15R",
+   "bonded": false,
+   "clear_before": -0.07187640000695046,
+   "clear_before_obj": "T15",
+   "clear_after": 0.09605154728854226,
+   "clear_after_obj": "T15",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      -0.4964,
+      0.3605,
+      0.7897
+     ],
+     "obstacles": [
+      "T15"
+     ],
+     "grid": [
+      109,
+      91,
+      99
+     ],
+     "mc_faces": 3958,
+     "ball_centre": [
+      -10.298,
+      123.594,
+      14.934
+     ],
+     "ball_r": 2.3309462960596217,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    15219
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 10146,
+   "vol_removed_mm3": 0.1467331621803396,
+   "vol_frac": 0.00041762271200165244
+  },
+  "B045": {
+   "rib": 16,
+   "side": "L",
+   "tag": "R16L",
+   "bonded": false,
+   "clear_before": -0.8785152111056908,
+   "clear_before_obj": "T16",
+   "clear_after": 0.11363907001015591,
+   "clear_after_obj": "T16",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      0.5972,
+      0.3324,
+      0.7299
+     ],
+     "obstacles": [
+      "T16"
+     ],
+     "grid": [
+      145,
+      88,
+      100
+     ],
+     "mc_faces": 9257,
+     "ball_centre": [
+      10.375,
+      138.718,
+      10.087
+     ],
+     "ball_r": 3.7376616123578863,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    22557
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 15038,
+   "vol_removed_mm3": 6.635289759855198,
+   "vol_frac": 0.02158376986302068
+  },
+  "B046": {
+   "rib": 16,
+   "side": "R",
+   "tag": "R16R",
+   "bonded": false,
+   "clear_before": 0.5796302138145246,
+   "clear_before_obj": "T16",
+   "clear_after": 0.5796302138145246,
+   "clear_after_obj": "T16",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    8940
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 5960,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B044": {
+   "rib": 17,
+   "side": "L",
+   "tag": "R17L",
+   "bonded": false,
+   "clear_before": 0.9530179968737761,
+   "clear_before_obj": "T17",
+   "clear_after": 0.9530179968737761,
+   "clear_after_obj": "T17",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    7305
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 4870,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B043": {
+   "rib": 17,
+   "side": "R",
+   "tag": "R17R",
+   "bonded": false,
+   "clear_before": 0.6823102363556424,
+   "clear_before_obj": "T17",
+   "clear_after": 0.6823102363556424,
+   "clear_after_obj": "T17",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    7242
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 4828,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B042": {
+   "rib": 18,
+   "side": "L",
+   "tag": "R18L",
+   "bonded": false,
+   "clear_before": -0.21817140853597355,
+   "clear_before_obj": "T18",
+   "clear_after": 0.12652258820663656,
+   "clear_after_obj": "T18",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      -0.961,
+      0.1166,
+      0.2507
+     ],
+     "obstacles": [
+      "T18"
+     ],
+     "grid": [
+      107,
+      66,
+      79
+     ],
+     "mc_faces": 3353,
+     "ball_centre": [
+      11.046,
+      167.437,
+      7.731
+     ],
+     "ball_r": 2.4218133998900497,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    11595
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 7730,
+   "vol_removed_mm3": 0.4665491824153776,
+   "vol_frac": 0.002644072401907741
+  },
+  "B041": {
+   "rib": 18,
+   "side": "R",
+   "tag": "R18R",
+   "bonded": false,
+   "clear_before": -0.078185331273145,
+   "clear_before_obj": "T18",
+   "clear_after": 0.1219642670553461,
+   "clear_after_obj": "T18",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      0.999,
+      -0.0447,
+      0.002
+     ],
+     "obstacles": [
+      "T18"
+     ],
+     "grid": [
+      100,
+      60,
+      64
+     ],
+     "mc_faces": 2406,
+     "ball_centre": [
+      -14.012,
+      166.892,
+      8.906
+     ],
+     "ball_r": 2.161255952820437,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    10158
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 6772,
+   "vol_removed_mm3": 0.10457602447834802,
+   "vol_frac": 0.0006249330267471745
+  },
+  "B040": {
+   "rib": 19,
+   "side": "L",
+   "tag": "R19L",
+   "bonded": false,
+   "clear_before": 1.3761944325266333,
+   "clear_before_obj": "T19",
+   "clear_after": 1.3761944325266333,
+   "clear_after_obj": "T19",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    5319
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 3546,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B039": {
+   "rib": 19,
+   "side": "R",
+   "tag": "R19R",
+   "bonded": false,
+   "clear_before": 0.9145759160223421,
+   "clear_before_obj": "T19",
+   "clear_after": 0.9145759160223421,
+   "clear_after_obj": "T19",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    5583
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 3722,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B037": {
+   "rib": 20,
+   "side": "L",
+   "tag": "R20L",
+   "bonded": false,
+   "clear_before": 1.8820401384503391,
+   "clear_before_obj": "T20",
+   "clear_after": 1.8820401384503391,
+   "clear_after_obj": "T20",
+   "regions": [],
+   "edge_use": [
+    0,
+    0,
+    5454
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 3636,
+   "vol_removed_mm3": 0.0,
+   "vol_frac": 0.0
+  },
+  "B038": {
+   "rib": 20,
+   "side": "R",
+   "tag": "R20R",
+   "bonded": false,
+   "clear_before": -0.22420208898810692,
+   "clear_before_obj": "T20",
+   "clear_after": 0.11862812488169283,
+   "clear_after_obj": "T20",
+   "regions": [
+    {
+     "end": "head",
+     "plane_n": [
+      0.8078,
+      -0.176,
+      0.5626
+     ],
+     "obstacles": [
+      "T20"
+     ],
+     "grid": [
+      109,
+      69,
+      105
+     ],
+     "mc_faces": 3264,
+     "ball_centre": [
+      -15.223,
+      193.798,
+      5.492
+     ],
+     "ball_r": 2.3978719794266685,
+     "step": 0
+    }
+   ],
+   "edge_use": [
+    0,
+    0,
+    10404
+   ],
+   "dup_half_edges": 0,
+   "open_half_edges": 0,
+   "faces": 6936,
+   "vol_removed_mm3": 0.2898623275570458,
+   "vol_frac": 0.002204007669623309
+  }
+ },
+ "discs": {
+  "DISC_T6-T7_N": {
+   "joint": "T6|T7",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 5.7,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.55,
+    1.37
+   ],
+   "role": "disc + H1 hanger collar",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T7-T8_N": {
+   "joint": "T7|T8",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 5.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.88,
+    1.62
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T8-T9_N": {
+   "joint": "T8|T9",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 6.1,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.78,
+    1.53
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T9-T10_N": {
+   "joint": "T9|T10",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 6.6,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.71,
+    1.72
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T10-T11_N": {
+   "joint": "T10|T11",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 6.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.05,
+    1.93
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T11-T12_N": {
+   "joint": "T11|T12",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 7.6,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.37,
+    2.48
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T12-T13_N": {
+   "joint": "T12|T13",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 8.3,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.15,
+    2.11
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T13-T14_N": {
+   "joint": "T13|T14",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 8.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.56,
+    1.75
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T14-T15_N": {
+   "joint": "T14|T15",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 9.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.76,
+    1.75
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T15-T16_N": {
+   "joint": "T15|T16",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.1,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.31,
+    2.9
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T16-T17_N": {
+   "joint": "T16|T17",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.1,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.54,
+    2.43
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T17-T18_N": {
+   "joint": "T17|T18",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 8.1,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.4,
+    1.9
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T18-T19_N": {
+   "joint": "T18|T19",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.51,
+    1.98
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T19-T20_N": {
+   "joint": "T19|T20",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.85,
+    2.37
+   ],
+   "role": "costal disc (rib seats)",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T20-L1_N": {
+   "joint": "T20|L1",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.7,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.18,
+    2.78
+   ],
+   "role": "disc + fall-arrest collar F",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_T20-L1_L": {
+   "joint": "T20|L1",
+   "pose": "L",
+   "angle_deg": -0.81,
+   "diameter_mm": 10.7,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.24,
+    2.78
+   ],
+   "role": "disc + fall-arrest collar F",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L1-L2_N": {
+   "joint": "L1|L2",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.58,
+    2.96
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L1-L2_B": {
+   "joint": "L1|L2",
+   "pose": "B",
+   "angle_deg": 0.08,
+   "diameter_mm": 10.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.58,
+    2.96
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L1-L2_L": {
+   "joint": "L1|L2",
+   "pose": "L",
+   "angle_deg": -0.76,
+   "diameter_mm": 10.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.64,
+    2.97
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L2-L3_N": {
+   "joint": "L2|L3",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.1,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.88,
+    3.35
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L2-L3_B": {
+   "joint": "L2|L3",
+   "pose": "B",
+   "angle_deg": 0.2,
+   "diameter_mm": 11.1,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.86,
+    3.35
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L2-L3_L": {
+   "joint": "L2|L3",
+   "pose": "L",
+   "angle_deg": -0.66,
+   "diameter_mm": 11.1,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.94,
+    3.36
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L3-L4_N": {
+   "joint": "L3|L4",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.98,
+    3.74
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L3-L4_B": {
+   "joint": "L3|L4",
+   "pose": "B",
+   "angle_deg": 0.35,
+   "diameter_mm": 11.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    2.01,
+    3.72
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L3-L4_L": {
+   "joint": "L3|L4",
+   "pose": "L",
+   "angle_deg": -0.52,
+   "diameter_mm": 11.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.92,
+    3.76
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L4-L5_N": {
+   "joint": "L4|L5",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.93,
+    3.67
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L4-L5_B": {
+   "joint": "L4|L5",
+   "pose": "B",
+   "angle_deg": 0.51,
+   "diameter_mm": 11.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.88,
+    3.67
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L4-L5_L": {
+   "joint": "L4|L5",
+   "pose": "L",
+   "angle_deg": -0.36,
+   "diameter_mm": 11.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.96,
+    3.68
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L5-L6_N": {
+   "joint": "L5|L6",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.64,
+    3.06
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L5-L6_B": {
+   "joint": "L5|L6",
+   "pose": "B",
+   "angle_deg": 0.67,
+   "diameter_mm": 11.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.58,
+    3.07
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L5-L6_L": {
+   "joint": "L5|L6",
+   "pose": "L",
+   "angle_deg": -0.22,
+   "diameter_mm": 11.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.66,
+    3.06
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L6-L7_N": {
+   "joint": "L6|L7",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.62,
+    3.02
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L6-L7_B": {
+   "joint": "L6|L7",
+   "pose": "B",
+   "angle_deg": 0.79,
+   "diameter_mm": 11.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.55,
+    3.01
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L6-L7_L": {
+   "joint": "L6|L7",
+   "pose": "L",
+   "angle_deg": -0.1,
+   "diameter_mm": 11.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.63,
+    3.02
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L7-L8_N": {
+   "joint": "L7|L8",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.79,
+    2.63
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L7-L8_B": {
+   "joint": "L7|L8",
+   "pose": "B",
+   "angle_deg": 0.89,
+   "diameter_mm": 10.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.7,
+    2.62
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L8-L9_N": {
+   "joint": "L8|L9",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.05,
+    2.48
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L8-L9_B": {
+   "joint": "L8|L9",
+   "pose": "B",
+   "angle_deg": 0.95,
+   "diameter_mm": 10.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.97,
+    2.47
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L9-L10_N": {
+   "joint": "L9|L10",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.0,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.88,
+    3.46
+   ],
+   "role": "J2 hinge lock + H2 hanger collar",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L10-L11_N": {
+   "joint": "L10|L11",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.6,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.85,
+    3.79
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L10-L11_B": {
+   "joint": "L10|L11",
+   "pose": "B",
+   "angle_deg": 0.98,
+   "diameter_mm": 11.6,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.77,
+    3.79
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L11-L12_N": {
+   "joint": "L11|L12",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.83,
+    3.78
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L11-L12_B": {
+   "joint": "L11|L12",
+   "pose": "B",
+   "angle_deg": 0.86,
+   "diameter_mm": 10.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.75,
+    3.77
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L11-L12_L": {
+   "joint": "L11|L12",
+   "pose": "L",
+   "angle_deg": -0.26,
+   "diameter_mm": 10.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.85,
+    3.78
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L12-L13_N": {
+   "joint": "L12|L13",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.96,
+    4.04
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L12-L13_B": {
+   "joint": "L12|L13",
+   "pose": "B",
+   "angle_deg": 0.63,
+   "diameter_mm": 10.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.91,
+    4.04
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L12-L13_L": {
+   "joint": "L12|L13",
+   "pose": "L",
+   "angle_deg": -0.48,
+   "diameter_mm": 10.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    2.01,
+    4.05
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L13-L14_N": {
+   "joint": "L13|L14",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.0,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.32,
+    3.29
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L13-L14_B": {
+   "joint": "L13|L14",
+   "pose": "B",
+   "angle_deg": 0.31,
+   "diameter_mm": 11.0,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.29,
+    3.29
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L13-L14_L": {
+   "joint": "L13|L14",
+   "pose": "L",
+   "angle_deg": -0.6,
+   "diameter_mm": 11.0,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.37,
+    3.31
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L14-L15_N": {
+   "joint": "L14|L15",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.7,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.86,
+    3.77
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L14-L15_B": {
+   "joint": "L14|L15",
+   "pose": "B",
+   "angle_deg": -0.07,
+   "diameter_mm": 11.7,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.87,
+    3.77
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L14-L15_L": {
+   "joint": "L14|L15",
+   "pose": "L",
+   "angle_deg": -0.63,
+   "diameter_mm": 11.7,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.92,
+    3.76
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L15-L16_N": {
+   "joint": "L15|L16",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 12.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.61,
+    3.65
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L15-L16_B": {
+   "joint": "L15|L16",
+   "pose": "B",
+   "angle_deg": -0.53,
+   "diameter_mm": 12.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.66,
+    3.66
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L15-L16_L": {
+   "joint": "L15|L16",
+   "pose": "L",
+   "angle_deg": -0.53,
+   "diameter_mm": 12.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.66,
+    3.66
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L16-L17_N": {
+   "joint": "L16|L17",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 12.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.33,
+    3.12
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L16-L17_B": {
+   "joint": "L16|L17",
+   "pose": "B",
+   "angle_deg": -1.06,
+   "diameter_mm": 12.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.43,
+    3.14
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L16-L17_L": {
+   "joint": "L16|L17",
+   "pose": "L",
+   "angle_deg": -0.27,
+   "diameter_mm": 12.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.35,
+    3.13
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L17-Ca1_N": {
+   "joint": "L17|Ca1",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 12.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.05,
+    3.23
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L17-Ca1_B": {
+   "joint": "L17|Ca1",
+   "pose": "B",
+   "angle_deg": -1.61,
+   "diameter_mm": 12.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.22,
+    3.22
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_L17-Ca1_L": {
+   "joint": "L17|Ca1",
+   "pose": "L",
+   "angle_deg": 0.15,
+   "diameter_mm": 12.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.03,
+    3.23
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca1-Ca2_N": {
+   "joint": "Ca1|Ca2",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 12.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.26,
+    3.65
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca1-Ca2_B": {
+   "joint": "Ca1|Ca2",
+   "pose": "B",
+   "angle_deg": -2.14,
+   "diameter_mm": 12.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.49,
+    3.66
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca1-Ca2_L": {
+   "joint": "Ca1|Ca2",
+   "pose": "L",
+   "angle_deg": 0.7,
+   "diameter_mm": 12.5,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.19,
+    3.65
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca2-Ca3_N": {
+   "joint": "Ca2|Ca3",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 12.6,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.37,
+    2.98
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca2-Ca3_B": {
+   "joint": "Ca2|Ca3",
+   "pose": "B",
+   "angle_deg": -2.58,
+   "diameter_mm": 12.6,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.56,
+    2.99
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca2-Ca3_L": {
+   "joint": "Ca2|Ca3",
+   "pose": "L",
+   "angle_deg": 1.32,
+   "diameter_mm": 12.6,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.24,
+    3.09
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca3-Ca4_N": {
+   "joint": "Ca3|Ca4",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 12.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.58,
+    3.81
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca3-Ca4_B": {
+   "joint": "Ca3|Ca4",
+   "pose": "B",
+   "angle_deg": -2.92,
+   "diameter_mm": 12.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.59,
+    3.86
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca3-Ca4_L": {
+   "joint": "Ca3|Ca4",
+   "pose": "L",
+   "angle_deg": 1.94,
+   "diameter_mm": 12.8,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.39,
+    3.78
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca4-Ca5_N": {
+   "joint": "Ca4|Ca5",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 12.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.14,
+    3.09
+   ],
+   "role": "H3 hanger collar",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca4-Ca5_B": {
+   "joint": "Ca4|Ca5",
+   "pose": "B",
+   "angle_deg": -3.18,
+   "diameter_mm": 12.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.13,
+    3.14
+   ],
+   "role": "H3 hanger collar",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca4-Ca5_L": {
+   "joint": "Ca4|Ca5",
+   "pose": "L",
+   "angle_deg": 2.56,
+   "diameter_mm": 12.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.85,
+    3.07
+   ],
+   "role": "H3 hanger collar",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca5-Ca6_N": {
+   "joint": "Ca5|Ca6",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.99,
+    2.1
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca5-Ca6_B": {
+   "joint": "Ca5|Ca6",
+   "pose": "B",
+   "angle_deg": -3.31,
+   "diameter_mm": 11.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.88,
+    2.21
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca5-Ca6_L": {
+   "joint": "Ca5|Ca6",
+   "pose": "L",
+   "angle_deg": 3.1,
+   "diameter_mm": 11.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.96,
+    2.12
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca6-Ca7_N": {
+   "joint": "Ca6|Ca7",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 11.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.92,
+    2.57
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca6-Ca7_B": {
+   "joint": "Ca6|Ca7",
+   "pose": "B",
+   "angle_deg": -3.31,
+   "diameter_mm": 11.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.28,
+    2.53
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca6-Ca7_L": {
+   "joint": "Ca6|Ca7",
+   "pose": "L",
+   "angle_deg": 3.51,
+   "diameter_mm": 11.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.54,
+    2.66
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca7-Ca8_N": {
+   "joint": "Ca7|Ca8",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.97,
+    2.18
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca7-Ca8_B": {
+   "joint": "Ca7|Ca8",
+   "pose": "B",
+   "angle_deg": -3.05,
+   "diameter_mm": 10.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.97,
+    2.28
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca7-Ca8_L": {
+   "joint": "Ca7|Ca8",
+   "pose": "L",
+   "angle_deg": 3.63,
+   "diameter_mm": 10.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.64,
+    2.31
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca8-Ca9_N": {
+   "joint": "Ca8|Ca9",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 10.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.72,
+    2.04
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca8-Ca9_B": {
+   "joint": "Ca8|Ca9",
+   "pose": "B",
+   "angle_deg": -2.64,
+   "diameter_mm": 10.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.75,
+    1.81
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca8-Ca9_L": {
+   "joint": "Ca8|Ca9",
+   "pose": "L",
+   "angle_deg": 3.49,
+   "diameter_mm": 10.4,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    0.66,
+    2.35
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca9-Ca10_N": {
+   "joint": "Ca9|Ca10",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 9.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.58,
+    2.45
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca9-Ca10_B": {
+   "joint": "Ca9|Ca10",
+   "pose": "B",
+   "angle_deg": -2.19,
+   "diameter_mm": 9.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.71,
+    2.39
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca9-Ca10_L": {
+   "joint": "Ca9|Ca10",
+   "pose": "L",
+   "angle_deg": 3.22,
+   "diameter_mm": 9.9,
+   "bore_mm": 2.3,
+   "thickness_mm": [
+    1.31,
+    2.62
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca10-Ca11_N": {
+   "joint": "Ca10|Ca11",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 8.1,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    1.57,
+    2.22
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca10-Ca11_B": {
+   "joint": "Ca10|Ca11",
+   "pose": "B",
+   "angle_deg": -1.61,
+   "diameter_mm": 8.1,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    1.52,
+    2.22
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca10-Ca11_L": {
+   "joint": "Ca10|Ca11",
+   "pose": "L",
+   "angle_deg": 2.69,
+   "diameter_mm": 8.1,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    1.37,
+    2.31
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca11-Ca12_N": {
+   "joint": "Ca11|Ca12",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 7.6,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    1.08,
+    1.67
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca11-Ca12_B": {
+   "joint": "Ca11|Ca12",
+   "pose": "B",
+   "angle_deg": -1.02,
+   "diameter_mm": 7.6,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    1.06,
+    1.73
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca11-Ca12_L": {
+   "joint": "Ca11|Ca12",
+   "pose": "L",
+   "angle_deg": 2.0,
+   "diameter_mm": 7.6,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    1.11,
+    1.74
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca12-Ca13_N": {
+   "joint": "Ca12|Ca13",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 7.1,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.77,
+    1.2
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca12-Ca13_B": {
+   "joint": "Ca12|Ca13",
+   "pose": "B",
+   "angle_deg": -0.57,
+   "diameter_mm": 7.1,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.75,
+    1.21
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca12-Ca13_L": {
+   "joint": "Ca12|Ca13",
+   "pose": "L",
+   "angle_deg": 1.43,
+   "diameter_mm": 7.1,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.82,
+    1.19
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca13-Ca14_N": {
+   "joint": "Ca13|Ca14",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 7.0,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.98,
+    1.54
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca13-Ca14_B": {
+   "joint": "Ca13|Ca14",
+   "pose": "B",
+   "angle_deg": -0.19,
+   "diameter_mm": 7.0,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.98,
+    1.52
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca13-Ca14_L": {
+   "joint": "Ca13|Ca14",
+   "pose": "L",
+   "angle_deg": 0.94,
+   "diameter_mm": 7.0,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.97,
+    1.59
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca14-Ca15_N": {
+   "joint": "Ca14|Ca15",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 6.6,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.6,
+    1.8
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca14-Ca15_B": {
+   "joint": "Ca14|Ca15",
+   "pose": "B",
+   "angle_deg": 0.11,
+   "diameter_mm": 6.6,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.6,
+    1.8
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca14-Ca15_L": {
+   "joint": "Ca14|Ca15",
+   "pose": "L",
+   "angle_deg": 0.5,
+   "diameter_mm": 6.6,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.6,
+    1.77
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca15-Ca16_N": {
+   "joint": "Ca15|Ca16",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 5.8,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.71,
+    1.61
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca15-Ca16_B": {
+   "joint": "Ca15|Ca16",
+   "pose": "B",
+   "angle_deg": 0.31,
+   "diameter_mm": 5.8,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.71,
+    1.6
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca15-Ca16_L": {
+   "joint": "Ca15|Ca16",
+   "pose": "L",
+   "angle_deg": 0.16,
+   "diameter_mm": 5.8,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.71,
+    1.61
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca16-Ca17_N": {
+   "joint": "Ca16|Ca17",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 5.1,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.65,
+    1.54
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca16-Ca17_B": {
+   "joint": "Ca16|Ca17",
+   "pose": "B",
+   "angle_deg": 0.45,
+   "diameter_mm": 5.1,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.65,
+    1.54
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca16-Ca17_L": {
+   "joint": "Ca16|Ca17",
+   "pose": "L",
+   "angle_deg": -0.09,
+   "diameter_mm": 5.1,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.65,
+    1.54
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca17-Ca18_N": {
+   "joint": "Ca17|Ca18",
+   "pose": "N",
+   "angle_deg": 0.0,
+   "diameter_mm": 4.6,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.62,
+    1.29
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca17-Ca18_B": {
+   "joint": "Ca17|Ca18",
+   "pose": "B",
+   "angle_deg": 0.53,
+   "diameter_mm": 4.6,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.62,
+    1.26
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  },
+  "DISC_Ca17-Ca18_L": {
+   "joint": "Ca17|Ca18",
+   "pose": "L",
+   "angle_deg": -0.26,
+   "diameter_mm": 4.6,
+   "bore_mm": 1.3,
+   "thickness_mm": [
+    0.62,
+    1.29
+   ],
+   "role": "disc",
+   "conforming": true,
+   "face_clearance_mm": 0.1
+  }
  }
 }
