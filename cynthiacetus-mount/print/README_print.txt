@@ -2,15 +2,28 @@ Cynthiacetus peruvianus 1:10 装架 · 打印件说明（Bambu Lab，0.4 mm 喷�
 
 一、文件
   B1_Neck_C1-C7.stl                                    B1         34 x    34 x    27 mm  背面朝上
-  B2_Thorax-I_T1-T6.stl                                B2         50 x    48 x    41 mm  背面朝上
+  B2_Thorax-I_T1-T6.stl                                B2         50 x    48 x    42 mm  背面朝上
   B3_Thorax-II_T7-T13.stl                              B3         69 x    72 x    33 mm  背面朝上
   B4_Thorax-III_T14-T20.stl                            B4         87 x    87 x    49 mm  背面朝上
   B5_Lumbar-I_L1-L9_print-in-place.stl                 B5        132 x   133 x    38 mm  侧放（右侧贴床）
-  C1_Lumbar-II_L10-L17_print-in-place.stl              C1        128 x   124 x    38 mm  侧放（右侧贴床）
+  C1_Lumbar-II_L10-L17_print-in-place.stl              C1        128 x   125 x    38 mm  侧放（右侧贴床）
   C2_Caudal-I_Ca1-Ca10_print-in-place.stl              C2        148 x   145 x    35 mm  侧放（右侧贴床）
   C3_Caudal-II_Ca11-Ca21.stl                           C3         62 x    63 x    13 mm  侧放（右侧贴床）
   Ribs_plate_*.stl                                    肋骨（平放，已排在 256 × 256 mm 盘上）
   Coupon_print-in-place_joint_0.15-0.25-0.35.stl     校准试件（先打这个）
+  Block_A1_Skull_with_TMJ_pegs.stl                     A1
+  Block_A2_Mandible_with_TMJ_sockets.stl               A2
+  Block_A3_Hyoid.stl                                   A3
+  Block_A4_J0_saddle_and_clip.stl                      A4
+  Block_B6_Sternal_set_with_sleeve_and_rod.stl         B6
+  Block_B7_Pectoral_sling_rods.stl                     B7
+  Block_B8L_Left_scapula_with_sleeve_and_glenoid_peg.stl B8L
+  Block_B8R_Right_scapula_with_sleeve_and_glenoid_peg.stl B8R
+  Block_B9L_Left_arm_with_glenoid_socket.stl           B9L
+  Block_B9R_Right_arm_with_glenoid_socket.stl          B9R
+  Block_C4L_Left_pelvic_limb_with_sleeve_and_rod.stl   C4L
+  Block_C4R_Right_pelvic_limb_with_sleeve_and_rod.stl  C4R
+  （Block_*：头骨、下颌、舌骨、J0 鞍座、胸骨组、肩带杆、肩胛骨、手臂和骨盆后肢；与骨一起打印的套筒、卡销和卡销座已合在骨的网格里）
 每个脊柱段是一个 STL：椎骨、融合盘、吊环、肋夹和肋头杯在相接处互相重叠 0.3 mm，切片软件会把它们打成一体。不要在切片软件里“拆分为对象”。
 
 二、切片设置（Bambu Studio）
@@ -49,9 +62,18 @@ Cynthiacetus peruvianus 1:10 装架 · 打印件说明（Bambu Lab，0.4 mm 喷�
   6 个吊环（孔径 1.6 mm）在 C4|C5, T20|L1, L6|L7, L14|L15, Ca3|Ca4, Ca11|Ca12 处的神经棘顶上。用 0.5 mm 编织鱼线或尼龙线吊挂，
   按装架姿态调好长度。按这个吊点布置，每个关节和接口承受的弯矩不超过其（按 PLA 松弛打七折后）承载力的 0.36。
 
-八、其他
-  头骨、下颌、舌骨、胸骨组、肩带、肩胛骨、手臂和骨盆后肢仍按原来的分块和锁件打印（见各分块的说明）；
-  那些接口目前仍用钢丝、钢销和镍钛 R 形卡扣。
+八、肩带、胸骨、骨盆、手臂和颌关节（全部打印卡扣，不用金属）
+  打印杆：肩带 2 根（Ø2.4 mm）、胸骨吊杆 1 根（Ø2.0 mm，长 81.2 mm）、骨盆吊杆 2 根（Ø1.8 mm）。D 形截面，平面朝下平放打印，不要支撑。
+  每根杆两端是分瓣倒钩（唇高 0.20 mm，槽 0.45 × 4.5 mm）：
+    根部（75° 保持面）按进与脊柱一起打印的轭座：肩带轭在 T2–T4 下方、胸骨根座在 T5 下方（都在 B2 段里），骨盆轭在 L17 下方（C1 段）。
+      “咔”一声后不再取出。
+    尖端（45° 保持面）卡进与骨一起打印的套筒（肩胛骨、最后一节胸骨、髋骨），推入 0.8–3.0 N，沿杆直拔 1.3–5.3 N 可取下。
+  手臂和下颌：关节盂和颞下颌关节旁的骨太薄，不能打销孔，所以在肩胛骨和头骨上各打印一根带支架的分瓣卡销（Ø2.0 mm，露出 5 mm），
+    在肱骨和下颌上打印卡销座。把手臂（或下颌）沿原来的销轴推上，听到“咔”一声即可；推入约 1.3 N，直拔约 2.2 N。
+    下颌有两根卡销，两侧同时推上。拆的顺序：先手臂，再肩胛骨；先下颌，再头骨。
+  切片：套筒和卡销座的孔口不需要支撑（孔径 2–2.6 mm，可桥接）；如果切片软件在孔里生成支撑，用“支撑屏蔽”把孔口涂掉。
+  仍需胶水的地方和第 1 版一样：手臂各骨、胸骨组、舌骨（粘在头骨上，不再用镍钛销）、骨盆后肢各骨、肋 1、脉弧、右颞下颌垫片和 J0 舌板 / 鞍座。
+  整副骨架不需要任何金属件。
 
 模型来源：MorphoMuseuM M3#1130（Bianucci 等 2023），CC BY-NC 4.0，仅限非商业用途。
 装架与打印设计：Eliguli Han / Vrontiki Synaisthesma。https://github.com/Eliguli712/Antiterrastrae
@@ -62,15 +84,28 @@ Cynthiacetus peruvianus 1:10 mount - print set (Bambu Lab, 0.4 mm nozzle, PLA)
 
 1. Files
   B1_Neck_C1-C7.stl                                    B1         34 x    34 x    27 mm  dorsal side up
-  B2_Thorax-I_T1-T6.stl                                B2         50 x    48 x    41 mm  dorsal side up
+  B2_Thorax-I_T1-T6.stl                                B2         50 x    48 x    42 mm  dorsal side up
   B3_Thorax-II_T7-T13.stl                              B3         69 x    72 x    33 mm  dorsal side up
   B4_Thorax-III_T14-T20.stl                            B4         87 x    87 x    49 mm  dorsal side up
   B5_Lumbar-I_L1-L9_print-in-place.stl                 B5        132 x   133 x    38 mm  left side up (lies on its right side)
-  C1_Lumbar-II_L10-L17_print-in-place.stl              C1        128 x   124 x    38 mm  left side up (lies on its right side)
+  C1_Lumbar-II_L10-L17_print-in-place.stl              C1        128 x   125 x    38 mm  left side up (lies on its right side)
   C2_Caudal-I_Ca1-Ca10_print-in-place.stl              C2        148 x   145 x    35 mm  left side up (lies on its right side)
   C3_Caudal-II_Ca11-Ca21.stl                           C3         62 x    63 x    13 mm  left side up (lies on its right side)
   Ribs_plate_*.stl                                    ribs, flat, packed on 256 x 256 mm plates
   Coupon_print-in-place_joint_0.15-0.25-0.35.stl     calibration coupon (print this first)
+  Block_A1_Skull_with_TMJ_pegs.stl                     A1
+  Block_A2_Mandible_with_TMJ_sockets.stl               A2
+  Block_A3_Hyoid.stl                                   A3
+  Block_A4_J0_saddle_and_clip.stl                      A4
+  Block_B6_Sternal_set_with_sleeve_and_rod.stl         B6
+  Block_B7_Pectoral_sling_rods.stl                     B7
+  Block_B8L_Left_scapula_with_sleeve_and_glenoid_peg.stl B8L
+  Block_B8R_Right_scapula_with_sleeve_and_glenoid_peg.stl B8R
+  Block_B9L_Left_arm_with_glenoid_socket.stl           B9L
+  Block_B9R_Right_arm_with_glenoid_socket.stl          B9R
+  Block_C4L_Left_pelvic_limb_with_sleeve_and_rod.stl   C4L
+  Block_C4R_Right_pelvic_limb_with_sleeve_and_rod.stl  C4R
+  (Block_*: skull, mandible, hyoid, J0 saddle, sternal set, sling rods, scapulae, arms and pelvic limbs; sleeves, pegs and peg sockets that print with a bone are merged into that bone's mesh)
 Each spine segment is one STL: vertebrae, fusion plugs, eyelets, rib clips and head cups overlap by 0.3 mm where they meet,
 so the slicer prints the segment as one piece. Do not "split to objects".
 
@@ -113,9 +148,21 @@ so the slicer prints the segment as one piece. Do not "split to objects".
   and set the lengths to the mount pose. With these hangers no joint or junction sees more than 0.36 of its holding
   capacity (capacity derated to 70 % for PLA stress relaxation).
 
-8. Everything else
-  Skull, mandible, hyoid, sternal set, sling, scapulae, arms and pelvic limbs print as before (see their block notes);
-  those joints still use steel wires, steel pins and NiTi R-clips.
+8. Sling, sternum, pelvis, arms and jaw (all printed snaps, no metal)
+  Printed rods: two sling rods (2.4 mm), one sternal drop rod (2.0 mm, 81.2 mm long), two pelvic rods (1.8 mm). D-section: print them
+  flat face down, no supports. Each end is a split barb (lip 0.20 mm, slot 0.45 x 4.5 mm):
+    the root end (75 deg retaining face) presses into a yoke printed with the spine: the sling yoke under T2-T4 and the sternal root
+      under T5 (both in segment B2), the pelvic yoke under L17 (segment C1). Once it clicks it stays.
+    the tip end (45 deg) clicks into a sleeve printed with its bone (scapula, last sternebra, innominate): 0.8-3.0 N in,
+      1.3-5.3 N to pull it straight off.
+  Arms and mandible: the bone round the glenoid and the jaw joints is too thin for a pin hole, so a split peg on a bracket (2.0 mm,
+    5 mm free) prints with the scapula and with the skull, and a socket block with the humerus and with the mandible. Push the arm
+    (or mandible) on along the old pin axis until it clicks: about 1.3 N in, 2.2 N out. The mandible sits on two pegs at once.
+    Take the arm off before the scapula, the mandible before the skull.
+  Slicing: socket mouths (2-2.6 mm) bridge without supports; if the slicer puts supports inside a socket, paint it out with a support blocker.
+  Glue is used only where the first build bonds too: the arm bones, the sternal set, the hyoid (now glued to the skull instead of NiTi
+  pins), the pelvic limb bones, rib 1, the chevrons, the right jaw spacer and the J0 tongue and saddle.
+  The skeleton needs no metal at all.
 
 Source data: MorphoMuseuM M3#1130 (Bianucci et al. 2023), CC BY-NC 4.0, non-commercial use only.
 Mount and print design: Eliguli Han / Vrontiki Synaisthesma. https://github.com/Eliguli712/Antiterrastrae

@@ -1,8 +1,8 @@
-# Cynthiacetus 1:10 mount: print blocks, a print-in-place spine and snaps
+# Cynthiacetus 1:10 mount: an all-PLA snap-fit build and the first, metal-supported build
 
-Supplement to *Modular Vertebral Articulation and Living Postures in a 1:10 Cynthiacetus peruvianus Mount* (Eliguli Han, 2026; [paper](paper/Cynthiacetus_1-10_mount_paper.pdf), [LaTeX source](paper/Cynthiacetus_paper_LaTeX.zip)).
+Supplement to *Modular Vertebral Articulation and Living Postures in a 1:10 Cynthiacetus peruvianus Mount* (Eliguli Han, 2026; [paper](paper/Cynthiacetus_1-10_mount_paper.pdf), review draft of 8 November 2026, [changes against the 7 November draft](paper/Cynthiacetus_1-10_mount_paper_changes.pdf), [LaTeX source](paper/Cynthiacetus_paper_LaTeX.zip)).
 
-**Interactive viewer:** [eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/](https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/) — one page with no external scripts. It colours the mount by module, by print block, by the opal texture or by the head residual, explodes the 20 blocks and animates eight assembly sequences (six double-slide locks, one type-A and one type-B rib clip). Select a block to download its print-ready STL files for a 256 × 256 mm Bambu Lab bed, one part at a time or the whole block as a zip; the files are written in the page from `parts/<block>.bin` and match the release files. With a block selected, drag it in the view to pull it away; **Undo** (or Ctrl/Cmd+Z) puts it back step by step and **Reset all** returns everything.
+**Interactive viewer:** [eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/](https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/) — one page with no external scripts. A switch at the top chooses the build: **all-PLA snaps** (default; no metal at all) or the **metal-supported** first release (steel and NiTi cores, cast discs, wires, pins and NiTi R-clips); each build has its own blocks, demonstrations, numbers and STL downloads. It colours the mount by module, by print block, by the opal texture or by the head residual, explodes the 20 blocks and animates eight assembly sequences (six double-slide locks, one type-A and one type-B rib clip). Select a block to download its print-ready STL files for a 256 × 256 mm Bambu Lab bed, one part at a time or the whole block as a zip; the files are written in the page from `parts/<block>.bin` and match the release files. With a block selected, drag it in the view to pull it away; **Undo** (or Ctrl/Cmd+Z) puts it back step by step and **Reset all** returns everything.
 
 ![The 20 print blocks, exploded](img/blocks_exploded.png)
 
@@ -11,6 +11,8 @@ The three transport modules of the paper (A head, B trunk, C locomotor unit) are
 * **Slide I** carries the load: a 13 mm tunnel at the head, a steel wire or pin elsewhere.
 * **Slide II** locks slide I: an R-clip leg slides across it into a notch.
 * **Snap**: the R-clip clicks into place, so slide II cannot drift out. The snap carries no service load.
+
+That is the first build. In the all-PLA build the wires and pins become printed rods and pegs whose own split barbs click into their sockets; see [All-PLA girdle and jaw snaps](#all-pla-girdle-and-jaw-snaps-v2). The J0 head lock was printed from the start and stays.
 
 ## Blocks
 
@@ -34,6 +36,8 @@ The three transport modules of the paper (A head, B trunk, C locomotor unit) are
 | C3 | Caudal II Ca11–Ca21 + chevrons | 尾椎后段 + 脉弧 | 15 | 4.5 g | printed as one: 10 fusion plugs, eyelet on Ca11 |
 | C4L, C4R | Pelvic limb: innominate + hind-limb elements | 骨盆–后肢 | 5 + 5 | 0.5 g each | innominate sleeve |
 
+Lock parts as in the first build. In the all-PLA build the sling yoke and the sternal root print with segment B2 and the pelvic yoke with C1; the sleeves, peg brackets and peg sockets print with their bones; B7 holds the two printed sling rods, B6 and C4L/R one rod each.
+
 Module masses: A 37.7 g, B 104.3 g, C 78.7 g; 221 g of PLA in total. Bones use the paper's calibrated 1.15 g/cm³; solid lock parts use 1.24 g/cm³.
 
 ## J0: the support behind the skull
@@ -55,7 +59,7 @@ The snap uses the cantilever formula of the Bayer snap-joint guide, f = 0.67 · 
 
 J1 (C1|C2) is unchanged from the paper: an 8 mm spigot through the dens into a brass tube, with a cross-pin.
 
-## Shoulder sling, sternum, arms, mandible and pelvis
+## Shoulder sling, sternum, arms, mandible and pelvis (first build: steel)
 
 ![Pectoral sling and sternal drop](img/pectoral_sling.png)
 
@@ -75,7 +79,7 @@ Every wire and pin has one filed flat (0.6 mm wide; 0.30 mm deep on 1.2 mm wire,
 
 ## Vertebral joints and rib clips
 
-The print set below replaces the paper's steel core, cast discs, NiTi rib springs and rib pins with printed joints. (The girdles, jaw and sternum still hang on the wires, pins and R-clips described above.)
+The print set below replaces the paper's steel core, cast discs, NiTi rib springs and rib pins with printed joints. (In the first build the girdles, jaw and sternum hang on the wires, pins and R-clips described above; the all-PLA build replaces those too, see the next section.)
 
 ![Section through L4|L5 as printed and pushed home](img/joint_L4-L5.png)
 
@@ -97,7 +101,25 @@ Each U-clip has two arms either side of the rib neck, rooted in a base past the 
 
 **Rib fit.** The scan pose has rib tips 1–6 inside the sternal ribs (up to 1.5 mm), several rib heads and proximal ends inside their own vertebra and rib 1 inside C6/C7. Printed parts cannot overlap. On 22 ribs the contact zone was rebuilt as *rib minus (other bone grown by 0.15 mm)*, over the clip paths, over the sternal set sliding 18 mm off its drop wire and, for rib 1, over block B1 sliding onto the core, then stitched back to the untouched rest of the rib as one closed mesh. 0.1–29.3 mm³ came off per rib (the most from rib tips 1, 4 and 5). Afterwards every rib clears every bone by at least 0.09 mm when seated and along its path; the whole-surface path check at 0.1 mm steps gives at least 0.12 mm. Details per rib are in `data/Locks.json` under `rib_clips` and `rib_fit`.
 
+## All-PLA girdle and jaw snaps (v2)
+
+![Printed sling rod and scapular sleeve (left); the jaw pegs and their sockets (right)](img/pla_snaps.png)
+
+The second build has no metal at all. The steel wires of the pectoral sling, the sternal drop and the pelvic sling become printed rods on the same axes, and the pins of the glenoid and jaw joints become printed pegs beside the joints. Every rod or peg end is a split barb: two prongs separated by a 0.45 × 4.5 mm slot, each with a 0.20 mm lip and a 30° lead-in; its socket has a bore 0.10 mm larger than the rod and a groove that the lips drop into. Root ends have a 75° retaining face and stay once pressed into their yoke; tip ends have a 45° face and come off with a straight pull. The rods are D-sections (flat at 0.75 r), printed flat face down, so they cannot turn in their sockets. Prong strain is 1.0–1.4 %; the forces follow the cantilever formula of [1] with the PLA data of [2] and μ = 0.25.
+
+| Joint | Printed parts | Ø | Length | Push in | Pull out | Socket wall |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| PS L/R, sling to scapula | rod; root in the yoke under T2–T4 (printed with B2), tip in the scapular sleeve | 2.4 mm | 34.5 / 45.5 mm | 3.0 N | 5.3 N | ≥ 0.74 mm |
+| ST, sternal drop | rod; root under T5 (printed with B2), tip in the sleeve on the last sternebra | 2.0 mm | 81.2 mm | 1.3 N | 2.2 N | ≥ 1.14 mm |
+| PV L/R, pelvic limb | rod; root in the pelvic yoke under L17 (printed with C1), tip in the innominate sleeve | 1.8 mm | 14.7 / 15.1 mm | 0.8 N | 1.3 N | ≥ 0.86 mm |
+| G L/R, arm to scapula | peg on a bracket printed with the scapula; socket block printed with the humerus | 2.0 mm | 5 mm free | 1.3 N | 2.2 N | ≥ 0.74 mm |
+| TMJ L/R, mandible to skull | two pegs on brackets printed with the skull; socket blocks printed with the mandible | 2.0 mm | 5 mm free | 2 × 1.3 N | 2 × 2.2 N | ≥ 0.75 mm |
+
+At the glenoid and the jaw joints the bone round the old pin axis is too thin for a printed pin, so the peg stands beside the joint. A search over lines parallel to the withdrawal direction placed it 7.0 / 6.0 mm from the left / right glenoid and 4.5 mm from each jaw joint, with the bracket and the socket block each within reach of their own bone, 0.35 mm clear of every other bone and clear of the moving bones along their whole path. Swept over 800 directions, the arm and the mandible leave along the old pin axis (within 3–4°) without touching other bone, and the pegs use that direction. Where a sleeve socket reached into its bone the rod tip was set back (sternal drop 1.6 mm, right pelvic rod 2.0 mm) or, for the right scapula, the socket was cut from the bone mesh, so the slicer cannot fill it. The rods clear every other bone by at least 2.6 mm. The hyoid is glued to the skull instead of hanging on NiTi pins.
+
 ## Assembly order
+
+Steps 5–7 are for the metal-supported build; the all-PLA variant follows the list.
 
 1. Print the coupons: the J0 clearance coupon (tunnels at 0.15 / 0.20 / 0.25 / 0.30 mm) and the print-in-place joint coupon (grip 0.15 / 0.25 / 0.35 mm, 1–3 grooves). Keep the printer settings whose joint pushes home, clicks and then holds a pose; the spine is drawn at 0.25 mm.
 2. Print the spine segments as they lie in the files (articulated ones on their right side; tree supports on the build plate only), the rib plates and the chevrons. Remove the supports and push each articulated segment together along the spine until every joint has clicked into its seat.
@@ -107,18 +129,20 @@ Each U-clip has two arms either side of the rib neck, rooted in a base past the 
 6. Slide each scapula onto its sling wire and lock it, then each arm onto its glenoid pin; slide the pelvic limbs on and lock them.
 7. Slide the mandible onto the TMJ pins and lock it. Then slide the head caudally into the J0 tunnel, push the R-clip in from the right until it clicks.
 
+**All-PLA build, instead of steps 5–7:** glue the J0 saddle under the atlas, the J0 tongue under the skull, the jaw spacer on the right glenoid fossa and the hyoid to the skull; press the root end of each printed rod into its yoke (sling rods under T2–T4 and the sternal rod under T5, both in segment B2; pelvic rods under L17 in C1) until it clicks; slide the sternal set up its rod until the tip clicks into its sleeve, each scapula along its sling rod, each pelvic limb up its rod; push each arm along the old pin axis onto its glenoid peg and the mandible onto both jaw pegs at once; then slide the head into the J0 tunnel and push its R-clip in.
+
 To take the mount apart, reverse the order: arm before scapula, clip before slide, sternal set before ribs.
 
 ![Head residual](img/head_residual.png)
 
 ## Files
 
-* `index.html` — the interactive viewer; `parts/*.bin` — the print-ready parts of each block, which the viewer turns into STL files.
+* `index.html` — the interactive viewer; `parts/*.bin` — the print-ready parts of each block of the all-PLA build, which the viewer turns into STL files; `metal/data.json` and `metal/parts/*.bin` — the same for the first, metal-supported build.
 * `data/` — `SubBlocks.json`, `Locks.json` (parameters, clearance checks, mechanics), `Hardware_List.csv`, `Drill_List.csv`.
 * `print/Cynthiacetus_1-10_Locks_and_Hardware.zip` — every printed lock part in print orientation, the clearance coupon and the lists.
-* `print/README_print.txt` — slicer settings, the joint coupon and the push-home step for the print-in-place spine; `data/print_in_place.json` — every joint, clip and junction with its checks.
-* Release: `Cynthiacetus_1-10_PrintInPlace_Bambu.zip` — the eight spine segments, two rib plates, the chevrons and the joint coupon, laid out for a 256 × 256 mm bed.
-* `paper/` — the five-page paper and its LaTeX source.
+* `print/README_print.txt` — slicer settings, the joint coupon, the push-home step for the print-in-place spine and the printed rods and pegs; `data/print_in_place.json` — every joint, clip, junction and snap with its checks.
+* Release [cynthiacetus-1-10-v2](https://github.com/Eliguli712/Antiterrastrae/releases): `Cynthiacetus_1-10_AllPLA_Bambu.zip` — the whole skeleton without metal for a 256 × 256 mm bed: eight spine segments, two rib plates, the chevrons, twelve block plates (head, hyoid, J0 saddle, sternal set, sling rods, scapulae, arms, pelvic limbs) and the joint coupon; the note as PDF, with the changes marked, and its LaTeX source. Release v1 keeps `Cynthiacetus_1-10_PrintInPlace_Bambu.zip` (the spine alone).
+* `paper/` — the five-page paper, the same with the changes against the 7 November draft marked, and the LaTeX source of both.
 * Release [cynthiacetus-1-10-v1](https://github.com/Eliguli712/Antiterrastrae/releases): the full print sets. `Cynthiacetus_1-10_SubBlocks_3MF.zip` holds the 20 block plates and the module assemblies; `Cynthiacetus_1-10_SubBlocks_STL.zip` holds one STL per part. The release also carries the opal head in OBJ / STL / 3MF and the three transport modules, with SHA-256 checksums.
 
 ## 中文摘要
@@ -128,7 +152,8 @@ To take the mount apart, reverse the order: arm before scapula, clip before slid
 * **头骨后方支撑（J0）**：舌板粘在基枕骨下方，滑进寰椎鞍座里 13 mm 长的隧道。打印的 R 形卡扣从右侧插入，外腿应变 0.74%（频繁插拔上限 1.4%），推入力 0.6–0.9 N。
 * **肩带**：鲸类没有锁骨，这里用粘在 T3 腹面的轭件和两根 1.2 mm 弹簧钢丝代替，钢丝从肋间穿出，接到左右肩胛骨的套筒上。
 * **胸骨组**：改挂在 T5 下的吊线上，不再压在肋尖上。
-* **其他接口**：手臂、下颌和骨盆后肢都用销或钢丝，加 0.5 mm 镍钛 R 形卡扣。
+* **其他接口（第 1 版）**：手臂、下颌和骨盆后肢都用销或钢丝，加 0.5 mm 镍钛 R 形卡扣。
+* **全 PLA 版（第 2 版，网页默认）**：整副骨架不用金属。肩带、胸骨吊线和骨盆吊线的钢丝换成平放打印的 D 形截面杆（Ø2.4 / 2.0 / 1.8 mm），两端是分瓣倒钩（唇高 0.20 mm，槽 0.45 × 4.5 mm）：根部 75° 卡进与脊柱一起打印的轭座后不再拆，尖端 45° 卡进与骨一起打印的套筒，推入 0.8–3.0 N、拔出 1.3–5.3 N。关节盂和颞下颌关节旁的骨太薄，改为在肩胛骨和头骨上打印带支架的分瓣卡销（Ø2.0 mm，离关节 4.5–7.0 mm），在肱骨和下颌上打印卡销座，沿原销轴推上即“咔”一声卡住（每根 1.3 N 推入、2.2 N 拔出）。舌骨改为粘在头骨上。网页左上角可在两个版本之间切换。
 * **一体打印可动脊柱**：腰椎和尾椎的 24 个关节一体打印。球在后一节椎体的打印腔里打印（四周 0.35 mm 间隙），打印时每个关节拉开 2.5–2.9 mm。打印后沿脊柱推一下，球进入前方小 0.25 mm 的座，四瓣弹指抱紧，可摆姿势并保持（矢状面 5.5–16.1 N·mm，每关节 ±9°）。这几段侧放打印，抱紧的弹指正好在背腹两侧。
 * **刚性段与段间连接**：颈、胸、尾尖整体打印（融合盘）；段间用方形插榫（C7|T1、T6|T7、T13|T14）或可拆卡扣球（T20|L1、L9|L10、L17|Ca1、Ca10|Ca11）。不再用钢芯和椎间盘。
 * **吊挂**：6 个吊环（C4|C5、T20|L1、L6|L7、L14|L15、Ca3|Ca4、Ca11|Ca12），每个关节和接口的弯矩不超过承载力的 0.36（承载力按 PLA 松弛打七折）。
@@ -143,4 +168,4 @@ To take the mount apart, reverse the order: arm before scapula, clip before slid
 3. *Clavicula.* Lexikon der Biologie, Spektrum Akademischer Verlag (1999): the clavicle is absent in carnivores, ungulates, whales and sirenians.
 4. G. Bianucci, O. Lambert, M. Urbina et al. 3D models related to the publication: A heavyweight early whale pushes the boundaries of vertebrate morphology. *MorphoMuseuM* e187 (2023), M3#1130, doi:10.18563/m3.sf.1130.
 
-**Credit and licence.** Specimen MNHN.F.PRU10, Muséum national d'Histoire naturelle, Paris. 3D source MorphoMuseuM M3#1130, licensed CC BY-NC 4.0: these derived files are for non-commercial use only, with this credit. Mount, blocks, locks and the print-in-place spine: Eliguli Han / Vrontiki Synaisthesma.
+**Credit and licence.** Specimen MNHN.F.PRU10, Muséum national d'Histoire naturelle, Paris. 3D source MorphoMuseuM M3#1130, licensed CC BY-NC 4.0: these derived files are for non-commercial use only, with this credit. Mount, blocks, locks, the print-in-place spine and the all-PLA snaps: Eliguli Han / Vrontiki Synaisthesma.

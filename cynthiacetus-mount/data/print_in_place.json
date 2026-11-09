@@ -3058,5 +3058,159 @@
    "insert_max": 0.1181,
    "flex_arms": 2
   }
+ },
+ "girdle_and_jaw_snaps": {
+  "note": "All-PLA locks replacing the steel wires, pins and NiTi R-clips. Rods: D-section, printed flat, split barbed ends (lip 0.20 mm, slot 0.45 x 4.5 mm). Pegs: split barbed peg on a bracket printed with the fixed bone, socket block printed with the moving bone; slide along the old pin axis (free withdrawal checked over 800 directions). Forces from a cantilever-prong model, E 2346.5 MPa, friction 0.25.",
+  "rods": {
+   "PS_L": {
+    "length": 34.542,
+    "strain": 0.014,
+    "F_in": 3.046,
+    "F_out": 5.251,
+    "tipback": 0.7,
+    "sleeve_overlap_mm3": 13.53,
+    "diameter": 2.4,
+    "root_face_deg": 75,
+    "tip_face_deg": 45,
+    "socket_wall_mm": {
+     "sleeve": 1.14,
+     "yoke": 1.02
+    },
+    "socket_into_bone_mm": 0.0
+   },
+   "PS_R": {
+    "length": 45.457,
+    "strain": 0.014,
+    "F_in": 3.046,
+    "F_out": 5.251,
+    "tipback": 0.7,
+    "sleeve_overlap_mm3": 16.66,
+    "diameter": 2.4,
+    "root_face_deg": 75,
+    "tip_face_deg": 45,
+    "socket_wall_mm": {
+     "sleeve": 1.15,
+     "yoke": 0.74
+    },
+    "socket_into_bone_mm": 0.0
+   },
+   "ST": {
+    "length": 81.209,
+    "strain": 0.011,
+    "F_in": 1.275,
+    "F_out": 2.198,
+    "tipback": 1.6,
+    "sleeve_overlap_mm3": 4.01,
+    "diameter": 2.0,
+    "root_face_deg": 75,
+    "tip_face_deg": 45,
+    "socket_wall_mm": {
+     "sleeve": 1.14,
+     "yoke": 1.85
+    },
+    "socket_into_bone_mm": 0.0
+   },
+   "PV_L": {
+    "length": 14.746,
+    "strain": 0.01,
+    "F_in": 0.758,
+    "F_out": 1.307,
+    "tipback": 0.7,
+    "sleeve_overlap_mm3": 9.87,
+    "diameter": 1.8,
+    "root_face_deg": 75,
+    "tip_face_deg": 45,
+    "socket_wall_mm": {
+     "sleeve": 1.04,
+     "yoke": 0.86
+    },
+    "socket_into_bone_mm": 0.0
+   },
+   "PV_R": {
+    "length": 15.051,
+    "strain": 0.01,
+    "F_in": 0.758,
+    "F_out": 1.307,
+    "tipback": 2.0,
+    "sleeve_overlap_mm3": 10.12,
+    "diameter": 1.8,
+    "root_face_deg": 75,
+    "tip_face_deg": 45,
+    "socket_wall_mm": {
+     "sleeve": 1.05,
+     "yoke": 0.9
+    },
+    "socket_into_bone_mm": 0.0
+   }
+  },
+  "pegs": {
+   "G_L": {
+    "offset": 7.0,
+    "angle": 330.0,
+    "peg_d": 2.0,
+    "peg_free": 5.0,
+    "strain": 0.011,
+    "F_in": 1.275,
+    "F_out": 2.198,
+    "retaining_face_deg": 45,
+    "socket_wall_mm": 0.74,
+    "slide_axis": [
+     0.8979,
+     0.424,
+     -0.1188
+    ]
+   },
+   "G_R": {
+    "offset": 6.0,
+    "angle": 190.0,
+    "peg_d": 2.0,
+    "peg_free": 5.0,
+    "strain": 0.011,
+    "F_in": 1.275,
+    "F_out": 2.198,
+    "retaining_face_deg": 45,
+    "socket_wall_mm": 0.74,
+    "slide_axis": [
+     -0.7733,
+     0.6282,
+     0.0862
+    ]
+   },
+   "TMJ_L": {
+    "offset": 4.5,
+    "angle": 220.0,
+    "peg_d": 2.0,
+    "peg_free": 5.0,
+    "strain": 0.011,
+    "F_in": 1.275,
+    "F_out": 2.198,
+    "retaining_face_deg": 45,
+    "socket_wall_mm": 0.75,
+    "slide_axis": [
+     -0.1293,
+     -0.9174,
+     -0.3763
+    ]
+   },
+   "TMJ_R": {
+    "offset": 4.5,
+    "angle": 20.0,
+    "peg_d": 2.0,
+    "peg_free": 5.0,
+    "strain": 0.011,
+    "F_in": 1.275,
+    "F_out": 2.198,
+    "retaining_face_deg": 45,
+    "socket_wall_mm": 0.75,
+    "slide_axis": [
+     -0.1293,
+     -0.9174,
+     -0.3763
+    ]
+   }
+  },
+  "carved_bones": [
+   "B009"
+  ]
  }
 }
