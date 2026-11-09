@@ -113,9 +113,20 @@ The second build has no metal at all. The steel wires of the pectoral sling, the
 | ST, sternal drop | rod; root under T5 (printed with B2), tip in the sleeve on the last sternebra | 2.0 mm | 81.2 mm | 1.3 N | 2.2 N | ≥ 1.14 mm |
 | PV L/R, pelvic limb | rod; root in the pelvic yoke under L17 (printed with C1), tip in the innominate sleeve | 1.8 mm | 14.7 / 15.1 mm | 0.8 N | 1.3 N | ≥ 0.86 mm |
 | G L/R, arm to scapula | peg on a bracket printed with the scapula; socket block printed with the humerus | 2.0 mm | 5 mm free | 1.3 N | 2.2 N | ≥ 0.74 mm |
-| TMJ L/R, mandible to skull | two pegs on brackets printed with the skull; socket blocks printed with the mandible | 2.0 mm | 5 mm free | 2 × 1.3 N | 2 × 2.2 N | ≥ 0.75 mm |
 
-At the glenoid and the jaw joints the bone round the old pin axis is too thin for a printed pin, so the peg stands beside the joint. A search over lines parallel to the withdrawal direction placed it 7.0 / 6.0 mm from the left / right glenoid and 4.5 mm from each jaw joint, with the bracket and the socket block each within reach of their own bone, 0.35 mm clear of every other bone and clear of the moving bones along their whole path. Swept over 800 directions, the arm and the mandible leave along the old pin axis (within 3–4°) without touching other bone, and the pegs use that direction. Where a sleeve socket reached into its bone the rod tip was set back (sternal drop 1.6 mm, right pelvic rod 2.0 mm) or, for the right scapula, the socket was cut from the bone mesh, so the slicer cannot fill it. The rods clear every other bone by at least 2.6 mm. The hyoid is glued to the skull instead of hanging on NiTi pins.
+At the glenoid the bone round the old pin axis is too thin for a printed pin, so the peg stands beside the joint. A search over lines parallel to the withdrawal direction placed it 7.0 / 6.0 mm from the left / right glenoid, with the bracket and the socket block each within reach of their own bone, 0.35 mm clear of every other bone and clear of the moving bones along their whole path. Swept over 800 directions, the arm leaves along the old pin axis (within 3°) without touching other bone, and the peg uses that direction.
+
+![The jaw at -18° (teeth meet), in the scan pose and at +23° (hyoid)](img/jaw_hinge.png)
+
+**Jaw hinge.** The mandible opens and stays where it is put. It turns about the line through both jaw joints (38.7 mm apart, almost exactly left–right). On that line a 3.0 mm pin stands at each joint, held by brackets printed with the skull; on each condyle a C-ring (4.4 mm across, 0.7 mm wall, 3 mm wide, wrapping 200°) is printed with the bone and opens backwards and up, so the mandible snaps onto both pins from the front and below, about 40° under the horizontal. Two grip pads, 14° short of the ring tips, press the pin with 0.05 mm interference; the rest of the bore is line-to-line and the root of the ring is fused to the condyle over ±20°. An in-plane curved-beam model of the ring (2-D frame elements, unilateral contact at the pads, E = 2346.5 MPa [2], μ = 0.25) gives:
+
+| Grip | Friction torque per side | Strain, seated / snapping | Snap on / off per side |
+| ---: | ---: | ---: | ---: |
+| 0.03 mm | 1.9 N·mm | 0.71 / 1.14 % | 6.2 / 2.8 N |
+| **0.05 mm** (default) | 3.2 N·mm | 1.18 / 1.45 % | 7.8 / 3.6 N |
+| 0.08 mm | 5.1 N·mm | 1.89 / 1.92 % | 10.3 / 4.8 N |
+
+The mandible (9.7 g) pulls with at most 2.0 N·mm per side over the range, so the default grip holds it even after 30 % stress relaxation. From the scan pose the jaw closes 18° until the teeth meet and opens 23° until the back of the mandible reaches the hyoid. The skull is relieved round the rings and along their snap-on path (24 mm³), the condyles round the pins and brackets over the whole range (37 mm³ in all); over the range and along the snap-on path every part clears the others by at least 0.22 mm (checked on a 0.05 mm grid). Such small interferences depend on the printer, so the print set has a jaw-hinge coupon with 0.03 / 0.05 / 0.08 mm pads and the mandible in all three versions. The right jaw spacer of the first build is no longer needed. In the viewer, the **Jaw** slider turns the mandible through the range. Where a sleeve socket reached into its bone the rod tip was set back (sternal drop 1.6 mm, right pelvic rod 2.0 mm) or, for the right scapula, the socket was cut from the bone mesh, so the slicer cannot fill it. The rods clear every other bone by at least 2.6 mm. The hyoid is glued to the skull instead of hanging on NiTi pins.
 
 ## Assembly order
 
@@ -129,7 +140,7 @@ Steps 5–7 are for the metal-supported build; the all-PLA variant follows the l
 6. Slide each scapula onto its sling wire and lock it, then each arm onto its glenoid pin; slide the pelvic limbs on and lock them.
 7. Slide the mandible onto the TMJ pins and lock it. Then slide the head caudally into the J0 tunnel, push the R-clip in from the right until it clicks.
 
-**All-PLA build, instead of steps 5–7:** glue the J0 saddle under the atlas, the J0 tongue under the skull, the jaw spacer on the right glenoid fossa and the hyoid to the skull; press the root end of each printed rod into its yoke (sling rods under T2–T4 and the sternal rod under T5, both in segment B2; pelvic rods under L17 in C1) until it clicks; slide the sternal set up its rod until the tip clicks into its sleeve, each scapula along its sling rod, each pelvic limb up its rod; push each arm along the old pin axis onto its glenoid peg and the mandible onto both jaw pegs at once; then slide the head into the J0 tunnel and push its R-clip in.
+**All-PLA build, instead of steps 5–7:** glue the J0 saddle under the atlas, the J0 tongue under the skull and the hyoid to the skull; press the root end of each printed rod into its yoke (sling rods under T2–T4 and the sternal rod under T5, both in segment B2; pelvic rods under L17 in C1) until it clicks; slide the sternal set up its rod until the tip clicks into its sleeve, each scapula along its sling rod, each pelvic limb up its rod; push each arm along the old pin axis onto its glenoid peg; press the mandible onto both hinge pins at once from the front and below; then slide the head into the J0 tunnel and push its R-clip in.
 
 To take the mount apart, reverse the order: arm before scapula, clip before slide, sternal set before ribs.
 
@@ -141,7 +152,7 @@ To take the mount apart, reverse the order: arm before scapula, clip before slid
 * `data/` — `SubBlocks.json`, `Locks.json` (parameters, clearance checks, mechanics), `Hardware_List.csv`, `Drill_List.csv`.
 * `print/Cynthiacetus_1-10_Locks_and_Hardware.zip` — every printed lock part in print orientation, the clearance coupon and the lists.
 * `print/README_print.txt` — slicer settings, the joint coupon, the push-home step for the print-in-place spine and the printed rods and pegs; `data/print_in_place.json` — every joint, clip, junction and snap with its checks.
-* Release [cynthiacetus-1-10-v2](https://github.com/Eliguli712/Antiterrastrae/releases): `Cynthiacetus_1-10_AllPLA_Bambu.zip` — the whole skeleton without metal for a 256 × 256 mm bed: eight spine segments, two rib plates, the chevrons, twelve block plates (head, hyoid, J0 saddle, sternal set, sling rods, scapulae, arms, pelvic limbs) and the joint coupon; the note as PDF, with the changes marked, and its LaTeX source. Release v1 keeps `Cynthiacetus_1-10_PrintInPlace_Bambu.zip` (the spine alone).
+* Release [cynthiacetus-1-10-v2](https://github.com/Eliguli712/Antiterrastrae/releases): `Cynthiacetus_1-10_AllPLA_Bambu.zip` — the whole skeleton without metal for a 256 × 256 mm bed: eight spine segments, two rib plates, the chevrons, twelve block plates (head, hyoid, J0 saddle, sternal set, sling rods, scapulae, arms, pelvic limbs; the mandible in three grips), the joint and jaw-hinge coupons; the note as PDF, with the changes marked, and its LaTeX source. Release v1 keeps `Cynthiacetus_1-10_PrintInPlace_Bambu.zip` (the spine alone).
 * `paper/` — the five-page paper, the same with the changes against the 7 November draft marked, and the LaTeX source of both.
 * Release [cynthiacetus-1-10-v1](https://github.com/Eliguli712/Antiterrastrae/releases): the full print sets. `Cynthiacetus_1-10_SubBlocks_3MF.zip` holds the 20 block plates and the module assemblies; `Cynthiacetus_1-10_SubBlocks_STL.zip` holds one STL per part. The release also carries the opal head in OBJ / STL / 3MF and the three transport modules, with SHA-256 checksums.
 
@@ -153,7 +164,7 @@ To take the mount apart, reverse the order: arm before scapula, clip before slid
 * **肩带**：鲸类没有锁骨，这里用粘在 T3 腹面的轭件和两根 1.2 mm 弹簧钢丝代替，钢丝从肋间穿出，接到左右肩胛骨的套筒上。
 * **胸骨组**：改挂在 T5 下的吊线上，不再压在肋尖上。
 * **其他接口（第 1 版）**：手臂、下颌和骨盆后肢都用销或钢丝，加 0.5 mm 镍钛 R 形卡扣。
-* **全 PLA 版（第 2 版，网页默认）**：整副骨架不用金属。肩带、胸骨吊线和骨盆吊线的钢丝换成平放打印的 D 形截面杆（Ø2.4 / 2.0 / 1.8 mm），两端是分瓣倒钩（唇高 0.20 mm，槽 0.45 × 4.5 mm）：根部 75° 卡进与脊柱一起打印的轭座后不再拆，尖端 45° 卡进与骨一起打印的套筒，推入 0.8–3.0 N、拔出 1.3–5.3 N。关节盂和颞下颌关节旁的骨太薄，改为在肩胛骨和头骨上打印带支架的分瓣卡销（Ø2.0 mm，离关节 4.5–7.0 mm），在肱骨和下颌上打印卡销座，沿原销轴推上即“咔”一声卡住（每根 1.3 N 推入、2.2 N 拔出）。舌骨改为粘在头骨上。网页左上角可在两个版本之间切换。
+* **全 PLA 版（第 2 版，网页默认）**：整副骨架不用金属。肩带、胸骨吊线和骨盆吊线的钢丝换成平放打印的 D 形截面杆（Ø2.4 / 2.0 / 1.8 mm），两端是分瓣倒钩（唇高 0.20 mm，槽 0.45 × 4.5 mm）：根部 75° 卡进与脊柱一起打印的轭座后不再拆，尖端 45° 卡进与骨一起打印的套筒，推入 0.8–3.0 N、拔出 1.3–5.3 N。关节盂旁的骨太薄，改为在肩胛骨上打印带支架的分瓣卡销（Ø2.0 mm，离关节 6.0–7.0 mm），在肱骨上打印卡销座，沿原销轴推上即“咔”一声卡住（1.3 N 推入、2.2 N 拔出）。下颌改用阻尼铰链：头骨两侧各一根 Ø3.0 mm 铰链销落在开合轴上，下颌髁上的 C 形轴座（外径 4.4 mm）从前下方按上；两个握紧垫以 0.05 mm 过盈压住销，每侧摩擦力矩 3.2 N·mm，大于下颌自重的 2.0 N·mm，下颌可在扫描姿态 −18°（上下牙相碰）到 +23°（碰到舌骨）之间停在任意角度。附铰链校准件（0.03 / 0.05 / 0.08 mm）和三种下颌文件。舌骨改为粘在头骨上。网页左上角可在两个版本之间切换。
 * **一体打印可动脊柱**：腰椎和尾椎的 24 个关节一体打印。球在后一节椎体的打印腔里打印（四周 0.35 mm 间隙），打印时每个关节拉开 2.5–2.9 mm。打印后沿脊柱推一下，球进入前方小 0.25 mm 的座，四瓣弹指抱紧，可摆姿势并保持（矢状面 5.5–16.1 N·mm，每关节 ±9°）。这几段侧放打印，抱紧的弹指正好在背腹两侧。
 * **刚性段与段间连接**：颈、胸、尾尖整体打印（融合盘）；段间用方形插榫（C7|T1、T6|T7、T13|T14）或可拆卡扣球（T20|L1、L9|L10、L17|Ca1、Ca10|Ca11）。不再用钢芯和椎间盘。
 * **吊挂**：6 个吊环（C4|C5、T20|L1、L6|L7、L14|L15、Ca3|Ca4、Ca11|Ca12），每个关节和接口的弯矩不超过承载力的 0.36（承载力按 PLA 松弛打七折）。

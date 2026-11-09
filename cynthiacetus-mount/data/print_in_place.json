@@ -3060,7 +3060,7 @@
   }
  },
  "girdle_and_jaw_snaps": {
-  "note": "All-PLA locks replacing the steel wires, pins and NiTi R-clips. Rods: D-section, printed flat, split barbed ends (lip 0.20 mm, slot 0.45 x 4.5 mm). Pegs: split barbed peg on a bracket printed with the fixed bone, socket block printed with the moving bone; slide along the old pin axis (free withdrawal checked over 800 directions). Forces from a cantilever-prong model, E 2346.5 MPa, friction 0.25.",
+  "note": "All-PLA locks replacing the steel wires, pins and NiTi R-clips. Rods: D-section, printed flat, split barbed ends (lip 0.20 mm, slot 0.45 x 4.5 mm). Pegs (glenoid): split barbed peg on a bracket printed with the fixed bone, socket block printed with the moving bone; slide along the old pin axis (free withdrawal checked over 800 directions). Forces from a cantilever-prong model, E 2346.5 MPa, friction 0.25.",
   "rods": {
    "PS_L": {
     "length": 34.542,
@@ -3175,42 +3175,109 @@
      0.6282,
      0.0862
     ]
-   },
-   "TMJ_L": {
-    "offset": 4.5,
-    "angle": 220.0,
-    "peg_d": 2.0,
-    "peg_free": 5.0,
-    "strain": 0.011,
-    "F_in": 1.275,
-    "F_out": 2.198,
-    "retaining_face_deg": 45,
-    "socket_wall_mm": 0.75,
-    "slide_axis": [
-     -0.1293,
-     -0.9174,
-     -0.3763
-    ]
-   },
-   "TMJ_R": {
-    "offset": 4.5,
-    "angle": 20.0,
-    "peg_d": 2.0,
-    "peg_free": 5.0,
-    "strain": 0.011,
-    "F_in": 1.275,
-    "F_out": 2.198,
-    "retaining_face_deg": 45,
-    "socket_wall_mm": 0.75,
-    "slide_axis": [
-     -0.1293,
-     -0.9174,
-     -0.3763
-    ]
    }
   },
   "carved_bones": [
    "B009"
-  ]
+  ],
+  "jaw_hinge": {
+   "note": "Damped jaw hinge on the line through both jaw joints: a pin on brackets printed with the skull, a C-ring printed with each condyle (grip pads near the arm tips), snapped on from the front and below. Mechanics from an in-plane curved-beam model of the ring (2-D frame elements, unilateral pad contact), E 2346.5 MPa, friction 0.25; the jaw torque is its own weight about the hinge at the worst angle in the range.",
+   "pin_d": 3.0,
+   "ring_od": 4.4,
+   "ring_wall": 0.7,
+   "ring_width": 3.0,
+   "wrap_deg": 200.0,
+   "pad_from_tip_deg": 14.0,
+   "grips": {
+    "0.03": {
+     "T": 1.93,
+     "eps_seated": 0.71,
+     "eps_snap": 1.14,
+     "F_in": 6.2,
+     "F_out": 2.8
+    },
+    "0.05": {
+     "T": 3.21,
+     "eps_seated": 1.18,
+     "eps_snap": 1.45,
+     "F_in": 7.8,
+     "F_out": 3.6
+    },
+    "0.08": {
+     "T": 5.14,
+     "eps_seated": 1.89,
+     "eps_snap": 1.92,
+     "F_in": 10.3,
+     "F_out": 4.8
+    }
+   },
+   "default_grip": 0.05,
+   "range_deg": [
+    -18.0,
+    23.0
+   ],
+   "range_limits": "closing: the teeth meet; opening: the mandible reaches the hyoid",
+   "snap_direction": [
+    -0.0518,
+    0.7643,
+    0.6427
+   ],
+   "snap_from_deg_below_horizontal": 40.0,
+   "jaw_mass_g": 9.71,
+   "jaw_torque_max_Nmm": 4.0,
+   "relief_mm3": {
+    "skull": 24.1,
+    "mandible_left": 19.8,
+    "mandible_right": 17.0
+   },
+   "brackets": {
+    "L": {
+     "lateral": {
+      "length": 0.41,
+      "mandible_clear": 1.62
+     },
+     "medial": {
+      "length": 0.89,
+      "mandible_clear": 1.6
+     }
+    },
+    "R": {
+     "medial": {
+      "length": 2.64,
+      "mandible_clear": 3.63
+     },
+     "lateral": {
+      "length": 3.33,
+      "mandible_clear": 3.64
+     }
+    }
+   },
+   "clearance_mm": {
+    "L": {
+     "ring_vs_pin_and_brackets": 0.275,
+     "range_bone": 0.225,
+     "range_ring": 0.244,
+     "path_bone": 0.225,
+     "path_ring_vs_skull": 0.258
+    },
+    "R": {
+     "ring_vs_pin_and_brackets": 0.275,
+     "range_bone": 0.225,
+     "range_ring": 1.031,
+     "path_bone": 0.225,
+     "path_ring_vs_skull": 1.383
+    },
+    "head": {
+     "range_min": 0.274,
+     "at": [
+      23.0
+     ],
+     "ends": [
+      0.45,
+      0.274
+     ]
+    }
+   }
+  }
  }
 }
