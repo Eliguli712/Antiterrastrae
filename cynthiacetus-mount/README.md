@@ -146,6 +146,18 @@ To take the mount apart, reverse the order: arm before scapula, clip before slid
 
 ![Head residual](img/head_residual.png)
 
+## Version 3: support-free spine hinges, 75° jaw, minimum walls, numbers, CAD files
+
+![Spine joint M01–M24: sagittal section and section across the pivot](img/joint_v3.png)
+
+* **Spine joints M01–M24** (lumbar and caudal): pin-and-clevis hinges hidden in the centra. The vertebra in front carries a knuckle — a pivot disc (r 1.75 mm) with 45° cones above and below and two spring arms (1.2 × 4.5 mm) with friction pads — held above and below by a U-shaped cavity in the next vertebra, so it cannot come out. Every face inside a joint that looks down is a 45° slope: no support is needed or placed there. Each joint prints 2.8 mm apart; one push seats the pivot cone and runs the pads onto a band that squeezes them by 0.15 mm. The joint then holds any angle by friction (about 12–16 N·mm), ±9°(19 of 24 joints; the rest 5.5–8.5°one way, stopped by bone). Pins stand upright in print (a flat pin in a side-lying print would need support), so the joints bend up and down only. Mesh checks: printed clearance ≥ 0.21 mm, bending clearance ≥ 0.17 mm, pad squeeze 0.17–0.23 mm over the whole range.
+* **Jaw**: two coaxial ball joints (5.6 mm balls on the skull, spherical cups with 1.5 mm walls on the condyles). The hinge line keeps its direction but sits 2.0 mm back and 1.0 mm down inside the condyles, so the mandible clears the skull base from occlusion to 77° (≥ 0.23 mm at the joints, 0.75 mm fully open). Grip 0.05 mm: 12.7 N·mm friction a side against ≤ 4.6 N·mm of jaw weight; the jaw stays at any gape 0–75°. The glued hyoid block swings 42.5° back about its two skull attachments and 2 mm caudally to stay clear. The symphysis spur is rounded to the fossil outline; the cusps of the first upper incisors and the tooth rows stay as scanned.
+* **Atlas**: prints on its own (block A4) and clicks onto two split, barbed pegs on C2 that sit inside the atlanto-axial facets.
+* **Walls**: bone ≥ 1.0 mm, joint and contact zones ≥ 1.2 mm, fragile parts ≥ 1.5 mm; the scapulae are graded by a plane-stress model (1.0 mm in the unloaded middle of the blade to 1.5 mm along the loaded edges). 96 bones changed; skull and mandible stay as scanned.
+* **Numbers**: raised single-stroke B-numbers on the bones and M-numbers at the movable joints wherever there is room (117 labels; 23 of the 24 joints); new block features have 0.2 mm fillets.
+* **Not changed**: the ribs keep the printed U-clips and head cups of v2.
+* **CAD**: `cad/Cynthiacetus_v3_assembly.glb`; STEP (one faceted body per part) and 3MF are in the release `Cynthiacetus_1-10_v3_CAD.zip`. The GLB is glTF 2.0 with the jaw and the 24 spine joints animated; plus `cad/parameters.json` and `reinforce.py` for adding local thickness.
+
 ## Files
 
 * `index.html` — the interactive viewer; `parts/*.bin` — the print-ready parts of each block of the all-PLA build, which the viewer turns into STL files; `metal/data.json` and `metal/parts/*.bin` — the same for the first, metal-supported build.
@@ -160,6 +172,7 @@ To take the mount apart, reverse the order: arm before scapula, clip before slid
 
 三大段继续拆成 20 个打印分块；脊柱各段都能在 256 × 256 mm 的 Bambu 打印盘上一次打完。头骨、下颌、舌骨、寰椎、左右肩胛骨、左右手臂、肩带、胸骨组和左右骨盆后肢都可以单独取下。头部和肢带的可拆接口都用“双滑锁”：滑动 I 承重，滑动 II 用 R 形卡扣横向锁住，卡扣只负责不让滑动 II 退出。
 
+* **第 3 版**：腰椎和尾椎的 24 个关节（M01–M24）改成藏在椎体里的销叉铰链：前一节椎体的关节舌（枢轴盘上下 45° 锥面，两侧带摩擦片的弹性臂）被后一节椎体的“凵”形腔上下夹住；关节内部所有朝下的面都是 45° 斜面，不需要支撑。打印拉开 2.8 mm，推一次后摩擦片压紧 0.15 mm，任意角度靠摩擦保持（约 12–16 N·mm），±9°（19 个关节；其余单侧 5.5–8.5°，由骨骼限位）。下颌改为两个同轴球面关节（球 Ø5.6 mm，卡碗壁厚 1.5 mm），开合轴后移 2.0 mm、下移 1.0 mm，可从咬合张开到 75° 并在任意角度停住。寰椎单独打印，卡在 C2 的两根倒刺销上。舌骨整组后转 42.5° 让开张口。最小壁厚目标 1.0 / 1.2 / 1.5 mm，肩胛骨按有限元从 1.0 过渡到 1.5 mm，头骨和下颌保持扫描原样。有位置的骨和关节上有凸起的 B / M 编号。肋骨仍用第 2 版的 U 形卡。另附 STEP、3MF 和带动画的 GLB 以及参数文件。
 * **头骨后方支撑（J0）**：舌板粘在基枕骨下方，滑进寰椎鞍座里 13 mm 长的隧道。打印的 R 形卡扣从右侧插入，外腿应变 0.74%（频繁插拔上限 1.4%），推入力 0.6–0.9 N。
 * **肩带**：鲸类没有锁骨，这里用粘在 T3 腹面的轭件和两根 1.2 mm 弹簧钢丝代替，钢丝从肋间穿出，接到左右肩胛骨的套筒上。
 * **胸骨组**：改挂在 T5 下的吊线上，不再压在肋尖上。

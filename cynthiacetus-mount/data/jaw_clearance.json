@@ -1,0 +1,32 @@
+{
+ "L": {
+  "ring_vs_pin_and_brackets": 0.27,
+  "range_bone": 0.225,
+  "range_ring": 0.238,
+  "path_bone": 0.238,
+  "path_ring_vs_skull": 0.27,
+  "worst_angle": [
+   -9.0
+  ]
+ },
+ "R": {
+  "ring_vs_pin_and_brackets": 0.27,
+  "range_bone": 0.349,
+  "range_ring": 0.225,
+  "path_bone": 0.407,
+  "path_ring_vs_skull": 0.682,
+  "worst_angle": [
+   -17.5
+  ]
+ },
+ "head": {
+  "range_min": 0.15,
+  "at": [
+   -18.0
+  ],
+  "ends": [
+   0.15,
+   0.75
+  ]
+ }
+}
