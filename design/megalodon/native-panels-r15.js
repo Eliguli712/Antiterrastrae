@@ -18,7 +18,7 @@ export function syncSpeedLabel(input){
 }
 
 export function createAxisMovieController({video,axisInput,directionInput,speedInput,playButton,restartButton,status,downloadLink,downloadGif,scrubber,sweepButton,traceNote,movies}){
- let active=null,activeDirection='forward',pending=null,playAttempt=0;
+ let active=null,activeDirection='forward',pending=null,playAttempt=0,requestedPosition=0;
  const clamp=x=>Math.max(0,Math.min(1,Number.isFinite(x)?x:0));
  const frameSpan=()=>Math.max(0,(Number.isFinite(video.duration)?video.duration:0)-1/(Number(active?.fps)||25));
  function largestPosition(movie){
@@ -29,6 +29,7 @@ export function createAxisMovieController({video,axisInput,directionInput,speedI
  function sourcePosition(){
   if(pending)return pending.position;
   if(!active)return 0;
+  if(video.error||video.readyState<HTMLMediaElement.HAVE_CURRENT_DATA)return requestedPosition;
   const span=frameSpan();
   let position=span>0?clamp(video.currentTime/span):0;
   if(largestPosition(active)!==null){
@@ -73,7 +74,7 @@ export function createAxisMovieController({video,axisInput,directionInput,speedI
  }
  function begin(){
   const attempt=++playAttempt;
-  if(video.error){video.load();}
+  if(video.error){pending={position:requestedPosition,resume:true};video.load();}
   if(pending)pending.resume=true;
   else if(frameSpan()>0&&(video.ended||video.currentTime>=frameSpan()-.5/(Number(active?.fps)||25)))seekSource(startPosition());
   const promise=video.play();
@@ -88,6 +89,7 @@ export function createAxisMovieController({video,axisInput,directionInput,speedI
   render();
  }
  function seekPosition(position){
+  requestedPosition=clamp(position);
   if(pending){
    pending.position=position;
    if(video.preload==='none'){video.preload='metadata';video.load();}
@@ -108,6 +110,7 @@ export function createAxisMovieController({video,axisInput,directionInput,speedI
   active=movie;
   activeDirection=direction;
   pending={position,resume};
+  requestedPosition=position;
   video.poster=movie.poster;
   video.src=url;
   video.setAttribute('aria-label',`Native cavity walls, principal axis ${movie.axis}, ${direction} playback`);
