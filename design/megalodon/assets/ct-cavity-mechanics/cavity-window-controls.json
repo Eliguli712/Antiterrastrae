@@ -1,0 +1,326 @@
+{
+  "status": "verified",
+  "description": "Archived Rcr trace 28 cavity alone; surrounding material otherwise filled. All faces driven by the same archived affine gradient. Each reported Q95 uses a two-native-voxel Euclidean collar.",
+  "Rcr_archive_sha256": "06013259033b9f2549ad1150ce3f7cfd7f7e4323e0870bf41f7b6e9ba769f58e",
+  "coupling_archive_sha256": "47e5d2d3bcb0acf8174f000f8a1e907fe33f004805d24bd212b72c69830bb180",
+  "trace_id": 28,
+  "pitch_mm": 0.018,
+  "collar_mm": 0.036,
+  "gradient": [
+    [
+      5.1863201619208086e-05,
+      -0.004297422932086392,
+      0.01166407028911835
+    ],
+    [
+      0.004121439285882139,
+      -4.21294591620834e-05,
+      0.0026603066739252774
+    ],
+    [
+      -0.01145805184963093,
+      -0.002596205610158286,
+      -7.268249180447036e-06
+    ]
+  ],
+  "E_MPa": 20000.0,
+  "poisson": 0.28,
+  "shape_control": {
+    "common_window_voxels": 72,
+    "native_centroid_voxel_zyx": [
+      35.03907637655417,
+      36.02131438721137,
+      32.95648312611012
+    ],
+    "centred_covariance_eigenvalues_voxel2": [
+      3.743228882687668,
+      8.523110611603736,
+      137.72533763221344
+    ],
+    "principal_directions_zyx_columns": [
+      [
+        0.3186358837935398,
+        0.7576594730176385,
+        -0.5695816855427709
+      ],
+      [
+        -0.830949799414001,
+        0.5123937814703654,
+        0.2167372685172778
+      ],
+      [
+        0.45606315835960803,
+        0.40423351624665355,
+        0.7928440325372483
+      ]
+    ],
+    "digitisation": "Exactly the native void count. Sphere ranks Euclidean distance; ellipsoid ranks the native covariance metric. Stable row-major tie breaking."
+  },
+  "cases": [
+    {
+      "side_voxels": 56,
+      "side_mm": 1.008,
+      "minimum_clearance_voxels": 8,
+      "void_voxels": 1126,
+      "void_volume_mm3": 0.006566831999999998,
+      "all_void_voxels": 1126,
+      "collar_cells": 3160,
+      "centroid_voxel_zyx": [
+        27.039076376554174,
+        28.02131438721137,
+        24.956483126110125
+      ],
+      "filled_vm_MPa": 3.981013195563579,
+      "porous_vm_q95_MPa": 5.56930791972712,
+      "q95_ratio": 1.3989674603273177,
+      "porous_principal_max_q95_MPa": 4.32966232440458,
+      "collar_paired_bias_MPa": -0.014982012328338398,
+      "collar_paired_MSE_MPa2": 0.9659097029665026,
+      "wall_seconds": 3.109091833990533,
+      "nodes": 184961,
+      "displacement_dof": 554883,
+      "free_dof": 498429,
+      "true_residual": 1.7579981778789956e-07,
+      "work_defect": 0.0,
+      "iterations": 125,
+      "name": "CT window",
+      "start_in_Rcr_archive_zyx": [
+        29,
+        26,
+        27
+      ]
+    },
+    {
+      "side_voxels": 72,
+      "side_mm": 1.2959999999999998,
+      "minimum_clearance_voxels": 16,
+      "void_voxels": 1126,
+      "void_volume_mm3": 0.006566831999999998,
+      "all_void_voxels": 1126,
+      "collar_cells": 3160,
+      "centroid_voxel_zyx": [
+        35.03907637655417,
+        36.02131438721137,
+        32.95648312611012
+      ],
+      "filled_vm_MPa": 3.981013195563579,
+      "porous_vm_q95_MPa": 5.62282047425032,
+      "q95_ratio": 1.412409403846328,
+      "porous_principal_max_q95_MPa": 4.378443591272969,
+      "collar_paired_bias_MPa": 0.022647387447994483,
+      "collar_paired_MSE_MPa2": 0.9883285544244427,
+      "wall_seconds": 6.112202249991242,
+      "nodes": 388785,
+      "displacement_dof": 1166355,
+      "free_dof": 1073037,
+      "true_residual": 1.7966794424387505e-07,
+      "work_defect": 1.1063738259274862e-15,
+      "iterations": 125,
+      "name": "CT window",
+      "start_in_Rcr_archive_zyx": [
+        21,
+        18,
+        19
+      ]
+    },
+    {
+      "side_voxels": 88,
+      "side_mm": 1.5839999999999999,
+      "minimum_clearance_voxels": 24,
+      "void_voxels": 1126,
+      "void_volume_mm3": 0.006566831999999998,
+      "all_void_voxels": 1126,
+      "collar_cells": 3160,
+      "centroid_voxel_zyx": [
+        43.03907637655417,
+        44.02131438721137,
+        40.95648312611012
+      ],
+      "filled_vm_MPa": 3.981013195563579,
+      "porous_vm_q95_MPa": 5.642353520087567,
+      "q95_ratio": 1.4173159552385752,
+      "porous_principal_max_q95_MPa": 4.401076614905833,
+      "collar_paired_bias_MPa": 0.03739046817592385,
+      "collar_paired_MSE_MPa2": 0.997542903874175,
+      "wall_seconds": 11.529290542006493,
+      "nodes": 704737,
+      "displacement_dof": 2114211,
+      "free_dof": 1974813,
+      "true_residual": 1.8133079165953938e-07,
+      "work_defect": 2.747110251565691e-16,
+      "iterations": 125,
+      "name": "CT window",
+      "start_in_Rcr_archive_zyx": [
+        13,
+        10,
+        11
+      ]
+    },
+    {
+      "side_voxels": 72,
+      "side_mm": 1.2959999999999998,
+      "minimum_clearance_voxels": 27,
+      "void_voxels": 1126,
+      "void_volume_mm3": 0.006566831999999998,
+      "all_void_voxels": 1126,
+      "collar_cells": 1126,
+      "centroid_voxel_zyx": [
+        35.09147424511545,
+        36.04973357015986,
+        32.9076376554174
+      ],
+      "filled_vm_MPa": 3.981013195563579,
+      "porous_vm_q95_MPa": 5.909312835511145,
+      "q95_ratio": 1.4843740890124286,
+      "porous_principal_max_q95_MPa": 4.327391827352691,
+      "collar_paired_bias_MPa": 0.25992059013363394,
+      "collar_paired_MSE_MPa2": 1.0934597351829867,
+      "wall_seconds": 3.2673071669996716,
+      "nodes": 388258,
+      "displacement_dof": 1164774,
+      "free_dof": 1071456,
+      "true_residual": 1.78595162101725e-07,
+      "work_defect": 9.481998100004342e-16,
+      "iterations": 64,
+      "name": "sphere",
+      "start_in_Rcr_archive_zyx": [
+        21,
+        18,
+        19
+      ]
+    },
+    {
+      "side_voxels": 72,
+      "side_mm": 1.2959999999999998,
+      "minimum_clearance_voxels": 18,
+      "void_voxels": 1126,
+      "void_volume_mm3": 0.006566831999999998,
+      "all_void_voxels": 1126,
+      "collar_cells": 1631,
+      "centroid_voxel_zyx": [
+        35.0417406749556,
+        36.00710479573712,
+        32.94316163410302
+      ],
+      "filled_vm_MPa": 3.981013195563579,
+      "porous_vm_q95_MPa": 6.146080606259155,
+      "q95_ratio": 1.5438483381839367,
+      "porous_principal_max_q95_MPa": 4.836430421362752,
+      "collar_paired_bias_MPa": 0.18686412069884753,
+      "collar_paired_MSE_MPa2": 1.3943955903548026,
+      "wall_seconds": 3.113043999997899,
+      "nodes": 388390,
+      "displacement_dof": 1165170,
+      "free_dof": 1071852,
+      "true_residual": 1.733439416006114e-07,
+      "work_defect": 6.156089636502393e-16,
+      "iterations": 67,
+      "name": "ellipsoid",
+      "start_in_Rcr_archive_zyx": [
+        21,
+        18,
+        19
+      ]
+    },
+    {
+      "side_voxels": 56,
+      "side_mm": 1.008,
+      "minimum_clearance_voxels": 8,
+      "void_voxels": 1126,
+      "void_volume_mm3": 0.006566831999999998,
+      "all_void_voxels": 3243,
+      "collar_cells": 3141,
+      "centroid_voxel_zyx": [
+        27.039076376554174,
+        28.02131438721137,
+        24.956483126110125
+      ],
+      "filled_vm_MPa": 3.981013195563579,
+      "porous_vm_q95_MPa": 5.564927400887933,
+      "q95_ratio": 1.3978671075718763,
+      "porous_principal_max_q95_MPa": 4.3109982632701325,
+      "collar_paired_bias_MPa": -0.03847872721387951,
+      "collar_paired_MSE_MPa2": 0.97583431515654,
+      "wall_seconds": 2.784139374998631,
+      "nodes": 184842,
+      "displacement_dof": 554526,
+      "free_dof": 498243,
+      "true_residual": 1.9269207374758616e-07,
+      "work_defect": 0.0,
+      "iterations": 120,
+      "name": "CT window with neighbouring voids",
+      "start_in_Rcr_archive_zyx": [
+        29,
+        26,
+        27
+      ]
+    },
+    {
+      "side_voxels": 72,
+      "side_mm": 1.2959999999999998,
+      "minimum_clearance_voxels": 16,
+      "void_voxels": 1126,
+      "void_volume_mm3": 0.006566831999999998,
+      "all_void_voxels": 6061,
+      "collar_cells": 3141,
+      "centroid_voxel_zyx": [
+        35.03907637655417,
+        36.02131438721137,
+        32.95648312611012
+      ],
+      "filled_vm_MPa": 3.981013195563579,
+      "porous_vm_q95_MPa": 5.630105676003645,
+      "q95_ratio": 1.414239390685217,
+      "porous_principal_max_q95_MPa": 4.364551228118639,
+      "collar_paired_bias_MPa": 0.0050600857515169665,
+      "collar_paired_MSE_MPa2": 1.0008854533783988,
+      "wall_seconds": 5.66459300002316,
+      "nodes": 388452,
+      "displacement_dof": 1165356,
+      "free_dof": 1072203,
+      "true_residual": 1.825069821141348e-07,
+      "work_defect": 0.0,
+      "iterations": 120,
+      "name": "CT window with neighbouring voids",
+      "start_in_Rcr_archive_zyx": [
+        21,
+        18,
+        19
+      ]
+    },
+    {
+      "side_voxels": 88,
+      "side_mm": 1.5839999999999999,
+      "minimum_clearance_voxels": 24,
+      "void_voxels": 1126,
+      "void_volume_mm3": 0.006566831999999998,
+      "all_void_voxels": 10021,
+      "collar_cells": 3141,
+      "centroid_voxel_zyx": [
+        43.03907637655417,
+        44.02131438721137,
+        40.95648312611012
+      ],
+      "filled_vm_MPa": 3.981013195563579,
+      "porous_vm_q95_MPa": 5.654361241023966,
+      "q95_ratio": 1.4203322026978351,
+      "porous_principal_max_q95_MPa": 4.385346673215725,
+      "collar_paired_bias_MPa": 0.019110196945633175,
+      "collar_paired_MSE_MPa2": 1.0103766620614878,
+      "wall_seconds": 10.745171084010508,
+      "nodes": 704271,
+      "displacement_dof": 2112813,
+      "free_dof": 1973583,
+      "true_residual": 1.85904292869812e-07,
+      "work_defect": 3.9930944487816016e-16,
+      "iterations": 120,
+      "name": "CT window with neighbouring voids",
+      "start_in_Rcr_archive_zyx": [
+        13,
+        10,
+        11
+      ]
+    }
+  ],
+  "retained_neighbours_interpretation": "All original segmented voids in each crop are retained. Varying the outer window perturbs the location of the prescribed affine boundary and the neighbouring voids included in the domain."
+}

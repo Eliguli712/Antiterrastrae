@@ -170,3 +170,24 @@ html:has(.native-study-gateway[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .native-study-gateway[open], .native-study-gateway[open][data-state="loading"] .study-entry-plates figure::before { animation: none; }
 }
+
+.study-entry-meter { position:relative; font-family: ExhibitSerif,Georgia,serif; }
+.study-entry-meter progress { position:absolute; opacity:0; pointer-events:none; }
+.study-entry-progress-track {
+  height:.5rem; border-radius:1rem; background:#304449; overflow:hidden;
+}
+.study-entry-progress-track span {
+  display:block; width:100%; height:100%; transform-origin:left center;
+  transform:scaleX(var(--study-progress,0)); transition:transform .35s cubic-bezier(.2,.65,.3,1);
+  background:linear-gradient(90deg,#4aa0ac 0%,#80c9be 42%,#e3ce94 85%,#f0deaf 100%);
+}
+.study-entry-plates figure::before {
+  height:clamp(8rem,21vw,15rem); width:2px;
+  background:linear-gradient(180deg,#66bac000,#b8eee2d9,#66bac000);
+}
+@keyframes study-entry-scan {
+  0%,100% {opacity:0; transform:translateX(0);}
+  12% {opacity:.8;}
+  90% {opacity:.54; transform:translateX(20vw);}
+}
+@media (prefers-reduced-motion:reduce) {.study-entry-progress-track span{transition:none}}

@@ -1,0 +1,487 @@
+{
+  "source_mha_sha256": "8a68259cc4c079eaef5ec604e60bea2de6bf8bf4ebb7d9499347651676e19bce",
+  "native_voxel_pitch_mm": 0.018,
+  "geometry": {
+    "trace_id": 2,
+    "source_z_index": 1194,
+    "crop_start_yx": [
+      1103,
+      288
+    ],
+    "candidate_section_voxels": 12,
+    "all_ct_void_pixels": 25,
+    "shape_yx": [
+      48,
+      60
+    ]
+  },
+  "material": {
+    "E_MPa": 20000.0,
+    "nu": 0.28
+  },
+  "nominal_tensile_strain": 0.0001,
+  "plane_strain": true,
+  "precrack": {
+    "tip_xy_mm": [
+      0.612,
+      0.43199999999999994
+    ],
+    "extends_from_left_edge": true
+  },
+  "boundary": "Uniform opposite vertical displacements on horizontal edges. Horizontal slip free except one bottom corner. Remaining boundaries and crack faces traction-free.",
+  "collar": "Material cell centres within 36 \u00b5m of the chosen cavity, identical spatial selection in paired control.",
+  "crack_metric": "Initial kink direction from a near-tip displacement-jump fit and the maximum circumferential stress criterion; not a simulated crack path or measured fracture.",
+  "results": [
+    {
+      "element_pitch_mm": 0.018,
+      "factor": 1,
+      "figures": {
+        "stress": "plane-strain-1x-stress.webp",
+        "strain": "plane-strain-1x-strain.webp"
+      },
+      "ct_pores": {
+        "intact": {
+          "elements": 2855,
+          "dofs": 5970,
+          "top_reaction_N_per_mm": 2.291385628014666,
+          "relative_equilibrium_residual": 7.007321928793844e-14,
+          "collar_q95_over_nominal": 1.3227866170445912,
+          "collar_mean_over_nominal": 0.898808443615546,
+          "axial_strain_q95_over_nominal_in_collar": 1.484306504985283
+        },
+        "seeded_crack": {
+          "elements": 2855,
+          "dofs": 6038,
+          "top_reaction_N_per_mm": 1.1248208503168198,
+          "relative_equilibrium_residual": 1.114447916906972e-13,
+          "face_jump_fit": [
+            {
+              "outer_mm": 0.054,
+              "fit_nodes": 2,
+              "KI_MPa_sqrt_mm": 1.3522885019426423,
+              "KII_MPa_sqrt_mm": 0.013365897058614467,
+              "first_kink_deg": -1.132354523654599
+            },
+            {
+              "outer_mm": 0.072,
+              "fit_nodes": 3,
+              "KI_MPa_sqrt_mm": 1.3750672774447537,
+              "KII_MPa_sqrt_mm": 0.014162421250520321,
+              "first_kink_deg": -1.1799367570345831
+            },
+            {
+              "outer_mm": 0.09,
+              "fit_nodes": 4,
+              "KI_MPa_sqrt_mm": 1.3885425746672202,
+              "KII_MPa_sqrt_mm": 0.014840375353471439,
+              "first_kink_deg": -1.2243979747525067
+            }
+          ],
+          "axial_strain_q95_over_nominal_in_collar": 1.5658499541209838
+        }
+      },
+      "filled": {
+        "intact": {
+          "elements": 2880,
+          "dofs": 5978,
+          "top_reaction_N_per_mm": 2.343749999999936,
+          "relative_equilibrium_residual": 7.161306743348046e-14,
+          "collar_q95_over_nominal": 0.8935323161475623,
+          "collar_mean_over_nominal": 0.8935323161475487,
+          "axial_strain_q95_over_nominal_in_collar": 0.9999999999999956
+        },
+        "seeded_crack": {
+          "elements": 2880,
+          "dofs": 6046,
+          "top_reaction_N_per_mm": 1.186443947853845,
+          "relative_equilibrium_residual": 1.0407358491655108e-13,
+          "face_jump_fit": [
+            {
+              "outer_mm": 0.054,
+              "fit_nodes": 2,
+              "KI_MPa_sqrt_mm": 1.2810658728340583,
+              "KII_MPa_sqrt_mm": -7.172011964732908e-14,
+              "first_kink_deg": 6.41537683440817e-12
+            },
+            {
+              "outer_mm": 0.072,
+              "fit_nodes": 3,
+              "KI_MPa_sqrt_mm": 1.3048756345184098,
+              "KII_MPa_sqrt_mm": -7.404606572040756e-14,
+              "first_kink_deg": 6.502576863416511e-12
+            },
+            {
+              "outer_mm": 0.09,
+              "fit_nodes": 4,
+              "KI_MPa_sqrt_mm": 1.3200322238960107,
+              "KII_MPa_sqrt_mm": -7.632796023910225e-14,
+              "first_kink_deg": 6.6260048828738796e-12
+            }
+          ],
+          "axial_strain_q95_over_nominal_in_collar": 1.1285633940496826
+        }
+      }
+    },
+    {
+      "element_pitch_mm": 0.009,
+      "factor": 2,
+      "figures": {
+        "stress": "plane-strain-2x-stress.webp",
+        "strain": "plane-strain-2x-strain.webp"
+      },
+      "ct_pores": {
+        "intact": {
+          "elements": 11420,
+          "dofs": 23370,
+          "top_reaction_N_per_mm": 2.2847684078757995,
+          "relative_equilibrium_residual": 2.235463975646603e-13,
+          "collar_q95_over_nominal": 1.4383005739761285,
+          "collar_mean_over_nominal": 0.8794971038991497,
+          "axial_strain_q95_over_nominal_in_collar": 1.5166509112767461
+        },
+        "seeded_crack": {
+          "elements": 11420,
+          "dofs": 23506,
+          "top_reaction_N_per_mm": 1.111567791754773,
+          "relative_equilibrium_residual": 3.6326735154625397e-13,
+          "face_jump_fit": [
+            {
+              "outer_mm": 0.054,
+              "fit_nodes": 5,
+              "KI_MPa_sqrt_mm": 1.4176341076168404,
+              "KII_MPa_sqrt_mm": 0.0224625446548061,
+              "first_kink_deg": -1.8146514194321643
+            },
+            {
+              "outer_mm": 0.072,
+              "fit_nodes": 7,
+              "KI_MPa_sqrt_mm": 1.4324310180552888,
+              "KII_MPa_sqrt_mm": 0.02341220961312163,
+              "first_kink_deg": -1.8717629228611943
+            },
+            {
+              "outer_mm": 0.09,
+              "fit_nodes": 9,
+              "KI_MPa_sqrt_mm": 1.4412406343635222,
+              "KII_MPa_sqrt_mm": 0.02415223947046029,
+              "first_kink_deg": -1.919062914087711
+            }
+          ],
+          "axial_strain_q95_over_nominal_in_collar": 1.5685786969811624
+        }
+      },
+      "filled": {
+        "intact": {
+          "elements": 11520,
+          "dofs": 23474,
+          "top_reaction_N_per_mm": 2.3437499999997367,
+          "relative_equilibrium_residual": 2.1937566887369717e-13,
+          "collar_q95_over_nominal": 0.8935323161476261,
+          "collar_mean_over_nominal": 0.8935323161475774,
+          "axial_strain_q95_over_nominal_in_collar": 0.9999999999999847
+        },
+        "seeded_crack": {
+          "elements": 11520,
+          "dofs": 23610,
+          "top_reaction_N_per_mm": 1.1817939985098354,
+          "relative_equilibrium_residual": 3.4880162224376283e-13,
+          "face_jump_fit": [
+            {
+              "outer_mm": 0.054,
+              "fit_nodes": 5,
+              "KI_MPa_sqrt_mm": 1.329159231199628,
+              "KII_MPa_sqrt_mm": -2.5715665403724387e-13,
+              "first_kink_deg": 2.217039253715569e-11
+            },
+            {
+              "outer_mm": 0.072,
+              "fit_nodes": 7,
+              "KI_MPa_sqrt_mm": 1.3455395055589625,
+              "KII_MPa_sqrt_mm": -2.631327731813204e-13,
+              "first_kink_deg": 2.2409445865507774e-11
+            },
+            {
+              "outer_mm": 0.09,
+              "fit_nodes": 9,
+              "KI_MPa_sqrt_mm": 1.3565663999985607,
+              "KII_MPa_sqrt_mm": -2.6731445048985035e-13,
+              "first_kink_deg": 2.2580523616010946e-11
+            }
+          ],
+          "axial_strain_q95_over_nominal_in_collar": 1.1450516680955758
+        }
+      }
+    },
+    {
+      "element_pitch_mm": 0.0045,
+      "factor": 4,
+      "figures": {
+        "stress": "plane-strain-4x-stress.webp",
+        "strain": "plane-strain-4x-strain.webp"
+      },
+      "ct_pores": {
+        "intact": {
+          "elements": 45680,
+          "dofs": 92430,
+          "top_reaction_N_per_mm": 2.281676469046835,
+          "relative_equilibrium_residual": 6.348802029736448e-13,
+          "collar_q95_over_nominal": 1.336923030199027,
+          "collar_mean_over_nominal": 0.8722057010513037,
+          "axial_strain_q95_over_nominal_in_collar": 1.459978279538947
+        },
+        "seeded_crack": {
+          "elements": 45680,
+          "dofs": 92702,
+          "top_reaction_N_per_mm": 1.1050497197309082,
+          "relative_equilibrium_residual": 1.0606748249218574e-12,
+          "face_jump_fit": [
+            {
+              "outer_mm": 0.054,
+              "fit_nodes": 11,
+              "KI_MPa_sqrt_mm": 1.4628469344474697,
+              "KII_MPa_sqrt_mm": 0.02966708011740968,
+              "first_kink_deg": -2.3217331861131028
+            },
+            {
+              "outer_mm": 0.072,
+              "fit_nodes": 15,
+              "KI_MPa_sqrt_mm": 1.4723775267584795,
+              "KII_MPa_sqrt_mm": 0.03063901036654323,
+              "first_kink_deg": -2.3821548205169023
+            },
+            {
+              "outer_mm": 0.09,
+              "fit_nodes": 19,
+              "KI_MPa_sqrt_mm": 1.4771070544026617,
+              "KII_MPa_sqrt_mm": 0.03136709383455182,
+              "first_kink_deg": -2.430852626727178
+            }
+          ],
+          "axial_strain_q95_over_nominal_in_collar": 1.5724035504411846
+        }
+      },
+      "filled": {
+        "intact": {
+          "elements": 46080,
+          "dofs": 93026,
+          "top_reaction_N_per_mm": 2.3437499999989875,
+          "relative_equilibrium_residual": 6.264557123899109e-13,
+          "collar_q95_over_nominal": 0.8935323161477992,
+          "collar_mean_over_nominal": 0.8935323161476425,
+          "axial_strain_q95_over_nominal_in_collar": 0.9999999999999286
+        },
+        "seeded_crack": {
+          "elements": 46080,
+          "dofs": 93298,
+          "top_reaction_N_per_mm": 1.179469215746655,
+          "relative_equilibrium_residual": 1.0069585885514209e-12,
+          "face_jump_fit": [
+            {
+              "outer_mm": 0.054,
+              "fit_nodes": 11,
+              "KI_MPa_sqrt_mm": 1.364187846914181,
+              "KII_MPa_sqrt_mm": -1.1315219111219136e-12,
+              "first_kink_deg": 9.504765796076049e-11
+            },
+            {
+              "outer_mm": 0.072,
+              "fit_nodes": 15,
+              "KI_MPa_sqrt_mm": 1.3757197879142926,
+              "KII_MPa_sqrt_mm": -1.1492753744023366e-12,
+              "first_kink_deg": 9.572971041058223e-11
+            },
+            {
+              "outer_mm": 0.09,
+              "fit_nodes": 19,
+              "KI_MPa_sqrt_mm": 1.383102570749375,
+              "KII_MPa_sqrt_mm": -1.1622200327602768e-12,
+              "first_kink_deg": 9.629119943959185e-11
+            }
+          ],
+          "axial_strain_q95_over_nominal_in_collar": 1.1477191331123133
+        }
+      }
+    },
+    {
+      "element_pitch_mm": 0.00225,
+      "factor": 8,
+      "figures": {
+        "stress": "plane-strain-8x-stress.webp",
+        "strain": "plane-strain-8x-strain.webp"
+      },
+      "ct_pores": {
+        "intact": {
+          "elements": 182720,
+          "dofs": 367590,
+          "top_reaction_N_per_mm": 2.2801437818072943,
+          "relative_equilibrium_residual": 1.8181070971259238e-12,
+          "collar_q95_over_nominal": 1.3551818388958818,
+          "collar_mean_over_nominal": 0.8690053410862426,
+          "axial_strain_q95_over_nominal_in_collar": 1.4308611118710264
+        },
+        "seeded_crack": {
+          "elements": 182720,
+          "dofs": 368134,
+          "top_reaction_N_per_mm": 1.101657443276024,
+          "relative_equilibrium_residual": 3.096837274668291e-12,
+          "face_jump_fit": [
+            {
+              "outer_mm": 0.054,
+              "fit_nodes": 21,
+              "KI_MPa_sqrt_mm": 1.4994181820609096,
+              "KII_MPa_sqrt_mm": 0.0353167543835106,
+              "first_kink_deg": -2.6955628041963244
+            },
+            {
+              "outer_mm": 0.072,
+              "fit_nodes": 29,
+              "KI_MPa_sqrt_mm": 1.5020959577344961,
+              "KII_MPa_sqrt_mm": 0.03611917235378148,
+              "first_kink_deg": -2.7517431854885643
+            },
+            {
+              "outer_mm": 0.09,
+              "fit_nodes": 37,
+              "KI_MPa_sqrt_mm": 1.5022323869822276,
+              "KII_MPa_sqrt_mm": 0.03672441965609291,
+              "first_kink_deg": -2.797473558741801
+            }
+          ],
+          "axial_strain_q95_over_nominal_in_collar": 1.564501758186173
+        }
+      },
+      "filled": {
+        "intact": {
+          "elements": 184320,
+          "dofs": 370370,
+          "top_reaction_N_per_mm": 2.3437499999958735,
+          "relative_equilibrium_residual": 1.7825418244361216e-12,
+          "collar_q95_over_nominal": 0.8935323161486564,
+          "collar_mean_over_nominal": 0.8935323161479208,
+          "axial_strain_q95_over_nominal_in_collar": 0.9999999999997976
+        },
+        "seeded_crack": {
+          "elements": 184320,
+          "dofs": 370914,
+          "top_reaction_N_per_mm": 1.178306882462099,
+          "relative_equilibrium_residual": 2.923307427076478e-12,
+          "face_jump_fit": [
+            {
+              "outer_mm": 0.054,
+              "fit_nodes": 21,
+              "KI_MPa_sqrt_mm": 1.3942788455269022,
+              "KII_MPa_sqrt_mm": -4.549394802289613e-12,
+              "first_kink_deg": 3.7390099167924156e-10
+            },
+            {
+              "outer_mm": 0.072,
+              "fit_nodes": 29,
+              "KI_MPa_sqrt_mm": 1.3995413334191749,
+              "KII_MPa_sqrt_mm": -4.583671028903501e-12,
+              "first_kink_deg": 3.753015339546241e-10
+            },
+            {
+              "outer_mm": 0.09,
+              "fit_nodes": 37,
+              "KI_MPa_sqrt_mm": 1.402778077831507,
+              "KII_MPa_sqrt_mm": -4.606108889564209e-12,
+              "first_kink_deg": 3.7626849680697486e-10
+            }
+          ],
+          "axial_strain_q95_over_nominal_in_collar": 1.149770368489672
+        }
+      }
+    },
+    {
+      "element_pitch_mm": 0.0014999999999999998,
+      "factor": 12,
+      "figures": {
+        "stress": "plane-strain-12x-stress.webp",
+        "strain": "plane-strain-12x-strain.webp"
+      },
+      "ct_pores": {
+        "intact": {
+          "elements": 411120,
+          "dofs": 825470,
+          "top_reaction_N_per_mm": 2.27961558917608,
+          "relative_equilibrium_residual": 3.3359675290684694e-12,
+          "collar_q95_over_nominal": 1.35030889902826,
+          "collar_mean_over_nominal": 0.8680136724341796,
+          "axial_strain_q95_over_nominal_in_collar": 1.422143843221318
+        },
+        "seeded_crack": {
+          "elements": 411120,
+          "dofs": 826286,
+          "top_reaction_N_per_mm": 1.1004584167375568,
+          "relative_equilibrium_residual": 5.66818838550803e-12,
+          "face_jump_fit": [
+            {
+              "outer_mm": 0.054,
+              "fit_nodes": 31,
+              "KI_MPa_sqrt_mm": 1.5115000439794894,
+              "KII_MPa_sqrt_mm": 0.03770716266827584,
+              "first_kink_deg": -2.8545582965872334
+            },
+            {
+              "outer_mm": 0.072,
+              "fit_nodes": 43,
+              "KI_MPa_sqrt_mm": 1.5120411013070372,
+              "KII_MPa_sqrt_mm": 0.038458004980613934,
+              "first_kink_deg": -2.910191617633042
+            },
+            {
+              "outer_mm": 0.09,
+              "fit_nodes": 55,
+              "KI_MPa_sqrt_mm": 1.5107185005878656,
+              "KII_MPa_sqrt_mm": 0.03902461759900515,
+              "first_kink_deg": -2.9555137493166135
+            }
+          ],
+          "axial_strain_q95_over_nominal_in_collar": 1.5615800689214923
+        }
+      },
+      "filled": {
+        "intact": {
+          "elements": 414720,
+          "dofs": 832034,
+          "top_reaction_N_per_mm": 2.343749999998726,
+          "relative_equilibrium_residual": 3.345665909723627e-12,
+          "collar_q95_over_nominal": 0.8935323161503124,
+          "collar_mean_over_nominal": 0.8935323161484865,
+          "axial_strain_q95_over_nominal_in_collar": 0.9999999999975574
+        },
+        "seeded_crack": {
+          "elements": 414720,
+          "dofs": 832850,
+          "top_reaction_N_per_mm": 1.1779194473911452,
+          "relative_equilibrium_residual": 5.407881877374139e-12,
+          "face_jump_fit": [
+            {
+              "outer_mm": 0.054,
+              "fit_nodes": 31,
+              "KI_MPa_sqrt_mm": 1.4038722135679245,
+              "KII_MPa_sqrt_mm": 5.626102813715015e-12,
+              "first_kink_deg": -4.592326042457867e-10
+            },
+            {
+              "outer_mm": 0.072,
+              "fit_nodes": 43,
+              "KI_MPa_sqrt_mm": 1.407201098287677,
+              "KII_MPa_sqrt_mm": 5.648812347317586e-12,
+              "first_kink_deg": -4.5999552893543913e-10
+            },
+            {
+              "outer_mm": 0.09,
+              "fit_nodes": 55,
+              "KI_MPa_sqrt_mm": 1.4091406451985722,
+              "KII_MPa_sqrt_mm": 5.665320832056033e-12,
+              "first_kink_deg": -4.607048620311608e-10
+            }
+          ],
+          "axial_strain_q95_over_nominal_in_collar": 1.1506863937511902
+        }
+      }
+    }
+  ],
+  "series_note": "Q1 geometry comes from a single 18 \u00b5m acquired mask. The four historical stress/angle pairs were replayed. The 12\u00d7 case is a new 1.5 \u00b5m numerical refinement."
+}

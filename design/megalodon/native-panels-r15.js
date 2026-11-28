@@ -168,20 +168,28 @@ export function createAxisMovieController({video,axisInput,directionInput,speedI
  restartButton.onclick=()=>{pause();seekPosition(firstPosition());};
  if(sweepButton)sweepButton.onclick=()=>{seekPosition(startPosition());begin();};
  switchSource();
- return{sourcePosition,playing,refresh:render,pause,toggle};
+ const currentSection=()=>{
+  const range=active?.cut_offsets_native_mm;
+  return range?.length===2?{axis:active.axis,offset:range[0]+sourcePosition()*(range[1]-range[0])}:null;
+ };
+ return{sourcePosition,currentSection,playing,refresh:render,pause,toggle};
 }
 
-export function mountAxisMovies(interactive,stats){
+export function mountAxisMovies(interactive,stats,openSection){
  const host=document.createElement('section');
  host.className='native-axis-movies';
  host.id='native-pca-movies';
  host.innerHTML=`
   <h3>Fixed-axis reference and downloads</h3>
-  <p>Each video faces its cut plane directly. The plane moves perpendicular to the selected PCA axis through 300 positions on the 74,293,846-triangle source mesh. Each MP4 is 1,920 × 1,080 pixels and runs for 12 seconds at 1×. The still frame shows the largest measured section. To record the actual interactive view at any angle, use Record this view in the live section above. Play full sweep to see the entire direction, or drag the source-frame slider to inspect an individual plane.</p>
+
   <article class="native-axis-movie">
-   <h4>Three PCA axes</h4>
    <div class="native-movie-slot">
     <div class="native-movie-surface">
+     <div class="inline-video">
+      <video id="nativePCAVideo" data-inline-play controls playsinline preload="none" width="1920" height="1080" aria-label="Native cavity walls, selected principal axis"></video>
+      <button id="nativeMoviePlay" class="inline-video-play" type="button" aria-label="Play MP4" aria-controls="nativePCAVideo"><span aria-hidden="true"></span></button>
+     </div>
+     <h4>Three PCA axes</h4>
      <div class="native-view-tools native-movie-controls">
       <label>PCA playback axis
        <select id="nativeMovieAxis"><option value="1">PCA axis 1</option><option value="2">PCA axis 2</option><option value="3" selected>PCA axis 3</option></select>
@@ -192,10 +200,7 @@ export function mountAxisMovies(interactive,stats){
       ${speedControl('MP4 playback speed','native-movie-speed','nativeMovieSpeed')}
       <button id="nativeMovieSweep" type="button">Play full sweep</button>
       <button id="nativeMovieRestart" type="button">Largest section</button>
-     </div>
-     <div class="inline-video">
-      <video id="nativePCAVideo" data-inline-play controls playsinline preload="none" width="1920" height="1080" aria-label="Native cavity walls, selected principal axis"></video>
-      <button id="nativeMoviePlay" class="inline-video-play" type="button" aria-label="Play MP4" aria-controls="nativePCAVideo"><span aria-hidden="true"></span></button>
+      <button id="nativeMovieInspect" type="button">Inspect frame in 3D</button>
      </div>
      <label class="native-speed-control"><span>Source frame</span><input id="nativeMovieScrubber" type="range" min="0" max="299" value="80"></label>
      <p id="nativeMovieStatus" class="native-movie-status" role="status" aria-live="off"></p>
@@ -208,6 +213,7 @@ export function mountAxisMovies(interactive,stats){
     <a href="${interactive.movie_record}">Frame and source audit</a>
    </div>
    <div class="native-pca-metrics"></div>
+  <p>Each video faces its cut plane directly. The plane moves perpendicular to the selected PCA axis through 300 positions on the 74,293,846-triangle source mesh. Each MP4 is 1,920 × 1,080 pixels and runs for 12 seconds at 1×. The still frame shows the largest measured section. To record the actual interactive view at any angle, use Record this view in the live section below. Play full sweep to see the entire direction, or drag the source-frame slider to inspect an individual plane.</p>
   </article>`;
  const fallback=document.querySelector('#nativePCAFallback');
  if(fallback)fallback.replaceWith(host);
@@ -220,6 +226,10 @@ export function mountAxisMovies(interactive,stats){
   status:host.querySelector('#nativeMovieStatus'),downloadLink:host.querySelector('.native-current-movie'),
   downloadGif:host.querySelector('.native-current-gif'),traceNote:host.querySelector('.native-movie-trace-note'),movies:interactive.movies
  });
+ host.querySelector('#nativeMovieInspect').onclick=()=>{
+  const section=controller.currentSection();
+  if(section)openSection?.(section);
+ };
  const mountStats=counts=>{if(counts)host.querySelector('.native-pca-metrics').innerHTML=domainMetrics(counts,'video: 300 temporal cut positions');};
  document.addEventListener('toggle',event=>{
   const fold=event.target;
@@ -286,7 +296,7 @@ export function foldSections(engine){
   engine.views.forEach(view=>engine.fit(view));
  },true);
  document.querySelectorAll('.native-view-card').forEach(e=>fold(e,e.querySelector('.native-view-heading h3'),'native-view-fold'));
- document.querySelectorAll('.native-axis-movie,.native-slice-panel').forEach(e=>fold(e,e.querySelector('h4'),'native-small-fold'));
+ document.querySelectorAll('.native-axis-movie:not(.ct-movie-grid .native-axis-movie),.native-slice-panel').forEach(e=>fold(e,e.querySelector('h4'),'native-small-fold'));
  document.querySelectorAll('main>section:not(.introduction)').forEach(e=>fold(e,e.querySelector('h2'),'native-major-fold'));
- document.querySelectorAll('.batch-analysis,.native-filter-note,.native-axis-movies,.native-archive-note').forEach(e=>fold(e,e.querySelector('h3'),'native-small-fold'));
+ document.querySelectorAll('.batch-analysis,.native-filter-note,.native-axis-movies:not(.ct-movie-grid .native-axis-movies),.native-archive-note').forEach(e=>fold(e,e.querySelector('h3'),'native-small-fold'));
 }

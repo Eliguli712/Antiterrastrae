@@ -1,0 +1,100 @@
+{
+  "native_grid_mm": 0.018,
+  "intensity_threshold_raw": 10361.669921875,
+  "interrogation_grid_100mm_display_pitch_mm": 0.025,
+  "fit_box_100mm_display_xyz_mm": [
+    [
+      -2.6,
+      2.99999999999998
+    ],
+    [
+      5.3,
+      8.600000000000048
+    ],
+    [
+      62.6,
+      65.67499999999983
+    ]
+  ],
+  "isolated_crown_candidate_peak_display_x_z_mm": [
+    1.1499999999999866,
+    64.2999999999999
+  ],
+  "maximum_depth_mm_at_thresholds": [
+    7.650000000000033,
+    7.650000000000033,
+    7.650000000000033
+  ],
+  "depth_gated_unique_selected_CT_samples": {
+    "6.3": {
+      "n_selected_native_voxels": 47638,
+      "median": 19148.0,
+      "min": 10362,
+      "max": 32767,
+      "at_105": 46963,
+      "at_110": 46358,
+      "at_115": 45712,
+      "at_120": 45053
+    },
+    "6.45": {
+      "n_selected_native_voxels": 20238,
+      "median": 18500.0,
+      "min": 10362,
+      "max": 32767,
+      "at_105": 19836,
+      "at_110": 19466,
+      "at_115": 19085,
+      "at_120": 18715
+    },
+    "6.6": {
+      "n_selected_native_voxels": 5280,
+      "median": 17114.0,
+      "min": 10368,
+      "max": 32767,
+      "at_105": 5111,
+      "at_110": 4949,
+      "at_115": 4783,
+      "at_120": 4603
+    },
+    "6.75": {
+      "n_selected_native_voxels": 337,
+      "median": 14362.0,
+      "min": 10368,
+      "max": 32767,
+      "at_105": 311,
+      "at_110": 295,
+      "at_115": 260,
+      "at_120": 238
+    },
+    "7": {
+      "n_selected_native_voxels": 98,
+      "median": 16253.5,
+      "min": 10437,
+      "max": 31263,
+      "at_105": 93,
+      "at_110": 90,
+      "at_115": 86,
+      "at_120": 79
+    },
+    "7.25": {
+      "n_selected_native_voxels": 54,
+      "median": 15116.5,
+      "min": 10437,
+      "max": 22118,
+      "at_105": 50,
+      "at_110": 48,
+      "at_115": 45,
+      "at_120": 39
+    },
+    "7.5": {
+      "n_selected_native_voxels": 16,
+      "median": 15640.5,
+      "min": 11476,
+      "max": 19132,
+      "at_105": 16,
+      "at_110": 16,
+      "at_115": 14,
+      "at_120": 12
+    }
+  }
+}

@@ -8,12 +8,16 @@ const format = new Intl.NumberFormat();
 const target = '#native-statistics';
 let monitor;
 let downloadRequested = false;
-let tubePreparation;
-let tubeState = 'idle';
+let pendingEntry;
+let automaticEntry = false;
+function setProgress(value) {
+  meter.value = value;
+  meter.parentElement.style.setProperty('--study-progress', String(value / meter.max));
+}
 
 function goToStudy() {
   if (dialog.open) dialog.close();
-  if (location.hash !== target) history.pushState(null, '', target);
+  if (location.hash !== target) history[automaticEntry?'replaceState':'pushState'](null, '', target);
   const section = document.querySelector(target) || document.querySelector('#native74-batch');
   section?.scrollIntoView({block: 'start'});
   if (section) {
@@ -54,29 +58,16 @@ function checkViewer() {
     const message = engine.fullUnavailable || engine.unavailable || 'Full 3D stopped on this device.';
     showState('paused', message);
     cacheStatus.textContent = 'The study remains available in preview.';
-    meter.value = 0;
+    setProgress(0);
     return;
   }
-  meter.value = engine.ready ? meter.max : Math.min(engine.faces, meter.max);
-  const wasReady = dialog.dataset.state === 'ready';
+  setProgress(engine.ready ? meter.max : Math.min(engine.faces, meter.max));
   if (engine.ready) {
-    const prepare = window.__nativeSharedR15.prepareTubeOverlay;
-    if (!tubePreparation && prepare) {
-      tubeState = 'pending';
-      tubePreparation = Promise.resolve().then(prepare).then(
-        survey => {tubeState = survey ? 'ready' : 'unavailable';},
-        () => {tubeState = 'unavailable';}
-      ).then(checkViewer);
-    }
-    if (tubeState === 'pending') {
-      showState('loading', 'Full geometry ready. Preparing the original cavity tubes…');
-      preview.textContent = 'Open study while tubes load';
-    } else {
-      const detail = tubeState === 'ready' ? ' All 2,317 candidate cavity traces are ready.' : '';
-      showState('ready', 'All 74,293,846 surface triangles are ready.' + detail);
-      preview.hidden = true;
-      if (!wasReady) enter.focus();
-    }
+    showState('ready', 'All 74,293,846 surface triangles are ready.');
+    preview.hidden = true;
+    pendingEntry ??= setTimeout(() => {
+      if (dialog.open && dialog.dataset.state === 'ready') goToStudy();
+    }, 380);
   } else {
     const percent = Math.floor(100 * meter.value / meter.max);
     const progress = meter.value ? `${format.format(meter.value)} / ${format.format(meter.max)} triangles · ${percent}%` : 'Checking this browser’s cache and preparing the full mesh…';
@@ -87,7 +78,7 @@ function checkViewer() {
 }
 
 function openStudy() {
-  if (!dialog.showModal || window.__nativeSharedR15?.engine?.ready && tubeState !== 'pending') {
+  if (!dialog.showModal || window.__nativeSharedR15?.engine?.ready) {
     goToStudy();
     return;
   }
@@ -95,7 +86,7 @@ function openStudy() {
   preview.textContent = 'Continue with preview';
   preview.hidden = false;
   cacheStatus.textContent = '';
-  meter.value = 0;
+  setProgress(0);
   showState('loading', 'Preparing the study viewer…');
   dialog.showModal();
   const started = performance.now();
@@ -125,6 +116,8 @@ preview.addEventListener('click', goToStudy);
 dialog.querySelector('.study-entry-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
   clearInterval(monitor);
+  clearTimeout(pendingEntry);
+  pendingEntry = undefined;
   monitor = undefined;
 });
 window.addEventListener('native-study-ready', checkViewer);
@@ -134,4 +127,7 @@ window.addEventListener('native-study-unavailable', () => {
   showState('paused', 'The full viewer could not start.');
   cacheStatus.textContent = 'Open the study to use the static plates and videos.';
 });
-if (location.hash === target || location.hash === '#study') openStudy();
+if (!location.hash || location.hash === target || location.hash === '#study') {
+  automaticEntry = true;
+  openStudy();
+}

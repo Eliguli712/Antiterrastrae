@@ -1,0 +1,166 @@
+{
+  "source_geometry_sha256": "69928fc1d776a0cb2cd3da389802e0b08d226395005bbf4a2094180e90622b73",
+  "source_vertices": 37951699,
+  "source_triangles": 74293846,
+  "measurement": "Localized crown face finishing in the existing 100-mm display datum. All apex vertices remain unchanged. The CT segmentation and native archive remain original and traceable.",
+  "source_changed_vertices": 592,
+  "source_adjacent_affected_triangles": 1220,
+  "source_selected_vertex_index_bounds": [
+    3459991,
+    3492548
+  ],
+  "source_changed_vertex_bounds_mm_xyz": [
+    [
+      9.657,
+      18.494999999999997,
+      18.747
+    ],
+    [
+      10.404,
+      19.872,
+      18.846
+    ]
+  ],
+  "source_max_displacement_mm": 0.6801508583183858,
+  "source_index_order_maintained": true,
+  "maximum_display_displacement_100mm_case_mm": 1.3172754604618024,
+  "maximum_display_displacement_50mm_case_mm": 0.6586377302309012,
+  "display_highest_point_selected_crown_patch_100mm_case_before_after_mm": [
+    64.99996826540203,
+    64.99996826540203
+  ],
+  "local_min_paired_facet_normal_dot": 0.20107648356792046,
+  "local_facet_area_ratio_range": [
+    0.09259083447908834,
+    1.0159142587292567
+  ],
+  "crown_spike_ct_audit": {
+    "native_grid_mm": 0.018,
+    "intensity_threshold_raw": 10361.669921875,
+    "interrogation_grid_100mm_display_pitch_mm": 0.025,
+    "fit_box_100mm_display_xyz_mm": [
+      [
+        -2.6,
+        2.99999999999998
+      ],
+      [
+        5.3,
+        8.600000000000048
+      ],
+      [
+        62.6,
+        65.67499999999983
+      ]
+    ],
+    "isolated_crown_candidate_peak_display_x_z_mm": [
+      1.1499999999999866,
+      64.2999999999999
+    ],
+    "maximum_depth_mm_at_thresholds": [
+      7.650000000000033,
+      7.650000000000033,
+      7.650000000000033
+    ],
+    "depth_gated_unique_selected_CT_samples": {
+      "6.3": {
+        "n_selected_native_voxels": 47638,
+        "median": 19148.0,
+        "min": 10362,
+        "max": 32767,
+        "at_105": 46963,
+        "at_110": 46358,
+        "at_115": 45712,
+        "at_120": 45053
+      },
+      "6.45": {
+        "n_selected_native_voxels": 20238,
+        "median": 18500.0,
+        "min": 10362,
+        "max": 32767,
+        "at_105": 19836,
+        "at_110": 19466,
+        "at_115": 19085,
+        "at_120": 18715
+      },
+      "6.6": {
+        "n_selected_native_voxels": 5280,
+        "median": 17114.0,
+        "min": 10368,
+        "max": 32767,
+        "at_105": 5111,
+        "at_110": 4949,
+        "at_115": 4783,
+        "at_120": 4603
+      },
+      "6.75": {
+        "n_selected_native_voxels": 337,
+        "median": 14362.0,
+        "min": 10368,
+        "max": 32767,
+        "at_105": 311,
+        "at_110": 295,
+        "at_115": 260,
+        "at_120": 238
+      },
+      "7": {
+        "n_selected_native_voxels": 98,
+        "median": 16253.5,
+        "min": 10437,
+        "max": 31263,
+        "at_105": 93,
+        "at_110": 90,
+        "at_115": 86,
+        "at_120": 79
+      },
+      "7.25": {
+        "n_selected_native_voxels": 54,
+        "median": 15116.5,
+        "min": 10437,
+        "max": 22118,
+        "at_105": 50,
+        "at_110": 48,
+        "at_115": 45,
+        "at_120": 39
+      },
+      "7.5": {
+        "n_selected_native_voxels": 16,
+        "median": 15640.5,
+        "min": 11476,
+        "max": 19132,
+        "at_105": 16,
+        "at_110": 16,
+        "at_115": 14,
+        "at_120": 12
+      }
+    }
+  },
+  "physical_origin_interpretation": "Persistent dense projection in original CT with unresolved physical identity. Finishing applies to a display derivative.",
+  "apex_vertices_unchanged": true,
+  "minimum_inward_axis_derivative": 0.04,
+  "print_transform": {
+    "R": [
+      [
+        0.3916250209003652,
+        -1.8896005868512973,
+        -0.1643222107322461
+      ],
+      [
+        -1.8936263969740943,
+        -0.37991608089014606,
+        -0.1442399526063988
+      ],
+      [
+        0.10849532456107326,
+        0.18983075993161974,
+        -1.9243584309831898
+      ]
+    ],
+    "T": [
+      35.49153583794037,
+      35.69259136159072,
+      95.86285688694991
+    ],
+    "determinant": 7.264639251396815,
+    "application": "column-vector world_mm=R*original_scanner_mm+T; positive determinant preserves winding"
+  }
+}

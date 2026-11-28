@@ -1,0 +1,40 @@
+#print-height,
+#print-height * {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.strain-field-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  margin-block: 1.25rem .65rem;
+}
+.strain-field-toolbar label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.strain-field-toolbar select {
+  min-height: 44px;
+  padding: .35rem .6rem;
+  border: 1px solid #64808a;
+  color: #e9f2ee;
+  background: #17323a;
+  font: inherit;
+}
+.strain-active-result {
+  font-variant-numeric: tabular-nums;
+  color: #bef0df;
+}
+.strain-3d-cases { margin-block: 1.3rem; }
+.strain-table { overflow: auto; }
+.strain-table table { width: 100%; border-collapse: collapse; margin-block: .75rem; }
+.strain-table caption { text-align: left; margin-bottom: .45rem; font-weight: 600; }
+.strain-table td, .strain-table th {
+  border-bottom: 1px solid #4a6871;
+  padding: .4rem .65rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.strain-table :is(td,th):first-child { text-align: left; }

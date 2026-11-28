@@ -255,3 +255,47 @@ html[data-native-shared-r15]{scroll-behavior:auto}
  clip-path:polygon(0 0,33% 0,33% 100%,0 100%,0 0,67% 0,100% 0,100% 100%,67% 100%,67% 0)
 }
 .native-shared-stage[data-native-presentation="section"] .native-motion-hint{display:none}
+
+/* Keep the three scan players on a common sightline. On narrow displays the
+   strip scrolls horizontally so every player keeps readable controls. */
+#internal .ct-movie-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(16rem,1fr));
+ align-items:start;
+ gap:clamp(.75rem,1.4vw,1.3rem);
+ overflow-x:auto;
+ padding-block:.15rem .6rem;
+ scroll-snap-type:x proximity;
+}
+.ct-movie-grid>.ct-movie-card,.ct-movie-grid>.native-axis-movies{
+ box-sizing:border-box;
+ min-width:0;
+ margin:0;
+ padding:1rem;
+ border:1px solid #38525d;
+ background:#0e222b;
+ scroll-snap-align:start;
+}
+.ct-movie-grid>.ct-movie-card h3,.ct-movie-grid>.native-axis-movies>h3{
+ min-height:2.64em;
+ margin:0 0 .7rem;
+ color:#dfeded;
+ font:normal clamp(1.2rem,1.6vw,1.6rem)/1.32 ExhibitionSerif,Georgia,serif;
+}
+.ct-movie-grid .native-axis-movie,.ct-movie-grid .native-movie-surface{
+ border:0;
+ background:transparent;
+}
+.ct-movie-grid :is(video,.ct-gif-display,.inline-video){
+ box-sizing:border-box;
+ width:100%;
+ aspect-ratio:16/9;
+ min-height:0;
+ max-height:none;
+ object-fit:contain;
+}
+.ct-movie-grid .native-axis-movie .batch-downloads{padding-inline:0;}
+.ct-movie-grid .native-movie-controls{padding:.6rem 0;gap:.5rem;}
+.ct-movie-grid .native-axis-movie>p{color:#b7cfd3;font-size:.91rem;line-height:1.55;}
+.ct-movie-grid .native-axis-movie h4{padding:.65rem 0;}
+.ct-movie-grid .native-pca-metrics{margin-top:.65rem;}

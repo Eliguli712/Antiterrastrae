@@ -16,6 +16,8 @@
       ],
       "enclosed_components_4connected": 1185,
       "enclosed_pixels": 3484,
+      "minimum_recognized_area_mm2": 0.00032399999999999996,
+      "rim_pixels_width": 1,
       "contour_pixels": 7023,
       "verified_gold_pixels": 7,
       "candidate_paths": 4,
@@ -52,6 +54,8 @@
       ],
       "enclosed_components_4connected": 491,
       "enclosed_pixels": 1901,
+      "minimum_recognized_area_mm2": 0.00032399999999999996,
+      "rim_pixels_width": 1,
       "contour_pixels": 2940,
       "verified_gold_pixels": 9,
       "candidate_paths": 3,
@@ -88,6 +92,8 @@
       ],
       "enclosed_components_4connected": 5551,
       "enclosed_pixels": 19327,
+      "minimum_recognized_area_mm2": 0.00032399999999999996,
+      "rim_pixels_width": 1,
       "contour_pixels": 36709,
       "verified_gold_pixels": 164,
       "candidate_paths": 42,
@@ -117,5 +123,5 @@
     }
   ],
   "display_envelope": "Hole-filled selected specimen cross-section for display only. Original intensities in the envelope and original profiles.",
-  "method": "Four-connected background confined by the section silhouette. Charcoal marks the immediately adjacent material-pixel rim, including around one-pixel voids. Gold segments come from the archived 3D CT skeletons, clipped to one 18 \u00b5m acquired slab and masked to enclosed void pixels after lattice registration."
+  "method": "Four-connected background confined by the section silhouette. Fine gold marks the one-pixel material-side rim, including around a single native 18 \u00b5m pixel (0.000324 mm\u00b2). Brighter gold segments come from the archived 3D CT skeletons, clipped to one 18 \u00b5m acquired slab and masked to enclosed void pixels after lattice registration."
 }
