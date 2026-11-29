@@ -1,0 +1,117 @@
+{
+  "schema": "native-cavity-volume-r27",
+  "voxels": 3760962,
+  "runs": 2644740,
+  "components": 930788,
+  "shape_zyx": [
+    2886,
+    1903,
+    746
+  ],
+  "pitch_mm": 0.018,
+  "registered_origin_xyz_mm": [
+    7.056,
+    1.368,
+    1.368
+  ],
+  "volume_mm3_range": [
+    5.8319999999999985e-06,
+    0.6307599599999999
+  ],
+  "depth_mm_range": [
+    0,
+    4.3
+  ],
+  "count": 3760962,
+  "legends": {
+    "volume": {
+      "colors": [
+        "#281159",
+        "#55137d",
+        "#7f2481",
+        "#ab337c",
+        "#d6446c",
+        "#f4685b",
+        "#fd9b6a",
+        "#fdcd90",
+        "#fbfcbf"
+      ],
+      "ticks": [
+        "5.83 \u00d7 10\u207b\u2076 mm\u00b3",
+        "1.92 \u00d7 10\u207b\u00b3",
+        "0.631 mm\u00b3"
+      ]
+    },
+    "depth": {
+      "colors": [
+        "#00224d",
+        "#1a386f",
+        "#434e6b",
+        "#61646f",
+        "#7c7b78",
+        "#9a9376",
+        "#baac6c",
+        "#dcc858",
+        "#fde737"
+      ],
+      "ticks": [
+        "0 mm",
+        "2.15 mm",
+        "4.3 mm"
+      ]
+    },
+    "shape": {
+      "categories": [
+        {
+          "color": "#797092",
+          "label": "Under 5 voxels"
+        },
+        {
+          "color": "#51a2a2",
+          "label": "Compact / mixed"
+        },
+        {
+          "color": "#72ccf2",
+          "label": "Elongated"
+        },
+        {
+          "color": "#f0a060",
+          "label": "Sheet-like"
+        }
+      ]
+    }
+  },
+  "file": "native-cavity-volume-r27.bin.gz",
+  "bytes": 8948457,
+  "sha256": "ed9fcb4850fc1111a380bced4596c9c32090d05e3fc2867a721c40076b1cf0db",
+  "decoded_sha256": "dc43b58ebfe29b7b0c808fe55dd33f1af5a167725d4be7d24c9b2a2f7de2acca",
+  "source": {
+    "replay": "native-cavity-replay.zip",
+    "outputs": {
+      "audited-run/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audited-run/stderr.txt": "805074cfbcbd1a14cbd2dbd8b5dc6635ec30dcae36381a5884b48cbe271cba48",
+      "audited-run/scan-result.json": "3320cb43a4c5eb8713e91dc090fd2e2ad3749cb86eb88a35992e5ad44261df5c",
+      "audited-run/void-runs.bin": "964d0bc1e48c994e09f1e8ad0eb2e4c6725b9ad9c864529c94bd1538eb2e8441",
+      "audited-run/void-depths.bin": "fcf2365418e2c4922372531f3f9b00eb59aa420716ff802bf904ab8069fc0556"
+    },
+    "mask_sha256": "8a68259cc4c079eaef5ec604e60bea2de6bf8bf4ebb7d9499347651676e19bce"
+  },
+  "shape_component_counts": {
+    "under_5_voxels": 804108,
+    "compact_or_mixed": 86878,
+    "elongated": 35427,
+    "sheet_like": 4375
+  },
+  "geometry_note": "All sealed voxel centres at their integer native coordinates. Points show the original occupancy locations. Point glyph diameter has a visibility floor.",
+  "volume_color": "Logarithmic closed-component volume on magma [0.16,1]. Minimum is one voxel. Values are banded to 256 colours.",
+  "depth_color": "Audited minimum wall separation of each component, on a linear cividis scale with a maximum of 4.3 mm. Values are banded to 256 colours.",
+  "shape_color": "Grey-violet: fewer than five voxels. Teal: compact or mixed. Blue: elongated. Ochre: sheet-like.",
+  "scope": "Six-connected closed voxel components; exterior-connected channels excluded. Cavity identity and physiological function are unestablished.",
+  "checks": [
+    "Replay output SHA-256",
+    "Declared original voxel count",
+    "No overlapping runs",
+    "Shape table matches planar atlas",
+    "Wall depth fits display limits"
+  ]
+}

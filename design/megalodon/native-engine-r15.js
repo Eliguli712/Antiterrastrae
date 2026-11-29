@@ -4,6 +4,7 @@ import{arrays,setPersistence}from'./native-store-r15.js?v=2';
 import{packNativeGrid}from'./native-packed-gpu-r18.js?v=1';
 import{cadRuler}from'./cad-palaeo-ruler-r14.js?v=1';
 import{loadMicrotubes}from'./native-microtubes.js?v=5';
+import{createCavityVolume}from'./native-cavity-volume-r27.js?v=1';
 export const NATIVE_FACES=74293846;
 const CENTRE=136.73910524340096;
 const GRAPHICS_CHECKPOINT='megalodon-native-graphics-r18';
@@ -632,6 +633,31 @@ export class NativeEngine{
   this.dirty=true;
   return asset.record;
  }
+ async setCavityAtlas(view,mode){
+  if(!['off','volume','shape','depth'].includes(mode))throw Error('Unknown native cavity atlas mode');
+  view.cavityAtlasRequested=mode;
+  if(mode==='off'){
+   view.cavityAtlasMode=null;
+   this.dirty=true;
+   return null;
+  }
+  if(this.failed||this.lost||!this.startGraphics())throw Error('Native 3D is unavailable on this device');
+  this.loadPreview();
+  try{
+   this.cavityAtlasPromise??=createCavityVolume(this,CENTRE)
+    .catch(error=>{this.cavityAtlasPromise=null;throw error;});
+   const atlas=await this.cavityAtlasPromise;
+   if(view.cavityAtlasRequested!==mode)return null;
+   this.cavityAtlas=atlas;
+   view.cavityAtlasMode=mode;
+   this.dirty=true;
+   return atlas.record;
+  }catch(error){
+   if(view.cavityAtlasRequested===mode)view.cavityAtlasMode=null;
+   this.dirty=true;
+   throw error;
+  }
+ }
  render(v){
   if(v.element.closest('details:not([open])'))return;
   const r=v.element.getBoundingClientRect();if(v.posterVisible||r.width<1||r.height<1||r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth)return;
@@ -640,7 +666,8 @@ export class NativeEngine{
   v.element.dataset.nativeLayer=v.sectionOnly?'section':'surface';
   const outline={whole:0,root:-1,crown:1,transition:2,split:2}[this.part]??0;
   const passes=[[v.sectionOnly?0:outline,0]];
-  const tubes=Boolean(v.microtubes&&this.microtubeScene);
+  const atlas=v.cavityAtlasMode&&!v.sectionOnly?this.cavityAtlas:null;
+  const tubes=Boolean(!atlas&&v.microtubes&&this.microtubeScene);
   const finalTubes=tubes&&v.tubeFinal&&v.cut!=='none';
   const localTubes=tubes&&!finalTubes&&v.cut!=='none';
   const ghostTubes=tubes&&!finalTubes&&v.tubeGhost;
@@ -716,6 +743,13 @@ export class NativeEngine{
    }
    this.renderer.clearDepth();
   }
+  v.element.dataset.cavityAtlasMode=atlas?v.cavityAtlasMode:'off';
+  if(atlas){
+   this.configure(v,0,0);
+   const before=this.renderer.info.render.points;
+   atlas.draw(this.renderer,v,r.height);
+   v.element.dataset.cavityAtlasSubmittedVoxels=String(this.renderer.info.render.points-before);
+  }else delete v.element.dataset.cavityAtlasSubmittedVoxels;
   if(!v.sectionOnly){this.ruler(v);this.renderer.render(this.rulerScene,v.camera);}
  }
  tick(){if(this.lost||this.failed)return;this.frame=requestAnimationFrame(()=>this.tick());const now=performance.now(),dt=Math.min(.06,(now-this.lastFrame)/1000);this.lastFrame=now;if(!this.renderer||this.lost||this.failed||!this.active||!this.views.length)return;let changed=false;

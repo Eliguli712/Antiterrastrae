@@ -1,0 +1,223 @@
+{
+  "schema": "megalodon-native-micro-sweeps/1",
+  "status": "completed",
+  "source_presentation_sha256": "9484e81aca1647205361af7c4929a5a21e838c1a1403bb36cac9180b97461918",
+  "source_result_sha256": "ef0981761dd504f411e0b14a62124d8e19cf852bc04f4012bd21d57d7da5b5c6",
+  "method": "Frame-local adaptive Wiener shrinkage in uniform 3 \u00d7 3 neighborhoods of the original native material mask and raw attenuation class. Reflect padding. Mixed neighborhoods retain their exact values. Signed16 adjustment bounded to 640 raw levels. Windowed previews are displayed with nearest blocks. Analysis uses the archived original samples.",
+  "local_statistics_reference": "https://doi.org/10.1109/TPAMI.1980.4766994",
+  "segmentation_threshold_raw_for_edge_guard": 10361.669921875,
+  "intensity_window_raw": [
+    -3292,
+    26623
+  ],
+  "scope": "These aligned axial microstructure sweeps are display derivatives. Their native coordinates, timing, voxel count and raw downloads are unchanged. They show candidate low-density structures whose tissue identity is unestablished.",
+  "MP4_display_magnification": 4,
+  "GIF_display_magnification": 2,
+  "timing": {
+    "frames": 101,
+    "fps": 25,
+    "duration_seconds": 4.04,
+    "native_step_mm": 0.018,
+    "axial_span_mm": 1.7999999999999998
+  },
+  "software": {
+    "numpy": "2.3.4",
+    "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers"
+  },
+  "synthetic_control": {
+    "random_seed": 20261129,
+    "interior_RMS_raw": 356.7325482362132,
+    "interior_RMS_display": 147.7896408408341,
+    "boundary_unchanged": true,
+    "verified_noise_case": "synthetic independent Gaussian perturbation in two constant phases"
+  },
+  "records": [
+    {
+      "slice": 1500,
+      "acquired_slice_interval_inclusive": [
+        1450,
+        1550
+      ],
+      "native_crop_origin_zyx": [
+        1374,
+        1286,
+        247
+      ],
+      "native_roi_width_pixels": 192,
+      "source_published_npz": "https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/37ea516b75facd7dacbaacb332c4b5c522d15ad1/assets/native18-inference/micro_1500_original_ROI.npz",
+      "original_GIF": "https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/37ea516b75facd7dacbaacb332c4b5c522d15ad1/assets/native18-inference/micro_1500_native18um_sweep.gif",
+      "source_published_npz_sha256": "1ce4f2730d922aa1e8a67fd5d7ee6aa991de03ae82eb71e544f2c2508e23665e",
+      "original_GIF_sha256": "474c66258737962ecd40c7f93b48c74eb291e91e9a69ff2d750e27414d15d35d",
+      "exact_roi_raw_sha256": "63443a0270d88470050f844ed656f51e479ba3ca972a76dfeab2c93561ac9762",
+      "native_mask_ROI_sha256": "f3355807bde594c4c833fba8454a7a49c3a64a8e0842c974886fce3d47fc64b5",
+      "raw_cache_match_exact": true,
+      "acquired_pitch_mm": 0.018,
+      "axial_positions": 101,
+      "background_MAD_raw_intensity": 1813.2197999999999,
+      "threshold_changed": 0,
+      "max_abs_display_change_raw": 640.0,
+      "mean_abs_display_change_raw": 474.14595603085974,
+      "phase_boundary_pixels_untouched": 86681,
+      "display_pixels_changed": 3446669,
+      "mp4": "micro_1500-denoised.mp4",
+      "poster_webp": "micro_1500-denoised.webp",
+      "gif": "micro_1500-denoised.gif",
+      "mp4_encoding": {
+        "width": 816,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "25/1",
+        "duration": "4.040000",
+        "nb_frames": "101"
+      },
+      "gif_encoding": {
+        "frame_width": 408,
+        "frame_height": 408,
+        "frames": 101,
+        "delay_ms": 40
+      },
+      "outputs": [
+        {
+          "name": "micro_1500-denoised.mp4",
+          "size_bytes": 2422139,
+          "sha256": "8ff1a1f4b68c6ae6186a1c9a7c64ef20c33b18bcb5de485043f453885c34c088"
+        },
+        {
+          "name": "micro_1500-denoised.gif",
+          "size_bytes": 6446333,
+          "sha256": "777c60e25ffe33d08d8d06f2a91c35bf507e058e29bda9f11fd53bf2c91e7704"
+        },
+        {
+          "name": "micro_1500-denoised.webp",
+          "size_bytes": 49194,
+          "sha256": "b54f0d1b058e196e813413210e1b4c205ebefa19d3a2879a0b4a56ee4732034c"
+        }
+      ]
+    },
+    {
+      "slice": 1900,
+      "acquired_slice_interval_inclusive": [
+        1850,
+        1950
+      ],
+      "native_crop_origin_zyx": [
+        1774,
+        663,
+        99
+      ],
+      "native_roi_width_pixels": 192,
+      "source_published_npz": "https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/37ea516b75facd7dacbaacb332c4b5c522d15ad1/assets/native18-inference/micro_1900_original_ROI.npz",
+      "original_GIF": "https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/37ea516b75facd7dacbaacb332c4b5c522d15ad1/assets/native18-inference/micro_1900_native18um_sweep.gif",
+      "source_published_npz_sha256": "496df4ff656e6a9fd1edeec929f8b3491221877260135d269f2a7f8502e36b37",
+      "original_GIF_sha256": "57ada96a920c70d68fa07ef4270d4bf1abd1ea55a51056e2fbb8a21f91a9af1e",
+      "exact_roi_raw_sha256": "17a93312f2e7c4bf524e7112d6e16635e599d4b7d0ef882f03c1d354c56b4f32",
+      "native_mask_ROI_sha256": "66801c50bcddc7bbaf4b2f8b1b9fe3b2a1ad45fd4c4037d3c0ae5cc610effd01",
+      "raw_cache_match_exact": true,
+      "acquired_pitch_mm": 0.018,
+      "axial_positions": 101,
+      "background_MAD_raw_intensity": 2222.4174,
+      "threshold_changed": 0,
+      "max_abs_display_change_raw": 640.0,
+      "mean_abs_display_change_raw": 474.3394288048716,
+      "phase_boundary_pixels_untouched": 297242,
+      "display_pixels_changed": 3160703,
+      "mp4": "micro_1900-denoised.mp4",
+      "poster_webp": "micro_1900-denoised.webp",
+      "gif": "micro_1900-denoised.gif",
+      "mp4_encoding": {
+        "width": 816,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "25/1",
+        "duration": "4.040000",
+        "nb_frames": "101"
+      },
+      "gif_encoding": {
+        "frame_width": 408,
+        "frame_height": 408,
+        "frames": 101,
+        "delay_ms": 40
+      },
+      "outputs": [
+        {
+          "name": "micro_1900-denoised.mp4",
+          "size_bytes": 2778531,
+          "sha256": "83626b87cb34845322072e81ae1c7cc513c1a6a6606ad6fc863e1c5e60c2d17a"
+        },
+        {
+          "name": "micro_1900-denoised.gif",
+          "size_bytes": 7456044,
+          "sha256": "5fbac24ca6adb09598db18ae02d7f6e7a4e2cd6ac13cbb51afc989748ac0bbf8"
+        },
+        {
+          "name": "micro_1900-denoised.webp",
+          "size_bytes": 53284,
+          "sha256": "1fae2b48e47f32ad4c851bc9ba33171378ee6b4ae5326a634a1a637aebc1e038"
+        }
+      ]
+    },
+    {
+      "slice": 2100,
+      "acquired_slice_interval_inclusive": [
+        2050,
+        2150
+      ],
+      "native_crop_origin_zyx": [
+        1974,
+        889,
+        100
+      ],
+      "native_roi_width_pixels": 192,
+      "source_published_npz": "https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/37ea516b75facd7dacbaacb332c4b5c522d15ad1/assets/native18-inference/micro_2100_original_ROI.npz",
+      "original_GIF": "https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/37ea516b75facd7dacbaacb332c4b5c522d15ad1/assets/native18-inference/micro_2100_native18um_sweep.gif",
+      "source_published_npz_sha256": "9bf0c4968e0efe957b1e6fc58f8634b967cadcb7bb546849a270febf3dbd6a52",
+      "original_GIF_sha256": "d70f336b72c415887c4b3145d4a2756008b1a1424ef53a363c2975fb7f390049",
+      "exact_roi_raw_sha256": "dc8349bb6bbbc5fbb882068d2e6d4c55afe678cc5707d589966bd24e584a9bbb",
+      "native_mask_ROI_sha256": "9f3960ba6d37678ea06cab39fd599869dc3ace2379a98a2aba2865b60ffc2b64",
+      "raw_cache_match_exact": true,
+      "acquired_pitch_mm": 0.018,
+      "axial_positions": 101,
+      "background_MAD_raw_intensity": 2013.3708,
+      "threshold_changed": 0,
+      "max_abs_display_change_raw": 640.0,
+      "mean_abs_display_change_raw": 460.03416697157945,
+      "phase_boundary_pixels_untouched": 329291,
+      "display_pixels_changed": 3243836,
+      "mp4": "micro_2100-denoised.mp4",
+      "poster_webp": "micro_2100-denoised.webp",
+      "gif": "micro_2100-denoised.gif",
+      "mp4_encoding": {
+        "width": 816,
+        "height": 816,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "25/1",
+        "duration": "4.040000",
+        "nb_frames": "101"
+      },
+      "gif_encoding": {
+        "frame_width": 408,
+        "frame_height": 408,
+        "frames": 101,
+        "delay_ms": 40
+      },
+      "outputs": [
+        {
+          "name": "micro_2100-denoised.mp4",
+          "size_bytes": 2590192,
+          "sha256": "03d3363412dbd1ab48e795acb5f6fab5f4906b2dd7dc79f876f22537c5165612"
+        },
+        {
+          "name": "micro_2100-denoised.gif",
+          "size_bytes": 7506620,
+          "sha256": "44212cef59b21d76b0cb1c1e88f022fa06968bb508a88b3b84f00f2951f11e8f"
+        },
+        {
+          "name": "micro_2100-denoised.webp",
+          "size_bytes": 51782,
+          "sha256": "b329bd3e4e189d98e3be732f778a79dc734a78d531ddbc80bb2e8b98dce3b978"
+        }
+      ]
+    }
+  ],
+  "runtime_seconds": 6.694
+}

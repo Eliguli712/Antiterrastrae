@@ -1,0 +1,217 @@
+{
+  "status": "validated",
+  "dependencies": {
+    "Matplotlib": "3.10.7",
+    "scikit-image": "0.26.0",
+    "Pillow": "12.0.0"
+  },
+  "display_source_sha256": "235105a1d1d246ca3f2d1d655275c8f112754950d02f8af346c8c0606cef27f4",
+  "render_argument_contract": "--archives archives --fields solved --slabs PATH --out assets",
+  "replay_manifest": {
+    "schema_version": 2,
+    "claim_id": "THREE_NATIVE_CT_Q1_LOCAL_SECTION_REPLAY",
+    "repository": {
+      "commit": "unavailable",
+      "dirty": true
+    },
+    "command": [
+      "/Users/eliguli712/.venv313/bin/python3",
+      "replay_roi_sections.py",
+      "--archives",
+      "archives",
+      "--output",
+      "solved",
+      "--workers",
+      "4"
+    ],
+    "environment": {
+      "software": [
+        {
+          "name": "runner-python",
+          "version": "3.13.7"
+        },
+        {
+          "name": "Python",
+          "version": "3.13.7"
+        },
+        {
+          "name": "NumPy",
+          "version": "2.3.4"
+        },
+        {
+          "name": "SciPy",
+          "version": "1.16.3"
+        },
+        {
+          "name": "PyVista",
+          "version": "0.46.4"
+        }
+      ],
+      "hardware": "macOS-14.4-arm64-arm-64bit-Mach-O"
+    },
+    "mathematics": {
+      "assertion_tested": "Exact Q1 sampling of nine registered axial sections and independent-software-run agreement with the archived 36 \u00b5m intact collar tensor fields.",
+      "coefficient_domain": "Float64, small-strain isotropic elasticity",
+      "conventions": "Indexing z,y,x on masks. Scanner displacements x,y,z. All axial planes are selected cavity-intersecting voxel centres in the untouched native 18 \u00b5m lattice. Nine samples per material cell drawn only from its Q1 stress field.",
+      "inputs": [
+        "Three archived 112\u00b3 CT crops plus original Q1 model source and loads from A3-coupled ROI record"
+      ],
+      "bounds": {
+        "cases": 3,
+        "axial_planes_per_case": 3,
+        "native_pitch_mm": 0.018,
+        "collar_stress_tensor_atol_MPa": 2e-05
+      },
+      "non_claims": [
+        "No new CT resolution, whole native-volume solution, direct fracture prediction, or tissue identity."
+      ]
+    },
+    "randomness": {
+      "used": false,
+      "generator": "",
+      "seed": null
+    },
+    "run": {
+      "started_at": "2026-11-29T11:03:15.251285+00:00",
+      "runtime_seconds": 58.611135,
+      "exit_status": 0,
+      "status": "completed",
+      "timeout_seconds": 900.0,
+      "max_output_bytes": 1048576,
+      "resource_limits": {
+        "memory_bytes": null,
+        "cpu_seconds": null,
+        "max_cores": null,
+        "max_threads": 4
+      },
+      "missing_results": [],
+      "invalid_results": []
+    },
+    "execution_artifacts": [
+      "replay_roi_sections.py",
+      "coupled_ct_submodels.py",
+      "voxel_elastic_operator.cpp",
+      "archives/slice1194.npz",
+      "archives/R0.npz",
+      "archives/Rcr.npz",
+      "archives/coupling.json"
+    ],
+    "input_artifacts": [
+      {
+        "path": "replay_roi_sections.py",
+        "sha256": "d6e21962de9fd63a798c154afe48b93ee098506d462b32eb270b85c842396d37",
+        "sha256_after": "d6e21962de9fd63a798c154afe48b93ee098506d462b32eb270b85c842396d37"
+      },
+      {
+        "path": "coupled_ct_submodels.py",
+        "sha256": "5ed7554e247aeafcbff46def9a0711715cfe6299f29808683ddd2332696b7767",
+        "sha256_after": "5ed7554e247aeafcbff46def9a0711715cfe6299f29808683ddd2332696b7767"
+      },
+      {
+        "path": "voxel_elastic_operator.cpp",
+        "sha256": "a6b6d71ca6d86383cea953a11158ebe0d48a11181266f99aba3fa72a67c12f34",
+        "sha256_after": "a6b6d71ca6d86383cea953a11158ebe0d48a11181266f99aba3fa72a67c12f34"
+      },
+      {
+        "path": "archives/slice1194.npz",
+        "sha256": "345dcbf67f49fdde989b26e06eaa3ef08d2b7724af36de49d221bce9b6273ef6",
+        "sha256_after": "345dcbf67f49fdde989b26e06eaa3ef08d2b7724af36de49d221bce9b6273ef6"
+      },
+      {
+        "path": "archives/R0.npz",
+        "sha256": "ecfd853510897618ea875fde72681646e8d38015fc6e8e11009f899c372e334c",
+        "sha256_after": "ecfd853510897618ea875fde72681646e8d38015fc6e8e11009f899c372e334c"
+      },
+      {
+        "path": "archives/Rcr.npz",
+        "sha256": "06013259033b9f2549ad1150ce3f7cfd7f7e4323e0870bf41f7b6e9ba769f58e",
+        "sha256_after": "06013259033b9f2549ad1150ce3f7cfd7f7e4323e0870bf41f7b6e9ba769f58e"
+      },
+      {
+        "path": "archives/coupling.json",
+        "sha256": "47e5d2d3bcb0acf8174f000f8a1e907fe33f004805d24bd212b72c69830bb180",
+        "sha256_after": "47e5d2d3bcb0acf8174f000f8a1e907fe33f004805d24bd212b72c69830bb180"
+      }
+    ],
+    "output_directory": "solved",
+    "declared_results": [
+      "solved/roi-section-readback.json",
+      "solved/slice1194-sections.npz",
+      "solved/R0-sections.npz",
+      "solved/Rcr-sections.npz"
+    ],
+    "outputs": [
+      {
+        "path": "solved/stdout.txt",
+        "sha256": "13c460e34a56d402bbb7bd811e940f1a5bec04cffbf56be7ebd915e08f242329",
+        "kind": "log"
+      },
+      {
+        "path": "solved/stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "log"
+      },
+      {
+        "path": "solved/roi-section-readback.json",
+        "sha256": "d6a91104c04d7e4c98dec703f403583fe238c60eb6216d665cffa18214f11078",
+        "kind": "result"
+      },
+      {
+        "path": "solved/slice1194-sections.npz",
+        "sha256": "42f15f16253eea688c46395528db0a37e41737263950f7e66f7cdea6f842ef57",
+        "kind": "result"
+      },
+      {
+        "path": "solved/R0-sections.npz",
+        "sha256": "7154858297b173d2a2d8cb5d3b320d479b5e452b3056fae6cc76826f6cce1b3e",
+        "kind": "result"
+      },
+      {
+        "path": "solved/Rcr-sections.npz",
+        "sha256": "1f1ab4cc86fb3b0adebf71e2a821b2b2a06aaa3dd37a47991345848388e45353",
+        "kind": "result"
+      }
+    ],
+    "checks": [
+      {
+        "check": "input hashes unchanged",
+        "passed": true
+      },
+      {
+        "check": "process exited successfully within enforced limits",
+        "passed": true
+      },
+      {
+        "check": "declared result files are present and regular",
+        "passed": true
+      }
+    ],
+    "result": "Run completed; mathematical assertion requires interpretation and review.",
+    "residual_risks": [
+      "Command success does not establish the mathematical interpretation.",
+      "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+      "The thread cap uses conventional environment variables; a child program may ignore them."
+    ]
+  },
+  "full_segmentation_projection": {
+    "file": "roi-location-overview.webp",
+    "sha256": "0607d34f3d1a7f72066fd975d8a1a86d508126e5ea7f9c8aad93416fbd2b6b81",
+    "mask_metadata_sha256": "1c4a6496fa8a18a8b54bfb8c6c3a43f018a238a4136a22a9ffeceb4a922d22ae",
+    "voxel_count": 967429317,
+    "validated_crop_cells": 4214784,
+    "source_pitch_mm": 0.018,
+    "slabs_validated": 46
+  },
+  "figures": {
+    "roi-location-overview.webp": "0607d34f3d1a7f72066fd975d8a1a86d508126e5ea7f9c8aad93416fbd2b6b81",
+    "roi-r0-central.webp": "4e1618843dcb3bc324505361e7b24d050c183e41a17d135b87d4480139586de8",
+    "roi-r0-lower.webp": "086c982c05b3a0fafe79d070ead28ba59cb4ebe0c3a0235a16b7b13d82bc76a2",
+    "roi-r0-upper.webp": "67f679e60e7c4cfcc054dc981bb0d1b827de48572a9e888244dbf9428fb03a20",
+    "roi-rcr-central.webp": "a13b353c4a3d7758b86475a9a488cceabbc8ead9f33934ed7e8aad699e839c78",
+    "roi-rcr-lower.webp": "2960f06cf0e3a30d12c1e382882e2905a3086fff65f1b8f5f2631d2e1ed79a73",
+    "roi-rcr-upper.webp": "1d8c30ec15680713576504001e34a83b4554418fa1c20de3be44a3aae1cf2152",
+    "roi-slice1194-central.webp": "32341f657b6ee813b4fd2d295cefef5f5a3fac5f78d85802e7555bdc15de944e",
+    "roi-slice1194-lower.webp": "3208052ba2ab0de2c4757c4caa8541b36307fe4427adaf2e59143396df4f88d5",
+    "roi-slice1194-upper.webp": "ee8d4d6e4fb488d0c2320c23e55cf2a3733842e62f1be1b410a092c134b9b7d8"
+  }
+}

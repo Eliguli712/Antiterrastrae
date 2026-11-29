@@ -1,9 +1,9 @@
 import{mountInlineVideoControls}from'./inline-video-controls-r17.js?v=3';
 import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=12';
-import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=17';
+import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=18';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
-import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=2';
+import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=3';
 import{layoutCadScale}from'./cad-palaeo-ruler-r14.js?v=1';
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return r.json();};
 const count=n=>Number(n).toLocaleString('en-US'),q=s=>document.querySelector(s),qa=s=>document.querySelectorAll(s);
@@ -37,6 +37,24 @@ q('#nativeInternalMount .native-shared-stage').insertAdjacentHTML('beforebegin',
   <label>Bearing <input class="native-cut-bearing" type="range" min="-90" max="90" step="1" value="0"><output>0°</output></label>
   <label>Tilt <input class="native-cut-tilt" type="range" min="-89" max="89" step="1" value="0"><output>0°</output></label>
  </div>`);
+q('#nativeInternalMount .native-shared-stage').insertAdjacentHTML('beforebegin',`
+ <section class="native-cavity-atlas-tools" id="native-cavity-atlas-tools" aria-label="Native 3D cavity atlas">
+  <div>
+   <label for="nativeCavityAtlasMode">Volume, shape and wall depth</label>
+   <p>Colour the closed voids of the original 18 µm mask on the same interactive tooth. <a href="assets/ct-atlas-r26/native-cavity-volume-r27.json">Sampling and palette audit</a></p>
+  </div>
+  <div class="native-cavity-atlas-controls">
+   <select id="nativeCavityAtlasMode" aria-label="Cavity data shown in 3D">
+    <option value="volume">Component volume · mm³</option>
+    <option value="shape">Cavity shape</option>
+    <option value="depth" selected>Wall depth · mm</option>
+   </select>
+   <button id="nativeCavityAtlasOpen" type="button" aria-pressed="false">Show in 3D</button>
+   <label class="native-cavity-atlas-through" hidden><input id="nativeCavityAtlasThrough" type="checkbox" checked> Look through outer shell</label>
+  </div>
+  <div class="native-cavity-atlas-key" hidden></div>
+  <p class="native-cavity-atlas-status" role="status" aria-live="polite"></p>
+ </section>`);
 q('#nativeInternalMount .native-shared-stage').insertAdjacentHTML('afterend',`
  <div class="native-tube-tools">
    <label><input type="checkbox" id="nativeMicrotubes" checked> Show traces at this cut</label>
@@ -98,7 +116,7 @@ function rootControls(){qa('.native-part').forEach(e=>e.value=state.part);qa('.n
 function updateDomain(){
  qa('[data-domain-size]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.domainSize)===state.size)));
  const status=q('#domainStatus');if(status)status.textContent='Awaiting solution · whole native porous tooth. Completed native tetrahedra: 0. Boundary displacement DOF lower bound: 113,855,097. Current stress colours are projections from the closed-solid proxy.';
- const dl=q('#nativeDomainNumbers');if(dl)dl.innerHTML=[['Selected height',state.size+' mm'],['Native faces','74,293,846'],['Native boundary vertices','37,951,699'],['Original material voxels','967,429,317'],['Retained void components','803,442'],['Boundary displacement DOFs · lower bound','≥113,855,097'],['Completed native tets','0']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+ const dl=q('#nativeDomainNumbers');if(dl)dl.innerHTML=[['Selected height',state.size+' mm'],['Native faces','74,293,846'],['Native boundary vertices','37,951,699'],['Original material voxels','967,429,317'],['Closed native surface components','803,442'],['Boundary displacement DOFs · lower bound','≥113,855,097'],['Completed native tets','0']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 }
 const hasVoxelPlane=axis=>axis==='native'||axis==='oblique'||axis.startsWith('pca');
 function updatePlaneToggle(entry){
@@ -417,6 +435,123 @@ function setRulerLock(locked){
  });
 }
 
+function installCavityAtlas(entry,{tubes}){
+ const panel=q('#native-cavity-atlas-tools');
+ const mode=q('#nativeCavityAtlasMode');
+ const button=q('#nativeCavityAtlasOpen');
+ const through=q('#nativeCavityAtlasThrough');
+ const cutSelect=entry.card.querySelector('.native-cut');
+ const key=panel.querySelector('.native-cavity-atlas-key');
+ const status=panel.querySelector('.native-cavity-atlas-status');
+ const view=entry.view;
+ let active=false,pending=false,resumeTubes=false,savedCut=null;
+ function restoreTraceChoice(){
+  if(!resumeTubes)return;
+  resumeTubes=false;
+  tubes.checked=true;
+  tubes.dispatchEvent(new Event('change'));
+ }
+ function showKey(record,choice){
+  const item=record?.legends?.[choice];
+  key.replaceChildren();
+  if (!item) {key.hidden=true;return;}
+  if(item.categories){
+   const list=document.createElement('ul');
+   for(const category of item.categories){
+    const li=document.createElement('li'),chip=document.createElement('b');
+    chip.style.setProperty('--chip',category.color);
+    li.append(chip,category.label);
+    list.append(li);
+   }
+   key.append(list);
+  }else{
+   const bar=document.createElement('i'),ticks=document.createElement('div');
+   bar.style.background=`linear-gradient(90deg,${item.colors.join(',')})`;
+   for(const label of item.ticks){
+    const tick=document.createElement('span');tick.textContent=label;ticks.append(tick);
+   }
+   key.append(bar,ticks);
+  }
+  key.hidden=false;
+ }
+ async function apply(choice){
+  if(pending)return;
+  if(choice!=='off'&&(!engine.worker||engine.unavailable||engine.failed||engine.lost)){
+   status.textContent='This device can use the 2D cavity atlas and native CT movies.';
+   return;
+  }
+  pending=true;
+  mode.disabled=button.disabled=true;
+  try{
+   if(choice==='off'){
+    await engine.setCavityAtlas(view,'off');
+    active=false;
+    if(savedCut&&cutSelect.value==='none'){
+     cutSelect.value=savedCut.axis;
+     cutSetup(entry,false);
+     positionCut(entry,savedCut.value,false);
+     requestCut(entry);
+    }
+    savedCut=null;
+    restoreTraceChoice();
+    status.textContent='';
+    key.hidden=true;
+   }else{
+    if(!active){
+     resumeTubes=tubes.checked;
+     if(tubes.checked){tubes.checked=false;tubes.dispatchEvent(new Event('change'));}
+     presentation.value='walls';
+     view.static=false;
+     view.fallback(false);
+     updatePresentation(entry);
+     if(through.checked&&cutSelect.value!=='none'){
+      savedCut={axis:cutSelect.value,value:view.cutValue};
+      setSweep(entry,false);
+      cutSelect.value='none';
+      cutSetup(entry,false);
+     }
+     engine.navigation('rotate');
+     qa('[data-native-nav]').forEach(nav=>nav.setAttribute('aria-pressed',String(nav.dataset.nativeNav==='rotate')));
+     entry.card.querySelector('.native-photo').setAttribute('aria-pressed','false');
+    }
+    if(view.sectionOnly){
+     presentation.value='walls';
+     updatePresentation(entry);
+    }
+    status.textContent='Preparing the native 3D cavity sample colours…';
+    view.cavityAtlasThrough=through.checked;
+    const result=await engine.setCavityAtlas(view,choice);
+    if(!result)throw Error('The native cavity data could not be prepared.');
+    active=true;
+    showKey(result,choice);
+    status.textContent=`${count(result.count??3760962)} closed-void voxel samples across ${count(result.components)} six-connected components on the 18 µm grid. Rotate or zoom to inspect. Choose a cut axis to view an exposed section.`;
+   }
+  }catch(error){
+   if(!active){savedCut=null;restoreTraceChoice();}
+   status.textContent='The 3D cavity layer could not load. Select Show in 3D to retry or open the map below.';
+  }finally{
+   pending=false;
+   mode.disabled=button.disabled=false;
+   button.textContent=active?'Hide 3D atlas':'Show in 3D';
+   button.setAttribute('aria-pressed',String(active));
+   through.closest('label').hidden=!active;
+   updateCavityPlayback();
+   sourceState();
+   engine.dirty=true;
+  }
+ }
+ button.addEventListener('click',()=>apply(active?'off':mode.value));
+ mode.addEventListener('change',()=>{if(active)apply(mode.value);});
+ through.addEventListener('change',()=>{view.cavityAtlasThrough=through.checked;engine.dirty=true;});
+ panel.addEventListener('native-cavity-atlas-select',event=>{
+  if(['volume','shape','depth'].includes(event.detail))mode.value=event.detail;
+  for(let node=panel.parentElement;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+  panel.scrollIntoView({block:'start'});
+  button.focus({preventScroll:true});
+  apply(mode.value);
+ });
+}
+
 function activateUI(){
  qa('[data-native-size]').forEach(b=>b.onclick=()=>changeSize(Number(b.dataset.nativeSize)));qa('[data-domain-size]').forEach(b=>b.onclick=()=>changeSize(Number(b.dataset.domainSize)));
  q('#nativeSync').onchange=e=>{state.sync=e.target.checked;engine.sync=state.sync;if(state.sync)engine.synchronize(viewList[0].view);};
@@ -438,6 +573,7 @@ function activateUI(){
  q('#nativeFull3D').onclick=()=>{if(engine.fullLoading&&!engine.failed)engine.returnToStatic();else engine.loadFull3D();};
  const tubes=q('#nativeMicrotubes'),tubesOnly=q('#nativeMicrotubesOnly'),ghost=q('#nativeTubeGhost'),tubeStatus=q('#nativeMicrotubeStatus');
  const internal=viewList.find(entry=>entry.key==='internal');
+ installCavityAtlas(internal,{tubes});
  ghost.onchange=()=>{internal.view.tubeGhost=ghost.checked;engine.dirty=true;};
  tubesOnly.onchange=()=>{
   internal.view.microtubesOnly=tubesOnly.checked;
@@ -542,10 +678,10 @@ function activateUI(){
   };
   card.querySelector('.native-focus').onclick=()=>{for(let p=view.element.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;view.element.scrollIntoView({behavior:'instant',block:'center'});engine.dirty=true;};card.querySelector('.native-reset').onclick=()=>engine.camera(view,state.pose);card.querySelector('.native-photo').onclick=e=>{view.static=!view.static;view.fallback(view.static);e.currentTarget.setAttribute('aria-pressed',String(view.static));if(view.static)setSweep(entry,false);else if(entry.key==='internal')updateCavityPlayback();sourceState();engine.dirty=true;};
  }
- q('#downloadNativeJob').onclick=()=>{const job={size_mm:state.size,domain:q('#domainMode').value,source_faces:74293846,source_vertices:37951699,selected_material_voxels:967429317,retained_closed_void_components:803442,completed_native_tetrahedra:0,status:'deferred by user',native_mask_unchanged_by_display_filters:true};const url=URL.createObjectURL(new Blob([JSON.stringify(job,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='native-domain-'+state.size+'mm.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};q('#domainMode').onchange=updateDomain;
+ q('#downloadNativeJob').onclick=()=>{const job={size_mm:state.size,domain:q('#domainMode').value,source_faces:74293846,source_vertices:37951699,selected_material_voxels:967429317,retained_closed_void_components:803442,retained_closed_voids_basis:"oriented native triangle surface; open channels excluded",closed_void_fraction_outer_envelope:0.002285,completed_native_tetrahedra:0,status:'deferred by user',native_mask_unchanged_by_display_filters:true};const url=URL.createObjectURL(new Blob([JSON.stringify(job,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='native-domain-'+state.size+'mm.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};q('#domainMode').onchange=updateDomain;
 }
 function sourceState(){
- for(const{card,view}of viewList){const el=card.querySelector('.native-view-count');if(view.static||(!engine.preview&&!engine.ready)||engine.failed||engine.lost){el.textContent='74,293,846 source triangles · complete static reference';}else if(view.microtubes&&view.microtubesOnly){el.textContent='CT microtube candidates · native surface hidden';}else if(engine.ready&&view.sectionOnly){el.textContent='Live native CT section · 74,293,846 source triangles resident';}else if(engine.ready&&view.mode===11&&!engine.photoReady){el.textContent='74,293,846 source faces resident · preparing original natural photograph colours';}else if(engine.ready){el.textContent=`74,293,846 original source triangles · ${view.mesh==='vertices'?'complete native mesh vertices':'complete shared 3D'}${state.part==='whole'?'':state.part==='split'?' · crown, transition and root boundaries':' · '+state.part+' visible'}`;}else if(engine.preview){el.textContent=`${count(engine.preview.userData.faces)}-face rotatable preview${engine.fullLoading? ` · loading ${count(engine.faces)} / 74,293,846 native faces`:''}`;}view.element.dataset.sharedGpu=String(Boolean(engine.ready));}
+ for(const{card,view}of viewList){const el=card.querySelector('.native-view-count');if(view.static||(!engine.preview&&!engine.ready)||engine.failed||engine.lost){el.textContent='74,293,846 source triangles · complete static reference';}else if(view.cavityAtlasMode&&!view.sectionOnly){el.textContent='Native cavity atlas · 18 µm voxel samples · '+(engine.ready?'full 74M shell resident':'3D shell preview');}else if(view.microtubes&&view.microtubesOnly){el.textContent='CT microtube candidates · native surface hidden';}else if(engine.ready&&view.sectionOnly){el.textContent='Live native CT section · 74,293,846 source triangles resident';}else if(engine.ready&&view.mode===11&&!engine.photoReady){el.textContent='74,293,846 source faces resident · preparing original natural photograph colours';}else if(engine.ready){el.textContent=`74,293,846 original source triangles · ${view.mesh==='vertices'?'complete native mesh vertices':'complete shared 3D'}${state.part==='whole'?'':state.part==='split'?' · crown, transition and root boundaries':' · '+state.part+' visible'}`;}else if(engine.preview){el.textContent=`${count(engine.preview.userData.faces)}-face rotatable preview${engine.fullLoading? ` · loading ${count(engine.faces)} / 74,293,846 native faces`:''}`;}view.element.dataset.sharedGpu=String(Boolean(engine.ready));}
 }
 try{
  interactive=await get('./assets/native-interactive-publication.json?v=6');
@@ -673,7 +809,7 @@ try{
  foldSections(engine);
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=19',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=20',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
 }catch(e){q('#nativeFull3D').disabled=true;q('#nativePrepareCache').disabled=true;note('The shared 3D visualizer could not start. Available static material and cavity videos remain accessible.');window.dispatchEvent(new Event('native-study-unavailable'));console.error(e);}

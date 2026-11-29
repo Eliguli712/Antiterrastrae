@@ -28,7 +28,7 @@ function display3D(cases, details) {
 
 async function mount() {
   const slot = panel.querySelector('.strain-series-controls');
-  const plot = panel.querySelector('figure');
+  const plot = panel.querySelector('.strain-archive-plot');
   const [series, controls] = await Promise.all([read(seriesURL), read(controlsURL)]);
   const values = series.results;
   const original = Math.max(...values.filter(record => record.factor<=8).map(record => record.factor));

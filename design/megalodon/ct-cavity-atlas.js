@@ -17,3 +17,12 @@ for (const card of document.querySelectorAll('[data-ct-atlas]')) {
   }
  });
 }
+
+const launcher=document.querySelector('[data-ct-atlas-3d]');
+launcher?.addEventListener('click',()=>{
+ const selected=launcher.closest('[data-ct-atlas]').querySelector('select').value;
+ const kind=selected.split('-')[2];
+ const mode=kind==='density'?'volume':kind==='shape'?'shape':'depth';
+ const panel=document.querySelector('#native-cavity-atlas-tools');
+ if(panel)panel.dispatchEvent(new CustomEvent('native-cavity-atlas-select',{detail:mode}));
+});

@@ -1,0 +1,308 @@
+{
+  "status": "verified",
+  "reference": "Three A3-driven, 112\u00b3 native CT Q1 local solid submodels.",
+  "geometry": "Archived six-connected selected cavity on nine exact scanner-centre planes. The filled comparator retains the same fitted affine gradient.",
+  "plane_rule": "Lower and upper approximate 20% and 80% cumulative cavity area. Central plane maximizes the cross-sectional component area; neighbours are chosen when needed for a strictly ordered series.",
+  "rendering": "Three Q1 samples per original voxel side at fixed voxel-centre z. Isolines interpolate finite field samples only in fully supported material quads. Periodic cubic cavity-wall display curves differ at most 0.009 mm from the linear marching-squares contours.",
+  "stress_scope": "Local elastic response under a prescribed displacement gradient. Each plate uses the local filled-control stress as its dimensionless intensity reference.",
+  "native_pitch_mm": 0.018,
+  "cases": [
+    {
+      "id": "slice1194",
+      "marker": "A",
+      "title": "Vicinity of native slice 1194",
+      "scanner_center_mm": [
+        12.771,
+        21.644999999999996,
+        22.850999999999996
+      ],
+      "planes": [
+        {
+          "id": "lower",
+          "title": "Lower section",
+          "image": "roi-slice1194-lower.webp",
+          "image_sha256": "3208052ba2ab0de2c4757c4caa8541b36307fe4427adaf2e59143396df4f88d5",
+          "native_z_index": 1206,
+          "native_z_mm": 23.075999999999997,
+          "caption": "Lower section at native index 1206, z = 23.076 mm. The outlined cavity occupies 64 native section pixels. The filled reference is 0.908 MPa.",
+          "target_void_pixels": 64,
+          "xy_view_bounds_mm": [
+            12.429000000000002,
+            13.365000000000002,
+            20.961,
+            22.112999999999996
+          ],
+          "max_contour_draw_shift_mm": 0.0023764653491175664,
+          "colour_limits_relative_to_filled": [
+            0.4,
+            2.1
+          ],
+          "clipped_material_samples": 33,
+          "sampled_stress_range_MPa": [
+            0.054468958615607535,
+            2.400734778811718
+          ]
+        },
+        {
+          "id": "central",
+          "title": "Central section",
+          "image": "roi-slice1194-central.webp",
+          "image_sha256": "32341f657b6ee813b4fd2d295cefef5f5a3fac5f78d85802e7555bdc15de944e",
+          "native_z_index": 1211,
+          "native_z_mm": 23.165999999999997,
+          "caption": "Central section at native index 1211, z = 23.166 mm. The outlined cavity occupies 101 native section pixels. The filled reference is 0.908 MPa.",
+          "target_void_pixels": 101,
+          "xy_view_bounds_mm": [
+            12.429000000000002,
+            13.365000000000002,
+            20.961,
+            22.112999999999996
+          ],
+          "max_contour_draw_shift_mm": 0.0023764653491175664,
+          "colour_limits_relative_to_filled": [
+            0.4,
+            2.1
+          ],
+          "clipped_material_samples": 40,
+          "sampled_stress_range_MPa": [
+            0.22632936799000372,
+            2.7457575085939716
+          ]
+        },
+        {
+          "id": "upper",
+          "title": "Upper section",
+          "image": "roi-slice1194-upper.webp",
+          "image_sha256": "ee8d4d6e4fb488d0c2320c23e55cf2a3733842e62f1be1b410a092c134b9b7d8",
+          "native_z_index": 1237,
+          "native_z_mm": 23.633999999999997,
+          "caption": "Upper section at native index 1237, z = 23.634 mm. The outlined cavity occupies 31 native section pixels. The filled reference is 0.908 MPa.",
+          "target_void_pixels": 31,
+          "xy_view_bounds_mm": [
+            12.429000000000002,
+            13.365000000000002,
+            20.961,
+            22.112999999999996
+          ],
+          "max_contour_draw_shift_mm": 0.0023764653491175664,
+          "colour_limits_relative_to_filled": [
+            0.4,
+            2.1
+          ],
+          "clipped_material_samples": 11,
+          "sampled_stress_range_MPa": [
+            0.19271183254820573,
+            2.567655735533258
+          ]
+        }
+      ],
+      "filled_vm_MPa": 0.9084420768920942,
+      "collar_q95_MPa": 1.3232336551827828,
+      "collar_case_tensor_check_max_abs_MPa": 7.09661496234304e-13,
+      "solver_residual": 1.7969323167083915e-07,
+      "fields": "slice1194-sections.npz",
+      "fields_sha256": "42f15f16253eea688c46395528db0a37e41737263950f7e66f7cdea6f842ef57"
+    },
+    {
+      "id": "r0",
+      "marker": "B",
+      "title": "Central crown \u00b7 R\u2080",
+      "scanner_center_mm": [
+        12.015,
+        23.282999999999998,
+        28.088999999999995
+      ],
+      "planes": [
+        {
+          "id": "lower",
+          "title": "Lower section",
+          "image": "roi-r0-lower.webp",
+          "image_sha256": "086c982c05b3a0fafe79d070ead28ba59cb4ebe0c3a0235a16b7b13d82bc76a2",
+          "native_z_index": 1466,
+          "native_z_mm": 27.755999999999997,
+          "caption": "Lower section at native index 1466, z = 27.756 mm. The outlined cavity occupies 25 native section pixels. The filled reference is 0.955 MPa.",
+          "target_void_pixels": 25,
+          "xy_view_bounds_mm": [
+            11.673000000000002,
+            12.483,
+            22.689,
+            23.895
+          ],
+          "max_contour_draw_shift_mm": 0.0023764653491175664,
+          "colour_limits_relative_to_filled": [
+            0.4,
+            2.1
+          ],
+          "clipped_material_samples": 4,
+          "sampled_stress_range_MPa": [
+            0.21216676754058902,
+            1.8202522572745203
+          ]
+        },
+        {
+          "id": "central",
+          "title": "Central section",
+          "image": "roi-r0-central.webp",
+          "image_sha256": "4e1618843dcb3bc324505361e7b24d050c183e41a17d135b87d4480139586de8",
+          "native_z_index": 1506,
+          "native_z_mm": 28.475999999999996,
+          "caption": "Central section at native index 1506, z = 28.476 mm. The outlined cavity occupies 57 native section pixels. The filled reference is 0.955 MPa.",
+          "target_void_pixels": 57,
+          "xy_view_bounds_mm": [
+            11.673000000000002,
+            12.483,
+            22.689,
+            23.895
+          ],
+          "max_contour_draw_shift_mm": 0.0023764653491175664,
+          "colour_limits_relative_to_filled": [
+            0.4,
+            2.1
+          ],
+          "clipped_material_samples": 9,
+          "sampled_stress_range_MPa": [
+            0.15678956620271772,
+            1.8671722090352367
+          ]
+        },
+        {
+          "id": "upper",
+          "title": "Upper section",
+          "image": "roi-r0-upper.webp",
+          "image_sha256": "67f679e60e7c4cfcc054dc981bb0d1b827de48572a9e888244dbf9428fb03a20",
+          "native_z_index": 1507,
+          "native_z_mm": 28.493999999999996,
+          "caption": "Upper section at native index 1507, z = 28.494 mm. The outlined cavity occupies 55 native section pixels. The filled reference is 0.955 MPa.",
+          "target_void_pixels": 55,
+          "xy_view_bounds_mm": [
+            11.673000000000002,
+            12.483,
+            22.689,
+            23.895
+          ],
+          "max_contour_draw_shift_mm": 0.0023764653491175664,
+          "colour_limits_relative_to_filled": [
+            0.4,
+            2.1
+          ],
+          "clipped_material_samples": 9,
+          "sampled_stress_range_MPa": [
+            0.03168617646914122,
+            1.8532633092152702
+          ]
+        }
+      ],
+      "filled_vm_MPa": 0.9546603270542037,
+      "collar_q95_MPa": 1.2583538932091245,
+      "collar_case_tensor_check_max_abs_MPa": 3.5485503424581566e-13,
+      "solver_residual": 1.8993122656453794e-07,
+      "fields": "R0-sections.npz",
+      "fields_sha256": "7154858297b173d2a2d8cb5d3b320d479b5e452b3056fae6cc76826f6cce1b3e"
+    },
+    {
+      "id": "rcr",
+      "marker": "C",
+      "title": "Crown\u2013root transition \u00b7 Rcr",
+      "scanner_center_mm": [
+        15.974999999999998,
+        10.413,
+        37.035
+      ],
+      "planes": [
+        {
+          "id": "lower",
+          "title": "Lower section",
+          "image": "roi-rcr-lower.webp",
+          "image_sha256": "2960f06cf0e3a30d12c1e382882e2905a3086fff65f1b8f5f2631d2e1ed79a73",
+          "native_z_index": 1976,
+          "native_z_mm": 36.936,
+          "caption": "Lower section at native index 1976, z = 36.936 mm. The outlined cavity occupies 57 native section pixels. The filled reference is 3.981 MPa.",
+          "target_void_pixels": 57,
+          "xy_view_bounds_mm": [
+            15.363,
+            16.497,
+            9.927,
+            10.809
+          ],
+          "max_contour_draw_shift_mm": 0.0023764653491175664,
+          "colour_limits_relative_to_filled": [
+            0.4,
+            2.1
+          ],
+          "clipped_material_samples": 3,
+          "sampled_stress_range_MPa": [
+            1.0626571946946899,
+            8.495310033421783
+          ]
+        },
+        {
+          "id": "central",
+          "title": "Central section",
+          "image": "roi-rcr-central.webp",
+          "image_sha256": "a13b353c4a3d7758b86475a9a488cceabbc8ead9f33934ed7e8aad699e839c78",
+          "native_z_index": 1979,
+          "native_z_mm": 36.99,
+          "caption": "Central section at native index 1979, z = 36.990 mm. The outlined cavity occupies 69 native section pixels. The filled reference is 3.981 MPa.",
+          "target_void_pixels": 69,
+          "xy_view_bounds_mm": [
+            15.363,
+            16.497,
+            9.927,
+            10.809
+          ],
+          "max_contour_draw_shift_mm": 0.0023764653491175664,
+          "colour_limits_relative_to_filled": [
+            0.4,
+            2.1
+          ],
+          "clipped_material_samples": 35,
+          "sampled_stress_range_MPa": [
+            0.8243171843187987,
+            10.037195387186712
+          ]
+        },
+        {
+          "id": "upper",
+          "title": "Upper section",
+          "image": "roi-rcr-upper.webp",
+          "image_sha256": "1d8c30ec15680713576504001e34a83b4554418fa1c20de3be44a3aae1cf2152",
+          "native_z_index": 1989,
+          "native_z_mm": 37.17,
+          "caption": "Upper section at native index 1989, z = 37.170 mm. The outlined cavity occupies 58 native section pixels. The filled reference is 3.981 MPa.",
+          "target_void_pixels": 58,
+          "xy_view_bounds_mm": [
+            15.363,
+            16.497,
+            9.927,
+            10.809
+          ],
+          "max_contour_draw_shift_mm": 0.0023764653491175664,
+          "colour_limits_relative_to_filled": [
+            0.4,
+            2.1
+          ],
+          "clipped_material_samples": 2,
+          "sampled_stress_range_MPa": [
+            1.3067978036936743,
+            7.148349725745962
+          ]
+        }
+      ],
+      "filled_vm_MPa": 3.981013195563579,
+      "collar_q95_MPa": 5.674059583293271,
+      "collar_case_tensor_check_max_abs_MPa": 3.548758509275274e-13,
+      "solver_residual": 1.9759623406401784e-07,
+      "fields": "Rcr-sections.npz",
+      "fields_sha256": "1f1ab4cc86fb3b0adebf71e2a821b2b2a06aaa3dd37a47991345848388e45353"
+    }
+  ],
+  "overview": {
+    "file": "roi-location-overview.webp",
+    "sha256": "0607d34f3d1a7f72066fd975d8a1a86d508126e5ea7f9c8aad93416fbd2b6b81",
+    "mask_metadata_sha256": "1c4a6496fa8a18a8b54bfb8c6c3a43f018a238a4136a22a9ffeceb4a922d22ae",
+    "voxel_count": 967429317,
+    "validated_crop_cells": 4214784,
+    "source_pitch_mm": 0.018,
+    "slabs_validated": 46
+  }
+}
