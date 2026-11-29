@@ -1,0 +1,978 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[includehead,top=5.5mm,bottom=9mm,left=10mm,right=10mm,columnsep=4mm,headheight=11pt,headsep=5pt,footskip=12pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{graphicx,booktabs,tabularx,longtable,array,multirow,siunitx}
+\usepackage{caption,subcaption,float,placeins,enumitem,microtype,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr}
+\usepackage{titlesec,stfloats}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,breaklinks=true]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\vm}{\sigma_{\mathrm{vM}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SAF}{\mathrm{SAF}}
+% The editor has a 20 MiB preview cap. The export selects the original rasters.
+\newcommand{\reviewartwork}[3][]{%
+  \ifdefined\FullResolutionArtwork
+    \includegraphics[#1]{#2}%
+  \else
+    \includegraphics[#1]{#3}%
+  \fi}
+\newtheorem{proposition}{Proposition}
+\DeclareCaptionFont{compact}{\fontsize{7.8}{8.7}\selectfont}
+\captionsetup{font=compact,labelfont=bf,skip=3pt}
+\titleformat{\section}{\fontsize{10.8}{11.8}\bfseries}{\thesection}{.5em}{}
+\titleformat{\subsection}{\fontsize{9.6}{10.6}\bfseries}{\thesubsection}{.45em}{}
+\titlespacing*{\section}{0pt}{5pt plus1pt}{3pt}
+\titlespacing*{\subsection}{0pt}{4pt plus1pt}{2pt}
+\setlength{\textfloatsep}{5.5pt plus2pt minus1pt}
+\setlength{\dbltextfloatsep}{5.5pt plus2pt minus1pt}
+\setlength{\floatsep}{5pt plus1pt minus1pt}
+\setlength{\dblfloatsep}{5pt plus1pt minus1pt}
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{7}
+\renewcommand{\topfraction}{.93}\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.80}
+\renewcommand{\dbltopfraction}{.96}\renewcommand{\dblfloatpagefraction}{.95}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{.96}
+\setlength{\heavyrulewidth}{.50pt}\setlength{\lightrulewidth}{.30pt}\setlength{\cmidrulewidth}{.25pt}
+\newcommand{\bodyfont}{\fontsize{8.9}{9.00}\selectfont}
+\AtBeginDocument{\bodyfont\setlength{\abovedisplayskip}{3pt plus1pt}\setlength{\belowdisplayskip}{3pt plus1pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}}
+\renewcommand{\bibfont}{\fontsize{7.5}{6.99}\selectfont}
+\setlength{\bibsep}{0pt}
+\makeatletter
+\renewcommand{\maketitle}{\twocolumn[\begin{@twocolumnfalse}\centering
+{\includegraphics[width=\textwidth,height=10mm,keepaspectratio]{figures/title_header.pdf}}\par\vspace{3pt}
+{\fontsize{12.5}{13.7}\selectfont\bfseries\@title\par}\vspace{3pt}
+{\fontsize{9}{10}\selectfont\@author\par}\vspace{2pt}
+{\fontsize{8}{9}\selectfont\@date\par}\vspace{5pt}
+\end{@twocolumnfalse}]}
+\makeatother
+\setlist{itemsep=1pt,topsep=2pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.4pt}
+\makeatletter
+\setlength{\@fptop}{0pt}\setlength{\@fpsep}{6pt}\setlength{\@fpbot}{0pt plus1fil}
+\setlength{\@dblfptop}{0pt}\setlength{\@dblfpsep}{6pt}\setlength{\@dblfpbot}{0pt plus1fil}
+\makeatother
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000\brokenpenalty=10000
+\setlength{\parindent}{1em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\scriptsize Han: tooth-scale stress localisation}\fancyhead[R]{\scriptsize Geometry, statistics and mechanical constraints}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{11pt}\setlength{\headsep}{5pt}
+\renewcommand{\headrulewidth}{.20pt}
+\title{\bfseries Tooth-scale Stress Localisation in a $\mu$CT-derived \textit{Otodus megalodon} Model:  Calibrated Geometry, Numerical Verification and Regional Sensitivity}
+\author{Eliguli Han\\\footnotesize Mathematics and Computer Science, New York University\\\footnotesize Faculty advisor in the original project record: Leslie Greengard}
+\date{Preprint\\28 November 2026}
+\hypersetup{pdftitle={Tooth-scale stress localisation in a micro-CT-derived Otodus megalodon model},pdfauthor={Eliguli Han},pdfsubject={Calibrated geometry, curvature statistics and reproducible regional stresses}}
+\begin{document}
+\nocite{CT32,CT74,Mask18,Exterior200M}
+\maketitle
+\begin{abstract}\fontsize{8.8}{9.7}\selectfont
+We use one 18~$\mu$m micro-CT reconstruction of an \textit{Otodus megalodon} tooth to test how assumed root support and segmented internal voids affect stresses under prescribed loads. Across three closed-solid meshes, moving the bilateral clamp cutoff by $\pm0.516$~mm alters root-side stress Q95 by 16--19\%. The final fixed-support P1 mesh step changes the root-side summary by 0.232\%. On A3, a geometric 100/30~GPa shell/core assignment raises apex and margin-A Q95 by 101.18\% and 84.97\% relative to the homogeneous case. Applying the refined solid displacement gradients to three selected CT cubes increases peri-cavity von Mises 95th percentiles by 31.8--45.7\% when the threshold-defined voids are retained. Each paired cube has the same imposed affine displacement and assumed isotropic elasticity. An independent elastic section tests the initial direction of a prescribed crack. Tissue identity, attachment, loading during life and fracture resistance require independent measurements.
+\end{abstract}
+\noindent\textbf{Keywords:} fossil tooth; micro-computed tomography; finite strain; stress quantile; geometric calibration; numerical verification.
+\section{Introduction}
+Comparative two-dimensional otodontid models tested puncture and draw and found limited evidence for a simple adaptive interpretation of dentition shape \citep{BallellFerron2021}. Shark-tooth simulations also locate stress at the cusp under puncture \citep{Whitenack2011}. Together with dynamic tooth--prey tests \citep{Corn2016}, they motivate distinguishing the imposed contact location from a property of the tooth itself. None of the 16 pressure cases loads a face of a frozen apex cell. The low apex stress describes this load design.
+
+We test the sensitivity of volume-weighted stress quantiles to geometric support and ask whether segmented voids alter the local field under a common solid-model driver. Following palaeontological verification and sensitivity studies \citep{Bright2014,Walmsley2013}, we use volume-weighted quantiles on fixed physical regions, perturb the support placement, transfer solid FE displacement to native CT, and compare retained and filled cavity geometries under the same imposed driver. Figure~\ref{fig:specimen} locates visible defects of unresolved origin. The margins $R_A$ and $R_B$ are geometric sides. $R_{\rm cr}$ is the geometric crown--root band, $R_{\rm root}$ the root-side summary and the caps the fixed subsets of nodes. The region definitions are given in Table~\ref{tab:regions}.
+
+\begin{figure*}[tbp]\centering
+\reviewartwork[width=183mm]{figures/geometry_pack_1_scale_context.pdf}{figures/geometry_pack_1_scale_context_preview.pdf}
+\captionsetup{font={compact,it}}
+\caption{\textbf{Specimen observations and calculated fields.} (a,b,d1) Cyan traces the abrupt crown-side colour change. Gold follows the rootward ends of the visible longitudinal striations. The root-up close-up shows the U-shaped transition band. (c) Historical visual reference. Archived COMSOL colours span 0.056766--0.326888~MPa under an undocumented load. All tests below use independently specified fields. (d2) Native maximal acquired $X$ plane at 17.658~mm LPS. The 1,242 outlines of enclosed gaps each have two equal-arclength halves. Blue, matched to the photograph's margin colour, marks the half farther inside the external outline. Red marks its outward complement. These labels describe position within the section. (e1) Body-form inset in the comparative context of \citet{Shimada2025}. The 21.4~m illustrative scale and Notebook $\Delta\kappa_1$ set the macroscopic context. (e2) 100~mm StVK pressure-similar example with twofold displacement magnification. (f) Wide-band 10~kPa jaw sensitivity.}\label{fig:specimen}\label{fig:appearance}
+\par\smallskip{\fontsize{7}{7.6}\selectfont\itshape Model credits: (e1) body-form research by K. Shimada et al. \citep{Shimada2025}. The project record attributes the Notebook mesh to Shimada. Its distributed-file licence remains unverified. Curvature processing by E. Han. (f) \href{https://sketchfab.com/3d-models/white-shark-jaw-a74fb3f4ea3c494db02617dab5fbd3ef}{White Shark Jaw}, \textcopyright\ Auckland Museum (2016), \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} \citep{AucklandJaw2016}. E. Han remeshed the scan and calculated the field.}
+\end{figure*}
+
+The broad crown, curved transition and paired root lobes are visible at tooth scale. CT also reveals finer voids and surface texture, while curvature estimates change with scan representation. Table~\ref{tab:evidence} distinguishes which observations and calculations bear on each scale.
+
+\begin{table*}[tbp]\centering\footnotesize
+\caption{Evidence objects and the questions each can support.}\label{tab:evidence}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Object & Direct use in this report & Evidentiary boundary\\\midrule
+Two specimen photographs & Appearance and visible surface features & No scale, damage chronology or tissue classification\\
+DICOM and native binary mask & Spacing, segmented material and threshold-defined voids & No independent histology or HU calibration\\
+Native/optimised CT surfaces & Topology and sampled geometric comparison & Surface topology is not anatomical pore identity\\
+Archived PBR appearance models & Illustrative front/oblique/reverse appearance & No raw numerical stress field in their colour metadata\\
+Closed-solid proxy and new fields & Defined pressure experiment and regional summaries & Baseline homogeneous solid; candidate layers tested separately, native pores not resolved\\
+Archived COMSOL views/exports & Source-specific load and parameter definitions & No calibrated fossil tooth--jaw force transfer\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+\section{Specimen, imaging and geometry}
+\textbf{Specimen and identification.} The privately held, non-type fossil was obtained from The Evolution Store in New York City. Its former retail location has closed, and a successor location is undocumented. The reported age is 13.7--13.6~Ma, within the early Serravallian on the \href{https://stratigraphy.org/chart/}{ICS timescale}. Collection locality, stratigraphic horizon, dating basis and repository number remain unverified. A broad triangular crown, fine marginal serrations, cervical band and paired root lobes support referral to \textit{Otodus megalodon} \citep{Boessenecker2019}. The native CT spans 51.66/35.06/10.51~mm along its three principal axes. Dental position is unresolved. Digital access is through the open mask and surface \citep{Mask18,CT74}.
+
+\subsection{Coordinate registration, state maps and their limits}\label{sec:registration}
+The complete native/optimised CT surfaces \citep{CT74,CT32} derive from the native mask \citep{Mask18}. Across 10,000 bidirectional area-uniform pairs, all coordinate correlations exceed 0.99999995; RMS, 99th-percentile and maximum sampled distances are 1.330, 4.530 and 8.956~$\mu$m. This is sampled positional correspondence, separate from curvature or unsampled extrema.
+
+Scanner coordinates add origin $(4.176,0.198,16.818)$~mm; mask-local coordinates instead add $(11.232,1.566,18.186)$~mm. Their affine registration uses the difference of these origins. Stored 16~$\mu$m through-slice coordinates are expanded by $18/16$ before adding the scanner origin. Units and frames accompany every projection.
+
+For measured states, an invertible affine landmark fit describes linear shape correspondence; a smooth non-affine displacement allows additional deformation, fitted with a second-derivative regularisation penalty. Positive Jacobians provide only local orientation control. A relative non-affine Lipschitz constant below one on a convex domain is sufficient for global injectivity, with boundary coverage and anatomical correspondence still required. The present sample is one fossil at one biological time: reconstruction states do not identify development or growth rate. Nearest-surface maps need not be bijective. Projected arrows are geometric approximation distances, not biological movement; logarithmic distance plots retain zero values numerically and state their display floor.
+
+\subsection{DICOM calibration and use in segmentation}
+All 3,050 archived headers record 0.018~mm pixel spacing, slice thickness and successive slice positions. Fresh first/middle/last original headers agree, supporting isotropic 18~$\mu$m sampling.
+
+Voxel-centre LPS coordinates add index times 0.018~mm spacing to origin $(4.176,0.198,16.818)$~mm under the identity direction matrix. Cropping at source index $(392,76,76)$ gives origin $(11.232,1.566,18.186)$~mm at the same spacing. Figure~\ref{fig:sections} uses the acquired LPS axes.
+
+\begin{table*}[tbp]\centering\footnotesize
+\caption{Imaging metadata supported by the archived scan.}\label{tab:ct}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Quantity & Recorded value and interpretation\\\midrule
+Original array order & 3,050 slices $\times$ 2,028 rows $\times$ 1,676 columns ($Z,Y,X$)\\
+Physical spacing & $(0.018,0.018,0.018)$ mm in $X,Y,Z$\\
+Original DICOM LPS origin & $(4.176,0.198,16.818)$ mm\\
+Grey-value transformation & RescaleSlope $=0.5246951$; RescaleIntercept $=-1000$; RescaleType absent in the spot checks\\
+Segmentation threshold & 10,361.669921875 raw scanner units; retained from the archived protocol\\
+Native mask & $746\times1,903\times2,886$ voxels ($X,Y,Z$), 18~$\mu$m spacing\\
+Mask LPS origin & $(11.232,1.566,18.186)$ mm\\
+Foreground selection & Largest global 6-connected material component; no binary closing or interior hole filling in the native reconstruction\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+Slope/intercept alone do not establish Hounsfield calibration; threshold and intensities remain scanner-native. Selected material comprises 967,429,317 voxels (99.87593\% of thresholded foreground). The component rule excludes 345,466 disconnected specks, largest 931 voxels, without determining whether they are anatomical structures, noise or partial-volume effects.
+
+Lossless native reconstruction uses no voxel downsampling, binary closing, interior filling or smoothing filter. Extraction/seam processing cancels opposing zero-thickness triangle pairs without synthetic cavity caps. Thresholds $0.95T_0,T_0,1.05T_0$ share the component rule (Section~\ref{sec:materialgeometry}); independent operator repeatability is unmeasured.
+
+\begin{figure*}[tbp]\centering
+\includegraphics[width=183mm]{figures/geometry_pack_2_gold_voids.pdf}
+\caption{\textbf{Native CT maximal sections and directional profiles.} (a--c) Maximum-area planes $Z=1849$, $Y=1368$ and $X=749$ in LPS millimetres. Native intensities share the raw window $[-3292,26623]$. Fine gold rims trace enclosed gaps down to one native pixel. Brighter gold marks registered candidate centrelines within the 18~$\mu$m slab. (d--f) Area and mean intensity are scaled for display. Correlations use unscaled data above 1\% of maximum area and are descriptive.}\label{fig:sections}
+\end{figure*}
+
+
+\textbf{Principal-frame companion.} Isotropic rank-two \emph{probabilistic principal component analysis} (PPCA) uses the volume-weighted moments of the selected material voxels \citep{TippingBishop1999}. The leading covariance directions and their orthogonal complement define a frame for the complete mesh. The residual variance of 4.325~mm$^2$ includes physical thickness. In that frame, signed intersection loops subtract internal void area. Integrating the $9~\mu$m computational area traces recovers the mesh volume within $1.8\times10^{-7}$ relative. The finer computational step samples the same CT-derived geometry. At the three 300-cut gallery maxima, original/fine trace crossings are 1/5, 0/2 and 6/42.
+
+\textbf{Acquired-stack reference.} The 3,050-frame sweeps run at 25~fps. Figure~\ref{fig:sections} shows acquired $Z,Y,X$ maxima and directional profiles. The display traces the material-side rim of every four-connected enclosed gap, including single pixels (0.000324~mm$^2$). Registered centreline segments are clipped to the slab and enclosed-gap mask. Tissue identity requires independent evidence. Registered CT and FE sample grids remain separate \citep{ITKResample}.
+
+The native exterior contains 49,744,504 triangles. Planar barycentric stellar refinement yields exactly 200,000,000 exterior triangles without moving original edges or smoothing serrations; float32 export changes enclosed volume by $1.15\times10^{-10}$ relative. This increases tessellation density while preserving the native scan\textquotesingle s information limit. Closed inward-oriented components are supplied separately: a whole-component sieve at $10^{-3}$~mm$^3$ retains 684 components, 4,471,722 triangles and 4.856657~mm$^3$ of enclosed void volume. This is a declared size filter, not anatomical pore classification.
+
+\subsection{Three distinct geometric objects}
+The closed-solid mechanical proxy is mapped from its stored image-index coordinates to the native sampling frame.
+The coordinate correction leaves stored $x,y$ unchanged and multiplies stored $z$ by $18/16$.
+This map acts on the through-slice coordinate. Boundary approximation and interior-void treatment remain distinct geometric choices, quantified below.
+
+
+Table~\ref{tab:geometry} separates native CT surfaces, appearance geometry and the mechanical proxy. The native surface has a signed material volume of 5,649.938794~mm$^3$. Its 803,442 inward-oriented closed components enclose 12.936868~mm$^3$; these are segmented surface components, not a confirmed count of anatomical pores. The optimised surface retains the recorded component count and Euler characteristic but encloses only 10.990583~mm$^3$ of closed void space, 15.04\% less. Topology retention therefore does not imply exact pore-shape or pore-volume preservation.
+
+The archived bidirectional surface sampling tested 145,352 points. Its 99th-percentile and maximum sampled distances were 3.808 and 8.801~$\mu$m. These are sample statistics, not an exhaustive Hausdorff bound. Across seven sampled axial sections, low-density pixel retention was 2.46\% in the legacy supplied model, 98.94\% in the optimised CT model and 100\% in the native reconstruction. These values compare threshold-derived section occupancies; they do not measure whole-volume anatomical accuracy.
+
+\begin{table*}[tbp]\centering\footnotesize
+\caption{Surface geometry and the mechanical proxy are different numerical objects.}\label{tab:geometry}
+\begin{tabularx}{\linewidth}{@{}YrrY@{}}\toprule
+Object & Vertices/nodes & Faces/elements & Interpretation\\\midrule
+Native 18~$\mu$m CT surface & 37,951,699 & 74,293,846 & Surface triangles; internal void boundaries retained\\
+Optimised 18~$\mu$m CT surface & 16,804,493 & 31,999,434 & Surface triangles; approximate pore geometry\\
+Legacy PBR appearance surface & 16,272,624 & 32,687,264 & Filled/repaired geometry with old Z calibration\\
+Refined native exterior & 99,346,182 & 200,000,000 & Barycentric surface triangles; closed cavities separate\\
+Calibrated A3 mechanical proxy & 336,418 & 1,739,398 & Volume tetrahedra; closed-solid approximation\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+The fixed closed-solid domain is 5,771.937561~mm$^3$, 2.159\% above native signed material volume, through boundary approximation and void treatment. The scan preserves void patterns for comparison across teeth. The solid proxy tests load paths at the scale of crown and root.
+
+\subsection{Topology and curvature checks}
+Manifoldness requires two faces per edge and manifold vertex links: surfaces touching only at a vertex fail the latter. Exhaustive native/optimised edge-incidence and oriented-link checks find no boundary or nonmanifold edges/vertices. Self-intersection is not exhaustively tested; positive volume and clean renders do not certify embeddedness.
+
+Robust meshing accepts imperfect triangle soups \citep{Hu2018}, but the physical domain still requires definition. Taubin filtering alternates positive averaging and negative compensation without guaranteeing exact volume or notch preservation \citep{Taubin1995}. The solved proxy receives no additional smoothing.
+
+Meyer discrete operators \citep{Meyer2003} divide angular deficit by mixed Voronoi area for Gaussian curvature, and use half the cotangent curvature-normal magnitude for mean curvature. Outward normals give positive $H$ on a convex sphere. Area normalisation distinguishes $K$ (mm$^{-2}$) from dimensionless integrated angular deficit; $H$ is in mm$^{-1}$. Full operators and boundary conventions accompany the source.
+
+\begin{figure*}[tbp]\centering
+\reviewartwork[width=183mm]{figures/geometry_pack_3_native_six_wide_full.pdf}{figures/geometry_pack_3_native_six_wide.pdf}
+\caption{\textbf{Curvature on the native 18~$\mu$m surface.} Six front and reverse views show $K$, $|H|$ and signed $H$ at all 37,951,699 vertices, using mixed Voronoi areas and all 74,293,846 faces in each view. The \emph{asinh} display uses each field's 99th absolute percentile and linear width 6\% of that limit. The numerical fields retain their original values. The comparison plots use four reconstruction intervals and four grid phases against the 36~$\mu$m reference on 64,000 common area-uniform points. They show central 95\% ranges, correlations and MSE on a logarithmic ordinate. Monte Carlo intervals for correlation and MSE describe the sampling experiment.}\label{fig:curvature}
+\end{figure*}
+
+On a triangulated sphere of radius 10~mm, integrated Gaussian curvature is 12.5663706144 ($4\pi$) and median signed $H=0.1000000460$~mm$^{-1}$. Doubling length divides $K/H$ by 4/2. Authentic CT maps in Figure~\ref{fig:curvature} retain physical units and adaptive scales; these checks do not guarantee notch preservation under arbitrary resampling.
+
+\subsection{Curvature stability: estimates, confidence and convergence}
+Close surface positions do not imply stable curvature. Sixteen extractions at 54, 72, 108 and 144~$\mu$m (four grid phases each) are compared with a 36~$\mu$m reference on 64,000 common area-uniform points, split into eight 8,000-point batches. Unsmoothed, unclipped fields on the largest vertex-connected exterior are transferred by closest-triangle projection and barycentric interpolation. Mean-curvature correlations are about 0.37--0.57 and Gaussian-curvature correlations 0.08--0.21. In phase zero, signed-$H$ central 95\% ranges change from $[-8.85,6.92]$ at 144~$\mu$m to $[-23.20,22.55]$~mm$^{-1}$ at 54~$\mu$m, versus reference $[-31.34,30.31]$. Gaussian ranges change from $[-88.05,101.43]$ to $[-838.29,721.30]$~mm$^{-2}$, versus $[-2191.70,1127.13]$. A common range is unsupported within the declared 5\%-of-reference-width exploratory margin.
+
+At 54~$\mu$m, phase zero, $r_H=0.56791$ (SE 0.00254; 95\% MC interval $[0.56191,0.57390]$) and $r_K=0.20765$ (SE 0.00564; $[0.19430,0.22100]$). MSEs are 157.582 (SE 0.967)~mm$^{-2}$ and 745140 (SE 7594)~mm$^{-4}$; regression slopes are 0.39277 and 0.10210. Signed-$H$ MSE decreases from 200.07 at 144~$\mu$m, while $K$ MSE remains about $7.2$--$7.5\times10^5$ without a decreasing finest-step trend. Positive correlation therefore does not establish scale agreement. Batch SE and Student-$t$ intervals with seven degrees of freedom cover Monte Carlo sampling, not reference, segmentation or biological uncertainty.
+
+Simultaneous Dvoretzky--Kiefer--Wolfowitz (DKW) percentile bands \citep{Massart1990} use 51 marginal fields and familywise error 0.05. Bounded-error Hoeffding intervals \citep{Hoeffding1963} give finite-field MSE bounds $[87.728,227.437]$~mm$^{-2}$ and $[0,1.89685\times10^6]$~mm$^{-4}$ for that 54~$\mu$m phase. The bounds may be wide. Full formulas, population-moment identities and raw results accompany the source. Vanishing MSE uniformly over grid phases would imply convergence in area measure by Markov's inequality; this finite experiment establishes neither that premise nor pointwise convergence. Grid phases are reconstruction perturbations, not independent teeth.
+
+\subsection{Photographs and appearance references}
+The 2,400$\times$1,320 appearance exports depict the 32,687,264-face surface with illustrative reverse colour and roughness. Figure~\ref{fig:specimen} labels the archived stress field separately. In (d2), each enclosed contour is split into two equal-length arcs. The inward arc maximises mean distance to the external specimen boundary among vertex-anchored splits and their antipodes. This geometric rule cannot establish tissue growth or three-dimensional canal connectivity.
+
+\section{Mechanical model and constitutive audit}
+\subsection{Whole-animal, jaw and fluid geometric constraints}\label{sec:wholejaw}
+The inset in Figure~\ref{fig:specimen}e1 places specimen scale in the context of the comparative body-form study of \citet{Shimada2025}. The separate Notebook asset \nolinkurl{applied_forces/base_megalodon.obj} retains 711,944 faces and 418,930 vertices after removal of its human scale object. Its illustrative length of 21.4~m follows from a 1.80~m reference height and an 11.899 length ratio. The inset supplies a scale reference. Geometry and boundary conditions for the mechanical tests are defined at tooth and jaw scales.
+
+The Notebook inset retains the reproduced signed curvature difference in inverse source units, alongside 1 and 10~m scale bars. The unmodified CT-derived curvatures use calibrated physical units (Figure~\ref{fig:curvature}).
+
+The white-shark reference \texttt{MBIE White Shark HQ.obj}, associated with \texttt{great\_white\_jaw.mph}, has 1,009,016 triangles. Source bounds are $X=[-184.852,192.751]$, $Y=[-249.526,256.330]$, $Z=[-91.969,98.2953]$, with units assumed mm by the import record. The prescribed lower/upper 12\% Y bands fix $Y\le-188.8233$ and load $Y\ge195.6273$ with $(0,-10^4,0)$~Pa. The report's 60 fixed/109 loaded boundary entities are not recovered by illustrative triangle-centroid masks. A separate volume preprocessing record contains 18,548 boundary triangles/153,389 tetrahedra; the imported full-surface report lists no volume tetrahedra. These records are not interchangeable or a megalodon jaw reconstruction.
+
+Six archived COMSOL exports retain legends/cameras. Component~1 has six savepoints, two surface meshes (1,620 vertices; 2,752/2,761 triangles), differing selections and an NH alias; names do not identify six calibrated laws. Five fragments lack tetrahedral adjacency and cannot recover historical stresses or fossil force transfer. The Auckland Museum juvenile white-shark asset \citep{AucklandJaw2016} is not an identified volumetric jaw CT.
+
+Wetted area, normals, tooth spacing, jaw gap and wall motion constrain a fluid calculation. For an incompressible Newtonian fluid, no slip equates fluid and wall velocities; opposing interface tractions balance, with fluid stress combining pressure and the viscosity-weighted symmetric velocity gradient \citep{COMSOLFSI}. A fixed wall has zero velocity; jaw motion changes the gap/domain. Geometric scaling by $a$ scales area by $a^2$, mean/Gaussian curvature by $a^{-1}/a^{-2}$ and, at fixed speed, density and viscosity, Reynolds number by $a$. Shape registration therefore does not preserve flow similarity. Without inlet/outlet conditions, kinematics or flow parameters, prescribed crown pressure supplies no estimates of drag, wall shear or fluid-mediated bite load.
+
+\subsection{Executed small-strain problem}
+On the calibrated closed-solid domain $\Omega$, small strain is the symmetric displacement gradient. Assumed isotropic Lam\'e constants are $\lambda=29.0$ and $\mu=28.5$~GPa: stress is $\lambda$ times the strain trace times identity plus twice $\mu$ times strain. Equivalently, Young modulus is 71.373913~GPa, Poisson ratio 0.252173913 and bulk modulus 48.0~GPa. Extant tissue measurements motivate heterogeneity \citep{Enax2012}, without calibrating these fossil constants or alteration history.
+
+Body forces are omitted. Exterior patch $\Gamma_P$ carries inward traction $\mathbf t=-\sigma_0\mathbf n$, $\sigma_0=1$~MPa; the remaining free exterior is traction free. All nodes in two geometric root-cap volumes are fixed, rather than only an anatomical attachment surface. Continuous piecewise-affine displacement/test fields satisfy these constraints. Weak balance equates internal elastic and applied-traction virtual work. Table~\ref{tab:table9} uses homogeneous linear elasticity without contact, prey or fatigue; candidate phases and elastic attachment are separate (Section~\ref{sec:materialgeometry}).
+
+Affine P1 displacement gives constant element strain/stress. Consistent traction is shared across each face's three nodes; free-node solution and element recovery omit nodal averaging. Von Mises stress is the square root of three-halves the squared Frobenius norm of deviatoric stress (stress minus one-third its trace times identity). This scalar is not a validated brittle-tooth criterion; full formulas accompany the source.
+
+\subsection{What tangent matching would require}
+The constitutive audit compares Saint Venant--Kirchhoff (StVK), neo-Hookean, Ogden and two- and five-parameter Mooney--Rivlin forms under explicitly retained energy conventions. StVK is quadratic in Green--Lagrange strain; the alternatives use isochoric invariants or principal stretches with a quadratic volume penalty. The small-strain shear tangent is $\mu$ for StVK/NH, $\mu_1\alpha_1/2$ for the stated Ogden convention, and $2(C_{10}+C_{01})$ for MR2/MR5. Higher-order MR5 coefficients do not change that tangent. Table~\ref{tab:tangent} gives every archived value and matching requirement; full energies and simple-shear checks accompany the mathematical source.
+
+\begin{table*}[tbp]\centering\footnotesize
+\caption{Constitutive tangent audit of the archived parameter claims. These are algebraic comparisons, not five newly executed nonlinear solves.}\label{tab:tangent}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Form & Archived entry and implied tangent & Matching requirement for this baseline\\\midrule
+StVK & $\lambda=29$, $\mu=28.5$ GPa & Defines the assumed linear target\\
+Neo-Hookean & $\mu=28.5$, $\kappa=48.6$ GPa & Use $\kappa=48.0$ GPa for exact target\\
+Ogden, stated convention & $\mu_1=57$ GPa, $\alpha_1=2$: $\mu_{\rm eff}=57$ GPa & $\mu_1=28.5$ GPa when $\alpha_1=2$\\
+MR2 & $C_{10}=20$, $C_{01}=8.5$ GPa: $\mu_{\rm eff}=57$ GPa & $C_{10}+C_{01}=14.25$ GPa\\
+MR5 archived export & $C_{10}=12$, $C_{01}=3$ MPa: $\mu_{\rm eff}=30$ MPa & Export is not matched to 28.5 GPa; higher coefficients do not change the infinitesimal shear tangent\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+MR5 is an archived export setting, separate from the linear baseline. Tangent matching does not establish finite-strain agreement or biological validity; similar archived maxima cannot establish equivalence of five calibrated tissue laws.
+
+\subsection{Reference pressure and current pressure}
+Finite deformation distinguishes pressure applied to the current surface from a dead traction fixed to the reference surface. Current pressure requires Nanson's reference-area conversion using the Jacobian and inverse-transpose deformation gradient \citep{COMSOLStVK}. Applying the current normal directly in a reference-area integral omits this conversion. The baseline uses small-strain pressure on the undeformed surface; the new StVK controls explicitly use reference dead traction.
+
+\begin{table*}[tbp]\centering\footnotesize
+\caption{Stress evidence and its source-specific scope.}\label{tab:legacy}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Item & What is recoverable & Permitted use\\\midrule
+Unlinked regional summaries & Printed $Q_{0.95}$ values: 0.89, 21.8, 20.9, 46.2, 14.7, 0.47 MPa & Printed record only; anatomical masks and matching 1 MPa field unavailable\\
+Alternative proxy solve & Closed-solid P1 solve on the old Z scale; equal-element quantiles & Reproducible earlier experiment; different geometry/weighting from the specified experiment\\
+Legacy frontal field figure & Original 2,444$\times$3,016-pixel export; colour scale in Pa & Different archived field; not evidence for a 1 MPa input pressure\\
+Legacy PBR false colour & Original appearance exports and explicit no-field metadata & Illustrative image only; no stress values recovered from colour\\
+Specified regional pressure field & Full elements, displacement, stresses, volumes, masks, face IDs and support IDs & Direct numerical evidence for the defined proxy experiment\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+\subsection{Independent StVK and jaw reference calculations}\label{sec:stvknew}
+Total-Lagrangian P1 solves use the calibrated tooth L0/L1 domains and 0.25, 0.5, 0.75 and 1~MPa reference dead tractions, with the same caps and force patch. StVK uses $E_G=(F^TF-I)/2$, $S=\lambda\tr(E_G)I+2\mu E_G$, $P=FS$ and Cauchy stress $J^{-1}FSF^T$ \citep{COMSOLStVK}. Newton steps use the analytic consistent tangent, energy line search and positive-$J$ checks; the free-force tolerance is $2\times10^{-7}$. Directional finite differences check the tangent and energy gradient. These maps $X\mapsto X+u_p(X)$ describe solved mechanical deformation over the tested loads, not developmental extrapolation.
+
+Before FEA, the 1,009,016-triangle jaw undergoes 1.8~mm voxelisation, enclosed-cell fill and 0.5-isosurface extraction without smoothing: 281,280 boundary triangles, 4.015 times finer grid pitch than the 7.227~mm comparison. Source-to-reference RMS distance on 10,000 area-uniform samples improves from 5.181 to 1.203~mm; reverse RMS improves from 5.117 to 1.260~mm. These are sampled representation errors, not anatomical calibration or Hausdorff bounds. Three audited meshes share this boundary and $1.287989\times10^6$~mm$^3$ volume: 503,546/520,151/589,700 tetrahedra. First-percentile quality rises from 0.325 to 0.389; minimum quality is $2.47\times10^{-4}$.
+
+The original Y span is $L=505.856$ source units, without an independent anatomical scale anchor. Figure~\ref{fig:field} reports scale-free $Q_{0.95}/p$ and $u_{\max}/L$: uniform scaling preserves deformation gradient and stress under unchanged material/reference traction, scales displacement with length and force with area. It does not calibrate jaw dimensions or material. At equal 1~kPa traction, common-L2 jaw Q95 is 349.76/176.94/185.39~kPa for basal, bilateral rigid and bilateral compliant controls.
+
+Assumed $E=150$~MPa, $\nu=0.3$ and lower/upper 12\% source-$Y$ support/load bands define the jaw reference. Mixed linear-bulk/StVK-band cases use 10~kPa dead traction; bands lie within 0.3/1.5\% of $L$ from original-source edge midpoints exceeding $40^\circ$ dihedral. Their lack of global finite-rotation objectivity limits them to sensitivity functionals. Full StVK is independently verified at 1~kPa. At a separate 3.0648~kPa StVK equilibrium, an acoustic eigenvalue of $-1.732$~MPa, confirmed by a rank-one energy second difference, witnesses lost local strong ellipticity; it does not establish a physical critical load.
+
+The full-domain 10~kPa control instead uses logarithmic-volume neo-Hookean energy with the same small-strain Lam\'e tangent \citep{FEniCSHyperelasticity}. Energy descent uses stabilised iteration tangents \citep{Teran2005}; final Newton steps, stresses and independent readback use the unmodified law. On L2, free-force residual is $1.47\times10^{-7}$, current-moment error $3.05\times10^{-15}$ and $J=0.68117$--1.20390. The all-direction material-acoustic lower bound is 57.692~MPa. Whole-domain $Q_{0.95}=11.537$~MPa and $u_{\max}/L=1.219$. Because displacement exceeds the jaw span, this stationary numerical control is outside the range of anatomical interpretation \citep{JawNHData}. Table~\ref{tab:newfea} keeps tooth and jaw summaries distinct.
+
+The supplied 120~$\mu$m stress/strain volume samples source element data without nodal smoothing; invalid exterior samples are NaN. The 200M exterior file stores projected L1 StVK stress, strain and distance to the nearest FE boundary-element centroid. A 0.5~mm distance flag marks 91.06\% of vertices; remaining display colours are grey. Neither representation constitutes a pore-resolving voxel/200M-element FE solve.
+
+\section{Specified numerical experiment and regional results}
+\subsection{Coordinates, physical masks and pressure patch}
+An exact tetrahedral-volume covariance determines the proxy\textquotesingle s principal axes, avoiding vertex-density bias. The longitudinal axis is oriented toward positive source $Z$ (rootward); the thickness axis is oriented toward positive source $X$. Its positive face is a geometric convention, not an independently verified labial assignment. A transverse axis completes the orthonormal frame. The normalised longitudinal coordinate is $s\in[0,1]$ from apex to root. At each $s$, transverse limits are linearly interpolated from 40 longitudinal bins of the L0 exterior vertices, defining local width coordinate $r$. Thickness coordinate $\zeta$ uses the full L0 thickness range about its midpoint.
+
+Table~\ref{tab:regions} gives the six selection rules. They select L0 tetrahedra by their centroids; each region is then the union of those entire cells. Refined child centroids are located within L0 parents using checked barycentric containment and inherit the parent region. No nearest-cell extrapolation is allowed. Thus refinement leaves each region\textquotesingle s physical volume unchanged. The selected regions omit some intervening material and are not an exhaustive anatomical partition.
+
+On the L0 exterior, a face enters the pressure patch if its centroid has $0.18\le s\le0.64$, $|r|\le0.75$ and its outward normal has thickness-axis projection at least 0.5. Child exterior triangles inherit the original patch through checked planar/barycentric containment. Total loaded area remains 483.286722~mm$^2$ through all six global/local meshes, with identical net pressure force to relative tolerance $10^{-9}$. The total scalar pressure-times-area is 483.287~N; the norm of the vector resultant is smaller because the local normals differ.
+
+For each transverse half of the root, its own longitudinal endpoint defines the cap. Fixed nodes satisfy $s\ge0.80$ and lie within a normalised longitudinal depth 0.04 of that half\textquotesingle s endpoint. Both caps constrain all three displacement components. The same geometric rule is evaluated on each mesh; its nodal representation changes during refinement. This is not a measured periodontal attachment. The root-side summary band is not the set of fixed support nodes.
+
+\subsection{Implementation and finite-mesh stability}
+Two conforming refinements of the archived L0 mesh produce L1 and L2, using marked-all-element refinement in scikit-fem \citep{Gustafsson2020}. They preserve the same polyhedral domain. Element matrices, tractions and stress recovery are assembled by the accompanying explicit Python implementation. L0 is solved by sparse direct factorisation; L1 and L2 use conjugate gradients with smoothed-aggregation algebraic multigrid and six rigid-motion candidates \citep{Bell2023}. L2 has 563,385 free displacement degrees of freedom and required 53 iterations. Three subsequent local refinements target the frozen macroscopic-apex union, cells crossing the fixed-cap interfaces, and cells within 0.4~mm of fixed L0 side-corner edges with dihedral angle above $40^\circ$. A3 contains 1,739,398 tetrahedra and uses 58 iterations. The predeclared cap is 1.8 million cells; the proposed A4 mesh would contain 3,307,077 and is outside this experiment. An independently coded element kernel agrees with $VB^TCB$ to $5.08\times10^{-15}$ relative.
+
+\begin{table*}[tbp]
+\centering\footnotesize
+\caption{Executed global and local volume refinements on the same calibrated closed-solid proxy domain.}\label{tab:meshes}
+\begin{tabular}{lrrrrrr}
+\toprule
+Level & Nodes & Tetrahedra & Free DOF & $h_{\max}$ & $\bar h_V$ & Peak $\sigma_{\rm vM}$ \\
+\midrule
+L0 & 13,584 & 55,852 & 40,224 & 4.447 & 1.946 & 875.0 \\
+L1 & 55,315 & 271,300 & 164,361 & 3.102 & 1.302 & 1236.8 \\
+L2 & 189,455 & 963,710 & 563,385 & 2.473 & 0.854 & 1914.8 \\
+A1 & 201,003 & 1,022,528 & 596,034 & 2.473 & 0.843 & 1804.3 \\
+A2 & 236,521 & 1,207,403 & 697,458 & 2.473 & 0.832 & 2794.2 \\
+A3 & 336,418 & 1,739,398 & 986,610 & 2.473 & 0.824 & 2914.6 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.97\linewidth}\footnotesize Element edge lengths are in mm; stresses in MPa. $\bar h_V$ is the volume-weighted mean of each tetrahedron\textquotesingle s longest edge. Surface-face counts in Table~\ref{tab:geometry} are different objects from these volume-element counts.\end{minipage}
+\end{table*}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Executed implementation and equilibrium checks; these verify the numerical problem, not fossil behaviour.}\label{tab:checks}
+\begin{tabular}{lr}
+\toprule
+Check & A3 result \\
+\midrule
+Affine traction patch error & \num{3.9627e-15} \\
+Rigid-motion strain (absolute) & \num{3.4694e-18} \\
+Free-system residual & \num{3.3249e-10} \\
+Net force imbalance & \num{1.3232e-12} \\
+Net moment imbalance & \num{1.1679e-12} \\
+Work--energy identity error & \num{5.2772e-12} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.97\linewidth}\footnotesize The affine and rigid-motion tests use an independent five-tetrahedron cube. The other quantities are dimensionless relative diagnostics, normalised as specified in the archived solver. All 16 sensitivity cases also passed their $2\times10^{-7}$ equilibrium tolerance; their largest residual was $4.43\times10^{-9}$.\end{minipage}
+\end{table}
+
+
+Mesh quality is reported using $q_e=12(3V_e)^{2/3}/\sum_{i<j}\ell_{ij}^2$, equal to one for a regular tetrahedron, together with positive-volume checks. Full minima, first percentiles and medians are archived rather than describing refinement as automatically improving every element. The domain is millimetre-scale and the global maximum edge remains 2.473~mm in unmarked coarse regions. The calculation does not establish a prescribed number of elements across each individual serration notch.
+
+Balance, energy and kernel checks verify the discrete implementation. Write $J(h,p,\theta,m;R)=Q_{0.95}(\sigma_{h,p,\theta,m};R)$, with mesh $h$, polynomial order $p$, support $\theta$ and material $m$. Changing one input gives a finite sensitivity contrast. Support-adjacent point peaks still rise. The finite differences do not supply continuum error bounds.
+
+\begin{figure*}[tbp]\centering
+\begin{minipage}[t]{.662\textwidth}\vspace{0pt}\centering
+\reviewartwork[width=.94\linewidth]{figures/field_qf_black_cervical.pdf}{figures/field_qf_black_cervical_preview.pdf}
+\setcounter{figure}{3}
+\caption{\textbf{Crown, root and mechanical boundaries.} (a) Frontal fossil photograph with the fitted cervical trace. (b) Red marks A3 exterior faces with three fixed nodes. (b--e) The thin black trace is registered in the specimen frame. Band colour shows the cervical display region on the native surface and fitted seat. (c,d) Native stress display and A3 regional summaries. (f,g) Jaw refinement is measured relative to each law's L2 result.}\label{fig:field}\label{fig:jawqf}
+\end{minipage}\hfill
+\begin{minipage}[t]{.318\textwidth}\vspace{0pt}\centering
+\includegraphics[width=.94\linewidth]{figures/mesh_convergence_stages.pdf}
+\setcounter{figure}{5}
+\includegraphics[width=.94\linewidth]{figures/P1_P2_L1_native74.pdf}
+\caption{\textbf{Refinement and order checks.} (a) Relative deviation from A3 shown on separate vertical scales for global and local mesh stages. (b) Absolute A2--A3 changes. All 18 quantile changes are below 0.60\%. (c,d) Matched P1 and P2 on the 271,300-cell L1 domain, with 165,945 and 1,185,693 displacement DOFs respectively. The boundary fields use the same native display mesh. The L0 volume comparison remains in Table~\ref{tab:p1p2}.}\label{fig:convergence}
+\end{minipage}
+\setcounter{figure}{4}
+\end{figure*}
+
+\begin{figure*}[tbp]\centering
+\reviewartwork[width=174mm]{figures/jaw_native_3x2_smooth.pdf}{figures/jaw_native_3x2_smooth_preview.pdf}
+\caption{\textbf{Jaw fields on the full reference surface.} (a--c) Von Mises stress for linear elasticity, linear bulk with a narrow StVK band and neo-Hookean elasticity. (d--f) Equivalent strain. The 589,700-element, 10~kPa fields use 1,009,016 source faces from \textcopyright\ Auckland Museum (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}) \citep{AucklandJaw2016}. Anchors mark the fixed footprint. Cubic blending continues adjacent colour across its edge in logarithmic display coordinates.}\label{fig:jawcomsol}
+\setcounter{figure}{6}
+\end{figure*}
+
+\subsection{Volume-weighted stress quantiles}
+For a region $R$ of positive volume, the physical summary is the inverse volume-distribution quantile
+\begin{equation}
+\begin{aligned}
+F_R(t)&=\frac{1}{|R|}\int_R\mathbf{1}_{\{\vm(\mathbf{x})\le t\}}\dd V,\\
+Q_q(R)&=\inf\{t:F_R(t)\ge q\}.
+\end{aligned}
+\end{equation}
+For P1, sort stresses and accumulate physical element volumes; each percentile is the first stress reaching the requested regional volume fraction. The $q=0.90,0.95,0.99$ global sequence supplies 54 regional quantiles. All geometry/material/support cells undergo independent tensor, equilibrium and quantile readback. Long-double accumulation and floating-sum rank enclosures control discrete CDF jumps. Archived equal-element type-7 quantiles are secondary: on L2 central Q95 is 13.112~MPa versus 10.555~MPa by volume. Refinement changes cell populations, so the convention is essential.
+
+\begin{table*}[tbp]
+\centering\footnotesize
+\caption{Frozen physical region unions and their A3 populations. Regions do not partition the entire tooth.}\label{tab:regions}
+\begin{tabular}{llrr}
+\toprule
+Region & L0 centroid-selection rule & A3 cells & Volume (mm$^3$) \\
+\midrule
+$R_0$ & $0.25\le s\le0.55,\ |r|\le0.35,\ |\zeta|\le0.5$ & 31,130 & 720.574 \\
+$R_A$ & $0.12<s<0.64,\ r\le-0.78$ & 129,980 & 171.580 \\
+$R_B$ & $0.12<s<0.64,\ r\ge0.78$ & 105,263 & 143.799 \\
+$R_{\rm tip}$ & $s\le0.12$ & 457,736 & 152.952 \\
+$R_{\rm cr}$ & $0.64\le s\le0.76$ & 405,883 & 1367.885 \\
+$R_{\rm root}$ & $0.78\le s\le0.84$ & 111,302 & 316.788 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.97\linewidth}\footnotesize $s$ runs from the macroscopic apex (0) to the root (1); $r$ is locally normalised transverse position and $\zeta$ normalised thickness. $R_A/R_B$ are geometric sides, not verified mesial/distal identities. $R_{\rm tip}$ is the macroscopic apex, not individual serration tips. $R_{\rm cr}$ is a geometric transition band, not a segmented EDJ.\end{minipage}
+\end{table*}
+
+\begin{table}[htbp]
+\centering\fontsize{7.4}{8.1}\selectfont
+\caption{Region-wise percentile stress and stress-amplification factors under a standardised crown-face pressure $\sigma_0=1$ MPa. Values are region summaries of $\sigma_{\rm vM}$ (MPa), not pointwise fracture criteria.}\label{tab:table9}
+\setlength{\tabcolsep}{2.4pt}\begin{tabular}{lrrrrr}\toprule
+Region & $Q_{0.90}$ & $Q_{0.95}$ & $Q_{0.99}$ & SAF$_{0.95}$ & \shortstack{A2--A3\\change (\%)}\\\midrule
+$R_0$ & 9.047 & 10.546 & 13.071 & 10.546 & 0.020 \\
+$R_A$ & 24.389 & 29.435 & 47.365 & 29.435 & 0.006 \\
+$R_B$ & 12.224 & 14.571 & 18.458 & 14.571 & 0.023 \\
+$R_{\rm tip}$ & 0.440 & 0.535 & 0.707 & 0.535 & 0.081 \\
+$R_{\rm cr}$ & 44.638 & 62.689 & 112.320 & 62.689 & 0.048 \\
+$R_{\rm root}$ & 182.804 & 258.321 & 379.215 & 258.321 & 0.232 \\
+\bottomrule\end{tabular}
+\par\smallskip\begin{minipage}{.97\linewidth}\footnotesize Raw A2/A3 fields and replay code are public \citep{RegionalData}. Primary quantiles are inverse volume-weighted CDFs of constant P1 element stress on A3 (1,739,398 tetrahedra). SAF$_{0.95}=Q_{0.95}/\sigma_0$ is dimensionless. Last-step changes use $100|Q^{A3}-Q^{A2}|/Q^{A3}$. All six $Q_{0.95}$ changes are below 0.233\%; the apex is 0.081\%. The maximum over all 18 $Q_{0.90/0.95/0.99}$ changes is 0.598\% (less than 0.60\%). These are finite-step differences on a fixed model, not certified continuum error bounds.\end{minipage}
+\end{table}
+
+
+Define $\SAF_q(R)=Q_q(R)/\sigma_0$. Because $\sigma_0=1$~MPa, Table~\ref{tab:table9}\textquotesingle s SAF numbers equal its stresses expressed in MPa, although SAF is dimensionless. SAF is a pressure-normalised regional stress factor; $Q_{F,q}(R)$ denotes this same factor throughout. It is distinct from the edge-to-central-reference ratios, which are 2.791 for $R_A$ and 1.382 for $R_B$ at $q=0.95$.
+
+With bilateral attachment, the root-side band and crown--root transition lead in regional $Q_{0.95}$, followed by A, B, central crown and macroscopic apex. This gradient is consistent with force transfer from the loaded crown to the seated root. The apex result applies to distributed face pressure. Direct contact on a serration or flaw needs a separate load case.
+
+\subsection{Refinement behaviour and limits of percentile robustness}
+Figure~\ref{fig:convergence} reports the global L0--L2 and local A1--A3 sequence. A2--A3 $Q_{0.95}$ changes are 0.020, 0.006, 0.023, 0.081, 0.048 and 0.232\% for $R_0,R_A,R_B,R_{\rm tip},R_{\rm cr},R_{\rm root}$. Thus all six meet the 0.5\% descriptive target on this step. Across all 18 $Q_{0.90/0.95/0.99}$ values, the maximum change is 0.598\%; all meet 2\%, although not all meet 0.5\%. This establishes finite-step percentile stability within the specified proxy and region definition; it is not a continuum error estimator or asymptotic convergence proof.
+
+A1/A2/A3 point peaks are 1804.316/2794.228/2914.649~MPa, each independently located in a cell touching essential support nodes. This support-adjacent sensitivity is separate from regional stability; it proves neither a continuum singularity nor physical notch rounding. Corner behaviour depends on angle/boundary conditions \citep{Williams1952}, without a universal serration exponent or fossil strength.
+
+A percentile can depend on one divergent sample: type-7 interpolation of 49 zeros and one value $M$ gives $Q_{0.99}=0.51M$. Markov's inequality bounds a physical volume percentile using regional mean squared stress (proof in the mathematical source). A mesh-uniform bound requires mesh-uniform $L^2$ control and alone establishes neither quantile convergence nor hotspot stability; direct readback and refinement remain necessary.
+
+
+\section{Sensitivity calculations and procedural evidence checks}
+\subsection{Executed sensitivity set}
+Sixteen specified L0 cases vary the support, load direction/footprint and elastic constants. Nine cases combine bilateral fixed caps, one-lobe fixed caps, or a three-direction elastic foundation with traction directions $-30^\circ,0^\circ,+30^\circ$. The local tangential direction is the normalised projection of the transverse axis onto each loaded face. Oblique cases retain a 1~MPa resultant traction magnitude; their normal component is $\cos30^\circ$ MPa, rather than 1~MPa. Positive/negative angles are signed by the recorded transverse convention.
+
+The foundation applies nodal springs to exterior faces whose vertices all belong to the root caps, with tributary-area weighting and assumed stiffness $10^{11}$~N/m$^3$ in all three directions. This value is a numerical sensitivity parameter, not a measured periodontal stiffness. Partial support fixes only the positive-transverse root lobe. The other seven cases use bilateral normal loading: narrow and broad face footprints; $\nu=0.20$ and 0.30 at fixed baseline $E$; cap depths 0.03 and 0.05; and doubled $E$ at fixed $\nu$. The narrow patch additionally requires $|r|\le0.45$; the broad patch uses $0.12\le s\le0.70$, $|r|\le0.90$ and the same normal-projection test. All exact face IDs/rules and case parameters are archived.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Finite sensitivity envelope of regional $Q_{0.95}$ on L0 (16 specified cases).}\label{tab:sens}
+\begin{tabular}{lrrr}
+\toprule
+Region & Minimum (MPa) & Baseline (MPa) & Maximum (MPa) \\
+\midrule
+$R_0$ & 6.459 & 9.790 & 14.421 \\
+$R_A$ & 2.894 & 28.602 & 40.665 \\
+$R_B$ & 8.715 & 14.419 & 28.967 \\
+$R_{\rm tip}$ & 0.345 & 0.587 & 1.091 \\
+$R_{\rm cr}$ & 36.763 & 60.347 & 86.047 \\
+$R_{\rm root}$ & 156.449 & 257.059 & 371.202 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.97\linewidth}\footnotesize This is a deterministic range across the specified cases, not a confidence interval or exhaustive uncertainty envelope. In the nine direction/support cases the resultant traction magnitude is 1 MPa; at $\pm30^\circ$ the normal component is $\cos30^\circ$ MPa. Six additional pressure/stiffness scaling solves are archived separately.\end{minipage}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/sensitivity_compact.pdf}
+\caption{Sixteen actual L0 sensitivity solves. Each cell is the regional $Q_{0.95}$ divided by its bilateral normal-pressure L0 baseline, so 1 means no change. Colours saturate outside 0.5--1.5. The broad-footprint apex ratio (1.86042) links the two stress values in Table~\ref{tab:sens}. The matrix is a finite set of declared assumptions; it is not a probabilistic uncertainty distribution and has not been repeated on L2.}\label{fig:sensitivity}
+\end{figure}
+
+Baseline ordering occurs in 13 cases. All three one-lobe cases give $R_{\rm root}>R_{\rm cr}>R_B>R_0>R_A>R_{\rm tip}$. The high root and transition and low apex persist across all 16 cases. Reversal at the margins shows how differential seating can influence marginal stress even when the crown geometry is unchanged.
+
+\subsection{Material and pressure scaling checks}
+For homogeneous linear elasticity with fixed $\nu$, traction and Dirichlet geometry, multiplying $E$ by $c$ divides displacement by $c$ and leaves stress unchanged. Multiplying pressure by $a$ multiplies both by $a$. Heterogeneity, nonlinear geometry, contact, damage and stiffness-dependent attachment require separate treatment.
+
+Six L0 solves ($E=40,90$~GPa; $p=0.5,1,5$~MPa) verify these scalings by full-field recovery. Varying $\nu$ changes stiffness ratios and is a genuine stress sensitivity in the 16-case set. Neither test calibrates fossil material or an interface; Section~\ref{sec:stvknew} specifies separate StVK controls.
+
+\subsection{What the numerical checks establish}
+Table~\ref{tab:procedures} distinguishes checks on equilibrium and representation from tests that require anatomical or mechanical evidence.
+
+\begin{table*}[tbp]\centering\fontsize{7.5}{8.3}\selectfont
+\caption{Performed procedural checks and their scientific coverage.}\label{tab:procedures}
+\begin{tabularx}{\textwidth}{@{}p{.165\textwidth}Y>{\raggedright\arraybackslash}p{.29\textwidth}@{}}
+\toprule Obligation & Executed evidence & Status and boundary\\\midrule
+CT calibration/playback & 3,050 headers, raw spot checks, LPS coordinates and all frame-plane positions; 3,050 frames, 25~fps, 122~s. & Metadata/playback verified; no absolute scanner or acquisition-time calibration.\\
+Segmentation & Three complete native thresholds ($\pm5\%$); seven saved sections; common 0.288~mm geometry solves. & Volume change $<0.40\%$, regional Q95 $<0.80\%$; separate grid effect 6.21\%; threshold contrasts change by up to 0.880 percentage points across two pitches; no operator-repeatability estimate.\\
+Topology/curvature & Edge/link audits, volumes, distances, sphere/scale tests, 10,000 area pairs and 16 curvature grid phases. & Finite geometric/statistical checks; no exhaustive self-intersection or pore-identity validation.\\
+Mesh/order & Three global and three local P1 meshes; same-L0 P1/P2 pair; three jaw meshes. Jaw quality minimum $2.47\times10^{-4}$, first percentiles 0.325--0.389. & Tooth last-step Q95 $<0.233\%$, all 18 $<0.60\%$; linear/band jaw Q95 steps 0.83--1.24\%; full NH10 is one mesh. P1/P2 differs 0.92--10.14\%; not a continuum bound or notch-resolution proof.\\
+Attachment/load & Three supports, three directions, two footprints, cap-depth changes, six Robin stiffnesses and six saved jaw masks. & Finite L0 set; no full factorial/pure lateral test or measured attachment. Contact impact is formulated, not solved.\\
+Materials & $\nu=0.20/0.30$, doubled-$E$, six $E=40/90$~GPa and $p=0.5/1/5$~MPa scaling cases; tangents, three shell widths, four bilayer meshes, full StVK and a same-space fitted/centroid pair. & Candidate geometric phases and moduli, not identified fossil tissues or a calibrated interface.\\
+Global/local transfer & Two-way 12-DOF root coupling; 54 unit-margin cases, three complete jaw readbacks and one same-load fixed/coupled P1/P2 pair. & Geometric placement/ideal connectors; no socket, friction law, biological load sharing or resolved serration fracture.\\
+Regions & Full tensors, physical volumes/masks and independent CDF inequalities for all Table~9 entries. & Completed for geometric unions; anatomical equivalence unverified.\\
+Equilibrium/readback & Tooth patch/rigid/force/moment/work/scaling checks. Five linear/band 10~kPa jaw fields: 2,723,248 cells, residual $\le9.48\times10^{-8}$; full NH10 residual $1.47\times10^{-7}$. & Current-moment defects: L0 linear 0.299; L2 bands 0.133/0.126. Full StVK1: free residual $5.80\times10^{-8}$, moment $3.21\times10^{-15}$. Full NH10: moment $3.05\times10^{-15}$; no contact/stability validation.\\
+Fracture & Independently extracted principal tensile/compressive stresses. & No measured strength, toughness, flaws, crack/interface criterion or loading history.\\
+Biology & Two photographs and primary comparative literature. & Dental position, histological EDJ, damage chronology and real root attachment unresolved.\\
+Reproducibility & Editable source, fields/meshes, CT profiles/media, exact inputs, masks and hashes; zero-displacement and StVK objectivity tests. & Numerical verification is separate from biological validation; original and current fields retain distinct provenance.\\
+\bottomrule\end{tabularx}
+\end{table*}
+
+The evidence supports conditional regional comparisons.
+
+
+\begin{table}[tbp]\centering\footnotesize
+\caption{Executed tooth and finer jaw references at the printed reference tractions. Whole-domain, reference-volume $Q_{0.95}$ differs from Table~9's regional quantiles. Linear/full finite-strain comparisons use matched pressures and stated constitutive laws.}\label{tab:newfea}
+\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Model (traction) & \shortstack{Nonlinear\\vol. (\%)} & \shortstack{$Q_{0.95}$\\(MPa)} & \shortstack{Peak\\(MPa)} & \shortstack{$u_{\max}$\\(mm)}\\\midrule
+Tooth L1 linear (1 MPa) & 0.000 & 69.197 & 1236.777 & 0.622 \\
+Tooth L1 StVK (1 MPa) & 100.000 & 69.341 & 1212.629 & 0.624 \\
+Candidate bilayer L1 linear (1 MPa) & 0.000 & 71.675 & 1246.102 & 1.358 \\
+Candidate bilayer L1 StVK (1 MPa) & 100.000 & 72.032 & 1199.757 & 1.365 \\
+Jaw L2 linear (10 kPa) & 0.000 & 3.498 & 54.867 & 199.705 \\
+Jaw L2 narrow (10 kPa) & 5.110 & 1.980 & 26.142 & 48.281 \\
+Jaw L2 wide (10 kPa) & 55.997 & 2.043 & 19.641 & 42.743 \\
+Jaw L2 linear (1 kPa) & 0.000 & 0.350 & 5.487 & 19.970 \\
+Jaw L2 full StVK (1 kPa) & 100.000 & 0.471 & 6.402 & 28.365 \\
+Jaw L2 full NH (10 kPa) & 100.000 & 11.537 & 76.832 & 616.734 \\
+\bottomrule\end{tabularx}
+\par\smallskip\begin{minipage}{.97\linewidth}\footnotesize Tooth: 55,315 nodes/271,300 tetrahedra; baseline assumed constants; candidate bilayer uses the stated 100/30~GPa phases. Jaw: 169,396 nodes/589,700 tetrahedra, $E=150$~MPa, $\nu=0.3$; mm use the assumed source conversion. Figure~4 gives scale-free outputs. Bands are sensitivity partitions, not identified tissues. Objective full StVK is verified at 1~kPa; full log-volume NH is verified at 10~kPa on L2 only. Its displacement exceeds $L$, without contact or anatomical validation. Raw tensors, positive Jacobians and independent readback are supplied.\end{minipage}
+\end{table}
+
+
+\subsection{Same-domain P1/P2 verification}\label{sec:p1p2}
+The L1 field comparison in Figure~\ref{fig:convergence} uses 1,185,693 P2 displacement DOFs. Energy-norm differences fall from 37.78\% on L0 to 28.82\% on L1. Figures~\ref{fig:convergence}, \ref{fig:edgetransfer} and \ref{fig:validation} use all 74,293,846 unmodified native triangles for tooth stress display. Continuous recovery blends nearby FE boundary values for colour. Statistical summaries use fields on the solved volume meshes.
+The same 55,852-tetrahedron L0 polyhedron, 1~MPa face pressure, material and six frozen regions test polynomial order. P1 has 13,584 vertices; P2 has 90,728 nodes/272,184 displacement DOFs including edge midpoints. Both vanish on the same constrained subcomplex: a midpoint is fixed exactly when both endpoints are fixed. Straight-sided geometry and assumed attachment remain unchanged.
+
+Quadratic stiffness and consistent face traction are integrated exactly. The affine traction-patch discrepancy is $4.18\times10^{-12}$; embedding P1 in P2 preserves strain energy to $6.90\times10^{-12}$ relative. Force, moment, work and independent internal-force readback pass the archived tolerances. P2 stress varies within each tetrahedron; regional summaries use positive 27-, 125- and 343-point quadrature. The final quadrature step changes at most 0.556\% across 42 von Mises/tensile percentile summaries, including the support-adjacent set.
+
+\begin{table}[htbp]\centering\fontsize{7.1}{7.9}\setlength{\tabcolsep}{1.6pt}\selectfont
+\caption{Same-L0 P1/P2 volume Q95 (MPa). Local $h$: volume-weighted 10th/50th/90th maximum-edge-length percentiles; identical cells in both spaces.}\label{tab:p1p2}
+\begin{tabular}{lrrrrrr}\toprule
+Region & $h_{10}/h_{50}/h_{90}$ (mm) & P1 $\vm$ & P2 $\vm$ & Change (\%) & P1 $\sigma_+$ & P2 $\sigma_+$\\\midrule
+$R_0$ & 1.77/2.56/3.04 & 9.790 & 10.665 & +8.94 & 4.458 & 4.401 \\
+$R_A$ & 0.98/1.45/2.03 & 28.602 & 29.668 & +3.72 & 25.272 & 26.655 \\
+$R_B$ & 1.10/1.78/2.69 & 14.419 & 14.551 & +0.92 & 11.412 & 10.932 \\
+$R_{\rm tip}$ & 1.23/2.29/2.93 & 0.587 & 0.527 & -10.14 & 0.565 & 0.493 \\
+$R_{\rm cr}$ & 0.84/1.41/2.13 & 60.347 & 63.784 & +5.69 & 42.092 & 44.147 \\
+$R_{\rm root}$ & 0.88/1.26/1.79 & 257.059 & 279.892 & +8.88 & 192.800 & 210.195 \\
+Near support & 0.86/1.10/1.42 & 485.248 & 538.471 & +10.97 & 434.523 & 487.427 \\
+\bottomrule\end{tabular}
+\end{table}
+
+All six regional von Mises Q95 differences are 0.92--10.14\% in absolute value (Table~\ref{tab:p1p2}). Elastic energy increases from 0.068910 to 0.080382~J. The directly evaluated interspace energy gap is 0.011472~J, equivalent to a 37.78\% energy-norm difference relative to P2; nested-space orthogonality is below $2\times10^{-10}$. Support-adjacent Q95 increases from 485.248 to 538.471~MPa. These coarse-domain degree effects are distinct from A2--A3 P1 mesh-step changes. They do not estimate A3 P2 error or certify a continuum upper error bound. On A3, regional median maximum-edge lengths are 1.085/0.573/0.716/0.281/0.612/0.581~mm in table order; the apex 10th/90th percentiles are 0.159/0.448~mm. Full size distributions and fields accompany the record \citep{P1P2Data,InterfaceData}.
+
+\section{Geometry, candidate tissue layers and elastic attachment}\label{sec:materialgeometry}
+\subsection{Complete threshold reconstructions and conditional geometry sensitivity}
+All 3,050 original DICOM files are read at full native resolution for thresholds $T/T_0=0.95,1,1.05$, where $T_0=10361.669921875$ raw units. A two-pass slab union recovers the largest global 6-connected material component without native downsampling, binary closing or void filling. Every source-file hash agrees on both passes. The three lossless native masks contain 971,134,167, 967,429,317 and 963,614,339 material voxels, corresponding to 5663.654462, 5642.047777 and 5619.798825~mm$^3$ (Figure~\ref{fig:validation}a). Relative to $T_0$, the volume changes are $+0.3830\%$ and $-0.3943\%$. This specified threshold bracket is a sensitivity experiment, not a confidence interval for an unknown true tissue boundary.
+
+Threshold stresses use a common 0.288~mm lattice: aggregate exact native occupancy, select material at 50\%, fill only enclosed \emph{coarse FE} voids and retain the largest face-connected solid. Six conforming tetrahedra per cube share one diagonal, without smoothing. The three models contain 1,425,606/1,421,952/1,418,532 tetrahedra. Their closed stepped domains differ from unfilled native masks and Table~9's fixed proxy. Common L0 region/load/support rules intersect different physical volumes; frozen-cell-union equivalence is not claimed.
+
+Against $T_0$ on this lattice, signed changes over both perturbed thresholds and all six regions range from $-0.790\%$ to $+0.583\%$ (Figure~\ref{fig:validation}b). A separate $T_0$ calculation at 0.576~mm gives a largest regional difference of 6.202\% relative to 0.288~mm. These are \emph{conditional sensitivity results} for the stated segmentations and FE grids. Subvoxel uncertainty, operator variability and native-pore mechanics remain unquantified.
+
+The completed $2\times3$ threshold/pitch comparison adds both perturbed thresholds at 0.576~mm. Maximum absolute threshold contrasts are 0.804\% at 0.576~mm and 0.790\% at 0.288~mm. However, individual contrasts change by up to 0.880 percentage points and sometimes reverse sign. Small contrasts at either pitch therefore do not establish stability of threshold differences under refinement \citep{ThresholdData}.
+
+
+\subsection{Independently constructed candidate shell and core}
+Weichang Qian (published as Wei-Zang Chien) developed the intrinsic theory of thin shells and plates \citep{Chien1944}. The candidate shell/core phases used here are discretised with three-dimensional solid elements. An element is assigned to a candidate crown shell when its centroid has $s\le0.76$ and exact closest-triangle distance to the exterior no greater than $t$; all other elements form the candidate core. The two labelled subdomains share displacement degrees of freedom across their cell faces. Separate phase surfaces, the cell-labelled volume and the construction distances are supplied. This is an independently reproducible \emph{geometric candidate}, not a CT- or histology-identified enameloid--dentine junction. Visible cervical texture in Figure~\ref{fig:specimen} supplies no such internal identification.
+
+The 100/30~GPa shell/core pair ($\nu=0.25$) is a prescribed stiffness contrast. Extant indentation supports exploring heterogeneous stiffness \citep{Enax2012}. Ballell and Ferr\'{o}n used 28.44~GPa \citep{BallellFerron2021}, versus 71.37~GPa in our homogeneous baseline. Both are model inputs. L1 shell widths 0.25/0.5/1.0~mm assign 8.258/18.067/35.190\% volume. The 0.5~mm candidate spans L1/L2/A2/A3, with A3 shell fraction 18.321\%. Centroid labels explicitly make this geometric interface mesh-dependent.
+
+On A3 the 0.5~mm candidate gives regional $Q_{0.95}=6.990,54.447,25.738,1.077,72.632,265.887$~MPa and $u_{\max}=1.300$~mm. A2--A3 $Q_{0.95}$ changes are 0.026, 0.118, 0.058, 0.639, 0.011 and 0.310\%; the maximum over all 18 percentile changes is 0.639\%. All meet the stated 2\% finite-step target; the bilayer apex does not meet 0.5\%. In contrast, the homogeneous six-region maximum is below 0.233\%. With domain, load and support fixed on A3, the material assignment changes apex Q95 by $+101.18$\% and margin A by $+84.97$\% (Figure~\ref{fig:validation}c,d).
+
+Full objective, piecewise-material StVK is also solved on L1 through 0.25, 0.5, 0.75 and 1~MPa dead-traction steps. Its tangent directional check has relative error $4.34\times10^{-11}$. Independent recovery gives free-force residual $4.98\times10^{-8}$, $J_{\min}=0.959845$ and current-moment relative residual $6.94\times10^{-11}$. Whole-domain $Q_{0.95}$ is 72.032~MPa versus 71.675~MPa for the matched linear bilayer, a 0.499\% change, with $u_{\max}=1.365$~mm. Figure~\ref{fig:validation}(g--i) uses a \emph{surface projection} of the recovered Cauchy-stress invariant. All tabulated quantities are evaluated on the 271,300-cell solution.
+
+Three L0 controls compare centroid labels, fitted subdivision with unchanged labels, and fitted phase labels on that subdivision. Its 59,164 nodes/258,969 tetrahedra preserve exterior, load, support and regions. Candidate 0.5~mm level-set values within 20~$\mu$m of zero are snapped to zero, a numerical tolerance rather than interface accuracy. Same-material subdivision gives a 4.28\% discrete energy-norm gap. On the identical space, fitted labels change regional von Mises Q95 by $+1.928,-0.036,+0.430,-0.901,-0.930,-0.347$\%; tensile-Q95 changes reach $-5.44$\% centrally/$+5.01$\% apically. Shell volume changes 17.410 to 18.853\%. This finite contrast establishes neither an EDJ nor A3 interface convergence \citep{InterfaceData}.
+
+
+On A3, candidate-bilayer StVK gives whole-volume Q95 of 71.606~MPa compared with 71.256~MPa for matched linear elasticity. The finite-strain free-force residual is $4.42\times10^{-8}$ and minimum $\det F$ is 0.893. This is a candidate material benchmark on the closed domain.
+
+\subsection{Calibratable attachment and reference pressure}
+Nine matched P1 runs cross cap depths 0.03/0.04/0.05 with L0/L1/L2. They share the 1~MPa pressure, domain, material and frozen physical regions. Each mesh re-evaluates the nodal cap rule. Moving the cutoff by $\pm0.516$~mm from the 0.04 baseline changes root Q95 by $+17.91/-18.01$\% on L0, $+16.10/-17.84$\% on L1 and $+19.18/-17.43$\% on L2. At fixed cap rule the maximum adjacent-grid root change is 2.83\%. For the shallow cap, the signed support contrast increases by 8.15~MPa from L1 to L2. On the same L0 tetrahedra, quadratic displacement (P2) raises root Q95 by 8.07--9.73\% across the three caps. P2 support shifts are $+17.04/-17.37$\%. Re-evaluating the cap on each grid changes the discrete constraint set. At the apex, support contrasts are at most 2.51\%, while adjacent-grid contrasts reach 6.07\%. See the \href{https://eliguli712.github.io/Antiterrastrae/publications/megalodon-matched-controls-2026-11-27.pdf}{matched controls} for the complete comparisons.
+
+A three-direction elastic foundation replaces essential cap constraints by exterior-face traction $\mathbf t_R=-k\mathbf u$. Tributary triangle areas define its tributary nodal stiffness units of N/m; the continuum parameter $k$ has units N/m$^3$. Six L1 cases span $k=10^{10},\ldots,10^{15}$~N/m$^3$ using the homogeneous material and the same cap-surface rule. No essential nodes are fixed in these cases. At $k=10^{13},10^{14},10^{15}$, maximum displacement is 1.731, 0.845 and 0.685~mm; root-side $Q_{0.95}$ is 311.316, 277.510 and 261.552~MPa. At $10^{10}$--$10^{12}$ the linear solutions predict 818.05, 82.75 and 9.19~mm. Those large motions are linear response coefficients, outside a justified small-motion interpretation (Figure~\ref{fig:validation}f). The grid is neither a measured ligament stiffness nor a contact calibration.
+
+The 1~MPa reference lacks matching fossil bite calibration. A measured resultant could fit nonnegative pressure by projection onto the unit-pressure force direction, with a directional residual check. Attachment calibration also needs displacement/contact observations under known loads; neither pressure nor stiffness is biologically fitted here.
+
+\subsection{Jaw-to-root transmission and macroscopic margin response}\label{sec:edgetransfer}
+Force and moment, rather than a scalar stress colour, transmit through an attachment. A linear two-way benchmark connects the L0 tooth to the fine white-shark reference using two six-degree-of-freedom root patches. Work-conjugate translation/rotation extraction returns tooth reactions to the jaw. A positive-$Y$, $X=0$ geometric registration gives root separation 26.453~mm and RMS/maximum fitting gaps 0.874/2.402~mm under the assumed jaw scale. Ideal rigid connectors span those gaps. Lamniform reference anatomy supports interpretation in terms of seating on connective tissues over the jaw cartilage \citep{Shimada2002,Jambura2020}. Figure~\ref{fig:edgetransfer} highlights the geometric seats and gap. Contact pressure, tissue compliance and fossil tooth position remain unidentified. Installation angles are $-15,0,15^\circ$, with tied or assumed elastic connections. Global/local displacement transfer requires adequate boundary fields and assessment of stiffness feedback \citep{COMSOLSubmodel}; this benchmark retains that feedback \citep{TransferData}.
+
+Fifty-four cases apply a 1~N resultant to frozen macroscopic margin patches at $0,15,30^\circ$ out-of-plane obliquity. All selected facets have inward normal traction components; prescribed tangential traction does not constitute a friction/contact solution. Patch areas differ (A: 23.057; B: 2.814~mm$^2$), so comparisons are normalised within each margin, without an A/B strength ranking. At zero installation angle, A-side principal-tensile Q95 is 0.00759/0.01286~MPa/N for fixed/coupled roots under axial loading, but 0.01420/0.01372 under $30^\circ$ loading. Thus jaw compliance can amplify or release edge tension. Rootward-plane opening and shear are recorded separately from maximum principal tension (Figure~\ref{fig:edgetransfer}).
+
+For the A3 display case, the original 23.057~mm$^2$ oblique margin patch transfers with the same force and moment. The two archived L0 root motions drive the refined domain. Its A-margin tensile Q95 is 0.01637~MPa/N. Fine-mesh reactions do not feed back into this jaw benchmark.
+
+The axial A-side P2 check gives fixed/coupled Q95 of 0.00877/0.01406~MPa/N, with a ratio of 1.603 versus 1.695 in P1. The final quadrature step changes the 24 checked percentiles by at most 0.135\%. The coupled energy-norm gap is 0.194\% globally and 26.04\% on the tooth. The global energy metric is dominated by the jaw and gives limited information about local tooth stresses.
+
+\textbf{Distributed seating model.} A 55,852-tetrahedron tooth is coupled to 16 and 24~mm local jaw domains (3,824 and 9,797 tetrahedra) through 120 and 85 area-weighted pairs on the two lobes. Bilateral springs have assumed normal stiffness $10^{12}$ or $10^{13}$~N/m$^3$, with one-quarter tangential stiffness. The remote cut takes the matched rigid-seat jaw displacement. Twelve cases cover two sizes, two stiffnesses and three unit loads. For the 24~mm, stiffer A-margin $30^\circ$ case, lobe tensile traction Q95 is 0.748/1.007~MPa/N and shear Q95 is 0.458/1.072~MPa/N. The opposite margin's maximum-principal-tension Q95 increases from 0.0098877 to 0.0144835~MPa/N (46.48\% using unrounded fields) relative to the rigid seat. Changing the local domain radius changes the reported tooth quantiles by at most 2.09\%. The four 30$^\circ$ same-L0 pairs give 28.74--46.94\% increases. The A3 submodel uses a tied-seat driver and targets the loaded margin, so its stress is a separate observable.
+
+The 1~MPa crown-face resultant is 468.093~N and, in this candidate pose, lies $92.81^\circ$ from the jaw drive. It is not the same bite-loading direction. Coupling that large face load gives a 682~mm linear jaw-response coefficient, outside a small-motion interpretation. The unit-margin cases instead have maximum jaw displacement below 0.70~mm; three independently recovered examples have maximum jaw gradients below 0.0076. Without crown contact, 1~kPa jaw drive alone gives A/B tensile Q95 of only 0.0502/0.0223~MPa. A bite interpretation requires specified contact/load sharing and attachment kinematics; jaw stress cannot be multiplied directly into tooth stress.
+
+\begin{figure*}[tbp]\centering
+\reviewartwork[width=171mm]{figures/boundary_edge_transmission_a3_native74.pdf}{figures/boundary_edge_transmission_a3_native74_preview.pdf}
+\caption{\textbf{Conditional tooth--jaw load transfer.} (a) Jaw and seating footprints. White Shark Jaw, \textcopyright\ Auckland Museum \citep{AucklandJaw2016}. (b) Margin-A $30^\circ$ tooth tension from the 1,009,254-DOF A3 submodel with prescribed root motions. (c,d) Linear-operator responses at $0.125^\circ$ steps (241 per curve) and the P2 axial check. (e--g) Distributed seating for the same load. The local jaw field and normal tractions use the 24~mm subdomain at $k_n=10^{13}$~N/m$^3$. Positive traction denotes compression. The region comparison shows both stiffnesses and the rigid seat.}\label{fig:edgetransfer}
+\end{figure*}
+
+\subsection{Crown--root separation, 100 mm scaling and tensile candidates}\label{sec:scale100}
+\textbf{Geometry and attachment.} Both native panels offer crown, root and separated views at adjustable geometric cutoff $s=0.76$, preserving vertices and void walls. The display gap is neither solved opening nor a histological EDJ. Figure~\ref{fig:edgetransfer} uses 74,293,846 tooth triangles; its tetrahedral solve remains separate. Alveolar position, area and compliance redistribute normal/shear traction, represented here by fitting gaps, connector transfer and the Robin grid rather than an identified socket.
+
+\textbf{Size control.} Equal nominal pressure, relative supports and a homogeneous finite-strain law without intrinsic length imply that doubling 50 to 100~mm preserves deformation gradient and Cauchy stress; displacement, force and energy scale by 2, 4 and 8. Figure~\ref{fig:specimen}e2 separately magnifies displacement twofold. Fixed total force, body force, absolute foundation stiffness or fracture-process length break this pressure-only similarity.
+
+The independent 100~mm MR5 control uses $(C_{10},C_{01},C_{20},C_{11},C_{02})=(12,3,2,1.5,0.8)$~MPa, bulk modulus 250~MPa, reference body force $(0,0,50000)$~N/m$^3$ and six boundary-area-weighted displacement/rotation constraints, without root clamps. Its 553,604 nodes/2,856,852 tetrahedra give volume Q95 691.740~Pa, energy $5.083\times10^{-8}$~J, $u_{\max}=0.000740$~mm and $J_{\min}=0.999956$. Independent readback gives constrained residual $7.56\times10^{-8}$ and exact stored stress/energy agreement. Final apex Q95/Q99/energy mesh-step changes are 1.338/1.441/0.582\%. This small-strain equilibrium of a nonlinear law differs from the 1~MPa crown-pressure case and excludes native pores \citep{NativeScaleData}.
+
+\textbf{Anisotropic tension and separation.} The supplied homogeneous-per-part coupon adds a tension-only preferred direction to a nonlinear matrix: candidate crown/root modulus ratio 1/0.3, $\nu=0.25$, fibre coefficient $0.2E$, exponent 8. At stretch 1.2 with traction-free sides, crown axial Cauchy stresses are $1.28462E_c$ along and $0.19359E_c$ across that direction. Energy-gradient/objectivity errors are $3.65\times10^{-10}/1.14\times10^{-15}$. An irreversible bilinear opening coupon retains compression and integrates its specified separation energy to floating precision. These verify constitutive/interface laws, not tooth fracture. Extant architecture motivates directional testing \citep{Amini2020}; fossil fibre directions, strength, toughness, socket contact and interface length scales remain unmeasured \citep{CohesiveTheory,NativeScaleData}.
+
+\subsection{Principal-stress readback and fracture scope}
+Geometry/material/attachment readback covers 25 linear cases/15,965,898 tetrahedra, including principal eigenvalues, tensors, forces, physical regions and volume quantiles. Tensor discrepancies are below $2\times10^{-6}$ relative and free-force diagnostics below $10^{-5}$. Long-double cumulative sums and the positive-sum rounding bound enclose floating inverse-CDF mass jumps; these are numerical, not physical uncertainty.
+
+Table~\ref{tab:principal} gives volume quantiles of positive maximum principal stress, $\sigma_+$, and positive magnitude of negative minimum principal stress, $\sigma_-$. They are diagnostics rather than brittle-failure criteria. Both refined fixed-cap models peak in cells intersecting essential support nodes (Figure~\ref{fig:validation}e), supporting numerical support sensitivity without establishing a physical crack or continuum singularity.
+
+\begin{figure*}[tbp]\centering
+\reviewartwork[width=169mm]{figures/validation_material_attachment_A3_stvk_native74.pdf}{figures/validation_material_attachment_A3_stvk_native74_preview.pdf}
+\caption{\textbf{Geometry, material and attachment sensitivity.} (a) Native threshold volumes. (b) Regional Q95 contrasts on the 0.288~mm grid. (c) A2--A3 changes. (d) Candidate shell/core section. (e) Support-adjacent peaks. (f) Elastic support cases. Shading denotes large-motion linear responses. Curves interpolate calculated markers. (g--i) A3 candidate-bilayer StVK at 1~MPa, with 1,739,398 cells and 1,009,254 displacement DOFs. The boundary field uses the native display mesh and a 0.1--300~MPa log scale.}\label{fig:validation}
+\end{figure*}
+
+\begin{table}[tbp]\centering\footnotesize
+\caption{A3 principal tensile/compressive stress summaries under 1~MPa reference pressure. Columns are $Q_{0.95}$ (MPa), not strengths or fracture thresholds.}\label{tab:principal}
+\setlength{\tabcolsep}{2.2pt}\begin{tabular}{lrrrrr}\toprule
+ & \multicolumn{2}{c}{Homogeneous} & \multicolumn{3}{c}{Candidate bilayer}\\
+Region & $\sigma_+$ & $\sigma_-$ & $\sigma_+$ & $\sigma_-$ & $\sigma_{\rm vM}$\\\midrule
+$R_0$ & 4.384 & 8.714 & 2.705 & 5.536 & 6.990 \\
+$R_A$ & 26.232 & 15.750 & 33.175 & 28.957 & 54.447 \\
+$R_B$ & 11.035 & 5.582 & 19.791 & 9.004 & 25.738 \\
+$R_{\rm tip}$ & 0.501 & 0.103 & 1.029 & 0.254 & 1.077 \\
+$R_{\rm cr}$ & 43.715 & 36.908 & 43.009 & 36.901 & 72.632 \\
+$R_{\rm root}$ & 180.671 & 189.452 & 184.099 & 193.524 & 265.887 \\
+\bottomrule\end{tabular}
+\par\smallskip\begin{minipage}{.97\linewidth}\footnotesize Both cases use 1,739,398 tetrahedra and identical frozen physical regions. Separate quantiles of stress components need not occur in the same cells. Candidate material constants and the geometric interface are assumptions, not fossil tissue measurements.\end{minipage}
+\end{table}
+
+\subsection{Original stress axis and registered axial differences}\label{sec:archiveaxes}
+The supplied image's script, \nolinkurl{build_frontal_von_mises.py}, reads 191,031 \texttt{solid.mises} values from \nolinkurl{von_mises_data_smoothed.txt}. The raw range is 397.024--401619.671~Pa; its sampled triangle-colour 2nd/98th percentiles are 56766.443/326888.217~Pa. Division by $10^6$ gives Figure~\ref{fig:specimen}'s restored linear 0.056766--0.326888~MPa axis. The script's \texttt{strict3bdf} title differs from the export's \texttt{static\_dynamics.mph} header; its ``m'' length header conflicts with numeric CT/BDF scale. The originating physical case remains unidentified; geometric registration is not length or load calibration.
+
+For archived specimen-local coordinates $X_a$, before adding the DICOM LPS origin, declare $X_{18}=\operatorname{diag}(1,1,18/16)X_a$ in mm. The fixed L0 frame gives $(\tau,\ell,\eta)=(X_{18}-c)^TB$ (transverse, rootward, thickness). \phantomsection\label{eq:normalaxes}The transverse and thickness coordinates are linearly mapped from their extrema to $[-1,1]$; the rootward coordinate is $s=(\ell-\ell_{\min})/(\ell_{\max}-\ell_{\min})$. Thus $s=0$ is apex, $s=1$ root; $\xi,\zeta\in[-1,1]$. Centre $c=(13.794991,19.644634,28.626575)$~mm and axis spans are 35.100436/51.585795/10.458736~mm. Global $\xi$ differs from Table~\ref{tab:regions}'s local-width $r(s)$; masks are unchanged.
+
+Two independent common-area Monte Carlo samples use the complete A3 boundary. Archived values use nearest-exported-node assignment on the archive mesh followed by closest-triangle and barycentric interpolation. A3 uses the unsmoothed owner-element stress. All 320,000 normalisation and 1,280,000 profiling samples pass the 0.5~mm projection cutoff. Estimated surface Q95 is 0.299 and 137.725~MPa (archive and A3). Joint 95\% DKW intervals for these normalisers are $[0.297,0.301]$ and $[132.175,143.964]$~MPa \citep{Massart1990}. The paired mean difference is 32.098~MPa and the 95th percentile of its absolute value is 138.223~MPa. Pearson $r=-0.175$ and Spearman $\rho=0.022$ describe weak association. The fields place their high stresses differently. A similar outline alone cannot identify the loading history of the archive. Table~9 reports volume quantiles on the A3 model.
+
+\begin{figure*}[tbp]\centering
+\includegraphics[width=168mm]{figures/review_base_archive_axis_comparison_dense_recovered.pdf}
+\caption{\textbf{Registered axial stress distributions.} (a--c) Orthographic $(\xi,s)$ views use all 74,293,846 native triangles per depth render. Barycentric projections use the 5,554,286-face archive and recovered field on 88,208 A3 boundary faces. Lavender marks projection distance over 0.5~mm for either field. Normalisation uses each field's common-area Q95. Colour limits are 0.01--3 (log) and $[-2,2]$ (difference). (d,e) Shape-preserving interpolation joins 320 axial bins with 326--7,455 samples per bin. Pointwise $\pm1.96$ Monte Carlo standard errors condition on the independent normalisers and discretised fields.}\label{fig:archiveaxes}
+\end{figure*}
+
+\section{Discussion}
+\subsection{Conditional localisation and attachment sensitivity}
+The transition ranks among the highest regional stresses under the tested crown-face loads. Both margins exceed the centre with bilateral caps. A single-lobe clamp can put margin A below the centre. The separate 30$^\circ$ same-L0 pair measures how assumed seating shifts tensile demand to the opposite margin. The submodels test how the A3 crown-face displacement field meets local CT cavity geometry.
+
+\subsection{Contact impact, wave propagation and scope}\label{sec:impact}
+Impact requires inertia, a loading history and contact and attachment laws. Reference-frame balance is
+\begin{equation}
+\rho_0\,\ddot{\mathbf u}=\operatorname{Div}P+\rho_0\mathbf b,
+\qquad P=FS\quad\text{for StVK}.
+\end{equation}
+Here $\rho_0$ is density, $P$ first Piola stress and $\mathbf b$ body acceleration. Frictionless unilateral contact closes in compression and releases on separation. Normal compliance and damping need calibration \citep{Laursen1997,COMSOLDynamic}. Rise times near a wave transit time can activate reflections and dynamic amplification. A shock analysis also requires a hyperbolic regime, jump compatibility and energy admissibility \citep{PerezRozga2016}. Verification needs time-step and contact-mesh refinement, impulse and energy checks. Static peaks and Robin sensitivities provide no shock or fracture load.
+
+\subsection{Fracture, interfaces and geometric scaling}
+\textbf{From tooth-scale loading to a local flaw.} Maximum principal tension identifies a direction of tensile demand at tooth scale. The normal traction on a specified crack plane drives opening, while geometry and toughness control extension. Material interfaces can change the competition between penetration and deflection \citep{He1989}. We therefore distinguish a pore-induced stress concentration from the initial deflection of a particular seeded crack.
+
+\textbf{Solid-to-porous transfer.} Three 2.016~mm cubes retain the original 18~$\mu$m binary cells. We start at slice 1194 (trace 2), then screen ordered trace midpoints for distinct admissible locations, valid solid-field samples and at least 30 intact cavity-collar cells. The next accepted locations were a central cube (trace 6) and transition cube (trace 28). The selection is deterministic. We interpolate A3 displacement at $9^3$ confirmed interior locations per cube and use its best-fitting affine gradient on the cut faces. Increasing to $11^3$ changes the symmetric strain by at most 0.382\%. The local matrix-free trilinear solves use up to 4.328 million displacement DOFs, $E=20$~GPa and $\nu=0.28$. The filled control is the exact affine solution under the same boundary field. Relative free-force readback is below $2.0\times10^{-7}$. Table~\ref{tab:porous3d} compares matched intact collar cells within 36~$\mu$m of each selected cavity. The transition cube combines greater far-field demand with local concentration, giving the highest absolute collar Q95 of the three. Its principal-tension Q95 is 4.402~MPa versus 2.300~MPa in the filled control.
+
+\begin{table}[tbp]\centering\footnotesize
+\caption{A3-driven 3D CT collars. Stresses in MPa and MSE in MPa$^2$. Bias is the mean of paired cellwise filled-minus-porous stresses.}\label{tab:porous3d}
+\begin{tabular}{lrrrr}
+\toprule
+Cube & Filled & Porous Q95 & Bias & MSE\\
+\midrule
+1194 vicinity & 0.908 & 1.323 & 0.0151 & 0.0672\\
+Central & 0.955 & 1.258 & 0.0005 & 0.0333\\
+Transition & 3.981 & 5.674 & $-0.0305$ & 1.0181\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 0.216~mm block width we resample axial strata 2,000 times, keeping paired cells together. For the transition collar, bias SE is 0.0623~MPa and the percentile interval is $[-0.216,0.041]$~MPa. Its MSE interval is $[0.742,1.162]$~MPa$^2$. These describe spatial resampling within the selected cube. The tail increase can coexist with a small mean bias. A 1.008~mm transition window gives the return calculation. Six independent affine loadings give a symmetric apparent elasticity tensor with strain-energy ratios of 0.952--0.968 against the filled control. Substituting the matched tensors into the same 63 A3 core cells lowers inclusion Q95 from 13.639 to 13.247~MPa and changes mean inclusion strain by 0.91\% in norm. The six whole-region Q95 changes remain below 0.001\%. The finite-window feedback therefore changes nearby strain without overturning the macroscopic regional ordering.
+
+\textbf{Window and shape controls.} The same isolated native transition cavity (1,126 voxels) gives collar Q95 of 5.569, 5.623 and 5.642~MPa in 1.008, 1.296 and 1.584~mm cubes at 18~$\mu$m. The 36~$\mu$m collar and A3 affine driver are fixed. The smallest-to-largest change is 1.31\%, with 0.35\% on the last step. At 1.296~mm the filled cube gives 3.981~MPa. Equal-voxel-count spherical and covariance-aligned ellipsoidal cavities give 5.909 and 6.146~MPa. Those two geometries use their own 36~$\mu$m collars. The shape ranking is specific to the selected strain and voxel representations. Retaining neighbouring voids gives 5.565--5.654~MPa over the same window sizes. This series also varies which neighbouring voids enter the domain.
+
+\textbf{Local CT section.} A $60\times48$ pixel crop of native axial slice~1194 retains 25 void pixels, 12 in the selected cavity. Paired plane-strain calculations retain these voids or fill them, using the same $10^{-4}$ imposed vertical strain, $E=20$~GPa and $\nu=0.28$. At 2.25~$\mu$m element pitch on fixed 18~$\mu$m geometry, von Mises Q95 in the intact 36~$\mu$m cavity collar is 1.355 times nominal stress versus 0.894 when filled (+51.7\%). With an identical seeded edge crack, the maximum circumferential stress criterion \citep{ErdoganSih1963} estimates an initial kink of $-2.75^\circ$ versus $0^\circ$. The four pitch levels agree in sign ($-1.18^\circ$ to $-2.75^\circ$), with magnitude still refinement-sensitive. The result concerns the initial direction in this elastic section. The \href{https://eliguli712.github.io/Antiterrastrae/design/megalodon/assets/ct-cavity-mechanics/ct-cavity-mechanics.png}{section plate} shows the fits and seeded-crack directions. The archive supplies the input and replay code \citep{ReproCode}.
+
+In rectangular bending, capacity scales with allowable tensile stress, width and squared thickness, inversely with lever arm. Geometric scaling therefore gives a conditional size comparison at matched material and loading.
+
+\subsection{Functional interpretation and comparative limits}
+\textbf{Anatomical interpretation.} Comparative sections establish osteodentine and vascular canals in other \textit{O. megalodon} teeth. A physical section of EMRG-Chond-T-57 shows peripheral canaliculi unresolved in its micro-CT, and independent specimens show root-to-crown canals \citep{Jambura2019,Miller2022}. Crystalline mineral infill in dentine tubules has been imaged by SEM in another fossil lamniform \citep{Lubke2015}. Here, elongated paths among the 684 large closed components are compatible with canals. The segmented volume measures void space in the fossil at the stated threshold. Tissue identity and in-life porosity require co-registered histology and mineral-phase evidence to distinguish canals, infill and cracks. Of 2,317 catalogued paths, 1,642 intersect the transition, with a length-weighted median angle of $67.5^\circ$ to the maximum-principal stress axis. Margin A and apex have no qualifying matched traces. Comparative cutting and enameloid studies motivate tests at the registered margins \citep{Corn2016,Whitenack2011,Enax2012}.
+
+\section*{Data and code availability}
+The \href{https://eliguli712.github.io/Antiterrastrae/design/megalodon/}{gallery} serves the geometry and \href{https://eliguli712.github.io/Antiterrastrae/design/megalodon/assets/native-cut-playback/twocolour_pca_audit.json}{audited PCA sweeps}. The \href{https://eliguli712.github.io/Antiterrastrae/publications/megalodon-pca-jaw-controls-2026-11-27.zip}{companion archive} gives the cervical fit and matched jaw controls. Bibliography A/B lists source data. Numerical archives contain tensors, masks and inputs \citep{P1P2Data,RegionalData,JawNHData,TransferData,ReproCode}.
+
+The whole native domain remains unsolved. Boundary-conforming P1 requires at least 113,855,097 displacement DOFs. Direct Q1 requires at least 2,902,287,951 (over 21.6~GiB per double-precision vector). The distributed module passed synthetic controls \citep{NativeModule}. Prospective comparisons cover MFEM, LANL SM-FMM and homogeneous FastBEM, with matched geometry, field-error, time and memory checks \citep{MartinezWeissberg2026,Zecevic2026,FastBEM,ReproCode}.
+
+\section*{Author contribution}
+Eliguli Han performed the computations, numerical analysis and manuscript preparation. The project record names Leslie Greengard as advisor.
+
+\section{Conclusions}
+Across L0--L2, the tested cap-depth shifts change the root-side stress percentile by 16--19\% on each mesh, with up to 2.83\% adjacent-grid change at a fixed rule. The magnitude depends on how the cap is represented. Material assignment and polynomial order are separate comparisons. The opposite-margin result remains tied to the tested L0 seating model.
+
+Under matched A3 displacement, transition-collar Q95 rises from 3.981 to 5.674~MPa when the segmented voids are retained. With one isolated cavity, Q95 rises 1.31\% across the tested windows. Equal-volume shapes give different stresses. The seeded section estimates initial direction. Independent evidence is required for tissue identity, in-life loads and fracture resistance.
+
+\FloatBarrier
+
+\begin{thebibliography}{99}\setlength{\parskip}{0pt}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\item[]\textbf{A. Complete optimised specimen surface}
+\bibitem[Han(2026a)]{CT32}
+Eliguli Han (2026). Complete-specimen surface. 528,058,773 bytes. Full spatial extent with topology-preserving simplification.
+\newblock\href{https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/Megalodon_FullCT_Internal_32M_18um.3mf}{\textsf{Direct download: optimised 32M 3MF}}.
+\newblock\textit{Archive:} 31,999,434 triangles from 74,293,846 native internal/external triangles [2]. No field in the 3MF. Mask: 18~$\mu$m [3]. Separate appearance archive: 32,687,264 triangles (Table~\ref{tab:geometry}).
+
+\item[]\textbf{B. Native surface and lossless voxel source}
+\bibitem[Han(2026b)]{CT74}
+Eliguli Han (2026). Unreduced native CT surface. 753,276,730 bytes. Complete specimen and threshold-defined internal boundaries.
+\newblock\href{https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/Megalodon_FullCT_Native_Internal_74M_18um.3mf}{\textsf{Direct download: unreduced native 74M 3MF}}.
+\newblock\textit{Archive:} 74,293,846 native internal/external triangles and 37,951,699 vertices. Mask: 18~$\mu$m. The \href{https://eliguli712.github.io/Antiterrastrae/design/megalodon/assets/native-stress-provenance.json}{separate projection record} assigns finite values to 25,281,987 vertices. These are display assignments from an unverified solver case. The 3MF contains geometry.
+
+\bibitem[Han(2026c)]{Mask18}
+Eliguli Han (2026). Lossless binary specimen mask. 31,001,630 bytes. Voxel occupancy only.
+\newblock\href{https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/Megalodon_FullCT_SpecimenMask_18um.mha}{\textsf{Direct download: lossless native MHA mask}}.
+\newblock\textit{Archive:} no triangles or assigned fields. Corresponding native surface: 74,293,846 triangles [2]. Sampling: $(18,18,18)~\mu\mathrm{m}$, $746\times1903\times2886$ voxels, 967,429,317 selected.
+
+\bibitem[Han(2026d)]{Exterior200M}
+Eliguli Han (2026). Native-exterior refinement with projected StVK fields. Lossless Zstandard: 1,883,292,024 bytes. Decoded PLY: 5,381,693,946 bytes.
+\newblock\href{https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/Megalodon_Exterior_200M_StVK_lossless.ply.zst}{\textsf{Direct download: exact 200M exterior and StVK projection}}.
+\newblock\textit{Archive:} 200,000,000 triangles subdivide 49,744,504 exterior faces of the full 74,293,846-triangle CT source [2]. Mask: 18~$\mu$m [3]. Values projected to 90,463,232 of 99,346,182 refined vertices within 0.5~mm. \href{https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/README_200M_StVK.txt}{Decoding guide} and \href{https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/SHA256SUMS_200M.txt}{SHA-256 checksums} accompany the release.
+
+
+\bibitem[Han(2026e)]{P1P2Data}
+Eliguli Han. Same-domain P1/P2 verification data and code, 2026.
+\newblock\href{https://eliguli712.github.io/Antiterrastrae/publications/megalodon-P1-P2-validation.zip}{Mesh, displacement, region and audit archive}.
+One L0 homogeneous 1~MPa pair; not an A3 P2 or dynamic impact calculation.
+
+\bibitem[Han(2026f)]{InterfaceData}
+Eliguli Han. Candidate-interface and root-support verification data, 2026.
+\newblock\href{https://eliguli712.github.io/Antiterrastrae/publications/megalodon-interface-validation.zip}{Conforming/centroid pair, exact inputs, fields and audit}.
+Three fixed-domain candidate cases; no histological EDJ identification.
+
+\bibitem[Han(2026g)]{ThresholdData}
+Eliguli Han. Two-pitch threshold-contrast verification data, 2026.
+\newblock\href{https://eliguli712.github.io/Antiterrastrae/publications/megalodon-threshold-validation.zip}{Two additional controls, occupancy inputs and six-case summaries}.
+0.576/0.288~mm FE grids; native CT sampling remains 18~$\mu$m.
+
+\bibitem[Han(2026h)]{RegionalData}
+Eliguli Han. Complete raw A2/A3 homogeneous and candidate-bilayer FE fields, masks and numerical readback, 2026.
+\newblock\href{https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Regional_Fields_A2_A3_2026-11-22.zip}{Lossless four-field archive and Table~9 replay code}.
+626,112,357 bytes; full volume tensors/displacements, not the 200M display surface.
+
+\bibitem[Han(2026i)]{TransferData}
+Eliguli Han. Geometric jaw--tooth transfer, unit-margin responses and selected P1/P2 verification, 2026.
+\newblock\href{https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Jaw_Tooth_Edge_Transfer_2026-11-23.zip}{Exact inputs, condensed operators, fields, code and audits}.
+Conditional linear transfer; no calibrated fossil socket, friction or fracture law.
+
+\bibitem[Han(2026j)]{JawNHData}
+Eliguli Han. Full-objective 10~kPa neo-Hookean jaw reference: exact inputs, all element tensors and independent readback, 2026.
+\newblock\href{https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Jaw_Objective_10kPa_NH_2026-11-23.zip}{Lossless field, solver, initial state and audit archive}.
+One fine reference mesh; no calibrated fossil bite or contact/fracture model.
+
+\bibitem[Han(2026k)]{NativeModule}
+Eliguli Han. Native-domain calculation module and dual-panel 74M geometry workbench, 2026.
+\newblock\href{https://eliguli712.github.io/Antiterrastrae/design/megalodon/assets/native-domain-r13/Native_Domain_Module_and_74M_Workbench.zip}{Source, input contracts, synthetic tests and viewer code}.
+Native-volume meshing and distributed execution are pending; complete native surface rendering is not a native FE solve.
+
+\bibitem[Han(2026l)]{NativeScaleData}
+Eliguli Han. Native display, independent 100~mm MR5 fields, crown--root partition and anisotropic/cohesive coupon verification, 2026.
+\newblock\href{https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Native74_100mm_MR5_CrownRoot_2026-11-25.zip}{Exact field, solver, native-render counts, contour code and readback}.
+Closed-solid mechanics; all 74,293,846 native display triangles; constitutive coupons do not solve tooth fracture.
+
+\item[]\textbf{C. Scientific literature and reference-model credits}
+\bibitem[Corn et~al.(2016)Corn, Farina, Brash, and Summers]{Corn2016}
+K.~A. Corn, S.~C. Farina, J. Brash, and A.~P. Summers.
+\newblock Modelling tooth--prey interactions in sharks: the importance of
+  dynamic testing.
+\newblock \emph{Royal Society Open Science}, 3\penalty0 (8):\penalty0 160141,
+  2016.
+\newblock \doi{10.1098/rsos.160141}.
+
+\bibitem[Whitenack et~al.(2011)Whitenack, Simkins, and Motta]{Whitenack2011}
+L.~B. Whitenack, D.~C. Simkins, and P.~J. Motta.
+\newblock Biology meets engineering: The structural mechanics of fossil and
+  extant shark teeth.
+\newblock \emph{Journal of Morphology}, 272:\penalty0 169--179, 2011.
+\newblock \doi{10.1002/jmor.10903}.
+
+\bibitem[Ferrara et~al.(2011)Ferrara, Clausen, Huber, McHenry, Peddemors, and
+  Wroe]{Ferrara2011}
+T.~L. Ferrara, P.~Clausen, D.~R. Huber, C.~R. McHenry, V.~Peddemors, and
+  S.~Wroe.
+\newblock Mechanics of biting in great white and sandtiger sharks.
+\newblock \emph{Journal of Biomechanics}, 44\penalty0 (3):\penalty0 430--435,
+  2011.
+\newblock \doi{10.1016/j.jbiomech.2010.09.028}.
+
+\bibitem[Wroe et~al.(2008)Wroe, Huber, Lowry, McHenry, Moreno, Clausen,
+  Ferrara, Cunningham, Dean, and Summers]{Wroe2008}
+S. Wroe et al.
+\newblock Three-dimensional computer analysis of white shark jaw mechanics: how
+  hard can a great white bite?
+\newblock \emph{Journal of Zoology}, 276\penalty0 (4):\penalty0 336--342, 2008.
+\newblock \doi{10.1111/j.1469-7998.2008.00494.x}.
+
+\bibitem[Moyer and Bemis(2017)]{Moyer2017}
+J.~K. Moyer and W.~E. Bemis.
+\newblock Shark teeth as edged weapons: serrated teeth of three species of
+  selachians.
+\newblock \emph{Zoology}, 120:\penalty0 101--109, 2017.
+\newblock \doi{10.1016/j.zool.2016.05.007}.
+
+\bibitem[Jambura et~al.(2019)Jambura, Kindlimann, L{\'o}pez-Romero,
+  Marram{\`a}, Pfaff, Stumpf, T{\"u}rtscher, Underwood, Ward, and
+  Kriwet]{Jambura2019}
+P.~L. Jambura et al.
+\newblock Micro-computed tomography imaging reveals the development of a unique
+  tooth mineralization pattern in mackerel sharks ({Chondrichthyes};
+  {Lamniformes}) in deep time.
+\newblock \emph{Scientific Reports}, 9:\penalty0 9652, 2019.
+\newblock \doi{10.1038/s41598-019-46081-3}.
+
+\bibitem[Shimada(2002)]{Shimada2002}
+K. Shimada.
+\newblock Dental homologies in lamniform sharks ({Chondrichthyes}:
+  {Elasmobranchii}).
+\newblock \emph{Journal of Morphology}, 251:\penalty0 38--72, 2002.
+\newblock \doi{10.1002/jmor.1073}.
+
+\bibitem[Jambura et~al.(2020)]{Jambura2020}
+P.~L. Jambura et al.
+\newblock Evolutionary trajectories of tooth histology patterns in modern sharks.
+\newblock \emph{Journal of Anatomy}, 236(5):753--771, 2020.
+\newblock \doi{10.1111/joa.13145}.
+
+\bibitem[{Insight Software Consortium}()]{ITKResample}
+{Insight Software Consortium}.
+\newblock Resample an image.
+\newblock ITK Software Examples.
+\newblock\href{https://itk.org/files/Examples/src/Filtering/ImageGrid/ResampleAnImage/Documentation.html}{Official resampling example}.
+\newblock Accessed 8 November 2026.
+
+\bibitem[Tipping and Bishop(1999)]{TippingBishop1999}
+M.~E. Tipping and C.~M. Bishop.
+\newblock Probabilistic principal component analysis.
+\newblock \emph{Journal of the Royal Statistical Society: Series B}, 61(3):611--622, 1999.
+\newblock \doi{10.1111/1467-9868.00196}.
+
+\bibitem[Hu et~al.(2018)Hu, Zhou, Gao, Jacobson, Zorin, and Panozzo]{Hu2018}
+Y. Hu et al.
+\newblock Tetrahedral meshing in the wild.
+\newblock \emph{ACM Transactions on Graphics}, 37\penalty0 (4):\penalty0
+  60:1--60:14, 2018.
+\newblock \doi{10.1145/3197517.3201353}.
+
+\bibitem[Taubin(1995)]{Taubin1995}
+G. Taubin.
+\newblock A signal processing approach to fair surface design.
+\newblock In \emph{Proceedings of SIGGRAPH}, pages 351--358, 1995.
+\newblock \doi{10.1145/218380.218473}.
+
+\bibitem[Meyer et~al.(2003)Meyer, Desbrun, Schr{\"o}der, and Barr]{Meyer2003}
+M. Meyer, M. Desbrun, P. Schr{\"o}der, and A.~H. Barr.
+\newblock Discrete differential-geometry operators for triangulated
+  2-manifolds.
+\newblock In \emph{Visualization and Mathematics III}, pages 35--57. Springer,
+  2003.
+\newblock\href{https://geometry.caltech.edu/pubs/DMSB_III.pdf}{Author-hosted full text}.
+
+\bibitem[Massart(1990)]{Massart1990}
+P. Massart.
+\newblock The tight constant in the {Dvoretzky--Kiefer--Wolfowitz} inequality.
+\newblock \emph{The Annals of Probability}, 18\penalty0 (3):\penalty0
+  1269--1283, 1990.
+\newblock \doi{10.1214/aop/1176990746}.
+
+\bibitem[Hoeffding(1963)]{Hoeffding1963}
+W. Hoeffding.
+\newblock Probability inequalities for sums of bounded random variables.
+\newblock \emph{Journal of the American Statistical Association}, 58\penalty0
+  (301):\penalty0 13--30, 1963.
+\newblock \doi{10.1080/01621459.1963.10500830}.
+
+\bibitem[{COMSOL AB}(2024)]{COMSOLFSI}
+{COMSOL AB}.
+\newblock \emph{Fluid--Structure Interaction: Theory}.
+\newblock COMSOL Multiphysics 6.3 documentation, 2024.
+\newblock\href{https://doc.comsol.com/6.3/doc/com.comsol.help.sme/sme_ug_theory.06.079.html}{Official theory documentation}.
+\newblock Interface traction and moving-wall formulation; accessed 1 November
+  2026.
+
+\bibitem[Enax et~al.(2012)Enax, Prymak, Raabe, and Epple]{Enax2012}
+J. Enax, O. Prymak, D. Raabe, and M. Epple.
+\newblock Structure, composition, and mechanical properties of shark teeth.
+\newblock \emph{Journal of Structural Biology}, 178\penalty0 (3):\penalty0
+  290--299, 2012.
+\newblock \doi{10.1016/j.jsb.2012.03.012}.
+
+\bibitem[{COMSOL AB}()]{COMSOLStVK}
+{COMSOL AB}.
+\newblock Hyperelastic materials: Saint-venant--kirchhoff model.
+\newblock COMSOL 6.4 Structural Mechanics Documentation.
+\newblock\href{https://doc.comsol.com/6.4/doc/com.comsol.help.sme/sme_ug_theory.06.031.html}{Official constitutive documentation}.
+\newblock Accessed 8 November 2026.
+
+\bibitem[Gustafsson and McBain(2020)]{Gustafsson2020}
+T. Gustafsson and G.~D. McBain.
+\newblock scikit-fem: A {Python} package for finite element assembly.
+\newblock \emph{Journal of Open Source Software}, 5\penalty0 (52):\penalty0
+  2369, 2020.
+\newblock \doi{10.21105/joss.02369}.
+
+\bibitem[Bell et~al.(2023)Bell, Olson, Schroder, and Southworth]{Bell2023}
+N. Bell, L.~N. Olson, J. Schroder, and B. Southworth.
+\newblock {PyAMG}: Algebraic multigrid solvers in {Python}.
+\newblock \emph{Journal of Open Source Software}, 8\penalty0 (87):\penalty0
+  5495, 2023.
+\newblock \doi{10.21105/joss.05495}.
+
+\bibitem[Williams(1952)]{Williams1952}
+M.~L. Williams.
+\newblock Stress singularities resulting from various boundary conditions in
+  angular corners of plates in extension.
+\newblock \emph{Journal of Applied Mechanics}, 19\penalty0 (4):\penalty0
+  526--528, 1952.
+\newblock\href{https://authors.library.caltech.edu/records/2zph7-ee089}{Caltech repository full text}.
+
+\bibitem[He and Hutchinson(1989)]{He1989}
+M.-Y. He and J.~W. Hutchinson.
+\newblock Crack deflection at an interface between dissimilar elastic
+  materials.
+\newblock \emph{International Journal of Solids and Structures}, 25\penalty0
+  (9):\penalty0 1053--1067, 1989.
+\newblock \doi{10.1016/0020-7683(89)90021-8}.
+
+
+\bibitem[Auckland Museum(2016)]{AucklandJaw2016}
+Auckland Museum. White Shark Jaw. Sketchfab, 13 October 2016.
+\newblock\href{https://sketchfab.com/3d-models/white-shark-jaw-a74fb3f4ea3c494db02617dab5fbd3ef}{Original 504,500-vertex, 1,009,016-triangle model}.
+\newblock \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Juvenile \textit{Carcharodon carcharias}, New Zealand.
+
+\bibitem[Shimada et al.(2025)]{Shimada2025}
+K. Shimada et al. Reassessment of the possible size, form, weight, cruising speed, and growth parameters of the extinct megatooth shark, \textit{Otodus megalodon} (Lamniformes: Otodontidae), and new evolutionary insights into its gigantism, life history strategies, ecology, and extinction.
+\newblock\emph{Palaeontologia Electronica}, 28(1):a12, 2025.
+\newblock\doi{10.26879/1502}. Body-form reference. The archived OBJ distribution licence remains unverified.
+
+\bibitem[Laursen and Chawla(1997)]{Laursen1997}
+T. A. Laursen and V. Chawla. Design of energy conserving algorithms for frictionless dynamic contact problems.
+\newblock\emph{International Journal for Numerical Methods in Engineering}, 40(5):863--886, 1997.
+\newblock\href{https://doi.org/10.1002/(SICI)1097-0207(19970315)40:5\%3C863::AID-NME92\%3E3.0.CO;2-V}{Publisher record and DOI}.
+
+\bibitem[COMSOL AB(2026)]{COMSOLDynamic}
+COMSOL AB. Explicit Dynamic Contact Analysis. Structural Mechanics Module 6.4 documentation.
+\newblock\href{https://doc.comsol.com/6.4/doc/com.comsol.help.sme/sme_ug_modeling.05.151.html}{Official dynamic-contact documentation}.
+\newblock Accessed 19 November 2026.
+
+\bibitem[P\'erez and R\'ozga(2016)]{PerezRozga2016}
+E. P\'erez and K. R\'ozga. Hyperbolicity and genuine nonlinearity conditions for certain p-systems of conservation laws, weak solutions and the entropy condition.
+\newblock arXiv:1602.00264, 2016.
+\newblock\url{https://arxiv.org/abs/1602.00264}. One-dimensional analysis, not a shock solution for this tooth.
+
+\bibitem[{COMSOL AB}()]{COMSOLSubmodel}
+COMSOL AB. Submodeling analysis of a shaft. COMSOL Multiphysics application documentation, version~6.4.
+\newblock\href{https://doc.comsol.com/6.4/doc/com.comsol.help.models.mph.shaft_submodeling/shaft_submodeling.html}{Global/local boundary-transfer assumptions}.
+
+\bibitem[{FEniCS Project}()]{FEniCSHyperelasticity}
+FEniCS Project. Hyperelasticity demo: logarithmic-volume neo-Hookean energy. DOLFIN~1.6.0 documentation.
+\newblock\href{https://olddocs.fenicsproject.org/dolfin/1.6.0/python/demo/documented/hyperelasticity/python/documentation.html}{Energy convention}.
+The independent implementation here does not use DOLFIN.
+
+\bibitem[Teran et~al.(2005)]{Teran2005}
+J.~Teran, E.~Sifakis, G.~Irving, and R.~Fedkiw.
+Robust quasistatic finite elements and flesh simulation.
+\emph{ACM/Eurographics Symposium on Computer Animation}, 181--190, 2005.
+\newblock\doi{10.1145/1073368.1073394}.
+
+\bibitem[Amini et~al.(2020)]{Amini2020}
+S. Amini et al. Shape-preserving erosion controlled by the graded microarchitecture of shark tooth enameloid. \textit{Nature Communications} 11, 5971 (2020). \doi{10.1038/s41467-020-19739-0}.
+
+\bibitem[COMSOL(2025)]{CohesiveTheory}
+COMSOL AB. \textit{Structural Mechanics Module: Decohesion}, version 6.3.
+\newblock\href{https://doc.comsol.com/6.3/doc/com.comsol.help.sme/sme_ug_theory.06.091.html}{Cohesive-zone theory, mixed-mode damage and regularisation}.
+
+\bibitem[Chien(1944)]{Chien1944}
+Wei-Zang Chien (Weichang Qian).
+\newblock The intrinsic theory of thin shells and plates.
+\newblock \emph{Quart. Appl. Math.}, 1944.
+\newblock \href{https://doi.org/10.1090/qam/9744}{I. General theory, 1(4):297--327};
+\href{https://doi.org/10.1090/qam/10102}{II. 2(1):43--59};
+\href{https://doi.org/10.1090/qam/10867}{III. 2(2):120--135}.
+
+\bibitem[Erdogan and Sih(1963)]{ErdoganSih1963}
+F. Erdogan and G.~C. Sih. On the crack extension in plates under plane loading and transverse shear.
+\newblock \emph{Journal of Basic Engineering}, 85(4):519--525, 1963.
+\newblock \doi{10.1115/1.3656897}.
+
+\bibitem[Boessenecker et al.(2019)]{Boessenecker2019}
+R. W. Boessenecker et al. (2019). \href{https://doi.org/10.7717/peerj.6088}{The Early Pliocene extinction of the mega-toothed shark \textit{Otodus megalodon}: a view from the eastern North Pacific}. \textit{PeerJ} 7:e6088.
+
+\bibitem[Bright(2014)]{Bright2014}
+J. A. Bright (2014). \href{https://doi.org/10.1666/13-090}{A review of paleontological finite element models and their validity}. \textit{J. Paleontol.} 88:760--769.
+
+\bibitem[Walmsley et al.(2013)]{Walmsley2013}
+C. W. Walmsley, M. R. McCurry, P. D. Clausen and C. R. McHenry (2013). \href{https://doi.org/10.7717/peerj.204}{Beware the black box: investigating the sensitivity of FEA simulations to modelling factors in comparative biomechanics}. \textit{PeerJ} 1:e204.
+
+\bibitem[Ballell and Ferr\'{o}n(2021)]{BallellFerron2021}
+A. Ballell and H. G. Ferr\'{o}n. Biomechanical insights into the dentition of megatooth sharks (Lamniformes: Otodontidae). \textit{Sci. Rep.} 11:1232 (2021). \doi{10.1038/s41598-020-80323-z}.
+
+\bibitem[Miller et al.(2022)]{Miller2022}
+H. S. Miller, H. M. Avrahami and L. E. Zanno. Dental pathologies in lamniform and carcharhiniform sharks with comments on the classification and homology of double tooth pathologies in vertebrates. \textit{PeerJ} 10:e12775 (2022). \doi{10.7717/peerj.12775}.
+
+\bibitem[L\"ubke et al.(2015)]{Lubke2015}
+A. L\"ubke et al. Dental lessons from past to present: ultrastructure and composition of teeth from plesiosaurs, dinosaurs, extinct and recent sharks. \textit{RSC Advances} 5:61612--61622 (2015). \doi{10.1039/C5RA11560D}.
+
+\bibitem[Martinez-Weissberg et al.(2026)]{MartinezWeissberg2026}
+S. Martinez-Weissberg, W. Pazner and Z. Yosibash. FEA of very large bone models based on micro-CT scans. \textit{Comput. Math. Appl.} 218:280--299 (2026). \doi{10.1016/j.camwa.2026.06.026}.
+
+\bibitem[Zecevic(2026)]{Zecevic2026}
+M. Zecevic. A Green\textquotesingle s function fast multipole method for computation of micromechanical fields in heterogeneous materials. \textit{Comput. Methods Appl. Mech. Eng.} 448:118436 (2026). \doi{10.1016/j.cma.2025.118436}.
+
+\bibitem[Liu(n.d.)]{FastBEM}
+Y. J. Liu. \href{https://yijunliu.com/Software/}{FastBEM B2 documentation}. Three-dimensional linear elastostatics.
+
+\bibitem[Han(2026m)]{ReproCode}
+Eliguli Han (2026). \href{https://eliguli712.github.io/Antiterrastrae/publications/megalodon-2026-11-25-reproducibility-v2.zip}{Replay code and input manifest}.
+\end{thebibliography}
+
+\end{document}

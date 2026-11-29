@@ -9,8 +9,8 @@
       "date": "28 November 2026",
       "description": "Native 18 µm CT sections show fine cavity rims and registered candidate centrelines. A fitted cervical trace links the fossil photograph and full native display across scale and orientation. Paired support, material and cavity controls quantify regional stress and local crack-driving conditions.",
       "pages": 12,
-      "bytes": 54556419,
-      "sha256": "ef113a656832f70446399540dff62727f81314638a97ed27714a003865fef25f",
+      "bytes": 46879144,
+      "sha256": "a9b767f1c5d180777a06fae51d2343b0043da38488c29d84488ec21e51d6b189",
       "axis_data_file": "megalodon-archive-axis-data.zip",
       "p1_p2_data_file": "megalodon-P1-P2-validation.zip",
       "interface_data_file": "megalodon-interface-validation.zip",
@@ -18,7 +18,7 @@
       "jaw_data_url": "https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Jaw_Objective_10kPa_NH_2026-11-23.zip",
       "transfer_data_url": "https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Jaw_Tooth_Edge_Transfer_2026-11-23.zip",
       "regional_data_url": "https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Regional_Fields_A2_A3_2026-11-22.zip",
-      "source_file": "megalodon-2026-11-28-fossil-cervical-source.zip",
+      "source_file": "megalodon-2026-11-28-fossil-cervical-compact-source.zip",
       "reproducibility_file": "megalodon-2026-11-25-reproducibility.zip"
     },
     {
