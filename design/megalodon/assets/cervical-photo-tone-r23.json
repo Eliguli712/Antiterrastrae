@@ -1,0 +1,19 @@
+{
+  "texture_size": [
+    288,
+    280
+  ],
+  "canonical_mm": [
+    -36,
+    -35,
+    0.25
+  ],
+  "filled_source_cells": 58717,
+  "source_vertex_slots": 16272624,
+  "prior_source": "Registered archived photograph-based RGB values from the unchanged repaired full specimen surface",
+  "sampling": "Frontmost vertex per 0.25 mm canonical cell, nearest valid neighbours outside the silhouette, sub-0.3 mm Gaussian tone smoothing",
+  "use": "Move the low-frequency tone across the fitted cervical guide while preserving the vertex-specific high-frequency photo detail; no CT or stress data used.",
+  "sha256": "f7b44a1c964240096dd028cbbfb907bce12636a0e3822eaf94d1b7bc9b84c8d9",
+  "asset_sha256": "97d17d7132aad192e7faa23cead5fafd0041fa7e4002a0654c6cedb240577986",
+  "decoded_bytes": 241920
+}

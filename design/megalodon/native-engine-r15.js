@@ -44,7 +44,8 @@ void main(){vec3 d;float rough=0.;if(uGrid==1){
  vColour=uTubeOverlay>0?toLinear(color):(uAppearance==0?toLinear(uPalette100==1?color100:color):vec3(0.));vPhoto=uAppearance==9?toLinear(photoColour):vec3(0.);vRough=.22+.05*rough;vec4 p=modelViewMatrix*vec4(vC*uSize+uOffset,1.);vView=p.xyz;gl_Position=projectionMatrix*p;gl_PointSize=uPointSize;}`;
 const FRAG=`precision highp float;precision highp int;precision highp sampler3D;
 in vec3 vC,vSource,vColour,vPhoto,vView;in float vRough;
-uniform sampler3D uVolume;uniform sampler2D uMask,uNeckGuide,uCTSliceBias;
+uniform sampler3D uVolume;uniform sampler2D uMask,uNeckGuide,uCTSliceBias,uPhotoTone;
+uniform int uPhotoToneReady;
 uniform mat4 viewMatrix;uniform mat3 uR;
 uniform vec3 uVolumeOrigin,uVolumeExtent,uTexel,uAxis,uMaskOrigin,uMaskExtent,uMaskU,uMaskV,uPCACenter;
 uniform float uClip,uSide,uRoot,uTransition,uCurvature,uMaskSpacing,uContourCoverage,uTubeSlab;uniform int uClipEnabled,uNativeClip,uPart,uAppearance,uVolumeReady,uPlane,uMaskBefore,uPoints,uContour,uTubeOverlay;
@@ -76,7 +77,7 @@ void main(){
  if(uPoints==1&&length(gl_PointCoord-vec2(.5))>.5)discard;
  float coordinate=uNativeClip==1?vSource.z:uNativeClip==2?dot(vSource-uPCACenter,uAxis):dot(vC,uAxis);
  if(uTubeOverlay==0&&uPlane==0&&uClipEnabled==1&&(coordinate-uClip)*uSide>0.)discard;
- float upperDistance=1e4,lowerDistance=1e4,previousDistance=1e4;
+ float upperDistance=1e4,lowerDistance=1e4,previousDistance=1e4,photoFront=0.;
  if(uPlane==0&&uTubeOverlay==0&&(uPart!=0||uAppearance==9||uAppearance==10)){
   int last=textureSize(uNeckGuide,0).x-1;
   float node=float(last)*(.5+.5*clamp(vC.x/34.5,-1.,1.));
@@ -92,6 +93,7 @@ void main(){
   upperDistance=vC.z-upper;
   lowerDistance=upperDistance+width;
   previousDistance=vC.z-mix(channel.z,channel.w,front);
+  photoFront=front;
  }
  float ink=0.;
  if(uPart!=0&&uPlane==0&&uTubeOverlay==0){
@@ -119,10 +121,16 @@ void main(){
  if(uAppearance==9&&uPlane==0){
   // Shift the low-frequency photograph tone transition to the fitted guide.
   // Preserve the photograph's texture and use separate stress modes.
-  float previous=smoothstep(-1.35,1.35,previousDistance);
-  float current=smoothstep(-1.35,1.35,upperDistance);
-  vec3 rootTint=vec3(.76,.735,.70),crownTint=vec3(1.02,1.03,1.04);
-  vec3 photo=clamp(toSRGB(vPhoto)*mix(rootTint,crownTint,current)/mix(rootTint,crownTint,previous),0.,1.);
+  vec3 photo=toSRGB(vPhoto);
+  if(uPhotoToneReady==1&&photoFront>0.){
+   float shift=upperDistance-previousDistance;
+   float support=max(4.,1.65*abs(shift)+1.);
+   float alignedZ=vC.z+shift*(1.-smoothstep(0.,support,abs(upperDistance)));
+   vec2 originalUV=(vec2(vC.x,vC.z)+vec2(36.,35.))/vec2(72.,70.);
+   vec2 shiftedUV=(vec2(vC.x,alignedZ)+vec2(36.,35.))/vec2(72.,70.);
+   vec3 tone=texture(uPhotoTone,shiftedUV).rgb-texture(uPhotoTone,originalUV).rgb;
+   photo=clamp(photo+tone*photoFront,0.,1.);
+  }
   result=vec4(mix(photo,vec3(.048,.046,.048),max(ink*.94,.68*(1.-smoothstep(.035,.145,abs(upperDistance))))),1.);
   return;
  }
@@ -185,7 +193,17 @@ export class NativeEngine{
   const bias=Array.isArray(v.scanSliceBias)&&v.scanSliceBias.length===v.shape_xyz[2]?v.scanSliceBias:[0];
   const sliceBias=new THREE.DataTexture(new Float32Array(bias),1,bias.length,THREE.RedFormat,THREE.FloatType);
   sliceBias.needsUpdate=true;
-  this.uniforms={uCTSliceBias:{value:sliceBias},uRefineSurface:{value:1},uNeckGuide:{value:neckTexture},uPointSize:{value:2},uPoints:{value:0},uContour:{value:0},uTubeOverlay:{value:0},uTubeSlab:{value:0},uPalette100:{value:0},uContourCoverage:{value:1},uR:{value:r},uInvR:{value:inverse},uT:{value:new THREE.Vector3(...config.geometry.display_affine_T)},uOffset:{value:new THREE.Vector3()},uMotionOrigin:{value:new THREE.Vector3()},uMotionHalfExtent:{value:new THREE.Vector3()},uSize:{value:.5},uGrid:{value:0},uPackOrigin:{value:new THREE.Vector3()},uPackShift:{value:new THREE.Vector3()},uVolume:{value:stub},uMask:{value:mask},uVolumeOrigin:{value:new THREE.Vector3(...v.source_edge_origin_xyz_mm)},uVolumeExtent:{value:new THREE.Vector3(...v.shape_xyz.map(n=>n*v.display_spacing_mm))},uTexel:{value:new THREE.Vector3(...v.shape_xyz.map(n=>1/n))},uVolumeReady:{value:0},uAxis:{value:new THREE.Vector3(0,1,0)},uClip:{value:0},uSide:{value:1},uRoot:{value:1.3},uTransition:{value:10},uCurvature:{value:8},uMaskSpacing:{value:.018},uMaskU:{value:new THREE.Vector3(1,0,0)},uMaskV:{value:new THREE.Vector3(0,1,0)},uPCACenter:{value:new THREE.Vector3(...config.pca.center_scanner_mm)},uClipEnabled:{value:0},uNativeClip:{value:0},uPart:{value:0},uAppearance:{value:0},uPlane:{value:0},uMaskBefore:{value:1},uMaskOrigin:{value:new THREE.Vector3(...config.mask.scanner_origin_xyz_mm.map(x=>x-.009))},uMaskExtent:{value:new THREE.Vector3(config.mask.native_shape_zyx[2]*.018,config.mask.native_shape_zyx[1]*.018,.018)}};
+  const photoPixels=new Uint8Array((config.photoTone?288*280:1)*4).fill(255);
+  if(config.photoTone){
+   for(let i=0;i<288*280;i++){
+    for(let channel=0;channel<3;channel++)photoPixels[i*4+channel]=config.photoTone[i*3+channel];
+   }
+  }
+  const photoTone=new THREE.DataTexture(photoPixels,
+   config.photoTone?288:1,config.photoTone?280:1,THREE.RGBAFormat);
+  photoTone.minFilter=photoTone.magFilter=THREE.LinearFilter;
+  photoTone.needsUpdate=true;
+  this.uniforms={uPhotoTone:{value:photoTone},uPhotoToneReady:{value:config.photoTone?1:0},uCTSliceBias:{value:sliceBias},uRefineSurface:{value:1},uNeckGuide:{value:neckTexture},uPointSize:{value:2},uPoints:{value:0},uContour:{value:0},uTubeOverlay:{value:0},uTubeSlab:{value:0},uPalette100:{value:0},uContourCoverage:{value:1},uR:{value:r},uInvR:{value:inverse},uT:{value:new THREE.Vector3(...config.geometry.display_affine_T)},uOffset:{value:new THREE.Vector3()},uMotionOrigin:{value:new THREE.Vector3()},uMotionHalfExtent:{value:new THREE.Vector3()},uSize:{value:.5},uGrid:{value:0},uPackOrigin:{value:new THREE.Vector3()},uPackShift:{value:new THREE.Vector3()},uVolume:{value:stub},uMask:{value:mask},uVolumeOrigin:{value:new THREE.Vector3(...v.source_edge_origin_xyz_mm)},uVolumeExtent:{value:new THREE.Vector3(...v.shape_xyz.map(n=>n*v.display_spacing_mm))},uTexel:{value:new THREE.Vector3(...v.shape_xyz.map(n=>1/n))},uVolumeReady:{value:0},uAxis:{value:new THREE.Vector3(0,1,0)},uClip:{value:0},uSide:{value:1},uRoot:{value:1.3},uTransition:{value:10},uCurvature:{value:8},uMaskSpacing:{value:.018},uMaskU:{value:new THREE.Vector3(1,0,0)},uMaskV:{value:new THREE.Vector3(0,1,0)},uPCACenter:{value:new THREE.Vector3(...config.pca.center_scanner_mm)},uClipEnabled:{value:0},uNativeClip:{value:0},uPart:{value:0},uAppearance:{value:0},uPlane:{value:0},uMaskBefore:{value:1},uMaskOrigin:{value:new THREE.Vector3(...config.mask.scanner_origin_xyz_mm.map(x=>x-.009))},uMaskExtent:{value:new THREE.Vector3(config.mask.native_shape_zyx[2]*.018,config.mask.native_shape_zyx[1]*.018,.018)}};
   this.material=new THREE.RawShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:this.uniforms,glslVersion:THREE.GLSL3,side:THREE.DoubleSide,toneMapped:false});
   this.configureMotionPlanes();
   try{

@@ -1,6 +1,6 @@
 import{mountInlineVideoControls}from'./inline-video-controls-r17.js?v=3';
 import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=11';
-import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=12';
+import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=13';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=4';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
 import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=2';
@@ -545,7 +545,11 @@ try{
  }
  if(natural)natural.chunks=natural.chunks.map(p=>({...p,url:new URL(p.url,interactive.natural.base).href}));
  const absolute=(part,base)=>({...part,url:new URL(part.url,base).href});geometry.chunks=geometry.chunks.map(p=>absolute(p,interactive.base));mask.slabs=mask.slabs.map(p=>absolute(p,interactive.base));volume.file=absolute(volume.file,interactive.base);preview.file=absolute(preview.file,interactive.base);
- engine=new NativeEngine({geometry,volume,mask,preview,ruler,pca,natural,neckGuide:data[11].active_display_guide,extra_sources:[...interactive.extra_sources.map(part=>absolute(part,location.href)),NATIVE_TUBE_SOURCE],persistent:interactive.persistent},{
+ const photoTone=await fetch('./assets/cervical-photo-tone-r23.bin.gz').then(response=>{
+  if(!response.ok)throw Error('Photo tone unavailable');
+  return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ }).then(buffer=>buffer.byteLength===288*280*3?new Uint8Array(buffer):null).catch(()=>null);
+ engine=new NativeEngine({geometry,volume,mask,preview,ruler,pca,natural,photoTone,neckGuide:data[11].active_display_guide,extra_sources:[...interactive.extra_sources.map(part=>absolute(part,location.href)),NATIVE_TUBE_SOURCE],persistent:interactive.persistent},{
   preview:()=>{graphicsUI(engine.fullLoading?'loading':'preview');note(engine.fullLoading?'Rotatable preview ready while the complete mesh loads.':engine.fullUnavailable||'Rotatable preview ready. Drag, pan, zoom or play a slow rotation.');},
   progress:d=>{q('#nativeLoadProgress').value=d.faces;sourceState();note(`Native detail preparing · ${count(d.faces)} / 74,293,846. Camera movement does not discard loaded source data.`);},
   graphicsState:graphicsUI,
@@ -628,7 +632,7 @@ try{
  foldSections(engine);
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=15',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=16',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
 }catch(e){q('#nativeFull3D').disabled=true;q('#nativePrepareCache').disabled=true;note('The shared 3D visualizer could not start. Available static material and cavity videos remain accessible.');window.dispatchEvent(new Event('native-study-unavailable'));console.error(e);}
