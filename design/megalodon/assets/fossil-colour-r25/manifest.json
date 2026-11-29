@@ -1,0 +1,51 @@
+{
+  "file": "native-fossil-rgb-roughness-r25.bin.gz",
+  "size": [
+    96,
+    242,
+    364
+  ],
+  "origin_mm_xyz": [
+    6.911999999999999,
+    1.152,
+    1.152
+  ],
+  "extent_mm_xyz": [
+    13.823999999999998,
+    34.848,
+    52.416
+  ],
+  "spacing_mm": 0.144,
+  "layout": "x fastest, then y, then z. RGBA8: original area-weighted sRGB bytes and archived roughness from 0 to 255.",
+  "bytes": 2632607,
+  "sha256": "48fb4c06dbebeb2caf86f42537faee1b577852a9ab321acf3965ce738fd1fd26",
+  "source_vertices_examined": 16272624,
+  "source_triangles": 32687264,
+  "native_triangles_unchanged": 74293846,
+  "direct_lattice_seed_count": 204443,
+  "registration": "Archive scanner Z coordinates scaled by 18/16 for colour lookup. Native geometry is unchanged.",
+  "continuation": "Select the closest original colour sample to each occupied grid-cell centre. Extend other cells from the nearest occupied bin and linearly interpolate at the native surface.",
+  "scope": "Display colour and gloss inferred from the archived photograph-referenced 3MF. The reverse is an archived appearance reconstruction. The current Figure 1(b) front override is separate.",
+  "inputs": {
+    "source_3mf": {
+      "path": "full_3D/Megalodon_FullCT_NaturalColors_PBR.3mf",
+      "sha256": "94cea43e98f914aef09c56504ff9c16c1b490f24124a6815c2e90a84288abeb7"
+    },
+    "archived_xyz": {
+      "path": "output/tooth_continuous_surfaces/cache/web_original_ct_vertices.npy",
+      "sha256": "80e4406c2801e1c44a4ac13d09f9651d546d300e5280c104c4988c716fd19c86"
+    },
+    "archived_rgb": {
+      "path": "output/tooth_continuous_surfaces/cache/natural_area_weighted_vertex_rgb.npy",
+      "sha256": "1629bb02525a05cc6237f9d2b10b8bce5bc850255aa03e983081ff6dcb44c69c"
+    },
+    "archived_roughness": {
+      "path": "output/paper_native74_5cm_10cm_2026-11-22/cache/paper_source_roughness.f32",
+      "sha256": "da9c7c4e23f16cdeb44cdc29c8da42fc1c9e9bf62f1a429fb91e52fd60f224c2"
+    },
+    "native_xyz": {
+      "path": "output/current_native74_stress_2026-11-20/cache/vertices.f32",
+      "sha256": "354238f95fb5ee0a33ab57511245e900ae6d7a0832bc3f6be8a122933b119e05"
+    }
+  }
+}

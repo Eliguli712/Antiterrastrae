@@ -3,7 +3,7 @@ import{OrbitControls}from'./vendor/OrbitControls.js';
 import{arrays,setPersistence}from'./native-store-r15.js?v=2';
 import{packNativeGrid}from'./native-packed-gpu-r18.js?v=1';
 import{cadRuler}from'./cad-palaeo-ruler-r14.js?v=1';
-import{loadMicrotubes}from'./native-microtubes.js?v=4';
+import{loadMicrotubes}from'./native-microtubes.js?v=5';
 export const NATIVE_FACES=74293846;
 const CENTRE=136.73910524340096;
 const GRAPHICS_CHECKPOINT='megalodon-native-graphics-r18';
@@ -44,8 +44,9 @@ void main(){vec3 d;float rough=0.;if(uGrid==1){
  vColour=uTubeOverlay>0?toLinear(color):(uAppearance==0?toLinear(uPalette100==1?color100:color):vec3(0.));vPhoto=uAppearance==11?toLinear(photoColour):vec3(0.);vRough=.22+.05*rough;vec4 p=modelViewMatrix*vec4(vC*uSize+uOffset,1.);vView=p.xyz;gl_Position=projectionMatrix*p;gl_PointSize=uPointSize;}`;
 const FRAG=`precision highp float;precision highp int;precision highp sampler3D;
 in vec3 vC,vSource,vColour,vPhoto,vView;in float vRough;
-uniform sampler3D uVolume;uniform sampler2D uMask,uNeckGuide,uCTSliceBias,uFigurePhoto,uFigureDepth;
-uniform int uFigurePhotoReady;
+uniform sampler3D uVolume,uFossilArchive;uniform sampler2D uMask,uNeckGuide,uCTSliceBias,uFigurePhoto,uFigureDepth;
+uniform int uFigurePhotoReady,uFossilArchiveReady,uGrid;
+uniform vec3 uFossilArchiveOrigin,uFossilArchiveExtent;
 uniform vec4 uFigurePhotoBounds;
 uniform vec3 uT;
 uniform mat4 viewMatrix;uniform mat3 uR;
@@ -120,15 +121,36 @@ void main(){
   if(uMaskBefore==1&&mask<.5)discard;
  }
  if(uAppearance==9&&uPlane==0){
+  // The photographed face retains its RGB in the registered depth band.
   vec2 uv=(vC.xz-uFigurePhotoBounds.xy)/uFigurePhotoBounds.zw;
-  vec3 photo=vec3(.57,.60,.61);
+  vec3 sourcePhoto=vec3(0.);
+  float photoWeight=0.;
   if(uFigurePhotoReady==1&&all(greaterThanEqual(uv,vec2(0.)))&&all(lessThan(uv,vec2(1.)))){
    vec4 specimen=texture(uFigurePhoto,uv);
    float surfaceDepth=texture(uFigureDepth,uv).r;
    float sourceDepth=(uR*vSource+uT).y;
-   if(specimen.a>.98&&sourceDepth>=surfaceDepth-.36)photo=specimen.rgb;
+   if(specimen.a>.98){
+    sourcePhoto=specimen.rgb;
+    photoWeight=smoothstep(-1.15,-.36,sourceDepth-surfaceDepth);
+   }
   }
-  result=vec4(mix(photo,vec3(.048),ink*.94),1.);
+  vec3 appearance=sourcePhoto;
+  if(photoWeight<1.){
+   vec3 archiveUV=clamp((vSource-uFossilArchiveOrigin)/uFossilArchiveExtent,0.,1.);
+   vec3 palette=mix(vec3(.205,.172,.139),vec3(.252,.249,.218),smoothstep(-6.,6.,vC.z));
+   vec4 coat=uFossilArchiveReady==1?texture(uFossilArchive,archiveUV):vec4(palette,.56);
+   vec3 normal=uPoints==1?vec3(0.,0.,1.):normalize(cross(dFdx(vView),dFdy(vView)));
+   if(!gl_FrontFacing)normal=-normal;
+   vec3 key=normalize(vec3(-.26,.4,1.));
+   float lambert=max(0.,dot(normal,key));
+   vec3 halfway=normalize(key+normalize(-vView));
+   float gloss=pow(max(0.,dot(normal,halfway)),mix(88.,12.,coat.a))*(.025+.085*(1.-coat.a));
+   // The budget preview has larger facets. Keep its lighting gentle until native faces are resident.
+   float relief=uGrid==1?1.:.18;
+   vec3 archival=clamp(toLinear(coat.rgb)*mix(.94,.77+.23*lambert,relief)+gloss*relief,0.,1.);
+   appearance=toSRGB(mix(archival,toLinear(sourcePhoto),photoWeight));
+  }
+  result=vec4(mix(appearance,vec3(.048),ink*.94),1.);
   return;
  }
  if(uAppearance==11&&uPlane==0){result=vec4(mix(toSRGB(vPhoto),vec3(.048),ink*.94),1.);return;}
@@ -200,6 +222,7 @@ export class NativeEngine{
   depthMap.minFilter=depthMap.magFilter=THREE.NearestFilter;
   depthMap.needsUpdate=true;
   this.uniforms={uFigurePhoto:{value:rgba},uFigureDepth:{value:depthMap},uFigurePhotoReady:{value:photograph?1:0},
+   uFossilArchive:{value:stub.clone()},uFossilArchiveReady:{value:0},uFossilArchiveOrigin:{value:new THREE.Vector3()},uFossilArchiveExtent:{value:new THREE.Vector3(1,1,1)},
    uFigurePhotoBounds:{value:new THREE.Vector4(...(photograph?.bounds||[0,0,1,1]))},uCTSliceBias:{value:sliceBias},uRefineSurface:{value:1},uNeckGuide:{value:neckTexture},uPointSize:{value:2},uPoints:{value:0},uContour:{value:0},uTubeOverlay:{value:0},uTubeSlab:{value:0},uPalette100:{value:0},uContourCoverage:{value:1},uR:{value:r},uInvR:{value:inverse},uT:{value:new THREE.Vector3(...config.geometry.display_affine_T)},uOffset:{value:new THREE.Vector3()},uMotionOrigin:{value:new THREE.Vector3()},uMotionHalfExtent:{value:new THREE.Vector3()},uSize:{value:.5},uGrid:{value:0},uPackOrigin:{value:new THREE.Vector3()},uPackShift:{value:new THREE.Vector3()},uVolume:{value:stub},uMask:{value:mask},uVolumeOrigin:{value:new THREE.Vector3(...v.source_edge_origin_xyz_mm)},uVolumeExtent:{value:new THREE.Vector3(...v.shape_xyz.map(n=>n*v.display_spacing_mm))},uTexel:{value:new THREE.Vector3(...v.shape_xyz.map(n=>1/n))},uVolumeReady:{value:0},uAxis:{value:new THREE.Vector3(0,1,0)},uClip:{value:0},uSide:{value:1},uRoot:{value:1.3},uTransition:{value:10},uCurvature:{value:8},uMaskSpacing:{value:.018},uMaskU:{value:new THREE.Vector3(1,0,0)},uMaskV:{value:new THREE.Vector3(0,1,0)},uPCACenter:{value:new THREE.Vector3(...config.pca.center_scanner_mm)},uClipEnabled:{value:0},uNativeClip:{value:0},uPart:{value:0},uAppearance:{value:0},uPlane:{value:0},uMaskBefore:{value:1},uMaskOrigin:{value:new THREE.Vector3(...config.mask.scanner_origin_xyz_mm.map(x=>x-.009))},uMaskExtent:{value:new THREE.Vector3(config.mask.native_shape_zyx[2]*.018,config.mask.native_shape_zyx[1]*.018,.018)}};
   this.material=new THREE.RawShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:this.uniforms,glslVersion:THREE.GLSL3,side:THREE.DoubleSide,toneMapped:false});
   this.configureMotionPlanes();
@@ -545,6 +568,21 @@ export class NativeEngine{
  }
  setWood(enabled){this.scaleBoard.material=enabled?this.woodMaterial:this.whiteMaterial;this.dirty=true;}
  zoom(v,level){v.camera.zoom=level;v.camera.updateProjectionMatrix();v.controls.update();if(this.sync)this.synchronize(v);this.dirty=true;}
+ setFossilArchive(record,rgba){
+  const texture=new THREE.Data3DTexture(rgba,...record.size);
+  texture.format=THREE.RGBAFormat;
+  texture.type=THREE.UnsignedByteType;
+  texture.minFilter=texture.magFilter=THREE.LinearFilter;
+  texture.unpackAlignment=1;
+  texture.needsUpdate=true;
+  texture.onUpdate=()=>{texture.image.data=null;};
+  this.uniforms.uFossilArchive.value.dispose();
+  this.uniforms.uFossilArchive.value=texture;
+  this.uniforms.uFossilArchiveOrigin.value.fromArray(record.origin_mm_xyz);
+  this.uniforms.uFossilArchiveExtent.value.fromArray(record.extent_mm_xyz);
+  this.uniforms.uFossilArchiveReady.value=1;
+  this.dirty=true;
+ }
  ensureNatural(){if(this.photoReady)return Promise.resolve();if(!this.ready)return Promise.reject(Error('Complete native geometry is still preparing'));if(!this.photoPromise){this.photoVertices=0;this.photoPromise=new Promise((resolve,reject)=>{this.resolvePhoto=resolve;this.rejectPhoto=reject;this.worker.postMessage({type:'natural'});});}return this.photoPromise;}
  requestMask(z,view){view.maskTicket=(view.maskTicket||0)+1;this.worker.postMessage({type:'mask',axis:'native',z,target:view.element.id,peak_rule:view.peakRule,request_id:view.maskTicket});}
  requestSection(axis,offset_mm,sampling_mm,view,frame){view.maskTicket=(view.maskTicket||0)+1;this.worker.postMessage({type:'section',axis,offset_mm,sampling_mm,frame,target:view.element.id,peak_rule:view.peakRule,request_id:view.maskTicket});}

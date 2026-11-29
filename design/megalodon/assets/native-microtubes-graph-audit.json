@@ -1,0 +1,51 @@
+{
+  "name": "Wall-distance weighted medial graph survey",
+  "input_mha_sha256": "8a68259cc4c079eaef5ec604e60bea2de6bf8bf4ebb7d9499347651676e19bce",
+  "input_native_slab_metadata_sha256": "1c4a6496fa8a18a8b54bfb8c6c3a43f018a238a4136a22a9ffeceb4a922d22ae",
+  "input_envelope_csv_sha256": "633e99b9e64973ccae7c4e512258808a7ed27b07ef74efb7505794cd3ec5b8c4",
+  "input_previous_catalogue_sha256": "2d1f48fcb70f771ec6fbf9027ae6eaaf4965ac946dda746226ee6c2e1f4b158d",
+  "envelope_min_diagonal_mm": 0.126,
+  "crop_max_voxels": 2000000,
+  "minimum_chord_mm": 0.108,
+  "minimum_length_over_median_diameter": 3.0,
+  "minimum_chord_over_length": 0.35,
+  "maximum_median_transverse_variance_ratio": 9.0,
+  "branches_per_medial_tree_cap": 5,
+  "scope": "Finite envelope-indexed survey of sealed native labels at one segmentation threshold. Open channels, subvoxel features and biological identity lie outside this survey.",
+  "references": [
+    "https://doi.org/10.1006/cgip.1994.1042",
+    "https://doi.org/10.1038/s41598-019-46081-3"
+  ],
+  "survey": {
+    "envelopes_tested": 9053,
+    "verified_sealed_native_labels": 4996,
+    "original_catalogue_traces": 2317,
+    "earlier_subset_traces": 64,
+    "traces_displayed": 3541,
+    "additional_fine_candidates": 3477,
+    "new_medial_graph_paths": 1224,
+    "new_medial_graph_branches": 202,
+    "new_component_envelope_ids": 1022,
+    "known_components_matched": 2317,
+    "synthetic_path_counts": {
+      "straight": 1,
+      "fork": 2,
+      "sphere": 0,
+      "thin_sheet": 0
+    },
+    "rejections": {
+      "compact, short, or sheet-like medial route": 1381,
+      "no matching sealed mask component": 4047,
+      "short medial skeleton": 264,
+      "oversize mesh envelope": 9,
+      "small void": 12,
+      "duplicate sealed label envelope": 1
+    }
+  },
+  "output_catalogue_sha256": "eb4609381c80c722eb53a465afd61d4a3c50607a67d3bc26bf6351cb7af400ec",
+  "replay_archive": {
+    "url": "native-microtubes-graph-replay.zip",
+    "bytes": 475333,
+    "sha256": "f9f437aa7f275947c85f32fbee9d6064890795e2bba2142f308ad41ad748eb18"
+  }
+}

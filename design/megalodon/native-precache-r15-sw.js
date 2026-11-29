@@ -1,6 +1,6 @@
 import{SOURCE_CACHE,digest}from'./native-store-r15.js?v=2';
-const SHELL='megalodon-shell-r15-v19';
-const files=['./','./native-study-gateway.js?v=2','./native-study-gateway.css?v=2','./assets/study-entry/a3-equivalent-stress.webp','./assets/study-entry/white-shark-jaw.webp','./assets/study-entry/paper-curvature-figure-3.webp','./studio.html?lang=en&appearance=art&embed=1&motion=1','./studio-feature-r16.js?v=7','./studio-support-r17.js?v=2','./studio-mesh-preview.js?v=1','./native-microtubes.js?v=4','./inline-video-controls-r17.js?v=3','./inline-video-controls-r17.css?v=3','./exhibition.css','./native-batch-r14.css?v=1','./native-shared-r15.css?v=9','./native-app-r15.js?v=17','./native-media-r14.js?v=4','./native-engine-r15.js?v=14','./native-packed-gpu-r18.js?v=1','./native-content-r15.js?v=2','./native-live-plane.js?v=1','./native-stream-r15.js?v=8','./native-store-r15.js?v=2','./native-section-r15.js?v=4','./native-contours-r15.js?v=1','./native-panels-r15.js?v=11','./cad-palaeo-ruler-r14.js?v=1','./vendor/three.module.js','./vendor/OrbitControls.js','./assets/native74-batch-publication.json?v=1','./assets/native-interactive-publication.json?v=6','./assets/curved-zone-guide.json?v=4','./assets/native-ct-display-bias-r23.json','./assets/figure1-photo-projection/manifest.json','./assets/figure1-photo-projection/atlas-r24.bin.gz','./assets/figure1-photo-projection/specimen-photo-b-matte.png','./plane-strain-series.js?v=1','./plane-strain-series.css?v=1','./assets/native-ct-figure2/figure2-ct-plate.webp','./assets/native-cut-playback/Native74_twocolour_PCA_axis_1_largest.png','./assets/native-cut-playback/Native74_twocolour_PCA_axis_2_largest.png','./assets/native-cut-playback/Native74_twocolour_PCA_axis_3_largest.png'];
+const SHELL='megalodon-shell-r15-v20';
+const files=['./','./native-study-gateway.js?v=2','./native-study-gateway.css?v=3','./assets/study-entry/a3-equivalent-stress.webp','./assets/study-entry/white-shark-jaw.webp','./assets/study-entry/shimada-body-gaussian-curvature.webp','./studio.html?lang=en&appearance=art&embed=1&motion=1','./studio-feature-r16.js?v=7','./studio-support-r17.js?v=2','./studio-mesh-preview.js?v=1','./native-microtubes.js?v=5','./inline-video-controls-r17.js?v=3','./inline-video-controls-r17.css?v=3','./exhibition.css','./native-batch-r14.css?v=1','./native-shared-r15.css?v=9','./native-app-r15.js?v=18','./native-media-r14.js?v=4','./native-engine-r15.js?v=15','./native-packed-gpu-r18.js?v=1','./native-content-r15.js?v=2','./native-live-plane.js?v=1','./native-stream-r15.js?v=8','./native-store-r15.js?v=2','./native-section-r15.js?v=4','./native-contours-r15.js?v=1','./native-panels-r15.js?v=11','./cad-palaeo-ruler-r14.js?v=1','./vendor/three.module.js','./vendor/OrbitControls.js','./assets/native74-batch-publication.json?v=1','./assets/native-interactive-publication.json?v=6','./assets/curved-zone-guide.json?v=4','./assets/native-ct-display-bias-r23.json','./assets/figure1-photo-projection/manifest.json','./assets/figure1-photo-projection/atlas-r24.bin.gz','./assets/figure1-photo-projection/specimen-photo-b-matte.png','./plane-strain-series.js?v=1','./plane-strain-series.css?v=1','./assets/native-ct-figure2/figure2-ct-plate.webp','./assets/native-cut-playback/Native74_twocolour_PCA_axis_1_largest.png','./assets/native-cut-playback/Native74_twocolour_PCA_axis_2_largest.png','./assets/native-cut-playback/Native74_twocolour_PCA_axis_3_largest.png'];
 async function installShell(){
  const cache=await caches.open(SHELL);
  await Promise.allSettled(files.map(file=>cache.add(file)));
@@ -53,11 +53,43 @@ async function moviePart(url){
   return undefined;
  }
 }
+// Retain only the active movie. Concurrent seeking requests share its byte
+// verification and use Blob views, with the original video and frame timing.
+let verifiedMovie;
+async function readCachedMovie(part){
+ const cache=await caches.open(SOURCE_CACHE);
+ const key=new URL('./.native-source-r15/'+part.sha256,import.meta.url).href;
+ const cached=await cache.match(key);
+ if(!cached)return null;
+ const blob=await cached.blob();
+ if(await digest(await blob.arrayBuffer())===part.sha256)return blob;
+ await cache.delete(key);
+ return null;
+}
 async function movieResponse(request){
- const part=await moviePart(request.url);if(!part)return fetch(request);const cache=await caches.open(SOURCE_CACHE),key=new URL('./.native-source-r15/'+part.sha256,import.meta.url).href,cached=await cache.match(key);if(!cached)return fetch(request);const b=await cached.arrayBuffer();if(await digest(b)!==part.sha256){await cache.delete(key);return fetch(request);}const range=request.headers.get('Range'),headers={'Content-Type':'video/mp4','Accept-Ranges':'bytes','Access-Control-Allow-Origin':'*'};
- if(!range)return new Response(b,{headers:{...headers,'Content-Length':String(b.byteLength)}});
- const m=/^bytes=(\d*)-(\d*)$/.exec(range);if(!m)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+b.byteLength}});let start=m[1]?Number(m[1]):Math.max(0,b.byteLength-Number(m[2])),end=m[1]&&m[2]?Number(m[2]):b.byteLength-1;end=Math.min(end,b.byteLength-1);
- if(start>end||start>=b.byteLength)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+b.byteLength}});return new Response(b.slice(start,end+1),{status:206,headers:{...headers,'Content-Length':String(end-start+1),'Content-Range':`bytes ${start}-${end}/${b.byteLength}`}});
+ const part=await moviePart(request.url);
+ if(!part)return fetch(request);
+ if(verifiedMovie?.hash!==part.sha256){
+  verifiedMovie={hash:part.sha256,blob:readCachedMovie(part).catch(()=>null)};
+ }
+ const record=verifiedMovie;
+ const blob=await record.blob;
+ if(!blob){
+  if(verifiedMovie===record)verifiedMovie=null;
+  return fetch(request);
+ }
+ const headers={'Content-Type':'video/mp4','Accept-Ranges':'bytes','Access-Control-Allow-Origin':'*'};
+ const range=request.headers.get('Range');
+ if(!range)return new Response(blob,{headers:{...headers,'Content-Length':String(blob.size)}});
+ const invalid=()=>new Response(null,{status:416,headers:{...headers,'Content-Range':'bytes */'+blob.size}});
+ const match=/^bytes=(\d*)-(\d*)$/.exec(range);
+ if(!match||(!match[1]&&!match[2]))return invalid();
+ const offset=match[1]?Number(match[1]):Math.max(0,blob.size-Number(match[2]));
+ const last=match[1]&&match[2]?Math.min(blob.size-1,Number(match[2])):blob.size-1;
+ if(!Number.isSafeInteger(offset)||!Number.isSafeInteger(last)||offset>last)return invalid();
+ return new Response(blob.slice(offset,last+1),{status:206,headers:{
+  ...headers,'Content-Length':String(last-offset+1),'Content-Range':`bytes ${offset}-${last}/${blob.size}`,
+ }});
 }
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);if(e.request.method!=='GET')return;
