@@ -1,8 +1,8 @@
 {
-  "source_commit": "8773d620ff78b857131e86dfe35de978a46d36d9",
-  "verified_at": "2026-11-29T05:12:56.363881+00:00",
+  "source_commit": "3333d3d8ee63b41dbbc58efa7f87b57aebd4e61a",
+  "verified_at": "2026-11-29T10:37:29.319127+00:00",
   "execution": "GitHub Actions",
-  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/46227848061",
+  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/46252864148",
   "sites": {
     "github_pages": {
       "url": "https://eliguli712.github.io/Antiterrastrae/",
@@ -10,14 +10,14 @@
       "checked_files": [
         {
           "path": "cv.html",
-          "bytes": 1041737,
-          "sha256": "2df56100377ec80556b9776c2099b96a9591743cad4ad4bb38b17621a2f2374a",
+          "bytes": 1042166,
+          "sha256": "1893a7d26158367ab3c53c2aa871712934ac5464e3af803c03ee562d642d2a0a",
           "matches": true
         },
         {
           "path": "publications/catalog.json",
-          "bytes": 17732,
-          "sha256": "de96d1f6f841331d52db2e70879eea7860cbe0b6331ad1f6da65b2a364a65403",
+          "bytes": 19450,
+          "sha256": "0ff1a20e7f131ea001c65a60c73e51720309919a8b69e1a738e32076b290a5b8",
           "matches": true
         },
         {
@@ -190,6 +190,12 @@
         },
         {
           "path": "publications/megalodon-current-preprint.pdf",
+          "bytes": 46882100,
+          "sha256": "51f01ae613ac47dde254764b539efc41f6970a9f1d4a2f561148d416e1af8a69",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-28-fossil-cervical-compact.pdf",
           "bytes": 46879144,
           "sha256": "a9b767f1c5d180777a06fae51d2343b0043da38488c29d84488ec21e51d6b189",
           "matches": true
@@ -354,20 +360,20 @@
       "checked_files": [
         {
           "path": "cv.html",
-          "bytes": 1041737,
-          "sha256": "2df56100377ec80556b9776c2099b96a9591743cad4ad4bb38b17621a2f2374a",
+          "bytes": 1042166,
+          "sha256": "1893a7d26158367ab3c53c2aa871712934ac5464e3af803c03ee562d642d2a0a",
           "matches": true
         },
         {
           "path": "",
-          "bytes": 1041737,
-          "sha256": "2df56100377ec80556b9776c2099b96a9591743cad4ad4bb38b17621a2f2374a",
+          "bytes": 1042166,
+          "sha256": "1893a7d26158367ab3c53c2aa871712934ac5464e3af803c03ee562d642d2a0a",
           "matches": true
         },
         {
           "path": "publications/catalog.json",
-          "bytes": 17732,
-          "sha256": "de96d1f6f841331d52db2e70879eea7860cbe0b6331ad1f6da65b2a364a65403",
+          "bytes": 19450,
+          "sha256": "0ff1a20e7f131ea001c65a60c73e51720309919a8b69e1a738e32076b290a5b8",
           "matches": true
         },
         {
@@ -540,6 +546,12 @@
         },
         {
           "path": "publications/megalodon-current-preprint.pdf",
+          "bytes": 46882100,
+          "sha256": "51f01ae613ac47dde254764b539efc41f6970a9f1d4a2f561148d416e1af8a69",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-28-fossil-cervical-compact.pdf",
           "bytes": 46879144,
           "sha256": "a9b767f1c5d180777a06fae51d2343b0043da38488c29d84488ec21e51d6b189",
           "matches": true
