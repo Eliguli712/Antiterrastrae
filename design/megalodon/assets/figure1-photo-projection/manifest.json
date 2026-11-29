@@ -1,0 +1,24 @@
+{
+  "file": "atlas-r24.bin.gz",
+  "size": [
+    576,
+    832
+  ],
+  "bounds": [
+    -36.0,
+    -52.0,
+    72.0,
+    104.0
+  ],
+  "source": "specimen-photo-b-matte.png",
+  "source_label": "Figure 1(b), published specimen photograph",
+  "source_sha256": "fa10bb815f9720449cd2c0bc69072200d33bb7c99f9e0e1b1977b4ec8cd426df",
+  "atlas_sha256": "630c3f405d60d97907f9ac7db634da54baa8567141b73aa080e16c5fbbae677e",
+  "registration": "Thin-plate spline fit on silhouette and photographic colour-break landmarks. Nearest ungraded source RGB. Background masked. Blue marks restored from the original photograph using the published matte transform.",
+  "scope": "Photographed face only. Unobserved surface coverage is shown in neutral grey. The atlas uses the full native mesh, with no geometry edits.",
+  "format": "C-order RGBA8 followed by little-endian float32 front depths in mm. Rows increase in canonical Z and columns increase in canonical X.",
+  "cover_fraction_of_front_atlas": 0.986200290362654,
+  "anchor_rms_photo_pixels": 0.2255406506929693,
+  "minimum_sampled_jacobian_determinant": 0.463317746666326,
+  "source_annotation_pixels_restored": 802
+}

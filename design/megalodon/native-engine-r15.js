@@ -41,11 +41,13 @@ void main(){vec3 d;float rough=0.;if(uGrid==1){
   float excess=max(vC.y-wall,0.);
   vC.y-=.96*width*band*excess*excess/(excess+.025);
  }
- vColour=uTubeOverlay>0?toLinear(color):(uAppearance==0?toLinear(uPalette100==1?color100:color):vec3(0.));vPhoto=uAppearance==9?toLinear(photoColour):vec3(0.);vRough=.22+.05*rough;vec4 p=modelViewMatrix*vec4(vC*uSize+uOffset,1.);vView=p.xyz;gl_Position=projectionMatrix*p;gl_PointSize=uPointSize;}`;
+ vColour=uTubeOverlay>0?toLinear(color):(uAppearance==0?toLinear(uPalette100==1?color100:color):vec3(0.));vPhoto=uAppearance==11?toLinear(photoColour):vec3(0.);vRough=.22+.05*rough;vec4 p=modelViewMatrix*vec4(vC*uSize+uOffset,1.);vView=p.xyz;gl_Position=projectionMatrix*p;gl_PointSize=uPointSize;}`;
 const FRAG=`precision highp float;precision highp int;precision highp sampler3D;
 in vec3 vC,vSource,vColour,vPhoto,vView;in float vRough;
-uniform sampler3D uVolume;uniform sampler2D uMask,uNeckGuide,uCTSliceBias,uPhotoTone;
-uniform int uPhotoToneReady;
+uniform sampler3D uVolume;uniform sampler2D uMask,uNeckGuide,uCTSliceBias,uFigurePhoto,uFigureDepth;
+uniform int uFigurePhotoReady;
+uniform vec4 uFigurePhotoBounds;
+uniform vec3 uT;
 uniform mat4 viewMatrix;uniform mat3 uR;
 uniform vec3 uVolumeOrigin,uVolumeExtent,uTexel,uAxis,uMaskOrigin,uMaskExtent,uMaskU,uMaskV,uPCACenter;
 uniform float uClip,uSide,uRoot,uTransition,uCurvature,uMaskSpacing,uContourCoverage,uTubeSlab;uniform int uClipEnabled,uNativeClip,uPart,uAppearance,uVolumeReady,uPlane,uMaskBefore,uPoints,uContour,uTubeOverlay;
@@ -77,8 +79,8 @@ void main(){
  if(uPoints==1&&length(gl_PointCoord-vec2(.5))>.5)discard;
  float coordinate=uNativeClip==1?vSource.z:uNativeClip==2?dot(vSource-uPCACenter,uAxis):dot(vC,uAxis);
  if(uTubeOverlay==0&&uPlane==0&&uClipEnabled==1&&(coordinate-uClip)*uSide>0.)discard;
- float upperDistance=1e4,lowerDistance=1e4,previousDistance=1e4,photoFront=0.;
- if(uPlane==0&&uTubeOverlay==0&&(uPart!=0||uAppearance==9||uAppearance==10)){
+ float upperDistance=1e4,lowerDistance=1e4;
+ if(uPlane==0&&uTubeOverlay==0&&(uPart!=0||uAppearance==10)){
   int last=textureSize(uNeckGuide,0).x-1;
   float node=float(last)*(.5+.5*clamp(vC.x/34.5,-1.,1.));
   int left=min(int(floor(node)),last-1);
@@ -92,8 +94,7 @@ void main(){
   float width=max(.55,mix(profile.z,profile.w,front)*uTransition/10.);
   upperDistance=vC.z-upper;
   lowerDistance=upperDistance+width;
-  previousDistance=vC.z-mix(channel.z,channel.w,front);
-  photoFront=front;
+
  }
  float ink=0.;
  if(uPart!=0&&uPlane==0&&uTubeOverlay==0){
@@ -119,21 +120,18 @@ void main(){
   if(uMaskBefore==1&&mask<.5)discard;
  }
  if(uAppearance==9&&uPlane==0){
-  // Shift the low-frequency photograph tone transition to the fitted guide.
-  // Preserve the photograph's texture and use separate stress modes.
-  vec3 photo=toSRGB(vPhoto);
-  if(uPhotoToneReady==1&&photoFront>0.){
-   float shift=upperDistance-previousDistance;
-   float support=max(4.,1.65*abs(shift)+1.);
-   float alignedZ=vC.z+shift*(1.-smoothstep(0.,support,abs(upperDistance)));
-   vec2 originalUV=(vec2(vC.x,vC.z)+vec2(36.,35.))/vec2(72.,70.);
-   vec2 shiftedUV=(vec2(vC.x,alignedZ)+vec2(36.,35.))/vec2(72.,70.);
-   vec3 tone=texture(uPhotoTone,shiftedUV).rgb-texture(uPhotoTone,originalUV).rgb;
-   photo=clamp(photo+tone*photoFront,0.,1.);
+  vec2 uv=(vC.xz-uFigurePhotoBounds.xy)/uFigurePhotoBounds.zw;
+  vec3 photo=vec3(.57,.60,.61);
+  if(uFigurePhotoReady==1&&all(greaterThanEqual(uv,vec2(0.)))&&all(lessThan(uv,vec2(1.)))){
+   vec4 specimen=texture(uFigurePhoto,uv);
+   float surfaceDepth=texture(uFigureDepth,uv).r;
+   float sourceDepth=(uR*vSource+uT).y;
+   if(specimen.a>.98&&sourceDepth>=surfaceDepth-.36)photo=specimen.rgb;
   }
-  result=vec4(mix(photo,vec3(.048,.046,.048),max(ink*.94,.68*(1.-smoothstep(.035,.145,abs(upperDistance))))),1.);
+  result=vec4(mix(photo,vec3(.048),ink*.94),1.);
   return;
  }
+ if(uAppearance==11&&uPlane==0){result=vec4(mix(toSRGB(vPhoto),vec3(.048),ink*.94),1.);return;}
  if(uAppearance==0&&uPlane==0){result=vec4(mix(toSRGB(vColour),vec3(.048),ink*.93),1.);return;}
  if(uPlane==1&&(uAppearance==0||uAppearance==1||uAppearance==6||uAppearance==8||uAppearance==9)){vec3 c=vec3(mask);if(uAppearance==6){vec3 dd=vSource-uMaskOrigin;vec2 cell=vec2(dot(dd,uMaskU),dot(dd,uMaskV))/uMaskSpacing,edge=min(fract(cell),1.-fract(cell));vec2 pixel=max(fwidth(cell),vec2(.0001));float zoomed=1.-smoothstep(.5,1.2,max(pixel.x,pixel.y));float grid=1.-smoothstep(.02,.075,min(edge.x,edge.y));c=mix(c,vec3(.23,.46,.52),grid*zoomed*.65);}result=vec4(c,1.);return;}
  vec3 uvw=(vSource-uVolumeOrigin)/uVolumeExtent;bool inVolume=all(greaterThanEqual(uvw,vec3(0.)))&&all(lessThanEqual(uvw,vec3(1.)));
@@ -193,17 +191,16 @@ export class NativeEngine{
   const bias=Array.isArray(v.scanSliceBias)&&v.scanSliceBias.length===v.shape_xyz[2]?v.scanSliceBias:[0];
   const sliceBias=new THREE.DataTexture(new Float32Array(bias),1,bias.length,THREE.RedFormat,THREE.FloatType);
   sliceBias.needsUpdate=true;
-  const photoPixels=new Uint8Array((config.photoTone?288*280:1)*4).fill(255);
-  if(config.photoTone){
-   for(let i=0;i<288*280;i++){
-    for(let channel=0;channel<3;channel++)photoPixels[i*4+channel]=config.photoTone[i*3+channel];
-   }
-  }
-  const photoTone=new THREE.DataTexture(photoPixels,
-   config.photoTone?288:1,config.photoTone?280:1,THREE.RGBAFormat);
-  photoTone.minFilter=photoTone.magFilter=THREE.LinearFilter;
-  photoTone.needsUpdate=true;
-  this.uniforms={uPhotoTone:{value:photoTone},uPhotoToneReady:{value:config.photoTone?1:0},uCTSliceBias:{value:sliceBias},uRefineSurface:{value:1},uNeckGuide:{value:neckTexture},uPointSize:{value:2},uPoints:{value:0},uContour:{value:0},uTubeOverlay:{value:0},uTubeSlab:{value:0},uPalette100:{value:0},uContourCoverage:{value:1},uR:{value:r},uInvR:{value:inverse},uT:{value:new THREE.Vector3(...config.geometry.display_affine_T)},uOffset:{value:new THREE.Vector3()},uMotionOrigin:{value:new THREE.Vector3()},uMotionHalfExtent:{value:new THREE.Vector3()},uSize:{value:.5},uGrid:{value:0},uPackOrigin:{value:new THREE.Vector3()},uPackShift:{value:new THREE.Vector3()},uVolume:{value:stub},uMask:{value:mask},uVolumeOrigin:{value:new THREE.Vector3(...v.source_edge_origin_xyz_mm)},uVolumeExtent:{value:new THREE.Vector3(...v.shape_xyz.map(n=>n*v.display_spacing_mm))},uTexel:{value:new THREE.Vector3(...v.shape_xyz.map(n=>1/n))},uVolumeReady:{value:0},uAxis:{value:new THREE.Vector3(0,1,0)},uClip:{value:0},uSide:{value:1},uRoot:{value:1.3},uTransition:{value:10},uCurvature:{value:8},uMaskSpacing:{value:.018},uMaskU:{value:new THREE.Vector3(1,0,0)},uMaskV:{value:new THREE.Vector3(0,1,0)},uPCACenter:{value:new THREE.Vector3(...config.pca.center_scanner_mm)},uClipEnabled:{value:0},uNativeClip:{value:0},uPart:{value:0},uAppearance:{value:0},uPlane:{value:0},uMaskBefore:{value:1},uMaskOrigin:{value:new THREE.Vector3(...config.mask.scanner_origin_xyz_mm.map(x=>x-.009))},uMaskExtent:{value:new THREE.Vector3(config.mask.native_shape_zyx[2]*.018,config.mask.native_shape_zyx[1]*.018,.018)}};
+  const photograph=config.figurePhoto;
+  const dims=photograph?.size||[1,1];
+  const rgba=new THREE.DataTexture(photograph?.rgba||new Uint8Array(4),...dims,THREE.RGBAFormat);
+  rgba.minFilter=rgba.magFilter=THREE.NearestFilter;
+  rgba.needsUpdate=true;
+  const depthMap=new THREE.DataTexture(photograph?.depth||new Float32Array([1e3]),...dims,THREE.RedFormat,THREE.FloatType);
+  depthMap.minFilter=depthMap.magFilter=THREE.NearestFilter;
+  depthMap.needsUpdate=true;
+  this.uniforms={uFigurePhoto:{value:rgba},uFigureDepth:{value:depthMap},uFigurePhotoReady:{value:photograph?1:0},
+   uFigurePhotoBounds:{value:new THREE.Vector4(...(photograph?.bounds||[0,0,1,1]))},uCTSliceBias:{value:sliceBias},uRefineSurface:{value:1},uNeckGuide:{value:neckTexture},uPointSize:{value:2},uPoints:{value:0},uContour:{value:0},uTubeOverlay:{value:0},uTubeSlab:{value:0},uPalette100:{value:0},uContourCoverage:{value:1},uR:{value:r},uInvR:{value:inverse},uT:{value:new THREE.Vector3(...config.geometry.display_affine_T)},uOffset:{value:new THREE.Vector3()},uMotionOrigin:{value:new THREE.Vector3()},uMotionHalfExtent:{value:new THREE.Vector3()},uSize:{value:.5},uGrid:{value:0},uPackOrigin:{value:new THREE.Vector3()},uPackShift:{value:new THREE.Vector3()},uVolume:{value:stub},uMask:{value:mask},uVolumeOrigin:{value:new THREE.Vector3(...v.source_edge_origin_xyz_mm)},uVolumeExtent:{value:new THREE.Vector3(...v.shape_xyz.map(n=>n*v.display_spacing_mm))},uTexel:{value:new THREE.Vector3(...v.shape_xyz.map(n=>1/n))},uVolumeReady:{value:0},uAxis:{value:new THREE.Vector3(0,1,0)},uClip:{value:0},uSide:{value:1},uRoot:{value:1.3},uTransition:{value:10},uCurvature:{value:8},uMaskSpacing:{value:.018},uMaskU:{value:new THREE.Vector3(1,0,0)},uMaskV:{value:new THREE.Vector3(0,1,0)},uPCACenter:{value:new THREE.Vector3(...config.pca.center_scanner_mm)},uClipEnabled:{value:0},uNativeClip:{value:0},uPart:{value:0},uAppearance:{value:0},uPlane:{value:0},uMaskBefore:{value:1},uMaskOrigin:{value:new THREE.Vector3(...config.mask.scanner_origin_xyz_mm.map(x=>x-.009))},uMaskExtent:{value:new THREE.Vector3(config.mask.native_shape_zyx[2]*.018,config.mask.native_shape_zyx[1]*.018,.018)}};
   this.material=new THREE.RawShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:this.uniforms,glslVersion:THREE.GLSL3,side:THREE.DoubleSide,toneMapped:false});
   this.configureMotionPlanes();
   try{
@@ -551,7 +548,7 @@ export class NativeEngine{
  ensureNatural(){if(this.photoReady)return Promise.resolve();if(!this.ready)return Promise.reject(Error('Complete native geometry is still preparing'));if(!this.photoPromise){this.photoVertices=0;this.photoPromise=new Promise((resolve,reject)=>{this.resolvePhoto=resolve;this.rejectPhoto=reject;this.worker.postMessage({type:'natural'});});}return this.photoPromise;}
  requestMask(z,view){view.maskTicket=(view.maskTicket||0)+1;this.worker.postMessage({type:'mask',axis:'native',z,target:view.element.id,peak_rule:view.peakRule,request_id:view.maskTicket});}
  requestSection(axis,offset_mm,sampling_mm,view,frame){view.maskTicket=(view.maskTicket||0)+1;this.worker.postMessage({type:'section',axis,offset_mm,sampling_mm,frame,target:view.element.id,peak_rule:view.peakRule,request_id:view.maskTicket});}
- configure(v,part=0,offset=0){const u=this.uniforms;u.uTubeOverlay.value=0;u.uTubeSlab.value=0;u.uContour.value=!v.contours?0:v.peakRule==='conservative6MAD'?2:1;u.uPoints.value=v.mesh==='vertices'&&this.ready?1:0;u.uAppearance.value=v.mode===9&&!this.photoReady?(v.pendingPhotoMode??2):v.mode;u.uPart.value=part;u.uRoot.value=this.rootLevel;u.uTransition.value=this.transition;u.uCurvature.value=this.curvature;const m=v.maskRecord;u.uMask.value=v.maskTexture||this.stubMask;if(m){u.uMaskOrigin.value.set(...m.plane_origin_mm);u.uMaskU.value.set(...m.u);u.uMaskV.value.set(...m.v);u.uMaskExtent.value.set(m.width*m.sampling_mm,m.height*m.sampling_mm,m.sampling_mm);u.uMaskSpacing.value=m.sampling_mm;}u.uOffset.value.set(0,0,offset);u.uPlane.value=0;u.uGrid.value=this.ready?1:0;u.uSize.value=this.size/100;u.uMaskBefore.value=v.maskBefore?1:0;u.uClipEnabled.value=v.cut==='none'?0:1;const pca=v.cut==='oblique'?v.userFrame:v.cut.startsWith('pca')?this.config.pca.axes[Number(v.cut.slice(3))-1]:null;u.uNativeClip.value=pca?2:v.cut==='native'?1:0;if(pca)u.uAxis.value.set(...pca.normal);else u.uAxis.value.set(v.cut==='x'?1:0,v.cut==='y'?1:0,v.cut==='z'?1:0);u.uClip.value=pca?v.cutValue:v.cut==='native'?this.config.mask.scanner_origin_xyz_mm[2]+v.cutValue*.018:v.cutValue/(this.size/100);u.uSide.value=v.flip;this.material.uniformsNeedUpdate=true;}
+ configure(v,part=0,offset=0){const u=this.uniforms;u.uTubeOverlay.value=0;u.uTubeSlab.value=0;u.uContour.value=!v.contours?0:v.peakRule==='conservative6MAD'?2:1;u.uPoints.value=v.mesh==='vertices'&&this.ready?1:0;u.uAppearance.value=v.mode===11&&!this.photoReady?(v.pendingPhotoMode??2):v.mode;u.uPart.value=part;u.uRoot.value=this.rootLevel;u.uTransition.value=this.transition;u.uCurvature.value=this.curvature;const m=v.maskRecord;u.uMask.value=v.maskTexture||this.stubMask;if(m){u.uMaskOrigin.value.set(...m.plane_origin_mm);u.uMaskU.value.set(...m.u);u.uMaskV.value.set(...m.v);u.uMaskExtent.value.set(m.width*m.sampling_mm,m.height*m.sampling_mm,m.sampling_mm);u.uMaskSpacing.value=m.sampling_mm;}u.uOffset.value.set(0,0,offset);u.uPlane.value=0;u.uGrid.value=this.ready?1:0;u.uSize.value=this.size/100;u.uMaskBefore.value=v.maskBefore?1:0;u.uClipEnabled.value=v.cut==='none'?0:1;const pca=v.cut==='oblique'?v.userFrame:v.cut.startsWith('pca')?this.config.pca.axes[Number(v.cut.slice(3))-1]:null;u.uNativeClip.value=pca?2:v.cut==='native'?1:0;if(pca)u.uAxis.value.set(...pca.normal);else u.uAxis.value.set(v.cut==='x'?1:0,v.cut==='y'?1:0,v.cut==='z'?1:0);u.uClip.value=pca?v.cutValue:v.cut==='native'?this.config.mask.scanner_origin_xyz_mm[2]+v.cutValue*.018:v.cutValue/(this.size/100);u.uSide.value=v.flip;this.material.uniformsNeedUpdate=true;}
  upload(group){
   const visible=this.bundles.map(g=>g.visible);this.bundles.forEach(g=>g.visible=false);const priorPreview=this.preview?.visible;if(this.preview)this.preview.visible=false;group.visible=true;
   const v=this.views[0];this.configure({...v,mode:0,cut:'none'});this.uniforms.uGrid.value=1;this.uniforms.uPart.value=0;this.uniforms.uOffset.value.set(0,0,0);this.renderer.setScissorTest(true);this.renderer.setViewport(0,0,1,1);this.renderer.setScissor(0,0,1,1);this.renderer.setClearColor(0,0);this.renderer.clear(true,true,true);this.renderer.render(this.scene,v.camera);
