@@ -1,8 +1,8 @@
 {
-  "source_commit": "5bc052c20d8c785d3dcc81e47e3797acafaf3118",
-  "verified_at": "2026-11-29T02:02:00.902734+00:00",
+  "source_commit": "c3ae0cd891f81ad1b4d9742210ee8a76ef0a1748",
+  "verified_at": "2026-11-29T02:18:57.713542+00:00",
   "execution": "GitHub Actions",
-  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/46213524365",
+  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/46214913687",
   "sites": {
     "github_pages": {
       "url": "https://eliguli712.github.io/Antiterrastrae/",
@@ -10,14 +10,14 @@
       "checked_files": [
         {
           "path": "cv.html",
-          "bytes": 1041455,
-          "sha256": "f5b6a924b2102ec28131be600ec4f0a15f45e3cb74f8ece785287e80741af834",
+          "bytes": 1041737,
+          "sha256": "2df56100377ec80556b9776c2099b96a9591743cad4ad4bb38b17621a2f2374a",
           "matches": true
         },
         {
           "path": "publications/catalog.json",
-          "bytes": 17724,
-          "sha256": "3e68caddc165a6649f08949515499802ba06e8a2a19919eb676018dfdb3fab0a",
+          "bytes": 17732,
+          "sha256": "de96d1f6f841331d52db2e70879eea7860cbe0b6331ad1f6da65b2a364a65403",
           "matches": true
         },
         {
@@ -190,8 +190,8 @@
         },
         {
           "path": "publications/megalodon-current-preprint.pdf",
-          "bytes": 54556419,
-          "sha256": "ef113a656832f70446399540dff62727f81314638a97ed27714a003865fef25f",
+          "bytes": 46879144,
+          "sha256": "a9b767f1c5d180777a06fae51d2343b0043da38488c29d84488ec21e51d6b189",
           "matches": true
         },
         {
@@ -351,7 +351,7 @@
     "vercel": {
       "url": "https://eliguli.vercel.app/",
       "http": "failed",
-      "error": "Published file differs: cv.html; expected SHA-256 f5b6a924b2102ec28131be600ec4f0a15f45e3cb74f8ece785287e80741af834, observed 8322aae4ad9fe1371a4848bfeb4f4901ff78598ef473c26d3d281d114c7a3b64",
+      "error": "Published file differs: cv.html; expected SHA-256 2df56100377ec80556b9776c2099b96a9591743cad4ad4bb38b17621a2f2374a, observed 8322aae4ad9fe1371a4848bfeb4f4901ff78598ef473c26d3d281d114c7a3b64",
       "attempts": 4
     }
   },
