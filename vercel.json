@@ -11,6 +11,11 @@
       "source": "/fea_research/high_res_meg_teeth",
       "destination": "/fea_research/high_res_meg_teeth/archive",
       "permanent": true
+    },
+    {
+      "source": "/design/megalodon",
+      "destination": "/design/megalodon/gallery",
+      "permanent": false
     }
   ]
 }

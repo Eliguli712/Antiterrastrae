@@ -17,6 +17,9 @@ for (const name of required.slice(2)) cpSync(join(root, name), join(out, name), 
 // A named entry keeps relative archive assets in their directory after clean-URL redirects.
 const researchDirectory = 'fea_research/high_res_meg_teeth';
 writeFileSync(join(out, researchDirectory, 'archive.html'), readFileSync(join(root, researchDirectory, 'index.html')));
+// A file-style URL keeps the gallery's relative media and module scope on Vercel.
+const galleryDirectory = 'design/megalodon';
+writeFileSync(join(out, galleryDirectory, 'gallery.html'), readFileSync(join(root, galleryDirectory, 'index.html')));
 writeFileSync(join(out, 'index.html'), cv);
 writeFileSync(join(out, 'cv.html'), cv);
 writeFileSync(join(out, 'antiterrastrae.html'), demo);
