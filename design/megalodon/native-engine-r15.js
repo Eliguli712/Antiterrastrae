@@ -7,6 +7,7 @@ import{loadMicrotubes}from'./native-microtubes.js?v=5';
 export const NATIVE_FACES=74293846;
 const CENTRE=136.73910524340096;
 const GRAPHICS_CHECKPOINT='megalodon-native-graphics-r18';
+const sectionAppearance = (view) => [2,3,4,5,6,7].includes(view.mode) ? view.mode : 8;
 function graphicsCheckpoint(value){
  try{
   if(value===undefined)return sessionStorage.getItem(GRAPHICS_CHECKPOINT);
@@ -56,25 +57,50 @@ out vec4 result;
 vec3 toLinear(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}
 vec3 toSRGB(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}
 float channel(vec4 s){if(uAppearance==3)return s.g;if(uAppearance==4||uAppearance==5||uAppearance==7)return s.b;return s.r;}
-// This channel is the original mask’s material fraction per 8×8×8 block.
-float pooledMask(vec3 p){
- vec3 uvw=(p-uVolumeOrigin)/uVolumeExtent;
- if(any(lessThan(uvw,vec3(0.)))||any(greaterThan(uvw,vec3(1.))))return 0.;
- return texture(uVolume,uvw).a;
+bool inCT(vec3 uvw){
+ return all(greaterThanEqual(uvw,vec3(0.)))&&all(lessThan(uvw,vec3(1.)));
 }
-const float pooledIso=.79;
+float ctValue(vec4 density,vec3 uvw,bool valid){
+ float value=density.r+clamp(channel(density)-density.r,-12./255.,12./255.);
+ if(!valid)return value;
+ int rows=textureSize(uCTSliceBias,0).y;
+ float z=clamp(uvw.z*float(rows)-.5,0.,float(rows-1));
+ int low=int(floor(z));
+ float bias=mix(texelFetch(uCTSliceBias,ivec2(0,low),0).r,texelFetch(uCTSliceBias,ivec2(0,min(low+1,rows-1)),0).r,fract(z));
+ return clamp(value-bias/255.,0.,1.);
+}
+vec3 ctTone(float value,vec4 density){
+ if(uAppearance==2||uAppearance==7)return vec3(value);
+ if(uAppearance==4)return vec3(.20,.57,.70);
+ if(uAppearance==5){
+  float delta=clamp((density.b-density.r)*255./12.,-1.,1.);
+  return mix(vec3(.97),delta<0.?vec3(.14,.37,.83):vec3(.88,.22,.12),abs(delta));
+ }
+ float t=clamp((value-.25)/.75,0.,1.);
+ return mix(vec3(.055,.12,.27),vec3(.25,.78,.88),t);
+}
+bool intensityMode(){
+ return uAppearance==2||uAppearance==3||uAppearance==4||uAppearance==5||uAppearance==7;
+}
 vec4 pooledSlice(vec3 p){
- float f=pooledMask(p);
- if(uMaskBefore==1&&f<.16)discard;
- // Smooth in-flight mask only. The exact native contour replaces it at rest.
- return vec4(vec3(smoothstep(.18,pooledIso,f)*.85),1.);
+ vec3 uvw=(p-uVolumeOrigin)/uVolumeExtent;
+ bool valid=inCT(uvw);
+ vec4 density=valid?texture(uVolume,uvw):vec4(0.);
+ // The alpha channel is material fraction, pooled over an 8 × 8 × 8 native voxel block.
+ float fill=smoothstep(.18,.79,density.a);
+ if(uMaskBefore==1&&density.a<.16)discard;
+ vec3 colour=intensityMode()?ctTone(ctValue(density,uvw,valid),density):vec3(.85);
+ return vec4(colour*fill,1.);
 }
 vec2 maskUV(vec3 vector){
  return vec2(dot(vector,uMaskU),dot(vector,uMaskV))/uMaskExtent.xy;
 }
-vec2 exactMarker(vec2 uv){
- if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))return vec2(0.);
- return texture(uMask,uv).gb;
+vec3 boundaryTint(vec3 colour,float weight,float line){
+ if(uContour==0)return colour;
+ float t=mix(.22,.46,line)*weight;
+ // A small luminance/chroma shift preserves the current appearance.
+ vec3 edge=colour*.72+.28*vec3(colour.r*.70,colour.g*.87,colour.b);
+ return mix(colour,edge,t)*mix(1.,.76,line*weight);
 }
 void main(){
  if(uPoints==1&&length(gl_PointCoord-vec2(.5))>.5)discard;
@@ -112,12 +138,12 @@ void main(){
   return;
  }
  if(uPlane==2){result=pooledSlice(vSource);return;}
- float mask=1.;
+ float mask=1.,boundaryWeight=0.,boundaryLine=0.;
  if(uPlane==1){
   vec2 uv=maskUV(vSource-uMaskOrigin);
-  if(uContour>0&&exactMarker(uv).x>.5){result=vec4(.30,.32,.33,1.);return;}
   if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))discard;
-  mask=texture(uMask,uv).r;
+  vec4 sectionSample=texture(uMask,uv);
+  mask=sectionSample.r;boundaryWeight=sectionSample.a;boundaryLine=sectionSample.g;
   if(uMaskBefore==1&&mask<.5)discard;
  }
  if(uAppearance==9&&uPlane==0){
@@ -155,19 +181,10 @@ void main(){
  }
  if(uAppearance==11&&uPlane==0){result=vec4(mix(toSRGB(vPhoto),vec3(.048),ink*.94),1.);return;}
  if(uAppearance==0&&uPlane==0){result=vec4(mix(toSRGB(vColour),vec3(.048),ink*.93),1.);return;}
- if(uPlane==1&&(uAppearance==0||uAppearance==1||uAppearance==6||uAppearance==8||uAppearance==9)){vec3 c=vec3(mask);if(uAppearance==6){vec3 dd=vSource-uMaskOrigin;vec2 cell=vec2(dot(dd,uMaskU),dot(dd,uMaskV))/uMaskSpacing,edge=min(fract(cell),1.-fract(cell));vec2 pixel=max(fwidth(cell),vec2(.0001));float zoomed=1.-smoothstep(.5,1.2,max(pixel.x,pixel.y));float grid=1.-smoothstep(.02,.075,min(edge.x,edge.y));c=mix(c,vec3(.23,.46,.52),grid*zoomed*.65);}result=vec4(c,1.);return;}
- vec3 uvw=(vSource-uVolumeOrigin)/uVolumeExtent;bool inVolume=all(greaterThanEqual(uvw,vec3(0.)))&&all(lessThanEqual(uvw,vec3(1.)));
- vec4 density=uVolumeReady==1&&inVolume&&(uAppearance==2||uAppearance==3||uAppearance==4||uAppearance==5||uAppearance==7)?texture(uVolume,uvw):vec4(.72,.72,.72,1.);
- float value=channel(density);value=density.r+clamp(value-density.r,-12./255.,12./255.);
- // Scanner-Z common-mode steps were estimated from the original masked
- // intensity. All derived intensity channels share the display correction.
- if(uVolumeReady==1&&inVolume&&uAppearance>=2&&uAppearance<=7){
-  int rows=textureSize(uCTSliceBias,0).y;
-  float z=clamp(uvw.z*float(rows)-.5,0.,float(rows-1));
-  int low=int(floor(z));
-  float bias=mix(texelFetch(uCTSliceBias,ivec2(0,low),0).r,texelFetch(uCTSliceBias,ivec2(0,min(low+1,rows-1)),0).r,fract(z));
-  value=clamp(value-bias/255.,0.,1.);
- }
+ if(uPlane==1&&(uAppearance==0||uAppearance==1||uAppearance==6||uAppearance==8||uAppearance==9)){vec3 c=vec3(mask);if(uAppearance==6){vec3 dd=vSource-uMaskOrigin;vec2 cell=vec2(dot(dd,uMaskU),dot(dd,uMaskV))/uMaskSpacing,edge=min(fract(cell),1.-fract(cell));vec2 pixel=max(fwidth(cell),vec2(.0001));float zoomed=1.-smoothstep(.5,1.2,max(pixel.x,pixel.y));float grid=1.-smoothstep(.02,.075,min(edge.x,edge.y));c=mix(c,vec3(.23,.46,.52),grid*zoomed*.65);}result=vec4(boundaryTint(c,boundaryWeight,boundaryLine),1.);return;}
+ vec3 uvw=(vSource-uVolumeOrigin)/uVolumeExtent;bool inVolume=inCT(uvw);
+ vec4 density=uVolumeReady==1&&inVolume&&intensityMode()?texture(uVolume,uvw):vec4(.72,.72,.72,1.);
+ float value=ctValue(density,uvw,uVolumeReady==1&&inVolume);
  vec3 n=uPoints==1?vec3(0.,0.,1.):normalize(cross(dFdx(vView),dFdy(vView)));if(!gl_FrontFacing)n=-n;
  if(uVolumeReady==1&&inVolume&&(uAppearance==3)){
   vec3 grad=vec3(channel(texture(uVolume,uvw+vec3(uTexel.x,0.,0.)))-channel(texture(uVolume,uvw-vec3(uTexel.x,0.,0.))),channel(texture(uVolume,uvw+vec3(0.,uTexel.y,0.)))-channel(texture(uVolume,uvw-vec3(0.,uTexel.y,0.))),channel(texture(uVolume,uvw+vec3(0.,0.,uTexel.z)))-channel(texture(uVolume,uvw-vec3(0.,0.,uTexel.z))));
@@ -183,7 +200,8 @@ void main(){
  else if(uAppearance==4)c=toLinear(vec3(.20,.57,.70))*(.95+.05*light)*(.985+.03*value);
  else if(uAppearance==5){float delta=clamp((density.b-density.r)*255./12.,-1.,1.);c=toLinear(mix(vec3(.97),delta<0.?vec3(.14,.37,.83):vec3(.88,.22,.12),abs(delta)));}
  else{float t=clamp((value-.25)/.75,0.,1.);c=toLinear(mix(vec3(.055,.12,.27),vec3(.25,.78,.88),t))*light;if(uPlane==0)c+=vec3(.04)*pow(max(0.,dot(n,normalize(vec3(.3,.45,1.)))),mix(90.,15.,vRough));}
- result=vec4(mix(toSRGB(clamp(c,0.,1.)),vec3(.048),ink*.92),1.);
+ vec3 colour=uPlane==1&&intensityMode()?ctTone(value,density):mix(toSRGB(clamp(c,0.,1.)),vec3(.048),ink*.92);
+ result=vec4(uPlane==1?boundaryTint(colour,boundaryWeight,boundaryLine):colour,1.);
 }`;
 function released(array,size,normal=false){const a=new THREE.BufferAttribute(array,size,normal);a.onUpload(()=>{a.array=null;});return a;}
 function readonlyGeometry(position,index,colour,positionSize=3){
@@ -227,7 +245,7 @@ export class NativeEngine{
   this.material=new THREE.RawShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:this.uniforms,glslVersion:THREE.GLSL3,side:THREE.DoubleSide,toneMapped:false});
   this.configureMotionPlanes();
   try{
-   this.worker=new Worker(new URL('./native-stream-r15.js?v=8',import.meta.url),{type:'module'});
+   this.worker=new Worker(new URL('./native-stream-r15.js?v=9',import.meta.url),{type:'module'});
    this.worker.onmessage=e=>{try{this.message(e.data);}catch(error){this.fail(error.message);}};
    this.worker.onerror=()=>this.fail('The native data worker stopped. Static renders and cavity videos remain available.');
   }catch{
@@ -483,7 +501,7 @@ export class NativeEngine{
  setVolume(buffer){const p=arrays(buffer),s=this.config.volume.shape_xyz,data=p.out.rgba,texture=new THREE.Data3DTexture(data,s[0],s[1],s[2]);texture.format=THREE.RGBAFormat;texture.type=THREE.UnsignedByteType;texture.minFilter=texture.magFilter=THREE.LinearFilter;texture.unpackAlignment=1;texture.needsUpdate=true;texture.onUpdate=()=>{texture.image.data=null;};this.uniforms.uVolume.value.dispose();this.uniforms.uVolume.value=texture;this.uniforms.uVolumeReady.value=1;this.dirty=true;}
  setMask(d){
   const view=this.views.find(v=>v.element.id===d.target);if(!view||!this.graphicsStarted||this.failed){this.hooks.mask?.(d);return;}if(d.request_id!==undefined&&d.request_id!==view.maskTicket)return;
-  view.maskTexture?.dispose();const rgba=new Uint8Array(d.data.length*4);for(let i=0;i<d.data.length;i++){const k=i*4,flags=d.overlay?.[i]||0;rgba[k]=d.data[i];rgba[k+1]=(flags&2)?255:0;rgba[k+2]=(flags&4)?255:0;rgba[k+3]=(flags&1)?255:0;}const texture=new THREE.DataTexture(rgba,d.width,d.height,THREE.RGBAFormat);texture.minFilter=texture.magFilter=THREE.NearestFilter;texture.unpackAlignment=1;texture.needsUpdate=true;texture.onUpdate=()=>{texture.image.data=null;};view.maskTexture=texture;view.maskRecord={...d,data:null,overlay:null};view.maskKey=view.sectionKey;
+  view.maskTexture?.dispose();const rgba=new Uint8Array(d.data.length*4);for(let i=0;i<d.data.length;i++){const k=i*4,flags=d.overlay?.[i]||0;rgba[k]=d.data[i];rgba[k+1]=(flags&2)?255:0;rgba[k+2]=(flags&4)?255:0;rgba[k+3]=d.blend?.[i]||0;}const texture=new THREE.DataTexture(rgba,d.width,d.height,THREE.RGBAFormat);texture.minFilter=texture.magFilter=THREE.NearestFilter;texture.unpackAlignment=1;texture.needsUpdate=true;texture.onUpdate=()=>{texture.image.data=null;};view.maskTexture=texture;view.maskRecord={...d,data:null,overlay:null,blend:null};view.maskKey=view.sectionKey;
   if(view.nativePlane){this.planeScene.remove(view.nativePlane);view.nativePlane.geometry.dispose();}
   const origin=d.plane_origin_mm,u=d.u,v=d.v,ww=d.width*d.sampling_mm,hh=d.height*d.sampling_mm,R=this.uniforms.uR.value,T=this.uniforms.uT.value;
   const points=[[0,0],[ww,0],[ww,hh],[0,hh]].flatMap(([x,y])=>new THREE.Vector3(...origin.map((p,i)=>p+u[i]*x+v[i]*y)).applyMatrix3(R).add(T).toArray()),geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(points,3));geometry.setAttribute('color',new THREE.Uint8BufferAttribute(new Uint8Array(12).fill(255),3,true));geometry.setAttribute('photoColour',geometry.getAttribute('color'));geometry.setAttribute('nativeRoughness',new THREE.Uint8BufferAttribute(new Uint8Array(4),1));geometry.setIndex([0,1,2,0,2,3]);view.nativePlane=new THREE.Mesh(geometry,this.material);view.nativePlane.frustumCulled=false;view.nativePlane.visible=false;this.planeScene.add(view.nativePlane);this.hooks.mask?.(d);this.dirty=true;
@@ -552,6 +570,7 @@ export class NativeEngine{
   u.uMotionHalfExtent.value.set(...frame.half);
   for(const [part,z] of passes){
    this.configure(view,part,z);
+   u.uAppearance.value=sectionAppearance(view);
    u.uMaskU.value.copy(frame.side);
    u.uMaskV.value.copy(frame.up);
    u.uPlane.value=2;
@@ -655,7 +674,8 @@ export class NativeEngine{
   if(!isolated&&(planeOnly||v.showPlane)&&v.nativePlane&&!v.cutMoving&&v.maskKey===v.sectionKey){
    v.nativePlane.visible=true;
    for(const [part,z] of passes){
-    this.configure(planeOnly?{...v,mode:8}:v,part,z);
+    this.configure(v,part,z);
+    this.uniforms.uAppearance.value=sectionAppearance(v);
     this.uniforms.uPlane.value=1;
     this.uniforms.uPoints.value=0;
     this.uniforms.uGrid.value=0;

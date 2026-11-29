@@ -1,0 +1,147 @@
+{
+  "schema_version": 2,
+  "claim_id": "MEG-NATIVE-CAVITY-FACE-DISTANCE",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/bin/sh",
+    "scan_native.sh"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.13.7"
+      },
+      {
+        "name": "C++ compiler",
+        "version": "Homebrew clang version 20.1.8"
+      },
+      {
+        "name": "zlib ABI",
+        "version": "1.2.12"
+      }
+    ],
+    "hardware": "macOS-14.4-arm64-arm-64bit-Mach-O"
+  },
+  "mathematics": {
+    "assertion_tested": "Partition all 746 × 1903 × 2886 CT voxels into material, face-connected exterior and sealed voids, and compute exact shortest Euclidean wall-to-exterior distances for each sealed cavity component.",
+    "coefficient_domain": "Integer coordinates in a doubled voxel grid, squared rectangle distances in exact integers, and native 18 micrometre pitch for SI conversion.",
+    "conventions": "Six-connected zeros, closed axis-aligned voxel boxes, all rectangular crop faces connected to the exterior. Separate closed voxels may geometrically touch at a corner or edge. Squared nearest distance is exact per axis-aligned voxel lattice.",
+    "inputs": [
+      "Single selected native binary 18 µm CT mask and run-length scanner code."
+    ],
+    "bounds": {
+      "shape_ZYX": [
+        2886,
+        1903,
+        746
+      ],
+      "minimum_cavity_voxels": 1,
+      "exterior_check_queries": 48
+    },
+    "non_claims": [
+      "Cannot identify original soft tissues or distinguish fossil diagenesis.",
+      "Open-connected voids cannot be isolated from exterior by this six-connectivity rule.",
+      "Geometry-only distances cannot establish dynamic crack propagation or failure stresses."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-29T10:24:20.870316+00:00",
+    "runtime_seconds": 19.387743,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 75.0,
+    "max_output_bytes": 500000,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": 65,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "scan_native.sh",
+    "scan_cavities.cpp",
+    "Megalodon_FullCT_SpecimenMask_18um.mha"
+  ],
+  "input_artifacts": [
+    {
+      "path": "scan_native.sh",
+      "sha256": "3783d1abaa16eeec00a858a4cb8ba12fddc2ce83dbff335a366dcd2329807b9b",
+      "sha256_after": "3783d1abaa16eeec00a858a4cb8ba12fddc2ce83dbff335a366dcd2329807b9b"
+    },
+    {
+      "path": "scan_cavities.cpp",
+      "sha256": "f21b2c490fca567e5823b55e09f4add8fa435bb30981ee4181715cdd3afd5d3a",
+      "sha256_after": "f21b2c490fca567e5823b55e09f4add8fa435bb30981ee4181715cdd3afd5d3a"
+    },
+    {
+      "path": "Megalodon_FullCT_SpecimenMask_18um.mha",
+      "sha256": "8a68259cc4c079eaef5ec604e60bea2de6bf8bf4ebb7d9499347651676e19bce",
+      "sha256_after": "8a68259cc4c079eaef5ec604e60bea2de6bf8bf4ebb7d9499347651676e19bce"
+    }
+  ],
+  "output_directory": "audited-run",
+  "declared_results": [
+    "audited-run/scan-result.json",
+    "audited-run/void-runs.bin",
+    "audited-run/void-depths.bin"
+  ],
+  "outputs": [
+    {
+      "path": "audited-run/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "audited-run/stderr.txt",
+      "sha256": "805074cfbcbd1a14cbd2dbd8b5dc6635ec30dcae36381a5884b48cbe271cba48",
+      "kind": "log"
+    },
+    {
+      "path": "audited-run/scan-result.json",
+      "sha256": "3320cb43a4c5eb8713e91dc090fd2e2ad3749cb86eb88a35992e5ad44261df5c",
+      "kind": "result"
+    },
+    {
+      "path": "audited-run/void-runs.bin",
+      "sha256": "964d0bc1e48c994e09f1e8ad0eb2e4c6725b9ad9c864529c94bd1538eb2e8441",
+      "kind": "result"
+    },
+    {
+      "path": "audited-run/void-depths.bin",
+      "sha256": "fcf2365418e2c4922372531f3f9b00eb59aa420716ff802bf904ab8069fc0556",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

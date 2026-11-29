@@ -1,0 +1,11 @@
+{
+  "document": "megalodon-current-preprint.pdf",
+  "bytes": 46882100,
+  "sha256": "51f01ae613ac47dde254764b539efc41f6970a9f1d4a2f561148d416e1af8a69",
+  "pages": 12,
+  "source": "DebunkMeg_complete_2026-11-19.tex",
+  "source_sha256": "d0cbf4d5f04a11b539fafb7f328965eec52812c6ddeee3ead360ff0ba07f6d8c",
+  "compile": "XeLaTeX, full-resolution artwork, two passes",
+  "raster_encoding": "Original image samples and dimensions retained. Optional reversible JPEG 2000, Flate, and native PDF compression.",
+  "previous_pca_jaw_source_sha256": "a853bdc38cdfdafe06e7a7c4b22f520fbd85ac600ed015706c8ff1c872b43267"
+}

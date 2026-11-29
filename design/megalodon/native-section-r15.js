@@ -1,3 +1,4 @@
+import{sectionBoundaryBlend}from'./native-boundary-blend.js?v=1';
 import{analyzeContours}from'./native-contours-r15.js?v=1';
 import{decodedBytes,arrays}from'./native-store-r15.js?v=2';
 const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
@@ -38,7 +39,10 @@ export class NativeSections{
    const z=Math.max(0,Math.min(Z-1,Math.round(d.z??1443))),part=this.config.mask.slabs.find(p=>p.first_z<=z&&z<p.first_z+p.planes),{header,out}=await this.slab(part);if(!current())return;
    const stride=header.packed_width,start=(z-header.first_z)*H*stride,values=new Uint8Array(W*H);let selected=0;
    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=(out.packedMask[start+y*stride+(x>>3)]>>(x&7)&1)*255;values[y*W+x]=v;if(v)selected++;}
-   const derived=await analyzeContours(values,W,H,.018,{current,peak_rule:d.peak_rule||'tail99'});if(!current()||!derived)return;this.emit({overlay:derived.overlay,contour_summary:derived.summary,type:'mask',request_id:d.request_id,target,axis:'native',z,width:W,height:H,data:values,selected_samples:selected,sampling_mm:.018,plane_origin_mm:[origin[0]-.009,origin[1]-.009,origin[2]+z*.018],u:[1,0,0],v:[0,1,0],normal:[0,0,1],offset_mm:origin[2]+z*.018});return;
+   const dimensions=[W,H];
+   const derived=await analyzeContours(values,W,H,.018,{current,peak_rule:d.peak_rule||'tail99'});if(!current()||!derived)return;
+   const blend=await sectionBoundaryBlend(values,derived.overlay,dimensions[0],dimensions[1],current);if(!blend||!current())return;
+   this.emit({blend,overlay:derived.overlay,contour_summary:derived.summary,type:'mask',request_id:d.request_id,target,axis:'native',z,width:W,height:H,data:values,selected_samples:selected,sampling_mm:.018,plane_origin_mm:[origin[0]-.009,origin[1]-.009,origin[2]+z*.018],u:[1,0,0],v:[0,1,0],normal:[0,0,1],offset_mm:origin[2]+z*.018});return;
   }
   const axis=d.axis==='oblique'?'oblique':Number(d.axis);
   const frame=axis==='oblique'?d.frame:this.config.pca.axes[axis-1];if(!frame)throw Error('Unknown principal section axis');const step=d.sampling_mm===.018?.018:.072,offset=Math.max(frame.offset_range_mm[0],Math.min(frame.offset_range_mm[1],Number(d.offset_mm)||0));
@@ -61,6 +65,9 @@ export class NativeSections{
    for(let j=starts[i];j<starts[i+1];j++){const pixel=grouped[j],a=addresses[pixel],z=Math.floor(a/planeSize),yx=a-z*planeSize,y=Math.floor(yx/W),x=yx-y*W,byte=(z-part.first_z)*H*stride+y*stride+(x>>3),value=(out.packedMask[byte]>>(x&7)&1)*255;values[pixel]=value;if(value)selected++;}
    await pause();if(!current())return;
   }
-  const derived=await analyzeContours(values,width,height,step,{current,peak_rule:d.peak_rule||'tail99'});if(!current()||!derived)return;this.emit({overlay:derived.overlay,contour_summary:derived.summary,type:'mask',request_id:d.request_id,target,axis,width,height,data:values,selected_samples:selected,sampling_mm:step,plane_origin_mm:edge,u,v,normal,offset_mm:offset,source_sampling_mm:.018});
+  const dimensions=[width,height];
+  const derived=await analyzeContours(values,width,height,step,{current,peak_rule:d.peak_rule||'tail99'});if(!current()||!derived)return;
+   const blend=await sectionBoundaryBlend(values,derived.overlay,dimensions[0],dimensions[1],current);if(!blend||!current())return;
+   this.emit({blend,overlay:derived.overlay,contour_summary:derived.summary,type:'mask',request_id:d.request_id,target,axis,width,height,data:values,selected_samples:selected,sampling_mm:step,plane_origin_mm:edge,u,v,normal,offset_mm:offset,source_sampling_mm:.018});
  }
 }

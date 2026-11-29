@@ -1,0 +1,170 @@
+{
+  "schema": "native-cavity-atlas-v1",
+  "sampling_mm": 0.018,
+  "mask_sha256": "8a68259cc4c079eaef5ec604e60bea2de6bf8bf4ebb7d9499347651676e19bce",
+  "shape_zyx": [
+    2886,
+    1903,
+    746
+  ],
+  "material_voxels": 967429317,
+  "exterior_voxels": 3125884989,
+  "closed_voxels": 3760962,
+  "closed_components": 930788,
+  "closed_runs": 2644740,
+  "exterior_wall_rectangles": 20249242,
+  "closed_wall_rectangles": 12982313,
+  "brute_force_rectangle_checks": 48,
+  "component_volume_mm3": 21.933930383999993,
+  "material_volume_mm3": 5642.047776743999,
+  "volume_fraction": 0.003872528464630565,
+  "void_voxels_in_singletons": 498495,
+  "minimum_depth_mm": 0.0,
+  "component_depth_mm_quantiles": {
+    "q25": 0.5235494246009634,
+    "q50": 1.157191427552071,
+    "q75": 1.8760413074923825,
+    "q95": 3.118782454740952,
+    "q99": 3.64743252165136,
+    "max": 4.26250489735789
+  },
+  "zero_wall_distance_components": 33486,
+  "whole_wall_voxel_faces": 14260668,
+  "morphology_components": {
+    "under_5_voxels": 804108,
+    "compact_or_mixed": 86878,
+    "elongated": 35427,
+    "sheet_like": 4375
+  },
+  "projection_clamp_voxel_count": 600,
+  "projection_depth_scale_mm": [
+    0.0,
+    4.3
+  ],
+  "records": [
+    {
+      "axis": "Z",
+      "axes": [
+        "X",
+        "Y"
+      ],
+      "projection_pixels": [
+        746,
+        1903
+      ],
+      "section_pixels": [
+        746,
+        1819
+      ],
+      "projection_bounds_lps_mm": [
+        11.222999999999999,
+        24.650999999999996,
+        1.5570000000000002,
+        35.811
+      ],
+      "section_bounds_lps_mm": [
+        11.222999999999999,
+        24.650999999999996,
+        1.575,
+        34.317
+      ],
+      "section_index_acquired": 1849,
+      "section_coordinate_lps_mm": 50.099999999999994,
+      "density_file": "native-cavity-density-z.webp",
+      "depth_file": "native-cavity-depth-z.webp",
+      "shape_file": "native-cavity-shape-z.webp",
+      "section_file": "native-cavity-section-z.webp",
+      "counts": {
+        "sealed_pixels": 2494,
+        "slice_only_background_pixels": 990,
+        "sealed_slice_patches": 1094,
+        "observed_material_pixels": 723816
+      },
+      "max_projected_voxel_count": 143
+    },
+    {
+      "axis": "Y",
+      "axes": [
+        "X",
+        "Z"
+      ],
+      "projection_pixels": [
+        746,
+        2886
+      ],
+      "section_pixels": [
+        647,
+        2734
+      ],
+      "projection_bounds_lps_mm": [
+        11.222999999999999,
+        24.650999999999996,
+        18.177,
+        70.125
+      ],
+      "section_bounds_lps_mm": [
+        11.492999999999999,
+        23.138999999999996,
+        18.177,
+        67.389
+      ],
+      "section_index_acquired": 1368,
+      "section_coordinate_lps_mm": 24.822,
+      "density_file": "native-cavity-density-y.webp",
+      "depth_file": "native-cavity-depth-y.webp",
+      "shape_file": "native-cavity-shape-y.webp",
+      "section_file": "native-cavity-section-y.webp",
+      "counts": {
+        "sealed_pixels": 1672,
+        "slice_only_background_pixels": 229,
+        "sealed_slice_patches": 441,
+        "observed_material_pixels": 873234
+      },
+      "max_projected_voxel_count": 94
+    },
+    {
+      "axis": "X",
+      "axes": [
+        "Y",
+        "Z"
+      ],
+      "projection_pixels": [
+        1903,
+        2886
+      ],
+      "section_pixels": [
+        1657,
+        2600
+      ],
+      "projection_bounds_lps_mm": [
+        1.5570000000000002,
+        35.811,
+        18.177,
+        70.125
+      ],
+      "section_bounds_lps_mm": [
+        4.976999999999999,
+        34.803,
+        23.000999999999998,
+        69.80099999999999
+      ],
+      "section_index_acquired": 749,
+      "section_coordinate_lps_mm": 17.658,
+      "density_file": "native-cavity-density-x.webp",
+      "depth_file": "native-cavity-depth-x.webp",
+      "shape_file": "native-cavity-shape-x.webp",
+      "section_file": "native-cavity-section-x.webp",
+      "counts": {
+        "sealed_pixels": 17045,
+        "slice_only_background_pixels": 2282,
+        "sealed_slice_patches": 5419,
+        "observed_material_pixels": 2401278
+      },
+      "max_projected_voxel_count": 58
+    }
+  ],
+  "depth_convention": "Minimum Euclidean distance from each sealed component's wall to any exterior material face. Each wall is a union of voxel-face rectangles in the original 18 micrometre lattice. A zero distance permits only a corner or edge contact under the six-connected void definition. A projection reports the shallowest component along each ray.",
+  "morphology_convention": "Uniform-voxel covariance by component. For at least five voxels, lambda2/lambda1 <= 0.2 denotes elongated. Of the remainder, lambda3/lambda2 <= 0.2 denotes sheet-like, and the rest compact or mixed. Dominant category weighted by cavity-voxel count along each ray. These geometric classes do not identify cracks, histology or live porosity.",
+  "section_convention": "Original raw values windowed to [-3292,26623]. Cividis colour at all sealed void pixels uses the outer-wall depth of the parent 3D component. The soft material halo is a smoothstep of normalised Euclidean distances to the cavity and outer contour, truncated to five native pixels. Gray low-density pixels can be closed only in the current plane and remain exterior-connected in 3D. The mask and raw profiles are unchanged.",
+  "connectivity_convention": "All face-connected zero runs in the entire original native binary CT mask. Anything connected to the rectangular acquisition crop boundary is assigned to exterior. The native mesh component count uses an oriented surface topology instead."
+}

@@ -1,0 +1,106 @@
+{
+  "run_status": "completed",
+  "methods": {
+    "section": "Archived principal-axis 3 native material plane (3,097 \u00d7 2,248 before cropping). Voxel pitch 0.018 mm. Exact centre coordinates supplied.",
+    "regional": "A3 homogeneous linear elasticity under 1 MPa normal crown-face pressure, or the 1 N directed pair with identical bilateral clamps.",
+    "candidate_traces": "Pale centred glyphs are perpendicular to the resolved maximum-tension axis of the in-plane projected tensor. They indicate an opening orientation for a hypothetical flaw in that section.",
+    "cavity_wall": "Adjacent material samples of the closed-solid stress tensor projected onto the in-plane normal of a sampled CT enclosure. The normal is from a 0.85-pixel Gaussian derivative. Cross-sectional enclosures can connect outside the plane.",
+    "static_cusp": "Difference in positive maximum three-dimensional principal stress for the 1 N apical and crown-face loading footprints. This linear static demand excludes inertia, impulse time history, contact dynamics and material strength.",
+    "medial": "Acute angle (modulo eigenvector sign) between a path segment and the maximum-principal stress axis of its containing A3 tet, evaluated at its midpoint. Visible map limits depth to \u00b12 mm. Full valid pairs are in the downloadable NPZ.",
+    "direction_filter": "Positive principal stress at least 0.01 MPa and principal eigengap at least 0.05 MPa. Outside-cell samples remain uncoloured. Colourbar arrows indicate displayed saturation.",
+    "scope": "Geometry supplies registration and orientations. The A3 closed-solid tensors do not solve traction on the actual pore walls or a crack trajectory. For a seeded local crack, see the independent 2D CT analysis of the plane-strain controls."
+  },
+  "counts": {
+    "section_material_pixels": 3239808,
+    "pixels_inside_a3": 3218372,
+    "a3_tets_intersected_by_material_samples": 61776,
+    "section_locator_candidates_failing_signed_volume": 20199,
+    "medial_locator_candidates_failing_signed_volume": 260,
+    "plane_enclosures_four_connected": 5858,
+    "plane_enclosures_with_supported_wall_pixels": 5857,
+    "supported_wall_pixels": 33550,
+    "paths_in_input_catalogue": 3541,
+    "nonzero_medial_segments": 38395,
+    "medial_segments_inside_a3": 38135,
+    "medial_segments_with_resolved_tension_axes": 36902,
+    "medial_segments_displayed_within_2_mm": 28447
+  },
+  "numerical_audit": {
+    "baseline_tensor_recovery_max_abs_Pa": 2.646469511091709e-06,
+    "barycentric_check_sample_count": 1610,
+    "barycentric_min_coordinate": 6.258157517483569e-05,
+    "largest_screened_in_plane_principal_MPa": 122.39832679170797,
+    "wall_normal_MPa_sample_quantiles_05_50_95": [
+      -5.319991501655183,
+      1.4088732008899811,
+      6.847644546436392
+    ],
+    "cusp_minus_crown_positive_MPa_per_N_pixel_quantiles_05_50_95": [
+      0.01291674802783917,
+      0.03735843330546406,
+      0.07763848075155078
+    ],
+    "medial_acute_angle_deg_segment_quantiles_05_50_95": [
+      22.141136550903322,
+      67.97416305541992,
+      88.94267349243164
+    ],
+    "medial_acute_angle_deg_length_weighted_median": 65.3661117553711
+  },
+  "render": {
+    "plane_shape_yx": [
+      2808,
+      1954
+    ],
+    "native_pitch_mm": 0.018,
+    "plane_origin_mm": [
+      15.184280037675414,
+      19.95643948365911,
+      28.65616322733578
+    ],
+    "projection_depth_mm": 2.0,
+    "glyph_spacing_mm": 1.9619999999999997,
+    "glyph_first_pixel": 24,
+    "glyph_segment_length_mm": 1.02
+  },
+  "inputs": {
+    "section": {
+      "path": "output/native_inference_2026-11-24/presentation/media/principal_axis3_native_samples.npz",
+      "sha256": "24a976b1c3aefed82c05506451c9413cd09ad0edfa3fd8118cceb9882e8ab6f2"
+    },
+    "a3": {
+      "path": "output/publication_validation_2026-11-12/data/local_A3/fields.npz",
+      "sha256": "87293337ca3bc929661b61a4053a0649cc84a8d48af43053dc379bf1f0f57016"
+    },
+    "pair": {
+      "path": "output/pdf/debunk_myth_preprint_2026-11-19/numerics/matched_cusp/A3_paired_load_displacements.npz",
+      "sha256": "0a3d4a126a028cccefd281bdf0e01585e0657f0a93148c5017e5231cc8022fe3"
+    },
+    "pair_audit": {
+      "path": "output/pdf/debunk_myth_preprint_2026-11-19/numerics/matched_cusp/results.json",
+      "sha256": "d961337f139ef3e49602723e0ada3aab3afe8155563d8455bda17779c9d248c2"
+    },
+    "catalogue": {
+      "path": "native-microtubes-graph.json",
+      "sha256": "eb4609381c80c722eb53a465afd61d4a3c50607a67d3bc26bf6351cb7af400ec"
+    }
+  },
+  "outputs": {
+    "cavity-axis-alignment.webp": "978a1fe926ff449d8f037858467e6647895583b9c883373004c9a9b4ee20a062",
+    "cavity-wall-tension.webp": "2ba5783150f9485f534b127db0649d88031306b68908b9ffc51966d8feba19e6",
+    "cusp-load-sensitivity.webp": "a53a9d1de2c6886de4d8c9fdae7fbe9796f7be38b0a71169c45a8ebc23a3ee6b",
+    "fracture-demand.webp": "ed4455f4508ee7cf45407cca63f9eed9328ab22d01adc2b5ef4c53e0fd0bf938",
+    "mechanics-atlas.pdf": "b500e86403a584184c92aef6b45219fdf2b7f53aafef63910ee69396b3f8c4e3",
+    "medial-alignment.npz": "52f7d9fcea396bf5171bc70c2f9d20d8f597bc2401b3c788455f26d52b8ad222",
+    "section-fields.npz": "cd6c19957ea3d3352a0bf3990f42364c51093d29f172157ac59210c7fec81e8a"
+  },
+  "runtime": {
+    "seconds": 23.691246957998374,
+    "python": "3.13.7",
+    "platform": "macOS-14.4-arm64-arm-64bit-Mach-O",
+    "numpy": "2.3.4",
+    "scipy": "1.16.3",
+    "pyvista": "0.46.4",
+    "matplotlib": "3.10.7"
+  }
+}

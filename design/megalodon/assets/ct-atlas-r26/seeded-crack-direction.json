@@ -1,0 +1,86 @@
+{
+  "location": {
+    "trace_id": 2,
+    "source_z_index": 1194,
+    "crop_start_yx": [
+      1103,
+      288
+    ],
+    "candidate_section_voxels": 12,
+    "all_ct_void_pixels": 25,
+    "shape_yx": [
+      48,
+      60
+    ]
+  },
+  "mesh_pitch_um": 2.25,
+  "native_pitch_um": 18.0,
+  "glyphs": "Line segments parallel to the resolved maximum principal stress in plane.",
+  "boundary_conditions": "Uniform opposite vertical displacements on horizontal edges. Horizontal slip free except one bottom corner. Remaining boundaries and crack faces traction-free.",
+  "crack_metric": "Initial kink direction from a near-tip displacement-jump fit and the maximum circumferential stress criterion; not a simulated crack path or measured fracture.",
+  "cases": {
+    "ct_pores": {
+      "elements": 182720,
+      "dofs": 368134,
+      "top_reaction_N_per_mm": 1.1016574432760236,
+      "relative_equilibrium_residual": 3.0983493985921532e-12,
+      "face_jump_fit": [
+        {
+          "outer_mm": 0.054,
+          "fit_nodes": 21,
+          "KI_MPa_sqrt_mm": 1.49941818206091,
+          "KII_MPa_sqrt_mm": 0.0353167543835112,
+          "first_kink_deg": -2.69556280419637
+        },
+        {
+          "outer_mm": 0.072,
+          "fit_nodes": 29,
+          "KI_MPa_sqrt_mm": 1.5020959577344961,
+          "KII_MPa_sqrt_mm": 0.03611917235378182,
+          "first_kink_deg": -2.75174318548859
+        },
+        {
+          "outer_mm": 0.09,
+          "fit_nodes": 37,
+          "KI_MPa_sqrt_mm": 1.5022323869822274,
+          "KII_MPa_sqrt_mm": 0.03672441965609308,
+          "first_kink_deg": -2.797473558741814
+        }
+      ]
+    },
+    "filled": {
+      "elements": 184320,
+      "dofs": 370914,
+      "top_reaction_N_per_mm": 1.1783068824621028,
+      "relative_equilibrium_residual": 2.9233564320472393e-12,
+      "face_jump_fit": [
+        {
+          "outer_mm": 0.054,
+          "fit_nodes": 21,
+          "KI_MPa_sqrt_mm": 1.3942788455269017,
+          "KII_MPa_sqrt_mm": -4.5495458420028366e-12,
+          "first_kink_deg": 3.739134051762037e-10
+        },
+        {
+          "outer_mm": 0.072,
+          "fit_nodes": 29,
+          "KI_MPa_sqrt_mm": 1.399541333419174,
+          "KII_MPa_sqrt_mm": -4.5839596003331995e-12,
+          "first_kink_deg": 3.753251615883569e-10
+        },
+        {
+          "outer_mm": 0.09,
+          "fit_nodes": 37,
+          "KI_MPa_sqrt_mm": 1.4027780778315067,
+          "KII_MPa_sqrt_mm": -4.606405068757085e-12,
+          "first_kink_deg": 3.762926913934168e-10
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "crop": "98d111d5ea612a0c7b3ee2ccb7f7df1114a062c68e850294309e2b38a9702be0",
+    "original_audit": "332e7eea5bb26b215a25c45fbcfaef5bb875b9b13499a04093287ebcdb081182",
+    "webp": "ffdb05cd2e4f5d16c83cb78725bd69f8d3a0947f1dccc757e9ece9f6669ed697"
+  }
+}

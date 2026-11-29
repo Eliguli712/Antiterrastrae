@@ -1,4 +1,4 @@
-import{NativeSections}from'./native-section-r15.js?v=4';
+import{NativeSections}from'./native-section-r15.js?v=5';
 import{decodedBytes,decodeBuffer,sourceBytes,cacheInventory,setPersistence}from'./native-store-r15.js?v=2';
 const NATIVE_FACES=74293846;
 let config,sections,allParts=[],geometryStarted=false,geometryActive=false,stopped=false,naturalActive=false,naturalComplete=false,cacheRun;
@@ -108,7 +108,7 @@ self.onmessage=({data:d})=>{
  if(d.type==='init'){
   config=d.config;
   setPersistence(config.persistent);
-  sections=new NativeSections(config,stats,p=>postMessage(p,[p.data.buffer,...(p.overlay?[p.overlay.buffer]:[])]));
+  sections=new NativeSections(config,stats,p=>postMessage(p,[p.data.buffer,...(p.overlay?[p.overlay.buffer]:[]),...(p.blend?[p.blend.buffer]:[])]));
   allParts=[...config.geometry.chunks,config.preview.file,config.volume.file,...config.mask.slabs,...(config.extra_sources||[]),...(config.natural?.chunks||[])];
  }else if(d.type==='load-preview')loadPreview().catch(error=>send('preview-error',{message:String(error.message||error)}));
  else if(d.type==='load-geometry')loadGeometry();
