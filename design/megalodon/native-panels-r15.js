@@ -203,7 +203,7 @@ export function mountAxisMovies(interactive,stats,openSection){
  host.innerHTML=`
   <summary>Three PCA axes · controls and downloads</summary>
 
-  <article class="native-axis-movie">
+  <div class="native-axis-movie">
    <div class="native-movie-slot">
     <div class="native-movie-surface">
      <div class="native-view-tools native-movie-controls">
@@ -231,7 +231,7 @@ export function mountAxisMovies(interactive,stats,openSection){
    </div>
    <div class="native-pca-metrics"></div>
   <p>${method} Each MP4 is 1,920 × 1,080 pixels and lasts 12 seconds at 1×. The still frame marks the largest measured section. Play the full sweep or use the slider to inspect one plane.</p>
-  </article>`;
+  </div>`;
  const reveal=()=>{host.open=true;};
  window.addEventListener('hashchange',()=>{if(location.hash==='#native-pca-movies')reveal();});
  const controller=createAxisMovieController({

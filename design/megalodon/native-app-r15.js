@@ -1,5 +1,5 @@
 import{mountInlineVideoControls}from'./inline-video-controls-r17.js?v=3';
-import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=14';
+import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=15';
 import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=19';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
@@ -30,7 +30,7 @@ q('#nativeExteriorMount').innerHTML=card('exterior','Exterior · current 3MF col
 q('#nativeArtMount').innerHTML=card('art','Artistic CT · mask, filtration and MPPCA',2,'none');
 q('#nativeInternalMount').innerHTML=card('internal','Inside the tooth · complete native cavity walls',7,'none');
 q('#nativeInternalMount .native-shared-stage').insertAdjacentHTML('beforebegin',`
- <div class="native-cavity-transport" role="group" aria-label="Cavity playback">
+ <div class="native-cavity-transport" id="native-full-axial-scan" role="group" aria-label="Cavity playback" tabindex="-1">
   <label>View <select class="native-cut-presentation"><option value="walls" selected>3D cavity walls</option><option value="section">Live CT mask section</option></select></label>
   <button type="button" class="native-live-cut" aria-pressed="false" hidden>Play live sweep</button>
   <input type="range" class="native-cavity-range" aria-label="Live CT cut position" hidden>
@@ -892,6 +892,21 @@ try{
  if(engine.worker)slicePanels=mountSlicePanels(engine,pca,stats,linkPlane);
  mountDomainMetrics(stats);
  const internalEntry=viewList.find(e=>e.key==='internal');
+ const fullAxial=q('#native-full-axial-scan');
+ async function openFullAxial(offset){
+  for(let fold=fullAxial.parentElement;fold;fold=fold.parentElement)if(fold.tagName==='DETAILS')fold.open=true;
+  const opened=await internalEntry.setCavityAtlas('depth',{section:true,axis:'native',offset});
+  fullAxial.scrollIntoView({block:'start'});
+  if(opened)fullAxial.focus({preventScroll:true});
+ }
+ document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href="#native-full-axial-scan"]');
+  if(!link)return;
+  event.preventDefault();
+  history.pushState(null,'','#native-full-axial-scan');
+  const index=link.dataset.nativeZ;
+  void openFullAxial(index===undefined?undefined:Number(index));
+ });
  internalEntry.card.querySelector('.native-cut').value='pca3';
  internalEntry.card.querySelector('.native-pca-sampling').value='.018';
  viewList.forEach(e=>cutSetup(e));
@@ -899,7 +914,8 @@ try{
  foldSections(engine);
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=22',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=23',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
+ if(location.hash==='#native-full-axial-scan')void openFullAxial();
 }catch(e){q('#nativeFull3D').disabled=true;q('#nativePrepareCache').disabled=true;note('The shared 3D visualizer could not start. Available static material and cavity videos remain accessible.');window.dispatchEvent(new Event('native-study-unavailable'));console.error(e);}

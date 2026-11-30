@@ -125,21 +125,89 @@
   margin-top:auto;
   padding-top:.65rem;
 }
+/* Keep the fixed-axis tools within the height set by the two CT cards. */
+#internal .ct-movie-grid-aligned > .native-axis-preview {
+  contain:size;
+  min-block-size:0;
+}
+.native-axis-preview > :is(h3,.inline-video) {flex:none;}
+.native-axis-scroll {
+  flex:1 1 0;
+  min-block-size:0;
+  min-inline-size:0;
+  margin-block-start:.7rem;
+  overflow:auto;
+  scrollbar-gutter:stable;
+  scrollbar-color:#62838b #0e222b;
+  container-type:inline-size;
+}
 #internal .native-axis-controls-panel {
-  margin:.4rem 0 1.1rem;
+  margin:0;
   border:1px solid #38525d;
   background:#0e222b;
 }
 .native-axis-controls-panel > summary {
-  padding:.7rem 1rem;
+  position:sticky;
+  z-index:1;
+  inset-block-start:0;
+  min-block-size:44px;
+  padding:.65rem .8rem;
   cursor:pointer;
   color:#dcece9;
+  background:#0e222b;
+  line-height:1.35;
 }
+.native-axis-controls-panel[open] > summary {border-block-end:1px solid #38525d;}
+.native-axis-scroll:focus-visible,
 .native-axis-controls-panel > summary:focus-visible {
   outline:2px solid #a7e6dd;
-  outline-offset:2px;
+  outline-offset:-2px;
 }
 .native-axis-controls-panel .native-axis-movie {
   margin:0;
   border:0;
+}
+.native-axis-controls-panel .native-movie-controls {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  padding:.7rem;
+}
+.native-axis-controls-panel .native-movie-controls > label {
+  display:grid;
+  align-content:start;
+}
+.native-axis-controls-panel .native-movie-controls .native-speed-control,
+.native-axis-controls-panel .native-movie-controls #nativeMovieInspect {grid-column:1/-1;}
+.native-axis-controls-panel .native-axis-movie input[type="range"] {
+  min-inline-size:0;
+  inline-size:100%;
+  max-inline-size:100%;
+}
+.native-axis-controls-panel :is(.batch-downloads,.native-movie-status) {overflow-wrap:anywhere;}
+.native-axis-controls-panel > p,
+.native-axis-controls-panel .native-axis-movie > p {margin:.7rem;padding:0;}
+@container (max-width:14rem) {
+  .native-axis-controls-panel .native-movie-controls {grid-template-columns:1fr;}
+}
+
+/* Serif for reading and headings, sans serif for interactive labels and readouts. */
+html[data-native-shared-r15] body {font-family:var(--exhibition-reading);}
+html[data-native-shared-r15] :is(h1,h2,h3,h4,h5,h6) {
+  font-family:ExhibitionSerif,var(--exhibition-reading);
+}
+html[data-native-shared-r15] :is(
+  button,input,select,textarea,output,summary,progress,
+  .native-global-tools,.native-view-tools,.native-speed-control,.native-movie-status,
+  .native-panel-tools,.native-panel-readout,.native-view-count,.native-cavity-atlas-controls,
+  .local-layer-player-tools,.local-layer-readout,.local-stress-controls,.native-domain-metrics dt,
+  .batch-axis,.native-cache-panel,.study-entry-status,.study-entry-cache
+), html[data-native-shared-r15] :is(#art,#internal) :is(
+  button,input,select,textarea,output,summary,progress,.native-view-tools label,.local-layer-player-tools label
+) {
+  font-family:var(--exhibition-ui);
+  font-variant-numeric:tabular-nums;
+}
+html[data-native-shared-r15] :is(pre,code,kbd,samp) {
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
 }

@@ -84,3 +84,36 @@
  .local-layer-slider { grid-template-columns: 1fr; gap: .25rem; }
  .local-layer-player-tools { padding-inline: .65rem; }
 }
+
+.local-layer-player {
+ font-family: var(--exhibition-reading, Georgia, "Times New Roman", "Noto Serif CJK SC", serif);
+}
+.local-layer-player-heading h3 {
+ font-family: ExhibitionSerif, var(--exhibition-reading, Georgia, serif);
+}
+.local-layer-player-media video {
+ image-rendering: auto;
+}
+.local-layer-player-tools {
+ font-family: var(--exhibition-ui, system-ui, "Noto Sans CJK SC", sans-serif);
+}
+.local-layer-slider select {
+ box-sizing: border-box;
+ width: min(100%, 18.5rem);
+ padding: .45rem .65rem;
+ border: 1px solid #65838a;
+ border-radius: .2rem;
+ background: #17333e;
+ color: #e0f1ed;
+ font: inherit;
+ font-variant-numeric: tabular-nums;
+}
+.local-layer-player-tools :is(button, select, input):focus-visible {
+ outline: 2px solid #afe0d3;
+ outline-offset: 3px;
+}
+.local-layer-coverage {
+ margin: 0;
+ color: #b9d0cd;
+ font-size: .87rem;
+}
