@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,3 +25,23 @@ writeFileSync(join(out, 'cv.html'), cv);
 writeFileSync(join(out, 'antiterrastrae.html'), demo);
 console.log('Built Eliguli: CV homepage, local prototype, publications and downloads.');
 
+
+// Count only top-level pages. Embedded viewers are skipped by the client.
+const visitorScript = 'https://live-orca.vercel.app/visitor-counts.js';
+function instrumentPages(directory) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const file = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      instrumentPages(file);
+    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+      const html = readFileSync(file, 'utf8');
+      if (html.includes(visitorScript)) continue;
+      const tag = '<script defer src="' + visitorScript + '"></script>';
+      const next = /<\/head\s*>/i.test(html)
+        ? html.replace(/<\/head\s*>/i, tag + '</head>')
+        : html + tag;
+      writeFileSync(file, next);
+    }
+  }
+}
+instrumentPages(out);
