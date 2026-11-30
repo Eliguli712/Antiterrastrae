@@ -50,6 +50,17 @@ export function createAxisMovieController({video,axisInput,directionInput,speedI
    video.currentTime=Math.min(video.duration,(frame+.5)/active.fps);
   }else video.currentTime=encoded*frameSpan();
  }
+ function sourceFrame(position){
+  return Math.round(clamp(position)*(Number(active?.frames||1)-1));
+ }
+ function sourceOffset(position){
+  const offsets=active?.source_offsets_native_mm;
+  const frame=sourceFrame(position);
+  if(Array.isArray(offsets)&&offsets.length===active.frames&&Number.isFinite(offsets[frame]))return offsets[frame];
+  const bounds=active?.cut_offsets_native_mm;
+  return bounds?.length===2&&bounds.every(Number.isFinite)
+   ?bounds[0]+clamp(position)*(bounds[1]-bounds[0]):null;
+ }
  function render(){
   const running=playing(),position=sourcePosition(),largest=largestPosition(active);
   playButton.dataset.state=running?'playing':'paused';
@@ -62,13 +73,14 @@ export function createAxisMovieController({video,axisInput,directionInput,speedI
   }
   const rate=Number(video.playbackRate)||Number(speedInput.value)||1;
   const marker=largest!==null&&Math.abs(largest-position)<1e-6?' · largest section':'';
-  const frame=Math.round(position*(Number(active?.frames||1)-1));
-  const bounds=active?.cut_offsets_native_mm;
-  const offset=Array.isArray(bounds)&&bounds.length===2&&bounds.every(Number.isFinite)
-   ?` · offset ${(bounds[0]+position*(bounds[1]-bounds[0])).toFixed(3)} mm`:'';
+  const frame=sourceFrame(position),coordinate=sourceOffset(position);
+  const offset=coordinate===null?'':` · offset ${coordinate.toFixed(3)} mm`;
   const traces=active?.trace_intersections_by_source_frame;
-  const intersections=active?.trace_overlay===true&&Array.isArray(traces)&&traces.length===active.frames&&Number.isInteger(traces[frame])
-   ?` · ${traces[frame]} candidate cavity centerline crossings`:'';
+  const voxels=active?.cavity_voxels_by_source_frame;
+  const intersections=active?.wall_depth_overlay===true&&Number.isInteger(voxels?.[frame])
+   ?` · ${count(voxels[frame])} cavity voxels in slab`
+   :active?.trace_overlay===true&&Array.isArray(traces)&&traces.length===active.frames&&Number.isInteger(traces[frame])
+    ?` · ${traces[frame]} candidate cavity centerline crossings`:'';
   const playback=pending?(pending.resume?' · loading clip':''):(video.seeking?' · seeking':'');
   status.textContent=`PCA axis ${axisInput.value} · ${directionInput.value==='reverse'?'Reverse':'Forward'} MP4 · ${rate.toFixed(2)}× · frame ${frame+1} of ${active?.frames||1}${offset}${intersections}${marker}${playback}`;
  }
@@ -113,7 +125,8 @@ export function createAxisMovieController({video,axisInput,directionInput,speedI
   requestedPosition=position;
   video.poster=movie.poster;
   video.src=url;
-  video.setAttribute('aria-label',`Native cavity walls, principal axis ${movie.axis}, ${direction} playback`);
+  const appearance=movie.wall_depth_overlay===true?'Native cavity wall depth':'Native cavity walls';
+  video.setAttribute('aria-label',`${appearance}, principal axis ${movie.axis}, ${direction} playback`);
   downloadLink.href=url;
   downloadLink.textContent=`Download PCA axis ${movie.axis} · ${direction} MP4`;
   const gifURL=direction==='reverse'?movie.reverse_gif_url:movie.gif_url;
@@ -172,18 +185,23 @@ export function createAxisMovieController({video,axisInput,directionInput,speedI
  if(sweepButton)sweepButton.onclick=()=>{seekPosition(startPosition());begin();};
  switchSource();
  const currentSection=()=>{
-  const range=active?.cut_offsets_native_mm;
-  return range?.length===2?{axis:active.axis,offset:range[0]+sourcePosition()*(range[1]-range[0])}:null;
+  const offset=sourceOffset(sourcePosition());
+  return offset===null?null:{axis:active.axis,offset};
  };
  return{sourcePosition,currentSection,playing,refresh:render,pause,toggle};
 }
 
 export function mountAxisMovies(interactive,stats,openSection){
- const host=document.createElement('section');
- host.className='native-axis-movies';
+ const depthMode=interactive.movies[0]?.wall_depth_overlay===true;
+ const method=depthMode
+  ? 'Each sweep keeps its published 300 cut positions and shows the original binary CT section. The 18 µm slab is centred on the cut, with cavity voxels coloured by their component’s wall-to-exterior distance on the same 0–4.3 mm scale as the live depth view.'
+  : 'Each reference sweep shows the plane perpendicular to the selected PCA axis through 300 positions on the 74,293,846-triangle source mesh. Coloured symbols mark candidate centreline crossings from the archived trace catalogue.';
+ const host=document.createElement('details');
+ host.className='native-axis-movies native-axis-fold';
  host.id='native-pca-movies';
+ host.open=location.hash==='#native-pca-movies';
  host.innerHTML=`
-  <h3>Fixed-axis reference and downloads</h3>
+  <summary><h3>Fixed-axis reference and downloads</h3></summary>
 
   <article class="native-axis-movie">
    <div class="native-movie-slot">
@@ -214,13 +232,16 @@ export function mountAxisMovies(interactive,stats,openSection){
     <a class="native-current-movie" download>Download selected axis · MP4</a>
     <a class="native-current-gif" download>Download selected axis · GIF</a>
     <a href="${interactive.movie_record}">Frame and source audit</a>
+    ${depthMode?'<a href="./assets/native-depth-playback/native-depth-replay.zip" download>Replay source · ZIP</a>':''}
    </div>
    <div class="native-pca-metrics"></div>
-  <p>Each video faces its cut plane directly. The plane moves perpendicular to the selected PCA axis through 300 positions on the 74,293,846-triangle source mesh. Each MP4 is 1,920 × 1,080 pixels and runs for 12 seconds at 1×. The still frame shows the largest measured section. To record the actual interactive view at any angle, use Record this view in the live section below. Play full sweep to see the entire direction, or drag the source-frame slider to inspect an individual plane.</p>
+  <p>${method} Each MP4 is 1,920 × 1,080 pixels and lasts 12 seconds at 1×. The still frame marks the largest measured section. Play the full sweep or use the slider to inspect one plane.</p>
   </article>`;
  const fallback=document.querySelector('#nativePCAFallback');
  if(fallback)fallback.replaceWith(host);
  else document.querySelector('#nativeInternalMount').insertAdjacentElement('afterend',host);
+ const reveal=()=>{host.open=true;};
+ window.addEventListener('hashchange',()=>{if(location.hash==='#native-pca-movies')reveal();});
  const video=host.querySelector('video');
  const controller=createAxisMovieController({
   video,axisInput:host.querySelector('#nativeMovieAxis'),directionInput:host.querySelector('#nativeMovieDirection'),
@@ -239,7 +260,7 @@ export function mountAxisMovies(interactive,stats,openSection){
   if(fold.tagName==='DETAILS'&&!fold.open&&fold.contains(host))controller.pause();
  },true);
  mountStats(stats);
- return{host,toggle:controller.toggle,playing:controller.playing,pause:controller.pause,video,mountStats};
+ return{host,reveal,toggle:()=>{reveal();controller.toggle();},playing:controller.playing,pause:controller.pause,video,mountStats};
 }
 export function mountSlicePanels(engine,pca,stats,onLink){
  const host=document.querySelector('.ct-planes'),panels=new Map();

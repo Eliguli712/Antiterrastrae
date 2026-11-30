@@ -2,7 +2,7 @@ import{NativeSections}from'./native-section-r15.js?v=5';
 import{decodedBytes,decodeBuffer,sourceBytes,cacheInventory,setPersistence}from'./native-store-r15.js?v=2';
 const NATIVE_FACES=74293846;
 let config,sections,allParts=[],geometryStarted=false,geometryActive=false,stopped=false,naturalActive=false,naturalComplete=false,cacheRun;
-let previewTask;
+let previewTask, volumeTask;
 const waiting=new Map();
 const stats={cacheHits:0,cacheWrites:0,sourceReads:0,sourceBytes:0};
 const send=(type,data={})=>postMessage({type,...data,stats:{...stats}});
@@ -30,6 +30,15 @@ function loadPreview(){
   });
  }
  return previewTask;
+}
+function loadVolume(){
+ if(volumeTask||stopped)return;
+ volumeTask=decodedBytes(config.volume.file,stats).then(buffer=>{
+  if(!stopped)postMessage({type:'volume',buffer},[buffer]);
+ }).catch(error=>{
+  volumeTask=null;
+  if(!stopped)send('volume-error',{message:String(error.message||error)});
+ });
 }
 async function loadGeometry(){
  if(geometryStarted||stopped)return;
@@ -65,10 +74,7 @@ async function loadGeometry(){
   if(stopped)return;
   if(submitted!==NATIVE_FACES)throw Error('Native source triangle coverage mismatch');
   send('geometry-complete',{faces:submitted});
-  try{
-   const volume=await decodedBytes(config.volume.file,stats);
-   if(!stopped)postMessage({type:'volume',buffer:volume},[volume]);
-  }catch(e){send('volume-error',{message:e.message});}
+  loadVolume();
  }catch(e){if(!stopped)send('error',{message:String(e.message||e)});}
  finally{geometryActive=false;reportCache('cache-progress').catch(()=>{});}
 }
@@ -111,6 +117,7 @@ self.onmessage=({data:d})=>{
   sections=new NativeSections(config,stats,p=>postMessage(p,[p.data.buffer,...(p.overlay?[p.overlay.buffer]:[]),...(p.blend?[p.blend.buffer]:[])]));
   allParts=[...config.geometry.chunks,config.preview.file,config.volume.file,...config.mask.slabs,...(config.extra_sources||[]),...(config.natural?.chunks||[])];
  }else if(d.type==='load-preview')loadPreview().catch(error=>send('preview-error',{message:String(error.message||error)}));
+ else if(d.type==='load-volume')loadVolume();
  else if(d.type==='load-geometry')loadGeometry();
  else if(d.type==='stop-geometry'){
   stopped=true;

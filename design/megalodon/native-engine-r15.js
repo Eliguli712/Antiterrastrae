@@ -2,9 +2,9 @@ import*as THREE from'three';
 import{OrbitControls}from'./vendor/OrbitControls.js';
 import{arrays,setPersistence}from'./native-store-r15.js?v=2';
 import{packNativeGrid}from'./native-packed-gpu-r18.js?v=1';
-import{cadRuler}from'./cad-palaeo-ruler-r14.js?v=1';
+import{cadRuler,prepareCadRulerSupport,projectCadTooth,fitCadProjection,placeCadRuler}from'./cad-palaeo-ruler-r14.js?v=2';
 import{loadMicrotubes}from'./native-microtubes.js?v=5';
-import{createCavityVolume}from'./native-cavity-volume-r27.js?v=1';
+import{createCavityVolume}from'./native-cavity-volume-r27.js?v=2';
 export const NATIVE_FACES=74293846;
 const CENTRE=136.73910524340096;
 const GRAPHICS_CHECKPOINT='megalodon-native-graphics-r18';
@@ -217,7 +217,7 @@ export class NativeEngine{
   this.graphicsStarted=false;
   this.fullLoading=false;
   this.canvas=document.createElement('canvas');this.canvas.className='native-shared-canvas';this.canvas.hidden=true;this.canvas.setAttribute('aria-hidden','true');document.body.append(this.canvas);
-  this.pointScene=new THREE.Scene();this.pointGroups=[];this.pointCount=0;this.scene=new THREE.Scene();this.rulerScene=new THREE.Scene();this.scale=cadRuler(config.ruler);this.rulerScene.add(this.scale);this.configureWood();this.planeScene=new THREE.Scene();this.motionScene=new THREE.Scene();
+  this.pointScene=new THREE.Scene();this.pointGroups=[];this.pointCount=0;this.scene=new THREE.Scene();this.rulerScene=new THREE.Scene();this.scale=cadRuler(config.ruler);this.rulerSupport=prepareCadRulerSupport(config.rulerMeasurement,config.geometry);this.rulerScene.add(this.scale);this.configureWood();this.planeScene=new THREE.Scene();this.motionScene=new THREE.Scene();
   const r=new THREE.Matrix3().set(...config.geometry.display_affine_R.flat()),inverse=r.clone().invert(),v=config.volume;
   const stub=new THREE.Data3DTexture(new Uint8Array([180,180,180,255]),1,1,1);stub.format=THREE.RGBAFormat;stub.type=THREE.UnsignedByteType;stub.needsUpdate=true;
   const mask=new THREE.DataTexture(new Uint8Array([255]),1,1,THREE.RedFormat);mask.needsUpdate=true;this.stubMask=mask;
@@ -246,7 +246,7 @@ export class NativeEngine{
   this.material=new THREE.RawShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:this.uniforms,glslVersion:THREE.GLSL3,side:THREE.DoubleSide,toneMapped:false});
   this.configureMotionPlanes();
   try{
-   this.worker=new Worker(new URL('./native-stream-r15.js?v=9',import.meta.url),{type:'module'});
+   this.worker=new Worker(new URL('./native-stream-r15.js?v=10',import.meta.url),{type:'module'});
    this.worker.onmessage=e=>{try{this.message(e.data);}catch(error){this.fail(error.message);}};
    this.worker.onerror=()=>this.fail('The native data worker stopped. Static renders and cavity videos remain available.');
   }catch{
@@ -319,6 +319,7 @@ export class NativeEngine{
    const rendererName=debugInfo?gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL):'';
    if(/swiftshader|llvmpipe|software rasterizer/i.test(rendererName))this.fullUnavailable='This browser uses software 3D rendering. Use the lighter preview to rotate the tooth.';
    if(gl.getParameter(gl.MAX_3D_TEXTURE_SIZE)<Math.max(...this.config.volume.shape_xyz)){
+    this.sectionVolumeUnavailable=true;
     this.fullUnavailable='The complete volume texture exceeds this graphics device’s limit.';
    }
    this.renderer=new THREE.WebGLRenderer({canvas:this.canvas,context:gl,...options});
@@ -341,6 +342,14 @@ export class NativeEngine{
   this.previewLoading=true;
   this.hooks.graphicsState?.('preview-loading');
   this.worker.postMessage({type:'load-preview'});
+ }
+ loadSectionVolume(){
+  if(!this.worker||this.failed||this.lost||!this.startGraphics()||this.sectionVolumeUnavailable)return false;
+  if(!this.uniforms.uVolumeReady.value&&!this.sectionVolumeLoading){
+   this.sectionVolumeLoading=true;
+   this.worker.postMessage({type:'load-volume'});
+  }
+  return true;
  }
  loadFull3D(){
   if(this.failed||this.lost){this.returnToStatic();return;}
@@ -412,7 +421,8 @@ export class NativeEngine{
   const aspect=bounds.width/bounds.height;
   const size=this.size;
   const frame=v.sectionOnly&&this.motionFrames[v.cut];
-  let height=Math.max(size*1.26,(size*.9+20)/aspect);
+  const rulerBounds=v.sectionOnly?null:projectCadTooth(v.camera,v.controls.target,size,this.rulerSupport);
+  let height=Math.max(size*1.26,(size*.9+20)/aspect,fitCadProjection(rulerBounds,aspect));
   if(frame){
    const transform=this.uniforms.uR.value;
    const side=frame.side.clone().applyMatrix3(transform).length()*frame.half[0];
@@ -428,7 +438,10 @@ export class NativeEngine{
  camera(v,pose){if(v.sectionOnly&&this.motionFrames[v.cut]){this.alignSection(v);return;}v.camera.up.set(0,0,1);const yaw=pose==='front'?Math.PI:pose==='reverse'?0:Math.PI-.49,pitch=pose==='oblique'?.2:0;v.controls.target.set(0,0,0);v.camera.position.set(Math.sin(yaw)*Math.cos(pitch)*350,-Math.cos(yaw)*Math.cos(pitch)*350,Math.sin(pitch)*350);v.camera.zoom=1;v.controls.update();this.fit(v);this.dirty=true;}
  synchronize(v){this.syncing=true;for(const o of this.views){if(o===v||o.sectionOnly)continue;o.camera.position.copy(v.camera.position);o.camera.quaternion.copy(v.camera.quaternion);o.camera.zoom=v.camera.zoom;o.controls.target.copy(v.controls.target);o.camera.updateProjectionMatrix();o.controls.update();}this.syncing=false;}
  navigation(mode){this.nav=mode;for(const v of this.views){v.controls.enabled=mode!=='slice'&&!v.element.classList.contains('native-poster-visible');v.controls.mouseButtons.LEFT=mode==='pan'?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE;v.controls.touches.ONE=mode==='pan'?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE;}}
- ruler(v){const right=new THREE.Vector3().setFromMatrixColumn(v.camera.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(v.camera.matrixWorld,1);this.scale.position.copy(v.controls.target).addScaledVector(right,this.size*.36+7+this.rulerOffset.x).addScaledVector(up,-this.size/2+this.rulerOffset.z);this.scale.quaternion.copy(v.camera.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-Math.PI/2));this.scale.updateMatrixWorld(true);}
+ ruler(v){
+  const bounds=projectCadTooth(v.camera,v.controls.target,this.size,this.rulerSupport);
+  placeCadRuler(this.scale,v.camera,v.controls.target,bounds,this.size,this.rulerOffset);
+ }
  bindRulerDrag(v){
   const hit=v.element.querySelector('.native-hit-area'),ray=new THREE.Raycaster();let drag=null;
   const cast=e=>{const r=hit.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),v.camera);};
@@ -470,6 +483,7 @@ export class NativeEngine{
   }else if(d.type==='photo-bundle'){const p=arrays(d.buffer),group=this.bundles[d.id],points=this.pointGroups[d.id];if(!group)throw Error('Photo field has no native geometry');for(let j=0;j<p.header.meshlets.length;j++){const m=p.header.meshlets[j],rgb=p.out[m.prefix+'_cnatural'];if(!rgb||rgb.length!==group.children[j].geometry.getAttribute('position').count*3)throw Error('Photo colour correspondence mismatch');let a=group.children[j].geometry.getAttribute('photoColour');if(a===group.children[j].geometry.getAttribute('color'))a=released(new Uint8Array(rgb),3,true);else{a.array=new Uint8Array(rgb);a.needsUpdate=true;}group.children[j].geometry.setAttribute('photoColour',a);points.children[j].geometry.setAttribute('photoColour',a);this.photoVertices+=a.count;}this.photoQueue.push({group,id:d.id});this.dirty=true;}
   else if(d.type==='photo-complete'){if(this.photoVertices!==this.pointCount)return this.fail('Photo vertex coverage mismatch');this.photoReady=true;this.resolvePhoto?.();this.hooks.photoReady?.();this.dirty=true;}
   else if(d.type==='volume')this.setVolume(d.buffer);
+  else if(d.type==='volume-error'){this.sectionVolumeLoading=false;this.hooks.note?.('CT intensity preview: '+d.message);}
   else if(d.type==='mask')this.setMask(d);
   else if(d.type==='mask-error'){this.hooks.maskError?.(d);}
   else if(d.type==='progress')this.hooks.progress?.(d);
@@ -499,7 +513,23 @@ export class NativeEngine{
   this.hooks.preview?.(header.triangles);
   this.dirty=true;
  }
- setVolume(buffer){const p=arrays(buffer),s=this.config.volume.shape_xyz,data=p.out.rgba,texture=new THREE.Data3DTexture(data,s[0],s[1],s[2]);texture.format=THREE.RGBAFormat;texture.type=THREE.UnsignedByteType;texture.minFilter=texture.magFilter=THREE.LinearFilter;texture.unpackAlignment=1;texture.needsUpdate=true;texture.onUpdate=()=>{texture.image.data=null;};this.uniforms.uVolume.value.dispose();this.uniforms.uVolume.value=texture;this.uniforms.uVolumeReady.value=1;this.dirty=true;}
+ setVolume(buffer){
+  const {out}=arrays(buffer),shape=this.config.volume.shape_xyz;
+  if(out.rgba?.byteLength!==4*shape[0]*shape[1]*shape[2])throw Error('Incorrect registered CT intensity dimensions');
+  const texture=new THREE.Data3DTexture(out.rgba,...shape);
+  texture.format=THREE.RGBAFormat;
+  texture.type=THREE.UnsignedByteType;
+  texture.minFilter=texture.magFilter=THREE.LinearFilter;
+  texture.unpackAlignment=1;
+  texture.needsUpdate=true;
+  texture.onUpdate=()=>{texture.image.data=null;};
+  this.uniforms.uVolume.value.dispose();
+  this.uniforms.uVolume.value=texture;
+  this.uniforms.uVolumeReady.value=1;
+  this.sectionVolumeLoading=false;
+  this.hooks.volumeReady?.();
+  this.dirty=true;
+ }
  setMask(d){
   const view=this.views.find(v=>v.element.id===d.target);if(!view||!this.graphicsStarted||this.failed){this.hooks.mask?.(d);return;}if(d.request_id!==undefined&&d.request_id!==view.maskTicket)return;
   view.maskTexture?.dispose();const rgba=new Uint8Array(d.data.length*4);for(let i=0;i<d.data.length;i++){const k=i*4,flags=d.overlay?.[i]||0;rgba[k]=d.data[i];rgba[k+1]=(flags&2)?255:0;rgba[k+2]=(flags&4)?255:0;rgba[k+3]=d.blend?.[i]||0;}const texture=new THREE.DataTexture(rgba,d.width,d.height,THREE.RGBAFormat);texture.minFilter=texture.magFilter=THREE.NearestFilter;texture.unpackAlignment=1;texture.needsUpdate=true;texture.onUpdate=()=>{texture.image.data=null;};view.maskTexture=texture;view.maskRecord={...d,data:null,overlay:null,blend:null};view.maskKey=view.sectionKey;
@@ -604,8 +634,8 @@ export class NativeEngine{
   this.dirty=true;
  }
  ensureNatural(){if(this.photoReady)return Promise.resolve();if(!this.ready)return Promise.reject(Error('Complete native geometry is still preparing'));if(!this.photoPromise){this.photoVertices=0;this.photoPromise=new Promise((resolve,reject)=>{this.resolvePhoto=resolve;this.rejectPhoto=reject;this.worker.postMessage({type:'natural'});});}return this.photoPromise;}
- requestMask(z,view){view.maskTicket=(view.maskTicket||0)+1;this.worker.postMessage({type:'mask',axis:'native',z,target:view.element.id,peak_rule:view.peakRule,request_id:view.maskTicket});}
- requestSection(axis,offset_mm,sampling_mm,view,frame){view.maskTicket=(view.maskTicket||0)+1;this.worker.postMessage({type:'section',axis,offset_mm,sampling_mm,frame,target:view.element.id,peak_rule:view.peakRule,request_id:view.maskTicket});}
+ requestMask(z,view){if(view.sectionOnly||view.showPlane)this.loadSectionVolume();view.maskTicket=(view.maskTicket||0)+1;this.worker.postMessage({type:'mask',axis:'native',z,target:view.element.id,peak_rule:view.peakRule,request_id:view.maskTicket});}
+ requestSection(axis,offset_mm,sampling_mm,view,frame){if(view.sectionOnly||view.showPlane)this.loadSectionVolume();view.maskTicket=(view.maskTicket||0)+1;this.worker.postMessage({type:'section',axis,offset_mm,sampling_mm,frame,target:view.element.id,peak_rule:view.peakRule,request_id:view.maskTicket});}
  configure(v,part=0,offset=0){const u=this.uniforms;u.uTubeOverlay.value=0;u.uTubeSlab.value=0;u.uContour.value=!v.contours?0:v.peakRule==='conservative6MAD'?2:1;u.uPoints.value=v.mesh==='vertices'&&this.ready?1:0;u.uAppearance.value=v.mode===11&&!this.photoReady?(v.pendingPhotoMode??2):v.mode;u.uPart.value=part;u.uRoot.value=this.rootLevel;u.uTransition.value=this.transition;u.uCurvature.value=this.curvature;const m=v.maskRecord;u.uMask.value=v.maskTexture||this.stubMask;if(m){u.uMaskOrigin.value.set(...m.plane_origin_mm);u.uMaskU.value.set(...m.u);u.uMaskV.value.set(...m.v);u.uMaskExtent.value.set(m.width*m.sampling_mm,m.height*m.sampling_mm,m.sampling_mm);u.uMaskSpacing.value=m.sampling_mm;}u.uOffset.value.set(0,0,offset);u.uPlane.value=0;u.uGrid.value=this.ready?1:0;u.uSize.value=this.size/100;u.uMaskBefore.value=v.maskBefore?1:0;u.uClipEnabled.value=v.cut==='none'?0:1;const pca=v.cut==='oblique'?v.userFrame:v.cut.startsWith('pca')?this.config.pca.axes[Number(v.cut.slice(3))-1]:null;u.uNativeClip.value=pca?2:v.cut==='native'?1:0;if(pca)u.uAxis.value.set(...pca.normal);else u.uAxis.value.set(v.cut==='x'?1:0,v.cut==='y'?1:0,v.cut==='z'?1:0);u.uClip.value=pca?v.cutValue:v.cut==='native'?this.config.mask.scanner_origin_xyz_mm[2]+v.cutValue*.018:v.cutValue/(this.size/100);u.uSide.value=v.flip;this.material.uniformsNeedUpdate=true;}
  upload(group){
   const visible=this.bundles.map(g=>g.visible);this.bundles.forEach(g=>g.visible=false);const priorPreview=this.preview?.visible;if(this.preview)this.preview.visible=false;group.visible=true;
@@ -666,7 +696,7 @@ export class NativeEngine{
   v.element.dataset.nativeLayer=v.sectionOnly?'section':'surface';
   const outline={whole:0,root:-1,crown:1,transition:2,split:2}[this.part]??0;
   const passes=[[v.sectionOnly?0:outline,0]];
-  const atlas=v.cavityAtlasMode&&!v.sectionOnly?this.cavityAtlas:null;
+  const atlas=v.cavityAtlasMode&&(!v.sectionOnly||v.cut!=='none')?this.cavityAtlas:null;
   const tubes=Boolean(!atlas&&v.microtubes&&this.microtubeScene);
   const finalTubes=tubes&&v.tubeFinal&&v.cut!=='none';
   const localTubes=tubes&&!finalTubes&&v.cut!=='none';

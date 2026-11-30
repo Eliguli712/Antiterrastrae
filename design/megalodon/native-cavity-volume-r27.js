@@ -4,19 +4,24 @@ const modeNumber = {volume:1,shape:2,depth:3};
 const vertexShader = `
 precision highp float;
 precision highp int;
+precision highp sampler2D;
 in vec3 position,metrics;
 uniform mat4 projectionMatrix,modelViewMatrix;
 uniform mat3 uR;
 uniform vec3 uT,uOrigin,uPCACenter,uAxis;
-uniform float uPitch,uCenter,uSize,uPixelSize,uSide,uClip;
+uniform float uPitch,uCenter,uSize,uPixelSize,uSide,uClip,uSlabHalf;
 uniform int uNativeClip,uClipEnabled,uMode;
 uniform sampler2D uPalette;
 out vec3 vColour;
+flat out vec3 vMetrics;
+flat out int vSlice;
 void main(){
   vec3 source=uOrigin+position*uPitch;
   vec3 display=uR*source+uT-vec3(0.,0.,uCenter);
   float coordinate=uNativeClip==1?source.z:uNativeClip==2?dot(source-uPCACenter,uAxis):dot(display,uAxis);
-  if(uClipEnabled==1&&(coordinate-uClip)*uSide>0.){
+  float signedOffset=coordinate-uClip;
+  bool outsideSlab=uSlabHalf>0.&&(signedOffset < -uSlabHalf || signedOffset >= uSlabHalf);
+  if(outsideSlab||(uSlabHalf==0.&&uClipEnabled==1&&signedOffset*uSide>0.)){
     gl_Position=vec4(2.,2.,2.,1.);
     gl_PointSize=1.;
     return;
@@ -31,6 +36,8 @@ void main(){
     ivec2 index=uMode==1?ivec2(int(metrics.x),0):ivec2(int(metrics.z),1);
     vColour=texelFetch(uPalette,index,0).rgb;
   }
+  vMetrics=metrics;
+  vSlice=int(position.z);
   gl_Position=projectionMatrix*modelViewMatrix*vec4(display*uSize,1.);
   gl_PointSize=uPixelSize;
 }`;
@@ -42,6 +49,142 @@ void main(){
   if(length(gl_PointCoord-vec2(.5))>.5)discard;
   fragColour=vec4(vColour,1.);
 }`;
+
+const accumulationShader = `
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+flat in vec3 vMetrics;
+flat in int vSlice;
+uniform sampler2D uSliceWeight;
+uniform int uMode;
+out vec4 fragColour;
+void main(){
+  vec2 displacement=gl_PointCoord-vec2(.5);
+  float radiusSquared=dot(displacement,displacement)*16.;
+  if(radiusSquared>4.)discard;
+  float weight=texelFetch(uSliceWeight,ivec2(vSlice,0),0).r*exp(-.5*radiusSquared);
+  if(uMode==2){
+    vec4 channels=vec4(0.);
+    channels[int(vMetrics.y)]=weight;
+    fragColour=channels;
+  }else{
+    float value=uMode==1?vMetrics.x:vMetrics.z;
+    fragColour=vec4(weight*value/255.,weight,0.,0.);
+  }
+}`;
+const compositeVertex = `
+precision highp float;
+in vec3 position;
+in vec2 uv;
+out vec2 vUv;
+void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}
+`;
+const compositeShader = `
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+in vec2 vUv;
+uniform sampler2D uAccumulated,uPalette;
+uniform int uMode;
+out vec4 fragColour;
+
+void main(){
+  vec4 accumulation=texture(uAccumulated,vUv);
+  vec3 colour;
+  float density;
+  if(uMode==2){
+    density=dot(accumulation,vec4(1.));
+    int k=accumulation.x>=accumulation.y?0:1;
+    if(accumulation.z>accumulation[k])k=2;
+    if(accumulation.w>accumulation[k])k=3;
+    if(k==0)colour=vec3(121.,112.,146.)/255.;
+    else if(k==1)colour=vec3(81.,162.,162.)/255.;
+    else if(k==2)colour=vec3(114.,204.,242.)/255.;
+    else colour=vec3(240.,160.,96.)/255.;
+  }else{
+    density=accumulation.g;
+    int index=int(clamp(round(255.*accumulation.r/max(density,1e-5)),0.,255.));
+    colour=texelFetch(uPalette,ivec2(index,uMode==1?0:1),0).rgb;
+  }
+  if(density<.01)discard;
+  float opacity=.97*(1.-exp(-.16*density));
+  fragColour=vec4(colour,opacity);
+}`;
+
+async function loadDisplayWeights(record){
+  try {
+    const path=new URL('./assets/ct-atlas-r26/native-cavity-display-r28.json',import.meta.url);
+    const response=await fetch(path);
+    if(!response.ok)return null;
+    const config=await response.json();
+    const z=record.shape_zyx[0];
+    if(config.schema!=='native-cavity-display-band-weights-r28' ||
+       config.source_cavity_data_sha256!==record.sha256 ||
+       config.weights_z.length!==z ||
+       config.weights_z.some(value=>!Number.isFinite(value)||value<=0||value>3))return null;
+    const weights=new THREE.DataTexture(Float32Array.from(config.weights_z),z,1,THREE.RedFormat,THREE.FloatType);
+    weights.minFilter=weights.magFilter=THREE.NearestFilter;
+    weights.needsUpdate=true;
+    return {texture:weights,sigmaMm:config.render_sigma_mm};
+  }catch {return null;}
+}
+
+function makeAccumulator(geometry,uniforms,weights){
+  const camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  const blendModel={
+    vertexShader,fragmentShader:accumulationShader,glslVersion:THREE.GLSL3,
+    uniforms:{...uniforms,uSliceWeight:{value:weights.texture}},
+    transparent:true, depthTest:false, depthWrite:false,
+    blending:THREE.CustomBlending, blendEquation:THREE.AddEquation,
+    blendSrc:THREE.OneFactor, blendDst:THREE.OneFactor, toneMapped:false,
+  };
+  const material=new THREE.RawShaderMaterial(blendModel);
+  const points=new THREE.Points(geometry,material);
+  points.frustumCulled=false;
+  const scene=new THREE.Scene();
+  scene.add(points);
+  const target=new THREE.WebGLRenderTarget(1,1,{
+    type:THREE.HalfFloatType, minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter,
+    depthBuffer:false, stencilBuffer:false, generateMipmaps:false,
+  });
+  const compositeMaterial=new THREE.RawShaderMaterial({
+    vertexShader:compositeVertex, fragmentShader:compositeShader, glslVersion:THREE.GLSL3,
+    uniforms:{uMode:uniforms.uMode,uPalette:uniforms.uPalette,uAccumulated:{value:target.texture}},
+    transparent:true, depthTest:false, depthWrite:false, toneMapped:false,
+  });
+  const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),compositeMaterial);
+  quad.frustumCulled=false;
+  const composite=new THREE.Scene();
+  composite.add(quad);
+  const viewport=new THREE.Vector4(), scissor=new THREE.Vector4(), clear=new THREE.Color();
+  return {
+    draw(renderer,view,pixelsPerMm){
+      renderer.getViewport(viewport);
+      renderer.getScissor(scissor);
+      renderer.getClearColor(clear);
+      const clearAlpha=renderer.getClearAlpha();
+      const scissorTest=renderer.getScissorTest();
+      const savedTarget=renderer.getRenderTarget();
+      const width=Math.max(1,Math.ceil(viewport.z));
+      const height=Math.max(1,Math.ceil(viewport.w));
+      if(target.width!==width||target.height!==height)target.setSize(width,height);
+      uniforms.uPixelSize.value=Math.min(28,Math.max(3.,4*weights.sigmaMm*pixelsPerMm));
+      material.uniformsNeedUpdate=true;
+      renderer.setRenderTarget(target);
+      renderer.setClearColor(0,0);
+      renderer.clear(true,false,false);
+      renderer.render(scene,view.camera);
+      renderer.setRenderTarget(savedTarget);
+      renderer.setViewport(viewport);
+      renderer.setScissor(scissor);
+      renderer.setScissorTest(scissorTest);
+      renderer.setClearColor(clear,clearAlpha);
+      compositeMaterial.uniformsNeedUpdate=true;
+      renderer.render(composite,camera);
+    },
+  };
+}
 
 function loadBytes(persistent) {
   return new Promise((resolve,reject)=>{
@@ -84,7 +227,7 @@ export async function createCavityVolume(engine, center) {
     uSide:source.uSide,uClip:source.uClip,uNativeClip:source.uNativeClip,uClipEnabled:source.uClipEnabled,
     uOrigin:{value:new THREE.Vector3(...record.registered_origin_xyz_mm)},
     uPitch:{value:record.pitch_mm},uCenter:{value:center},
-    uPixelSize:{value:1},uPalette:{value:texture},uMode:{value:1},
+    uPixelSize:{value:1},uPalette:{value:texture},uMode:{value:1},uSlabHalf:{value:0},
   };
   const material=new THREE.RawShaderMaterial({
     vertexShader,fragmentShader,uniforms,glslVersion:THREE.GLSL3,toneMapped:false,
@@ -92,19 +235,34 @@ export async function createCavityVolume(engine, center) {
   const points=new THREE.Points(geometry,material);
   points.frustumCulled=false;
   scene.add(points);
-  const displayPitch=record.pitch_mm*new THREE.Vector3(1,0,0).applyMatrix3(source.uR.value).length();
+  const transformScale=new THREE.Vector3(1,0,0).applyMatrix3(source.uR.value).length();
+  const displayWeights=await loadDisplayWeights(record);
+  let accumulator;
   return {
     record,
     draw(renderer,view,viewportHeight){
       const camera=view.camera;
       const ratio=renderer.getPixelRatio();
       uniforms.uMode.value=modeNumber[view.cavityAtlasMode];
-      const nativePixelSize=displayPitch*source.uSize.value*camera.zoom*viewportHeight/(camera.top-camera.bottom);
-      uniforms.uPixelSize.value=Math.min(32,Math.max(1.4,nativePixelSize)*ratio);
+      const pixelsPerMm=transformScale*source.uSize.value*camera.zoom*viewportHeight/(camera.top-camera.bottom);
+      const section=view.sectionOnly&&view.cut!=='none';
+      const cutFrame=engine.motionFrames[view.cut];
+      uniforms.uSlabHalf.value=section?record.pitch_mm/(2*(cutFrame?.canonical?cutFrame.scale:1)):0;
+      const through=section||view.cavityAtlasThrough!==false;
+      const smooth=through&&!section&&view.cavityAtlasSourceMarks!==true&&displayWeights&&
+        renderer.extensions.has('EXT_color_buffer_float');
+      if(smooth){
+        accumulator??=makeAccumulator(geometry,uniforms,displayWeights);
+        view.element.dataset.cavityAtlasDisplay='band-balanced';
+        accumulator.draw(renderer,view,pixelsPerMm);
+        return;
+      }
+      view.element.dataset.cavityAtlasDisplay=section?'source-slab':'source-voxels';
+      uniforms.uPixelSize.value=Math.min(32,Math.max(1.4,record.pitch_mm*pixelsPerMm)*ratio);
       material.uniformsNeedUpdate=true;
-      if(view.cavityAtlasThrough!==false)renderer.clearDepth();
+      if(through)renderer.clearDepth();
       renderer.render(scene,camera);
-      if(view.cavityAtlasThrough!==false)renderer.clearDepth();
+      if(through)renderer.clearDepth();
     },
   };
 }

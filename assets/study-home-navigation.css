@@ -1,0 +1,30 @@
+.subpage-home-links {
+  box-sizing:border-box;
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.55rem 1.25rem;
+  align-items:center;
+  margin:0;
+  padding:.65rem clamp(.95rem,3.6vw,3rem);
+  background:#0e222a;
+  border-bottom:1px solid #43616a;
+  color:#c9e0d9;
+  font:400 .93rem/1.4 Georgia,"Times New Roman",serif;
+}
+.subpage-home-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:2rem;
+  gap:.45em;
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+}
+.subpage-home-links a::before {content:"←";}
+.subpage-home-links a:focus-visible {
+  outline:2px solid #8fded0;
+  outline-offset:3px;
+}
+html[data-home-nav-embedded="true"] .subpage-home-links {display:none;}

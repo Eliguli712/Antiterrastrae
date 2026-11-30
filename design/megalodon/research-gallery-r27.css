@@ -113,3 +113,22 @@
 @media(max-width:800px) {
  .local-stress-planes {grid-template-columns:1fr;}
 }
+
+#internal .ct-movie-grid .native-axis-fold > summary {
+  display:flex;
+  align-items:flex-end;
+  gap:.55rem;
+  block-size:2.65em;
+  margin:0 0 .7rem;
+  color:#dfeded;
+  font:normal clamp(1.2rem,1.6vw,1.6rem)/1.32 ExhibitionSerif,Georgia,serif;
+  cursor:pointer;
+}
+#internal .ct-movie-grid .native-axis-fold > summary h3 {
+  font:inherit;
+  margin:0;
+}
+.native-axis-fold > summary::-webkit-details-marker {display:none;}
+.native-axis-fold > summary::before {content:"▸";color:#a7e6dd;flex:none;}
+.native-axis-fold[open] > summary::before {content:"▾";}
+.native-axis-fold > summary:focus-visible {outline:2px solid #a7e6dd;outline-offset:4px;}
