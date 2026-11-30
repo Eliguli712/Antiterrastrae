@@ -16,6 +16,39 @@
       "source": "/design/megalodon",
       "destination": "/design/megalodon/gallery",
       "permanent": false
+    },
+    {
+      "source": "/orca",
+      "has": [
+        {
+          "type": "host",
+          "value": "liveorca\\.com"
+        }
+      ],
+      "destination": "/orca/gallery",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/orca/gallery",
+      "has": [
+        {
+          "type": "host",
+          "value": "liveorca\\.com"
+        }
+      ],
+      "destination": "https://live-orca.vercel.app/"
+    },
+    {
+      "source": "/orca/:asset+",
+      "has": [
+        {
+          "type": "host",
+          "value": "liveorca\\.com"
+        }
+      ],
+      "destination": "https://live-orca.vercel.app/:asset"
     }
   ]
 }
