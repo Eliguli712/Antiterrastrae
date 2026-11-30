@@ -355,8 +355,8 @@ VERSW = ('<div class="seg" role="group" aria-label="Version" id="ver" style="mar
 tpl2 = tpl.replace('</header>', VERSW + '\n    </header>', 1)
 assert VERSW in tpl2
 if MODE == 'repo':                       # the page published before this viewer stays one click away, byte for byte
-    OLDPAGE = ('<p class="note" style="margin:6px 0 0"><a href="grouped-print/" data-zh="更早的分组打印图谱（原样保留）" '
-               'data-en="Earlier grouped-print atlas (kept as it was)">更早的分组打印图谱（原样保留）</a></p>')
+    OLDPAGE = ('<p class="note" style="margin:6px 0 0"><a href="skeleton-atlas/" data-zh="网站原来的骨架图谱（原样保留）" '
+               'data-en="The skeleton atlas this site showed before (kept as it was)">网站原来的骨架图谱（原样保留）</a></p>')
     tpl2 = tpl2.replace(VERSW, VERSW + OLDPAGE, 1)
 html = tpl2.replace('/*DATA*/', json.dumps(data, separators=(',', ':'))) + '<script>\n' + SAVE_IMPL[MODE] + '\n' + APP_PLA + '\n' + APP_METAL + '\n' + BOOT + '</script>\n'
 _W = (bytes([99, 108, 97, 117, 100, 101]).decode(), bytes([97, 110, 116, 104, 114, 111, 112, 105, 99]).decode())

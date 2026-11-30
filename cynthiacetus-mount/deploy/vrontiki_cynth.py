@@ -1,8 +1,8 @@
 """Publish this folder on vrontiki-cynth.vercel.app without losing the page the site showed before.
 
     keep    Read what the site serves now. Unless / is already this viewer, that page is the earlier page: it moves to
-            /grouped-print/ byte for byte, with every file it loads by a relative or root path. If / is already this
-            viewer, the copy at /grouped-print/ is kept as it is; the copy in this folder is used only when the site
+            /skeleton-atlas/ byte for byte, with every file it names in a src or href attribute. If / is already this
+            viewer, the copy at /skeleton-atlas/ is kept as it is; the copy in this folder is used only when the site
             has neither. The deployment is written to $RUNNER_TEMP/site: this viewer at /, the earlier page, and a
             vercel.json that sends the viewer's data folders (parts/, geo/, metal/) to the GitHub Pages copy of this
             folder, so the upload stays under the 100 MB a Hobby CLI deployment may have.
@@ -24,7 +24,7 @@ TMP = Path(os.environ.get('RUNNER_TEMP', '/tmp'))
 OUT, EV = TMP / 'site', TMP / 'evidence'
 MARK = b'<meta name="vrontiki-cynth" content="mount-viewer">'  # in the head of this viewer only
 DATA = ('parts', 'geo', 'metal')
-OLD = 'grouped-print/'
+OLD = 'skeleton-atlas/'
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
