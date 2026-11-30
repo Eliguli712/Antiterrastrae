@@ -1,11 +1,24 @@
 import{mountInlineVideoControls}from'./inline-video-controls-r17.js?v=3';
 import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=15';
-import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=19';
+import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=20';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
 import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=3';
 import{layoutCadScale}from'./cad-palaeo-ruler-r14.js?v=2';
-const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return r.json();};
+async function get(url){
+ const request=new AbortController();
+ const timeout=setTimeout(()=>request.abort(),20000);
+ const file=new URL(url,location.href).pathname.split('/').pop();
+ try{
+  const response=await fetch(url,{signal:request.signal});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  return await response.json();
+ }catch(error){
+  throw Error(file+': '+(request.signal.aborted?'request timed out':error.message));
+ }finally{
+  clearTimeout(timeout);
+ }
+}
 const count=n=>Number(n).toLocaleString('en-US'),q=s=>document.querySelector(s),qa=s=>document.querySelectorAll(s);
 const state={size:50,part:'whole',root:51.3,gap:6,transition:10,curvature:8,pose:'front',rulerFixed:true,rulerX:0,rulerZ:0,sync:true};
 const modes=[['0','Original 3MF colours'],['1','Voxel mask · before colour'],['2','Original masked CT intensity'],['3','Art · basic filtration'],['4','Art · matte MPPCA'],['5','MPPCA display residual'],['6','Native voxels · exact 18 µm plane'],['7','MPPCA voxel reconstructed CT intensity'],['8','Cavities · native void contours'],['9','Fossil colours · all angles'],['10','Region colours · matte PLA'],['11','Archived photographic appearance']];
@@ -419,6 +432,10 @@ liveCut.onclick=()=>{
   recorder.end();
   slicePanels?.stop();
  });
+function updateFigurePhotoControls(){
+ const available=Boolean((engine.preview||engine.ready)&&!engine.failed&&engine.uniforms.uFigurePhotoReady.value);
+ qa('.native-appearance option[value="9"],.native-figure-photo').forEach(control=>control.disabled=!available);
+}
 function graphicsUI(status){
  const ready=status==='ready',busy=status==='loading',button=q('#nativeFull3D');
  const movable=Boolean(engine.preview||ready)&&!engine.failed;
@@ -443,7 +460,7 @@ function graphicsUI(status){
  }
  q('#nativeMicrotubes').disabled=!movable;
  qa('.native-appearance option[value="11"]').forEach(o=>o.disabled=!ready);
- qa('.native-appearance option[value="9"],.native-figure-photo').forEach(option=>option.disabled=!movable||!engine.config.figurePhoto);
+ updateFigurePhotoControls();
  for(const entry of viewList){
   if(canSampleCut(entry.view))requestCut(entry);
   else if(entry.sweeping)setSweep(entry,false);
@@ -769,12 +786,33 @@ function activateUI(){
 function sourceState(){
  for(const{card,view}of viewList){const el=card.querySelector('.native-view-count');if(view.static||(!engine.preview&&!engine.ready)||engine.failed||engine.lost){el.textContent='74,293,846 source triangles · complete static reference';}else if(view.cavityAtlasMode&&view.sectionOnly){el.textContent='Native cavity layer · 18 µm slab · shared atlas palette';}else if(view.cavityAtlasMode&&!view.sectionOnly){el.textContent='Native cavity atlas · 18 µm voxel samples · '+(engine.ready?'full 74M shell resident':'3D shell preview');}else if(view.microtubes&&view.microtubesOnly){el.textContent='CT microtube candidates · native surface hidden';}else if(engine.ready&&view.sectionOnly){el.textContent='Live native CT section · 74,293,846 source triangles resident';}else if(engine.ready&&view.mode===11&&!engine.photoReady){el.textContent='74,293,846 source faces resident · preparing original natural photograph colours';}else if(engine.ready){el.textContent=`74,293,846 original source triangles · ${view.mesh==='vertices'?'complete native mesh vertices':'complete shared 3D'}${state.part==='whole'?'':state.part==='split'?' · crown, transition and root boundaries':' · '+state.part+' visible'}`;}else if(engine.preview){el.textContent=`${count(engine.preview.userData.faces)}-face rotatable preview${engine.fullLoading? ` · loading ${count(engine.faces)} / 74,293,846 native faces`:''}`;}view.element.dataset.sharedGpu=String(Boolean(engine.ready));}
 }
+async function loadFigurePhoto(){
+ try{
+  const base=new URL('./assets/figure1-photo-projection/',location.href);
+  const record=await get(new URL('manifest.json',base));
+  const response=await fetch(new URL(record.file,base),{cache:'force-cache'});
+  if(!response.ok)throw Error('Figure 1 photo projection unavailable');
+  const [width,height]=record.size;
+  const pixels=width*height;
+  if(![width,height].every(side=>Number.isInteger(side)&&side>0))throw Error('Figure 1 photo texture dimensions are invalid');
+  const buffer=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if(buffer.byteLength!==pixels*8)throw Error('Figure 1 photo texture dimensions do not match');
+  const rgba=new Uint8Array(buffer,0,pixels*4),depth=new Float32Array(buffer,pixels*4,pixels);
+  engine.setFigurePhoto(record.size,record.bounds,rgba,depth);
+  updateFigurePhotoControls();
+ }catch(error){
+  console.info(error.message);
+ }
+}
+
 try{
  const depthRecord='./assets/native-depth-playback/depth-pca-movies.json';
- const [catalogue,depthMovies]=await Promise.all([
+ const [catalogue,depthMovies,batch]=await Promise.all([
   get('./assets/native-interactive-publication.json?v=6'),
-  get(depthRecord).catch(()=>null)
+  get(depthRecord).catch(()=>null),
+  get('./assets/native74-batch-publication.json?v=1')
  ]);
+ pub=batch;
  interactive=depthMovies?{...catalogue,movies:depthMovies.movies,movie_record:depthRecord}:catalogue;
  cavityMovie=mountAxisMovies(interactive,undefined,async({axis,offset})=>{
   const entry=viewList.find(view=>view.key==='internal');
@@ -790,7 +828,6 @@ try{
   cavityMovie.host.querySelector('summary').focus({preventScroll:true});
  }));
  updateCavityPlayback();
- pub=await get('./assets/native74-batch-publication.json?v=1');
  hydrateOtherContent(pub,interactive);
  renderAnalysis(q('#batchScientificAnalysis'),pub.analysis);
  mountInlineVideoControls(document);
@@ -806,17 +843,7 @@ try{
  }
  if(natural)natural.chunks=natural.chunks.map(p=>({...p,url:new URL(p.url,interactive.natural.base).href}));
  const absolute=(part,base)=>({...part,url:new URL(part.url,base).href});geometry.chunks=geometry.chunks.map(p=>absolute(p,interactive.base));mask.slabs=mask.slabs.map(p=>absolute(p,interactive.base));volume.file=absolute(volume.file,interactive.base);preview.file=absolute(preview.file,interactive.base);
- const figurePhoto=await get('./assets/figure1-photo-projection/manifest.json').then(async record=>{
-  const url=new URL(record.file,new URL('./assets/figure1-photo-projection/',location.href));
-  const response=await fetch(url,{cache:'force-cache'});
-  if(!response.ok)throw Error('Figure 1 photo projection unavailable');
-  const buffer=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  const pixels=record.size[0]*record.size[1];
-  if(!Number.isInteger(pixels)||buffer.byteLength!==pixels*8)throw Error('Figure 1 photo texture dimensions do not match');
-  return {size:record.size,bounds:record.bounds,rgba:new Uint8Array(buffer,0,pixels*4),
-          depth:new Float32Array(buffer,pixels*4,pixels)};
- }).catch(()=>null);
- engine=new NativeEngine({geometry,volume,mask,preview,ruler,rulerMeasurement:data[13],pca,natural,figurePhoto,neckGuide:data[11].active_display_guide,extra_sources:[...interactive.extra_sources.map(part=>absolute(part,location.href)),NATIVE_TUBE_SOURCE],persistent:interactive.persistent},{
+ engine=new NativeEngine({geometry,volume,mask,preview,ruler,rulerMeasurement:data[13],pca,natural,neckGuide:data[11].active_display_guide,extra_sources:[...interactive.extra_sources.map(part=>absolute(part,location.href)),NATIVE_TUBE_SOURCE],persistent:interactive.persistent},{
   preview:()=>{graphicsUI(engine.fullLoading?'loading':'preview');note(engine.fullLoading?'Rotatable preview ready while the complete mesh loads.':engine.fullUnavailable||'Rotatable preview ready. Drag, pan, zoom or play a slow rotation.');},
   progress:d=>{q('#nativeLoadProgress').value=d.faces;sourceState();note(`Native detail preparing · ${count(d.faces)} / 74,293,846. Camera movement does not discard loaded source data.`);},
   graphicsState:graphicsUI,
@@ -914,8 +941,16 @@ try{
  foldSections(engine);
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=23',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=24',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
+ void loadFigurePhoto();
  if(location.hash==='#native-full-axial-scan')void openFullAxial();
-}catch(e){q('#nativeFull3D').disabled=true;q('#nativePrepareCache').disabled=true;note('The shared 3D visualizer could not start. Available static material and cavity videos remain accessible.');window.dispatchEvent(new Event('native-study-unavailable'));console.error(e);}
+}catch(error){
+ const message='The shared 3D viewer could not start. '+error.message;
+ q('#nativeFull3D').disabled=true;
+ q('#nativePrepareCache').disabled=true;
+ note(message);
+ window.dispatchEvent(new CustomEvent('native-study-unavailable',{detail:{message}}));
+ throw error;
+}

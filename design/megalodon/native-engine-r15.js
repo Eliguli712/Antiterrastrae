@@ -232,17 +232,13 @@ export class NativeEngine{
   const bias=Array.isArray(v.scanSliceBias)&&v.scanSliceBias.length===v.shape_xyz[2]?v.scanSliceBias:[0];
   const sliceBias=new THREE.DataTexture(new Float32Array(bias),1,bias.length,THREE.RedFormat,THREE.FloatType);
   sliceBias.needsUpdate=true;
-  const photograph=config.figurePhoto;
-  const dims=photograph?.size||[1,1];
-  const rgba=new THREE.DataTexture(photograph?.rgba||new Uint8Array(4),...dims,THREE.RGBAFormat);
-  rgba.minFilter=rgba.magFilter=THREE.NearestFilter;
+  const rgba=new THREE.DataTexture(new Uint8Array(4),1,1,THREE.RGBAFormat);
   rgba.needsUpdate=true;
-  const depthMap=new THREE.DataTexture(photograph?.depth||new Float32Array([1e3]),...dims,THREE.RedFormat,THREE.FloatType);
-  depthMap.minFilter=depthMap.magFilter=THREE.NearestFilter;
+  const depthMap=new THREE.DataTexture(new Float32Array([1e3]),1,1,THREE.RedFormat,THREE.FloatType);
   depthMap.needsUpdate=true;
-  this.uniforms={uFigurePhoto:{value:rgba},uFigureDepth:{value:depthMap},uFigurePhotoReady:{value:photograph?1:0},
+  this.uniforms={uFigurePhoto:{value:rgba},uFigureDepth:{value:depthMap},uFigurePhotoReady:{value:0},
    uFossilArchive:{value:stub.clone()},uFossilArchiveReady:{value:0},uFossilArchiveOrigin:{value:new THREE.Vector3()},uFossilArchiveExtent:{value:new THREE.Vector3(1,1,1)},
-   uFigurePhotoBounds:{value:new THREE.Vector4(...(photograph?.bounds||[0,0,1,1]))},uCTSliceBias:{value:sliceBias},uRefineSurface:{value:1},uNeckGuide:{value:neckTexture},uPointSize:{value:2},uPoints:{value:0},uContour:{value:0},uTubeOverlay:{value:0},uTubeSlab:{value:0},uPalette100:{value:0},uContourCoverage:{value:1},uR:{value:r},uInvR:{value:inverse},uT:{value:new THREE.Vector3(...config.geometry.display_affine_T)},uOffset:{value:new THREE.Vector3()},uMotionOrigin:{value:new THREE.Vector3()},uMotionHalfExtent:{value:new THREE.Vector3()},uSize:{value:.5},uGrid:{value:0},uPackOrigin:{value:new THREE.Vector3()},uPackShift:{value:new THREE.Vector3()},uVolume:{value:stub},uMask:{value:mask},uVolumeOrigin:{value:new THREE.Vector3(...v.source_edge_origin_xyz_mm)},uVolumeExtent:{value:new THREE.Vector3(...v.shape_xyz.map(n=>n*v.display_spacing_mm))},uTexel:{value:new THREE.Vector3(...v.shape_xyz.map(n=>1/n))},uVolumeReady:{value:0},uAxis:{value:new THREE.Vector3(0,1,0)},uClip:{value:0},uSide:{value:1},uRoot:{value:1.3},uTransition:{value:10},uCurvature:{value:8},uMaskSpacing:{value:.018},uMaskU:{value:new THREE.Vector3(1,0,0)},uMaskV:{value:new THREE.Vector3(0,1,0)},uPCACenter:{value:new THREE.Vector3(...config.pca.center_scanner_mm)},uClipEnabled:{value:0},uNativeClip:{value:0},uPart:{value:0},uAppearance:{value:0},uPlane:{value:0},uMaskBefore:{value:1},uMaskOrigin:{value:new THREE.Vector3(...config.mask.scanner_origin_xyz_mm.map(x=>x-.009))},uMaskExtent:{value:new THREE.Vector3(config.mask.native_shape_zyx[2]*.018,config.mask.native_shape_zyx[1]*.018,.018)}};
+   uFigurePhotoBounds:{value:new THREE.Vector4(0,0,1,1)},uCTSliceBias:{value:sliceBias},uRefineSurface:{value:1},uNeckGuide:{value:neckTexture},uPointSize:{value:2},uPoints:{value:0},uContour:{value:0},uTubeOverlay:{value:0},uTubeSlab:{value:0},uPalette100:{value:0},uContourCoverage:{value:1},uR:{value:r},uInvR:{value:inverse},uT:{value:new THREE.Vector3(...config.geometry.display_affine_T)},uOffset:{value:new THREE.Vector3()},uMotionOrigin:{value:new THREE.Vector3()},uMotionHalfExtent:{value:new THREE.Vector3()},uSize:{value:.5},uGrid:{value:0},uPackOrigin:{value:new THREE.Vector3()},uPackShift:{value:new THREE.Vector3()},uVolume:{value:stub},uMask:{value:mask},uVolumeOrigin:{value:new THREE.Vector3(...v.source_edge_origin_xyz_mm)},uVolumeExtent:{value:new THREE.Vector3(...v.shape_xyz.map(n=>n*v.display_spacing_mm))},uTexel:{value:new THREE.Vector3(...v.shape_xyz.map(n=>1/n))},uVolumeReady:{value:0},uAxis:{value:new THREE.Vector3(0,1,0)},uClip:{value:0},uSide:{value:1},uRoot:{value:1.3},uTransition:{value:10},uCurvature:{value:8},uMaskSpacing:{value:.018},uMaskU:{value:new THREE.Vector3(1,0,0)},uMaskV:{value:new THREE.Vector3(0,1,0)},uPCACenter:{value:new THREE.Vector3(...config.pca.center_scanner_mm)},uClipEnabled:{value:0},uNativeClip:{value:0},uPart:{value:0},uAppearance:{value:0},uPlane:{value:0},uMaskBefore:{value:1},uMaskOrigin:{value:new THREE.Vector3(...config.mask.scanner_origin_xyz_mm.map(x=>x-.009))},uMaskExtent:{value:new THREE.Vector3(config.mask.native_shape_zyx[2]*.018,config.mask.native_shape_zyx[1]*.018,.018)}};
   this.material=new THREE.RawShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:this.uniforms,glslVersion:THREE.GLSL3,side:THREE.DoubleSide,toneMapped:false});
   this.configureMotionPlanes();
   try{
@@ -618,6 +614,20 @@ export class NativeEngine{
  }
  setWood(enabled){this.scaleBoard.material=enabled?this.woodMaterial:this.whiteMaterial;this.dirty=true;}
  zoom(v,level){v.camera.zoom=level;v.camera.updateProjectionMatrix();v.controls.update();if(this.sync)this.synchronize(v);this.dirty=true;}
+ setFigurePhoto(size,bounds,rgba,depth){
+  const colour=new THREE.DataTexture(rgba,...size,THREE.RGBAFormat);
+  colour.needsUpdate=true;
+  const distance=new THREE.DataTexture(depth,...size,THREE.RedFormat,THREE.FloatType);
+  distance.needsUpdate=true;
+  const uniforms=this.uniforms;
+  uniforms.uFigurePhoto.value.dispose();
+  uniforms.uFigureDepth.value.dispose();
+  uniforms.uFigurePhoto.value=colour;
+  uniforms.uFigureDepth.value=distance;
+  uniforms.uFigurePhotoBounds.value.fromArray(bounds);
+  uniforms.uFigurePhotoReady.value=1;
+  this.dirty=true;
+ }
  setFossilArchive(record,rgba){
   const texture=new THREE.Data3DTexture(rgba,...record.size);
   texture.format=THREE.RGBAFormat;
