@@ -5,6 +5,8 @@
   "main_manuscripts": 29,
   "pdf_entries": 223,
   "source_archives": 3,
+  "public_pdf_entries": 19,
+  "public_groups": 13,
   "groups": [
     {
       "id": "cubic-wallis",
@@ -21,7 +23,13 @@
           "listed_size": "0.45 MB",
           "saved_date": "2026-11-01",
           "kind": "pdf",
-          "title": "Cubic Wallis Products and Optimal Truncation at Integer Zeta Values — Version 01"
+          "title": "Cubic Wallis Products and Optimal Truncation at Integer Zeta Values — Version 01",
+          "public_edition": {
+            "file": "work-pdfs/cubic-wallis-01.pdf",
+            "pages": 11,
+            "bytes": 472840,
+            "sha256": "25b1e980b7c8d358143a71b698da35df5cb89edad264b4ecf3b1b42b9fd08ce9"
+          }
         }
       ],
       "main_work": true
@@ -41,7 +49,13 @@
           "listed_size": "0.81 MB",
           "saved_date": "2026-11-01",
           "kind": "pdf",
-          "title": "Polynomial and Implicit Power Recurrences: C++ Algorithms and Numerical Comparisons — Version 01"
+          "title": "Polynomial and Implicit Power Recurrences: C++ Algorithms and Numerical Comparisons — Version 01",
+          "public_edition": {
+            "file": "work-pdfs/polynomial-recurrences-01.pdf",
+            "pages": 24,
+            "bytes": 850896,
+            "sha256": "d0a1c8bea3774c329a7a511f2e5c3ba5a12cc8b0241f3e716a4413de9d0339a4"
+          }
         }
       ],
       "main_work": true
@@ -101,7 +115,13 @@
           "listed_size": "6.55 MB",
           "saved_date": "2026-11-01",
           "kind": "pdf",
-          "title": "Steiner and Pappus Chains: Recursive Inversion, Double Chains and Rotation — Version 01"
+          "title": "Steiner and Pappus Chains: Recursive Inversion, Double Chains and Rotation — Version 01",
+          "public_edition": {
+            "file": "work-pdfs/circle-chains-01.pdf",
+            "pages": 7,
+            "bytes": 6870426,
+            "sha256": "6767405e46e49c3b739ce722b9a19b40f20a2777fb90635293981e89d35fc532"
+          }
         },
         {
           "id": "libfile_5c6e1830867c81919cfc88a8c0cb7b46",
@@ -112,7 +132,13 @@
           "listed_size": "2.48 MB",
           "saved_date": "2026-06-30",
           "kind": "pdf",
-          "title": "Steiner and Pappus Chains: Recursive Inversion, Double Chains and Rotation — Version 02"
+          "title": "Steiner and Pappus Chains: Recursive Inversion, Double Chains and Rotation — Version 02",
+          "public_edition": {
+            "file": "work-pdfs/circle-chains-02.pdf",
+            "pages": 3,
+            "bytes": 2598910,
+            "sha256": "c95aec61366cc8e363e65ffb7159d4172c0f4ad86cb0791c0e3d267df4b1f999"
+          }
         }
       ],
       "main_work": true
@@ -132,7 +158,13 @@
           "listed_size": "0.49 MB",
           "saved_date": "2026-11-01",
           "kind": "pdf",
-          "title": "Draw-and-Eliminate Models: Absorbing Markov Chains, Martingales and Symmetry — Version 01"
+          "title": "Draw-and-Eliminate Models: Absorbing Markov Chains, Martingales and Symmetry — Version 01",
+          "public_edition": {
+            "file": "K_class_q_copy_m_slot_markov_symmetry_report.pdf",
+            "pages": 18,
+            "bytes": 518043,
+            "sha256": "2f9b2f35024d0aa6d424786d5fce3c22fb5a7929e04205e09cb73ad541325774"
+          }
         },
         {
           "id": "libfile_c5960afa81188191aa8545c3497fdb07",
@@ -194,7 +226,13 @@
           "listed_size": "0.35 MB",
           "saved_date": "2026-09-21",
           "kind": "pdf",
-          "title": "Grouped-Observation Multinomial Models: Probability Closure and Parameter Fitting — Version 01"
+          "title": "Grouped-Observation Multinomial Models: Probability Closure and Parameter Fitting — Version 01",
+          "public_edition": {
+            "file": "work-pdfs/grouped-logit-01.pdf",
+            "pages": 15,
+            "bytes": 371416,
+            "sha256": "9b0e4c3903aa533306ff5c7fb49bd85bd1664f04a6f5192482163baea26a6c45"
+          }
         }
       ],
       "main_work": true
@@ -225,7 +263,13 @@
           "listed_size": "0.12 MB",
           "saved_date": "2026-07-29",
           "kind": "pdf",
-          "title": "Kakeya-Type Sets: Conditional Reductions and Metric Measure Frameworks — Version 02"
+          "title": "Kakeya-Type Sets: Conditional Reductions and Metric Measure Frameworks — Version 02",
+          "public_edition": {
+            "file": "kakeya-conditional-reduction.pdf",
+            "pages": 3,
+            "bytes": 125333,
+            "sha256": "7df9afda60c33ebe1078913876a5b0955015eb576ddcc69e02d25dd44ca85d28"
+          }
         },
         {
           "id": "libfile_dab5363407208191b8de4715292a3de9",
@@ -298,7 +342,13 @@
           "listed_size": "9.33 MB",
           "saved_date": "2026-10-31",
           "kind": "pdf",
-          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 01"
+          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 01",
+          "public_edition": {
+            "file": "work-pdfs/megalodon-mechanics-01.pdf",
+            "pages": 9,
+            "bytes": 9781192,
+            "sha256": "619394a8153955569c7f18901643417d481ed7f3681f6447a8cec5f4420db345"
+          }
         },
         {
           "id": "libfile_5da3b17d3c448191bd8d75cd9fd71be4",
@@ -331,7 +381,13 @@
           "listed_size": "31.72 MB",
           "saved_date": "2026-10-24",
           "kind": "pdf",
-          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 04"
+          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 04",
+          "public_edition": {
+            "file": "work-pdfs/megalodon-mechanics-04.pdf",
+            "pages": 26,
+            "bytes": 33260270,
+            "sha256": "b7085c35e60b6a847f60e0eb9f636237c7bda47fb096cadd4f1cfa9f43240e5b"
+          }
         },
         {
           "id": "libfile_95c6a928606081918c6314fbde720933",
@@ -408,7 +464,13 @@
           "listed_size": "24.52 MB",
           "saved_date": "2026-07-06",
           "kind": "pdf",
-          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 11"
+          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 11",
+          "public_edition": {
+            "file": "work-pdfs/megalodon-mechanics-11.pdf",
+            "pages": 23,
+            "bytes": 25708636,
+            "sha256": "2dc6f3656a8ecc3fc24e73208542e346aee89e207da6bc4feeed4845735a01a6"
+          }
         },
         {
           "id": "libfile_43c873e871a48191a0afc40e6661e247",
@@ -430,7 +492,13 @@
           "listed_size": "24.51 MB",
           "saved_date": "2026-07-05",
           "kind": "pdf",
-          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 13"
+          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 13",
+          "public_edition": {
+            "file": "work-pdfs/megalodon-mechanics-13.pdf",
+            "pages": 20,
+            "bytes": 25700285,
+            "sha256": "a8c4f18151dabd9075f512c2955884bb11dfe93554328eca32290443141d70f5"
+          }
         },
         {
           "id": "libfile_26dd4d0052a08191b639543385a547e2",
@@ -562,7 +630,13 @@
           "listed_size": "24.15 MB",
           "saved_date": "2026-06-30",
           "kind": "pdf",
-          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 25"
+          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 25",
+          "public_edition": {
+            "file": "work-pdfs/megalodon-mechanics-25.pdf",
+            "pages": 15,
+            "bytes": 25325438,
+            "sha256": "609ac639c077a3fa477a39c2e7d9a7076455eba609376e769e338a1868b85894"
+          }
         },
         {
           "id": "libfile_0a22b3dc77e08191841def6a6b8add17",
@@ -573,7 +647,13 @@
           "listed_size": "28.95 MB",
           "saved_date": "2026-06-30",
           "kind": "pdf",
-          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 26"
+          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 26",
+          "public_edition": {
+            "file": "work-pdfs/megalodon-mechanics-26.pdf",
+            "pages": 31,
+            "bytes": 30354487,
+            "sha256": "6f1cc1073b5defe2cf52f7ce7f9b1158434f2ec5e66ccb5cbb9a8c87a90ad0fd"
+          }
         },
         {
           "id": "libfile_161fdb1741a0819182d1f7b01ec46500",
@@ -606,7 +686,13 @@
           "listed_size": "0.11 MB",
           "saved_date": "2026-05-05",
           "kind": "pdf",
-          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 29"
+          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 29",
+          "public_edition": {
+            "file": "work-pdfs/megalodon-mechanics-29.pdf",
+            "pages": 1,
+            "bytes": 118418,
+            "sha256": "9a8243cf213f5383a160fe8a355756e7b1929335db16f1ec66351ef5b25979e3"
+          }
         },
         {
           "id": "libfile_5bc86f734ec8819187f87751ae8a818b",
@@ -628,7 +714,13 @@
           "listed_size": "0.02 MB",
           "saved_date": "2026-05-05",
           "kind": "pdf",
-          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 31"
+          "title": "Tooth-Scale Stress Localisation in Megalodon: CT Calibration, Numerical Verification and Regional Sensitivity — Version 31",
+          "public_edition": {
+            "file": "work-pdfs/megalodon-mechanics-31.pdf",
+            "pages": 1,
+            "bytes": 23866,
+            "sha256": "89f228fac77812839e9cb973454ab7aeac84b46610ed68ec31e5bc57015b6507"
+          }
         },
         {
           "id": "libfile_2b13f07b25288191a4308866f9d986bc",
@@ -945,7 +1037,13 @@
           "listed_size": "0.24 MB",
           "saved_date": "2026-10-24",
           "kind": "pdf",
-          "title": "Body Mass in Large Cetaceans and Mesozoic Marine Reptiles — Version 01"
+          "title": "Body Mass in Large Cetaceans and Mesozoic Marine Reptiles — Version 01",
+          "public_edition": {
+            "file": "massa-corporis.pdf",
+            "pages": 17,
+            "bytes": 247190,
+            "sha256": "5e64608fb5053bb01e1730c0825118e7309e37cec36382fa9857944867ec67f3"
+          }
         }
       ],
       "main_work": true
@@ -1144,7 +1242,13 @@
           "listed_size": "0.69 MB",
           "saved_date": "2026-10-24",
           "kind": "pdf",
-          "title": "The Song Before Civilisation: Energetic, Cognitive and Medium Constraints on Marine Megafaunal Intelligence — Version 01"
+          "title": "The Song Before Civilisation: Energetic, Cognitive and Medium Constraints on Marine Megafaunal Intelligence — Version 01",
+          "public_edition": {
+            "file": "song-before-civilisation.pdf",
+            "pages": 7,
+            "bytes": 723479,
+            "sha256": "27e3bf7011a18340e47105f6bdd28fda260e1b8004ada4d72ae4d24a2048cb9f"
+          }
         }
       ],
       "main_work": true
@@ -1360,7 +1464,13 @@
           "listed_size": "0.06 MB",
           "saved_date": "2026-05-03",
           "kind": "pdf",
-          "title": "Compiling Semantic DAGs from Ancient Greek Universal Dependencies — Version 06"
+          "title": "Compiling Semantic DAGs from Ancient Greek Universal Dependencies — Version 06",
+          "public_edition": {
+            "file": "work-pdfs/greek-semantic-dags-06.pdf",
+            "pages": 8,
+            "bytes": 59884,
+            "sha256": "f69327d185f19c6c722790b77f4056866ee4cf2abf3f669709381b282faf839f"
+          }
         }
       ],
       "main_work": true
@@ -1960,7 +2070,13 @@
           "listed_size": "1.54 MB",
           "saved_date": "2026-07-15",
           "kind": "pdf",
-          "title": "Ancient Eurasian Populations: A Ternary Network Model and Evidence Protocol — Version 07"
+          "title": "Ancient Eurasian Populations: A Ternary Network Model and Evidence Protocol — Version 07",
+          "public_edition": {
+            "file": "work-pdfs/eurasian-networks-07.pdf",
+            "pages": 121,
+            "bytes": 1615823,
+            "sha256": "a839a8c460471bd974d76b21f48c8983955e6e75eef3e31e81dc7515a8a421d6"
+          }
         },
         {
           "id": "libfile_8409a22e448481919f2f31a740d3aaf8",

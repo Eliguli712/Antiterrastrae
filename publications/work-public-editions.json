@@ -1,0 +1,118 @@
+{
+  "editions": {
+    "libfile_e7e674838c4481919916d52a64a06910": {
+      "file": "work-pdfs/cubic-wallis-01.pdf",
+      "pages": 11,
+      "bytes": 472840,
+      "sha256": "25b1e980b7c8d358143a71b698da35df5cb89edad264b4ecf3b1b42b9fd08ce9"
+    },
+    "libfile_b47d819187e481919daf6635055e4c45": {
+      "file": "work-pdfs/polynomial-recurrences-01.pdf",
+      "pages": 24,
+      "bytes": 850896,
+      "sha256": "d0a1c8bea3774c329a7a511f2e5c3ba5a12cc8b0241f3e716a4413de9d0339a4"
+    },
+    "libfile_d02746cf8e048191b5c2d5d3f1015298": {
+      "file": "work-pdfs/circle-chains-01.pdf",
+      "pages": 7,
+      "bytes": 6870426,
+      "sha256": "6767405e46e49c3b739ce722b9a19b40f20a2777fb90635293981e89d35fc532"
+    },
+    "libfile_5c6e1830867c81919cfc88a8c0cb7b46": {
+      "file": "work-pdfs/circle-chains-02.pdf",
+      "pages": 3,
+      "bytes": 2598910,
+      "sha256": "c95aec61366cc8e363e65ffb7159d4172c0f4ad86cb0791c0e3d267df4b1f999"
+    },
+    "libfile_31432377f16881918b767d68b70bf550": {
+      "file": "K_class_q_copy_m_slot_markov_symmetry_report.pdf",
+      "pages": 18,
+      "bytes": 518043,
+      "sha256": "2f9b2f35024d0aa6d424786d5fce3c22fb5a7929e04205e09cb73ad541325774"
+    },
+    "libfile_ad5c2a10a1d48191957541553f1b8a53": {
+      "file": "work-pdfs/grouped-logit-01.pdf",
+      "pages": 15,
+      "bytes": 371416,
+      "sha256": "9b0e4c3903aa533306ff5c7fb49bd85bd1664f04a6f5192482163baea26a6c45"
+    },
+    "libfile_66273f78b48c81919ef682453ad295ac": {
+      "file": "kakeya-conditional-reduction.pdf",
+      "pages": 3,
+      "bytes": 125333,
+      "sha256": "7df9afda60c33ebe1078913876a5b0955015eb576ddcc69e02d25dd44ca85d28"
+    },
+    "libfile_e8de70bc5034819180f2a175864bcb1f": {
+      "file": "work-pdfs/megalodon-mechanics-01.pdf",
+      "pages": 9,
+      "bytes": 9781192,
+      "sha256": "619394a8153955569c7f18901643417d481ed7f3681f6447a8cec5f4420db345"
+    },
+    "libfile_bfbfb4b22acc8191863065da32ea53df": {
+      "file": "work-pdfs/megalodon-mechanics-04.pdf",
+      "pages": 26,
+      "bytes": 33260270,
+      "sha256": "b7085c35e60b6a847f60e0eb9f636237c7bda47fb096cadd4f1cfa9f43240e5b"
+    },
+    "libfile_b1e49dedccfc81918e881c5c34b2e258": {
+      "file": "work-pdfs/megalodon-mechanics-11.pdf",
+      "pages": 23,
+      "bytes": 25708636,
+      "sha256": "2dc6f3656a8ecc3fc24e73208542e346aee89e207da6bc4feeed4845735a01a6"
+    },
+    "libfile_16161ed669a88191928f3ca9b10c897f": {
+      "file": "work-pdfs/megalodon-mechanics-13.pdf",
+      "pages": 20,
+      "bytes": 25700285,
+      "sha256": "a8c4f18151dabd9075f512c2955884bb11dfe93554328eca32290443141d70f5"
+    },
+    "libfile_24e15a25e4e08191a067940f036fb59f": {
+      "file": "work-pdfs/megalodon-mechanics-25.pdf",
+      "pages": 15,
+      "bytes": 25325438,
+      "sha256": "609ac639c077a3fa477a39c2e7d9a7076455eba609376e769e338a1868b85894"
+    },
+    "libfile_0a22b3dc77e08191841def6a6b8add17": {
+      "file": "work-pdfs/megalodon-mechanics-26.pdf",
+      "pages": 31,
+      "bytes": 30354487,
+      "sha256": "6f1cc1073b5defe2cf52f7ce7f9b1158434f2ec5e66ccb5cbb9a8c87a90ad0fd"
+    },
+    "libfile_4f4476384d8c8191b6001e91a0c3fcaf": {
+      "file": "work-pdfs/megalodon-mechanics-29.pdf",
+      "pages": 1,
+      "bytes": 118418,
+      "sha256": "9a8243cf213f5383a160fe8a355756e7b1929335db16f1ec66351ef5b25979e3"
+    },
+    "libfile_a7c4c52814388191b71bf4283894bcac": {
+      "file": "work-pdfs/megalodon-mechanics-31.pdf",
+      "pages": 1,
+      "bytes": 23866,
+      "sha256": "89f228fac77812839e9cb973454ab7aeac84b46610ed68ec31e5bc57015b6507"
+    },
+    "libfile_4fb7785fd23c819193e92aeab35dc9ad": {
+      "file": "massa-corporis.pdf",
+      "pages": 17,
+      "bytes": 247190,
+      "sha256": "5e64608fb5053bb01e1730c0825118e7309e37cec36382fa9857944867ec67f3"
+    },
+    "libfile_0547a5d339ec8191a67a49721d168c3c": {
+      "file": "song-before-civilisation.pdf",
+      "pages": 7,
+      "bytes": 723479,
+      "sha256": "27e3bf7011a18340e47105f6bdd28fda260e1b8004ada4d72ae4d24a2048cb9f"
+    },
+    "libfile_c9ea558b7fb481918ea5d53061778e67": {
+      "file": "work-pdfs/eurasian-networks-07.pdf",
+      "pages": 121,
+      "bytes": 1615823,
+      "sha256": "a839a8c460471bd974d76b21f48c8983955e6e75eef3e31e81dc7515a8a421d6"
+    },
+    "libfile_b16e5e079144819195bd5b9681a3d711": {
+      "file": "work-pdfs/greek-semantic-dags-06.pdf",
+      "pages": 8,
+      "bytes": 59884,
+      "sha256": "f69327d185f19c6c722790b77f4056866ee4cf2abf3f669709381b282faf839f"
+    }
+  }
+}

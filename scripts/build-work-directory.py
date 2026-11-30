@@ -2,12 +2,13 @@
 
 No TeX commands or linked library documents are executed or downloaded. Original
 file identities and library access links are retained in the catalog data.
+Local, verified editions are linked directly.
 """
 from collections import OrderedDict
 from hashlib import sha256
 import html
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 from urllib.parse import parse_qs, urlsplit
 
@@ -154,39 +155,69 @@ def parse_source(text):
     return list(groups.values())
 
 
+def attach_public_editions(groups, out):
+    matches = json.loads((out / 'work-public-editions.json').read_text())['editions']
+    by_id = {entry['id']: entry for group in groups for entry in group['entries']}
+    for identity, edition in matches.items():
+        entry = by_id[identity]
+        name = edition['file']
+        filename = PurePosixPath(name)
+        if entry['kind'] != 'pdf' or filename.is_absolute() or '..' in filename.parts or not re.fullmatch(r'[A-Za-z0-9/_-]+\.pdf', name):
+            raise ValueError(f'Invalid public PDF path for {identity}')
+        path = out.joinpath(*filename.parts)
+        with path.open('rb') as stream:
+            if sha256(stream.read()).hexdigest() != edition['sha256'] or path.stat().st_size != edition['bytes']:
+                raise ValueError(f'Public PDF contents differ for {filename}')
+        if entry['pages'] is not None and entry['pages'] != edition['pages']:
+            raise ValueError(f'Public PDF page count differs for {filename}')
+        entry['public_edition'] = edition
+    return len(matches)
+
+
 def render_group(group):
     e = html.escape
     count = len(group['entries'])
     hosted = ''
+    public_count = sum('public_edition' in entry for entry in group['entries'])
     if group['hosted_document']:
-        hosted = f'<a class="hosted-edition" href="reader.html?paper={e(group["hosted_document"])}">Read hosted edition ↗</a>'
+        hosted = f'<a class="hosted-edition" href="reader.html?paper={e(group["hosted_document"])}">Read related public edition</a>'
     rows = []
     for entry in group['entries']:
         pages = '' if entry['kind'] == 'archive' else (f'{entry["pages"]} pages' if entry['pages'] else 'Page count not recorded')
         metadata = ' · '.join(value for value in [pages, entry['listed_size'], entry['saved_date']] if value)
         primary = '<span class="primary-label">Primary entry</span>' if entry['primary'] else ''
-        rows.append(f'<li data-entry="{e(entry["id"])}"><a href="library-entry.html?entry={e(entry["id"])}">{e(entry["title"])}</a>{primary}<small>{e(metadata)}</small></li>')
+        edition = entry.get('public_edition')
+        access = '<span class="edition-access public-edition">Public PDF</span>' if edition else '<span class="edition-access">Catalog access only</span>'
+        link = edition['file'] if edition else f'library-entry.html?entry={entry["id"]}'
+        attrs = 'data-public="true"' if edition else 'data-public="false" hidden'
+        rows.append(f'<li data-entry="{e(entry["id"])}" {attrs}><a href="{e(link)}">{e(entry["title"])}</a>{primary}{access}<small>{e(metadata)}</small></li>')
     main = 'Main manuscript' if group['main_work'] else ('Reference literature' if group['category'] == 'Reference Literature' else 'Additional material')
-    return f'''<details class="work-group" id="work-{group['id']}" data-category="{e(group['category'])}" data-title="{e(group['title'].lower())}"><summary><span><span class="work-category">{e(group['category'])} / {main}</span><strong>{e(group['title'])}</strong><small>{count} catalog {'entry' if count == 1 else 'entries'}</small></span><span class="expand" aria-hidden="true"></span></summary><div class="work-versions">{hosted}<ol>{''.join(rows)}</ol></div></details>'''
+    visible = 'data-has-public="true"' if public_count or hosted else 'data-has-public="false" hidden'
+    numbers = f'{count} catalog {"entry" if count == 1 else "entries"}'
+    availability = 'Public full text available' if public_count or hosted else 'Catalog access only'
+    return f'''<details class="work-group" {visible} id="work-{group['id']}" data-category="{e(group['category'])}" data-title="{e(group['title'].lower())}"><summary><span><span class="work-category">{e(group['category'])} / {main}</span><strong>{e(group['title'])}</strong><small>{numbers} · {availability}</small></span><span class="expand" aria-hidden="true"></span></summary><div class="work-versions">{hosted}<ol>{''.join(rows)}</ol></div></details>'''
 
 
 def main():
     source = SOURCE.read_bytes()
     groups = parse_source(source.decode())
-    result = {'date': '2026-11-01', 'display_language': 'en', 'source_sha256': sha256(source).hexdigest(),
-              'main_manuscripts': 29, 'pdf_entries': 223, 'source_archives': 3, 'groups': groups}
     out = ROOT / 'publications'
+    public_pdf_entries = attach_public_editions(groups, out)
+    public_groups = sum(bool(group['hosted_document']) or any('public_edition' in entry for entry in group['entries']) for group in groups)
+    result = {'date': '2026-11-01', 'display_language': 'en', 'source_sha256': sha256(source).hexdigest(),
+              'main_manuscripts': 29, 'pdf_entries': 223, 'source_archives': 3,
+              'public_pdf_entries': public_pdf_entries, 'public_groups': public_groups, 'groups': groups}
     (out / 'work-directory.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     options = ''.join(f'<option>{html.escape(category)}</option>' for category in SECTION_NAMES.values())
     document = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Research Works Directory · Eliguli Han</title><link rel="stylesheet" href="../assets/work-directory.css"><link rel="icon" href="data:,"></head><body>
-<header class="directory-header"><a href="../cv.html#manuscripts" target="_top">← Return to CV</a><p>ELIGULI HAN / RESEARCH WORKS DIRECTORY</p><h1>Research, notes &amp; creative work.</h1><p class="directory-intro">The complete supplied index, with English titles and categories. Source documents retain their original languages. Research manuscripts, reference literature and creative work are labelled separately.</p><div class="directory-stats"><span><b>29</b> main manuscripts</span><span><b>223</b> PDF entries</span><span><b>3</b> source archives</span></div></header>
-<main><aside class="access-note"><strong>Reading access</strong><p>Hosted editions open in this website's reader. Library versions open through your ChatGPT library and may require the account that owns the file. The index preserves versions and duplicate uploads; it does not make private library files public.</p></aside>
-<form class="directory-tools" role="search"><label>Find a work<input id="work-search" type="search" placeholder="Search English titles"></label><label>Category<select id="work-category"><option value="">All categories</option>{options}</select></label><button type="button" id="expand-all">Expand visible entries</button><button type="button" id="collapse-all">Collapse all</button><span id="work-results" role="status">51 groups · 226 catalog entries</span></form>
-<section id="work-groups" aria-label="Complete English works catalog">{''.join(render_group(group) for group in groups)}</section><p id="work-empty" hidden>No works match this search.</p><footer>Source index dated 1 November 2026, New York time. All 226 original file identities and access links are retained.</footer></main><script type="module" src="../assets/work-directory.js"></script></body></html>'''
+<header class="directory-header"><a href="../cv.html#manuscripts" target="_top">← Return to CV</a><p>ELIGULI HAN / RESEARCH WORKS DIRECTORY</p><h1>Research, notes &amp; creative work.</h1><p class="directory-intro">The complete supplied index, with English titles and categories. Source documents retain their original languages. Research manuscripts, reference literature and creative work are labelled separately.</p><div class="directory-stats"><span><b>29</b> main manuscripts</span><span><b>223</b> indexed PDFs</span><span><b>{public_pdf_entries}</b> verified public versions</span><span><b>3</b> source archives</span></div></header>
+<main><aside class="access-note"><strong>Reading access</strong><p>Public PDFs open directly without an account. Where a work has a related hosted edition, its link is shown separately. Choose All catalog records to see indexed versions that still require library access.</p></aside>
+<form class="directory-tools" role="search"><label>Find a work<input id="work-search" type="search" placeholder="Search English titles"></label><label>Category<select id="work-category"><option value="">All categories</option>{options}</select></label><label>Availability<select id="work-access"><option value="public" selected>Public full text</option><option value="all">All catalog records</option></select></label><button type="button" id="expand-all">Expand visible entries</button><button type="button" id="collapse-all">Collapse all</button><span id="work-results" role="status">{public_groups} groups with public full text</span></form>
+<section id="work-groups" aria-label="Complete English works catalog">{''.join(render_group(group) for group in groups)}</section><p id="work-empty" hidden>No works match this search.</p><footer>Source index dated 1 November 2026, New York time. The catalog records 226 source items, including alternate versions and archive files.</footer></main><script type="module" src="../assets/work-directory.js"></script></body></html>'''
     assert not re.search(r'[\u3400-\u9fff]', document)
     (out / 'research-index.html').write_text(document)
-    print(f'Built an English directory: {len(groups)} groups, 223 PDFs, 3 archives, 29 main manuscripts')
+    print(f'Built {len(groups)} work groups with {public_pdf_entries} exact public PDFs across {public_groups} groups')
 
 
 if __name__ == '__main__':
