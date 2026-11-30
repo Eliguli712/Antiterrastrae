@@ -1,0 +1,2557 @@
+{
+"B1/bone_B097": {
+"closed_oriented": true,
+"vol": 7.82,
+"neg_faces": 0,
+"sampled": 5983,
+"kind": "number"
+},
+"B1/bone_B096": {
+"closed_oriented": true,
+"vol": 9.49,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "number"
+},
+"B1/bone_B095": {
+"closed_oriented": true,
+"vol": 9.75,
+"neg_faces": 0,
+"sampled": 5980,
+"kind": "number"
+},
+"B1/bone_B094": {
+"closed_oriented": true,
+"vol": 8.58,
+"neg_faces": 0,
+"sampled": 5985,
+"kind": "number"
+},
+"B1/bone_B093": {
+"closed_oriented": true,
+"vol": 11.85,
+"neg_faces": 0,
+"sampled": 5970,
+"kind": "number"
+},
+"B1/bone_B092": {
+"closed_oriented": true,
+"vol": 8.99,
+"neg_faces": 0,
+"sampled": 5989,
+"kind": "number"
+},
+"B1/FUSE_C2-C3": {
+"closed_oriented": true,
+"vol": 15.92,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B1/FUSE_C3-C4": {
+"closed_oriented": true,
+"vol": 29.62,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B1/FUSE_C4-C5": {
+"closed_oriented": true,
+"vol": 43.31,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B1/FUSE_C5-C6": {
+"closed_oriented": true,
+"vol": 42.57,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B1/FUSE_C6-C7": {
+"closed_oriented": true,
+"vol": 40.1,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B1/EYE_C4": {
+"closed_oriented": true,
+"vol": 9.65,
+"neg_faces": 0,
+"sampled": 1152,
+"kind": "eyelet"
+},
+"B1/ATLAS_PEG_L": {
+"closed_oriented": true,
+"vol": 8.88,
+"neg_faces": 0,
+"sampled": 6000,
+"kind": "atlas peg"
+},
+"B1/ATLAS_PEG_R": {
+"closed_oriented": true,
+"vol": 8.88,
+"neg_faces": 0,
+"sampled": 6000,
+"kind": "atlas peg"
+},
+"B2/bone_B017": {
+"closed_oriented": true,
+"vol": 11.41,
+"neg_faces": 0,
+"sampled": 5957,
+"kind": "number"
+},
+"B2/bone_B018": {
+"closed_oriented": true,
+"vol": 8.38,
+"neg_faces": 0,
+"sampled": 5986,
+"kind": "number"
+},
+"B2/bone_B019": {
+"closed_oriented": true,
+"vol": 8.38,
+"neg_faces": 0,
+"sampled": 5974,
+"kind": "number"
+},
+"B2/bone_B020": {
+"closed_oriented": true,
+"vol": 9.72,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "number"
+},
+"B2/bone_B021": {
+"closed_oriented": true,
+"vol": 9.55,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "number"
+},
+"B2/bone_B022": {
+"closed_oriented": true,
+"vol": 9.58,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "number"
+},
+"B2/FUSE_T1-T2": {
+"closed_oriented": true,
+"vol": 36.15,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B2/FUSE_T2-T3": {
+"closed_oriented": true,
+"vol": 37.91,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B2/FUSE_T3-T4": {
+"closed_oriented": true,
+"vol": 53.6,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B2/FUSE_T4-T5": {
+"closed_oriented": true,
+"vol": 44.26,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B2/FUSE_T5-T6": {
+"closed_oriented": true,
+"vol": 41.57,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B2/B7_PectoralSling_Yoke_T3": {
+"closed_oriented": true,
+"vol": 1130.42,
+"neg_faces": 0,
+"sampled": 5994,
+"kind": "sling yoke"
+},
+"B2/B6_SternalDrop_Root_T5": {
+"closed_oriented": true,
+"vol": 398.38,
+"neg_faces": 0,
+"sampled": 5992,
+"kind": "sling yoke"
+},
+"B3/bone_B023": {
+"closed_oriented": true,
+"vol": 10.23,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "number"
+},
+"B3/bone_B024": {
+"closed_oriented": true,
+"vol": 10.84,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "number"
+},
+"B3/bone_B025": {
+"closed_oriented": true,
+"vol": 11.13,
+"neg_faces": 0,
+"sampled": 5979,
+"kind": "number"
+},
+"B3/bone_B026": {
+"closed_oriented": true,
+"vol": 11.2,
+"neg_faces": 0,
+"sampled": 5986,
+"kind": "number"
+},
+"B3/bone_B027": {
+"closed_oriented": true,
+"vol": 10.02,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "number"
+},
+"B3/bone_B028": {
+"closed_oriented": true,
+"vol": 11.47,
+"neg_faces": 0,
+"sampled": 5968,
+"kind": "number"
+},
+"B3/bone_B029": {
+"closed_oriented": true,
+"vol": 13.36,
+"neg_faces": 0,
+"sampled": 5979,
+"kind": "number"
+},
+"B3/FUSE_T7-T8": {
+"closed_oriented": true,
+"vol": 51.16,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B3/FUSE_T8-T9": {
+"closed_oriented": true,
+"vol": 54.69,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B3/FUSE_T9-T10": {
+"closed_oriented": true,
+"vol": 63.62,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B3/FUSE_T10-T11": {
+"closed_oriented": true,
+"vol": 76.34,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B3/FUSE_T11-T12": {
+"closed_oriented": true,
+"vol": 99.77,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B3/FUSE_T12-T13": {
+"closed_oriented": true,
+"vol": 111.15,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B4/bone_B030": {
+"closed_oriented": true,
+"vol": 11.67,
+"neg_faces": 0,
+"sampled": 5980,
+"kind": "number"
+},
+"B4/bone_B031": {
+"closed_oriented": true,
+"vol": 10.04,
+"neg_faces": 0,
+"sampled": 5990,
+"kind": "number"
+},
+"B4/bone_B032": {
+"closed_oriented": true,
+"vol": 11.18,
+"neg_faces": 0,
+"sampled": 5994,
+"kind": "number"
+},
+"B4/bone_B033": {
+"closed_oriented": true,
+"vol": 12.16,
+"neg_faces": 0,
+"sampled": 5972,
+"kind": "number"
+},
+"B4/bone_B034": {
+"closed_oriented": true,
+"vol": 11.91,
+"neg_faces": 0,
+"sampled": 5968,
+"kind": "number"
+},
+"B4/bone_B035": {
+"closed_oriented": true,
+"vol": 11.76,
+"neg_faces": 0,
+"sampled": 5986,
+"kind": "number"
+},
+"B4/bone_B036": {
+"closed_oriented": true,
+"vol": 12.18,
+"neg_faces": 0,
+"sampled": 5980,
+"kind": "number"
+},
+"B4/FUSE_T14-T15": {
+"closed_oriented": true,
+"vol": 129.12,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B4/FUSE_T15-T16": {
+"closed_oriented": true,
+"vol": 178.96,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B4/FUSE_T16-T17": {
+"closed_oriented": true,
+"vol": 172.94,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B4/FUSE_T17-T18": {
+"closed_oriented": true,
+"vol": 164.4,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B4/FUSE_T18-T19": {
+"closed_oriented": true,
+"vol": 178.84,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B4/FUSE_T19-T20": {
+"closed_oriented": true,
+"vol": 190.75,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"B4/EYE_T20": {
+"closed_oriented": true,
+"vol": 9.65,
+"neg_faces": 0,
+"sampled": 1152,
+"kind": "eyelet"
+},
+"B5/bone_B106": {
+"closed_oriented": true,
+"vol": 11.0,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "number"
+},
+"B5/bone_B107": {
+"closed_oriented": true,
+"vol": 12.88,
+"neg_faces": 0,
+"sampled": 5965,
+"kind": "number"
+},
+"B5/joint_M01": {
+"closed_oriented": true,
+"vol": 7.79,
+"neg_faces": 0,
+"sampled": 5970,
+"kind": "number"
+},
+"B5/bone_B108": {
+"closed_oriented": true,
+"vol": 15.26,
+"neg_faces": 0,
+"sampled": 5990,
+"kind": "number"
+},
+"B5/joint_M02": {
+"closed_oriented": true,
+"vol": 8.82,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "number"
+},
+"B5/bone_B109": {
+"closed_oriented": true,
+"vol": 18.86,
+"neg_faces": 0,
+"sampled": 5963,
+"kind": "number"
+},
+"B5/joint_M03": {
+"closed_oriented": true,
+"vol": 10.17,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "number"
+},
+"B5/bone_B110": {
+"closed_oriented": true,
+"vol": 7.64,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "number"
+},
+"B5/joint_M04": {
+"closed_oriented": true,
+"vol": 8.19,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "number"
+},
+"B5/bone_B111": {
+"closed_oriented": true,
+"vol": 10.97,
+"neg_faces": 0,
+"sampled": 5985,
+"kind": "number"
+},
+"B5/joint_M05": {
+"closed_oriented": true,
+"vol": 9.32,
+"neg_faces": 0,
+"sampled": 5968,
+"kind": "number"
+},
+"B5/bone_B112": {
+"closed_oriented": true,
+"vol": 7.96,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "number"
+},
+"B5/joint_M06": {
+"closed_oriented": true,
+"vol": 9.41,
+"neg_faces": 0,
+"sampled": 5989,
+"kind": "number"
+},
+"B5/bone_B113": {
+"closed_oriented": true,
+"vol": 9.7,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "number"
+},
+"B5/joint_M07": {
+"closed_oriented": true,
+"vol": 9.06,
+"neg_faces": 0,
+"sampled": 5977,
+"kind": "number"
+},
+"B5/bone_B114": {
+"closed_oriented": true,
+"vol": 5.12,
+"neg_faces": 0,
+"sampled": 5987,
+"kind": "number"
+},
+"B5/joint_M08": {
+"closed_oriented": true,
+"vol": 9.56,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "number"
+},
+"B5/EYE_L6": {
+"closed_oriented": true,
+"vol": 9.65,
+"neg_faces": 0,
+"sampled": 1152,
+"kind": "eyelet"
+},
+"C1/bone_B115": {
+"closed_oriented": true,
+"vol": 10.47,
+"neg_faces": 0,
+"sampled": 5970,
+"kind": "number"
+},
+"C1/bone_B116": {
+"closed_oriented": true,
+"vol": 10.62,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "number"
+},
+"C1/joint_M09": {
+"closed_oriented": true,
+"vol": 10.36,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "number"
+},
+"C1/bone_B117": {
+"closed_oriented": true,
+"vol": 17.64,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "number"
+},
+"C1/joint_M10": {
+"closed_oriented": true,
+"vol": 9.17,
+"neg_faces": 0,
+"sampled": 5975,
+"kind": "number"
+},
+"C1/bone_B118": {
+"closed_oriented": true,
+"vol": 7.37,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "number"
+},
+"C1/joint_M11": {
+"closed_oriented": true,
+"vol": 6.4,
+"neg_faces": 0,
+"sampled": 5983,
+"kind": "number"
+},
+"C1/bone_B119": {
+"closed_oriented": true,
+"vol": 15.6,
+"neg_faces": 0,
+"sampled": 5974,
+"kind": "number"
+},
+"C1/joint_M12": {
+"closed_oriented": true,
+"vol": 7.42,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "number"
+},
+"C1/bone_B120": {
+"closed_oriented": true,
+"vol": 18.44,
+"neg_faces": 0,
+"sampled": 5963,
+"kind": "number"
+},
+"C1/joint_M13": {
+"closed_oriented": true,
+"vol": 6.95,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "number"
+},
+"C1/bone_B121": {
+"closed_oriented": true,
+"vol": 11.51,
+"neg_faces": 0,
+"sampled": 5972,
+"kind": "number"
+},
+"C1/joint_M14": {
+"closed_oriented": true,
+"vol": 6.87,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "number"
+},
+"C1/bone_B122": {
+"closed_oriented": true,
+"vol": 7.61,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "number"
+},
+"C1/joint_M15": {
+"closed_oriented": true,
+"vol": 7.26,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "number"
+},
+"C1/EYE_L14": {
+"closed_oriented": true,
+"vol": 9.65,
+"neg_faces": 0,
+"sampled": 1152,
+"kind": "eyelet"
+},
+"C1/C1_PelvicSling_Yoke_L17": {
+"closed_oriented": true,
+"vol": 643.31,
+"neg_faces": 0,
+"sampled": 5987,
+"kind": "sling yoke"
+},
+"C2/bone_B133": {
+"closed_oriented": true,
+"vol": 9.95,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "number"
+},
+"C2/bone_B135": {
+"closed_oriented": true,
+"vol": 14.48,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "number"
+},
+"C2/joint_M16": {
+"closed_oriented": true,
+"vol": 7.26,
+"neg_faces": 0,
+"sampled": 5975,
+"kind": "number"
+},
+"C2/bone_B137": {
+"closed_oriented": true,
+"vol": 11.18,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "number"
+},
+"C2/joint_M17": {
+"closed_oriented": true,
+"vol": 6.23,
+"neg_faces": 0,
+"sampled": 5980,
+"kind": "number"
+},
+"C2/bone_B139": {
+"closed_oriented": true,
+"vol": 15.39,
+"neg_faces": 0,
+"sampled": 5973,
+"kind": "number"
+},
+"C2/joint_M18": {
+"closed_oriented": true,
+"vol": 7.93,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "number"
+},
+"C2/bone_B141": {
+"closed_oriented": true,
+"vol": 12.52,
+"neg_faces": 0,
+"sampled": 5965,
+"kind": "number"
+},
+"C2/joint_M19": {
+"closed_oriented": true,
+"vol": 7.13,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "number"
+},
+"C2/bone_B143": {
+"closed_oriented": true,
+"vol": 23.04,
+"neg_faces": 0,
+"sampled": 5962,
+"kind": "number"
+},
+"C2/joint_M20": {
+"closed_oriented": true,
+"vol": 8.29,
+"neg_faces": 0,
+"sampled": 5964,
+"kind": "number"
+},
+"C2/bone_B145": {
+"closed_oriented": true,
+"vol": 13.65,
+"neg_faces": 0,
+"sampled": 5973,
+"kind": "number"
+},
+"C2/joint_M21": {
+"closed_oriented": true,
+"vol": 8.4,
+"neg_faces": 0,
+"sampled": 5983,
+"kind": "number"
+},
+"C2/bone_B147": {
+"closed_oriented": true,
+"vol": 9.45,
+"neg_faces": 0,
+"sampled": 5966,
+"kind": "number"
+},
+"C2/joint_M22": {
+"closed_oriented": true,
+"vol": 9.67,
+"neg_faces": 0,
+"sampled": 5966,
+"kind": "number"
+},
+"C2/bone_B149": {
+"closed_oriented": true,
+"vol": 14.72,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "number"
+},
+"C2/bone_B151": {
+"closed_oriented": true,
+"vol": 10.58,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "number"
+},
+"C2/joint_M24": {
+"closed_oriented": true,
+"vol": 10.13,
+"neg_faces": 0,
+"sampled": 5967,
+"kind": "number"
+},
+"C2/EYE_Ca3": {
+"closed_oriented": true,
+"vol": 9.65,
+"neg_faces": 0,
+"sampled": 1152,
+"kind": "eyelet"
+},
+"C3/bone_B153": {
+"closed_oriented": true,
+"vol": 9.38,
+"neg_faces": 0,
+"sampled": 5986,
+"kind": "number"
+},
+"C3/bone_B155": {
+"closed_oriented": true,
+"vol": 9.6,
+"neg_faces": 0,
+"sampled": 5997,
+"kind": "number"
+},
+"C3/bone_B157": {
+"closed_oriented": true,
+"vol": 8.74,
+"neg_faces": 0,
+"sampled": 5990,
+"kind": "number"
+},
+"C3/bone_B159": {
+"closed_oriented": true,
+"vol": 10.1,
+"neg_faces": 0,
+"sampled": 5991,
+"kind": "number"
+},
+"C3/bone_B161": {
+"closed_oriented": true,
+"vol": 7.21,
+"neg_faces": 0,
+"sampled": 5985,
+"kind": "number"
+},
+"C3/bone_B162": {
+"closed_oriented": true,
+"vol": 8.08,
+"neg_faces": 0,
+"sampled": 5996,
+"kind": "number"
+},
+"C3/bone_B163": {
+"closed_oriented": true,
+"vol": 8.93,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "number"
+},
+"C3/bone_B164": {
+"closed_oriented": true,
+"vol": 6.28,
+"neg_faces": 0,
+"sampled": 5992,
+"kind": "number"
+},
+"C3/bone_B165": {
+"closed_oriented": true,
+"vol": 7.62,
+"neg_faces": 0,
+"sampled": 5988,
+"kind": "number"
+},
+"C3/FUSE_Ca11-Ca12": {
+"closed_oriented": true,
+"vol": 81.41,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"C3/FUSE_Ca12-Ca13": {
+"closed_oriented": true,
+"vol": 69.81,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"C3/FUSE_Ca13-Ca14": {
+"closed_oriented": true,
+"vol": 64.49,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"C3/FUSE_Ca14-Ca15": {
+"closed_oriented": true,
+"vol": 49.33,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"C3/FUSE_Ca15-Ca16": {
+"closed_oriented": true,
+"vol": 40.13,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"C3/FUSE_Ca16-Ca17": {
+"closed_oriented": true,
+"vol": 30.75,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"C3/FUSE_Ca17-Ca18": {
+"closed_oriented": true,
+"vol": 24.59,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"C3/FUSE_Ca18-Ca19": {
+"closed_oriented": true,
+"vol": 24.33,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"C3/FUSE_Ca19-Ca20": {
+"closed_oriented": true,
+"vol": 5.25,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"C3/FUSE_Ca20-Ca21": {
+"closed_oriented": true,
+"vol": 4.84,
+"neg_faces": 0,
+"sampled": 128,
+"kind": "plug"
+},
+"C3/EYE_Ca11": {
+"closed_oriented": true,
+"vol": 9.65,
+"neg_faces": 0,
+"sampled": 1152,
+"kind": "eyelet"
+},
+"A1/B099_Skull_Retrodeformed_ArchaeoceteAsym_with_L_Ball_R_Ball": {
+"closed_oriented": true,
+"vol": 21554.99,
+"neg_faces": 0,
+"sampled": 5992,
+"kind": "bone"
+},
+"A1/LOCK_J0_Tongue": {
+"closed_oriented": true,
+"vol": 877.44,
+"neg_faces": 0,
+"sampled": 6000,
+"kind": "lock"
+},
+"A2/B100_Mandible_Retrodeformed_ArchaeoceteAsym_with_L_Cup_R_Cup": {
+"closed_oriented": true,
+"vol": 8596.19,
+"neg_faces": 1,
+"sampled": 5989,
+"kind": "bone"
+},
+"A3/HY_dowel_B101_B105": {
+"closed_oriented": true,
+"vol": 4.99,
+"neg_faces": 0,
+"sampled": 3000,
+"kind": "pin"
+},
+"A3/HY_dowel_B102_B105": {
+"closed_oriented": true,
+"vol": 2.89,
+"neg_faces": 0,
+"sampled": 3000,
+"kind": "pin"
+},
+"A3/HY_dowel_B103_B100": {
+"closed_oriented": true,
+"vol": 20.2,
+"neg_faces": 0,
+"sampled": 5998,
+"kind": "pin"
+},
+"A3/HY_dowel_B103_B105": {
+"closed_oriented": true,
+"vol": 4.78,
+"neg_faces": 0,
+"sampled": 3000,
+"kind": "pin"
+},
+"A3/HY_dowel_B104_B100": {
+"closed_oriented": true,
+"vol": 17.35,
+"neg_faces": 0,
+"sampled": 5997,
+"kind": "pin"
+},
+"A3/HY_dowel_B104_B105": {
+"closed_oriented": true,
+"vol": 4.26,
+"neg_faces": 0,
+"sampled": 3000,
+"kind": "pin"
+},
+"A4/LOCK_J0_Saddle": {
+"closed_oriented": true,
+"vol": 767.36,
+"neg_faces": 0,
+"sampled": 5998,
+"kind": "lock"
+},
+"A4/LOCK_J0_RClip": {
+"closed_oriented": true,
+"vol": 67.01,
+"neg_faces": 0,
+"sampled": 52,
+"kind": "lock"
+},
+"B6/B090_Ventral_Thorax_Element_with_B6sleeve": {
+"closed_oriented": true,
+"vol": 374.95,
+"neg_faces": 0,
+"sampled": 5952,
+"kind": "bone"
+},
+"B6/ROD_ST": {
+"closed_oriented": true,
+"vol": 229.66,
+"neg_faces": 0,
+"sampled": 6000,
+"kind": "rod"
+},
+"B7/ROD_PS_L": {
+"closed_oriented": true,
+"vol": 136.58,
+"neg_faces": 0,
+"sampled": 6000,
+"kind": "rod"
+},
+"B7/ROD_PS_R": {
+"closed_oriented": true,
+"vol": 182.37,
+"neg_faces": 0,
+"sampled": 6000,
+"kind": "rod"
+},
+"B8L/B001_Left_Scapula_with_B8Lsleeve_G_Lpeg": {
+"closed_oriented": true,
+"vol": 1379.47,
+"neg_faces": 0,
+"sampled": 5988,
+"kind": "bone"
+},
+"B8R/B009_Right_Scapula_with_B8Rsleeve_G_Rpeg": {
+"closed_oriented": true,
+"vol": 1332.69,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "bone"
+},
+"B9L/B002_Left_Humerus_with_G_Lsocket": {
+"closed_oriented": true,
+"vol": 1148.49,
+"neg_faces": 0,
+"sampled": 5986,
+"kind": "bone"
+},
+"B9R/B010_Right_Humerus_with_G_Rsocket": {
+"closed_oriented": true,
+"vol": 1084.37,
+"neg_faces": 1,
+"sampled": 5994,
+"kind": "bone"
+},
+"C4L/B123_Pelvis_Hindlimb_Element_with_C4Lsleeve": {
+"closed_oriented": true,
+"vol": 378.83,
+"neg_faces": 0,
+"sampled": 5946,
+"kind": "bone"
+},
+"C4L/ROD_PV_L": {
+"closed_oriented": true,
+"vol": 28.52,
+"neg_faces": 0,
+"sampled": 6000,
+"kind": "rod"
+},
+"C4R/B124_Pelvis_Hindlimb_Element_with_C4Rsleeve": {
+"closed_oriented": true,
+"vol": 374.2,
+"neg_faces": 0,
+"sampled": 5943,
+"kind": "bone"
+},
+"C4R/ROD_PV_R": {
+"closed_oriented": true,
+"vol": 29.24,
+"neg_faces": 0,
+"sampled": 6000,
+"kind": "rod"
+},
+"rib_pin/R01R": {
+"closed_oriented": true,
+"vol": 3.54,
+"neg_faces": 0,
+"sampled": 2310,
+"kind": "rib pin"
+},
+"rib_pin/R02L": {
+"closed_oriented": true,
+"vol": 3.85,
+"neg_faces": 0,
+"sampled": 2416,
+"kind": "rib pin"
+},
+"rib_pin/R02R": {
+"closed_oriented": true,
+"vol": 4.58,
+"neg_faces": 0,
+"sampled": 3073,
+"kind": "rib pin"
+},
+"rib_pin/R03L": {
+"closed_oriented": true,
+"vol": 3.64,
+"neg_faces": 0,
+"sampled": 2441,
+"kind": "rib pin"
+},
+"rib_pin/R03R": {
+"closed_oriented": true,
+"vol": 4.06,
+"neg_faces": 0,
+"sampled": 2616,
+"kind": "rib pin"
+},
+"rib_pin/R04L": {
+"closed_oriented": true,
+"vol": 3.75,
+"neg_faces": 0,
+"sampled": 2552,
+"kind": "rib pin"
+},
+"rib_pin/R04R": {
+"closed_oriented": true,
+"vol": 3.96,
+"neg_faces": 0,
+"sampled": 2645,
+"kind": "rib pin"
+},
+"rib_pin/R05L": {
+"closed_oriented": true,
+"vol": 4.79,
+"neg_faces": 0,
+"sampled": 2972,
+"kind": "rib pin"
+},
+"rib_pin/R05R": {
+"closed_oriented": true,
+"vol": 4.06,
+"neg_faces": 0,
+"sampled": 2616,
+"kind": "rib pin"
+},
+"rib_pin/R06L": {
+"closed_oriented": true,
+"vol": 4.79,
+"neg_faces": 0,
+"sampled": 2972,
+"kind": "rib pin"
+},
+"rib_pin/R06R": {
+"closed_oriented": true,
+"vol": 4.37,
+"neg_faces": 0,
+"sampled": 2888,
+"kind": "rib pin"
+},
+"rib_pin/R07L": {
+"closed_oriented": true,
+"vol": 4.9,
+"neg_faces": 0,
+"sampled": 3111,
+"kind": "rib pin"
+},
+"rib_pin/R07R": {
+"closed_oriented": true,
+"vol": 3.85,
+"neg_faces": 0,
+"sampled": 2416,
+"kind": "rib pin"
+},
+"rib_pin/R08L": {
+"closed_oriented": true,
+"vol": 4.58,
+"neg_faces": 0,
+"sampled": 3073,
+"kind": "rib pin"
+},
+"rib_pin/R08R": {
+"closed_oriented": true,
+"vol": 3.54,
+"neg_faces": 0,
+"sampled": 2310,
+"kind": "rib pin"
+},
+"rib_pin/R09L": {
+"closed_oriented": true,
+"vol": 3.64,
+"neg_faces": 0,
+"sampled": 2441,
+"kind": "rib pin"
+},
+"rib_pin/R09R": {
+"closed_oriented": true,
+"vol": 4.58,
+"neg_faces": 0,
+"sampled": 3073,
+"kind": "rib pin"
+},
+"rib_pin/R10L": {
+"closed_oriented": true,
+"vol": 3.54,
+"neg_faces": 0,
+"sampled": 2310,
+"kind": "rib pin"
+},
+"rib_pin/R10R": {
+"closed_oriented": true,
+"vol": 5.0,
+"neg_faces": 0,
+"sampled": 3154,
+"kind": "rib pin"
+},
+"rib_pin/R11L": {
+"closed_oriented": true,
+"vol": 5.42,
+"neg_faces": 0,
+"sampled": 3156,
+"kind": "rib pin"
+},
+"rib_pin/R11R": {
+"closed_oriented": true,
+"vol": 5.63,
+"neg_faces": 0,
+"sampled": 3420,
+"kind": "rib pin"
+},
+"rib_pin/R12L": {
+"closed_oriented": true,
+"vol": 3.54,
+"neg_faces": 0,
+"sampled": 2310,
+"kind": "rib pin"
+},
+"rib_pin/R12R": {
+"closed_oriented": true,
+"vol": 5.42,
+"neg_faces": 0,
+"sampled": 3156,
+"kind": "rib pin"
+},
+"rib_pin/R13L": {
+"closed_oriented": true,
+"vol": 4.69,
+"neg_faces": 0,
+"sampled": 2934,
+"kind": "rib pin"
+},
+"rib_pin/R13R": {
+"closed_oriented": true,
+"vol": 4.27,
+"neg_faces": 0,
+"sampled": 2769,
+"kind": "rib pin"
+},
+"rib_pin/R14L": {
+"closed_oriented": true,
+"vol": 5.21,
+"neg_faces": 0,
+"sampled": 3247,
+"kind": "rib pin"
+},
+"rib_pin/R14R": {
+"closed_oriented": true,
+"vol": 3.54,
+"neg_faces": 0,
+"sampled": 2310,
+"kind": "rib pin"
+},
+"rib_pin/R15L": {
+"closed_oriented": true,
+"vol": 3.64,
+"neg_faces": 0,
+"sampled": 2441,
+"kind": "rib pin"
+},
+"rib_pin/R15R": {
+"closed_oriented": true,
+"vol": 3.54,
+"neg_faces": 0,
+"sampled": 2310,
+"kind": "rib pin"
+},
+"rib_pin/R16L": {
+"closed_oriented": true,
+"vol": 3.54,
+"neg_faces": 0,
+"sampled": 2310,
+"kind": "rib pin"
+},
+"rib_pin/R16R": {
+"closed_oriented": true,
+"vol": 4.06,
+"neg_faces": 0,
+"sampled": 2616,
+"kind": "rib pin"
+},
+"rib_pin/R17L": {
+"closed_oriented": true,
+"vol": 4.48,
+"neg_faces": 0,
+"sampled": 2876,
+"kind": "rib pin"
+},
+"rib_pin/R17R": {
+"closed_oriented": true,
+"vol": 4.27,
+"neg_faces": 0,
+"sampled": 2769,
+"kind": "rib pin"
+},
+"rib_pin/R18L": {
+"closed_oriented": true,
+"vol": 3.54,
+"neg_faces": 0,
+"sampled": 2310,
+"kind": "rib pin"
+},
+"rib_pin/R18R": {
+"closed_oriented": true,
+"vol": 3.54,
+"neg_faces": 0,
+"sampled": 2310,
+"kind": "rib pin"
+},
+"rib_pin/R19L": {
+"closed_oriented": true,
+"vol": 4.79,
+"neg_faces": 0,
+"sampled": 2972,
+"kind": "rib pin"
+},
+"rib_pin/R19R": {
+"closed_oriented": true,
+"vol": 4.37,
+"neg_faces": 0,
+"sampled": 2876,
+"kind": "rib pin"
+},
+"rib_pin/R20L": {
+"closed_oriented": true,
+"vol": 5.32,
+"neg_faces": 0,
+"sampled": 3234,
+"kind": "rib pin"
+},
+"rib_pin/R20R": {
+"closed_oriented": true,
+"vol": 3.54,
+"neg_faces": 0,
+"sampled": 2310,
+"kind": "rib pin"
+},
+"hyoid_pin/HY_dowel_B101_B105": {
+"closed_oriented": true,
+"vol": 4.99,
+"neg_faces": 0,
+"sampled": 3000,
+"kind": "hyoid pin"
+},
+"hyoid_pin/HY_dowel_B102_B105": {
+"closed_oriented": true,
+"vol": 2.89,
+"neg_faces": 0,
+"sampled": 3000,
+"kind": "hyoid pin"
+},
+"hyoid_pin/HY_dowel_B103_B105": {
+"closed_oriented": true,
+"vol": 4.78,
+"neg_faces": 0,
+"sampled": 3000,
+"kind": "hyoid pin"
+},
+"hyoid_pin/HY_dowel_B104_B105": {
+"closed_oriented": true,
+"vol": 4.26,
+"neg_faces": 0,
+"sampled": 3000,
+"kind": "hyoid pin"
+},
+"hyoid_pin/HY_dowel_B103_B100": {
+"closed_oriented": true,
+"vol": 20.2,
+"neg_faces": 0,
+"sampled": 5998,
+"kind": "hyoid pin"
+},
+"hyoid_pin/HY_dowel_B104_B100": {
+"closed_oriented": true,
+"vol": 17.35,
+"neg_faces": 0,
+"sampled": 5997,
+"kind": "hyoid pin"
+},
+"label/bone_B001": {
+"closed_oriented": true,
+"vol": 8.68,
+"neg_faces": 0,
+"sampled": 5970,
+"kind": "label"
+},
+"label/bone_B002": {
+"closed_oriented": true,
+"vol": 11.66,
+"neg_faces": 0,
+"sampled": 5966,
+"kind": "label"
+},
+"label/bone_B003": {
+"closed_oriented": true,
+"vol": 7.38,
+"neg_faces": 0,
+"sampled": 5977,
+"kind": "label"
+},
+"label/bone_B009": {
+"closed_oriented": true,
+"vol": 10.65,
+"neg_faces": 0,
+"sampled": 5979,
+"kind": "label"
+},
+"label/bone_B010": {
+"closed_oriented": true,
+"vol": 10.92,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "label"
+},
+"label/bone_B011": {
+"closed_oriented": true,
+"vol": 5.76,
+"neg_faces": 0,
+"sampled": 5968,
+"kind": "label"
+},
+"label/bone_B018": {
+"closed_oriented": true,
+"vol": 8.38,
+"neg_faces": 0,
+"sampled": 5986,
+"kind": "label"
+},
+"label/bone_B019": {
+"closed_oriented": true,
+"vol": 8.38,
+"neg_faces": 0,
+"sampled": 5974,
+"kind": "label"
+},
+"label/bone_B020": {
+"closed_oriented": true,
+"vol": 9.72,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "label"
+},
+"label/bone_B021": {
+"closed_oriented": true,
+"vol": 9.55,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B022": {
+"closed_oriented": true,
+"vol": 9.58,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "label"
+},
+"label/bone_B024": {
+"closed_oriented": true,
+"vol": 10.84,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "label"
+},
+"label/bone_B025": {
+"closed_oriented": true,
+"vol": 11.13,
+"neg_faces": 0,
+"sampled": 5979,
+"kind": "label"
+},
+"label/bone_B026": {
+"closed_oriented": true,
+"vol": 11.2,
+"neg_faces": 0,
+"sampled": 5986,
+"kind": "label"
+},
+"label/bone_B027": {
+"closed_oriented": true,
+"vol": 10.02,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "label"
+},
+"label/bone_B028": {
+"closed_oriented": true,
+"vol": 11.47,
+"neg_faces": 0,
+"sampled": 5968,
+"kind": "label"
+},
+"label/bone_B029": {
+"closed_oriented": true,
+"vol": 13.36,
+"neg_faces": 0,
+"sampled": 5979,
+"kind": "label"
+},
+"label/bone_B030": {
+"closed_oriented": true,
+"vol": 11.67,
+"neg_faces": 0,
+"sampled": 5980,
+"kind": "label"
+},
+"label/bone_B031": {
+"closed_oriented": true,
+"vol": 10.04,
+"neg_faces": 0,
+"sampled": 5990,
+"kind": "label"
+},
+"label/bone_B032": {
+"closed_oriented": true,
+"vol": 11.18,
+"neg_faces": 0,
+"sampled": 5994,
+"kind": "label"
+},
+"label/bone_B033": {
+"closed_oriented": true,
+"vol": 12.16,
+"neg_faces": 0,
+"sampled": 5972,
+"kind": "label"
+},
+"label/bone_B034": {
+"closed_oriented": true,
+"vol": 11.91,
+"neg_faces": 0,
+"sampled": 5968,
+"kind": "label"
+},
+"label/bone_B035": {
+"closed_oriented": true,
+"vol": 11.76,
+"neg_faces": 0,
+"sampled": 5986,
+"kind": "label"
+},
+"label/bone_B036": {
+"closed_oriented": true,
+"vol": 12.18,
+"neg_faces": 0,
+"sampled": 5980,
+"kind": "label"
+},
+"label/bone_B049": {
+"closed_oriented": true,
+"vol": 6.72,
+"neg_faces": 0,
+"sampled": 5977,
+"kind": "label"
+},
+"label/bone_B063": {
+"closed_oriented": true,
+"vol": 9.92,
+"neg_faces": 0,
+"sampled": 5974,
+"kind": "label"
+},
+"label/bone_B064": {
+"closed_oriented": true,
+"vol": 7.75,
+"neg_faces": 0,
+"sampled": 5964,
+"kind": "label"
+},
+"label/bone_B065": {
+"closed_oriented": true,
+"vol": 9.85,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "label"
+},
+"label/bone_B066": {
+"closed_oriented": true,
+"vol": 9.29,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "label"
+},
+"label/bone_B067": {
+"closed_oriented": true,
+"vol": 8.39,
+"neg_faces": 0,
+"sampled": 5967,
+"kind": "label"
+},
+"label/bone_B068": {
+"closed_oriented": true,
+"vol": 8.4,
+"neg_faces": 0,
+"sampled": 5990,
+"kind": "label"
+},
+"label/bone_B071": {
+"closed_oriented": true,
+"vol": 7.39,
+"neg_faces": 0,
+"sampled": 5967,
+"kind": "label"
+},
+"label/bone_B072": {
+"closed_oriented": true,
+"vol": 7.12,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B073": {
+"closed_oriented": true,
+"vol": 8.65,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "label"
+},
+"label/bone_B074": {
+"closed_oriented": true,
+"vol": 6.98,
+"neg_faces": 0,
+"sampled": 5987,
+"kind": "label"
+},
+"label/bone_B075": {
+"closed_oriented": true,
+"vol": 6.6,
+"neg_faces": 0,
+"sampled": 5970,
+"kind": "label"
+},
+"label/bone_B076": {
+"closed_oriented": true,
+"vol": 8.71,
+"neg_faces": 0,
+"sampled": 5992,
+"kind": "label"
+},
+"label/bone_B077": {
+"closed_oriented": true,
+"vol": 9.46,
+"neg_faces": 0,
+"sampled": 5979,
+"kind": "label"
+},
+"label/bone_B078": {
+"closed_oriented": true,
+"vol": 8.51,
+"neg_faces": 0,
+"sampled": 5979,
+"kind": "label"
+},
+"label/bone_B079": {
+"closed_oriented": true,
+"vol": 5.99,
+"neg_faces": 0,
+"sampled": 5986,
+"kind": "label"
+},
+"label/bone_B080": {
+"closed_oriented": true,
+"vol": 8.8,
+"neg_faces": 0,
+"sampled": 5972,
+"kind": "label"
+},
+"label/bone_B081": {
+"closed_oriented": true,
+"vol": 5.69,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B084": {
+"closed_oriented": true,
+"vol": 8.11,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B086": {
+"closed_oriented": true,
+"vol": 7.94,
+"neg_faces": 0,
+"sampled": 5991,
+"kind": "label"
+},
+"label/bone_B087": {
+"closed_oriented": true,
+"vol": 10.87,
+"neg_faces": 1,
+"sampled": 5959,
+"kind": "label"
+},
+"label/bone_B088": {
+"closed_oriented": true,
+"vol": 12.65,
+"neg_faces": 1,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B089": {
+"closed_oriented": true,
+"vol": 12.02,
+"neg_faces": 0,
+"sampled": 5975,
+"kind": "label"
+},
+"label/bone_B090": {
+"closed_oriented": true,
+"vol": 8.13,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "label"
+},
+"label/bone_B091": {
+"closed_oriented": true,
+"vol": 7.0,
+"neg_faces": 0,
+"sampled": 5988,
+"kind": "label"
+},
+"label/bone_B092": {
+"closed_oriented": true,
+"vol": 8.99,
+"neg_faces": 0,
+"sampled": 5989,
+"kind": "label"
+},
+"label/bone_B093": {
+"closed_oriented": true,
+"vol": 11.85,
+"neg_faces": 0,
+"sampled": 5970,
+"kind": "label"
+},
+"label/bone_B094": {
+"closed_oriented": true,
+"vol": 8.58,
+"neg_faces": 0,
+"sampled": 5985,
+"kind": "label"
+},
+"label/bone_B095": {
+"closed_oriented": true,
+"vol": 9.75,
+"neg_faces": 0,
+"sampled": 5980,
+"kind": "label"
+},
+"label/bone_B096": {
+"closed_oriented": true,
+"vol": 9.49,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "label"
+},
+"label/bone_B097": {
+"closed_oriented": true,
+"vol": 7.82,
+"neg_faces": 0,
+"sampled": 5983,
+"kind": "label"
+},
+"label/bone_B098": {
+"closed_oriented": true,
+"vol": 13.35,
+"neg_faces": 0,
+"sampled": 5983,
+"kind": "label"
+},
+"label/bone_B099": {
+"closed_oriented": true,
+"vol": 0.17,
+"neg_faces": 0,
+"sampled": 1855,
+"kind": "label"
+},
+"label/bone_B100": {
+"closed_oriented": true,
+"vol": 10.79,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B106": {
+"closed_oriented": true,
+"vol": 11.0,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "label"
+},
+"label/bone_B107": {
+"closed_oriented": true,
+"vol": 12.88,
+"neg_faces": 0,
+"sampled": 5965,
+"kind": "label"
+},
+"label/bone_B108": {
+"closed_oriented": true,
+"vol": 15.26,
+"neg_faces": 0,
+"sampled": 5990,
+"kind": "label"
+},
+"label/bone_B109": {
+"closed_oriented": true,
+"vol": 18.86,
+"neg_faces": 0,
+"sampled": 5963,
+"kind": "label"
+},
+"label/bone_B110": {
+"closed_oriented": true,
+"vol": 7.64,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "label"
+},
+"label/bone_B111": {
+"closed_oriented": true,
+"vol": 10.97,
+"neg_faces": 0,
+"sampled": 5985,
+"kind": "label"
+},
+"label/bone_B112": {
+"closed_oriented": true,
+"vol": 7.96,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B113": {
+"closed_oriented": true,
+"vol": 9.7,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "label"
+},
+"label/bone_B114": {
+"closed_oriented": true,
+"vol": 5.12,
+"neg_faces": 0,
+"sampled": 5987,
+"kind": "label"
+},
+"label/bone_B115": {
+"closed_oriented": true,
+"vol": 10.47,
+"neg_faces": 0,
+"sampled": 5970,
+"kind": "label"
+},
+"label/bone_B116": {
+"closed_oriented": true,
+"vol": 10.62,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "label"
+},
+"label/bone_B117": {
+"closed_oriented": true,
+"vol": 17.64,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "label"
+},
+"label/bone_B118": {
+"closed_oriented": true,
+"vol": 7.37,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "label"
+},
+"label/bone_B119": {
+"closed_oriented": true,
+"vol": 15.6,
+"neg_faces": 0,
+"sampled": 5974,
+"kind": "label"
+},
+"label/bone_B120": {
+"closed_oriented": true,
+"vol": 18.44,
+"neg_faces": 0,
+"sampled": 5963,
+"kind": "label"
+},
+"label/bone_B121": {
+"closed_oriented": true,
+"vol": 11.51,
+"neg_faces": 0,
+"sampled": 5972,
+"kind": "label"
+},
+"label/bone_B122": {
+"closed_oriented": true,
+"vol": 7.61,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "label"
+},
+"label/bone_B123": {
+"closed_oriented": true,
+"vol": 7.33,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "label"
+},
+"label/bone_B133": {
+"closed_oriented": true,
+"vol": 9.95,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "label"
+},
+"label/bone_B135": {
+"closed_oriented": true,
+"vol": 14.48,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "label"
+},
+"label/bone_B137": {
+"closed_oriented": true,
+"vol": 11.18,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B139": {
+"closed_oriented": true,
+"vol": 15.39,
+"neg_faces": 0,
+"sampled": 5973,
+"kind": "label"
+},
+"label/bone_B141": {
+"closed_oriented": true,
+"vol": 12.52,
+"neg_faces": 0,
+"sampled": 5965,
+"kind": "label"
+},
+"label/bone_B143": {
+"closed_oriented": true,
+"vol": 23.04,
+"neg_faces": 0,
+"sampled": 5962,
+"kind": "label"
+},
+"label/bone_B145": {
+"closed_oriented": true,
+"vol": 13.65,
+"neg_faces": 0,
+"sampled": 5973,
+"kind": "label"
+},
+"label/bone_B147": {
+"closed_oriented": true,
+"vol": 9.45,
+"neg_faces": 0,
+"sampled": 5966,
+"kind": "label"
+},
+"label/bone_B149": {
+"closed_oriented": true,
+"vol": 14.72,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B151": {
+"closed_oriented": true,
+"vol": 10.58,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "label"
+},
+"label/bone_B153": {
+"closed_oriented": true,
+"vol": 9.38,
+"neg_faces": 0,
+"sampled": 5986,
+"kind": "label"
+},
+"label/bone_B155": {
+"closed_oriented": true,
+"vol": 9.6,
+"neg_faces": 0,
+"sampled": 5997,
+"kind": "label"
+},
+"label/bone_B157": {
+"closed_oriented": true,
+"vol": 8.74,
+"neg_faces": 0,
+"sampled": 5990,
+"kind": "label"
+},
+"label/bone_B159": {
+"closed_oriented": true,
+"vol": 10.1,
+"neg_faces": 0,
+"sampled": 5991,
+"kind": "label"
+},
+"label/bone_B161": {
+"closed_oriented": true,
+"vol": 7.21,
+"neg_faces": 0,
+"sampled": 5985,
+"kind": "label"
+},
+"label/bone_B162": {
+"closed_oriented": true,
+"vol": 8.08,
+"neg_faces": 0,
+"sampled": 5996,
+"kind": "label"
+},
+"label/bone_B163": {
+"closed_oriented": true,
+"vol": 8.93,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "label"
+},
+"label/bone_B164": {
+"closed_oriented": true,
+"vol": 6.28,
+"neg_faces": 0,
+"sampled": 5992,
+"kind": "label"
+},
+"label/bone_B165": {
+"closed_oriented": true,
+"vol": 7.62,
+"neg_faces": 0,
+"sampled": 5988,
+"kind": "label"
+},
+"label/joint_M01": {
+"closed_oriented": true,
+"vol": 7.79,
+"neg_faces": 0,
+"sampled": 5970,
+"kind": "label"
+},
+"label/joint_M02": {
+"closed_oriented": true,
+"vol": 8.82,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "label"
+},
+"label/joint_M03": {
+"closed_oriented": true,
+"vol": 10.17,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "label"
+},
+"label/joint_M04": {
+"closed_oriented": true,
+"vol": 8.19,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "label"
+},
+"label/joint_M05": {
+"closed_oriented": true,
+"vol": 9.32,
+"neg_faces": 0,
+"sampled": 5968,
+"kind": "label"
+},
+"label/joint_M06": {
+"closed_oriented": true,
+"vol": 9.41,
+"neg_faces": 0,
+"sampled": 5989,
+"kind": "label"
+},
+"label/joint_M07": {
+"closed_oriented": true,
+"vol": 9.06,
+"neg_faces": 0,
+"sampled": 5977,
+"kind": "label"
+},
+"label/joint_M08": {
+"closed_oriented": true,
+"vol": 9.56,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "label"
+},
+"label/joint_M09": {
+"closed_oriented": true,
+"vol": 10.36,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "label"
+},
+"label/joint_M10": {
+"closed_oriented": true,
+"vol": 9.17,
+"neg_faces": 0,
+"sampled": 5975,
+"kind": "label"
+},
+"label/joint_M11": {
+"closed_oriented": true,
+"vol": 6.4,
+"neg_faces": 0,
+"sampled": 5983,
+"kind": "label"
+},
+"label/joint_M12": {
+"closed_oriented": true,
+"vol": 7.42,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "label"
+},
+"label/joint_M13": {
+"closed_oriented": true,
+"vol": 6.95,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "label"
+},
+"label/joint_M14": {
+"closed_oriented": true,
+"vol": 6.87,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "label"
+},
+"label/joint_M15": {
+"closed_oriented": true,
+"vol": 7.26,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "label"
+},
+"label/joint_M16": {
+"closed_oriented": true,
+"vol": 7.26,
+"neg_faces": 0,
+"sampled": 5975,
+"kind": "label"
+},
+"label/joint_M17": {
+"closed_oriented": true,
+"vol": 6.23,
+"neg_faces": 0,
+"sampled": 5980,
+"kind": "label"
+},
+"label/joint_M18": {
+"closed_oriented": true,
+"vol": 7.93,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "label"
+},
+"label/joint_M19": {
+"closed_oriented": true,
+"vol": 7.13,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "label"
+},
+"label/joint_M20": {
+"closed_oriented": true,
+"vol": 8.29,
+"neg_faces": 0,
+"sampled": 5964,
+"kind": "label"
+},
+"label/joint_M21": {
+"closed_oriented": true,
+"vol": 8.4,
+"neg_faces": 0,
+"sampled": 5983,
+"kind": "label"
+},
+"label/joint_M22": {
+"closed_oriented": true,
+"vol": 9.67,
+"neg_faces": 0,
+"sampled": 5966,
+"kind": "label"
+},
+"label/joint_M24": {
+"closed_oriented": true,
+"vol": 10.13,
+"neg_faces": 0,
+"sampled": 5967,
+"kind": "label"
+},
+"label/bone_B004": {
+"closed_oriented": true,
+"vol": 13.89,
+"neg_faces": 0,
+"sampled": 5968,
+"kind": "label"
+},
+"label/bone_B005": {
+"closed_oriented": true,
+"vol": 15.58,
+"neg_faces": 0,
+"sampled": 5970,
+"kind": "label"
+},
+"label/bone_B007": {
+"closed_oriented": true,
+"vol": 11.81,
+"neg_faces": 0,
+"sampled": 5966,
+"kind": "label"
+},
+"label/bone_B008": {
+"closed_oriented": true,
+"vol": 12.94,
+"neg_faces": 0,
+"sampled": 5977,
+"kind": "label"
+},
+"label/bone_B012": {
+"closed_oriented": true,
+"vol": 10.99,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "label"
+},
+"label/bone_B013": {
+"closed_oriented": true,
+"vol": 13.52,
+"neg_faces": 0,
+"sampled": 5960,
+"kind": "label"
+},
+"label/bone_B016": {
+"closed_oriented": true,
+"vol": 11.76,
+"neg_faces": 0,
+"sampled": 5964,
+"kind": "label"
+},
+"label/bone_B017": {
+"closed_oriented": true,
+"vol": 11.41,
+"neg_faces": 0,
+"sampled": 5957,
+"kind": "label"
+},
+"label/bone_B023": {
+"closed_oriented": true,
+"vol": 10.23,
+"neg_faces": 0,
+"sampled": 5981,
+"kind": "label"
+},
+"label/bone_B037": {
+"closed_oriented": true,
+"vol": 13.15,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "label"
+},
+"label/bone_B038": {
+"closed_oriented": true,
+"vol": 14.81,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B039": {
+"closed_oriented": true,
+"vol": 13.33,
+"neg_faces": 0,
+"sampled": 5960,
+"kind": "label"
+},
+"label/bone_B040": {
+"closed_oriented": true,
+"vol": 14.44,
+"neg_faces": 0,
+"sampled": 5970,
+"kind": "label"
+},
+"label/bone_B041": {
+"closed_oriented": true,
+"vol": 12.34,
+"neg_faces": 0,
+"sampled": 5975,
+"kind": "label"
+},
+"label/bone_B042": {
+"closed_oriented": true,
+"vol": 13.36,
+"neg_faces": 0,
+"sampled": 5955,
+"kind": "label"
+},
+"label/bone_B043": {
+"closed_oriented": true,
+"vol": 12.05,
+"neg_faces": 0,
+"sampled": 5975,
+"kind": "label"
+},
+"label/bone_B044": {
+"closed_oriented": true,
+"vol": 11.98,
+"neg_faces": 0,
+"sampled": 5964,
+"kind": "label"
+},
+"label/bone_B045": {
+"closed_oriented": true,
+"vol": 12.63,
+"neg_faces": 0,
+"sampled": 5962,
+"kind": "label"
+},
+"label/bone_B046": {
+"closed_oriented": true,
+"vol": 12.93,
+"neg_faces": 0,
+"sampled": 5964,
+"kind": "label"
+},
+"label/bone_B047": {
+"closed_oriented": true,
+"vol": 9.46,
+"neg_faces": 0,
+"sampled": 5975,
+"kind": "label"
+},
+"label/bone_B048": {
+"closed_oriented": true,
+"vol": 9.95,
+"neg_faces": 0,
+"sampled": 5973,
+"kind": "label"
+},
+"label/bone_B050": {
+"closed_oriented": true,
+"vol": 8.58,
+"neg_faces": 0,
+"sampled": 5983,
+"kind": "label"
+},
+"label/bone_B051": {
+"closed_oriented": true,
+"vol": 9.26,
+"neg_faces": 0,
+"sampled": 5980,
+"kind": "label"
+},
+"label/bone_B052": {
+"closed_oriented": true,
+"vol": 13.94,
+"neg_faces": 0,
+"sampled": 5945,
+"kind": "label"
+},
+"label/bone_B053": {
+"closed_oriented": true,
+"vol": 9.11,
+"neg_faces": 0,
+"sampled": 5990,
+"kind": "label"
+},
+"label/bone_B054": {
+"closed_oriented": true,
+"vol": 10.08,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "label"
+},
+"label/bone_B055": {
+"closed_oriented": true,
+"vol": 9.24,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B056": {
+"closed_oriented": true,
+"vol": 9.53,
+"neg_faces": 0,
+"sampled": 5960,
+"kind": "label"
+},
+"label/bone_B057": {
+"closed_oriented": true,
+"vol": 10.08,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "label"
+},
+"label/bone_B058": {
+"closed_oriented": true,
+"vol": 10.56,
+"neg_faces": 0,
+"sampled": 5983,
+"kind": "label"
+},
+"label/bone_B059": {
+"closed_oriented": true,
+"vol": 11.62,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "label"
+},
+"label/bone_B060": {
+"closed_oriented": true,
+"vol": 11.91,
+"neg_faces": 0,
+"sampled": 5984,
+"kind": "label"
+},
+"label/bone_B061": {
+"closed_oriented": true,
+"vol": 9.97,
+"neg_faces": 0,
+"sampled": 5969,
+"kind": "label"
+},
+"label/bone_B062": {
+"closed_oriented": true,
+"vol": 12.58,
+"neg_faces": 0,
+"sampled": 5966,
+"kind": "label"
+},
+"label/bone_B069": {
+"closed_oriented": true,
+"vol": 12.64,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "label"
+},
+"label/bone_B070": {
+"closed_oriented": true,
+"vol": 11.53,
+"neg_faces": 0,
+"sampled": 5982,
+"kind": "label"
+},
+"label/bone_B082": {
+"closed_oriented": true,
+"vol": 13.31,
+"neg_faces": 0,
+"sampled": 5963,
+"kind": "label"
+},
+"label/bone_B083": {
+"closed_oriented": true,
+"vol": 7.8,
+"neg_faces": 0,
+"sampled": 5978,
+"kind": "label"
+},
+"label/bone_B085": {
+"closed_oriented": true,
+"vol": 16.42,
+"neg_faces": 0,
+"sampled": 5963,
+"kind": "label"
+},
+"label/bone_B101": {
+"closed_oriented": true,
+"vol": 12.06,
+"neg_faces": 0,
+"sampled": 5964,
+"kind": "label"
+},
+"label/bone_B102": {
+"closed_oriented": true,
+"vol": 13.23,
+"neg_faces": 0,
+"sampled": 5965,
+"kind": "label"
+},
+"label/bone_B103": {
+"closed_oriented": true,
+"vol": 14.08,
+"neg_faces": 0,
+"sampled": 5958,
+"kind": "label"
+},
+"label/bone_B104": {
+"closed_oriented": true,
+"vol": 12.99,
+"neg_faces": 0,
+"sampled": 5971,
+"kind": "label"
+},
+"label/bone_B124": {
+"closed_oriented": true,
+"vol": 10.88,
+"neg_faces": 0,
+"sampled": 5965,
+"kind": "label"
+},
+"label/bone_B125": {
+"closed_oriented": true,
+"vol": 11.71,
+"neg_faces": 0,
+"sampled": 5948,
+"kind": "label"
+},
+"label/bone_B129": {
+"closed_oriented": true,
+"vol": 11.75,
+"neg_faces": 0,
+"sampled": 5958,
+"kind": "label"
+},
+"label/bone_B134": {
+"closed_oriented": true,
+"vol": 11.2,
+"neg_faces": 0,
+"sampled": 5975,
+"kind": "label"
+},
+"label/bone_B136": {
+"closed_oriented": true,
+"vol": 10.5,
+"neg_faces": 0,
+"sampled": 5976,
+"kind": "label"
+},
+"label/bone_B138": {
+"closed_oriented": true,
+"vol": 9.86,
+"neg_faces": 0,
+"sampled": 5968,
+"kind": "label"
+},
+"label/bone_B140": {
+"closed_oriented": true,
+"vol": 10.17,
+"neg_faces": 0,
+"sampled": 5979,
+"kind": "label"
+},
+"label/bone_B142": {
+"closed_oriented": true,
+"vol": 10.09,
+"neg_faces": 0,
+"sampled": 5964,
+"kind": "label"
+}
+}

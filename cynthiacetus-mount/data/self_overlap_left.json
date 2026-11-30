@@ -1,0 +1,940 @@
+{
+"B001": {
+"code": "B001",
+"pocket_faces": 0
+},
+"B002": {
+"code": "B002",
+"pocket_faces": 1,
+"pocket_face_mm2": 0.0,
+"neg_points": 0
+},
+"B003": {
+"code": "B003",
+"pocket_faces": 0
+},
+"B004": {
+"code": "B004",
+"pocket_faces": 0
+},
+"B005": {
+"code": "B005",
+"pocket_faces": 0
+},
+"B006": {
+"code": "B006",
+"pocket_faces": 0
+},
+"B007": {
+"code": "B007",
+"pocket_faces": 0
+},
+"B008": {
+"code": "B008",
+"pocket_faces": 0
+},
+"B009": {
+"code": "B009",
+"pocket_faces": 6,
+"pocket_face_mm2": 0.004,
+"neg_points": 0
+},
+"B010": {
+"code": "B010",
+"pocket_faces": 5,
+"pocket_face_mm2": 0.001,
+"neg_points": 0
+},
+"B011": {
+"code": "B011",
+"pocket_faces": 0
+},
+"B012": {
+"code": "B012",
+"pocket_faces": 0
+},
+"B013": {
+"code": "B013",
+"pocket_faces": 33,
+"pocket_face_mm2": 0.022,
+"neg_points": 0
+},
+"B014": {
+"code": "B014",
+"pocket_faces": 0
+},
+"B015": {
+"code": "B015",
+"pocket_faces": 0
+},
+"B016": {
+"code": "B016",
+"pocket_faces": 0
+},
+"B017": {
+"code": "B017",
+"pocket_faces": 41,
+"pocket_face_mm2": 0.025,
+"neg_points": 0
+},
+"B018": {
+"code": "B018",
+"pocket_faces": 22,
+"pocket_face_mm2": 0.062,
+"neg_points": 0
+},
+"B019": {
+"code": "B019",
+"pocket_faces": 0
+},
+"B020": {
+"code": "B020",
+"pocket_faces": 0
+},
+"B021": {
+"code": "B021",
+"pocket_faces": 6,
+"pocket_face_mm2": 0.002,
+"neg_points": 0
+},
+"B022": {
+"code": "B022",
+"pocket_faces": 10,
+"pocket_face_mm2": 0.005,
+"neg_points": 0
+},
+"B023": {
+"code": "B023",
+"pocket_faces": 84,
+"pocket_face_mm2": 0.648,
+"neg_points": 11,
+"reach_mm": 0.012,
+"in_joint_zone": 0.0,
+"at_pin": 1.0,
+"near": [
+"B063"
+]
+},
+"B024": {
+"code": "B024",
+"pocket_faces": 6,
+"pocket_face_mm2": 0.009,
+"neg_points": 0
+},
+"B025": {
+"code": "B025",
+"pocket_faces": 16,
+"pocket_face_mm2": 0.017,
+"neg_points": 0
+},
+"B026": {
+"code": "B026",
+"pocket_faces": 50,
+"pocket_face_mm2": 0.088,
+"neg_points": 152,
+"reach_mm": 0.043,
+"in_joint_zone": 0.0,
+"at_pin": 0.0,
+"near": []
+},
+"B027": {
+"code": "B027",
+"pocket_faces": 0
+},
+"B028": {
+"code": "B028",
+"pocket_faces": 0
+},
+"B029": {
+"code": "B029",
+"pocket_faces": 13,
+"pocket_face_mm2": 0.03,
+"neg_points": 19,
+"reach_mm": 0.029,
+"in_joint_zone": 0.0,
+"at_pin": 1.0,
+"near": [
+"B052"
+]
+},
+"B030": {
+"code": "B030",
+"pocket_faces": 72,
+"pocket_face_mm2": 0.106,
+"neg_points": 0
+},
+"B031": {
+"code": "B031",
+"pocket_faces": 0
+},
+"B032": {
+"code": "B032",
+"pocket_faces": 0
+},
+"B033": {
+"code": "B033",
+"pocket_faces": 7,
+"pocket_face_mm2": 0.002,
+"neg_points": 0
+},
+"B034": {
+"code": "B034",
+"pocket_faces": 3,
+"pocket_face_mm2": 0.0,
+"neg_points": 0
+},
+"B035": {
+"code": "B035",
+"pocket_faces": 33,
+"pocket_face_mm2": 0.039,
+"neg_points": 0
+},
+"B036": {
+"code": "B036",
+"pocket_faces": 27,
+"pocket_face_mm2": 0.01,
+"neg_points": 0
+},
+"B037": {
+"code": "B037",
+"pocket_faces": 0
+},
+"B038": {
+"code": "B038",
+"pocket_faces": 0
+},
+"B039": {
+"code": "B039",
+"pocket_faces": 0
+},
+"B040": {
+"code": "B040",
+"pocket_faces": 0
+},
+"B041": {
+"code": "B041",
+"pocket_faces": 0
+},
+"B042": {
+"code": "B042",
+"pocket_faces": 0
+},
+"B043": {
+"code": "B043",
+"pocket_faces": 0
+},
+"B044": {
+"code": "B044",
+"pocket_faces": 0
+},
+"B045": {
+"code": "B045",
+"pocket_faces": 69,
+"pocket_face_mm2": 0.325,
+"neg_points": 428,
+"reach_mm": 0.046,
+"in_joint_zone": 0.0,
+"at_pin": 0.0,
+"near": []
+},
+"B046": {
+"code": "B046",
+"pocket_faces": 3,
+"pocket_face_mm2": 0.002,
+"neg_points": 0
+},
+"B047": {
+"code": "B047",
+"pocket_faces": 3,
+"pocket_face_mm2": 0.001,
+"neg_points": 0
+},
+"B048": {
+"code": "B048",
+"pocket_faces": 37,
+"pocket_face_mm2": 0.01,
+"neg_points": 0
+},
+"B049": {
+"code": "B049",
+"pocket_faces": 15,
+"pocket_face_mm2": 0.005,
+"neg_points": 0
+},
+"B050": {
+"code": "B050",
+"pocket_faces": 0
+},
+"B051": {
+"code": "B051",
+"pocket_faces": 16,
+"pocket_face_mm2": 0.008,
+"neg_points": 1,
+"reach_mm": 0.005,
+"in_joint_zone": 0.0,
+"at_pin": 0.0,
+"near": []
+},
+"B052": {
+"code": "B052",
+"pocket_faces": 0
+},
+"B053": {
+"code": "B053",
+"pocket_faces": 0
+},
+"B054": {
+"code": "B054",
+"pocket_faces": 5,
+"pocket_face_mm2": 0.002,
+"neg_points": 0
+},
+"B055": {
+"code": "B055",
+"pocket_faces": 0
+},
+"B056": {
+"code": "B056",
+"pocket_faces": 0
+},
+"B057": {
+"code": "B057",
+"pocket_faces": 0
+},
+"B058": {
+"code": "B058",
+"pocket_faces": 0
+},
+"B059": {
+"code": "B059",
+"pocket_faces": 11,
+"pocket_face_mm2": 0.004,
+"neg_points": 0
+},
+"B060": {
+"code": "B060",
+"pocket_faces": 15,
+"pocket_face_mm2": 0.001,
+"neg_points": 0
+},
+"B061": {
+"code": "B061",
+"pocket_faces": 0
+},
+"B062": {
+"code": "B062",
+"pocket_faces": 20,
+"pocket_face_mm2": 0.007,
+"neg_points": 1,
+"reach_mm": 0.003,
+"in_joint_zone": 0.0,
+"at_pin": 1.0,
+"near": []
+},
+"B063": {
+"code": "B063",
+"pocket_faces": 16,
+"pocket_face_mm2": 0.001,
+"neg_points": 0
+},
+"B064": {
+"code": "B064",
+"pocket_faces": 17,
+"pocket_face_mm2": 0.006,
+"neg_points": 0
+},
+"B065": {
+"code": "B065",
+"pocket_faces": 0
+},
+"B066": {
+"code": "B066",
+"pocket_faces": 0
+},
+"B067": {
+"code": "B067",
+"pocket_faces": 3,
+"pocket_face_mm2": 0.001,
+"neg_points": 0
+},
+"B068": {
+"code": "B068",
+"pocket_faces": 1,
+"pocket_face_mm2": 0.0,
+"neg_points": 0
+},
+"B069": {
+"code": "B069",
+"pocket_faces": 33,
+"pocket_face_mm2": 0.01,
+"neg_points": 0
+},
+"B070": {
+"code": "B070",
+"pocket_faces": 17,
+"pocket_face_mm2": 0.002,
+"neg_points": 0
+},
+"B071": {
+"code": "B071",
+"pocket_faces": 12,
+"pocket_face_mm2": 0.006,
+"neg_points": 0
+},
+"B072": {
+"code": "B072",
+"pocket_faces": 0
+},
+"B073": {
+"code": "B073",
+"pocket_faces": 21,
+"pocket_face_mm2": 0.078,
+"neg_points": 0
+},
+"B074": {
+"code": "B074",
+"pocket_faces": 11,
+"pocket_face_mm2": 0.001,
+"neg_points": 0
+},
+"B075": {
+"code": "B075",
+"pocket_faces": 0
+},
+"B076": {
+"code": "B076",
+"pocket_faces": 0
+},
+"B077": {
+"code": "B077",
+"pocket_faces": 0
+},
+"B078": {
+"code": "B078",
+"pocket_faces": 0
+},
+"B079": {
+"code": "B079",
+"pocket_faces": 0
+},
+"B080": {
+"code": "B080",
+"pocket_faces": 0
+},
+"B081": {
+"code": "B081",
+"pocket_faces": 42,
+"pocket_face_mm2": 0.048,
+"neg_points": 0
+},
+"B082": {
+"code": "B082",
+"pocket_faces": 0
+},
+"B083": {
+"code": "B083",
+"pocket_faces": 0
+},
+"B084": {
+"code": "B084",
+"pocket_faces": 0
+},
+"B085": {
+"code": "B085",
+"pocket_faces": 0
+},
+"B086": {
+"code": "B086",
+"pocket_faces": 0
+},
+"B087": {
+"code": "B087",
+"pocket_faces": 0
+},
+"B088": {
+"code": "B088",
+"pocket_faces": 0
+},
+"B089": {
+"code": "B089",
+"pocket_faces": 0
+},
+"B090": {
+"code": "B090",
+"pocket_faces": 0
+},
+"B091": {
+"code": "B091",
+"pocket_faces": 0
+},
+"B092": {
+"code": "B092",
+"pocket_faces": 28,
+"pocket_face_mm2": 0.024,
+"neg_points": 0
+},
+"B093": {
+"code": "B093",
+"pocket_faces": 0
+},
+"B094": {
+"code": "B094",
+"pocket_faces": 0
+},
+"B095": {
+"code": "B095",
+"pocket_faces": 0
+},
+"B096": {
+"code": "B096",
+"pocket_faces": 0
+},
+"B097": {
+"code": "B097",
+"pocket_faces": 0
+},
+"B098": {
+"code": "B098",
+"pocket_faces": 0
+},
+"B099": {
+"code": "B099",
+"pocket_faces": 0
+},
+"B100": {
+"code": "B100",
+"pocket_faces": 17,
+"pocket_face_mm2": 0.008,
+"neg_points": 0
+},
+"B101": {
+"code": "B101",
+"pocket_faces": 0
+},
+"B102": {
+"code": "B102",
+"pocket_faces": 0
+},
+"B103": {
+"code": "B103",
+"pocket_faces": 0
+},
+"B104": {
+"code": "B104",
+"pocket_faces": 23,
+"pocket_face_mm2": 0.039,
+"neg_points": 5,
+"reach_mm": 0.018,
+"in_joint_zone": 0.0,
+"at_pin": 1.0,
+"near": []
+},
+"B105": {
+"code": "B105",
+"pocket_faces": 48,
+"pocket_face_mm2": 0.037,
+"neg_points": 0
+},
+"B106": {
+"code": "B106",
+"pocket_faces": 63,
+"pocket_face_mm2": 0.148,
+"neg_points": 21,
+"reach_mm": 0.014,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B107": {
+"code": "B107",
+"pocket_faces": 129,
+"pocket_face_mm2": 0.248,
+"neg_points": 4,
+"reach_mm": 0.007,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B108": {
+"code": "B108",
+"pocket_faces": 149,
+"pocket_face_mm2": 0.284,
+"neg_points": 23,
+"reach_mm": 0.009,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B109": {
+"code": "B109",
+"pocket_faces": 103,
+"pocket_face_mm2": 0.213,
+"neg_points": 19,
+"reach_mm": 0.012,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B110": {
+"code": "B110",
+"pocket_faces": 129,
+"pocket_face_mm2": 0.543,
+"neg_points": 41,
+"reach_mm": 0.011,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B111": {
+"code": "B111",
+"pocket_faces": 105,
+"pocket_face_mm2": 0.321,
+"neg_points": 80,
+"reach_mm": 0.029,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B112": {
+"code": "B112",
+"pocket_faces": 176,
+"pocket_face_mm2": 0.553,
+"neg_points": 47,
+"reach_mm": 0.016,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B113": {
+"code": "B113",
+"pocket_faces": 174,
+"pocket_face_mm2": 0.336,
+"neg_points": 33,
+"reach_mm": 0.013,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B114": {
+"code": "B114",
+"pocket_faces": 63,
+"pocket_face_mm2": 0.15,
+"neg_points": 25,
+"reach_mm": 0.02,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B115": {
+"code": "B115",
+"pocket_faces": 46,
+"pocket_face_mm2": 0.132,
+"neg_points": 3,
+"reach_mm": 0.021,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B116": {
+"code": "B116",
+"pocket_faces": 158,
+"pocket_face_mm2": 0.383,
+"neg_points": 41,
+"reach_mm": 0.021,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B117": {
+"code": "B117",
+"pocket_faces": 202,
+"pocket_face_mm2": 0.445,
+"neg_points": 82,
+"reach_mm": 0.031,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B118": {
+"code": "B118",
+"pocket_faces": 130,
+"pocket_face_mm2": 0.364,
+"neg_points": 11,
+"reach_mm": 0.011,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B119": {
+"code": "B119",
+"pocket_faces": 125,
+"pocket_face_mm2": 0.354,
+"neg_points": 25,
+"reach_mm": 0.03,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B120": {
+"code": "B120",
+"pocket_faces": 26,
+"pocket_face_mm2": 0.102,
+"neg_points": 26,
+"reach_mm": 0.017,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B121": {
+"code": "B121",
+"pocket_faces": 142,
+"pocket_face_mm2": 0.26,
+"neg_points": 22,
+"reach_mm": 0.021,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B122": {
+"code": "B122",
+"pocket_faces": 93,
+"pocket_face_mm2": 0.623,
+"neg_points": 44,
+"reach_mm": 0.023,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B123": {
+"code": "B123",
+"pocket_faces": 0
+},
+"B124": {
+"code": "B124",
+"pocket_faces": 0
+},
+"B125": {
+"code": "B125",
+"pocket_faces": 0
+},
+"B126": {
+"code": "B126",
+"pocket_faces": 0
+},
+"B127": {
+"code": "B127",
+"pocket_faces": 63,
+"pocket_face_mm2": 0.026,
+"neg_points": 0
+},
+"B128": {
+"code": "B128",
+"pocket_faces": 4,
+"pocket_face_mm2": 0.001,
+"neg_points": 0
+},
+"B129": {
+"code": "B129",
+"pocket_faces": 0
+},
+"B130": {
+"code": "B130",
+"pocket_faces": 0
+},
+"B131": {
+"code": "B131",
+"pocket_faces": 0
+},
+"B132": {
+"code": "B132",
+"pocket_faces": 0
+},
+"B133": {
+"code": "B133",
+"pocket_faces": 123,
+"pocket_face_mm2": 0.445,
+"neg_points": 18,
+"reach_mm": 0.014,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B134": {
+"code": "B134",
+"pocket_faces": 0
+},
+"B135": {
+"code": "B135",
+"pocket_faces": 37,
+"pocket_face_mm2": 0.109,
+"neg_points": 60,
+"reach_mm": 0.022,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B136": {
+"code": "B136",
+"pocket_faces": 0
+},
+"B137": {
+"code": "B137",
+"pocket_faces": 31,
+"pocket_face_mm2": 0.021,
+"neg_points": 0
+},
+"B138": {
+"code": "B138",
+"pocket_faces": 0
+},
+"B139": {
+"code": "B139",
+"pocket_faces": 11,
+"pocket_face_mm2": 0.014,
+"neg_points": 0
+},
+"B140": {
+"code": "B140",
+"pocket_faces": 0
+},
+"B141": {
+"code": "B141",
+"pocket_faces": 25,
+"pocket_face_mm2": 0.007,
+"neg_points": 0
+},
+"B142": {
+"code": "B142",
+"pocket_faces": 0
+},
+"B143": {
+"code": "B143",
+"pocket_faces": 143,
+"pocket_face_mm2": 0.194,
+"neg_points": 8,
+"reach_mm": 0.006,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B144": {
+"code": "B144",
+"pocket_faces": 0
+},
+"B145": {
+"code": "B145",
+"pocket_faces": 174,
+"pocket_face_mm2": 0.538,
+"neg_points": 46,
+"reach_mm": 0.016,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B146": {
+"code": "B146",
+"pocket_faces": 0
+},
+"B147": {
+"code": "B147",
+"pocket_faces": 117,
+"pocket_face_mm2": 0.293,
+"neg_points": 44,
+"reach_mm": 0.012,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B148": {
+"code": "B148",
+"pocket_faces": 0
+},
+"B149": {
+"code": "B149",
+"pocket_faces": 335,
+"pocket_face_mm2": 2.393,
+"neg_points": 325,
+"reach_mm": 0.023,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B150": {
+"code": "B150",
+"pocket_faces": 0
+},
+"B151": {
+"code": "B151",
+"pocket_faces": 107,
+"pocket_face_mm2": 0.216,
+"neg_points": 31,
+"reach_mm": 0.008,
+"in_joint_zone": 1.0,
+"at_pin": 0.0,
+"near": []
+},
+"B152": {
+"code": "B152",
+"pocket_faces": 0
+},
+"B153": {
+"code": "B153",
+"pocket_faces": 0
+},
+"B154": {
+"code": "B154",
+"pocket_faces": 0
+},
+"B155": {
+"code": "B155",
+"pocket_faces": 0
+},
+"B156": {
+"code": "B156",
+"pocket_faces": 0
+},
+"B157": {
+"code": "B157",
+"pocket_faces": 0
+},
+"B158": {
+"code": "B158",
+"pocket_faces": 0
+},
+"B159": {
+"code": "B159",
+"pocket_faces": 0
+},
+"B160": {
+"code": "B160",
+"pocket_faces": 0
+},
+"B161": {
+"code": "B161",
+"pocket_faces": 0
+},
+"B162": {
+"code": "B162",
+"pocket_faces": 0
+},
+"B163": {
+"code": "B163",
+"pocket_faces": 0
+},
+"B164": {
+"code": "B164",
+"pocket_faces": 0
+},
+"B165": {
+"code": "B165",
+"pocket_faces": 0
+},
+"B166": {
+"code": "B166",
+"pocket_faces": 0
+},
+"B167": {
+"code": "B167",
+"pocket_faces": 0
+}
+}

@@ -1,0 +1,548 @@
+{
+ "R01R": {
+  "rib": {
+   "enclosed_steps": 4,
+   "min": 0.0,
+   "p10": 0.03,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.21,
+   "p10": 1.02,
+   "p50": 1.5
+  }
+ },
+ "R02L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.0,
+   "p10": 0.99,
+   "p50": 1.14
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.36,
+   "p10": 0.9,
+   "p50": 1.02
+  }
+ },
+ "R02R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.27,
+   "p10": 0.96,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.99,
+   "p10": 0.99,
+   "p50": 1.08
+  }
+ },
+ "R03L": {
+  "rib": {
+   "enclosed_steps": 9,
+   "min": 0.03,
+   "p10": 0.99,
+   "p50": 1.05
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.45,
+   "p10": 1.02,
+   "p50": 1.37
+  }
+ },
+ "R03R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.96,
+   "p10": 1.02,
+   "p50": 1.05
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.12,
+   "p10": 1.02,
+   "p50": 1.29
+  }
+ },
+ "R04L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.0,
+   "p10": 0.96,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.96,
+   "p10": 1.02,
+   "p50": 1.14
+  }
+ },
+ "R04R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.0,
+   "p10": 0.78,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.21,
+   "p10": 1.02,
+   "p50": 1.19
+  }
+ },
+ "R05L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.18,
+   "p10": 0.99,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.15,
+   "p10": 1.02,
+   "p50": 1.17
+  }
+ },
+ "R05R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.36,
+   "p10": 0.9,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.87,
+   "p10": 1.02,
+   "p50": 1.26
+  }
+ },
+ "R06L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.12,
+   "p10": 1.02,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.03,
+   "p10": 0.96,
+   "p50": 1.08
+  }
+ },
+ "R06R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.75,
+   "p10": 0.93,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.15,
+   "p10": 1.02,
+   "p50": 1.14
+  }
+ },
+ "R07L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.21,
+   "p10": 0.93,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.12,
+   "p10": 1.02,
+   "p50": 1.2
+  }
+ },
+ "R07R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.12,
+   "p10": 1.02,
+   "p50": 1.11
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.12,
+   "p10": 1.02,
+   "p50": 2.54
+  }
+ },
+ "R08L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.03,
+   "p10": 0.9,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.12,
+   "p10": 1.02,
+   "p50": 1.08
+  }
+ },
+ "R08R": {
+  "rib": {
+   "enclosed_steps": 7,
+   "min": 0.0,
+   "p10": 0.84,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.12,
+   "p10": 1.02,
+   "p50": 1.08
+  }
+ },
+ "R09L": {
+  "rib": {
+   "enclosed_steps": 9,
+   "min": 0.0,
+   "p10": 0.99,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.3,
+   "p10": 1.05,
+   "p50": 1.65
+  }
+ },
+ "R09R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.06,
+   "p10": 0.66,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.09,
+   "p10": 0.99,
+   "p50": 1.94
+  }
+ },
+ "R10L": {
+  "rib": {
+   "enclosed_steps": 6,
+   "min": 0.0,
+   "p10": 0.74,
+   "p50": 1.05
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.21,
+   "p10": 1.02,
+   "p50": 1.11
+  }
+ },
+ "R10R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.87,
+   "p10": 0.99,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.51,
+   "p10": 1.02,
+   "p50": 1.77
+  }
+ },
+ "R11L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.42,
+   "p10": 1.02,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.12,
+   "p10": 1.02,
+   "p50": 1.38
+  }
+ },
+ "R11R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.18,
+   "p10": 1.02,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.15,
+   "p10": 1.02,
+   "p50": 1.7
+  }
+ },
+ "R12L": {
+  "rib": {
+   "enclosed_steps": 6,
+   "min": 0.0,
+   "p10": 0.69,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.09,
+   "p10": 1.26,
+   "p50": 2.76
+  }
+ },
+ "R12R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.33,
+   "p10": 0.93,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.99,
+   "p10": 0.99,
+   "p50": 1.05
+  }
+ },
+ "R13L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.99,
+   "p10": 1.02,
+   "p50": 1.05
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.18,
+   "p10": 1.02,
+   "p50": 1.91
+  }
+ },
+ "R13R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.03,
+   "p10": 0.99,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.54,
+   "p10": 1.05,
+   "p50": 1.8
+  }
+ },
+ "R14L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.99,
+   "p10": 1.02,
+   "p50": 1.05
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.3,
+   "p10": 1.02,
+   "p50": 2.04
+  }
+ },
+ "R14R": {
+  "rib": {
+   "enclosed_steps": 6,
+   "min": 0.0,
+   "p10": 0.99,
+   "p50": 1.05
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.3,
+   "p10": 1.02,
+   "p50": 2.6
+  }
+ },
+ "R15L": {
+  "rib": {
+   "enclosed_steps": 9,
+   "min": 0.0,
+   "p10": 0.74,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.12,
+   "p10": 1.02,
+   "p50": 1.44
+  }
+ },
+ "R15R": {
+  "rib": {
+   "enclosed_steps": 6,
+   "min": 0.0,
+   "p10": 0.58,
+   "p50": 1.05
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.99,
+   "p10": 1.02,
+   "p50": 1.05
+  }
+ },
+ "R16L": {
+  "rib": {
+   "enclosed_steps": 9,
+   "min": 0.36,
+   "p10": 0.75,
+   "p50": 1.05
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.69,
+   "p10": 1.05,
+   "p50": 1.41
+  }
+ },
+ "R16R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.06,
+   "p10": 0.99,
+   "p50": 1.05
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.06,
+   "p10": 0.99,
+   "p50": 1.08
+  }
+ },
+ "R17L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.03,
+   "p10": 0.93,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.09,
+   "p10": 0.99,
+   "p50": 1.47
+  }
+ },
+ "R17R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.75,
+   "p10": 0.99,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.93,
+   "p10": 1.02,
+   "p50": 2.25
+  }
+ },
+ "R18L": {
+  "rib": {
+   "enclosed_steps": 6,
+   "min": 0.0,
+   "p10": 0.47,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.9,
+   "p10": 1.02,
+   "p50": 1.11
+  }
+ },
+ "R18R": {
+  "rib": {
+   "enclosed_steps": 7,
+   "min": 0.0,
+   "p10": 0.71,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.12,
+   "p10": 1.08,
+   "p50": 1.68
+  }
+ },
+ "R19L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.75,
+   "p10": 0.84,
+   "p50": 0.99
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.03,
+   "p10": 1.02,
+   "p50": 1.83
+  }
+ },
+ "R19R": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.24,
+   "p10": 0.69,
+   "p50": 0.99
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.06,
+   "p10": 0.6,
+   "p50": 1.43
+  }
+ },
+ "R20L": {
+  "rib": {
+   "enclosed_steps": 10,
+   "min": 0.24,
+   "p10": 1.02,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.78,
+   "p10": 0.93,
+   "p50": 1.17
+  }
+ },
+ "R20R": {
+  "rib": {
+   "enclosed_steps": 7,
+   "min": 0.0,
+   "p10": 0.99,
+   "p50": 1.02
+  },
+  "vertebra": {
+   "enclosed_steps": 13,
+   "min": 0.06,
+   "p10": 1.02,
+   "p50": 1.41
+  }
+ }
+}

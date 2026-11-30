@@ -1,0 +1,51 @@
+{
+ "midline_x": 5.13,
+ "L": {
+  "stub_end": [
+   7.18,
+   -163.08,
+   13.57
+  ],
+  "axis": [
+   0.2,
+   -0.331,
+   -0.922
+  ],
+  "stub_radius": 1.09,
+  "cusp_height_beyond_stub": 1.1,
+  "tip": [
+   7.42,
+   -163.95,
+   12.75
+  ],
+  "tip_radius": 0.5,
+  "half_angle_deg": 21.0,
+  "added_mm3": 1.868,
+  "min_clear_to_mandible": 11.0,
+  "at_gape_deg": 0.0
+ },
+ "R": {
+  "stub_end": [
+   2.03,
+   -165.31,
+   14.49
+  ],
+  "axis": [
+   -0.448,
+   -0.596,
+   -0.667
+  ],
+  "stub_radius": 1.1,
+  "cusp_height_beyond_stub": 1.11,
+  "tip": [
+   1.32,
+   -165.59,
+   13.55
+  ],
+  "tip_radius": 0.5,
+  "half_angle_deg": 21.0,
+  "added_mm3": 1.97,
+  "min_clear_to_mandible": 10.8,
+  "at_gape_deg": 0.0
+ }
+}

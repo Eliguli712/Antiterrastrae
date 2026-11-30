@@ -1,0 +1,147 @@
+{
+"B073|B017,B018": {
+"rib": "B073",
+"host": "B018",
+"gap": 1.1,
+"before": -0.487,
+"B073": {
+"moved": 1117,
+"untangle": {
+"bad_before": 21,
+"bad_after": 21,
+"max_move": 0.0
+},
+"pocket_reach": 0.0,
+"removed_mm3": 1.022,
+"saved": true
+},
+"B018": {
+"moved": 1161,
+"untangle": {
+"bad_before": 24,
+"bad_after": 22,
+"max_move": 0.018
+},
+"pocket_reach": 0.0,
+"removed_mm3": 1.155,
+"saved": true
+},
+"after": 0.517
+},
+"B063|B023": {
+"rib": "B063",
+"host": "B023",
+"gap": 0.4,
+"before": -0.582,
+"B063": {
+"moved": 2100,
+"untangle": {
+"bad_before": 118,
+"bad_after": 166,
+"max_move": 0.124
+},
+"pocket_reach": 0.056,
+"removed_mm3": 2.623,
+"kept_old": "pockets"
+},
+"B023": {
+"moved": 2674,
+"untangle": {
+"bad_before": 161,
+"bad_after": 84,
+"max_move": 0.114
+},
+"pocket_reach": 0.012,
+"removed_mm3": 4.148,
+"saved": true
+},
+"after": 0.572
+},
+"B052|B029": {
+"rib": "B052",
+"host": "B029",
+"gap": 1.2,
+"before": -0.343,
+"B052": {
+"moved": 344,
+"untangle": {
+"bad_before": 4,
+"bad_after": 0,
+"max_move": 0.011
+},
+"pocket_reach": 0.0,
+"removed_mm3": 0.19,
+"saved": true
+},
+"B029": {
+"moved": 1412,
+"untangle": {
+"bad_before": 33,
+"bad_after": 13,
+"max_move": 0.083
+},
+"pocket_reach": 0.029,
+"removed_mm3": 1.044,
+"saved": true
+},
+"after": 0.506
+},
+"B066|B022": {
+"rib": "B066",
+"host": "B022",
+"gap": 0.9,
+"before": 0.41,
+"B066": {
+"moved": 737,
+"untangle": {
+"bad_before": 0,
+"bad_after": 0,
+"max_move": 0.0
+},
+"pocket_reach": 0.0,
+"removed_mm3": 0.435,
+"saved": true
+},
+"B022": {
+"moved": 1658,
+"untangle": {
+"bad_before": 96,
+"bad_after": 161,
+"max_move": 0.084
+},
+"pocket_reach": 0.117,
+"removed_mm3": 1.821,
+"kept_old": "pockets"
+},
+"after": 0.267
+},
+"B050|B030": {
+"rib": "B050",
+"host": "B030",
+"gap": 1.7,
+"before": -0.25,
+"B050": {
+"moved": 7,
+"untangle": {
+"bad_before": 5,
+"bad_after": 0,
+"max_move": 0.024
+},
+"pocket_reach": 0.0,
+"removed_mm3": 0.006,
+"saved": true
+},
+"B030": {
+"moved": 933,
+"untangle": {
+"bad_before": 62,
+"bad_after": 72,
+"max_move": 0.24
+},
+"pocket_reach": 0.0,
+"removed_mm3": 1.029,
+"saved": true
+},
+"after": 0.14
+}
+}

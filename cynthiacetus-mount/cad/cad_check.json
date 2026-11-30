@@ -1,0 +1,51 @@
+{
+ "glb": {
+  "magic_ok": true,
+  "version": 2,
+  "length_ok": true,
+  "json_chunk_ok": true,
+  "bin_chunk_ok": true,
+  "asset_version": "2.0",
+  "nodes": 439,
+  "meshes": 401,
+  "accessors_ok": true,
+  "tree_ok": true,
+  "max_depth": 37,
+  "all_meshes_used": true,
+  "jaw_anim": {
+   "max_dev_mm": 1.2e-05,
+   "gape_range_deg": [
+    0.0,
+    75.0
+   ]
+  },
+  "hyoid_nodes_under_jaw": 15,
+  "spine_anim": {
+   "joints_animated": 24,
+   "tail_tip_max_dev_mm": 2.4e-05
+  }
+ },
+ "3mf": {
+  "parts_ok": true,
+  "objects": 401,
+  "vertices": 3912887,
+  "triangles": 7826442,
+  "index_errors": 0,
+  "open_objects": 0,
+  "nonpositive_volume": 0,
+  "build_items": 401
+ },
+ "step": {
+  "files": 20,
+  "header_ok": true,
+  "entities": 27393395,
+  "undefined_refs": 0,
+  "solids": 401,
+  "shells": 401,
+  "faces": 7826442,
+  "poly_loops": 7826442,
+  "poly_loops_lt3": 0,
+  "products": 20,
+  "bytes": 1250907832
+ }
+}

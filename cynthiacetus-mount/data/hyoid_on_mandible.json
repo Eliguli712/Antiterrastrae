@@ -1,0 +1,218 @@
+{
+ "tip_L": {
+  "clear_before": -0.47,
+  "trimmed_mm3": 1.39,
+  "clear_after": 0.35,
+  "shortened_mm": 0.93
+ },
+ "tip_R": {
+  "clear_before": -1.07,
+  "trimmed_mm3": 8.2,
+  "clear_after": 0.35,
+  "shortened_mm": 2.27
+ },
+ "dowels": [
+  {
+   "name": "thyrohyal L - basihyal",
+   "part": "HY_dowel_B101_B105",
+   "a": "B101",
+   "b": "B105",
+   "diameter": 1.2,
+   "length": 4.8,
+   "visible": 2.0,
+   "core": 0.22,
+   "candidate": 0,
+   "wall_est": -0.03,
+   "through_a": false,
+   "axis": [
+    -0.916,
+    -0.355,
+    0.187
+   ],
+   "hole_a": {
+    "wall_min": 0.0,
+    "wall_p10": 0.0,
+    "added_mm3": 8.62,
+    "inside_share": 0.59
+   },
+   "hole_b": {
+    "wall_min": 0.0,
+    "wall_p10": 0.0,
+    "added_mm3": 7.7,
+    "inside_share": 0.62
+   }
+  },
+  {
+   "name": "thyrohyal R - basihyal",
+   "part": "HY_dowel_B102_B105",
+   "a": "B102",
+   "b": "B105",
+   "diameter": 1.2,
+   "length": 2.8,
+   "visible": 0.0,
+   "core": 0.38,
+   "candidate": 0,
+   "wall_est": -0.03,
+   "through_a": false,
+   "axis": [
+    0.533,
+    -0.842,
+    -0.086
+   ],
+   "hole_a": {
+    "wall_min": 0.0,
+    "wall_p10": 0.0,
+    "added_mm3": 9.81,
+    "inside_share": 0.66
+   },
+   "hole_b": {
+    "wall_min": 0.0,
+    "wall_p10": 0.0,
+    "added_mm3": 8.44,
+    "inside_share": 0.69
+   }
+  },
+  {
+   "name": "link L: stylohyal - basihyal set",
+   "part": "HY_dowel_B103_B105",
+   "a": "B103",
+   "b": "B105",
+   "diameter": 1.2,
+   "length": 4.6,
+   "visible": 1.8,
+   "core": 0.42,
+   "candidate": 0,
+   "wall_est": 0.27,
+   "through_a": false,
+   "axis": [
+    -0.442,
+    0.374,
+    -0.816
+   ],
+   "hole_a": {
+    "wall_min": 0.0,
+    "wall_p10": 0.0,
+    "added_mm3": 12.43,
+    "inside_share": 0.59
+   },
+   "hole_b": {
+    "wall_min": 0.86,
+    "wall_p10": 0.92,
+    "added_mm3": 6.7,
+    "inside_share": 0.74
+   },
+   "clear_sweep": 9.0
+  },
+  {
+   "name": "link R: stylohyal - basihyal set",
+   "part": "HY_dowel_B104_B105",
+   "a": "B104",
+   "b": "B105",
+   "diameter": 1.2,
+   "length": 4.1,
+   "visible": 1.3,
+   "core": 0.26,
+   "candidate": 0,
+   "wall_est": 0.27,
+   "through_a": false,
+   "axis": [
+    0.094,
+    0.094,
+    -0.991
+   ],
+   "hole_a": {
+    "wall_min": 0.0,
+    "wall_p10": 0.0,
+    "added_mm3": 12.12,
+    "inside_share": 0.64
+   },
+   "hole_b": {
+    "wall_min": 0.73,
+    "wall_p10": 0.78,
+    "added_mm3": 9.25,
+    "inside_share": 0.73
+   },
+   "clear_sweep": 9.0
+  },
+  {
+   "name": "strut L: stylohyal - left ramus",
+   "part": "HY_dowel_B103_B100",
+   "a": "B103",
+   "b": "B100",
+   "diameter": 1.5,
+   "length": 12.1,
+   "visible": 8.5,
+   "core": 0.26,
+   "candidate": 0,
+   "wall_est": -0.03,
+   "through_a": true,
+   "axis": [
+    0.474,
+    -0.752,
+    0.457
+   ],
+   "hole_a": {
+    "wall_min": 0.0,
+    "wall_p10": 0.0,
+    "added_mm3": 11.91,
+    "inside_share": 0.28
+   },
+   "hole_b": {
+    "wall_min": 0.0,
+    "wall_p10": 0.0,
+    "added_mm3": 7.13,
+    "inside_share": 0.71
+   },
+   "clear_sweep": 2.3
+  },
+  {
+   "name": "strut R: stylohyal - right ramus",
+   "part": "HY_dowel_B104_B100",
+   "a": "B104",
+   "b": "B100",
+   "diameter": 1.5,
+   "length": 10.4,
+   "visible": 6.9,
+   "core": 0.29,
+   "candidate": 0,
+   "wall_est": -0.03,
+   "through_a": true,
+   "axis": [
+    -0.153,
+    -0.811,
+    0.565
+   ],
+   "hole_a": {
+    "wall_min": 0.0,
+    "wall_p10": 0.0,
+    "added_mm3": 12.68,
+    "inside_share": 0.29
+   },
+   "hole_b": {
+    "wall_min": 0.0,
+    "wall_p10": 0.0,
+    "added_mm3": 6.24,
+    "inside_share": 0.73
+   },
+   "clear_sweep": 9.0
+  }
+ ],
+ "clear_sweep": {
+  "B101": 3.69,
+  "B102": 9.0,
+  "B103": 0.35,
+  "B104": 0.35,
+  "B105": 9.0
+ },
+ "mandible_change_mm3": 13.37,
+ "params": {
+  "CLR": 0.08,
+  "END": 0.3,
+  "CLEAR": 0.4,
+  "dowel_holes": {
+   "pclr": 0.1,
+   "lim": 0.8,
+   "wall": 0.9
+  }
+ }
+}
