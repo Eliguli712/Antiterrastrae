@@ -196,21 +196,16 @@ export function mountAxisMovies(interactive,stats,openSection){
  const method=depthMode
   ? 'Each sweep keeps its published 300 cut positions and shows the original binary CT section. The 18 µm slab is centred on the cut, with cavity voxels coloured by their component’s wall-to-exterior distance on the same 0–4.3 mm scale as the live depth view.'
   : 'Each reference sweep shows the plane perpendicular to the selected PCA axis through 300 positions on the 74,293,846-triangle source mesh. Coloured symbols mark candidate centreline crossings from the archived trace catalogue.';
- const host=document.createElement('details');
- host.className='native-axis-movies native-axis-fold';
- host.id='native-pca-movies';
+ const host=document.querySelector('#native-pca-movies');
+ const video=document.querySelector('#nativePCAVideo');
+ const playButton=document.querySelector('#nativeMoviePlay');
  host.open=location.hash==='#native-pca-movies';
  host.innerHTML=`
-  <summary><h3>Fixed-axis reference and downloads</h3></summary>
+  <summary>Three PCA axes · controls and downloads</summary>
 
   <article class="native-axis-movie">
    <div class="native-movie-slot">
     <div class="native-movie-surface">
-     <div class="inline-video">
-      <video id="nativePCAVideo" data-inline-play controls playsinline preload="none" width="1920" height="1080" aria-label="Native cavity walls, selected principal axis"></video>
-      <button id="nativeMoviePlay" class="inline-video-play" type="button" aria-label="Play MP4" aria-controls="nativePCAVideo"><span aria-hidden="true"></span></button>
-     </div>
-     <h4>Three PCA axes</h4>
      <div class="native-view-tools native-movie-controls">
       <label>PCA playback axis
        <select id="nativeMovieAxis"><option value="1">PCA axis 1</option><option value="2">PCA axis 2</option><option value="3" selected>PCA axis 3</option></select>
@@ -237,19 +232,16 @@ export function mountAxisMovies(interactive,stats,openSection){
    <div class="native-pca-metrics"></div>
   <p>${method} Each MP4 is 1,920 × 1,080 pixels and lasts 12 seconds at 1×. The still frame marks the largest measured section. Play the full sweep or use the slider to inspect one plane.</p>
   </article>`;
- const fallback=document.querySelector('#nativePCAFallback');
- if(fallback)fallback.replaceWith(host);
- else document.querySelector('#nativeInternalMount').insertAdjacentElement('afterend',host);
  const reveal=()=>{host.open=true;};
  window.addEventListener('hashchange',()=>{if(location.hash==='#native-pca-movies')reveal();});
- const video=host.querySelector('video');
  const controller=createAxisMovieController({
   video,axisInput:host.querySelector('#nativeMovieAxis'),directionInput:host.querySelector('#nativeMovieDirection'),
-  speedInput:host.querySelector('#nativeMovieSpeed'),playButton:host.querySelector('#nativeMoviePlay'),
+  speedInput:host.querySelector('#nativeMovieSpeed'),playButton,
   restartButton:host.querySelector('#nativeMovieRestart'),sweepButton:host.querySelector('#nativeMovieSweep'),scrubber:host.querySelector('#nativeMovieScrubber'),
   status:host.querySelector('#nativeMovieStatus'),downloadLink:host.querySelector('.native-current-movie'),
   downloadGif:host.querySelector('.native-current-gif'),traceNote:host.querySelector('.native-movie-trace-note'),movies:interactive.movies
  });
+ playButton.hidden=false;
  host.querySelector('#nativeMovieInspect').onclick=()=>{
   const section=controller.currentSection();
   if(section)openSection?.(section);
@@ -257,7 +249,7 @@ export function mountAxisMovies(interactive,stats,openSection){
  const mountStats=counts=>{if(counts)host.querySelector('.native-pca-metrics').innerHTML=domainMetrics(counts,'video: 300 temporal cut positions');};
  document.addEventListener('toggle',event=>{
   const fold=event.target;
-  if(fold.tagName==='DETAILS'&&!fold.open&&fold.contains(host))controller.pause();
+  if(fold.tagName==='DETAILS'&&!fold.open&&(fold.contains(host)||fold.contains(video)))controller.pause();
  },true);
  mountStats(stats);
  return{host,reveal,toggle:()=>{reveal();controller.toggle();},playing:controller.playing,pause:controller.pause,video,mountStats};

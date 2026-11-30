@@ -114,21 +114,32 @@
  .local-stress-planes {grid-template-columns:1fr;}
 }
 
-#internal .ct-movie-grid .native-axis-fold > summary {
+
+#internal .ct-movie-grid-aligned {align-items:stretch;}
+#internal .ct-movie-grid-aligned > .ct-movie-card {
   display:flex;
-  align-items:flex-end;
-  gap:.55rem;
-  block-size:2.65em;
-  margin:0 0 .7rem;
-  color:#dfeded;
-  font:normal clamp(1.2rem,1.6vw,1.6rem)/1.32 ExhibitionSerif,Georgia,serif;
+  flex-direction:column;
+}
+#internal .ct-movie-grid-aligned > .ct-movie-card :is(video,.inline-video) {display:block;}
+#internal .ct-movie-grid-aligned > .ct-movie-card .ct-downloads {
+  margin-top:auto;
+  padding-top:.65rem;
+}
+#internal .native-axis-controls-panel {
+  margin:.4rem 0 1.1rem;
+  border:1px solid #38525d;
+  background:#0e222b;
+}
+.native-axis-controls-panel > summary {
+  padding:.7rem 1rem;
   cursor:pointer;
+  color:#dcece9;
 }
-#internal .ct-movie-grid .native-axis-fold > summary h3 {
-  font:inherit;
+.native-axis-controls-panel > summary:focus-visible {
+  outline:2px solid #a7e6dd;
+  outline-offset:2px;
+}
+.native-axis-controls-panel .native-axis-movie {
   margin:0;
+  border:0;
 }
-.native-axis-fold > summary::-webkit-details-marker {display:none;}
-.native-axis-fold > summary::before {content:"▸";color:#a7e6dd;flex:none;}
-.native-axis-fold[open] > summary::before {content:"▾";}
-.native-axis-fold > summary:focus-visible {outline:2px solid #a7e6dd;outline-offset:4px;}

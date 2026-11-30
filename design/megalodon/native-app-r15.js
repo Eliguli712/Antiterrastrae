@@ -1,5 +1,5 @@
 import{mountInlineVideoControls}from'./inline-video-controls-r17.js?v=3';
-import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=13';
+import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=14';
 import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=19';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
@@ -785,7 +785,10 @@ try{
    entry.view.element.scrollIntoView({block:'center'});
   }
  });
- qa('a[href="#native-pca-movies"]').forEach(link=>link.addEventListener('click',()=>cavityMovie.reveal?.()));
+ qa('a[href="#native-pca-movies"]').forEach(link=>link.addEventListener('click',()=>{
+  cavityMovie.reveal();
+  cavityMovie.host.querySelector('summary').focus({preventScroll:true});
+ }));
  updateCavityPlayback();
  pub=await get('./assets/native74-batch-publication.json?v=1');
  hydrateOtherContent(pub,interactive);
@@ -896,7 +899,7 @@ try{
  foldSections(engine);
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=21',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=22',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
 }catch(e){q('#nativeFull3D').disabled=true;q('#nativePrepareCache').disabled=true;note('The shared 3D visualizer could not start. Available static material and cavity videos remain accessible.');window.dispatchEvent(new Event('native-study-unavailable'));console.error(e);}

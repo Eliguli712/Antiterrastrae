@@ -43,7 +43,7 @@
 \renewcommand{\dbltopfraction}{.96}\renewcommand{\dblfloatpagefraction}{.95}
 \setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{.96}
 \setlength{\heavyrulewidth}{.50pt}\setlength{\lightrulewidth}{.30pt}\setlength{\cmidrulewidth}{.25pt}
-\newcommand{\bodyfont}{\fontsize{8.9}{8.80}\selectfont}
+\newcommand{\bodyfont}{\fontsize{8.9}{8.62}\selectfont}
 \AtBeginDocument{\bodyfont\setlength{\abovedisplayskip}{3pt plus1pt}\setlength{\belowdisplayskip}{3pt plus1pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}}
 \renewcommand{\bibfont}{\fontsize{7.5}{6.99}\selectfont}
 \setlength{\bibsep}{0pt}
@@ -70,7 +70,7 @@
 \renewcommand{\headrulewidth}{.20pt}
 \title{\bfseries Tooth-scale Stress Localisation in a $\mu$CT-derived \textit{Otodus megalodon} Model:  Calibrated Geometry, Numerical Verification and Regional Sensitivity}
 \author{Eliguli Han\\\footnotesize Mathematics and Computer Science, New York University\\\footnotesize Faculty advisor in the original project record: Leslie Greengard}
-\date{Preprint\\29 November 2026}
+\date{Preprint\\30 November 2026}
 \hypersetup{pdftitle={Tooth-scale stress localisation in a micro-CT-derived Otodus megalodon model},pdfauthor={Eliguli Han},pdfsubject={Calibrated geometry, curvature statistics and reproducible regional stresses}}
 \begin{document}
 \nocite{CT32,CT74,Mask18,Exterior200M}
@@ -141,9 +141,11 @@ Slope/intercept alone do not establish Hounsfield calibration; threshold and int
 
 Lossless native reconstruction uses no voxel downsampling, binary closing, interior filling or smoothing filter. Extraction/seam processing cancels opposing zero-thickness triangle pairs without synthetic cavity caps. Thresholds $0.95T_0,T_0,1.05T_0$ share the component rule (Section~\ref{sec:materialgeometry}); independent operator repeatability is unmeasured.
 
-\begin{figure*}[tbp]\centering
-\includegraphics[width=183mm]{figures/geometry_pack_2_gold_voids.pdf}
-\caption{\textbf{Native CT maximal sections and directional profiles.} (a--c) Maximum-area planes $Z=1849$, $Y=1368$ and $X=749$ in LPS millimetres. Native intensities share the raw window $[-3292,26623]$. Fine gold rims trace enclosed gaps down to one native pixel. Brighter gold marks registered candidate centrelines within the 18~$\mu$m slab. (d--f) Area and mean intensity are scaled for display. Correlations use unscaled data above 1\% of maximum area and are descriptive.}\label{fig:sections}
+\begin{figure*}[!t]\centering
+\includegraphics[width=177mm]{figures/geometry_pack_2_gold_voids.pdf}
+\par\vspace{1.25pt}
+\includegraphics[width=177mm]{figures/native_cavity_spatial_atlas_2026-11-30.pdf}
+\caption{\textbf{Native CT sections, directional profiles and cavity atlas.} (a--c) Maximum-area planes $Z=1849$, $Y=1368$ and $X=749$ in LPS millimetres. Native intensities share the raw window $[-3292,26623]$. Fine gold rims trace enclosed gaps down to one native pixel. Brighter gold marks registered candidate centrelines within the 18~$\mu$m slab. (d--f) Area and mean intensity are scaled for display. Correlations use unscaled values above 1\% of maximum area. (g,h) Minimum wall depth of the sealed components along sagittal and coronal rays. (i) Depth of sealed-component intersections on the acquired sagittal plane at $X=17.658$~mm. Geometry uses the original 18~$\mu$m mask \citep{Mask18,CavityReplay2026}.}\label{fig:sections}
 \end{figure*}
 
 
@@ -159,7 +161,9 @@ The coordinate correction leaves stored $x,y$ unchanged and multiplies stored $z
 This map acts on the through-slice coordinate. Boundary approximation and interior-void treatment remain distinct geometric choices, quantified below.
 
 
-Table~\ref{tab:geometry} separates native CT surfaces, appearance geometry and the mechanical proxy. The native surface has a signed material volume of 5,649.938794~mm$^3$. Its 803,442 inward-oriented closed components enclose 12.936868~mm$^3$; these are segmented surface components, not a confirmed count of anatomical pores. The native binary grid independently gives 930,788 six-connected sealed void components (3,760,962 voxels; 21.934~mm$^3$). Minimum voxel-wall separation from the exterior has median 1.157~mm and 95th percentile 3.119~mm. Edge or corner contact gives zero separation in 33,486 cases under this connectivity rule. The optimised surface retains the recorded component count and Euler characteristic but encloses only 10.990583~mm$^3$ of closed void space, 15.04\% less. Topology retention therefore does not imply exact pore-shape or pore-volume preservation.
+Table~\ref{tab:geometry} separates native CT surfaces, appearance geometry and the mechanical proxy. The native surface has a signed material volume of 5,649.938794~mm$^3$. Its 803,442 inward-oriented closed components enclose 12.936868~mm$^3$; these are segmented surface components, not a confirmed count of anatomical pores. The optimised surface retains the recorded component count and Euler characteristic but encloses only 10.990583~mm$^3$ of closed void space, 15.04\% less. Topology retention therefore does not imply exact pore-shape or pore-volume preservation.
+
+\textbf{Closed-void spatial atlas (Figure~\ref{fig:sections}g--i).} Run-length encoding of background rows allows face-connected unions and flood labelling of the crop exterior \citep{HeChaoSuzuki2011,CavityReplay2026}. All remaining runs give 930,788 closed components (3,760,962 voxels, 21.934~mm$^3$). For each component, a bounding-box hierarchy prunes exact squared-distance searches between axis-aligned voxel-wall faces and the outer material faces. Minimum wall depth has median 1.157~mm and 95th percentile 3.119~mm. The 33,486 zero distances are edge or corner contacts under face connectivity. These distances measure separation from the exterior. The native tooth height along the registered apicobasal axis is 51.63~mm, referenced to the basal support plane. The gallery attenuates repeated scan-axis bands with display weights. Occupancy and distance calculations use the unchanged native mask.
 
 The archived bidirectional surface sampling tested 145,352 points. Its 99th-percentile and maximum sampled distances were 3.808 and 8.801~$\mu$m. These are sample statistics, not an exhaustive Hausdorff bound. Across seven sampled axial sections, low-density pixel retention was 2.46\% in the legacy supplied model, 98.94\% in the optimised CT model and 100\% in the native reconstruction. These values compare threshold-derived section occupancies; they do not measure whole-volume anatomical accuracy.
 
@@ -184,8 +188,8 @@ Robust meshing accepts imperfect triangle soups \citep{Hu2018}, but the physical
 
 Meyer discrete operators \citep{Meyer2003} divide angular deficit by mixed Voronoi area for Gaussian curvature, and use half the cotangent curvature-normal magnitude for mean curvature. Outward normals give positive $H$ on a convex sphere. Area normalisation distinguishes $K$ (mm$^{-2}$) from dimensionless integrated angular deficit; $H$ is in mm$^{-1}$. Full operators and boundary conventions accompany the source.
 
-\begin{figure*}[tbp]\centering
-\reviewartwork[width=183mm]{figures/geometry_pack_3_native_six_wide_full.pdf}{figures/geometry_pack_3_native_six_wide.pdf}
+\begin{figure*}[!t]\centering
+\reviewartwork[width=169mm]{figures/geometry_pack_3_native_six_wide_full.pdf}{figures/geometry_pack_3_native_six_wide.pdf}
 \caption{\textbf{Curvature on the native 18~$\mu$m surface.} Six front and reverse views show $K$, $|H|$ and signed $H$ at all 37,951,699 vertices, using mixed Voronoi areas and all 74,293,846 faces in each view. The \emph{asinh} display uses each field's 99th absolute percentile and linear width 6\% of that limit. The numerical fields retain their original values. The comparison plots use four reconstruction intervals and four grid phases against the 36~$\mu$m reference on 64,000 common area-uniform points. They show central 95\% ranges, correlations and MSE on a logarithmic ordinate. Monte Carlo intervals for correlation and MSE describe the sampling experiment.}\label{fig:curvature}
 \end{figure*}
 
@@ -335,8 +339,8 @@ Balance, energy and kernel checks verify the discrete implementation. Write $J(h
 \setcounter{figure}{4}
 \end{figure*}
 
-\begin{figure*}[tbp]\centering
-\reviewartwork[width=174mm]{figures/jaw_native_3x2_smooth.pdf}{figures/jaw_native_3x2_smooth_preview.pdf}
+\begin{figure*}[!t]\centering
+\reviewartwork[width=167mm]{figures/jaw_native_3x2_smooth.pdf}{figures/jaw_native_3x2_smooth_preview.pdf}
 \caption{\textbf{Jaw fields on the full reference surface.} (a--c) Von Mises stress for linear elasticity, linear bulk with a narrow StVK band and neo-Hookean elasticity. (d--f) Equivalent strain. The 589,700-element, 10~kPa fields use 1,009,016 source faces from \textcopyright\ Auckland Museum (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}) \citep{AucklandJaw2016}. Anchors mark the fixed footprint. Cubic blending continues adjacent colour across its edge in logarithmic display coordinates.}\label{fig:jawcomsol}
 \setcounter{figure}{6}
 \end{figure*}
@@ -550,7 +554,7 @@ The axial A-side P2 check gives fixed/coupled Q95 of 0.00877/0.01406~MPa/N, with
 The 1~MPa crown-face resultant is 468.093~N and, in this candidate pose, lies $92.81^\circ$ from the jaw drive. It is not the same bite-loading direction. Coupling that large face load gives a 682~mm linear jaw-response coefficient, outside a small-motion interpretation. The unit-margin cases instead have maximum jaw displacement below 0.70~mm; three independently recovered examples have maximum jaw gradients below 0.0076. Without crown contact, 1~kPa jaw drive alone gives A/B tensile Q95 of only 0.0502/0.0223~MPa. A bite interpretation requires specified contact/load sharing and attachment kinematics; jaw stress cannot be multiplied directly into tooth stress.
 
 \begin{figure*}[!t]\centering
-\reviewartwork[width=171mm]{figures/boundary_edge_transmission_a3_native74.pdf}{figures/boundary_edge_transmission_a3_native74_preview.pdf}
+\reviewartwork[width=166mm]{figures/boundary_edge_transmission_a3_native74.pdf}{figures/boundary_edge_transmission_a3_native74_preview.pdf}
 \caption{\textbf{Conditional tooth--jaw load transfer.} (a) Jaw and seating footprints. White Shark Jaw, \textcopyright\ Auckland Museum \citep{AucklandJaw2016}. (b) Margin-A $30^\circ$ tooth tension from the 1,009,254-DOF A3 submodel with prescribed root motions. (c,d) Linear-operator responses at $0.125^\circ$ steps (241 per curve) and the P2 axial check. (e--g) Distributed seating for the same load. The local jaw field and normal tractions use the 24~mm subdomain at $k_n=10^{13}$~N/m$^3$. Positive traction denotes compression. The region comparison shows both stiffnesses and the rigid seat.}\label{fig:edgetransfer}
 \end{figure*}
 
@@ -569,7 +573,7 @@ Geometry/material/attachment readback covers 25 linear cases/15,965,898 tetrahed
 Table~\ref{tab:principal} gives volume quantiles of positive maximum principal stress, $\sigma_+$, and positive magnitude of negative minimum principal stress, $\sigma_-$. They are diagnostics rather than brittle-failure criteria. Both refined fixed-cap models peak in cells intersecting essential support nodes (Figure~\ref{fig:validation}e), supporting numerical support sensitivity without establishing a physical crack or continuum singularity.
 
 \begin{figure*}[!t]\centering
-\reviewartwork[width=169mm]{figures/validation_material_attachment_A3_stvk_native74.pdf}{figures/validation_material_attachment_A3_stvk_native74_preview.pdf}
+\reviewartwork[width=161mm]{figures/validation_material_attachment_A3_stvk_native74.pdf}{figures/validation_material_attachment_A3_stvk_native74_preview.pdf}
 \caption{\textbf{Geometry, material and attachment sensitivity.} (a) Native threshold volumes. (b) Regional Q95 contrasts on the 0.288~mm grid. (c) A2--A3 changes. (d) Candidate shell/core section. (e) Support-adjacent peaks. (f) Elastic support cases. Shading denotes large-motion linear responses. Curves interpolate calculated markers. (g--i) A3 candidate-bilayer StVK at 1~MPa, with 1,739,398 cells and 1,009,254 displacement DOFs. The boundary field uses the native display mesh and a 0.1--300~MPa log scale.}\label{fig:validation}
 \end{figure*}
 
@@ -596,7 +600,7 @@ For archived specimen-local coordinates $X_a$, before adding the DICOM LPS origi
 Two independent common-area Monte Carlo samples use the complete A3 boundary. Archived values use nearest-exported-node assignment on the archive mesh followed by closest-triangle and barycentric interpolation. A3 uses the unsmoothed owner-element stress. All 320,000 normalisation and 1,280,000 profiling samples pass the 0.5~mm projection cutoff. Estimated surface Q95 is 0.299 and 137.725~MPa (archive and A3). Joint 95\% DKW intervals for these normalisers are $[0.297,0.301]$ and $[132.175,143.964]$~MPa \citep{Massart1990}. The paired mean difference is 32.098~MPa and the 95th percentile of its absolute value is 138.223~MPa. Pearson $r=-0.175$ and Spearman $\rho=0.022$ describe weak association. The fields place their high stresses differently. A similar outline alone cannot identify the loading history of the archive. Table~9 reports volume quantiles on the A3 model.
 
 \begin{figure*}[tbp]\centering
-\includegraphics[width=168mm]{figures/review_base_archive_axis_comparison_dense_recovered.pdf}
+\includegraphics[width=163mm]{figures/review_base_archive_axis_comparison_dense_recovered.pdf}
 \caption{\textbf{Registered axial stress distributions.} (a--c) Orthographic $(\xi,s)$ views use all 74,293,846 native triangles per depth render. Barycentric projections use the 5,554,286-face archive and recovered field on 88,208 A3 boundary faces. Lavender marks projection distance over 0.5~mm for either field. Normalisation uses each field's common-area Q95. Colour limits are 0.01--3 (log) and $[-2,2]$ (difference). (d,e) Shape-preserving interpolation joins 320 axial bins with 326--7,455 samples per bin. Pointwise $\pm1.96$ Monte Carlo standard errors condition on the independent normalisers and discretised fields.}\label{fig:archiveaxes}
 \end{figure*}
 
@@ -974,6 +978,12 @@ M. Zecevic. A Green\textquotesingle s function fast multipole method for computa
 
 \bibitem[Liu(n.d.)]{FastBEM}
 Y. J. Liu. \href{https://yijunliu.com/Software/}{FastBEM B2 documentation}. Three-dimensional linear elastostatics.
+
+\bibitem[He et al.(2011)]{HeChaoSuzuki2011}
+L. He, Y. Chao and K. Suzuki. Two efficient label-equivalence-based connected-component labeling algorithms for 3-D binary images. \emph{IEEE Trans. Image Process.} 20(8):2122--2134, 2011. \doi{10.1109/TIP.2011.2114352}.
+
+\bibitem[Han(2026)]{CavityReplay2026}
+Eliguli Han. \href{https://eliguli712.github.io/Antiterrastrae/design/megalodon/assets/ct-atlas-r26/native-cavity-replay.zip}{Native cavity atlas: full-resolution label and wall-depth replay}, 2026.
 
 \bibitem[Han(2026m)]{ReproCode}
 Eliguli Han (2026). \href{https://eliguli712.github.io/Antiterrastrae/publications/megalodon-2026-11-25-reproducibility-v2.zip}{Replay code and input manifest}.
