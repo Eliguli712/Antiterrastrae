@@ -1,0 +1,74 @@
+{
+ "site": "https://vrontiki-cynth.vercel.app",
+ "pages": "https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount",
+ "commit": "c46acad0173c6bf069c55b43022e6673e80a89b3",
+ "ref": "refs/heads/cynthiacetus-mount",
+ "time": "2026-11-30T11:06:50+00:00",
+ "root_before": {
+  "status": 200,
+  "bytes": 19063683,
+  "sha256": "904096c5902a70837e02515e115bc65f75ae01dab2146dc0f34b47d68ef9f2fb",
+  "viewer": false,
+  "headers": {
+   "content-type": "text/html; charset=utf-8",
+   "etag": "\"732786780675a5f09db558b29f4f20bf\"",
+   "last-modified": "Mon, 30 Nov 2026 11:06:50 GMT",
+   "age": "0",
+   "x-vercel-id": "sfo1::2pgtb-1796036810188-b9182f21e3bd",
+   "x-vercel-cache": "MISS"
+  }
+ },
+ "can_deploy": true,
+ "old_page": {
+  "source": "live /",
+  "bytes": 19063683,
+  "sha256": "904096c5902a70837e02515e115bc65f75ae01dab2146dc0f34b47d68ef9f2fb",
+  "same_as_repository_copy": true,
+  "files": [],
+  "missing": []
+ },
+ "deployment": {
+  "files": {
+   "skeleton-atlas/index.html": {
+    "bytes": 19063683,
+    "sha256": "904096c5902a70837e02515e115bc65f75ae01dab2146dc0f34b47d68ef9f2fb"
+   },
+   "index.html": {
+    "bytes": 2596924,
+    "sha256": "3136079b273b2a889288e9b2135c888bed4d182475b96753a956064ad0a19927"
+   }
+  },
+  "upload_bytes": 21660607
+ },
+ "after": {
+  "root": {
+   "status": 200,
+   "bytes": 19063683,
+   "sha256": "904096c5902a70837e02515e115bc65f75ae01dab2146dc0f34b47d68ef9f2fb",
+   "viewer": false,
+   "headers": {
+    "content-type": "text/html; charset=utf-8",
+    "etag": "\"732786780675a5f09db558b29f4f20bf\"",
+    "last-modified": "Mon, 30 Nov 2026 11:06:50 GMT",
+    "age": "0",
+    "x-vercel-id": "sfo1::5kc48-1796036811304-35aa55bb771a",
+    "x-vercel-cache": "HIT"
+   }
+  },
+  "grouped_print": {
+   "status": 404,
+   "bytes": 79,
+   "sha256": null,
+   "viewer": false,
+   "headers": {
+    "content-type": "text/plain; charset=utf-8",
+    "x-vercel-id": "sfo1::bn9q6-1796036811652-d15781399824"
+   }
+  },
+  "root_is_this_viewer": false,
+  "earlier_page_kept": false,
+  "data_reachable": false
+ },
+ "deployed": false,
+ "outcome": "not deployed (no token, not main, or stopped before)"
+}

@@ -1,9 +1,9 @@
 {
  "site": "https://vrontiki-cynth.vercel.app",
  "pages": "https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount",
- "commit": "89d872a92300af39003ce5fef5578d17377f6c18",
+ "commit": "c46acad0173c6bf069c55b43022e6673e80a89b3",
  "ref": "refs/heads/cynthiacetus-mount",
- "time": "2026-11-30T10:59:31+00:00",
+ "time": "2026-11-30T11:06:50+00:00",
  "root_before": {
   "status": 200,
   "bytes": 19063683,
@@ -12,10 +12,10 @@
   "headers": {
    "content-type": "text/html; charset=utf-8",
    "etag": "\"732786780675a5f09db558b29f4f20bf\"",
-   "last-modified": "Mon, 30 Nov 2026 09:59:07 GMT",
-   "age": "3624",
-   "x-vercel-id": "iad1::tq7rd-1796036371286-b73afe2cdbca",
-   "x-vercel-cache": "HIT"
+   "last-modified": "Mon, 30 Nov 2026 11:06:50 GMT",
+   "age": "0",
+   "x-vercel-id": "sfo1::2pgtb-1796036810188-b9182f21e3bd",
+   "x-vercel-cache": "MISS"
   }
  },
  "can_deploy": true,
@@ -23,22 +23,22 @@
   "source": "live /",
   "bytes": 19063683,
   "sha256": "904096c5902a70837e02515e115bc65f75ae01dab2146dc0f34b47d68ef9f2fb",
-  "same_as_repository_copy": false,
+  "same_as_repository_copy": true,
   "files": [],
   "missing": []
  },
  "deployment": {
   "files": {
-   "grouped-print/index.html": {
+   "skeleton-atlas/index.html": {
     "bytes": 19063683,
     "sha256": "904096c5902a70837e02515e115bc65f75ae01dab2146dc0f34b47d68ef9f2fb"
    },
    "index.html": {
-    "bytes": 2596908,
-    "sha256": "e8fbb7202b06b751a7ab2a21435c4539e4a0b5dddb7940bae888ac80f6e2aec8"
+    "bytes": 2596924,
+    "sha256": "3136079b273b2a889288e9b2135c888bed4d182475b96753a956064ad0a19927"
    }
   },
-  "upload_bytes": 21660591
+  "upload_bytes": 21660607
  },
  "after": {
   "root": {
@@ -49,9 +49,9 @@
    "headers": {
     "content-type": "text/html; charset=utf-8",
     "etag": "\"732786780675a5f09db558b29f4f20bf\"",
-    "last-modified": "Mon, 30 Nov 2026 09:59:07 GMT",
-    "age": "3624",
-    "x-vercel-id": "iad1::bplfd-1796036371609-6456a75f0dfb",
+    "last-modified": "Mon, 30 Nov 2026 11:06:50 GMT",
+    "age": "0",
+    "x-vercel-id": "sfo1::5kc48-1796036811304-35aa55bb771a",
     "x-vercel-cache": "HIT"
    }
   },
@@ -62,7 +62,7 @@
    "viewer": false,
    "headers": {
     "content-type": "text/plain; charset=utf-8",
-    "x-vercel-id": "iad1::g855s-1796036371718-b2a59fc2d3a3"
+    "x-vercel-id": "sfo1::bn9q6-1796036811652-d15781399824"
    }
   },
   "root_is_this_viewer": false,
