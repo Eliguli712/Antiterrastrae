@@ -1,0 +1,80 @@
+{
+  "format": "chunked-file-v1",
+  "encoding": "gzip",
+  "bytes": 111381840,
+  "sha256": "493036ba2cf91a54aff7bee4f0c5e1286f8b7256a2910d823074fa3e5ea6be5d",
+  "decodedBytes": 188221976,
+  "decodedSha256": "d8aab8e2ceeaeb6bc3d682ed0e4e64743e26c5b8226645eebd52d39fabfdaaa2",
+  "parts": [
+    {
+      "path": "assembly.part-001.bin",
+      "bytes": 8388608,
+      "sha256": "fc12abd6d2f3f9c308ff46985a85fd53edc34d2c7cf746da5477115ad3368e3c"
+    },
+    {
+      "path": "assembly.part-002.bin",
+      "bytes": 8388608,
+      "sha256": "2e51ef1f2c9ecda2255028ab9278265c1a1f5c98458b9de23ee37e3311f4e338"
+    },
+    {
+      "path": "assembly.part-003.bin",
+      "bytes": 8388608,
+      "sha256": "082c9cf84f7f8673d87da668104ad5210ec39a4cb3e4f80eec31c300157fdf6e"
+    },
+    {
+      "path": "assembly.part-004.bin",
+      "bytes": 8388608,
+      "sha256": "24f9467a955e7905788d395240de5548fb03a2a0e181691708f1f7aaf2f6e54b"
+    },
+    {
+      "path": "assembly.part-005.bin",
+      "bytes": 8388608,
+      "sha256": "8feb6edef0cbdaec5ab0997974f4219ab07ed851c09203b50853c3e4a3a166cf"
+    },
+    {
+      "path": "assembly.part-006.bin",
+      "bytes": 8388608,
+      "sha256": "c788a7fa0d51564602a24cd089d1081c61f5d312610fbfbd124b5f3ce89fd998"
+    },
+    {
+      "path": "assembly.part-007.bin",
+      "bytes": 8388608,
+      "sha256": "74e5b2fc146a4756b8041513a5ddd2744cf0113ffdf1a06adaa0b713ac3aae0d"
+    },
+    {
+      "path": "assembly.part-008.bin",
+      "bytes": 8388608,
+      "sha256": "ee0e996f419094c692a4e757aafbb65f60909b74d447910661c040a4cb5b7996"
+    },
+    {
+      "path": "assembly.part-009.bin",
+      "bytes": 8388608,
+      "sha256": "cb31b4564c1505f2154c5fb6782d5bfbeb90c4f83a225823a8f1b59057943563"
+    },
+    {
+      "path": "assembly.part-010.bin",
+      "bytes": 8388608,
+      "sha256": "ebcc353f05a6660985efe41da9c4f51c7e09d8846216d6c94e78f8268b21d98e"
+    },
+    {
+      "path": "assembly.part-011.bin",
+      "bytes": 8388608,
+      "sha256": "a8f36613e8c8e9b9e702bb9694107e7bd64e30cafc0666df12f7a9a19111a0dc"
+    },
+    {
+      "path": "assembly.part-012.bin",
+      "bytes": 8388608,
+      "sha256": "7253c83fb6f95cfdccac36e71f27aa9601c3d84515624d7f577fa3d6e6a2a466"
+    },
+    {
+      "path": "assembly.part-013.bin",
+      "bytes": 8388608,
+      "sha256": "5c863dee913ff9d97e6c54a5f51b56180f34f2ddbfca8fc8c321cd43fd327918"
+    },
+    {
+      "path": "assembly.part-014.bin",
+      "bytes": 2329936,
+      "sha256": "0b36b5223bb08bac55b518f315685befd2b9959a843a3d77663c3ef38e57b832"
+    }
+  ]
+}
