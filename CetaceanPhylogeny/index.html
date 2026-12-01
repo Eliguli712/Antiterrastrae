@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091e2b"><meta name="description" content="Explore the published evolutionary trees of fossil and living whales. An English, German and Greek atlas with radial and rectangular phylogenies, geological time and cited taxon profiles by Eliguli Han.">
+<title>CetaceanPhylogeny · An atlas of deep time</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+<link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/atlas">
+</head>
+<body>
+<a class="skip" href="#explorer" data-i18n="skip">Skip to the explorer</a>
+<header class="masthead">
+ <a class="brand" href="./atlas.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 29h9V13h9V6M16 22h13v12M25 13h9"/><circle cx="7" cy="29" r="3"/><circle cx="25" cy="6" r="3"/><circle cx="29" cy="34" r="3"/><circle cx="34" cy="13" r="3"/></svg><span>Cetacean<span class="brand-light">Phylogeny</span></span></a>
+ <nav class="top-nav" aria-label="Main"><a id="cvLink" href="https://liveorca.com/cv.html#cetacean-phylogeny-project" data-i18n="cv">Eliguli Han · Research</a><a id="githubLink" href="https://github.com/Eliguli712/Antiterrastrae/tree/main/CetaceanPhylogeny" target="_blank" rel="noopener">GitHub</a><button id="sourcesButton" class="text-button" data-i18n="sources">Evidence & methods</button></nav>
+ <div class="languages" aria-label="Language"><button data-lang="en" lang="en" aria-pressed="true">EN</button><button data-lang="de" lang="de" aria-pressed="false">DE</button><button data-lang="el" lang="el" aria-pressed="false">ΕΛ</button></div>
+</header>
+<main>
+ <section class="intro">
+  <div><p class="eyebrow" data-i18n="eyebrow">EVOLUTIONARY ATLAS · FOSSIL & LIVING WHALES</p><h1 data-i18n="headline">An atlas of deep time.</h1><p class="intro-copy" data-i18n="intro">Trace the branches from early whales to living ocean giants. Every tree keeps its published history.</p></div>
+  <div class="intro-stats"><div><strong id="uniqueCount">795</strong><span data-i18n="sourceLabels">source labels</span></div><div><strong id="datasetCount">9</strong><span data-i18n="treeStudies">tree views</span></div><div><strong>3</strong><span data-i18n="languages">languages</span></div></div>
+ </section>
+ <section id="explorer" class="explorer" aria-label="Phylogenetic explorer">
+  <aside class="lineage-rail">
+   <p class="rail-title" data-i18n="lineages">Explore a lineage</p>
+   <div id="lineageFilters" class="lineage-filters"></div>
+   <div class="rail-note"><span class="crosshair-icon">⌖</span><p data-i18n="pressHint">Hold a branch to discover its taxa, time and closest relatives.</p></div>
+   <button id="catalogueButton" class="catalogue-launch"><span class="new-label" data-i18n="researchUpdates">RESEARCH UPDATES</span><strong data-i18n="recentSpecies">Recent species & revisions</strong><span id="catalogueCount" class="muted"></span></button>
+   <div class="rail-footer"><span class="author-mark">EH</span><span>Eliguli Han<br><small data-i18n="independentAtlas">Independent research atlas</small></span></div>
+  </aside>
+  <div class="workspace">
+   <div class="controls">
+    <div class="select-field"><label for="datasetSelect" data-i18n="publishedTree">Published tree</label><select id="datasetSelect" aria-label="Published tree"></select></div>
+    <div class="view-switch" role="group" aria-label="Tree layout"><button data-view="radial" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M10 4V1m6 9h3m-9 6v3M4 10H1m5-4L3 3m11 3 3-3m-3 11 3 3M6 14l-3 3"/></svg><span data-i18n="radial">Radial</span></button><button data-view="rectangular" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h5V4h10M7 10v6h10m-6-12v4h6"/></svg><span data-i18n="rectangular">Rectangular</span></button></div>
+    <div class="search-area"><label for="taxonSearch" class="visually-hidden" data-i18n="search">Find a taxon</label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5"/></svg><input id="taxonSearch" type="search" autocomplete="off" placeholder="Find a taxon…" aria-controls="searchResults" aria-expanded="false"><div id="searchResults" class="search-results" hidden></div></div>
+   </div>
+   <div class="visual-area">
+    <div class="chart-pane" id="chartPane">
+     <div class="chart-topline"><div><span id="treeStatus" class="source-chip"></span><h2 id="chartTitle">Cetacea</h2><p id="chartSub"></p></div><button id="fullScreenButton" class="icon-button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+     <canvas id="treeCanvas" tabindex="0" role="img" aria-label="Interactive cetacean phylogeny"></canvas>
+     <div id="loading" class="loading"><span class="loading-ring"></span><p data-i18n="loading">Reading the branches…</p></div>
+     <div id="emptyState" class="empty-state" hidden><h3 data-i18n="emptyTitle">Choose another source tree</h3><p data-i18n="emptyCopy">This lineage has no terminal in the selected comparison.</p><button id="emptyReset" data-i18n="allCetacea">All Cetacea</button></div>
+     <div id="hoverTooltip" class="hover-tooltip" hidden></div>
+     <div class="chart-actions"><div class="zoom-controls"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="fitTree" class="fit-button" data-i18n="fit">Fit</button></div><span id="zoomLevel" class="zoom-level">100%</span><button id="resetBranch" class="branch-reset" hidden data-i18n="wholeTree">Whole tree</button></div>
+     <div class="chart-bottomline"><label class="check"><input type="checkbox" id="showLabels"><span data-i18n="tipNames">All tip names</span></label><label class="check"><input type="checkbox" id="showTime" checked><span data-i18n="timeScale">Time scale</span></label><span class="gesture-hint" data-i18n="gesture">Scroll to zoom · drag to pan · hold to inspect</span></div>
+    </div>
+    <aside id="detailPanel" class="detail-panel" aria-live="polite"></aside>
+   </div>
+   <footer class="workspace-footer"><span id="sourceCitation"></span><div><button id="catalogueFooter" data-i18n="recent">Recent literature</button><button id="downloadNewick">Newick</button><button id="downloadSvg">SVG</button><button id="downloadCsv">CSV</button><button id="shareButton" data-i18n="share">Share view</button></div></footer>
+  </div>
+ </section>
+ <section class="below-explorer"><p data-i18n="evidenceNote">Time-calibrated branches and fossil occurrence ranges are shown separately. Polytomies remain part of the evidence.</p><div class="below-links"><button class="text-button" id="recentButton" data-i18n="recentSpecies">Recent species & revisions</button><button class="text-button" id="aboutButton" data-i18n="howToRead">How to read this atlas</button></div></section>
+</main>
+<dialog id="libraryDialog" class="library-dialog"><div class="dialog-heading"><div><p class="eyebrow" id="dialogEyebrow"></p><h2 id="dialogTitle"></h2></div><button id="closeDialog" class="icon-button" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript><p>This interactive atlas requires JavaScript. The <a href="./downloads/Cetacea_Dangerous_median_paged.pdf">719-tip published time tree PDF</a> and <a href="./downloads/LloydSlater_Cetacean_Supplement.pdf">source supplement</a> remain available.</p></noscript>
+<script type="module" src="./app.mjs"></script>
+</body></html>

@@ -1,0 +1,125 @@
+{
+  "datasets": [
+    {
+      "id": "cetacea-time",
+      "titleKey": "full-time",
+      "source": "lloyd",
+      "dated": true,
+      "tipCount": 719,
+      "rawTipCount": 719,
+      "rootAgeMa": 54.599363442687995,
+      "file": "cetacea-time.json",
+      "newick": "downloads/Cetacea_Dangerous_median.nwk",
+      "sha256": "a7009f5f50bc70e9f53a29b2baaaeb6f22371d5efea36d8e75fc67f112116882"
+    },
+    {
+      "id": "cetacea-strict",
+      "titleKey": "full-strict",
+      "source": "lloyd",
+      "dated": false,
+      "tipCount": 766,
+      "rawTipCount": 767,
+      "rootAgeMa": null,
+      "file": "cetacea-strict.json",
+      "newick": "downloads/Cetacea_Dangerous_strict.nwk",
+      "sha256": "6075e8ae5ab5637e12352b9f49b26470df839025298b404117b83686e65730c1"
+    },
+    {
+      "id": "safe-time",
+      "titleKey": "safe-time",
+      "source": "lloyd",
+      "dated": true,
+      "tipCount": 494,
+      "rawTipCount": 494,
+      "rootAgeMa": 53.117175580490006,
+      "file": "safe-time.json",
+      "newick": "downloads/Cetacea_Safe_median.nwk",
+      "sha256": "e47339d6a16e9e9cf490ead17f60cb0c447d3890f134c27177f6540d9c952b9d"
+    },
+    {
+      "id": "risky-time",
+      "titleKey": "risky-time",
+      "source": "lloyd",
+      "dated": true,
+      "tipCount": 601,
+      "rawTipCount": 601,
+      "rootAgeMa": 53.20769777257001,
+      "file": "risky-time.json",
+      "newick": "downloads/Cetacea_Risky_median.nwk",
+      "sha256": "da987aa653887d123fc0e65884ecbe6fd69aa3b985649430c6688d98d4c496dc"
+    },
+    {
+      "id": "safe-strict",
+      "titleKey": "safe-strict",
+      "source": "lloyd",
+      "dated": false,
+      "tipCount": 507,
+      "rawTipCount": 508,
+      "rootAgeMa": null,
+      "file": "safe-strict.json",
+      "newick": "downloads/Cetacea_Safe_strict.nwk",
+      "sha256": "00e165436265c3f61bab1c5758938be178fb301174f763b6059d752ea65a4cd9"
+    },
+    {
+      "id": "risky-strict",
+      "titleKey": "risky-strict",
+      "source": "lloyd",
+      "dated": false,
+      "tipCount": 637,
+      "rawTipCount": 638,
+      "rootAgeMa": null,
+      "file": "risky-strict.json",
+      "newick": "downloads/Cetacea_Risky_strict.nwk",
+      "sha256": "752ee073eb855ef45a117c1dee1a76745bee821f20e2592d5fa6be32820c88a4"
+    },
+    {
+      "id": "basilosauridae-2026",
+      "titleKey": "basilo-full",
+      "source": "marx",
+      "dated": false,
+      "tipCount": 33,
+      "rawTipCount": 33,
+      "rootAgeMa": null,
+      "file": "basilosauridae-2026.json",
+      "newick": "downloads/Basilosauridae_2026_full_matrix_consensus.nwk",
+      "sha256": "81cf00e98b3638b15755c18e902de434a73475f3b1ad6620b5479bf9fae99c9d",
+      "characterCount": 101,
+      "MPTCount": 8
+    },
+    {
+      "id": "basilosauridae-cranial",
+      "titleKey": "basilo-cranial",
+      "source": "marx",
+      "dated": false,
+      "tipCount": 33,
+      "rawTipCount": 33,
+      "rootAgeMa": null,
+      "file": "basilosauridae-cranial.json",
+      "newick": "downloads/Basilosauridae_2026_cranial_consensus.nwk",
+      "sha256": "df3147487dbaaac2ac31631af7db4e73616c70cabca5e74980f706276c58458b",
+      "characterCount": 78,
+      "MPTCount": 6
+    },
+    {
+      "id": "physeteroidea-2026",
+      "titleKey": "physeter-full",
+      "source": "kimura",
+      "dated": false,
+      "tipCount": 39,
+      "rawTipCount": 39,
+      "rootAgeMa": null,
+      "file": "physeteroidea-2026.json",
+      "newick": "downloads/Physeteroidea_2026_Miophyseter_consensus.nwk",
+      "sha256": "6adf6becd2cdd55415d4b036ec523e8b5d8e60694fa507ab1104a78a29e5d542",
+      "characterCount": 59,
+      "MPTCount": 154092
+    }
+  ],
+  "supplement": {
+    "file": "downloads/LloydSlater_Cetacean_Supplement.pdf",
+    "pages": 24,
+    "sha256": "673f6a053bbf0494dd9d660df613cef5461de800a84f81375481634b071efe08"
+  },
+  "uniqueLabels": 795,
+  "sourceKit": "Retained Lloyd & Slater reconstruction kit; exact source hashes supplied"
+}

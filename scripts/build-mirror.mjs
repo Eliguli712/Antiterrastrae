@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
-const required = ['cv.html', 'index.html', 'assets', 'publications', 'cv.pdf', 'cv.docx', 'cv.md', 'fea_research', 'downloads', 'neuroscience.html', 'design/megalodon', 'special-projects'];
+const required = ['cv.html', 'index.html', 'assets', 'publications', 'cv.pdf', 'cv.docx', 'cv.md', 'fea_research', 'downloads', 'neuroscience.html', 'design/megalodon', 'special-projects', 'CetaceanPhylogeny'];
 for (const name of required) {
   if (!existsSync(join(root, name))) throw new Error('Missing source: ' + name);
 }
@@ -45,3 +45,4 @@ function instrumentPages(directory) {
   }
 }
 instrumentPages(out);
+
