@@ -1,0 +1,4437 @@
+{
+  "reviewedOn": "2026-12-01",
+  "sourceLabelCount": 103,
+  "coverage": {
+    "sourceLivingLabels": 103,
+    "withWormsNameRecord": 100,
+    "withNonemptyWormsRegionalAudit": 79,
+    "withPreviouslyVerifiedNoaaPage": 46,
+    "unresolvedHistoricalOrProposedLabels": 8,
+    "withVerifiedNoaaPage": 46
+  },
+  "categoryCounts": {
+    "cosmopolitan_marine": 24,
+    "regional_marine": 48,
+    "coastal_estuarine": 18,
+    "freshwater": 5,
+    "uncertain_historical_name": 8
+  },
+  "note": "103 atlas living/source labels plus six additional modern units. Historical names, current names, proposals and subspecies are distinct. Broad summaries never infer exact polygons or absence from incomplete regional records. Reconstructed after executor reset; current WoRMS responses retrieved again.46 NOAA species pages were response-verified in the preceding session; four failed candidate URLs were excluded. Later taxonomic revisions override older conflicting distribution text.",
+  "profiles": {
+    "balaena macrocephalus": {
+      "category": "uncertain_historical_name",
+      "summary": "Historical sperm-whale combination; consult Physeter macrocephalus for the modern species range.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Balaena macrocephalus",
+      "canonicalName": "Physeter macrocephalus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "documentedRegions": [],
+      "habitats": [],
+      "taxonomicScopeNote": "Historical/proposed source label; this row establishes no separate extant species or present-day population.",
+      "sources": [],
+      "sourceURL": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "balaena mysticetus": {
+      "category": "regional_marine",
+      "summary": "Arctic and subarctic marine waters; populations occupy the North Pacific and North Atlantic sectors.",
+      "regions": [
+        "Arctic Ocean",
+        "Bering Sea",
+        "Sea of Okhotsk",
+        "Canadian Arctic",
+        "Greenland",
+        "Svalbard"
+      ],
+      "sourceName": "Balaena mysticetus",
+      "canonicalName": "Balaena mysticetus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137086,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Balaena mysticetus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137086",
+      "documentedRegions": [
+        "Arctic Ocean",
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Danish Exclusive Economic Zone (Greenland)",
+        "OSPAR Region I (Arctic)"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/bowhead-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/bowhead-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137086",
+        "https://www.iucnredlist.org/species/2467/50347659"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/bowhead-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "balaenoptera acutorostrata": {
+      "category": "cosmopolitan_marine",
+      "summary": "North Atlantic, North Pacific and Southern Hemisphere marine waters; seasonal movements vary among populations.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Southern Hemisphere"
+      ],
+      "sourceName": "Balaenoptera acutorostrata",
+      "canonicalName": "Balaenoptera acutorostrata",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137087,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Balaenoptera acutorostrata",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137087",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Danish Exclusive Economic Zone",
+        "Norwegian Exclusive Economic Zone",
+        "Southern Bight",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Antarctica",
+        "World Oceans",
+        "Subantarctic Waters",
+        "Gulf of Maine",
+        "Belgian Exclusive Economic Zone",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Western Indian Ocean"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137087",
+        "https://www.iucnredlist.org/species/2474/50348265"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137087",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "balaenoptera bonaerensis": {
+      "category": "regional_marine",
+      "summary": "Southern Hemisphere oceans, especially Antarctic feeding waters, with seasonal movements into lower latitudes.",
+      "regions": [
+        "Southern Ocean",
+        "South Atlantic",
+        "South Pacific",
+        "Indian Ocean"
+      ],
+      "sourceName": "Balaenoptera bonaerensis",
+      "canonicalName": "Balaenoptera bonaerensis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 231405,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Balaenoptera bonaerensis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/231405",
+      "documentedRegions": [
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231405",
+        "https://www.iucnredlist.org/species/2480/50350661"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231405",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "balaenoptera borealis": {
+      "category": "cosmopolitan_marine",
+      "summary": "Temperate and subtropical offshore waters in the Atlantic, Pacific and Indian oceans.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Balaenoptera borealis",
+      "canonicalName": "Balaenoptera borealis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137088,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Balaenoptera borealis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137088",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Noordkaap",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Gulf of Maine",
+        "Belgian Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/sei-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/sei-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137088",
+        "https://www.iucnredlist.org/species/17031/50370773"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/sei-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "balaenoptera brydei": {
+      "category": "cosmopolitan_marine",
+      "summary": "Warm Atlantic, Pacific and Indian ocean waters; this historical species combination belongs to the Bryde's-whale complex.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Balaenoptera brydei",
+      "canonicalName": "Balaenoptera edeni brydei",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 242603,
+      "wormsStatus": "taxon inquirendum",
+      "wormsAcceptedName": "Balaenoptera brydei",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/242603",
+      "documentedRegions": [
+        "New Zealand Exclusive Economic Zone",
+        "World Oceans"
+      ],
+      "currentNameAuthority": "SMM Committee on Taxonomy, April2026; source-tree labels retained",
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=242603",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=242603",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "balaenoptera edeni": {
+      "category": "regional_marine",
+      "summary": "Coastal and shelf Indo-West Pacific waters; separation from other Bryde's-whale forms follows the cited taxonomy.",
+      "regions": [
+        "Indian Ocean",
+        "Western Pacific"
+      ],
+      "sourceName": "Balaenoptera edeni",
+      "canonicalName": "Balaenoptera edeni",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137089,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Balaenoptera edeni",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137089",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Western Indian Ocean",
+        "Gulf of Martaban"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137089",
+        "https://www.iucnredlist.org/species/2476/50349178"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137089",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "balaenoptera musculus": {
+      "category": "cosmopolitan_marine",
+      "summary": "Ocean basins worldwide; subspecies and populations have different feeding, breeding and migratory ranges.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean",
+        "Southern Ocean"
+      ],
+      "sourceName": "Balaenoptera musculus",
+      "canonicalName": "Balaenoptera musculus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137090,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Balaenoptera musculus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137090",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Icelandic Exclusive Economic Zone",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Belgian Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "OSPAR Region I (Arctic)",
+        "OSPAR Region II (Greater North Sea)",
+        "OSPAR Region III (Celtic Seas)",
+        "OSPAR Region IV (Bay of Biscay/Golfe de Gascogne & Iberian coasts)",
+        "OSPAR Region V (Wider Atlantic)",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/blue-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/blue-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137090",
+        "https://www.iucnredlist.org/species/2477/156923585"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/blue-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "balaenoptera omurai": {
+      "category": "regional_marine",
+      "summary": "Tropical and warm-temperate records span the Atlantic, Indian and western Pacific oceans; many local populations use coastal waters, and the full range remains under study.",
+      "regions": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Western Pacific"
+      ],
+      "sourceName": "Balaenoptera omurai",
+      "canonicalName": "Balaenoptera omurai",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 343896,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Balaenoptera omurai",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/343896",
+      "documentedRegions": [
+        "Central Indo-Pacific"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2019.00067/full",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=343896",
+        "https://www.iucnredlist.org/species/136623/144790120"
+      ],
+      "sourceURL": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2019.00067/full",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "balaenoptera physalus": {
+      "category": "cosmopolitan_marine",
+      "summary": "Mainly temperate to polar waters across ocean basins, including a Mediterranean population.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Southern Ocean",
+        "Mediterranean Sea"
+      ],
+      "sourceName": "Balaenoptera physalus",
+      "canonicalName": "Balaenoptera physalus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137091,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Balaenoptera physalus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137091",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "North Sea",
+        "Den Helder",
+        "Vlissingen",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Belgian Exclusive Economic Zone",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Gulf of Maine",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/fin-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/fin-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137091",
+        "https://www.iucnredlist.org/species/2478/50349982"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/fin-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "balaenoptera ricei": {
+      "category": "regional_marine",
+      "summary": "Gulf of Mexico marine waters, with its best-documented core habitat in the northeastern Gulf.",
+      "regions": [
+        "Gulf of Mexico"
+      ],
+      "sourceName": "Balaenoptera ricei",
+      "canonicalName": "Balaenoptera ricei",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 1576133,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Balaenoptera ricei",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1576133",
+      "documentedRegions": [],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/rices-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/rices-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1576133",
+        "https://www.iucnredlist.org/species/215823373/208496244"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/rices-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "berardius arnuxii": {
+      "category": "regional_marine",
+      "summary": "Deep Southern Hemisphere waters, especially subantarctic and Antarctic regions; distribution is incompletely surveyed.",
+      "regions": [
+        "Southern Ocean",
+        "Southern Hemisphere"
+      ],
+      "sourceName": "Berardius arnuxii",
+      "canonicalName": "Berardius arnuxii",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 242606,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Berardius arnuxii",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/242606",
+      "documentedRegions": [
+        "Southern Ocean",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=242606",
+        "https://www.iucnredlist.org/species/2762/197190014"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=242606",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "berardius bairdii": {
+      "category": "regional_marine",
+      "summary": "Deep North Pacific waters and adjacent seas, including continental slopes from eastern Asia to western North America.",
+      "regions": [
+        "North Pacific",
+        "Bering Sea",
+        "Sea of Okhotsk"
+      ],
+      "sourceName": "Berardius bairdii",
+      "canonicalName": "Berardius bairdii",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 242608,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Berardius bairdii",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/242608",
+      "documentedRegions": [
+        "Northern North Pacific"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/bairds-beaked-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/bairds-beaked-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=242608",
+        "https://www.iucnredlist.org/species/2763/50351457"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/bairds-beaked-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "berardius minimus": {
+      "category": "regional_marine",
+      "summary": "Cold North Pacific waters, documented especially in the western North Pacific and Sea of Okhotsk.",
+      "regions": [
+        "North Pacific",
+        "Sea of Okhotsk",
+        "Japan"
+      ],
+      "sourceName": "Berardius minimus",
+      "canonicalName": "Berardius minimus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 1576136,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Berardius minimus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1576136",
+      "documentedRegions": [
+        "Sea of Okhotsk"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1576136",
+        "https://www.iucnredlist.org/species/178756893/178756918"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1576136",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "caperea marginata": {
+      "category": "regional_marine",
+      "summary": "Temperate and subantarctic Southern Hemisphere waters; records occur off southern continents and islands.",
+      "regions": [
+        "Southern Hemisphere",
+        "South Atlantic",
+        "South Pacific",
+        "Indian Ocean"
+      ],
+      "sourceName": "Caperea marginata",
+      "canonicalName": "Caperea marginata",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 231424,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Caperea marginata",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/231424",
+      "documentedRegions": [
+        "Southern Ocean",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231424",
+        "https://www.iucnredlist.org/species/3778/50351626"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231424",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "cephalorhynchus commersoni": {
+      "category": "coastal_estuarine",
+      "summary": "Coastal southern South America and the Falkland Islands, with a separate population around the Kerguelen Islands.",
+      "regions": [
+        "Patagonia",
+        "Falkland Islands",
+        "Kerguelen Islands"
+      ],
+      "sourceName": "Cephalorhynchus commersoni",
+      "canonicalName": "Cephalorhynchus commersonii",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254976,
+      "wormsStatus": "unaccepted",
+      "wormsAcceptedName": "Cephalorhynchus commersonii",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254976",
+      "documentedRegions": [
+        "South America",
+        "Southern Ocean",
+        "Kerguelen Exclusive Economic Zone",
+        "Falkland Islands Exclusive Economic Zone",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Western Indian Ocean"
+      ],
+      "currentNameAuthority": "SMM Committee on Taxonomy, April2026; source-tree labels retained",
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254976",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254976",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "cephalorhynchus eutropia": {
+      "category": "coastal_estuarine",
+      "summary": "Coastal Chile, including fjords, channels and sheltered nearshore waters.",
+      "regions": [
+        "Southeastern Pacific",
+        "Chile"
+      ],
+      "sourceName": "Cephalorhynchus eutropia",
+      "canonicalName": "Cephalorhynchus eutropia",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254977,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Cephalorhynchus eutropia",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254977",
+      "documentedRegions": [
+        "Subantarctic Waters"
+      ],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254977",
+        "https://www.iucnredlist.org/species/4160/50351955"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254977",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "cephalorhynchus heavisidii": {
+      "category": "coastal_estuarine",
+      "summary": "Cool nearshore southwestern African waters, especially the Benguela system.",
+      "regions": [
+        "Southeastern Atlantic",
+        "South Africa",
+        "Namibia",
+        "Angola"
+      ],
+      "sourceName": "Cephalorhynchus heavisidii",
+      "canonicalName": "Cephalorhynchus heavisidii",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254978,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Cephalorhynchus heavisidii",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254978",
+      "documentedRegions": [],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254978",
+        "https://www.iucnredlist.org/species/4161/50352086"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254978",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "cephalorhynchus hectori": {
+      "category": "coastal_estuarine",
+      "summary": "New Zealand coastal waters; the two named subspecies have distinct local ranges.",
+      "regions": [
+        "Southwestern Pacific",
+        "New Zealand"
+      ],
+      "sourceName": "Cephalorhynchus hectori",
+      "canonicalName": "Cephalorhynchus hectori",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254979,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Cephalorhynchus hectori",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254979",
+      "documentedRegions": [
+        "New Zealand",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254979",
+        "https://www.iucnredlist.org/species/4162/44199757"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254979",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "delphinapterus leucas": {
+      "category": "regional_marine",
+      "summary": "Arctic and subarctic coastal and shelf waters; many populations use estuaries seasonally.",
+      "regions": [
+        "Arctic Ocean",
+        "North Atlantic",
+        "North Pacific"
+      ],
+      "sourceName": "Delphinapterus leucas",
+      "canonicalName": "Delphinapterus leucas",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137115,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Delphinapterus leucas",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 1,
+        "isFreshwater": 1
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137115",
+      "documentedRegions": [
+        "Arctic Ocean",
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Gulf of Maine",
+        "Belgian Exclusive Economic Zone",
+        "Polish Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/beluga-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/beluga-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137115",
+        "https://www.iucnredlist.org/species/6335/50352346"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/beluga-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "delphinus brevidens": {
+      "category": "uncertain_historical_name",
+      "summary": "Historical source label with unresolved modern species assignment; a species-wide present-day range is left unassigned.",
+      "regions": [],
+      "sourceName": "Delphinus brevidens",
+      "canonicalName": "Odontoceti",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "documentedRegions": [],
+      "habitats": [],
+      "taxonomicScopeNote": "Historical/proposed source label; this row establishes no separate extant species or present-day population.",
+      "sources": [],
+      "sourceURL": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "delphinus capensis": {
+      "category": "uncertain_historical_name",
+      "summary": "Historical long-beaked common-dolphin concept spanning revised regional taxa; use a current named unit for range comparisons.",
+      "regions": [],
+      "sourceName": "Delphinus capensis",
+      "canonicalName": "Delphinus delphis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137094,
+      "wormsStatus": "unaccepted",
+      "wormsAcceptedName": "Delphinus delphis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137094",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Westerschelde",
+        "Koksijde",
+        "Mediterranean Sea",
+        "Belgian Exclusive Economic Zone",
+        "Gulf of Maine",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Irish Exclusive economic Zone",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Ionian sea",
+        "Kenyan Exclusive Economic Zone",
+        "Western Indian Ocean"
+      ],
+      "habitats": [],
+      "taxonomicScopeNote": "Historical/proposed source label; this row establishes no separate extant species or present-day population.",
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137094"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137094",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "delphinus delphis": {
+      "category": "cosmopolitan_marine",
+      "summary": "Temperate and warm offshore and shelf waters across major ocean basins; regional long-beaked forms have undergone taxonomic revision.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Delphinus delphis",
+      "canonicalName": "Delphinus delphis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137094,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Delphinus delphis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137094",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Westerschelde",
+        "Koksijde",
+        "Mediterranean Sea",
+        "Belgian Exclusive Economic Zone",
+        "Gulf of Maine",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Irish Exclusive economic Zone",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Ionian sea",
+        "Kenyan Exclusive Economic Zone",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/short-beaked-common-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/short-beaked-common-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137094",
+        "https://www.iucnredlist.org/species/134817215/199893039"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/short-beaked-common-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "delphinus tropicalis": {
+      "category": "regional_marine",
+      "summary": "Indo-Pacific long-beaked common dolphins, retained as Delphinus delphis tropicalis by SMM2026; the historical binomial is preserved in its source tree.",
+      "regions": [
+        "Indo-Pacific",
+        "Indian Ocean"
+      ],
+      "sourceName": "Delphinus tropicalis",
+      "canonicalName": "Delphinus delphis tropicalis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 383557,
+      "wormsStatus": "unaccepted",
+      "wormsAcceptedName": "Delphinus capensis tropicalis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/383557",
+      "documentedRegions": [],
+      "currentNameAuthority": "SMM Committee on Taxonomy, April2026; source-tree labels retained",
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=383557",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "sourceURL": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "currentRank": "subspecies",
+      "taxonomicScopeNote": "SMM2026 retains the Indian Ocean long-beaked form as D.delphis tropicalis."
+    },
+    "eschrichtius robustus": {
+      "category": "regional_marine",
+      "summary": "Present-day North Pacific populations use coastal migration corridors and northern feeding grounds; Atlantic occurrence is historical.",
+      "regions": [
+        "North Pacific",
+        "Bering Sea",
+        "Sea of Okhotsk"
+      ],
+      "sourceName": "Eschrichtius robustus",
+      "canonicalName": "Eschrichtius robustus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137112,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Eschrichtius robustus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137112",
+      "documentedRegions": [
+        "Arctic Ocean",
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "North Pacific",
+        "Gulf of Maine",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/gray-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/gray-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137112",
+        "https://www.iucnredlist.org/species/8097/50353881"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/gray-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "eubalaena australis": {
+      "category": "regional_marine",
+      "summary": "Southern Hemisphere marine waters, with seasonal coastal aggregation areas off southern continents and islands.",
+      "regions": [
+        "South Atlantic",
+        "South Pacific",
+        "Indian Ocean",
+        "Southern Hemisphere"
+      ],
+      "sourceName": "Eubalaena australis",
+      "canonicalName": "Eubalaena australis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 220222,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Eubalaena australis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/220222",
+      "documentedRegions": [
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Southern Ocean",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "New Zealand Exclusive Economic Zone",
+        "Western Indian Ocean"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=220222",
+        "https://www.iucnredlist.org/species/8153/50354147"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=220222",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "eubalaena glacialis": {
+      "category": "regional_marine",
+      "summary": "North Atlantic, with the surviving population concentrated in the western North Atlantic.",
+      "regions": [
+        "North Atlantic",
+        "Eastern North America"
+      ],
+      "sourceName": "Eubalaena glacialis",
+      "canonicalName": "Eubalaena glacialis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 159023,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Eubalaena glacialis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/159023",
+      "documentedRegions": [
+        "North West Atlantic",
+        "Seychellois Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Gulf of Maine",
+        "Belgian Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "OSPAR Region I (Arctic)",
+        "OSPAR Region II (Greater North Sea)",
+        "OSPAR Region III (Celtic Seas)",
+        "OSPAR Region IV (Bay of Biscay/Golfe de Gascogne & Iberian coasts)",
+        "OSPAR Region V (Wider Atlantic)"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/north-atlantic-right-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/north-atlantic-right-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=159023",
+        "https://www.iucnredlist.org/species/41712/178589687"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/north-atlantic-right-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "eubalaena japonica": {
+      "category": "regional_marine",
+      "summary": "North Pacific, with eastern and western populations and important feeding areas in northern marginal seas.",
+      "regions": [
+        "North Pacific",
+        "Bering Sea",
+        "Sea of Okhotsk"
+      ],
+      "sourceName": "Eubalaena japonica",
+      "canonicalName": "Eubalaena japonica",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254974,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Eubalaena japonica",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254974",
+      "documentedRegions": [],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/north-pacific-right-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/north-pacific-right-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254974",
+        "https://www.iucnredlist.org/species/41711/50380694"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/north-pacific-right-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "feresa attenuata": {
+      "category": "cosmopolitan_marine",
+      "summary": "Tropical and subtropical deep marine waters of the Atlantic, Pacific and Indian oceans.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Feresa attenuata",
+      "canonicalName": "Feresa attenuata",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137095,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Feresa attenuata",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137095",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/pygmy-killer-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/pygmy-killer-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137095",
+        "https://www.iucnredlist.org/species/8551/50354433"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/pygmy-killer-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "globicephala macrorhynchus": {
+      "category": "cosmopolitan_marine",
+      "summary": "Tropical, subtropical and warm-temperate marine waters in major ocean basins.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Globicephala macrorhynchus",
+      "canonicalName": "Globicephala macrorhynchus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137096,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Globicephala macrorhynchus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137096",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Eritrean Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Pacific Ocean",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/short-finned-pilot-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/short-finned-pilot-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137096",
+        "https://www.iucnredlist.org/species/9249/50355227"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/short-finned-pilot-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "globicephala melas": {
+      "category": "regional_marine",
+      "summary": "Cool-temperate North Atlantic and Southern Hemisphere waters; northern and southern populations are geographically separated.",
+      "regions": [
+        "North Atlantic",
+        "Southern Hemisphere",
+        "Southern Ocean"
+      ],
+      "sourceName": "Globicephala melas",
+      "canonicalName": "Globicephala melas",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137097,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Globicephala melas",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137097",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "North Sea",
+        "Belgian Exclusive Economic Zone",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Gulf of Maine",
+        "New Zealand Exclusive Economic Zone",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/long-finned-pilot-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/long-finned-pilot-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137097",
+        "https://www.iucnredlist.org/species/9250/50356171"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/long-finned-pilot-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "grampus griseus": {
+      "category": "cosmopolitan_marine",
+      "summary": "Temperate and tropical marine waters worldwide, often near continental slopes and other steep bathymetry.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Grampus griseus",
+      "canonicalName": "Grampus griseus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137098,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Grampus griseus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137098",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Eritrean Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Red Sea",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Gulf of Maine",
+        "Belgian Exclusive Economic Zone",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Irish Exclusive economic Zone",
+        "Azores Exclusive Economic Zone",
+        "Pacific Ocean",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/rissos-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/rissos-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137098",
+        "https://www.iucnredlist.org/species/9461/50356660"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/rissos-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "hyperoodon ampullatus": {
+      "category": "regional_marine",
+      "summary": "Deep North Atlantic waters, including subarctic basins and continental slopes.",
+      "regions": [
+        "North Atlantic",
+        "Labrador Sea",
+        "Norwegian Sea"
+      ],
+      "sourceName": "Hyperoodon ampullatus",
+      "canonicalName": "Hyperoodon ampullatus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 343899,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Hyperoodon ampullatus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/343899",
+      "documentedRegions": [
+        "Northern North Atlantic",
+        "Gulf of Maine",
+        "Belgian Exclusive Economic Zone",
+        "Irish Exclusive economic Zone",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/northern-bottlenose-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/northern-bottlenose-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=343899",
+        "https://www.iucnredlist.org/species/10707/50357742"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/northern-bottlenose-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "hyperoodon planifrons": {
+      "category": "regional_marine",
+      "summary": "Deep Southern Hemisphere waters, especially temperate and subantarctic regions.",
+      "regions": [
+        "Southern Hemisphere",
+        "Southern Ocean"
+      ],
+      "sourceName": "Hyperoodon planifrons",
+      "canonicalName": "Hyperoodon planifrons",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 343900,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Hyperoodon planifrons",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/343900",
+      "documentedRegions": [
+        "Southern Ocean",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=343900",
+        "https://www.iucnredlist.org/species/10708/50357964"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=343900",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "indopacetus pacificus": {
+      "category": "regional_marine",
+      "summary": "Tropical and subtropical deep Indian and Pacific ocean waters.",
+      "regions": [
+        "Indian Ocean",
+        "Pacific Ocean"
+      ],
+      "sourceName": "Indopacetus pacificus",
+      "canonicalName": "Indopacetus pacificus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 231418,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Indopacetus pacificus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/231418",
+      "documentedRegions": [
+        "Indo-Pacific"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/longmans-beaked-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/longmans-beaked-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231418",
+        "https://www.iucnredlist.org/species/40635/50380449"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/longmans-beaked-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "inia araguaiaensis": {
+      "category": "freshwater",
+      "summary": "Araguaia-Tocantins freshwater system in Brazil; species-level recognition of this proposed unit varies among authorities.",
+      "regions": [
+        "Araguaia River",
+        "Tocantins River",
+        "Brazil"
+      ],
+      "sourceName": "Inia araguaiaensis",
+      "canonicalName": "Inia geoffrensis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 751685,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Inia araguaiaensis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 0,
+        "isBrackish": 0,
+        "isFreshwater": 1
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/751685",
+      "documentedRegions": [],
+      "habitats": [
+        "freshwater"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=751685"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=751685",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "inia geoffrensis": {
+      "category": "freshwater",
+      "summary": "Freshwater Amazon and Orinoco drainage systems; subregional taxonomic limits vary among treatments.",
+      "regions": [
+        "Amazon Basin",
+        "Orinoco Basin",
+        "South America"
+      ],
+      "sourceName": "Inia geoffrensis",
+      "canonicalName": "Inia geoffrensis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254960,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Inia geoffrensis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 0,
+        "isBrackish": null,
+        "isFreshwater": 1
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254960",
+      "documentedRegions": [],
+      "habitats": [
+        "freshwater"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254960",
+        "https://www.iucnredlist.org/species/10831/50358152",
+        "https://iwc.int/management-and-conservation/conservation-management-plans/amazon-river-dolphin"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254960",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "kogia breviceps": {
+      "category": "cosmopolitan_marine",
+      "summary": "Temperate to tropical marine waters across major ocean basins; range information relies heavily on strandings.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Kogia breviceps",
+      "canonicalName": "Kogia breviceps",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137113,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Kogia breviceps",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137113",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Gulf of Maine",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/pygmy-sperm-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/pygmy-sperm-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137113",
+        "https://www.iucnredlist.org/species/11047/50358334"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/pygmy-sperm-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "kogia sima": {
+      "category": "cosmopolitan_marine",
+      "summary": "Tropical and warm-temperate marine waters across major ocean basins.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Kogia sima",
+      "canonicalName": "Kogia sima",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 159025,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Kogia sima",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/159025",
+      "documentedRegions": [
+        "North West Atlantic",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/dwarf-sperm-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/dwarf-sperm-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=159025",
+        "https://www.iucnredlist.org/species/11048/50359330"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/dwarf-sperm-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "lagenodelphis hosei": {
+      "category": "cosmopolitan_marine",
+      "summary": "Mainly tropical and subtropical deep offshore waters in major ocean basins.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Lagenodelphis hosei",
+      "canonicalName": "Lagenodelphis hosei",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137099,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Lagenodelphis hosei",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137099",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Pacific Ocean",
+        "New Zealand Exclusive Economic Zone",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/frasers-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/frasers-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137099",
+        "https://www.iucnredlist.org/species/11140/50360282"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/frasers-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "lagenorhynchus albirostris": {
+      "category": "regional_marine",
+      "summary": "Cool North Atlantic shelf and offshore waters, including subarctic regions.",
+      "regions": [
+        "North Atlantic",
+        "North Sea",
+        "Norwegian Sea"
+      ],
+      "sourceName": "Lagenorhynchus albirostris",
+      "canonicalName": "Lagenorhynchus albirostris",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137101,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Lagenorhynchus albirostris",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137101",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "North Sea",
+        "Baltic sea",
+        "Belgian Exclusive Economic Zone",
+        "Oostende",
+        "British Isles",
+        "Faeroe Exclusive Economic Zone",
+        "French Exclusive Economic Zone [Atlantic part]",
+        "Danish Exclusive Economic Zone (Greenland)",
+        "Hebrides",
+        "Icelandic Exclusive Economic Zone",
+        "Kattegat",
+        "Dutch Exclusive  Economic Zone",
+        "Norwegian Exclusive Economic Zone",
+        "Orkney",
+        "Scotland",
+        "Shetlands",
+        "Skagerrak",
+        "Southern Bight",
+        "Spanish Exclusive Economic Zone [Atlantic part]",
+        "Northern North Atlantic",
+        "West Mediterranean",
+        "Gulf of Maine",
+        "Polish Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Great Yarmouth"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/white-beaked-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/white-beaked-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137101",
+        "https://www.iucnredlist.org/species/11142/50361346"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/white-beaked-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "leucopleurus acutus": {
+      "category": "regional_marine",
+      "summary": "Temperate and subarctic North Atlantic waters, especially continental shelves and slopes.",
+      "regions": [
+        "North Atlantic"
+      ],
+      "sourceName": "Leucopleurus acutus",
+      "canonicalName": "Lagenorhynchus acutus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 1571853,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Leucopleurus acutus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1571853",
+      "documentedRegions": [],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/atlantic-white-sided-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/atlantic-white-sided-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1571853"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/atlantic-white-sided-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "lipotes vexillifer": {
+      "category": "freshwater",
+      "summary": "Historical freshwater range in the middle and lower Yangtze system, China; currently treated as possibly extinct by SMM.",
+      "regions": [
+        "Yangtze River",
+        "China"
+      ],
+      "sourceName": "Lipotes vexillifer",
+      "canonicalName": "Lipotes vexillifer",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254962,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Lipotes vexillifer",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 0,
+        "isBrackish": 0,
+        "isFreshwater": 1
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254962",
+      "documentedRegions": [],
+      "habitats": [
+        "freshwater"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254962",
+        "https://www.iucnredlist.org/species/12119/50362206",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254962",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "rangeStatus": "historical_range_possibly_extinct"
+    },
+    "lissodelphis borealis": {
+      "category": "regional_marine",
+      "summary": "Temperate North Pacific waters, mainly offshore.",
+      "regions": [
+        "North Pacific"
+      ],
+      "sourceName": "Lissodelphis borealis",
+      "canonicalName": "Lissodelphis borealis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254975,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Lissodelphis borealis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254975",
+      "documentedRegions": [
+        "North Pacific"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/northern-right-whale-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/northern-right-whale-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254975",
+        "https://www.iucnredlist.org/species/12125/50362415"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/northern-right-whale-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "lissodelphis peronii": {
+      "category": "regional_marine",
+      "summary": "Cool-temperate and subantarctic Southern Hemisphere marine waters.",
+      "regions": [
+        "Southern Hemisphere",
+        "South Atlantic",
+        "South Pacific",
+        "Indian Ocean"
+      ],
+      "sourceName": "Lissodelphis peronii",
+      "canonicalName": "Lissodelphis peronii",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 231414,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Lissodelphis peronii",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/231414",
+      "documentedRegions": [
+        "Southern Ocean",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231414",
+        "https://www.iucnredlist.org/species/12126/50362558"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231414",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "megaptera novaeangliae": {
+      "category": "cosmopolitan_marine",
+      "summary": "Oceans worldwide, with population-specific feeding and breeding ranges; some populations have restricted or atypical migration.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean",
+        "Southern Ocean"
+      ],
+      "sourceName": "Megaptera novaeangliae",
+      "canonicalName": "Megaptera novaeangliae",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137092,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Megaptera novaeangliae",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137092",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Gulf of Maine",
+        "Belgian Exclusive Economic Zone",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Pacific Ocean",
+        "Lamu",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/humpback-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/humpback-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137092",
+        "https://www.iucnredlist.org/species/13006/50362794"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/humpback-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "mesoplodon bidens": {
+      "category": "regional_marine",
+      "summary": "Deep temperate and subarctic North Atlantic waters.",
+      "regions": [
+        "North Atlantic"
+      ],
+      "sourceName": "Mesoplodon bidens",
+      "canonicalName": "Mesoplodon bidens",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137121,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon bidens",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137121",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Blankenberge",
+        "Oostende",
+        "Dunkerque",
+        "Northern North Atlantic",
+        "Belgian Exclusive Economic Zone",
+        "Irish Exclusive economic Zone"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/sowerbys-beaked-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/sowerbys-beaked-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137121",
+        "https://www.iucnredlist.org/species/13241/50363686"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/sowerbys-beaked-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "mesoplodon bowdoini": {
+      "category": "regional_marine",
+      "summary": "Cool Southern Hemisphere waters; the complete range is poorly documented.",
+      "regions": [
+        "Southern Hemisphere",
+        "Southern Ocean"
+      ],
+      "sourceName": "Mesoplodon bowdoini",
+      "canonicalName": "Mesoplodon bowdoini",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 231430,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon bowdoini",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/231430",
+      "documentedRegions": [
+        "Subantarctic Waters",
+        "World Oceans",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231430",
+        "https://www.iucnredlist.org/species/13242/50363892"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231430",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "mesoplodon carlhubbsi": {
+      "category": "regional_marine",
+      "summary": "Temperate North Pacific waters; many records are from strandings.",
+      "regions": [
+        "North Pacific"
+      ],
+      "sourceName": "Mesoplodon carlhubbsi",
+      "canonicalName": "Mesoplodon carlhubbsi",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254990,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon carlhubbsi",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254990",
+      "documentedRegions": [
+        "North Pacific"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254990",
+        "https://www.iucnredlist.org/species/13243/50364109"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254990",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "mesoplodon densirostris": {
+      "category": "cosmopolitan_marine",
+      "summary": "Tropical and warm-temperate deep Atlantic, Pacific and Indian ocean waters.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Mesoplodon densirostris",
+      "canonicalName": "Mesoplodon densirostris",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137122,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon densirostris",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137122",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Pacific Ocean",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/blainvilles-beaked-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/blainvilles-beaked-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137122",
+        "https://www.iucnredlist.org/species/13244/50364253"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/blainvilles-beaked-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "mesoplodon europaeus": {
+      "category": "regional_marine",
+      "summary": "Warm-temperate and tropical Atlantic waters, including the Caribbean and western Atlantic margins.",
+      "regions": [
+        "Atlantic Ocean",
+        "Caribbean Sea"
+      ],
+      "sourceName": "Mesoplodon europaeus",
+      "canonicalName": "Mesoplodon europaeus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137123,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon europaeus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137123",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Atlantic Ocean",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/gervais-beaked-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/gervais-beaked-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137123",
+        "https://www.iucnredlist.org/species/13245/50365198"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/gervais-beaked-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "mesoplodon ginkgodens": {
+      "category": "regional_marine",
+      "summary": "Tropical and warm-temperate Indo-Pacific waters; distribution is sparsely documented.",
+      "regions": [
+        "Indian Ocean",
+        "Pacific Ocean"
+      ],
+      "sourceName": "Mesoplodon ginkgodens",
+      "canonicalName": "Mesoplodon ginkgodens",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 231407,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon ginkgodens",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/231407",
+      "documentedRegions": [
+        "Indo-Pacific",
+        "Greek Exclusive Economic Zone",
+        "Gulf of Mexico"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231407",
+        "https://www.iucnredlist.org/species/127827012/127827154"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231407",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "mesoplodon grayi": {
+      "category": "regional_marine",
+      "summary": "Cool-temperate and subantarctic waters across the Southern Hemisphere.",
+      "regions": [
+        "Southern Hemisphere",
+        "Southern Ocean"
+      ],
+      "sourceName": "Mesoplodon grayi",
+      "canonicalName": "Mesoplodon grayi",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137124,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon grayi",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137124",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137124",
+        "https://www.iucnredlist.org/species/13247/50366236"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137124",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "mesoplodon hectori": {
+      "category": "regional_marine",
+      "summary": "Southern Hemisphere temperate waters, known largely from stranding records.",
+      "regions": [
+        "Southern Hemisphere"
+      ],
+      "sourceName": "Mesoplodon hectori",
+      "canonicalName": "Mesoplodon hectori",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137125,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon hectori",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137125",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Subantarctic Waters",
+        "World Oceans",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137125",
+        "https://www.iucnredlist.org/species/13248/50366525"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137125",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "mesoplodon hotaula": {
+      "category": "regional_marine",
+      "summary": "Tropical Indo-Pacific waters; the full range is unresolved because confirmed records remain sparse.",
+      "regions": [
+        "Indian Ocean",
+        "Pacific Ocean"
+      ],
+      "sourceName": "Mesoplodon hotaula",
+      "canonicalName": "Mesoplodon hotaula",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 384422,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon hotaula",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/384422",
+      "documentedRegions": [],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=384422",
+        "https://www.iucnredlist.org/species/127826787/182525770"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=384422",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "mesoplodon layardii": {
+      "category": "regional_marine",
+      "summary": "Cool-temperate and subantarctic Southern Hemisphere waters.",
+      "regions": [
+        "Southern Hemisphere",
+        "Southern Ocean"
+      ],
+      "sourceName": "Mesoplodon layardii",
+      "canonicalName": "Mesoplodon layardii",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 231429,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon layardii",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/231429",
+      "documentedRegions": [
+        "Southern Ocean",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231429",
+        "https://www.iucnredlist.org/species/13249/50366790"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231429",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "mesoplodon mirus": {
+      "category": "regional_marine",
+      "summary": "North Atlantic in the current species concept; former Southern Hemisphere records belong to the revised Ramari's-beaked-whale complex.",
+      "regions": [
+        "North Atlantic"
+      ],
+      "sourceName": "Mesoplodon mirus",
+      "canonicalName": "Mesoplodon mirus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137126,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon mirus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137126",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Gulf of Maine",
+        "Irish Exclusive economic Zone",
+        "Azores Exclusive Economic Zone"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/trues-beaked-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://doi.org/10.1098/rspb.2021.1213",
+        "https://www.fisheries.noaa.gov/species/trues-beaked-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137126",
+        "https://www.iucnredlist.org/species/13250/210428691"
+      ],
+      "sourceURL": "https://doi.org/10.1098/rspb.2021.1213",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "sourceConflictNote": "The general NOAA page retains a pre-2021 Southern Hemisphere range; this card follows the M.eueu revision.",
+      "noaaVerified": true
+    },
+    "mesoplodon perrini": {
+      "category": "regional_marine",
+      "summary": "Eastern North Pacific, known especially from California; its full range remains uncertain.",
+      "regions": [
+        "Eastern North Pacific",
+        "California"
+      ],
+      "sourceName": "Mesoplodon perrini",
+      "canonicalName": "Mesoplodon perrini",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254992,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon perrini",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254992",
+      "documentedRegions": [
+        "East North Pacific"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254992",
+        "https://www.iucnredlist.org/species/41759/50383813"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254992",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "mesoplodon peruvianus": {
+      "category": "regional_marine",
+      "summary": "Eastern tropical Pacific waters, with documented records from Mexico to Peru and Chile.",
+      "regions": [
+        "Eastern Pacific",
+        "Mexico",
+        "Peru",
+        "Chile"
+      ],
+      "sourceName": "Mesoplodon peruvianus",
+      "canonicalName": "Mesoplodon peruvianus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 231409,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon peruvianus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/231409",
+      "documentedRegions": [
+        "East Pacific",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231409",
+        "https://www.iucnredlist.org/species/13251/50367335",
+        "https://www.fisheries.noaa.gov/s3/2025-05/LDEOETP-2025IHA-App-OPR1.pdf"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231409",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "mesoplodon stejnegeri": {
+      "category": "regional_marine",
+      "summary": "Cold-temperate and subarctic North Pacific waters.",
+      "regions": [
+        "North Pacific"
+      ],
+      "sourceName": "Mesoplodon stejnegeri",
+      "canonicalName": "Mesoplodon stejnegeri",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254991,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon stejnegeri",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254991",
+      "documentedRegions": [
+        "North Pacific"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/stejnegers-beaked-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/stejnegers-beaked-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254991",
+        "https://www.iucnredlist.org/species/13252/50367496"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/stejnegers-beaked-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "mesoplodon traversii": {
+      "category": "regional_marine",
+      "summary": "Sparse records from New Zealand and Chile in the South Pacific; these records do not delimit its complete range.",
+      "regions": [
+        "South Pacific",
+        "New Zealand",
+        "Chile"
+      ],
+      "sourceName": "Mesoplodon traversii",
+      "canonicalName": "Mesoplodon traversii",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254993,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Mesoplodon traversii",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254993",
+      "documentedRegions": [
+        "Southern Ocean",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254993",
+        "https://www.iucnredlist.org/species/41760/50383956",
+        "https://www.doc.govt.nz/nature/native-animals/marine-mammals/whales/beaked-whales/"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254993",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "monodon monoceros": {
+      "category": "regional_marine",
+      "summary": "Arctic marine waters, concentrated in Atlantic-sector Arctic regions such as Canada and Greenland.",
+      "regions": [
+        "Arctic Ocean",
+        "Canadian Arctic",
+        "Greenland"
+      ],
+      "sourceName": "Monodon monoceros",
+      "canonicalName": "Monodon monoceros",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137116,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Monodon monoceros",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137116",
+      "documentedRegions": [
+        "Arctic Ocean",
+        "European waters (ERMS scope)"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/narwhal",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/narwhal",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137116",
+        "https://www.iucnredlist.org/species/13704/50367651"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/narwhal",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "neophocaena asiaeorientalis": {
+      "category": "coastal_estuarine",
+      "summary": "East Asian coastal waters and the Yangtze freshwater system; the species contains marine and riverine units under SMM taxonomy.",
+      "regions": [
+        "East Asian seas",
+        "Yellow Sea",
+        "East China Sea",
+        "Japan",
+        "Yangtze River"
+      ],
+      "sourceName": "Neophocaena asiaeorientalis",
+      "canonicalName": "Neophocaena asiaeorientalis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 446125,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Neophocaena asiaeorientalis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 1,
+        "isFreshwater": 1
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/446125",
+      "documentedRegions": [],
+      "habitats": [
+        "marine coastal",
+        "estuarine",
+        "freshwater"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=446125",
+        "https://www.iucnredlist.org/species/41754/50381766"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=446125",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "neophocaena phocaenoides": {
+      "category": "coastal_estuarine",
+      "summary": "Shallow coastal and estuarine Indian Ocean and western Pacific waters.",
+      "regions": [
+        "Indian Ocean",
+        "Western Pacific",
+        "Southeast Asia"
+      ],
+      "sourceName": "Neophocaena phocaenoides",
+      "canonicalName": "Neophocaena phocaenoides",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254985,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Neophocaena phocaenoides",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 1,
+        "isFreshwater": 1
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254985",
+      "documentedRegions": [
+        "Indo-West Pacific"
+      ],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254985",
+        "https://www.iucnredlist.org/species/198920/50386795"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254985",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "orcaella brevirostris": {
+      "category": "coastal_estuarine",
+      "summary": "Patchy Indo-Pacific coastal and estuarine populations plus freshwater populations in the Mekong, Ayeyarwady and Mahakam systems.",
+      "regions": [
+        "Bay of Bengal",
+        "Southeast Asia",
+        "Mekong River",
+        "Ayeyarwady River",
+        "Mahakam River"
+      ],
+      "sourceName": "Orcaella brevirostris",
+      "canonicalName": "Orcaella brevirostris",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 148732,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Orcaella brevirostris",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 1,
+        "isFreshwater": 1
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/148732",
+      "documentedRegions": [
+        "Central Indo-Pacific"
+      ],
+      "habitats": [
+        "marine coastal",
+        "estuarine",
+        "freshwater"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=148732",
+        "https://www.iucnredlist.org/species/15419/123790805"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=148732",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "orcaella heinsohni": {
+      "category": "coastal_estuarine",
+      "summary": "Tropical coastal northern Australia and southern New Guinea.",
+      "regions": [
+        "Northern Australia",
+        "Southern New Guinea"
+      ],
+      "sourceName": "Orcaella heinsohni",
+      "canonicalName": "Orcaella heinsohni",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 343990,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Orcaella heinsohni",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/343990",
+      "documentedRegions": [
+        "Central Indo-Pacific"
+      ],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=343990",
+        "https://www.iucnredlist.org/species/136315/123793740"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=343990",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "orcinus orca": {
+      "category": "cosmopolitan_marine",
+      "summary": "Marine waters worldwide, from polar to tropical regions; ecotypes and populations have distinct regional ranges.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean",
+        "Arctic Ocean",
+        "Southern Ocean"
+      ],
+      "sourceName": "Orcinus orca",
+      "canonicalName": "Orcinus orca",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137102,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Orcinus orca",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137102",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Gulf of Maine",
+        "Belgian Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/killer-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/killer-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137102",
+        "https://www.iucnredlist.org/species/15421/50368125"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/killer-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "peponocephala electra": {
+      "category": "cosmopolitan_marine",
+      "summary": "Mainly tropical and subtropical deep offshore waters across major ocean basins.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Peponocephala electra",
+      "canonicalName": "Peponocephala electra",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137103,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Peponocephala electra",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137103",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Pacific Ocean",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/melon-headed-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/melon-headed-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137103",
+        "https://www.iucnredlist.org/species/16564/213294257"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/melon-headed-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "phocoena dioptrica": {
+      "category": "regional_marine",
+      "summary": "Cool Southern Hemisphere marine waters, especially subantarctic regions.",
+      "regions": [
+        "Southern Hemisphere",
+        "Southern Ocean"
+      ],
+      "sourceName": "Phocoena dioptrica",
+      "canonicalName": "Phocoena dioptrica",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254971,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Phocoena dioptrica",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254971",
+      "documentedRegions": [
+        "Southern Ocean",
+        "South West Atlantic",
+        "Subantarctic Waters",
+        "World Oceans",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254971",
+        "https://www.iucnredlist.org/species/41715/50381544"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254971",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "phocoena phocoena": {
+      "category": "regional_marine",
+      "summary": "Northern Hemisphere temperate to subarctic coastal and shelf waters, with distinct Atlantic, Pacific and Black Sea units.",
+      "regions": [
+        "North Atlantic",
+        "North Pacific",
+        "Black Sea"
+      ],
+      "sourceName": "Phocoena phocoena",
+      "canonicalName": "Phocoena phocoena",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137117,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Phocoena phocoena",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 1,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137117",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "North Sea",
+        "Baltic sea",
+        "Black Sea",
+        "Belgian Exclusive Economic Zone",
+        "Scheldt estuary",
+        "Nieuwpoort",
+        "Blankenberge",
+        "Oostende",
+        "De Panne",
+        "Koksijde",
+        "Bredene",
+        "Bretagne",
+        "De Haan",
+        "Den Helder",
+        "Elbe",
+        "Goote Bank",
+        "Kara Sea",
+        "Knokke",
+        "Mediterranean Sea",
+        "Middelkerke",
+        "Senegalese Exclusive Economic Zone",
+        "Southern Bight",
+        "Wenduine",
+        "Westende",
+        "North Pacific",
+        "Arctic Ocean",
+        "North Atlantic",
+        "Gulf of Maine",
+        "Greek Exclusive Economic Zone",
+        "Irish Exclusive economic Zone",
+        "Azores Exclusive Economic Zone",
+        "Polish Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Swedish Exclusive Economic Zone",
+        "OSPAR Region I (Arctic)",
+        "OSPAR Region II (Greater North Sea)",
+        "OSPAR Region III (Celtic Seas)",
+        "OSPAR Region IV (Bay of Biscay/Golfe de Gascogne & Iberian coasts)",
+        "OSPAR Region V (Wider Atlantic)"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/harbor-porpoise",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/harbor-porpoise",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137117",
+        "https://www.iucnredlist.org/species/17027/247632759"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/harbor-porpoise",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "phocoena sinus": {
+      "category": "regional_marine",
+      "summary": "Northern Gulf of California, Mexico.",
+      "regions": [
+        "Northern Gulf of California",
+        "Mexico"
+      ],
+      "sourceName": "Phocoena sinus",
+      "canonicalName": "Phocoena sinus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 343897,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Phocoena sinus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/343897",
+      "documentedRegions": [
+        "Gulf of California"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/vaquita",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/vaquita",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=343897",
+        "https://www.iucnredlist.org/species/17028/214541137"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/vaquita",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "phocoena spinipinnis": {
+      "category": "coastal_estuarine",
+      "summary": "Coastal southern South America on the Pacific and Atlantic sides.",
+      "regions": [
+        "South America",
+        "Southeastern Pacific",
+        "Southwestern Atlantic"
+      ],
+      "sourceName": "Phocoena spinipinnis",
+      "canonicalName": "Phocoena spinipinnis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 343898,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Phocoena spinipinnis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/343898",
+      "documentedRegions": [
+        "Subantarctic Waters",
+        "World Oceans"
+      ],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=343898",
+        "https://www.iucnredlist.org/species/17029/50370481"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=343898",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "phocoenoides dalli": {
+      "category": "regional_marine",
+      "summary": "Cool-temperate and subarctic North Pacific waters and adjacent seas.",
+      "regions": [
+        "North Pacific",
+        "Bering Sea",
+        "Sea of Okhotsk"
+      ],
+      "sourceName": "Phocoenoides dalli",
+      "canonicalName": "Phocoenoides dalli",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254987,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Phocoenoides dalli",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254987",
+      "documentedRegions": [
+        "North Pacific"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/dalls-porpoise",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/dalls-porpoise",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254987",
+        "https://www.iucnredlist.org/species/17032/50370912"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/dalls-porpoise",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "physeter macrocephalus": {
+      "category": "cosmopolitan_marine",
+      "summary": "Deep marine waters worldwide; sex and age classes differ in latitude and habitat use.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean",
+        "Southern Ocean"
+      ],
+      "sourceName": "Physeter macrocephalus",
+      "canonicalName": "Physeter macrocephalus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137119,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Physeter macrocephalus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137119",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Azores Exclusive Economic Zone",
+        "Doel",
+        "Knokke",
+        "Seychellois Exclusive Economic Zone",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Koksijde",
+        "Belgian Exclusive Economic Zone",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Pacific Ocean",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/sperm-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/sperm-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137119",
+        "https://www.iucnredlist.org/species/41755/160983555"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/sperm-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "physeter vetus": {
+      "category": "uncertain_historical_name",
+      "summary": "Historical source label; current range is not assigned to this name independently of its taxonomic interpretation.",
+      "regions": [],
+      "sourceName": "Physeter vetus",
+      "canonicalName": "Physeter macrocephalus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "documentedRegions": [],
+      "habitats": [],
+      "taxonomicScopeNote": "Historical/proposed source label; this row establishes no separate extant species or present-day population.",
+      "sources": [],
+      "sourceURL": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "platanista gangetica": {
+      "category": "freshwater",
+      "summary": "Freshwater Ganges-Brahmaputra-Meghna and associated South Asian river systems; the Indus dolphin is treated separately as Platanista minor.",
+      "regions": [
+        "Ganges Basin",
+        "Brahmaputra Basin",
+        "Meghna Basin",
+        "South Asia"
+      ],
+      "sourceName": "Platanista gangetica",
+      "canonicalName": "Platanista gangetica",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254967,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Platanista gangetica",
+      "wormsEnvironmentalFlags": {
+        "isMarine": null,
+        "isBrackish": null,
+        "isFreshwater": 1
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254967",
+      "documentedRegions": [
+        "Indus River",
+        "Ganges Delta"
+      ],
+      "habitats": [
+        "freshwater"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254967",
+        "https://www.iucnredlist.org/species/41756/50383346"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254967",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "pontoporia blainvillii": {
+      "category": "coastal_estuarine",
+      "summary": "Coastal western South Atlantic from southeastern Brazil through Uruguay to northern Argentina; coastal marine despite its river-dolphin affinity.",
+      "regions": [
+        "Southwestern Atlantic",
+        "Brazil",
+        "Uruguay",
+        "Argentina"
+      ],
+      "sourceName": "Pontoporia blainvillii",
+      "canonicalName": "Pontoporia blainvillei",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254964,
+      "wormsStatus": "unaccepted",
+      "wormsAcceptedName": "Pontoporia blainvillei",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 1,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254964",
+      "documentedRegions": [
+        "Atlantic Coast of South America"
+      ],
+      "currentNameAuthority": "SMM Committee on Taxonomy, April2026; source-tree labels retained",
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254964",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254964",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "pseudorca crassidens": {
+      "category": "cosmopolitan_marine",
+      "summary": "Mainly tropical and subtropical marine waters across major ocean basins.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Pseudorca crassidens",
+      "canonicalName": "Pseudorca crassidens",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137104,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Pseudorca crassidens",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137104",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Eritrean Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/false-killer-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/false-killer-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137104",
+        "https://www.iucnredlist.org/species/18596/145357488"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/false-killer-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "sagmatias amblodon": {
+      "category": "uncertain_historical_name",
+      "summary": "Historical synonym associated with Peale's dolphins; interpret its range through the current named taxon.",
+      "regions": [
+        "Southern South America"
+      ],
+      "sourceName": "Sagmatias amblodon",
+      "canonicalName": "Lagenorhynchus australis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 1571884,
+      "wormsStatus": "junior subjective synonym",
+      "wormsAcceptedName": "Sagmatias australis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1571884",
+      "documentedRegions": [],
+      "habitats": [],
+      "taxonomicScopeNote": "Historical/proposed source label; this row establishes no separate extant species or present-day population.",
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1571884"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1571884",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "sagmatias australis": {
+      "category": "coastal_estuarine",
+      "summary": "Coastal southern South America, including Patagonian and Tierra del Fuego channels and fjords.",
+      "regions": [
+        "Patagonia",
+        "Tierra del Fuego",
+        "Southern South America"
+      ],
+      "sourceName": "Sagmatias australis",
+      "canonicalName": "Cephalorhynchus australis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 1571884,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Sagmatias australis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1571884",
+      "documentedRegions": [],
+      "currentNameAuthority": "SMM Committee on Taxonomy, April2026; source-tree labels retained",
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1571884",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1571884",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "sagmatias cruciger": {
+      "category": "regional_marine",
+      "summary": "Subantarctic and Antarctic-adjacent waters across the Southern Hemisphere.",
+      "regions": [
+        "Southern Ocean",
+        "Southern Hemisphere"
+      ],
+      "sourceName": "Sagmatias cruciger",
+      "canonicalName": "Cephalorhynchus cruciger",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 1571903,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Sagmatias cruciger",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1571903",
+      "documentedRegions": [],
+      "currentNameAuthority": "SMM Committee on Taxonomy, April2026; source-tree labels retained",
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1571903",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1571903",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "sagmatias obliquidens": {
+      "category": "regional_marine",
+      "summary": "Temperate North Pacific waters on both the Asian and North American sides.",
+      "regions": [
+        "North Pacific"
+      ],
+      "sourceName": "Sagmatias obliquidens",
+      "canonicalName": "Aethalodelphis obliquidens",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 1571909,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Sagmatias obliquidens",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1571909",
+      "documentedRegions": [],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/pacific-white-sided-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "currentNameAuthority": "SMM Committee on Taxonomy, April2026; source-tree labels retained",
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/pacific-white-sided-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1571909",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/pacific-white-sided-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "sagmatias obscurus": {
+      "category": "regional_marine",
+      "summary": "Discontinuous Southern Hemisphere coastal and shelf populations off South America, southern Africa and New Zealand.",
+      "regions": [
+        "South America",
+        "Southern Africa",
+        "New Zealand",
+        "Southern Hemisphere"
+      ],
+      "sourceName": "Sagmatias obscurus",
+      "canonicalName": "Aethalodelphis obscurus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 1571913,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Sagmatias obscurus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1571913",
+      "documentedRegions": [],
+      "currentNameAuthority": "SMM Committee on Taxonomy, April2026; source-tree labels retained",
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1571913",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1571913",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "sotalia fluviatilis": {
+      "category": "freshwater",
+      "summary": "Freshwater Amazon drainage in South America; distinct from the coastal marine Guiana dolphin.",
+      "regions": [
+        "Amazon Basin",
+        "South America"
+      ],
+      "sourceName": "Sotalia fluviatilis",
+      "canonicalName": "Sotalia fluviatilis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254982,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Sotalia fluviatilis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 0,
+        "isBrackish": null,
+        "isFreshwater": 1
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254982",
+      "documentedRegions": [
+        "Amazon River"
+      ],
+      "habitats": [
+        "freshwater"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254982",
+        "https://www.iucnredlist.org/species/190871/50386457",
+        "https://iwc.int/management-and-conservation/conservation-management-plans/amazon-river-dolphin"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254982",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "sotalia guianensis": {
+      "category": "coastal_estuarine",
+      "summary": "Western Atlantic coastal and estuarine waters from Central America to southern Brazil.",
+      "regions": [
+        "Western Atlantic",
+        "Central America",
+        "Brazil"
+      ],
+      "sourceName": "Sotalia guianensis",
+      "canonicalName": "Sotalia guianensis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 344009,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Sotalia guianensis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/344009",
+      "documentedRegions": [],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=344009",
+        "https://www.iucnredlist.org/species/181359/144232542"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=344009",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "sousa chinensis": {
+      "category": "coastal_estuarine",
+      "summary": "Coastal and estuarine Indo-West Pacific waters, including Southeast and East Asia.",
+      "regions": [
+        "Eastern Indian Ocean",
+        "Western Pacific",
+        "Southeast Asia",
+        "China"
+      ],
+      "sourceName": "Sousa chinensis",
+      "canonicalName": "Sousa chinensis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 220226,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Sousa chinensis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 1,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/220226",
+      "documentedRegions": [
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Somali Exclusive Economic Zone",
+        "Indo-West Pacific",
+        "Western Indian Ocean"
+      ],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=220226"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=220226",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "sousa plumbea": {
+      "category": "coastal_estuarine",
+      "summary": "Coastal western and northern Indian Ocean, including eastern African and South Asian shores.",
+      "regions": [
+        "Indian Ocean",
+        "Eastern Africa",
+        "Arabian Sea",
+        "South Asia"
+      ],
+      "sourceName": "Sousa plumbea",
+      "canonicalName": "Sousa plumbea",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 383586,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Sousa plumbea",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/383586",
+      "documentedRegions": [
+        "Greek part of the Aegean Sea"
+      ],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=383586",
+        "https://www.iucnredlist.org/species/82031633/219008730"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=383586",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "sousa sahulensis": {
+      "category": "coastal_estuarine",
+      "summary": "Coastal northern Australia and southern New Guinea.",
+      "regions": [
+        "Northern Australia",
+        "Southern New Guinea"
+      ],
+      "sourceName": "Sousa sahulensis",
+      "canonicalName": "Sousa sahulensis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 816452,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Sousa sahulensis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/816452",
+      "documentedRegions": [],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=816452"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=816452",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "sousa teuszii": {
+      "category": "coastal_estuarine",
+      "summary": "Shallow coastal and estuarine waters of western Africa.",
+      "regions": [
+        "Eastern Atlantic",
+        "Western Africa"
+      ],
+      "sourceName": "Sousa teuszii",
+      "canonicalName": "Sousa teuszii",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254970,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Sousa teuszii",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 1,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254970",
+      "documentedRegions": [],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254970",
+        "https://www.iucnredlist.org/species/20425/123792572"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254970",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "stenella attenuata": {
+      "category": "cosmopolitan_marine",
+      "summary": "Tropical and subtropical marine waters across major ocean basins, with coastal and offshore population forms.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Stenella attenuata",
+      "canonicalName": "Stenella attenuata",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137105,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Stenella attenuata",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137105",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/pantropical-spotted-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/pantropical-spotted-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137105",
+        "https://www.iucnredlist.org/species/20729/50373009"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/pantropical-spotted-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "stenella clymene": {
+      "category": "regional_marine",
+      "summary": "Tropical and subtropical Atlantic waters.",
+      "regions": [
+        "Atlantic Ocean"
+      ],
+      "sourceName": "Stenella clymene",
+      "canonicalName": "Stenella clymene",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137106,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Stenella clymene",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137106",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Central Atlantic Ocean",
+        "Gulf of Mexico"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/clymene-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/clymene-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137106",
+        "https://www.iucnredlist.org/species/20730/50373865"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/clymene-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "stenella coeruleoalba": {
+      "category": "cosmopolitan_marine",
+      "summary": "Tropical and warm-temperate waters across major ocean basins, including the Mediterranean.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean",
+        "Mediterranean Sea"
+      ],
+      "sourceName": "Stenella coeruleoalba",
+      "canonicalName": "Stenella coeruleoalba",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137107,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Stenella coeruleoalba",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137107",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "French Exclusive Economic Zone [Atlantic part]",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Eritrean Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Belgian Exclusive Economic Zone",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Irish Exclusive economic Zone",
+        "Azores Exclusive Economic Zone",
+        "Gulf of St. Lawrence",
+        "St. Lawrence Estuary",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/striped-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/striped-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137107",
+        "https://www.iucnredlist.org/species/20731/50374282"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/striped-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "stenella dubia": {
+      "category": "uncertain_historical_name",
+      "summary": "Historical doubtful species label; present-day range awaits a resolved taxonomic assignment.",
+      "regions": [],
+      "sourceName": "Stenella dubia",
+      "canonicalName": "Stenella",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 384140,
+      "wormsStatus": "nomen nudum",
+      "wormsAcceptedName": null,
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/384140",
+      "documentedRegions": [],
+      "habitats": [],
+      "taxonomicScopeNote": "Historical/proposed source label; this row establishes no separate extant species or present-day population.",
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=384140"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=384140",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "stenella frontalis": {
+      "category": "regional_marine",
+      "summary": "Tropical and warm-temperate Atlantic waters.",
+      "regions": [
+        "Atlantic Ocean"
+      ],
+      "sourceName": "Stenella frontalis",
+      "canonicalName": "Stenella frontalis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137108,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Stenella frontalis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137108",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Atlantic Ocean",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/atlantic-spotted-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/atlantic-spotted-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137108",
+        "https://www.iucnredlist.org/species/20732/50375312"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/atlantic-spotted-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "stenella longirostris": {
+      "category": "cosmopolitan_marine",
+      "summary": "Tropical and subtropical waters across major ocean basins; subspecies and local populations differ geographically.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Stenella longirostris",
+      "canonicalName": "Stenella longirostris",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137109,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Stenella longirostris",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137109",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Pacific Ocean",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/spinner-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/spinner-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137109",
+        "https://www.iucnredlist.org/species/20733/156927622"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/spinner-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "steno bredanensis": {
+      "category": "cosmopolitan_marine",
+      "summary": "Tropical and warm-temperate marine waters across major ocean basins.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "sourceName": "Steno bredanensis",
+      "canonicalName": "Steno bredanensis",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137110,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Steno bredanensis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137110",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Eritrean Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Azores Exclusive Economic Zone",
+        "Pacific Ocean",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/rough-toothed-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/rough-toothed-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137110",
+        "https://www.iucnredlist.org/species/20738/178929751"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/rough-toothed-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "tasmacetus shepherdi": {
+      "category": "regional_marine",
+      "summary": "Deep cool-temperate Southern Hemisphere waters, documented largely through strandings and sparse sightings.",
+      "regions": [
+        "Southern Hemisphere"
+      ],
+      "sourceName": "Tasmacetus shepherdi",
+      "canonicalName": "Tasmacetus shepherdi",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 231433,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Tasmacetus shepherdi",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/231433",
+      "documentedRegions": [
+        "Southern Ocean",
+        "Subantarctic Waters",
+        "World Oceans",
+        "New Zealand Exclusive Economic Zone"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231433",
+        "https://www.iucnredlist.org/species/21500/50377701"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=231433",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "tursiops aduncus": {
+      "category": "coastal_estuarine",
+      "summary": "Coastal and shelf Indo-Pacific waters, from eastern Africa through South and East Asia to Australia.",
+      "regions": [
+        "Indian Ocean",
+        "Western Pacific",
+        "Australia"
+      ],
+      "sourceName": "Tursiops aduncus",
+      "canonicalName": "Tursiops aduncus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 254983,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Tursiops aduncus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/254983",
+      "documentedRegions": [
+        "Indo-West Pacific",
+        "Western Indian Ocean"
+      ],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254983",
+        "https://www.iucnredlist.org/species/41714/50381127"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254983",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "tursiops australis": {
+      "category": "uncertain_historical_name",
+      "summary": "Proposed Burrunan-dolphin name from southeastern Australian waters; species-level status remains source dependent.",
+      "regions": [
+        "Southeastern Australia",
+        "Port Phillip",
+        "Gippsland Lakes"
+      ],
+      "sourceName": "Tursiops australis",
+      "canonicalName": "Tursiops aduncus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 584858,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Tursiops australis",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/584858",
+      "documentedRegions": [],
+      "habitats": [],
+      "taxonomicScopeNote": "Historical/proposed source label; this row establishes no separate extant species or present-day population.",
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=584858"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=584858",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "tursiops erebennus": {
+      "category": "coastal_estuarine",
+      "summary": "Coastal western North Atlantic, from New York to Atlantic Florida; extension into the Gulf of Mexico and Caribbean requires taxonomic confirmation.",
+      "regions": [
+        "Western North Atlantic",
+        "Eastern United States",
+        "New York",
+        "Atlantic Florida"
+      ],
+      "sourceName": "Tursiops erebennus",
+      "canonicalName": "Tursiops erebennus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 1806367,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Tursiops erebennus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/1806367",
+      "documentedRegions": [],
+      "habitats": [
+        "marine coastal",
+        "estuarine"
+      ],
+      "sources": [
+        "https://academic.oup.com/zoolinnean/article/196/4/1608/6585199",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1806367"
+      ],
+      "sourceURL": "https://academic.oup.com/zoolinnean/article/196/4/1608/6585199",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "rangeScopeNote": "Costa et al.2022; Gulf/Caribbean coastal forms are not automatically assigned to this species."
+    },
+    "tursiops subridens": {
+      "category": "uncertain_historical_name",
+      "summary": "Historical bottlenose-dolphin synonym; a present-day range is not assigned independently of the accepted taxon.",
+      "regions": [],
+      "sourceName": "Tursiops subridens",
+      "canonicalName": "Tursiops",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137111,
+      "wormsStatus": "unaccepted",
+      "wormsAcceptedName": "Tursiops truncatus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 0,
+        "isFreshwater": 0
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137111",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Scheldt estuary",
+        "Blankenberge",
+        "Westerschelde",
+        "Wenduine",
+        "Zeeland Banks",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Somali Exclusive Economic Zone",
+        "Eritrean Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Belgian Exclusive Economic Zone",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Gulf of Maine",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Irish Exclusive economic Zone",
+        "Azores Exclusive Economic Zone",
+        "Ionian sea",
+        "Adriatic Sea",
+        "Pacific Ocean",
+        "Canadian part of the North Pacific Ocean"
+      ],
+      "habitats": [],
+      "taxonomicScopeNote": "Historical/proposed source label; this row establishes no separate extant species or present-day population.",
+      "sources": [
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137111"
+      ],
+      "sourceURL": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137111",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence."
+    },
+    "tursiops truncatus": {
+      "category": "cosmopolitan_marine",
+      "summary": "Temperate and tropical marine waters worldwide, with distinct coastal, shelf and offshore population forms.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean",
+        "Mediterranean Sea"
+      ],
+      "sourceName": "Tursiops truncatus",
+      "canonicalName": "Tursiops truncatus",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137111,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Tursiops truncatus",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": 1,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137111",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Scheldt estuary",
+        "Blankenberge",
+        "Westerschelde",
+        "Wenduine",
+        "Zeeland Banks",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Somali Exclusive Economic Zone",
+        "Eritrean Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Belgian Exclusive Economic Zone",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Gulf of Maine",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Irish Exclusive economic Zone",
+        "Azores Exclusive Economic Zone",
+        "Ionian sea",
+        "Adriatic Sea",
+        "Pacific Ocean",
+        "Canadian part of the North Pacific Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137111",
+        "https://www.iucnredlist.org/species/22563/156932432"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    },
+    "ziphius cavirostris": {
+      "category": "cosmopolitan_marine",
+      "summary": "Deep temperate, subtropical and tropical marine waters worldwide; records include most major ocean basins.",
+      "regions": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean",
+        "Mediterranean Sea"
+      ],
+      "sourceName": "Ziphius cavirostris",
+      "canonicalName": "Ziphius cavirostris",
+      "rangePrecision": "Broad biogeographic summary; no exact range boundary or polygon is inferred.",
+      "reviewedOn": "2026-12-01",
+      "aphiaID": 137127,
+      "wormsStatus": "accepted",
+      "wormsAcceptedName": "Ziphius cavirostris",
+      "wormsEnvironmentalFlags": {
+        "isMarine": 1,
+        "isBrackish": null,
+        "isFreshwater": null
+      },
+      "distributionAPI": "https://www.marinespecies.org/rest/AphiaDistributionsByAphiaID/137127",
+      "documentedRegions": [
+        "European waters (ERMS scope)",
+        "North West Atlantic",
+        "Mediterranean Sea",
+        "Italian Exclusive Economic Zone",
+        "Kenyan Exclusive Economic Zone",
+        "Tanzanian Exclusive Economic Zone",
+        "Mozambican Exclusive Economic Zone",
+        "Madagascar",
+        "Mauritian Exclusive Economic Zone",
+        "Seychellois Exclusive Economic Zone",
+        "Réunion Exclusive Economic Zone",
+        "Somali Exclusive Economic Zone",
+        "Comoran Exclusive Economic Zone",
+        "Wimereux",
+        "Antarctica",
+        "Subantarctic Waters",
+        "World Oceans",
+        "Belgian Exclusive Economic Zone",
+        "Greek Exclusive Economic Zone",
+        "New Zealand Exclusive Economic Zone",
+        "Gulf of Mexico",
+        "Irish Exclusive economic Zone",
+        "Azores Exclusive Economic Zone",
+        "Pacific Ocean",
+        "Western Indian Ocean"
+      ],
+      "noaaURL": "https://www.fisheries.noaa.gov/species/cuviers-beaked-whale",
+      "noaaVerifiedPriorSession": true,
+      "habitats": [
+        "marine"
+      ],
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/cuviers-beaked-whale",
+        "https://www.marinespecies.org/aphia.php?p=taxdetails&id=137127",
+        "https://www.iucnredlist.org/species/23211/50379111"
+      ],
+      "sourceURL": "https://www.fisheries.noaa.gov/species/cuviers-beaked-whale",
+      "evidenceNote": "Curated high-level range; WoRMS documented regions provide an incomplete presence-record audit and never establish geographic absence.",
+      "noaaVerified": true
+    }
+  },
+  "additionalProfiles": {
+    "platanista minor": {
+      "sourceName": "Platanista minor",
+      "canonicalName": "Platanista minor",
+      "category": "freshwater",
+      "summary": "Indus drainage in Pakistan and the Beas population in India; river sections are fragmented by barrages.",
+      "regions": [
+        "Indus Basin",
+        "Beas River",
+        "Pakistan",
+        "India"
+      ],
+      "habitats": [
+        "freshwater"
+      ],
+      "rank": "species",
+      "sourceURL": "https://doi.org/10.1111/mms.12801",
+      "sources": [
+        "https://doi.org/10.1111/mms.12801",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+        "https://iwc.int/management-and-conservation/smallcetacean/sm_fund/abundance-survey-indus-river-dolphin",
+        "https://nfdb.gov.in/PDF/E%20Publications/15_State_fishes_and_aquatic_animals_of_India_english_final_48%20pages.pdf"
+      ],
+      "reviewedOn": "2026-12-01",
+      "rangePrecision": "Broad summary, not a range polygon."
+    },
+    "mesoplodon eueu": {
+      "sourceName": "Mesoplodon eueu",
+      "canonicalName": "Mesoplodon eueu",
+      "category": "regional_marine",
+      "summary": "Deep Southern Hemisphere waters; the 2021 revision separated these whales from North Atlantic M.mirus.",
+      "regions": [
+        "Southern Hemisphere",
+        "Southern Ocean"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "rank": "species",
+      "sourceURL": "https://doi.org/10.1098/rspb.2021.1213",
+      "sources": [
+        "https://doi.org/10.1098/rspb.2021.1213",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "reviewedOn": "2026-12-01",
+      "rangePrecision": "Broad summary, not a range polygon."
+    },
+    "inia geoffrensis boliviensis": {
+      "sourceName": "Inia geoffrensis boliviensis",
+      "canonicalName": "Inia geoffrensis boliviensis",
+      "category": "freshwater",
+      "summary": "Upper Madeira and Bolivian Amazon freshwater systems; boundaries and gene flow with neighboring Inia remain research questions.",
+      "regions": [
+        "Bolivian Amazon",
+        "Upper Madeira Basin"
+      ],
+      "habitats": [
+        "freshwater"
+      ],
+      "rank": "subspecies",
+      "sourceURL": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+      "sources": [
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "reviewedOn": "2026-12-01",
+      "rangePrecision": "Broad summary, not a range polygon."
+    },
+    "delphinus delphis bairdii": {
+      "sourceName": "Delphinus delphis bairdii",
+      "canonicalName": "Delphinus delphis bairdii",
+      "category": "regional_marine",
+      "summary": "Eastern North Pacific long-beaked common-dolphin unit; SMM2026 provisionally retains subspecies rank while a species proposal remains published.",
+      "regions": [
+        "Eastern North Pacific"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "rank": "provisional_subspecies",
+      "sourceURL": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+      "sources": [
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "reviewedOn": "2026-12-01",
+      "rangePrecision": "Broad summary, not a range polygon."
+    },
+    "neophocaena asiaeorientalis asiaeorientalis": {
+      "sourceName": "Neophocaena asiaeorientalis asiaeorientalis",
+      "canonicalName": "Neophocaena asiaeorientalis asiaeorientalis",
+      "category": "freshwater",
+      "summary": "Yangtze River system and connected lakes in China.",
+      "regions": [
+        "Yangtze River",
+        "China"
+      ],
+      "habitats": [
+        "freshwater"
+      ],
+      "rank": "subspecies",
+      "sourceURL": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+      "sources": [
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "reviewedOn": "2026-12-01",
+      "rangePrecision": "Broad summary, not a range polygon."
+    },
+    "neophocaena asiaeorientalis sunameri": {
+      "sourceName": "Neophocaena asiaeorientalis sunameri",
+      "canonicalName": "Neophocaena asiaeorientalis sunameri",
+      "category": "coastal_estuarine",
+      "summary": "Coastal East Asian waters; distinct in habitat from the Yangtze freshwater subspecies.",
+      "regions": [
+        "East Asian seas",
+        "Yellow Sea",
+        "East China Sea",
+        "Japan"
+      ],
+      "habitats": [
+        "marine"
+      ],
+      "rank": "subspecies",
+      "sourceURL": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+      "sources": [
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+        "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+      ],
+      "reviewedOn": "2026-12-01",
+      "rangePrecision": "Broad summary, not a range polygon."
+    }
+  }
+}
