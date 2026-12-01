@@ -1,0 +1,846 @@
+{
+  "version": "2026-12-01",
+  "schema": "cetacean-living-units/1",
+  "description": "Evidence-linked subspecies, proposed names, ecotypes, genomic populations and management stocks. These ranks overlap and must be counted separately.",
+  "sources": [
+    {
+      "id": "smm2026",
+      "title": "Committee on Taxonomy: List of marine mammal species and subspecies (April 2026)",
+      "url": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/",
+      "published": "2026-04",
+      "evidence": "Current committee taxonomy; names and adoption status."
+    },
+    {
+      "id": "morin2024",
+      "title": "Revised taxonomy of eastern North Pacific killer whales (Orcinus orca): Bigg’s and resident ecotypes deserve species status",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10966402/",
+      "published": "2024",
+      "evidence": "Integrated morphology, genetics and ecology; species-rank proposal differs from SMM's provisional subspecies treatment."
+    },
+    {
+      "id": "iwc_orca",
+      "title": "IWC-SORP: Population Dynamics and Foraging of Antarctic’s Killer Whale Ecotypes",
+      "url": "https://iwc.int/management-and-conservation/international-research-programmes/sorp/killer-whale-ecotypes",
+      "published": null,
+      "evidence": "Current research programme recognizes Antarctic A, B1, B2, C and D ecological forms."
+    },
+    {
+      "id": "kucheravy2026",
+      "title": "Genetic and Ecological Divergence Between Northwest Atlantic Killer Whale Populations",
+      "doi": "10.1002/ece3.73593",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/ece3.73593",
+      "published": "2026-04-30",
+      "evidence": "Whole-genome sequencing and compound-specific amino-acid stable isotopes.",
+      "sample": {
+        "wholeGenomeIndividuals": 51,
+        "uniqueIsotopeSamples": 65
+      },
+      "measurements": {
+        "pairwiseFstECAG1ECAG2": 0.225,
+        "confidenceInterval95": [
+          0.225,
+          0.226
+        ]
+      }
+    },
+    {
+      "id": "attard2024",
+      "title": "Global conservation genomics of blue whales calls into question subspecies taxonomy and refines knowledge of population structure",
+      "doi": "10.1111/acv.12935",
+      "url": "https://zslpublications.onlinelibrary.wiley.com/doi/10.1111/acv.12935",
+      "pdf": "https://repository.library.noaa.gov/view/noaa/66625/noaa_66625_DS1.pdf",
+      "published": "2024-03-15",
+      "evidence": "Reduced-representation population genomics and mtDNA, broad geographic sampling.",
+      "sample": {
+        "SNPs": 16661,
+        "SNPIndividuals": 276,
+        "mtDNAIndividuals": 531
+      }
+    },
+    {
+      "id": "wolf2025",
+      "title": "Ocean-Wide Conservation Genomics of Blue Whales Suggest New Northern Hemisphere Subspecies",
+      "doi": "10.1111/mec.17619",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/mec.17619",
+      "published": "2024-12-17",
+      "printYear": 2025,
+      "evidence": "Whole nuclear and mitochondrial genomes; proposes North Pacific B. m. sulfureus.",
+      "sample": {
+        "newNorthPacificGenomes": 14,
+        "newWesternAustralianGenomes": 6,
+        "publicNorthAtlanticGenomes": 11
+      },
+      "limitation": "Regional sampling and incomplete nomenclatural act; SMM April 2026 retains four named blue-whale subspecies."
+    },
+    {
+      "id": "iwc_bowhead",
+      "title": "IWC: Bowhead whale",
+      "url": "https://iwc.int/about-whales/whale-species/bowhead-whale",
+      "published": null,
+      "evidence": "Current four management stocks / breeding populations."
+    },
+    {
+      "id": "westbury2026",
+      "title": "Tracing the Drivers of Range-Wide Bowhead Whale Genomic Structure and Diversity",
+      "doi": "10.1111/mec.70378",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/mec.70378",
+      "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13182215/",
+      "published": "2026",
+      "evidence": "Range-wide nuclear and mitochondrial genomics with Holocene habitat-connectivity models.",
+      "sample": {
+        "newSamples": 24,
+        "newECWGSamples": 7,
+        "newBCBSamples": 7,
+        "newOkhotskSamples": 10
+      },
+      "findings": "Three genomic groups across four management stocks; BCB and ECWG share the third grouping. Genetic clusters are not formal subspecies."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "orca_26",
+      "parentTaxon": "Orcinus orca",
+      "requestedCount": 26,
+      "requestedRank": "subspecies",
+      "verifiedNamedSubspecies": 3,
+      "status": "requested total unverified",
+      "note": "SMM April 2026 provisionally recognizes three named subspecies. Historical names, ecological forms and management populations are separate categories; the requested total of 26 accepted subspecies is unverified.",
+      "sourceIds": [
+        "smm2026",
+        "morin2024"
+      ]
+    },
+    {
+      "id": "blue_7",
+      "parentTaxon": "Balaenoptera musculus",
+      "requestedCount": 7,
+      "requestedRank": "subspecies",
+      "verifiedNamedSubspecies": 4,
+      "status": "four listed; further names have different status",
+      "note": "The dataset contains four SMM-listed names and three proposed/unaccepted nominal names. Seven displayed names must not be described as seven accepted subspecies.",
+      "sourceIds": [
+        "smm2026",
+        "wolf2025",
+        "attard2024"
+      ]
+    },
+    {
+      "id": "pacific_bowhead_13",
+      "parentTaxon": "Balaena mysticetus",
+      "requestedCount": 13,
+      "requestedRank": "subspecies",
+      "verifiedNamedSubspecies": 0,
+      "status": "requested total unverified",
+      "note": "Pacific bowhead is a geographic expression within Balaena mysticetus. Four global management stocks and three genomic groups are separately documented; 13 Pacific subspecies are unverified.",
+      "sourceIds": [
+        "smm2026",
+        "iwc_bowhead",
+        "westbury2026"
+      ]
+    },
+    {
+      "id": "atlantic_bowhead_14",
+      "parentTaxon": "Balaena mysticetus",
+      "requestedCount": 14,
+      "requestedRank": "subspecies",
+      "verifiedNamedSubspecies": 0,
+      "status": "requested total unverified",
+      "note": "Atlantic bowhead is a geographic expression within Balaena mysticetus. The requested 14 subspecies are unverified; right whales Eubalaena glacialis and E. japonica are separate species.",
+      "sourceIds": [
+        "smm2026",
+        "iwc_bowhead",
+        "westbury2026"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "orca_ater",
+      "name": "Orcinus orca ater",
+      "parentTaxon": "Orcinus orca",
+      "rank": "subspecies",
+      "status": "provisionally recognized",
+      "geography": "Eastern North Pacific",
+      "note": "Resident ecotype; Morin et al. proposed species rank, while SMM retains provisional subspecies rank.",
+      "sourceIds": [
+        "smm2026",
+        "morin2024"
+      ],
+      "tags": [
+        "orca",
+        "resident",
+        "fish-eating",
+        "subspecies"
+      ],
+      "aliases": [
+        "Orcinus ater",
+        "resident killer whale"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "orca_orca",
+      "name": "Orcinus orca orca",
+      "parentTaxon": "Orcinus orca",
+      "rank": "subspecies",
+      "status": "provisionally recognized",
+      "geography": "Global, excluding named resident and Bigg’s forms",
+      "note": "Nominate taxon used by SMM; geographically broad and not a single resolved ecological population.",
+      "sourceIds": [
+        "smm2026"
+      ],
+      "tags": [
+        "orca",
+        "nominate",
+        "subspecies"
+      ],
+      "aliases": [
+        "common killer whale"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "orca_rectipinnus",
+      "name": "Orcinus orca rectipinnus",
+      "parentTaxon": "Orcinus orca",
+      "rank": "subspecies",
+      "status": "provisionally recognized",
+      "geography": "Eastern North Pacific",
+      "note": "Bigg’s/transient ecotype; SMM provisionally treats the taxon at subspecies rank.",
+      "sourceIds": [
+        "smm2026",
+        "morin2024"
+      ],
+      "tags": [
+        "orca",
+        "Bigg's",
+        "transient",
+        "mammal-eating",
+        "subspecies"
+      ],
+      "aliases": [
+        "Orcinus rectipinnus",
+        "Bigg’s killer whale",
+        "transient killer whale"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "orca_offshore",
+      "name": "Northeastern Pacific offshore killer whales",
+      "parentTaxon": "Orcinus orca",
+      "rank": "ecotype",
+      "status": "documented ecotype",
+      "geography": "Northeastern Pacific",
+      "note": "Offshore ecological form remains within the nominate subspecies in the current taxonomy.",
+      "sourceIds": [
+        "smm2026",
+        "morin2024"
+      ],
+      "tags": [
+        "orca",
+        "offshore",
+        "ecotype"
+      ],
+      "aliases": [
+        "offshore killer whale"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "orca_antarctic_a",
+      "name": "Antarctic type A",
+      "parentTaxon": "Orcinus orca",
+      "rank": "ecotype",
+      "status": "documented ecotype",
+      "geography": "Southern Ocean open water",
+      "note": "Open-water form with documented marine-mammal predation.",
+      "sourceIds": [
+        "iwc_orca"
+      ],
+      "tags": [
+        "orca",
+        "Antarctic",
+        "ecotype",
+        "open-water",
+        "mammal-eating"
+      ],
+      "aliases": [
+        "type A"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "orca_antarctic_b1",
+      "name": "Antarctic type B1",
+      "parentTaxon": "Orcinus orca",
+      "rank": "ecotype",
+      "status": "documented ecotype",
+      "geography": "Antarctic pack ice",
+      "note": "Large pack-ice form associated with hunting ice seals.",
+      "sourceIds": [
+        "iwc_orca"
+      ],
+      "tags": [
+        "orca",
+        "Antarctic",
+        "ecotype",
+        "pack-ice",
+        "seal-eating"
+      ],
+      "aliases": [
+        "type B1"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "orca_antarctic_b2",
+      "name": "Antarctic type B2",
+      "parentTaxon": "Orcinus orca",
+      "rank": "ecotype",
+      "status": "documented ecotype",
+      "geography": "Antarctic Peninsula and nearby pack ice",
+      "note": "Smaller Gerlache form with penguin and fish prey records.",
+      "sourceIds": [
+        "iwc_orca"
+      ],
+      "tags": [
+        "orca",
+        "Antarctic",
+        "ecotype",
+        "Gerlache",
+        "penguin-eating",
+        "fish-eating"
+      ],
+      "aliases": [
+        "type B2"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "orca_antarctic_c",
+      "name": "Antarctic type C",
+      "parentTaxon": "Orcinus orca",
+      "rank": "ecotype",
+      "status": "documented ecotype",
+      "geography": "Antarctic waters, especially Ross Sea",
+      "note": "Distinct Antarctic ecological form; retained as an ecotype rather than a named subspecies.",
+      "sourceIds": [
+        "iwc_orca"
+      ],
+      "tags": [
+        "orca",
+        "Antarctic",
+        "ecotype",
+        "Ross Sea",
+        "fish-eating"
+      ],
+      "aliases": [
+        "type C"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "orca_antarctic_d",
+      "name": "Subantarctic type D",
+      "parentTaxon": "Orcinus orca",
+      "rank": "ecotype",
+      "status": "documented ecotype",
+      "geography": "Subantarctic Southern Ocean",
+      "note": "Distinct subantarctic morphotype/ecotype; its taxonomic rank remains under research.",
+      "sourceIds": [
+        "iwc_orca"
+      ],
+      "tags": [
+        "orca",
+        "Antarctic",
+        "ecotype",
+        "subantarctic",
+        "morphotype"
+      ],
+      "aliases": [
+        "Subantarctic type D"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "orca_ecag1",
+      "name": "ECAG1 killer whales",
+      "parentTaxon": "Orcinus orca",
+      "rank": "genomic population",
+      "status": "research population",
+      "geography": "Eastern Canadian Arctic and Greenland / northwest Atlantic",
+      "note": "Genetic and ecological population in the 2026 analysis; population differentiation FST = 0.225. Named subspecies status has not been proposed here.",
+      "sourceIds": [
+        "kucheravy2026"
+      ],
+      "tags": [
+        "orca",
+        "northwest-atlantic",
+        "genomics",
+        "stable-isotopes",
+        "ECAG1"
+      ],
+      "aliases": [
+        "ECAG1"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "orca_ecag2",
+      "name": "ECAG2 killer whales",
+      "parentTaxon": "Orcinus orca",
+      "rank": "genomic population",
+      "status": "research population",
+      "geography": "Eastern Canadian Arctic and Greenland / northwest Atlantic",
+      "note": "Genetic and ecological population in the 2026 analysis; population differentiation FST = 0.225. Named subspecies status has not been proposed here.",
+      "sourceIds": [
+        "kucheravy2026"
+      ],
+      "tags": [
+        "orca",
+        "northwest-atlantic",
+        "genomics",
+        "stable-isotopes",
+        "ECAG2"
+      ],
+      "aliases": [
+        "ECAG2"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_brevicauda",
+      "name": "Balaenoptera musculus brevicauda",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "subspecies",
+      "status": "recognized in SMM 2026",
+      "geography": "Southern Hemisphere, especially Indo-western Pacific",
+      "note": "Pygmy blue whale; retained in SMM's current named-subspecies list.",
+      "sourceIds": [
+        "smm2026",
+        "attard2024"
+      ],
+      "tags": [
+        "blue-whale",
+        "subspecies",
+        "pygmy",
+        "Indo-western-Pacific"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_indica",
+      "name": "Balaenoptera musculus indica",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "subspecies",
+      "status": "recognized in SMM 2026",
+      "geography": "Northern Indian Ocean",
+      "note": "Northern Indian Ocean named subspecies retained by SMM; acoustic diversity alone does not define additional subspecies.",
+      "sourceIds": [
+        "smm2026",
+        "attard2024"
+      ],
+      "tags": [
+        "blue-whale",
+        "subspecies",
+        "northern-Indian-Ocean"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_intermedia",
+      "name": "Balaenoptera musculus intermedia",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "subspecies",
+      "status": "recognized in SMM 2026",
+      "geography": "Antarctic / Southern Ocean",
+      "note": "Antarctic named subspecies. The global 2024 study detected no internal Antarctic genomic subdivision.",
+      "sourceIds": [
+        "smm2026",
+        "attard2024"
+      ],
+      "tags": [
+        "blue-whale",
+        "subspecies",
+        "Antarctic"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_musculus",
+      "name": "Balaenoptera musculus musculus",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "subspecies",
+      "status": "recognized in SMM 2026",
+      "geography": "North Atlantic and North Pacific",
+      "note": "Northern blue whale in the current SMM list; the proposed North Pacific split remains a research proposal.",
+      "sourceIds": [
+        "smm2026",
+        "attard2024"
+      ],
+      "tags": [
+        "blue-whale",
+        "subspecies",
+        "Northern-Hemisphere"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_sulfureus_proposal",
+      "name": "Balaenoptera musculus sulfureus (proposal)",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "proposed subspecies",
+      "status": "proposed; not adopted by SMM April 2026",
+      "geography": "North Pacific",
+      "note": "Wolf et al. propose this name for a North Pacific genomic grouping; SMM identifies an incomplete nomenclatural act.",
+      "sourceIds": [
+        "wolf2025",
+        "smm2026"
+      ],
+      "tags": [
+        "blue-whale",
+        "proposal",
+        "North-Pacific",
+        "genomics"
+      ],
+      "aliases": [
+        "Balaenoptera musculus sulfureus",
+        "B. m. sulfureus"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_chilensis_proposal",
+      "name": "Balaenoptera musculus chilensis (unaccepted name)",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "proposed subspecies",
+      "status": "unaccepted by SMM April 2026",
+      "geography": "Eastern South Pacific / Chile",
+      "note": "Chilean blue whales have independent differentiation evidence; SMM regards this particular proposed name as a nomen nudum.",
+      "sourceIds": [
+        "smm2026",
+        "attard2024"
+      ],
+      "tags": [
+        "blue-whale",
+        "proposal",
+        "Chile",
+        "eastern-South-Pacific"
+      ],
+      "aliases": [
+        "Balaenoptera musculus chilensis",
+        "Chilean blue whale",
+        "unnamed Chilean blue-whale subspecies"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_arabica_proposal",
+      "name": "Balaenoptera musculus arabica (unaccepted name)",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "proposed subspecies",
+      "status": "unaccepted by SMM April 2026",
+      "geography": "Arabian Sea / northern Indian Ocean",
+      "note": "SMM treats the proposed name as unsupported by a sufficient taxonomic description; acoustic types require linked anatomical/genomic evidence.",
+      "sourceIds": [
+        "smm2026"
+      ],
+      "tags": [
+        "blue-whale",
+        "proposal",
+        "Arabian-Sea",
+        "acoustics"
+      ],
+      "aliases": [
+        "Balaenoptera musculus arabica",
+        "Arabian Sea blue whale"
+      ],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_population_north_atlantic",
+      "name": "North Atlantic blue whales",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "genomic population",
+      "status": "research population",
+      "geography": "North Atlantic",
+      "note": "Whole-genome regional comparison with North Pacific and Western Australian whales.",
+      "sourceIds": [
+        "wolf2025"
+      ],
+      "tags": [
+        "blue-whale",
+        "population",
+        "genomics"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_population_eastern_north_pacific",
+      "name": "Eastern North Pacific blue whales",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "genomic population",
+      "status": "research population",
+      "geography": "Eastern North Pacific",
+      "note": "Regional genomic population differentiated from eastern South Pacific samples in the 2024 global study.",
+      "sourceIds": [
+        "attard2024"
+      ],
+      "tags": [
+        "blue-whale",
+        "population",
+        "genomics"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_population_eastern_south_pacific",
+      "name": "Eastern South Pacific blue whales",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "genomic population",
+      "status": "research population",
+      "geography": "Eastern South Pacific",
+      "note": "Regional population with differentiation evidence; taxonomic interpretation differs among genomic studies.",
+      "sourceIds": [
+        "attard2024"
+      ],
+      "tags": [
+        "blue-whale",
+        "population",
+        "genomics"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_population_eastern_indian",
+      "name": "Eastern Indian Ocean blue whales",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "genomic population",
+      "status": "research population",
+      "geography": "Eastern Indian Ocean / Western Australia",
+      "note": "Regional differentiation within the Indo-western Pacific genomic assemblage.",
+      "sourceIds": [
+        "attard2024"
+      ],
+      "tags": [
+        "blue-whale",
+        "population",
+        "genomics"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_population_western_south_pacific",
+      "name": "Western South Pacific blue whales",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "genomic population",
+      "status": "research population",
+      "geography": "Western South Pacific",
+      "note": "Regional differentiation within the Indo-western Pacific genomic assemblage.",
+      "sourceIds": [
+        "attard2024"
+      ],
+      "tags": [
+        "blue-whale",
+        "population",
+        "genomics"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "blue_population_northern_indian",
+      "name": "Northern Indian Ocean blue whales",
+      "parentTaxon": "Balaenoptera musculus",
+      "rank": "genomic population",
+      "status": "research population",
+      "geography": "Northern Indian Ocean",
+      "note": "Regional genomic grouping; it is not equivalent to every acoustic song type from the region.",
+      "sourceIds": [
+        "attard2024"
+      ],
+      "tags": [
+        "blue-whale",
+        "population",
+        "genomics"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "bowhead_stock_bcb",
+      "name": "Bering–Chukchi–Beaufort (BCB) bowheads",
+      "parentTaxon": "Balaena mysticetus",
+      "rank": "management stock",
+      "status": "recognized management stock",
+      "geography": "Bering, Chukchi and Beaufort seas",
+      "note": "Management stock; the 2026 range-wide genomic study groups it with ECWG.",
+      "sourceIds": [
+        "iwc_bowhead",
+        "westbury2026"
+      ],
+      "tags": [
+        "bowhead",
+        "stock",
+        "Pacific",
+        "Arctic",
+        "BCB"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "bowhead_stock_ecwg",
+      "name": "East Canada–West Greenland (ECWG) bowheads",
+      "parentTaxon": "Balaena mysticetus",
+      "rank": "management stock",
+      "status": "recognized management stock",
+      "geography": "Eastern Canadian Arctic and West Greenland",
+      "note": "Current combined management stock; former Hudson Bay and Davis Strait divisions are historical stock concepts.",
+      "sourceIds": [
+        "iwc_bowhead",
+        "westbury2026"
+      ],
+      "tags": [
+        "bowhead",
+        "stock",
+        "Atlantic",
+        "Arctic",
+        "ECWG"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "bowhead_stock_egsb",
+      "name": "East Greenland–Svalbard–Barents (EGSB) bowheads",
+      "parentTaxon": "Balaena mysticetus",
+      "rank": "management stock",
+      "status": "recognized management stock",
+      "geography": "East Greenland, Svalbard and Barents Sea",
+      "note": "Management stock also called Spitsbergen; genetically differentiated in the 2026 range-wide analysis.",
+      "sourceIds": [
+        "iwc_bowhead",
+        "westbury2026"
+      ],
+      "tags": [
+        "bowhead",
+        "stock",
+        "Atlantic",
+        "Spitsbergen",
+        "EGSB"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "bowhead_stock_okh",
+      "name": "Okhotsk Sea (OKH) bowheads",
+      "parentTaxon": "Balaena mysticetus",
+      "rank": "management stock",
+      "status": "recognized management stock",
+      "geography": "Sea of Okhotsk",
+      "note": "Geographically restricted management stock and a differentiated genomic grouping.",
+      "sourceIds": [
+        "iwc_bowhead",
+        "westbury2026"
+      ],
+      "tags": [
+        "bowhead",
+        "stock",
+        "Pacific",
+        "Okhotsk",
+        "OKH"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "bowhead_genomic_okh",
+      "name": "Bowhead genomic group: Okhotsk",
+      "parentTaxon": "Balaena mysticetus",
+      "rank": "genomic grouping",
+      "status": "2026 study result",
+      "geography": "Sea of Okhotsk",
+      "note": "Research grouping corresponds to the Okhotsk stock.",
+      "sourceIds": [
+        "westbury2026"
+      ],
+      "tags": [
+        "bowhead",
+        "genomics",
+        "cluster"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "bowhead_genomic_egsb",
+      "name": "Bowhead genomic group: EGSB",
+      "parentTaxon": "Balaena mysticetus",
+      "rank": "genomic grouping",
+      "status": "2026 study result",
+      "geography": "East Greenland–Svalbard–Barents Sea",
+      "note": "Research grouping corresponds to the EGSB stock.",
+      "sourceIds": [
+        "westbury2026"
+      ],
+      "tags": [
+        "bowhead",
+        "genomics",
+        "cluster"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    },
+    {
+      "id": "bowhead_genomic_bcb_ecwg",
+      "name": "Bowhead genomic group: BCB + ECWG",
+      "parentTaxon": "Balaena mysticetus",
+      "rank": "genomic grouping",
+      "status": "2026 study result",
+      "geography": "Pacific Arctic and Canadian Arctic / West Greenland",
+      "note": "One genomic grouping spans two geographically recognized management stocks; management and genetic boundaries differ.",
+      "sourceIds": [
+        "westbury2026"
+      ],
+      "tags": [
+        "bowhead",
+        "genomics",
+        "cluster"
+      ],
+      "aliases": [],
+      "treePlacement": "Linked to the parent species; no independently dated branch asserted."
+    }
+  ],
+  "countingRules": {
+    "speciesRichness": "All records belong to three parent species; do not inflate source-tree species counts.",
+    "formalSubspecies": "Count only rank=subspecies records with current recognized/provisional status.",
+    "proposals": "Display proposed names with explicit status; do not merge them into accepted counts.",
+    "otherUnits": "Ecotypes, genomic populations, genomic groupings and management stocks overlap and are counted separately within a chosen evidence/rank layer.",
+    "dating": "No divergence dates are invented for linked subunits."
+  },
+  "nameDisambiguation": [
+    {
+      "query": "太平洋弓头鲸",
+      "taxon": "Balaena mysticetus",
+      "interpretation": "Pacific-sector bowhead populations",
+      "distinctFrom": "Eubalaena japonica — North Pacific right whale"
+    },
+    {
+      "query": "大西洋弓头鲸",
+      "taxon": "Balaena mysticetus",
+      "interpretation": "Atlantic-sector bowhead populations",
+      "distinctFrom": "Eubalaena glacialis — North Atlantic right whale"
+    }
+  ]
+}
