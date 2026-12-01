@@ -21,15 +21,9 @@ Species descriptions added after a source snapshot are cited in the catalogue. T
 
 The supplied 24-page Lloyd & Slater supplement is included unchanged. A copy of the source ProjectBlackFish license is included with the downloads. Scientific data and supplemental materials retain their original rights; generated interface code is MIT licensed.
 
-## Public CV integration
-
-Public atlas: https://liveorca.com/CetaceanPhylogeny/atlas?lang=en
-
-CV entry: https://liveorca.com/cv#cetacean-phylogeny-project
-
 ## Run and verify
 
-The app is static: serve this directory with an ordinary HTTP server. No build, server secrets, account or external JavaScript dependency is required. `atlas.html` preserves relative asset scope on hosts that strip trailing slashes.
+The app is static: serve `dist/` with an ordinary HTTP server. No build, server secrets, account or external JavaScript dependency is required. `atlas.html` preserves relative asset scope on hosts that strip trailing slashes.
 
 ```sh
 npm test
@@ -54,3 +48,15 @@ Tests cover terminal counts, source hashes, layout membership, dating monotonici
 - Benites-Palomino et al. 2026: https://doi.org/10.1038/s42003-026-11074-2
 
 Individual catalogue entries retain their own primary-paper DOI and dating provenance.
+
+## Evolution playback and relationships (December 2026)
+
+Both layouts support root-to-tip playback, Birth and Birth + extinction modes, pause, restart, scrubbing and speed control. Radial playback optionally follows recent branches by a shortest-path rotation. Living-crown lighting is off by default. Rank labels, flash events, progressive fading, sampled diversity counts, global ICS chronostratigraphy and regional fossil-bearing collection intervals are available.
+
+The 802-name profile layer links 701 names to PBDB taxonomy and 507 to formation-bearing occurrence records. Database classifications remain distinct from the selected published topology; collection-age envelopes are not formation-duration estimates. Locality details retain collection identifiers and primary references. Unknown fields stay explicit. Source-tree historical names and counts are retained.
+
+Single-reference and pairwise tools display source-tree nearest taxa, MRCA, path distance and polytomies. Distances on dated trees are path durations, not genetic distances. Undated source trees animate topological steps and provide no fabricated Ma calibration. User-defined positions are local, dashed hypotheses anchored to an observed source node; they preserve the published topology and can be exported as JSON.
+
+Extinction categories distinguish independently cited evidence (explicit), last occurrences/source endpoints (implicit), and uncertain endpoints. Biological extinction dates are not inferred directly from last fossil occurrences. A 2026 SMM status note flags the possibly extinct baiji. Fourteen referenced scientific image plates provide illustrated examples.
+
+Data sources: https://paleobiodb.org/data1.2/ ; https://stratigraphy.org/chart/ ; https://github.com/i-c-stratigraphy/chart/blob/main/chart.ttl ; https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/ . Snapshot 2026-12-01; source calibration and copyrights are retained.
