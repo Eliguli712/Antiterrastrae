@@ -1,0 +1,904 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-01",
+  "records": [
+    {
+      "name": "Fordycetus taitonga",
+      "latinName": "Fordycetus taitonga",
+      "rank": "species",
+      "family": "Squalodelphinidae",
+      "ageRangeMa": [
+        15.9,
+        21.7
+      ],
+      "locality": "Mount Harris Formation, North Otago, New Zealand",
+      "description": "First named squalodelphinid from New Zealand and southwestern Pacific; domed supraorbital process.",
+      "sourceID": "fordycetus2026",
+      "sourceURL": "https://www.tandfonline.com/doi/abs/10.1080/02724634.2026.2641081",
+      "doi": "10.1080/02724634.2026.2641081",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "platanistoid",
+        "squalodelphinid",
+        "New Zealand",
+        "2026"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Squalodelphinidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageRangeKind": "formation range reported by source",
+      "estimatedBodyLengthM": 2.7
+    },
+    {
+      "name": "Miodelphinus miensis",
+      "latinName": "Miodelphinus miensis",
+      "rank": "species",
+      "family": "Squalodelphinidae",
+      "ageRangeMa": [
+        18.5,
+        18.7
+      ],
+      "locality": "Haze Formation, Ichishi Group, Mie Prefecture, Japan",
+      "description": "Japanese squalodelphinid with skull, ear bones, hyoid elements and ribs; weakly domed supraorbital region.",
+      "sourceID": "miodelphinus2024",
+      "sourceURL": "https://www.tandfonline.com/doi/full/10.1080/14772019.2024.2378783",
+      "doi": "10.1080/14772019.2024.2378783",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "platanistoid",
+        "squalodelphinid",
+        "Japan",
+        "2024"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Squalodelphinidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      }
+    },
+    {
+      "name": "Kentriodon sugawarai",
+      "latinName": "Kentriodon sugawarai",
+      "rank": "species",
+      "family": "Kentriodontidae",
+      "ageRangeMa": null,
+      "locality": "Kadonosawa Formation, Ninohe City, Iwate Prefecture, Japan",
+      "description": "Japanese species included in a393-character analysis of103 odontocete taxa.",
+      "sourceID": "guo2021",
+      "sourceURL": "https://peerj.com/articles/10945/",
+      "doi": "10.7717/peerj.10945",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "delphinidan",
+        "kentriodontid",
+        "kentriodontid-ss",
+        "Japan"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Kentriodontidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Upper lower to lowest middle Miocene"
+    },
+    {
+      "name": "Kentriodon pernix",
+      "latinName": "Kentriodon pernix",
+      "rank": "species",
+      "family": "Kentriodontidae",
+      "ageRangeMa": null,
+      "locality": "Chesapeake Group, Maryland/Virginia, USA; specimen strata vary",
+      "description": "Kentriodontid retained in the2023 Calvert Cliffs review.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "delphinidan",
+        "kentriodontid",
+        "kentriodontid-ss"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Kentriodontidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene"
+    },
+    {
+      "name": "Macrokentriodon morani",
+      "latinName": "Macrokentriodon morani",
+      "rank": "species",
+      "family": null,
+      "ageRangeMa": null,
+      "locality": "Calvert Cliffs region, Atlantic Coastal Plain, USA",
+      "description": "Large-bodied archaic delphinidan treated separately from restricted Kentriodontidae.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "archaic-delphinidan",
+        "kentriodontid-sl"
+      ],
+      "placement": {
+        "type": "literature-clade-membership",
+        "clade": "Delphinida",
+        "confidence": "family assignment source-dependent"
+      },
+      "ageText": "Middle Miocene",
+      "historicalFamily": "Kentriodontidae sensu lato"
+    },
+    {
+      "name": "Macrodelphinus kelloggi",
+      "latinName": "Macrodelphinus kelloggi",
+      "rank": "species",
+      "family": null,
+      "ageRangeMa": null,
+      "locality": null,
+      "description": "Archaic longirostrine odontocete; distinct from Macrokentriodon morani.",
+      "sourceID": "macrodelphinus2025",
+      "sourceURL": "https://arpi.unipi.it/handle/11568/1339607",
+      "doi": "10.5252/geodiversitas2025v47a9",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "archaic-longirostrine",
+        "巨海豚"
+      ],
+      "placement": {
+        "type": "source-specific-affinity",
+        "clade": "Archaic homodont odontocetes; Chilcacetus/Eoplatanista/eurhinodelphinid comparisons",
+        "confidence": "Use2025 published analysis; no invented attachment"
+      },
+      "aliases": [
+        "巨海豚",
+        "巨海豚属"
+      ],
+      "ageText": "Miocene"
+    },
+    {
+      "name": "Macrosqualodelphis ukupachai",
+      "latinName": "Macrosqualodelphis ukupachai",
+      "rank": "species",
+      "family": "Squalodelphinidae",
+      "ageRangeMa": [
+        18,
+        19
+      ],
+      "locality": "Chilcatay Formation, Western Ica Valley, southern Peru",
+      "description": "Large early Miocene platanistoid from Peru.",
+      "sourceID": "macrosqualodelphis2018",
+      "sourceURL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5936943/",
+      "doi": "10.1098/rsos.172302",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "platanistoid",
+        "squalodelphinid"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Squalodelphinidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "estimatedBodyLengthM": 3.5
+    },
+    {
+      "name": "Huaridelphis raimondii",
+      "latinName": "Huaridelphis raimondii",
+      "rank": "species",
+      "family": "Squalodelphinidae",
+      "ageRangeMa": null,
+      "locality": "Peru",
+      "description": "Small-bodied Peruvian squalodelphinid used in disparity comparisons.",
+      "sourceID": "macrosqualodelphis2018",
+      "sourceURL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5936943/",
+      "doi": "10.1098/rsos.172302",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "platanistoid",
+        "squalodelphinid"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Squalodelphinidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Early Miocene",
+      "estimatedBodyLengthM": 2
+    },
+    {
+      "name": "Brevirostrodelphis dividum",
+      "latinName": "Brevirostrodelphis dividum",
+      "rank": "species",
+      "family": null,
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "Recombined archaic delphinidan, formerly Delphinodon dividum.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "archaic-delphinidan",
+        "kentriodontid-sl"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": null,
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification",
+      "synonyms": [
+        "Delphinodon dividum"
+      ]
+    },
+    {
+      "name": "Miminiacetus pappus",
+      "latinName": "Miminiacetus pappus",
+      "rank": "species",
+      "family": null,
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "Recombined archaic delphinidan, formerly Liolithax pappus.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "archaic-delphinidan",
+        "kentriodontid-sl"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": null,
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification",
+      "synonyms": [
+        "Liolithax pappus"
+      ]
+    },
+    {
+      "name": "Herbeinodelphis nancei",
+      "latinName": "Herbeinodelphis nancei",
+      "rank": "species",
+      "family": null,
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "New delphinidan genus and species in the2023 review.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "archaic-delphinidan",
+        "kentriodontid-sl"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": null,
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification"
+    },
+    {
+      "name": "Cammackacetus hazenorum",
+      "latinName": "Cammackacetus hazenorum",
+      "rank": "species",
+      "family": null,
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "New delphinidan genus and species in the2023 review.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "archaic-delphinidan",
+        "kentriodontid-sl"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": null,
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification"
+    },
+    {
+      "name": "Pictodelphis kidwellae",
+      "latinName": "Pictodelphis kidwellae",
+      "rank": "species",
+      "family": null,
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "New delphinidan genus and species in the2023 review.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "archaic-delphinidan",
+        "kentriodontid-sl"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": null,
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification"
+    },
+    {
+      "name": "Westmorelandelphis tacheroni",
+      "latinName": "Westmorelandelphis tacheroni",
+      "rank": "species",
+      "family": null,
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "New delphinidan genus and species in the2023 review.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "archaic-delphinidan",
+        "kentriodontid-sl"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": null,
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification"
+    },
+    {
+      "name": "Grimadelphis spectorum",
+      "latinName": "Grimadelphis spectorum",
+      "rank": "species",
+      "family": "Platanistidae",
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "New platanistid genus and species in the2023 review.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "platanistoid",
+        "marine-relative-of-river-dolphins"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Platanistidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification"
+    },
+    {
+      "name": "Pomatodelphis santamaria",
+      "latinName": "Pomatodelphis santamaria",
+      "rank": "species",
+      "family": "Platanistidae",
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "New platanistid species in the2023 review.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "platanistoid",
+        "marine-relative-of-river-dolphins"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Platanistidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification"
+    },
+    {
+      "name": "Araeodelphis natator",
+      "latinName": "Araeodelphis natator",
+      "rank": "species",
+      "family": "Platanistidae",
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "Marine fossil relative of living Platanista.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "platanistoid",
+        "marine-relative-of-river-dolphins"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Platanistidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification"
+    },
+    {
+      "name": "Zarhachis flagellator",
+      "latinName": "Zarhachis flagellator",
+      "rank": "species",
+      "family": "Platanistidae",
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "Long-snouted marine fossil platanistid.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "platanistoid",
+        "marine-relative-of-river-dolphins"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Platanistidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification"
+    },
+    {
+      "name": "Stenasodelphis russellae",
+      "latinName": "Stenasodelphis russellae",
+      "rank": "species",
+      "family": "Pontoporiidae",
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "Marine fossil pontoporiid in the Calvert Cliffs review.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "inioid",
+        "marine-relative-of-river-dolphins"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Pontoporiidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification"
+    },
+    {
+      "name": "Phocageneus venustus",
+      "latinName": "Phocageneus venustus",
+      "rank": "species",
+      "family": "Squalodelphinidae",
+      "ageRangeMa": null,
+      "locality": "Atlantic Coastal Plain, Maryland and Virginia, USA",
+      "description": "Fossil platanistoid documented in the Calvert Cliffs review.",
+      "sourceID": "godfrey2023",
+      "sourceURL": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "doi": "10.5479/si.23847438",
+      "tags": [
+        "fossil",
+        "odontocete",
+        "broad-dolphin",
+        "platanistoid",
+        "marine-relative-of-river-dolphins"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Squalodelphinidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "ageText": "Miocene; species-specific age requires specimen/bed verification"
+    },
+    {
+      "name": "Nalacetus ratimitus",
+      "latinName": "Nalacetus ratimitus",
+      "rank": "species",
+      "family": "Pakicetidae",
+      "ageRangeMa": null,
+      "locality": "Kuldana Formation, northern Pakistan",
+      "description": "Early whale known from fragmentary maxillary and mandibular material.",
+      "sourceID": "pakicetids1998",
+      "sourceURL": "https://www.ivpp.cas.cn/cbw/gjzdwxb/xbwzxz/201504/P020150420393427001650.pdf",
+      "doi": null,
+      "tags": [
+        "fossil",
+        "stem-cetacean",
+        "pakicetid",
+        "娜拉鲸",
+        "纳拉鲸"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Pakicetidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "aliases": [
+        "娜拉鲸",
+        "纳拉鲸"
+      ],
+      "ageText": "Eocene"
+    },
+    {
+      "name": "Ichthyolestes pinfoldi",
+      "latinName": "Ichthyolestes pinfoldi",
+      "rank": "species",
+      "family": "Pakicetidae",
+      "ageRangeMa": null,
+      "locality": "Kuldana Formation, northern Pakistan",
+      "description": "Small terrestrial early whale with important dental and postcranial evidence.",
+      "sourceID": "pakicetids1998",
+      "sourceURL": "https://www.ivpp.cas.cn/cbw/gjzdwxb/xbwzxz/201504/P020150420393427001650.pdf",
+      "doi": null,
+      "tags": [
+        "fossil",
+        "stem-cetacean",
+        "pakicetid",
+        "鱼猎鲸",
+        "鱼猎兽"
+      ],
+      "placement": {
+        "type": "literature-family-membership",
+        "family": "Pakicetidae",
+        "confidence": "source-dependent",
+        "topology": "No new sister relationship inferred from family membership."
+      },
+      "aliases": [
+        "鱼猎鲸",
+        "鱼猎兽"
+      ],
+      "ageText": "Eocene"
+    },
+    {
+      "name": "Himalayacetus subathuensis",
+      "latinName": "Himalayacetus subathuensis",
+      "rank": "species",
+      "family": null,
+      "ageRangeMa": [
+        53.5,
+        53.5
+      ],
+      "locality": "Subathu Formation, Kuthar Nala, Himachal Pradesh, India",
+      "description": "Fragmentary early whale jaw; age and family attribution require source-specific interpretation.",
+      "sourceID": "himalayacetus1998",
+      "sourceURL": "https://pubmed.ncbi.nlm.nih.gov/9860991/",
+      "doi": "10.1073/pnas.95.26.15464",
+      "tags": [
+        "fossil",
+        "stem-cetacean",
+        "early-Eocene",
+        "喜马拉雅鲸"
+      ],
+      "placement": {
+        "type": "uncertain-stem-placement",
+        "clade": "total-group Cetacea / stem-whippomorphan calibration debates",
+        "confidence": "Fragmentary specimen; source-specific alternative placements retained"
+      },
+      "aliases": [
+        "喜马拉雅鲸"
+      ],
+      "ageRangeKind": "original1998 point estimate; calibration not silently merged with newer source dates",
+      "historicalFamily": "Pakicetidae (original description); Ambulocetidae or unresolved in later analyses"
+    }
+  ],
+  "sources": [
+    {
+      "id": "fordycetus2026",
+      "year": 2026,
+      "title": "A new squalodelphinid species with a domed supraorbital process from the lower Miocene of New Zealand",
+      "doi": "10.1080/02724634.2026.2641081",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/02724634.2026.2641081",
+      "publishedOnline": "2026-04-23",
+      "authors": "Tanaka, Ortega & Fordyce",
+      "evidence": "Publisher abstract verified; full topology and supplements not retrieved."
+    },
+    {
+      "id": "miodelphinus2024",
+      "year": 2024,
+      "title": "A new platanistoid (Odontoceti: Squalodelphinidae) from the Early Miocene of Japan",
+      "doi": "10.1080/14772019.2024.2378783",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/14772019.2024.2378783",
+      "publishedOnline": "2024-08-18",
+      "authors": "Tanaka & Nakagawa",
+      "evidence": "Publisher abstract verified; phylogenetic membership supported; detailed within-family branching not transcribed."
+    },
+    {
+      "id": "godfrey2023",
+      "year": 2023,
+      "title": "Miocene toothed whales (Odontoceti) from Calvert Cliffs, Atlantic Coastal Plain, USA",
+      "doi": "10.5479/si.23847438",
+      "url": "https://smithsonian.figshare.com/articles/book/The_Geology_and_Vertebrate_Paleontology_of_Calvert_Cliffs_Maryland_USA_Volume_2_Turtles_and_Toothed_Whales/23847438",
+      "publishedOnline": "2023-08-09",
+      "authors": "Godfrey & Lambert",
+      "pages": "49–186",
+      "reviewedNamedSpecies": 29,
+      "evidence": "Primary Smithsonian publisher summary and institutional author bibliography verified. Review covers Calvert, Choptank and St. Marys formations, approx22–8Ma collectively; this collective range is not a species range."
+    },
+    {
+      "id": "guo2021",
+      "year": 2021,
+      "title": "A new kentriodontid (Cetacea: Odontoceti) from the early to middle Miocene of the western North Pacific and a revision of kentriodontid phylogeny",
+      "doi": "10.7717/peerj.10945",
+      "url": "https://peerj.com/articles/10945/",
+      "authors": "Guo & Kohno",
+      "taxa": 103,
+      "characters": 393,
+      "evidence": "Full primary article read; morphological analysis recovered broad monophyletic Kentriodontidae as sister to crown Delphinoidea. Alternative restricted definitions are discussed.",
+      "supplementLandingURL": "https://peerj.com/articles/10945/#supplemental-information",
+      "xmlURL": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7912617/fullTextXML",
+      "topologyDownloadStatus": "No complete machine-readable topology downloaded in this research pass."
+    },
+    {
+      "id": "dawn2024",
+      "year": 2024,
+      "title": "Dawn of the Delphinidans: New Remains of Kentriodon from the Lower Miocene of Italy Shed Light on the Early Radiation of the Most Diverse Extant Cetacean Clade",
+      "doi": "10.3390/biology13020114",
+      "url": "https://www.mdpi.com/2079-7737/13/2/114",
+      "evidence": "Primary text recognizes controversial Kentriodontidae sensu lato and follows restricted Kentriodon + Rudicetus concept; this is a source-specific family scope."
+    },
+    {
+      "id": "macrodelphinus2025",
+      "year": 2025,
+      "title": "New data on archaic homodont odontocetes from the Early Miocene of Peru reveal a second species of Chilcacetus Lambert, Muizon & Bianucci, 2015 and a Southern Hemisphere record for a northeastern Pacific species",
+      "doi": "10.5252/geodiversitas2025v47a9",
+      "url": "https://arpi.unipi.it/handle/11568/1339607",
+      "pdfURL": "https://arpi.unipi.it/retrieve/165ae21f-f724-4793-817f-50b1eaf49b68/geodiversitas2025v47a9.pdf",
+      "evidence": "Primary PDF located by parent; Macrodelphinus, Chilcacetus, Eoplatanista and eurhinodelphinid relationships are source-specific; Macrodelphinus is distinct from Macrokentriodon."
+    },
+    {
+      "id": "macrosqualodelphis2018",
+      "year": 2018,
+      "title": "A new large squalodelphinid (Cetacea, Odontoceti) from Peru sheds light on the Early Miocene platanistoid disparity and ecology",
+      "doi": "10.1098/rsos.172302",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5936943/",
+      "evidence": "Primary article abstract and discussion verified; Macrosqualodelphis ukupachai from Chilcatay ca19–18Ma, size estimate3.5m; Huaridelphis size estimate2m."
+    },
+    {
+      "id": "pakicetids1998",
+      "year": 1998,
+      "title": "Systematic review of the Pakicetidae, early and middle Eocene Cetacea (Mammalia) from Pakistan and India",
+      "doi": null,
+      "url": "https://www.ivpp.cas.cn/cbw/gjzdwxb/xbwzxz/201504/P020150420393427001650.pdf",
+      "authors": "Thewissen & Hussain",
+      "originalPublication": "Bulletin of Carnegie Museum of Natural History34",
+      "urlNote": "Linked primary2015 review by Gao & Ni discusses1998 taxonomic basis; original1998 DOI not verified."
+    },
+    {
+      "id": "himalayacetus1998",
+      "year": 1998,
+      "title": "A new Eocene archaeocete (Mammalia, Cetacea) from India and the time of origin of whales",
+      "doi": "10.1073/pnas.95.26.15464",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9860991/",
+      "authors": "Bajpai & Gingerich",
+      "originalAgeEstimateMa": 53.5,
+      "evidence": "Primary abstract read. Partial dentary and two molars; original Pakicetidae attribution and53.5Ma estimate are source-specific; later phylogenetic placement disputed."
+    },
+    {
+      "id": "raoellid2025",
+      "year": 2025,
+      "title": "Morphological study of the anterior dentition in Raoellidae (Mammalia, Artiodactyla), new insight on their dietary habits",
+      "doi": "10.1111/joa.14209",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/joa.14209",
+      "evidence": "Primary text compares Nalacetus, Ichthyolestes and Pakicetus dentition and describes their limited anterior dental record."
+    }
+  ],
+  "scopes": [
+    {
+      "id": "delphinidae-ss",
+      "name": "Delphinidae sensu stricto",
+      "kind": "formal-family",
+      "members": "Crown oceanic dolphins including Orcinus, Globicephala and other recognized delphinids.",
+      "excludedConflation": "Kentriodontidae and Platanistidae keep their own names."
+    },
+    {
+      "id": "broad-dolphins",
+      "name": "Broad dolphin explorer",
+      "kind": "display-scope",
+      "members": "Delphinida plus selected extinct dolphin-like odontocetes, Platanistoidea, Squalodontidae, Squalodelphinidae, Eurhinodelphinidae and related archaic homodont taxa.",
+      "warning": "An exploration scope, not a newly defined monophyletic family."
+    },
+    {
+      "id": "kentriodontid-ss",
+      "name": "Kentriodontidae sensu stricto",
+      "kind": "source-dependent-family",
+      "members": "2024 Dawn study follows Kentriodon + Rudicetus; other analyses retain different restricted memberships.",
+      "sources": [
+        "dawn2024",
+        "guo2021"
+      ]
+    },
+    {
+      "id": "kentriodontid-sl",
+      "name": "Kentriodontidae sensu lato",
+      "kind": "historical-scope",
+      "members": "Historical assemblage of archaic delphinidans;2021 Guo & Kohno recover a broader monophyletic grouping, while other datasets split it.",
+      "sources": [
+        "guo2021",
+        "dawn2024",
+        "godfrey2023"
+      ]
+    },
+    {
+      "id": "squalodontidae",
+      "name": "Squalodontidae",
+      "kind": "formal-family",
+      "members": "Heterodont shark-toothed odontocetes; retain separately from Squalodelphinidae.",
+      "aliases": [
+        "鲨齿鲸科"
+      ]
+    },
+    {
+      "id": "squalodelphinidae",
+      "name": "Squalodelphinidae",
+      "kind": "formal-family",
+      "members": "Miocene platanistoid relatives including Fordycetus, Miodelphinus, Macrosqualodelphis, Huaridelphis and Phocageneus.",
+      "aliases": [
+        "鲨齿豚科"
+      ],
+      "sources": [
+        "fordycetus2026",
+        "miodelphinus2024",
+        "macrosqualodelphis2018"
+      ]
+    },
+    {
+      "id": "river-lineages",
+      "name": "River-dolphin lineages and marine relatives",
+      "kind": "ecological-comparison",
+      "groups": [
+        {
+          "family": "Platanistidae",
+          "living": [
+            "Platanista gangetica",
+            "Platanista minor"
+          ],
+          "fossilExamples": [
+            "Araeodelphis natator",
+            "Zarhachis flagellator",
+            "Pomatodelphis santamaria",
+            "Grimadelphis spectorum"
+          ],
+          "habitat": "Living freshwater dolphins; fossil representatives can be marine."
+        },
+        {
+          "family": "Lipotidae",
+          "living": [
+            "Lipotes vexillifer"
+          ],
+          "habitat": "Yangtze freshwater lineage; living-status uncertainty should be displayed."
+        },
+        {
+          "family": "Iniidae",
+          "living": [
+            "Inia geoffrensis",
+            "Inia boliviensis"
+          ],
+          "proposed": [
+            "Inia araguaiaensis"
+          ],
+          "habitat": "Freshwater; species-level treatment varies by taxonomy source."
+        },
+        {
+          "family": "Pontoporiidae",
+          "living": [
+            "Pontoporia blainvillei"
+          ],
+          "fossilExamples": [
+            "Stenasodelphis russellae"
+          ],
+          "habitat": "Living franciscana is coastal marine/estuarine, despite inclusion in traditional river-dolphin discussions."
+        },
+        {
+          "family": "Delphinidae",
+          "living": [
+            "Sotalia fluviatilis"
+          ],
+          "freshwaterPopulationsOf": [
+            "Orcaella brevirostris"
+          ],
+          "habitat": "Separate delphinid transitions; freshwater populations are not promoted to formal species/subspecies."
+        },
+        {
+          "family": "Phocoenidae",
+          "living": [
+            "Neophocaena asiaeorientalis asiaeorientalis"
+          ],
+          "habitat": "Yangtze finless porpoise; separate family and freshwater lineage."
+        }
+      ],
+      "warning": "These ecological groups do not constitute one river-dolphin clade; marine fossil relatives must retain habitat evidence."
+    }
+  ],
+  "topologyEvidence": [
+    {
+      "sourceID": "guo2021",
+      "mode": "published-alternative",
+      "taxa": 103,
+      "characters": 393,
+      "claim": "Broad monophyletic Kentriodontidae sister to crown Delphinoidea",
+      "downloadStatus": "Full primary text verified; machine-readable topology not downloaded before executor reset",
+      "landingURL": "https://peerj.com/articles/10945/#supplemental-information"
+    },
+    {
+      "sourceID": "dawn2024",
+      "mode": "published-scope",
+      "claim": "Restricted Kentriodontidae follows Kentriodon + Rudicetus; historical broad assemblage discussed as polyphyletic",
+      "fullNewick": null
+    },
+    {
+      "sourceID": "miodelphinus2024",
+      "mode": "family-membership",
+      "claim": "Miodelphinus recovered within Squalodelphinidae",
+      "fullNewick": null
+    },
+    {
+      "sourceID": "fordycetus2026",
+      "mode": "family-membership",
+      "claim": "Fordycetus identified as Squalodelphinidae; no detailed tree manually reconstructed",
+      "fullNewick": null
+    }
+  ],
+  "notes": [
+    "Age ranges are source-specific and stored only when directly verified. Collective formation ranges from reviews are not species durations.",
+    "New catalogue records do not imply a new tip in an older published tree. Infer finer relationships only from an obtained published topology/matrix.",
+    "No complete Pebanista2024 topology was retrieved during this bounded research pass; parent handles that source separately.",
+    "Macrodelphinus kelloggi is the 巨海豚 name mapping; Macrokentriodon morani remains a separate genus."
+  ]
+}
