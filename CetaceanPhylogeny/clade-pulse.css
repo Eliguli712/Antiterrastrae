@@ -126,3 +126,25 @@
     justify-content: flex-end;
   }
 }
+
+@media (min-width: 731px) and (max-width: 1000px) {
+  .explorer { flex-direction: column }
+
+  .lineage-rail {
+    display: flex;
+    flex-basis: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0 .8rem .5rem;
+  }
+
+  .lineage-filters {
+    flex-direction: row;
+    overflow: auto;
+    gap: .35rem;
+    padding-block: .5rem;
+  }
+
+  .lineage-filters button { flex: none }
+  .rail-title, .rail-note, .rail-footer, .lineage-rail .catalogue-launch { display: none }
+}
