@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/cv",
+      "destination": "https://liveorca.com/",
+      "permanent": false
+    },
+    {
+      "source": "/cynthiacetus",
+      "destination": "https://liveorca.com/cynthiacetus",
+      "permanent": false
+    },
+    {
+      "source": "/legacy",
+      "destination": "/cynthiacetus-legacy-opal",
+      "permanent": false
+    }
+  ]
+}
