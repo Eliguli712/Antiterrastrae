@@ -1,10 +1,11 @@
 import {
-  ACESFilmicToneMapping, Box3, Color, DoubleSide, Group, MathUtils, MeshPhysicalMaterial,
+  ACESFilmicToneMapping, Box3, Color, DoubleSide, Float32BufferAttribute, Group, MathUtils, MeshPhysicalMaterial,
   OrbitControls, PerspectiveCamera, ProceduralEquirectTexture, Scene, Vector3, WebGLPathTracer,
   WebGLRenderer, GLTFLoader
 } from './ray-engine.js';
+import {anatomyRegion, boneRamps, fittingColours} from './ray-anatomy-palette.js';
 
-const defaultAsset = {url: new URL('./ray-assembly.glb', import.meta.url).href, orientation: [-90, 0, 90]};
+const defaultAsset = {url: new URL('./ray-assembly.glb', import.meta.url).href, orientation: [-90, 0, 90], anatomyPalette: true};
 const materialNames = new Set(['bone', 'metal', 'clear', 'opal']);
 const rayGLBLoader = new GLTFLoader();
 const degrees = MathUtils.degToRad;
@@ -101,8 +102,53 @@ function tracedSection(tracer) {
   return uniforms;
 }
 
+function colourAnatomy(root) {
+  const parts = new Map();
+  const ranges = new Map();
+  root.traverse(mesh => {
+    if (!mesh.isMesh) return;
+    const region = anatomyRegion(mesh.name);
+    const hasOriginalColours = mesh.geometry.hasAttribute('color');
+    parts.set(mesh, {region, hasOriginalColours});
+    if (!Object.hasOwn(boneRamps, region)) return;
+    mesh.geometry.computeBoundingBox();
+    const box = mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld);
+    if (ranges.has(region)) ranges.get(region).union(box);
+    else ranges.set(region, box);
+  });
+
+  const colours = Object.fromEntries(Object.entries(boneRamps).map(([region, ramp]) =>
+    [region, ramp.map(hex => new Color(hex))]));
+  const midline = ranges.get('spine')?.getCenter(new Vector3()).z ?? 0;
+  const point = new Vector3();
+  const colour = new Color();
+  for (const [mesh, {region}] of parts) {
+    const ramp = colours[region];
+    if (!ramp) continue;
+    const bounds = ranges.get(region);
+    // The oriented V4 mount runs tail-to-head along X, ventral-to-dorsal
+    // along Y, and transversely along Z. Both limbs use the same lateral ramp.
+    const axis = region === 'spine' ? 'x' : 'y';
+    const span = bounds.max[axis] - bounds.min[axis];
+    const lateralLimit = Math.max(Math.abs(bounds.min.z - midline), Math.abs(bounds.max.z - midline));
+    const position = mesh.geometry.getAttribute('position');
+    const values = new Float32Array(position.count * 4);
+    for (let i = 0; i < position.count; i++) {
+      point.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+      const fraction = region === 'limbs' ? Math.abs(point.z - midline) / lateralLimit :
+        (point[axis] - bounds.min[axis]) / span;
+      const scaled = MathUtils.clamp(fraction, 0, 1) * (ramp.length - 1);
+      const stop = Math.min(Math.floor(scaled), ramp.length - 2);
+      colour.copy(ramp[stop]).lerp(ramp[stop + 1], scaled - stop).toArray(values, 4 * i);
+      values[4 * i + 3] = 1;
+    }
+    mesh.geometry.setAttribute('color', new Float32BufferAttribute(values, 4));
+  }
+  return parts;
+}
+
 function setFinish(entry, name) {
-  const {material, original, vertexColors} = entry;
+  const {material, original, vertexColors, region} = entry;
   material.setValues({
     color: original.color ?? new Color(0xd4c7ac),
     map: original.map ?? null,
@@ -121,10 +167,18 @@ function setFinish(entry, name) {
     attenuationDistance: Infinity,
     attenuationColor: new Color(0xffffff)
   });
-  if (name === 'metal' || name === 'clear') {
+  if (name === 'anatomy' || name === 'metal' || name === 'clear') {
     material.setValues({map: null, normalMap: null, roughnessMap: null, metalnessMap: null, vertexColors: false});
   }
-  if (name === 'metal') {
+  if (name === 'anatomy' && region) {
+    const isBone = Object.hasOwn(boneRamps, region);
+    material.setValues({
+      color: new Color(isBone ? '#ffffff' : fittingColours[region]),
+      roughness: isBone ? 0.58 : 0.48,
+      metalness: isBone ? 0 : 0.16,
+      vertexColors: isBone
+    });
+  } else if (name === 'metal') {
     material.setValues({color: new Color(0xc9d5df), metalness: 1, roughness: 0.15});
   } else if (name === 'clear') {
     material.setValues({
@@ -152,7 +206,8 @@ function readAsset(asset) {
 
 export function mountRayViewer(host, options = {}) {
   const asset = readAsset(options.asset);
-  let finish = materialNames.has(options.material) ? options.material : 'bone';
+  const supportsMaterial = name => materialNames.has(name) || (asset.anatomyPalette && name === 'anatomy');
+  let finish = supportsMaterial(options.material) ? options.material : (asset.anatomyPalette ? 'anatomy' : 'bone');
   let sectionFraction = options.section ?? null;
   let sectionSide = options.sectionSide === 'above' ? 'above' : 'below';
   let targetSamples = options.targetSamples ?? 24;
@@ -209,7 +264,7 @@ export function mountRayViewer(host, options = {}) {
   }
 
   function setMaterial(name) {
-    if (!materialNames.has(name) || name === finish) return;
+    if (!supportsMaterial(name) || name === finish) return;
     finish = name;
     for (const entry of finishes.values()) setFinish(entry, name);
     if (compiled) {
@@ -388,6 +443,7 @@ export function mountRayViewer(host, options = {}) {
     bounds = new Box3().setFromObject(container);
     heightMin = bounds.min.y;
     heightMax = bounds.max.y;
+    const anatomicalParts = asset.anatomyPalette && colourAnatomy(container);
     container.traverse(mesh => {
       if (!mesh.isMesh) return;
       ownedGeometries.add(mesh.geometry);
@@ -395,10 +451,12 @@ export function mountRayViewer(host, options = {}) {
       const match = original => {
         sourceMaterials.add(original);
         for (const value of Object.values(original)) if (value?.isTexture) ownedTextures.add(value);
-        const vertexColors = Boolean(mesh.geometry.getAttribute('color'));
-        const key = `${original.uuid}:${vertexColors}`;
+        const part = anatomicalParts && anatomicalParts.get(mesh);
+        const region = part ? part.region : null;
+        const vertexColors = part ? part.hasOriginalColours : mesh.geometry.hasAttribute('color');
+        const key = `${original.uuid}:${vertexColors}:${region}`;
         if (!finishes.has(key)) {
-          const entry = {original, vertexColors, material: new MeshPhysicalMaterial({side: DoubleSide})};
+          const entry = {original, vertexColors, region, material: new MeshPhysicalMaterial({side: DoubleSide})};
           setFinish(entry, finish);
           finishes.set(key, entry);
         }
