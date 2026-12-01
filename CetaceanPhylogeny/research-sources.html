@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Primary papers, reproducible tree data, and evidence for Miocene cetacean diversification. 鲸类系统发育数据、中新世多样化与衰退的原始研究。">
+  <title>研究资料 · Research sources | CetaceanPhylogeny</title>
+  <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/research-sources">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1821;--panel:#132832;--line:#35505a;--text:#edf6f2;--soft:#b5cacc;--accent:#91ded2;--amber:#f2be82}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+    #page{width:min(69rem,calc(100% - 2rem));margin:auto;padding:1.2rem 0 4rem}
+    a{color:var(--accent);text-underline-offset:.18em}
+    a:hover,a:focus-visible{color:white}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    nav{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem;border-bottom:1px solid var(--line);padding-bottom:.9rem}
+    .languages{margin-inline-start:auto;display:flex;gap:.45rem}
+    .languages button{cursor:pointer;border:1px solid var(--line);border-radius:.45rem;padding:.35rem .7rem;color:var(--text);background:var(--panel);font:inherit}
+    .languages button[aria-pressed=true]{color:var(--bg);background:var(--accent)}
+    [hidden]{display:none!important}
+    h1,h2,h3{line-height:1.22}h1{font-size:clamp(2.1rem,7vw,3.9rem);margin:.55em 0 .25em;letter-spacing:-.03em}
+    h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin:0 0 .6rem}h3{font-size:1.12rem;margin:0 0 .4rem}
+    header p{max-width:52rem;color:var(--soft)}section{margin-top:2.2rem;scroll-margin-top:1rem}
+    .contents,.links{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+    .timeline,.card,.scroll,details{background:var(--panel);border:1px solid var(--line);border-radius:.7rem}
+    .timeline{margin:0;padding:1rem}
+    .ticks{display:flex;justify-content:space-between;font-size:.83rem;color:var(--soft);margin-bottom:.25rem}
+    .track{position:relative;height:1.9rem;margin-block:.35rem;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to right,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%)}
+    .band{position:absolute;top:.55rem;height:.75rem;border-radius:.2rem}
+    .radiation{left:4.04%;width:47.5%;background:var(--accent)}
+    .decline{left:58.33%;width:19.45%;background:var(--amber)}
+    .mysticete{left:87.5%;width:.35rem;background:#d1b8f3}
+    figcaption,.note{color:var(--soft);font-size:.92rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.65rem;margin-top:.65rem}
+    .card{padding:.9rem}.card p{margin:.3rem 0 .65rem}.card b{font-variant-numeric:tabular-nums;color:var(--accent)}
+    .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left}
+    th,td{vertical-align:top;padding:.66rem .75rem;border-bottom:1px solid var(--line)}
+    th{color:var(--soft);font-weight:600}td:first-child{min-width:11rem}td:nth-child(2){min-width:14rem}
+    tr:last-child td{border-bottom:none}details{margin-top:.75rem;padding:.65rem .85rem}summary{cursor:pointer;font-weight:650}
+    details li{margin:.5rem 0}.tag{display:inline-block;font-size:.86rem;color:var(--accent);border:1px solid var(--line);border-radius:.35rem;padding:0 .35rem}
+    html[data-ui=zh] [data-language=en],html[data-ui=en] [data-language=zh]{display:none}
+    @media(max-width:38rem){.languages{margin-inline-start:0}th,td{padding:.54rem .6rem}}
+  </style>
+</head>
+<body>
+  <main id="page">
+    <nav aria-label="CetaceanPhylogeny">
+      <a href="./index.html" data-locale-link>CetaceanPhylogeny</a>
+      <a href="./atlas.html" data-locale-link><span data-language="zh" lang="zh-Hans">系统树图谱</span><span data-language="en" lang="en">Phylogeny atlas</span></a>
+      <a href="./sonification.html" data-locale-link><span data-language="zh" lang="zh-Hans">演化声化</span><span data-language="en" lang="en">Evolution sonification</span></a>
+      <div class="languages" id="languages" hidden>
+        <button type="button" data-select-lang="zh" aria-pressed="false" lang="zh-Hans">简体中文</button>
+        <button type="button" data-select-lang="en" aria-pressed="false" lang="en">English</button>
+      </div>
+    </nav>
+    <header>
+      <h1><span data-language="zh" lang="zh-Hans">鲸类系统发育研究资料</span><span data-language="en" lang="en">Cetacean phylogeny sources</span></h1>
+      <p data-language="zh" lang="zh-Hans">从可交互系统树查到原始论文、数据和代码，沿地质时间核对中新世的多样化、谱系更替与多样性下降。</p>
+      <p data-language="en" lang="en">Trace the interactive trees back to the papers, data and code, and compare evidence for Miocene diversification, turnover and decline.</p>
+      <nav class="contents" aria-label="Contents / 目录">
+        <a href="#miocene"><span data-language="zh" lang="zh-Hans">中新世事件</span><span data-language="en" lang="en">Miocene events</span></a>
+        <a href="#datasets"><span data-language="zh" lang="zh-Hans">已加载的树</span><span data-language="en" lang="en">Trees in the atlas</span></a>
+        <a href="#comparison"><span data-language="zh" lang="zh-Hans">比较研究</span><span data-language="en" lang="en">Comparative studies</span></a>
+        <a href="#range-tags"><span data-language="zh" lang="zh-Hans">大洋分布标签</span><span data-language="en" lang="en">Pelagic range tags</span></a>
+      </nav>
+    </header>
+
+    <section id="miocene">
+      <h2><span data-language="zh" lang="zh-Hans">中新世多样化与晚中新世下降</span><span data-language="en" lang="en">Miocene diversification and Late Miocene decline</span></h2>
+      <figure class="timeline">
+        <div class="ticks" aria-hidden="true"><span>24 Ma</span><span>18</span><span>12</span><span>6</span><span>0</span></div>
+        <div class="track" aria-hidden="true"><span class="band radiation"></span></div>
+        <div class="track" aria-hidden="true"><span class="band decline"></span></div>
+        <div class="track" aria-hidden="true"><span class="band mysticete"></span></div>
+        <figcaption>
+          <span data-language="zh" lang="zh-Hans">横轴为距今百万年。青色标示早至中中新世（23.03–11.63 Ma），琥珀色标示约 10 Ma 起的下降在中新世内的部分，紫色标示约 3 Ma 的须鲸下降。色带标示时间，长度不表示多样性的变化幅度。</span>
+          <span data-language="en" lang="en">The axis is in millions of years ago. Teal marks the Early to Middle Miocene (23.03–11.63 Ma), amber marks the Miocene portion of the decline reported from about 10 Ma, and violet marks a baleen-whale decline around 3 Ma. Bars encode time only.</span>
+          <a href="https://stratigraphy.org/chart">ICS</a>
+        </figcaption>
+      </figure>
+      <div class="grid">
+        <article class="card">
+          <h3><span data-language="zh" lang="zh-Hans">化石属数的扩张</span><span data-language="en" lang="en">Expansion in fossil genus counts</span></h3>
+          <p data-language="zh" lang="zh-Hans">Uhen 与 Pyenson 的汇总中，中中新世记录到 <b>75 余属</b>。保存、采集和分类修订都会影响记录属数。</p>
+          <p data-language="en" lang="en">Uhen and Pyenson counted <b>over 75 genera</b> by the Middle Miocene. Preservation, collection and taxonomic revision affect recorded counts.</p>
+          <a href="https://www.palaeo-electronica.org/2007_2/00123/index.html">Uhen &amp; Pyenson (2007)</a>
+        </article>
+        <article class="card">
+          <h3><span data-language="zh" lang="zh-Hans">约 10 Ma 起的多样性下降</span><span data-language="en" lang="en">Decline from about 10 Ma</span></h3>
+          <p data-language="zh" lang="zh-Hans">化石曲线与分支异质模型支持整体下降。模型中四个物种较多的现生科仍各自扩张，下降集中于其他谱系。秘鲁 Sacaco 的 7–6 Ma 变化为区域记录。</p>
+          <p data-language="en" lang="en">The fossil curve and a clade-heterogeneous model support an overall decline. The four species-rich living families continued expanding in the model, and loss was concentrated in other lineages. Sacaco's 7–6 Ma change is a regional record.</p>
+          <div class="links"><a href="https://doi.org/10.1073/pnas.1102543108">Morlon et al. (2011)</a><a href="https://doi.org/10.1007/s00531-021-02003-1">Sacaco</a></div>
+        </article>
+        <article class="card">
+          <h3><span data-language="zh" lang="zh-Hans">谱系更替与须鲸比较</span><span data-language="en" lang="en">Turnover and the baleen-whale comparison</span></h3>
+          <p data-language="zh" lang="zh-Hans">Buono 等发现，分类组成改变期间整体生态差异度大体稳定。Marx 与 Fordyce 的 90 单元须鲸树另显示约 3 Ma 的物种多样性骤降。</p>
+          <p data-language="en" lang="en">Buono et al. found broadly stable ecological disparity through taxonomic turnover. The 90-taxon baleen-whale tree of Marx and Fordyce records a separate richness drop around 3 Ma.</p>
+          <div class="links"><a href="https://doi.org/10.1038/s41467-026-73108-x">Buono et al. (2026)</a><a href="https://zenodo.org/records/18261291">Zenodo</a><a href="https://doi.org/10.1098/rsos.140434">Marx &amp; Fordyce (2015)</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="datasets">
+      <h2><span data-language="zh" lang="zh-Hans">图谱树、下载与源代码</span><span data-language="en" lang="en">Atlas trees, downloads and source code</span></h2>
+      <p class="note">
+        <span data-language="zh" lang="zh-Hans">物种、操作分类单元（OTU）、树端点与性状数各有定义。时标树的枝长可用于计算系统发育路径距离，未定年树以路径边数表示拓扑距离。</span>
+        <span data-language="en" lang="en">Species, operational taxonomic units (OTUs), tips and character counts have distinct meanings. Branch lengths on dated trees give phylogenetic path distances. On undated trees, topology distances count edges along the path.</span>
+      </p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Atlas trees / 图谱树">
+        <table>
+          <thead><tr><th scope="col"><span data-language="zh" lang="zh-Hans">分析来源</span><span data-language="en" lang="en">Analysis</span></th><th scope="col"><span data-language="zh" lang="zh-Hans">图谱取样</span><span data-language="en" lang="en">Atlas coverage</span></th><th scope="col"><span data-language="zh" lang="zh-Hans">图与数据</span><span data-language="en" lang="en">Figures and data</span></th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://doi.org/10.1093/sysbio/syab002">Lloyd &amp; Slater (2021)</a></td><td><span data-language="zh" lang="zh-Hans">论文覆盖逾 500 个现生与化石物种。图谱最广时标树含 719 个端点。严格共识源树含 767 个端点，展示时去除一个人工定根端点后为 766。</span><span data-language="en" lang="en">The paper covers over 500 living and fossil species. The atlas's broadest dated tree has 719 tips. The source strict consensus has 767 tips, and the viewer displays 766 after excluding the artificial rooting tip.</span></td><td><div class="links"><a href="./downloads/Cetacea_Dangerous_median_paged.pdf">PDF</a><a href="./downloads/Cetacea_Dangerous_median.nwk">Newick</a><a href="./downloads/LloydSlater_Cetacean_Supplement.pdf"><span data-language="zh" lang="zh-Hans">补充材料</span><span data-language="en" lang="en">Supplement</span></a><a href="https://doi.org/10.5061/dryad.vq83bk3qf">Dryad</a><a href="https://github.com/graemetlloyd/ProjectBlackFish">ProjectBlackFish</a></div></td></tr>
+            <tr><td><a href="https://doi.org/10.1080/02724634.2026.2701156">Marx et al. (2026)</a></td><td><span data-language="zh" lang="zh-Hans">龙王鲸科相关矩阵，各 33 端点，全形态 101 性状，颅骨 78 性状。</span><span data-language="en" lang="en">Basilosaurid analyses with 33 tips each. The full matrix has 101 characters and the cranial matrix has 78.</span></td><td><div class="links"><a href="./downloads/Basilosauridae_2026_full_matrix_consensus.pdf"><span data-language="zh" lang="zh-Hans">全形态 PDF</span><span data-language="en" lang="en">Full matrix PDF</span></a><a href="./downloads/Basilosauridae_2026_cranial_consensus.pdf"><span data-language="zh" lang="zh-Hans">颅骨 PDF</span><span data-language="en" lang="en">Cranial PDF</span></a><a href="https://doi.org/10.6084/m9.figshare.34297351.v1">Figshare</a></div></td></tr>
+            <tr><td><a href="https://doi.org/10.1080/02724634.2026.2702084">Kimura &amp; Hasegawa (2026)</a></td><td><span data-language="zh" lang="zh-Hans">抹香鲸总科共识树，39 端点，59 性状，汇总 154,092 棵最简约树。</span><span data-language="en" lang="en">Physeteroid consensus with 39 tips and 59 characters, summarizing 154,092 most-parsimonious trees.</span></td><td><div class="links"><a href="./downloads/Physeteroidea_2026_Miophyseter_consensus.pdf">PDF</a><a href="./downloads/Physeteroidea_2026_Miophyseter_consensus.nwk">Newick</a><a href="https://tandf.figshare.com/articles/dataset/33367075">Figshare</a></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="links"><a href="./data/manifest.json"><span data-language="zh" lang="zh-Hans">端点、版本与校验值清单</span><span data-language="en" lang="en">Manifest with tip counts and checksums</span></a>
+        <a href="https://github.com/Eliguli712/Antiterrastrae/tree/main/CetaceanPhylogeny"><span data-language="zh" lang="zh-Hans">图谱代码 · GitHub</span><span data-language="en" lang="en">Atlas code · GitHub</span></a>
+        <a href="https://github.com/graemetlloyd/metatree">metatree · GitHub</a></p>
+    </section>
+
+    <section id="comparison">
+      <h2><span data-language="zh" lang="zh-Hans">哺乳动物骨架与化石比较矩阵</span><span data-language="en" lang="en">Mammal backbone and comparative fossil matrices</span></h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Comparative studies / 比较研究">
+        <table>
+          <thead><tr><th scope="col"><span data-language="zh" lang="zh-Hans">文献</span><span data-language="en" lang="en">Study</span></th><th scope="col"><span data-language="zh" lang="zh-Hans">取样及用途</span><span data-language="en" lang="en">Sampling and use</span></th><th scope="col"><span data-language="zh" lang="zh-Hans">可复现资料</span><span data-language="en" lang="en">Reproducible resources</span></th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://doi.org/10.1371/journal.pbio.3000494">Upham et al. (2019)</a></td><td><span data-language="zh" lang="zh-Hans">现生哺乳动物骨架，5,911 种。4,098 种有 DNA 数据，1,813 种以分类约束补入。</span><span data-language="en" lang="en">Extant mammal backbone with 5,911 species, comprising 4,098 with DNA data and 1,813 placed by taxonomic constraints.</span></td><td><div class="links"><a href="https://vertlife.org/data/mammals/">VertLife</a><a href="https://doi.org/10.5061/dryad.tb03d03">Dryad</a><a href="https://github.com/n8upham/MamPhy_v1">MamPhy · GitHub</a></div></td></tr>
+            <tr><td><a href="https://doi.org/10.1126/science.abl8189">Foley et al. (2023)</a> · <a href="https://doi.org/10.1093/sysbio/syag055">Alexander et al. (2026)</a></td><td><span data-language="zh" lang="zh-Hans">分别基于 241 个哺乳动物基因组和 63 种胎盘类的 Y 染色体序列。多数分析支持奇蹄类与猛兽类构成 Zooamata，部分分析因参考序列或分区不同而有替代位置。</span><span data-language="en" lang="en">The studies use 241 mammalian genomes and a 63-species placental Y-chromosome alignment, respectively. Most analyses support Zooamata (perissodactyls and Ferae), with alternatives in some partitions or reference alignments.</span></td><td><a href="https://zenodo.org/records/5823345">Zoonomia · Zenodo</a></td></tr>
+            <tr><td><a href="https://doi.org/10.1098/rsos.160518">Tomiya &amp; Tseng (2016)</a></td><td><span data-language="zh" lang="zh-Hans">早期熊犬科及其他食肉型类，28 OTU、108 形态性状。</span><span data-language="en" lang="en">Early beardogs and other carnivoraforms, 28 OTUs and 108 morphological characters.</span></td><td><a href="https://escholarship.org/uc/item/3rx846m0"><span data-language="zh" lang="zh-Hans">开放论文</span><span data-language="en" lang="en">Open paper</span></a></td></tr>
+            <tr><td><a href="https://doi.org/10.1007/s10914-026-09814-6">Morales et al. (2026)</a></td><td><span data-language="zh" lang="zh-Hans">15 种熊犬科、43 项牙齿性状，重点为 <i>Cynelos</i> 与 <i>Paludocyon</i>。</span><span data-language="en" lang="en">15 amphicyonid species with 43 dental characters, emphasizing <i>Cynelos</i> and <i>Paludocyon</i>.</span></td><td><a href="https://link.springer.com/article/10.1007/s10914-026-09814-6"><span data-language="zh" lang="zh-Hans">论文与补充文件</span><span data-language="en" lang="en">Paper and supplements</span></a></td></tr>
+            <tr><td><a href="https://doi.org/10.1186/s13358-025-00350-z">Le Verger et al. (2025)</a></td><td><span data-language="zh" lang="zh-Hans"><i>Cynodictis</i> 颅骨解剖，比较生态样本含 27 种欧洲古近纪熊犬科。</span><span data-language="en" lang="en"><i>Cynodictis</i> cranial anatomy with an ecological and body-mass comparison of 27 European Palaeogene amphicyonid species.</span></td><td><a href="https://link.springer.com/article/10.1186/s13358-025-00350-z"><span data-language="zh" lang="zh-Hans">论文与补充表</span><span data-language="en" lang="en">Paper and supplementary tables</span></a></td></tr>
+            <tr><td><a href="https://doi.org/10.1111/pala.12293">Solé et al. (2017)</a></td><td><span data-language="zh" lang="zh-Hans">中兽类，36 个分析单元、98 项性状。</span><span data-language="en" lang="en">Mesonychia analysis with 36 taxa and 98 characters.</span></td><td><a href="https://doi.org/10.5061/dryad.v4q0r">Dryad · NEXUS, TNT, WinClada</a></td></tr>
+            <tr><td><a href="https://doi.org/10.1371/journal.pone.0007062">Spaulding et al. (2009)</a></td><td><span data-language="zh" lang="zh-Hans">33 个现生与 48 个灭绝单元，661 项表型性状、46,587 项分子字符。用于比较鲸类、中兽类与外群拓扑。</span><span data-language="en" lang="en">33 extant and 48 extinct taxa, 661 phenotypic and 46,587 molecular characters. Compares placements of cetaceans, mesonychians and outgroups.</span></td><td><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0007062"><span data-language="zh" lang="zh-Hans">原文与补充资料</span><span data-language="en" lang="en">Paper and supporting information</span></a></td></tr>
+            <tr><td><a href="https://doi.org/10.1111/brv.12242">Halliday et al. (2017)</a></td><td><span data-language="zh" lang="zh-Hans">古近纪胎盘类框架，177 个分类单元中 130 个来自古近纪，共 680 项形态性状。</span><span data-language="en" lang="en">Palaeogene placental framework with 177 taxa, 130 of them Palaeogene, and 680 morphological characters.</span></td><td><a href="https://onlinelibrary.wiley.com/doi/10.1111/brv.12242"><span data-language="zh" lang="zh-Hans">论文与补充资料</span><span data-language="en" lang="en">Paper and supplement</span></a></td></tr>
+            <tr><td><a href="https://doi.org/10.64898/2026.09.10.749957">Lim et al. (2026)</a></td><td><span data-language="zh" lang="zh-Hans">预印本。鲸类分析使用筛选后的 535 种化石，并对未解析化石的附着位置积分，从而估计分歧时间和多样化率。</span><span data-language="en" lang="en">Preprint. Its cetacean analysis uses 535 fossil species after filtering and integrates over unresolved fossil placements to estimate ages and diversification rates.</span></td><td><a href="https://doi.org/10.5061/dryad.w6m905r4v">Dryad · data and code</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary><span data-language="zh" lang="zh-Hans">古鲸与抹香鲸专题文献</span><span data-language="en" lang="en">Archaeocete and sperm-whale studies</span></summary>
+        <ul>
+          <li><a href="https://doi.org/10.1038/s41559-026-03055-9">Waqas et al. (2026)</a> · <i>Kalakocetus aurorae</i></li>
+          <li><a href="https://doi.org/10.1038/s42003-023-04986-w">Antar et al. (2023)</a> · <i>Tutcetus rayanensis</i></li>
+          <li><a href="https://doi.org/10.5252/g2017n1a1">Martínez-Cáceres et al. (2017)</a> · <i>Cynthiacetus peruvianus</i> · <a href="https://vrontiki-cynth.vercel.app/"><span data-language="zh" lang="zh-Hans">交互颅骨</span><span data-language="en" lang="en">Interactive cranium</span></a></li>
+          <li><a href="https://doi.org/10.5252/geodiversitas2026v48a14">Hakkens et al. (2026)</a> · <i>Zygorhiza</i>, <i>Dorudon</i></li>
+          <li><a href="https://doi.org/10.1111/zoj.12456">Lambert et al. (2017)</a> · <i>Acrophyseter</i>, <i>Livyatan</i></li>
+          <li><a href="https://doi.org/10.1038/s42003-026-11074-2">Benites-Palomino et al. (2026)</a> · <i>Scaphokogia</i></li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="range-tags">
+      <h2><span data-language="zh" lang="zh-Hans">大洋栖息地与地理范围</span><span data-language="en" lang="en">Open-ocean habitat and geographic range</span></h2>
+      <p data-language="zh" lang="zh-Hans"><strong>Pelagic</strong> 需要有大洋或远海栖息地的资料。<strong>Pelagic-Worldwide</strong> 还需要跨主要洋盆的广布记录，允许分布受水温或纬度限制。资料缺失的物种保留未标记状态。</p>
+      <p data-language="en" lang="en"><strong>Pelagic</strong> denotes documented oceanic or offshore habitat. <strong>Pelagic-Worldwide</strong> also requires a broad range across major ocean basins, which can be limited by latitude or water temperature. Taxa with insufficient evidence remain unlabelled.</p>
+      <div class="grid">
+        <article class="card"><h3><i>Physeter macrocephalus</i></h3><p><span class="tag">Pelagic-Worldwide</span></p><a href="https://www.fisheries.noaa.gov/species/sperm-whale">NOAA Fisheries</a></article>
+        <article class="card"><h3><i>Stenella coeruleoalba</i></h3><p><span class="tag">Pelagic-Worldwide</span></p><a href="https://www.fisheries.noaa.gov/species/striped-dolphin">NOAA Fisheries</a></article>
+        <article class="card"><h3><i>Steno bredanensis</i></h3><p><span class="tag">Pelagic-Worldwide</span></p><a href="https://www.fisheries.noaa.gov/species/rough-toothed-dolphin">NOAA Fisheries</a></article>
+        <article class="card"><h3><i>Berardius bairdii</i></h3><p><span class="tag">Pelagic</span></p><a href="https://www.fisheries.noaa.gov/species/bairds-beaked-whale">NOAA Fisheries</a></article>
+        <article class="card"><h3><i>Hyperoodon ampullatus</i></h3><p><span class="tag">Pelagic</span></p><a href="https://www.fisheries.noaa.gov/species/northern-bottlenose-whale">NOAA Fisheries</a></article>
+      </div>
+    </section>
+  </main>
+  <script>
+    const controls = document.getElementById("languages");
+    const buttons = controls.querySelectorAll("[data-select-lang]");
+    function setLanguage(language) {
+      document.documentElement.dataset.ui = language;
+      document.documentElement.lang = language === "zh" ? "zh-Hans" : "en";
+      document.title = language === "zh" ? "鲸类系统发育研究资料 | CetaceanPhylogeny" : "Research sources | CetaceanPhylogeny";
+      for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.selectLang === language));
+      const links = document.querySelectorAll("[data-locale-link]");
+      for (const link of links) {
+        const destination = new URL(link.href);
+        destination.searchParams.set("lang", language);
+        link.href = destination.href;
+      }
+    }
+    const requested = new URLSearchParams(location.search).get("lang");
+    setLanguage(requested === "en" ? "en" : "zh");
+    for (const button of buttons) button.addEventListener("click", () => setLanguage(button.dataset.selectLang));
+    controls.hidden = false;
+  </script>
+</body>
+</html>

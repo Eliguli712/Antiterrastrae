@@ -1,0 +1,5 @@
+variable,oldest_bound_ma,youngest_bound_ma,occurrence_span_ma,database_occurrence_count
+oldest_bound_ma,1,0.977182130724,0.400123511205,0.103084647529
+youngest_bound_ma,0.977182130724,1,0.196334326115,0.0925776750054
+occurrence_span_ma,0.400123511205,0.196334326115,1,0.0764323201557
+database_occurrence_count,0.103084647529,0.0925776750054,0.0764323201557,1

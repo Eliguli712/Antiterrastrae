@@ -1,0 +1,13 @@
+{
+  "atlas_source_commit": "e5ee463f370b99508decfc2260c5c896dafc2f14",
+  "sample_size_complete_fossil_species": 520,
+  "variables": [
+    "oldest_bound_ma",
+    "youngest_bound_ma",
+    "occurrence_span_ma",
+    "database_occurrence_count"
+  ],
+  "model": "JC69",
+  "default_expected_substitutions_per_site": 0.1,
+  "data_files": 28
+}
