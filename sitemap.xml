@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://liveorca.com/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://liveorca.com/orca/gallery</loc>
@@ -11,6 +12,7 @@
   </url>
   <url>
     <loc>https://liveorca.com/cynthiacetus-body</loc>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://liveorca.com/cynthiacetus-body" />
     <xhtml:link rel="alternate" hreflang="de" href="https://liveorca.com/cynthiacetus-body-de" />
     <xhtml:link rel="alternate" hreflang="el" href="https://liveorca.com/cynthiacetus-body-el" />
@@ -112,6 +114,7 @@
   </url>
   <url>
     <loc>https://liveorca.com/cynthiacetus-body-de</loc>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://liveorca.com/cynthiacetus-body" />
     <xhtml:link rel="alternate" hreflang="de" href="https://liveorca.com/cynthiacetus-body-de" />
     <xhtml:link rel="alternate" hreflang="el" href="https://liveorca.com/cynthiacetus-body-el" />
@@ -120,6 +123,7 @@
   </url>
   <url>
     <loc>https://liveorca.com/cynthiacetus-body-el</loc>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://liveorca.com/cynthiacetus-body" />
     <xhtml:link rel="alternate" hreflang="de" href="https://liveorca.com/cynthiacetus-body-de" />
     <xhtml:link rel="alternate" hreflang="el" href="https://liveorca.com/cynthiacetus-body-el" />
@@ -128,6 +132,7 @@
   </url>
   <url>
     <loc>https://liveorca.com/cynthiacetus-body-zh</loc>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://liveorca.com/cynthiacetus-body" />
     <xhtml:link rel="alternate" hreflang="de" href="https://liveorca.com/cynthiacetus-body-de" />
     <xhtml:link rel="alternate" hreflang="el" href="https://liveorca.com/cynthiacetus-body-el" />
@@ -143,4 +148,5 @@
   <url><loc>https://liveorca.com/CetaceanPhylogeny/data-downloads</loc></url>
   <url><loc>https://liveorca.com/CetaceanPhylogeny/research-explorer</loc></url>
   <url><loc>https://liveorca.com/CetaceanPhylogeny/research-sources</loc></url>
+  <url><loc>https://liveorca.com/cynthiacetus-legacy-opal</loc></url>
 </urlset>

@@ -1,3 +1,5 @@
+import {boneRamps, fittingColours} from './ray-anatomy-palette.js';
+
 const labels = {
   en: {
     section: 'Horizontal section', full: 'Whole model', above: 'Show above plane', below: 'Show below plane',
@@ -45,15 +47,47 @@ const labels = {
   },
 };
 
+const anatomyLabels = {
+  en: {
+    mode: 'Anatomy gradient', legend: 'Anatomical colours',
+    head: 'Skull, jaw and hyoids', spine: 'Spine and tail',
+    thorax: 'Ribs and chest', limbs: 'Limbs and girdles', fittings: 'Mount hardware',
+  },
+  de: {
+    mode: 'Anatomischer Farbverlauf', legend: 'Anatomische Farben',
+    head: 'Schädel, Kiefer und Zungenbein', spine: 'Wirbelsäule und Schwanz',
+    thorax: 'Rippen und Brustkorb', limbs: 'Gliedmaßen und Gürtel', fittings: 'Montageteile',
+  },
+  el: {
+    mode: 'Ανατομική διαβάθμιση', legend: 'Ανατομικά χρώματα',
+    head: 'Κρανίο, γνάθος και υοειδή', spine: 'Σπονδυλική στήλη και ουρά',
+    thorax: 'Πλευρές και θώρακας', limbs: 'Άκρα και ζώνες', fittings: 'Εξαρτήματα στήριξης',
+  },
+  zh: {
+    mode: '解剖渐变色', legend: '解剖结构配色',
+    head: '颅骨、下颌及舌骨', spine: '脊柱和尾部',
+    thorax: '肋骨和胸廓', limbs: '四肢及肢带', fittings: '装配零件',
+  },
+};
+
 export function mountRayPanel(host, options = {}) {
   const lang = (options.lang ?? document.documentElement.lang).split('-')[0];
   const t = labels[lang] ?? labels.en;
+  const anatomy = anatomyLabels[lang] ?? anatomyLabels.en;
+  // The full-body pages use the default V4 asset. Cranial exhibits supply a different asset.
+  const hasAnatomy = !options.asset;
+  const swatches = {...boneRamps, fittings: Object.values(fittingColours)};
+  const legend = hasAnatomy ? `
+    <ul class="ray-anatomy-legend" aria-label="${anatomy.legend}">
+      ${Object.entries(swatches).map(([region, ramp]) =>
+        `<li><span class="ray-anatomy-swatch" style="background:linear-gradient(90deg,${ramp.join(',')})" aria-hidden="true"></span>${anatomy[region]}</li>`).join('')}
+    </ul>` : '';
   const number = new Intl.NumberFormat(lang || 'en', { maximumFractionDigits: 1 });
   const labelId = `ray-${crypto.randomUUID()}`;
   host.classList.add('ray-panel');
   host.innerHTML = `
     <div class="ray-settings">
-      <label>${t.material}<select data-ray-material>${['bone','metal','clear','opal'].map(n => `<option value="${n}">${t[n]}</option>`).join('')}</select></label>
+      <label>${t.material}<select data-ray-material>${hasAnatomy ? `<option value="anatomy">${anatomy.mode}</option>` : ''}${['bone','metal','clear','opal'].map(n => `<option value="${n}">${t[n]}</option>`).join('')}</select></label>
       <label>${t.section}<select data-ray-clip><option value="full">${t.full}</option><option value="above">${t.above}</option><option value="below">${t.below}</option></select></label>
       <label class="ray-height">${t.height}<span><input data-ray-height type="range" min="0" max="100" step="0.25" value="50" disabled><output data-ray-height-value>50%</output></span></label>
       <button type="button" data-ray-reset>${t.reset}</button>
@@ -68,6 +102,7 @@ export function mountRayPanel(host, options = {}) {
       <label class="ray-quality">${t.passes}<select data-ray-passes><option>12</option><option>24</option><option>48</option><option>96</option></select></label>
       <button type="button" data-ray-retry hidden>${t.retry}</button>
     </div>
+    ${legend}
     <p class="ray-help">${t.orbit}</p>
     <p class="ray-note">${t.optics}</p>`;
   const stage = host.querySelector('.ray-canvas');
@@ -88,7 +123,12 @@ export function mountRayPanel(host, options = {}) {
     img.decoding = 'async';
     placeholder.append(img);
   }
-  material.value = options.defaultMaterial ?? 'bone';
+  material.value = options.defaultMaterial ?? (hasAnatomy ? 'anatomy' : 'bone');
+  const anatomyLegend = host.querySelector('.ray-anatomy-legend');
+  function updateLegend() {
+    if (anatomyLegend) anatomyLegend.hidden = material.value !== 'anatomy';
+  }
+  updateLegend();
   let disposed = false;
   let hasFrame = false;
   let viewer;
@@ -157,7 +197,10 @@ export function mountRayPanel(host, options = {}) {
     }
   }
 
-  material.addEventListener('change', () => viewer?.setMaterial(material.value));
+  material.addEventListener('change', () => {
+    updateLegend();
+    viewer?.setMaterial(material.value);
+  });
   passes.addEventListener('change', () => viewer?.setTargetSamples(Number(passes.value)));
   mode.addEventListener('change', changeSection);
   height.addEventListener('input', changeSection);
@@ -187,7 +230,7 @@ for (const host of document.querySelectorAll('[data-ray-auto]')) {
   mountRayPanel(host, {
     asset: host.dataset.rayAsset || undefined,
     poster: host.dataset.rayPoster || undefined,
-    defaultMaterial: host.dataset.rayMaterial || 'bone',
+    defaultMaterial: host.dataset.rayMaterial || undefined,
     defer: true,
   });
 }
