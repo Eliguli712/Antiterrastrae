@@ -13,10 +13,11 @@
 <link rel="alternate" hreflang="zh" href="https://liveorca.com/cynthiacetus-body-zh">
 <link rel="alternate" hreflang="x-default" href="https://liveorca.com/cynthiacetus-body">
 <link rel="stylesheet" href="./assets/cynthiacetus/body-v4.css">
+<link rel="stylesheet" href="./assets/cynthiacetus/ray-panel.css">
 </head>
 <body>
 <header class="top"><div class="wrap top-inner"><nav class="versions">
-<a href="./cv.html">研究简历</a><a href="./cynthiacetus.html">颅骨解剖</a><a href="./cynthiacetus-legacy-opal.html">旧版欧珀骨架</a>
+<a href="./cv.html">研究简历</a><a href="./cynthiacetus.html">颅骨解剖</a><a href="./cynthiacetus-legacy-opal.html?ray=1">旧版欧珀骨架</a>
 </nav><nav class="languages" aria-label="展览语言"><a href="./cynthiacetus-body.html" lang="en" hreflang="en">English</a><a href="./cynthiacetus-body-de.html" lang="de" hreflang="de">Deutsch</a><a href="./cynthiacetus-body-el.html" lang="el" hreflang="el">Ελληνικά</a><a href="./cynthiacetus-body-zh.html" lang="zh" hreflang="zh" aria-current="page">中文</a></nav></div></header>
 <main class="wrap">
 <section class="intro">
@@ -25,7 +26,10 @@
 <p class="description">查看秘鲁辛西娅鲸（Cynthiacetus peruvianus）原始 V4 全身装配。该 1:10 可打印模型保留所提供 CAD 压缩包中的颅骨、躯干与四肢结构。</p>
 </section>
 <section class="viewer" id="v4-view" aria-labelledby="view-heading" data-manifest="https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/cynthiacetus-v4-data/assets/cynthiacetus-v4/assembly.parts.json">
-<h2 id="view-heading">三维视图</h2>
+<h2 id="view-heading">光线追踪材质</h2>
+<div data-ray-auto data-ray-poster="./assets/cynthiacetus/v4-assembly-poster.webp"></div>
+<p class="interaction"><a href="./assets/cynthiacetus/ray-assembly.json">渲染网格来源</a></p>
+<details class="ray-archive"><summary>原始三维装配与动作</summary>
 <div class="model-body" id="model-body">
 <model-viewer id="body-model" alt="秘鲁辛西娅鲸 V4 全身骨架交互模型" camera-controls touch-action="pan-y" interaction-prompt="none" exposure="1.08" shadow-intensity="0" tabindex="0" camera-orbit="0deg 80deg 120%" orientation="-90deg -90deg 0deg" loading="eager"></model-viewer>
 <div class="model-start" id="model-start"><img class="v4-poster" src="./assets/cynthiacetus/v4-assembly-poster.webp" width="2100" height="887" alt="">
@@ -38,6 +42,7 @@
 <div class="controls" id="model-controls" hidden><label for="model-animation">动作</label><select id="model-animation"><option value="">暂停动画</option><option value="jaw open-close (gape 0-75 deg)">下颌开合</option><option value="spine wave (24 joints, +-7 deg)">脊柱波动</option></select><button type="button" id="model-play" disabled>播放</button><button type="button" id="model-reset">重置视图</button><button type="button" id="model-fullscreen">全屏</button></div>
 </div>
 <p class="interaction">拖动旋转 · 滚轮或双指缩放 · 按 Shift 拖动平移</p>
+</details>
 </section>
 <section class="files" aria-labelledby="files-heading">
 <h2 id="files-heading">V4 模型与文档</h2>
@@ -47,5 +52,6 @@
 </main>
 <script id="body-v4-text" type="application/json">{"fetch": "正在下载并校验 V4 装配…", "opening": "正在打开已校验的 GLB…", "ready": "原始 V4 装配已就绪。", "fail": "无法载入 V4 模型。请重试或使用下方下载链接。", "retry": "重试", "play": "播放", "pause": "暂停"}</script>
 <script type="module" src="./assets/cynthiacetus/body-v4.js"></script>
+<script type="module" src="./assets/cynthiacetus/ray-panel.js"></script>
 </body>
 </html>
