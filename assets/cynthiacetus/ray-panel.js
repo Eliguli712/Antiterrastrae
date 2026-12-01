@@ -1,0 +1,193 @@
+const labels = {
+  en: {
+    section: 'Horizontal section', full: 'Whole model', above: 'Show above plane', below: 'Show below plane',
+    height: 'Plane height', material: 'Surface', bone: 'Bone / source colours', metal: 'Polished sheet metal',
+    clear: 'Optical acrylic', opal: 'Iridescent gemstone', render: 'Ray-traced view', reset: 'Reset camera',
+    loading: 'Loading geometry…', compiling: 'Preparing ray intersections…', tracing: 'Tracing light paths',
+    ready: 'Image passes complete', idle: 'Preparing studio…', retry: 'Retry ray tracing',
+    failed: 'This device could not start the ray-traced view. Use the source viewer below or retry.',
+    orbit: 'Drag to orbit · scroll or pinch to zoom · arrow keys to orbit',
+    passes: 'Image passes', samples: 'samples per pixel', triangles: 'triangles in the ray-traced view',
+    optics: 'The horizontal plane selects the anatomy shown. The finishes are visual experiments under studio lighting.',
+  },
+  de: {
+    section: 'Waagerechter Schnitt', full: 'Gesamtes Modell', above: 'Oberhalb der Ebene', below: 'Unterhalb der Ebene',
+    height: 'Ebenenhöhe', material: 'Oberfläche', bone: 'Knochen / Originalfarben', metal: 'Poliertes Metallblech',
+    clear: 'Glasklares Acryl', opal: 'Schillernder Edelstein', render: 'Strahlenverfolgung', reset: 'Kamera zurücksetzen',
+    loading: 'Geometrie wird geladen…', compiling: 'Strahlenschnittpunkte werden vorbereitet…', tracing: 'Lichtwege werden berechnet',
+    ready: 'Bildberechnung abgeschlossen', idle: 'Studio wird vorbereitet…', retry: 'Strahlenverfolgung erneut starten',
+    failed: 'Die Strahlenverfolgung konnte auf diesem Gerät nicht starten. Die Quellansicht bleibt verfügbar.',
+    orbit: 'Ziehen zum Drehen · Scrollen oder Aufziehen zum Zoomen · Pfeiltasten zum Drehen',
+    passes: 'Bilddurchgänge', samples: 'Lichtpfade pro Pixel', triangles: 'Dreiecke in der Strahlenverfolgung',
+    optics: 'Die waagerechte Ebene legt die sichtbare Anatomie fest. Die Oberflächen zeigen Materialvarianten unter Studiolicht.',
+  },
+  el: {
+    section: 'Οριζόντια τομή', full: 'Ολόκληρο το μοντέλο', above: 'Πάνω από το επίπεδο', below: 'Κάτω από το επίπεδο',
+    height: 'Ύψος επιπέδου', material: 'Επιφάνεια', bone: 'Οστό / αρχικά χρώματα', metal: 'Γυαλισμένη λαμαρίνα',
+    clear: 'Διαφανές ακρυλικό', opal: 'Ιριδίζων πολύτιμος λίθος', render: 'Ανίχνευση ακτίνων', reset: 'Επαναφορά κάμερας',
+    loading: 'Φόρτωση γεωμετρίας…', compiling: 'Προετοιμασία τομών ακτίνων…', tracing: 'Υπολογισμός διαδρομών φωτός',
+    ready: 'Οι υπολογισμοί ολοκληρώθηκαν', idle: 'Προετοιμασία στούντιο…', retry: 'Δοκιμάστε ξανά',
+    failed: 'Η ανίχνευση ακτίνων δεν ξεκίνησε σε αυτή τη συσκευή. Η προβολή πηγής παραμένει διαθέσιμη.',
+    orbit: 'Σύρετε ή χρησιμοποιήστε τα βέλη για περιστροφή · κάντε κύλιση για ζουμ',
+    passes: 'Περάσματα εικόνας', samples: 'δείγματα ανά εικονοστοιχείο', triangles: 'τρίγωνα στην ανίχνευση ακτίνων',
+    optics: 'Το οριζόντιο επίπεδο επιλέγει την ορατή ανατομία. Οι επιφάνειες παρουσιάζουν υλικά σε φωτισμό στούντιο.',
+  },
+  zh: {
+    section: '水平剖切', full: '完整模型', above: '保留平面上方', below: '保留平面下方',
+    height: '截面高度', material: '表面材质', bone: '骨骼 / 原始配色', metal: '抛光金属板',
+    clear: '光学透明亚克力', opal: '虹彩宝石', render: '光线追踪', reset: '重置视角',
+    loading: '正在加载几何…', compiling: '正在准备求交计算…', tracing: '正在计算光路',
+    ready: '图像计算完成', idle: '正在准备渲染…', retry: '重试光线追踪',
+    failed: '此设备无法启动光线追踪。可继续使用原始模型查看器。',
+    orbit: '拖动或按方向键旋转 · 滚动或捏合缩放',
+    passes: '图像计算轮次', samples: '条光路 / 像素', triangles: '个参与追踪的三角面',
+    optics: '水平截面定义显示的解剖范围。材质选项展示同一几何模型在工作室照明下的表面效果。',
+  },
+};
+
+export function mountRayPanel(host, options = {}) {
+  const lang = (options.lang ?? document.documentElement.lang).split('-')[0];
+  const t = labels[lang] ?? labels.en;
+  const number = new Intl.NumberFormat(lang || 'en', { maximumFractionDigits: 1 });
+  const labelId = `ray-${crypto.randomUUID()}`;
+  host.classList.add('ray-panel');
+  host.innerHTML = `
+    <div class="ray-settings">
+      <label>${t.material}<select data-ray-material>${['bone','metal','clear','opal'].map(n => `<option value="${n}">${t[n]}</option>`).join('')}</select></label>
+      <label>${t.section}<select data-ray-clip><option value="full">${t.full}</option><option value="above">${t.above}</option><option value="below">${t.below}</option></select></label>
+      <label class="ray-height">${t.height}<span><input data-ray-height type="range" min="0" max="100" step="0.25" value="50" disabled><output data-ray-height-value>50%</output></span></label>
+      <button type="button" data-ray-reset>${t.reset}</button>
+    </div>
+    <div class="ray-scene">
+      <div class="ray-canvas" tabindex="0" aria-label="${t.render}. ${t.orbit}" aria-describedby="${labelId}"></div>
+      <div class="ray-placeholder"></div>
+    </div>
+    <div class="ray-readout">
+      <span id="${labelId}" data-ray-status role="status">${t.idle}</span>
+      <output data-ray-samples aria-live="off"></output>
+      <label class="ray-quality">${t.passes}<select data-ray-passes><option>12</option><option>24</option><option>48</option><option>96</option></select></label>
+      <button type="button" data-ray-retry hidden>${t.retry}</button>
+    </div>
+    <p class="ray-help">${t.orbit}</p>
+    <p class="ray-note">${t.optics}</p>`;
+  const stage = host.querySelector('.ray-canvas');
+  const placeholder = host.querySelector('.ray-placeholder');
+  const status = host.querySelector('[data-ray-status]');
+  const samples = host.querySelector('[data-ray-samples]');
+  const material = host.querySelector('[data-ray-material]');
+  const mode = host.querySelector('[data-ray-clip]');
+  const height = host.querySelector('[data-ray-height]');
+  const heightValue = host.querySelector('[data-ray-height-value]');
+  const retry = host.querySelector('[data-ray-retry]');
+  const passes = host.querySelector('[data-ray-passes]');
+  passes.value = String(options.targetSamples ?? (host.clientWidth > 600 ? 24 : 12));
+  if (options.poster) {
+    const img = new Image();
+    img.src = options.poster;
+    img.alt = '';
+    img.decoding = 'async';
+    placeholder.append(img);
+  }
+  material.value = options.defaultMaterial ?? 'bone';
+  let disposed = false;
+  let hasFrame = false;
+  let viewer;
+  let run = 0;
+  let observer;
+
+  function onStatus(report) {
+    const {phase, samples: count, targetSamples, triangles} = report;
+    if (host.dataset.phase !== phase) {
+      host.dataset.phase = phase;
+      status.textContent = t[phase] ?? t.idle;
+      retry.hidden = phase !== 'error';
+    }
+    if (typeof count === 'number') {
+      const countLabel = number.format(count);
+      host.dataset.samples = String(count);
+      samples.textContent = `${countLabel}${targetSamples ? ' / '+number.format(targetSamples) : ''} ${t.samples}${triangles ? ' · '+number.format(triangles)+' '+t.triangles : ''}`;
+    }
+    if (phase === 'error') status.textContent = t.failed;
+    hasFrame ||= count > 0 || phase === 'ready';
+    placeholder.hidden = hasFrame && phase !== 'error';
+  }
+
+  function changeSection() {
+    height.disabled = mode.value === 'full';
+    heightValue.value = `${number.format(Number(height.value))}%`;
+    viewer?.setSection(mode.value === 'full' ? null : Number(height.value) / 100, mode.value);
+  }
+
+  async function start() {
+    const current = ++run;
+    observer?.disconnect();
+    viewer?.dispose();
+    viewer = undefined;
+    stage.replaceChildren();
+    samples.textContent = '';
+    hasFrame = false;
+    onStatus({phase: 'loading', samples: 0});
+    try {
+      const {mountRayViewer} = await import('./ray-viewer.js');
+      if (disposed || current !== run) return;
+      const target = Number(passes.value);
+      const next = await mountRayViewer(stage, {
+        asset: options.asset,
+        material: material.value,
+        section: mode.value === 'full' ? null : Number(height.value) / 100,
+        sectionSide: mode.value,
+        targetSamples: target,
+        onStatus(report) {
+          if (!disposed && current === run) onStatus(report);
+        },
+      });
+      if (disposed || current !== run) {
+        next?.dispose();
+        return;
+      }
+      viewer = next;
+      viewer?.setMaterial(material.value);
+      if (target !== Number(passes.value)) viewer?.setTargetSamples(Number(passes.value));
+      changeSection();
+    } catch (error) {
+      if (!disposed && current === run) {
+        console.warn('Ray tracing setup failed:', error);
+        onStatus({phase: 'error', samples: 0});
+      }
+    }
+  }
+
+  material.addEventListener('change', () => viewer?.setMaterial(material.value));
+  passes.addEventListener('change', () => viewer?.setTargetSamples(Number(passes.value)));
+  mode.addEventListener('change', changeSection);
+  height.addEventListener('input', changeSection);
+  retry.addEventListener('click', start);
+  host.querySelector('[data-ray-reset]').addEventListener('click', () => viewer?.resetCamera());
+  if (options.defer && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) void start();
+    }, {rootMargin: '100px'});
+    observer.observe(host);
+  } else {
+    void start();
+  }
+
+  return {
+    dispose() {
+      disposed = true;
+      ++run;
+      observer?.disconnect();
+      viewer?.dispose();
+      host.replaceChildren();
+    },
+  };
+}
+
+for (const host of document.querySelectorAll('[data-ray-auto]')) {
+  mountRayPanel(host, {
+    asset: host.dataset.rayAsset || undefined,
+    poster: host.dataset.rayPoster || undefined,
+    defaultMaterial: host.dataset.rayMaterial || 'bone',
+    defer: true,
+  });
+}

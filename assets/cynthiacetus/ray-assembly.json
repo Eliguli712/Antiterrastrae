@@ -1,0 +1,12 @@
+{
+  "source": "Cynthiacetus_v4_assembly.glb",
+  "sourceSha256": "d8aab8e2ceeaeb6bc3d682ed0e4e64743e26c5b8226645eebd52d39fabfdaaa2",
+  "sourceTriangles": 7826442,
+  "parts": 401,
+  "displayTriangles": 277232,
+  "displayBytes": 5319296,
+  "displaySha256": "1afdab788198184cd9e3b15163b3a87572e54c0f3dbfe811634637c7b74a0671",
+  "method": "Per-body Meshoptimizer quadric simplification with shared coordinates, original local transforms and source materials.",
+  "purpose": "Interactive material rendering. The supplied CAD data and exact original-geometry viewer are authoritative for dimensions.",
+  "largestInternalRelativeQuadricError": 0.013998441398143768
+}
