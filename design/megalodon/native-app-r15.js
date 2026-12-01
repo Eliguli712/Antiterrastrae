@@ -1,6 +1,6 @@
 import{mountInlineVideoControls}from'./inline-video-controls-r17.js?v=3';
 import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=15';
-import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=20';
+import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=21';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
 import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=3';
@@ -45,6 +45,7 @@ q('#nativeInternalMount').innerHTML=card('internal','Inside the tooth · complet
 q('#nativeInternalMount .native-shared-stage').insertAdjacentHTML('beforebegin',`
  <div class="native-cavity-transport" id="native-full-axial-scan" role="group" aria-label="Cavity playback" tabindex="-1">
   <label>View <select class="native-cut-presentation"><option value="walls" selected>3D cavity walls</option><option value="section">Live CT mask section</option></select></label>
+  <label>Cavity display <select class="native-cavity-display"><option value="inward" selected>Sharp edges · exterior to cavity wall</option><option value="legacy">Legacy · previous cavity display</option></select></label>
   <button type="button" class="native-live-cut" aria-pressed="false" hidden>Play live sweep</button>
   <input type="range" class="native-cavity-range" aria-label="Live CT cut position" hidden>
   <button type="button" class="native-cut-record" disabled>Record this view</button>
@@ -52,6 +53,7 @@ q('#nativeInternalMount .native-shared-stage').insertAdjacentHTML('beforebegin',
   <a href="#native-pca-movies" class="native-archive-link">Fixed-axis wall-depth sweeps · MP4 / GIF</a>
   <span class="native-record-status" role="status"></span>
  </div>
+ <p class="native-cavity-atlas-status">On a stationary CT section, colour moves from the exterior toward the cavity walls using distances measured in that section. Intensity and fossil appearances supply their own base tones. Geometry-only views use the binary material tone. Antialiasing affects only screen coverage. Native material and void samples are preserved.</p>
  <div class="native-view-tools native-oblique-controls" hidden>
   <label>Bearing <input class="native-cut-bearing" type="range" min="-90" max="90" step="1" value="0"><output>0°</output></label>
   <label>Tilt <input class="native-cut-tilt" type="range" min="-89" max="89" step="1" value="0"><output>0°</output></label>
@@ -230,7 +232,7 @@ function positionCut(entry,position,moving){
 }
 function canSampleCut(view){
  return Boolean(engine?.worker&&!engine.failed&&!engine.lost&&
-  (engine.ready||(engine.preview&&view.sectionOnly&&view.cavityAtlasMode)));
+  (engine.ready||(engine.preview&&view.sectionOnly)));
 }
 function requestCut(entry){
  const {view,sampling,readout}=entry;
@@ -345,6 +347,7 @@ const liveToolbar=q('#nativeInternalMount .native-cavity-transport');
 const liveCut=liveToolbar.querySelector('.native-live-cut');
 const cavityScrub=liveToolbar.querySelector('.native-cavity-range');
 const presentation=liveToolbar.querySelector('.native-cut-presentation');
+const cavityDisplay=liveToolbar.querySelector('.native-cavity-display');
 const recordButton=liveToolbar.querySelector('.native-cut-record');
 const obliqueTools=q('#nativeInternalMount .native-oblique-controls');
 const bearing=obliqueTools.querySelector('.native-cut-bearing');
@@ -382,7 +385,8 @@ presentation.onchange=()=>{
   });
  }else{
   updatePresentation(entry);
-  if(!entry.view.sectionOnly)engine.camera(entry.view,state.pose);
+  if(entry.view.sectionOnly)requestCut(entry);
+  else engine.camera(entry.view,state.pose);
  }
  updateCavityPlayback();
  sourceState();
@@ -455,7 +459,7 @@ function graphicsUI(status){
   const atlasAvailable=key==='internal'&&movable&&Boolean(engine.worker);
   appearance.disabled=!ready&&!atlasAvailable;
   for(const item of appearance.options){
-   item.disabled=!(item.value in atlasModes?atlasAvailable:ready||Number(item.value)===view.mode);
+   item.disabled=!(item.value in atlasModes?atlasAvailable:ready||Number(item.value)===view.mode||atlasAvailable&&item.value!=='11');
   }
  }
  q('#nativeMicrotubes').disabled=!movable;
@@ -728,7 +732,7 @@ function activateUI(){
    }
    if(view.cavityAtlasMode&&entry.setCavityAtlas)await entry.setCavityAtlas('off');
    e.target.value=selected;
-   if(view.mode!==11)view.pendingPhotoMode=view.mode;view.mode=Number(e.target.value);if(view.mode===9)loadFossilArchive();updatePlaneToggle(entry);view.static=false;view.fallback(false);if(entry.key==='internal'){updateCavityPlayback();}card.querySelector('.native-photo').setAttribute('aria-pressed','false');card.querySelector('.native-photo').disabled=view.mode===11;if(view.mode===11&&!engine.photoReady){note('Preparing archived photograph colours; complete geometry is reused.');engine.ensureNatural().then(()=>{sourceState();engine.dirty=true;}).catch(error=>{view.mode=0;card.querySelector('.native-photo').disabled=false;card.querySelector('.native-appearance').value='0';legends();sourceState();note(error.message);engine.dirty=true;});}if(view.mode===6){const details=card.querySelector('.native-cut-tools');details.open=true;card.querySelector('.native-cut').value='pca3';card.querySelector('.native-pca-sampling').value='.018';cutSetup(entry);engine.camera(view,'front');}legends();engine.dirty=true;};card.querySelector('.native-mesh').onchange=e=>{view.mesh=e.target.value;sourceState();engine.dirty=true;};card.querySelectorAll('.native-zoom').forEach(b=>b.onclick=()=>engine.zoom(view,Number(b.dataset.zoom)));
+   if(view.mode!==11)view.pendingPhotoMode=view.mode;view.mode=Number(e.target.value);if(view.mode===9||view.mode===11&&entry.key==='internal')loadFossilArchive();updatePlaneToggle(entry);view.static=false;view.fallback(false);if(entry.key==='internal'){updateCavityPlayback();}card.querySelector('.native-photo').setAttribute('aria-pressed','false');card.querySelector('.native-photo').disabled=view.mode===11;if(view.mode===11&&!engine.photoReady){note('Preparing archived photograph colours; complete geometry is reused.');engine.ensureNatural().then(()=>{sourceState();engine.dirty=true;}).catch(error=>{view.mode=0;card.querySelector('.native-photo').disabled=false;card.querySelector('.native-appearance').value='0';legends();sourceState();note(error.message);engine.dirty=true;});}if(view.mode===6){const details=card.querySelector('.native-cut-tools');details.open=true;card.querySelector('.native-cut').value='pca3';card.querySelector('.native-pca-sampling').value='.018';cutSetup(entry);engine.camera(view,'front');}legends();engine.dirty=true;};card.querySelector('.native-mesh').onchange=e=>{view.mesh=e.target.value;sourceState();engine.dirty=true;};card.querySelectorAll('.native-zoom').forEach(b=>b.onclick=()=>engine.zoom(view,Number(b.dataset.zoom)));
   const figurePhotoButton=card.querySelector('.native-figure-photo');
   if(figurePhotoButton)figurePhotoButton.onclick=()=>{
    const appearance=card.querySelector('.native-appearance');
@@ -903,7 +907,17 @@ try{
  for(const key of ['exterior','art','internal']){
   const card=q(`[data-native-card="${key}"]`);
   const view=engine.addView(card.querySelector('.native-shared-stage'),{mode:key==='exterior'?0:key==='art'?2:7,cut:'none'});
-  if(key==='internal')view.controls.enableRotate=true;
+  if(key==='internal'){
+   view.controls.enableRotate=true;
+   const update=()=>{
+    view.cavityDisplay=cavityDisplay.value;
+    view.element.dataset.cavityDisplay=view.cavityDisplay;
+    card.querySelector('.native-mask-first').disabled=view.cavityDisplay==='inward';
+    engine.dirty=true;
+   };
+   cavityDisplay.addEventListener('change',update);
+   update();
+  }
   viewList.push({
    key,card,view,input:card.querySelector('.native-cut-range'),sampling:card.querySelector('.native-pca-sampling'),
    readout:card.querySelector('.native-mask-readout'),valueLabel:card.querySelector('.native-cut-value'),
@@ -941,7 +955,7 @@ try{
  foldSections(engine);
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=24',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=25',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
  void loadFigurePhoto();

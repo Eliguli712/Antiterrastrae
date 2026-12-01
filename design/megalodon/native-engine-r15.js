@@ -4,11 +4,14 @@ import{arrays,setPersistence}from'./native-store-r15.js?v=2';
 import{packNativeGrid}from'./native-packed-gpu-r18.js?v=1';
 import{cadRuler,prepareCadRulerSupport,projectCadTooth,fitCadProjection,placeCadRuler}from'./cad-palaeo-ruler-r14.js?v=2';
 import{loadMicrotubes}from'./native-microtubes.js?v=5';
-import{createCavityVolume}from'./native-cavity-volume-r27.js?v=2';
+import{createCavityVolume}from'./native-cavity-volume-r27.js?v=3';
 export const NATIVE_FACES=74293846;
 const CENTRE=136.73910524340096;
 const GRAPHICS_CHECKPOINT='megalodon-native-graphics-r18';
-const sectionAppearance = (view) => [2,3,4,5,6,7].includes(view.mode) ? view.mode : 8;
+const sectionAppearance = (view) => {
+ if(view.cavityDisplay==='inward')return view.mode;
+ return [2,3,4,5,6,7].includes(view.mode)?view.mode:8;
+};
 function graphicsCheckpoint(value){
  try{
   if(value===undefined)return sessionStorage.getItem(GRAPHICS_CHECKPOINT);
@@ -47,7 +50,7 @@ void main(){vec3 d;float rough=0.;if(uGrid==1){
 const FRAG=`precision highp float;precision highp int;precision highp sampler3D;
 in vec3 vC,vSource,vColour,vPhoto,vView;in float vRough;
 uniform sampler3D uVolume,uFossilArchive;uniform sampler2D uMask,uNeckGuide,uCTSliceBias,uFigurePhoto,uFigureDepth;
-uniform int uFigurePhotoReady,uFossilArchiveReady,uGrid;
+uniform int uFigurePhotoReady,uFossilArchiveReady,uGrid,uCavityInward;
 uniform vec3 uFossilArchiveOrigin,uFossilArchiveExtent;
 uniform vec4 uFigurePhotoBounds;
 uniform vec3 uT;
@@ -96,7 +99,39 @@ vec4 pooledSlice(vec3 p){
 vec2 maskUV(vec3 vector){
  return vec2(dot(vector,uMaskU),dot(vector,uMaskV))/uMaskExtent.xy;
 }
+vec4 maskCell(ivec2 cell){
+ ivec2 limit=textureSize(uMask,0);
+ if(any(lessThan(cell,ivec2(0)))||any(greaterThanEqual(cell,limit)))return vec4(0.);
+ return texelFetch(uMask,cell,0);
+}
+float materialBoundaryWeight(vec2 uv){
+ // Interpolate the display scalar only over material neighbours. The
+ // original binary membership is always fetched independently at nearest.
+ vec2 pos=uv*vec2(textureSize(uMask,0))-.5;
+ ivec2 cell=ivec2(floor(pos));
+ vec2 f=fract(pos);
+ vec4 a=maskCell(cell),b=maskCell(cell+ivec2(1,0));
+ vec4 c=maskCell(cell+ivec2(0,1)),d=maskCell(cell+ivec2(1,1));
+ vec4 w=vec4((1.-f.x)*(1.-f.y),f.x*(1.-f.y),(1.-f.x)*f.y,f.x*f.y)*vec4(a.r,b.r,c.r,d.r);
+ return dot(w,vec4(a.a,b.a,c.a,d.a))/max(dot(w,vec4(1.)),1e-6);
+}
+float materialCoverage(vec2 uv){
+ // Four taps within one screen pixel. Never draw into a void-centred pixel.
+ vec2 dx=dFdx(uv)*.35,dy=dFdy(uv)*.35;
+ vec2 dims=vec2(textureSize(uMask,0));
+ float inside=maskCell(ivec2(floor((uv+dx+dy)*dims))).r
+  +maskCell(ivec2(floor((uv+dx-dy)*dims))).r
+  +maskCell(ivec2(floor((uv-dx+dy)*dims))).r
+  +maskCell(ivec2(floor((uv-dx-dy)*dims))).r;
+ return .32+.17*inside;
+}
 vec3 boundaryTint(vec3 colour,float weight,float line){
+ if(uCavityInward==1){
+  float w=smoothstep(0.,1.,weight);
+  vec3 cavityWall=mix(colour*.47,vec3(.22,.66,.57),.32);
+  if(uContour!=0)cavityWall*=mix(1.,.79,line);
+  return mix(colour,cavityWall,w);
+ }
  if(uContour==0)return colour;
  float t=mix(.22,.46,line)*weight;
  // A small luminance/chroma shift preserves the current appearance.
@@ -108,7 +143,7 @@ void main(){
  float coordinate=uNativeClip==1?vSource.z:uNativeClip==2?dot(vSource-uPCACenter,uAxis):dot(vC,uAxis);
  if(uTubeOverlay==0&&uPlane==0&&uClipEnabled==1&&(coordinate-uClip)*uSide>0.)discard;
  float upperDistance=1e4,lowerDistance=1e4;
- if(uPlane==0&&uTubeOverlay==0&&(uPart!=0||uAppearance==10)){
+ if(uTubeOverlay==0&&(uPlane==0||uPlane==1&&uCavityInward==1&&uAppearance==10)&&(uPart!=0||uAppearance==10)){
   int last=textureSize(uNeckGuide,0).x-1;
   float node=float(last)*(.5+.5*clamp(vC.x/34.5,-1.,1.));
   int left=min(int(floor(node)),last-1);
@@ -139,15 +174,20 @@ void main(){
   return;
  }
  if(uPlane==2){result=pooledSlice(vSource);return;}
- float mask=1.,boundaryWeight=0.,boundaryLine=0.;
+ float mask=1.,boundaryWeight=0.,boundaryLine=0.,coverage=1.;
  if(uPlane==1){
   vec2 uv=maskUV(vSource-uMaskOrigin);
   if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))discard;
   vec4 sectionSample=texture(uMask,uv);
   mask=sectionSample.r;boundaryWeight=sectionSample.a;boundaryLine=sectionSample.g;
-  if(uMaskBefore==1&&mask<.5)discard;
+  if(uCavityInward==1){
+   // Compute derivatives before divergent discard.
+   coverage=materialCoverage(uv);
+   boundaryWeight=materialBoundaryWeight(uv);
+   if(mask<.5)discard;
+  }else if(uMaskBefore==1&&mask<.5)discard;
  }
- if(uAppearance==9&&uPlane==0){
+ if(uAppearance==9&&(uPlane==0||uPlane==1&&uCavityInward==1)){
   // The photographed face retains its RGB in the registered depth band.
   vec2 uv=(vC.xz-uFigurePhotoBounds.xy)/uFigurePhotoBounds.zw;
   vec3 sourcePhoto=vec3(0.);
@@ -177,12 +217,18 @@ void main(){
    vec3 archival=clamp(toLinear(coat.rgb)*mix(.94,.77+.23*lambert,relief)+gloss*relief,0.,1.);
    appearance=toSRGB(mix(archival,toLinear(sourcePhoto),photoWeight));
   }
-  result=vec4(mix(appearance,vec3(.048),ink*.94),1.);
+  result=uPlane==1?vec4(boundaryTint(appearance,boundaryWeight,boundaryLine),coverage):vec4(mix(appearance,vec3(.048),ink*.94),1.);
+  return;
+ }
+ if(uAppearance==11&&uPlane==1&&uCavityInward==1){
+  vec3 uv=clamp((vSource-uFossilArchiveOrigin)/uFossilArchiveExtent,0.,1.);
+  vec3 c=uFossilArchiveReady==1?texture(uFossilArchive,uv).rgb:vec3(.69);
+  result=vec4(boundaryTint(c,boundaryWeight,boundaryLine),coverage);
   return;
  }
  if(uAppearance==11&&uPlane==0){result=vec4(mix(toSRGB(vPhoto),vec3(.048),ink*.94),1.);return;}
  if(uAppearance==0&&uPlane==0){result=vec4(mix(toSRGB(vColour),vec3(.048),ink*.93),1.);return;}
- if(uPlane==1&&(uAppearance==0||uAppearance==1||uAppearance==6||uAppearance==8||uAppearance==9)){vec3 c=vec3(mask);if(uAppearance==6){vec3 dd=vSource-uMaskOrigin;vec2 cell=vec2(dot(dd,uMaskU),dot(dd,uMaskV))/uMaskSpacing,edge=min(fract(cell),1.-fract(cell));vec2 pixel=max(fwidth(cell),vec2(.0001));float zoomed=1.-smoothstep(.5,1.2,max(pixel.x,pixel.y));float grid=1.-smoothstep(.02,.075,min(edge.x,edge.y));c=mix(c,vec3(.23,.46,.52),grid*zoomed*.65);}result=vec4(boundaryTint(c,boundaryWeight,boundaryLine),1.);return;}
+ if(uPlane==1&&(uAppearance==0||uAppearance==1||uAppearance==6||uAppearance==8||uAppearance==9)){vec3 c=vec3(mask);if(uAppearance==6){vec3 dd=vSource-uMaskOrigin;vec2 cell=vec2(dot(dd,uMaskU),dot(dd,uMaskV))/uMaskSpacing,edge=min(fract(cell),1.-fract(cell));vec2 pixel=max(fwidth(cell),vec2(.0001));float zoomed=1.-smoothstep(.5,1.2,max(pixel.x,pixel.y));float grid=1.-smoothstep(.02,.075,min(edge.x,edge.y));c=mix(c,vec3(.23,.46,.52),grid*zoomed*.65);}result=vec4(boundaryTint(c,boundaryWeight,boundaryLine),coverage);return;}
  vec3 uvw=(vSource-uVolumeOrigin)/uVolumeExtent;bool inVolume=inCT(uvw);
  vec4 density=uVolumeReady==1&&inVolume&&intensityMode()?texture(uVolume,uvw):vec4(.72,.72,.72,1.);
  float value=ctValue(density,uvw,uVolumeReady==1&&inVolume);
@@ -192,7 +238,7 @@ void main(){
   if(length(grad)>.001){vec3 q=normalize(mat3(viewMatrix)*uR*grad);if(dot(q,n)<0.)q=-q;n=normalize(mix(n,q,.62));}
  }
  float light=uPlane==1?1.:.63+.37*abs(dot(n,normalize(vec3(-.35,.55,1.))));vec3 c;
- if(uAppearance==10&&uPlane==0){
+ if(uAppearance==10&&(uPlane==0||uPlane==1&&uCavityInward==1)){
   vec3 crown=vec3(233.,224.,201.)/255.,neck=vec3(199.,174.,118.)/255.,root=vec3(82.,124.,130.)/255.;
   c=toLinear(mix(mix(root,neck,smoothstep(-.55,.55,lowerDistance)),crown,smoothstep(-.55,.55,upperDistance)))*(.85+.15*light);
  }
@@ -202,7 +248,7 @@ void main(){
  else if(uAppearance==5){float delta=clamp((density.b-density.r)*255./12.,-1.,1.);c=toLinear(mix(vec3(.97),delta<0.?vec3(.14,.37,.83):vec3(.88,.22,.12),abs(delta)));}
  else{float t=clamp((value-.25)/.75,0.,1.);c=toLinear(mix(vec3(.055,.12,.27),vec3(.25,.78,.88),t))*light;if(uPlane==0)c+=vec3(.04)*pow(max(0.,dot(n,normalize(vec3(.3,.45,1.)))),mix(90.,15.,vRough));}
  vec3 colour=uPlane==1&&intensityMode()?ctTone(value,density):mix(toSRGB(clamp(c,0.,1.)),vec3(.048),ink*.92);
- result=vec4(uPlane==1?boundaryTint(colour,boundaryWeight,boundaryLine):colour,1.);
+ result=vec4(uPlane==1?boundaryTint(colour,boundaryWeight,boundaryLine):colour,coverage);
 }`;
 function released(array,size,normal=false){const a=new THREE.BufferAttribute(array,size,normal);a.onUpload(()=>{a.array=null;});return a;}
 function readonlyGeometry(position,index,colour,positionSize=3){
@@ -238,8 +284,8 @@ export class NativeEngine{
   depthMap.needsUpdate=true;
   this.uniforms={uFigurePhoto:{value:rgba},uFigureDepth:{value:depthMap},uFigurePhotoReady:{value:0},
    uFossilArchive:{value:stub.clone()},uFossilArchiveReady:{value:0},uFossilArchiveOrigin:{value:new THREE.Vector3()},uFossilArchiveExtent:{value:new THREE.Vector3(1,1,1)},
-   uFigurePhotoBounds:{value:new THREE.Vector4(0,0,1,1)},uCTSliceBias:{value:sliceBias},uRefineSurface:{value:1},uNeckGuide:{value:neckTexture},uPointSize:{value:2},uPoints:{value:0},uContour:{value:0},uTubeOverlay:{value:0},uTubeSlab:{value:0},uPalette100:{value:0},uContourCoverage:{value:1},uR:{value:r},uInvR:{value:inverse},uT:{value:new THREE.Vector3(...config.geometry.display_affine_T)},uOffset:{value:new THREE.Vector3()},uMotionOrigin:{value:new THREE.Vector3()},uMotionHalfExtent:{value:new THREE.Vector3()},uSize:{value:.5},uGrid:{value:0},uPackOrigin:{value:new THREE.Vector3()},uPackShift:{value:new THREE.Vector3()},uVolume:{value:stub},uMask:{value:mask},uVolumeOrigin:{value:new THREE.Vector3(...v.source_edge_origin_xyz_mm)},uVolumeExtent:{value:new THREE.Vector3(...v.shape_xyz.map(n=>n*v.display_spacing_mm))},uTexel:{value:new THREE.Vector3(...v.shape_xyz.map(n=>1/n))},uVolumeReady:{value:0},uAxis:{value:new THREE.Vector3(0,1,0)},uClip:{value:0},uSide:{value:1},uRoot:{value:1.3},uTransition:{value:10},uCurvature:{value:8},uMaskSpacing:{value:.018},uMaskU:{value:new THREE.Vector3(1,0,0)},uMaskV:{value:new THREE.Vector3(0,1,0)},uPCACenter:{value:new THREE.Vector3(...config.pca.center_scanner_mm)},uClipEnabled:{value:0},uNativeClip:{value:0},uPart:{value:0},uAppearance:{value:0},uPlane:{value:0},uMaskBefore:{value:1},uMaskOrigin:{value:new THREE.Vector3(...config.mask.scanner_origin_xyz_mm.map(x=>x-.009))},uMaskExtent:{value:new THREE.Vector3(config.mask.native_shape_zyx[2]*.018,config.mask.native_shape_zyx[1]*.018,.018)}};
-  this.material=new THREE.RawShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:this.uniforms,glslVersion:THREE.GLSL3,side:THREE.DoubleSide,toneMapped:false});
+   uFigurePhotoBounds:{value:new THREE.Vector4(0,0,1,1)},uCTSliceBias:{value:sliceBias},uRefineSurface:{value:1},uNeckGuide:{value:neckTexture},uPointSize:{value:2},uPoints:{value:0},uContour:{value:0},uTubeOverlay:{value:0},uTubeSlab:{value:0},uPalette100:{value:0},uContourCoverage:{value:1},uCavityInward:{value:0},uR:{value:r},uInvR:{value:inverse},uT:{value:new THREE.Vector3(...config.geometry.display_affine_T)},uOffset:{value:new THREE.Vector3()},uMotionOrigin:{value:new THREE.Vector3()},uMotionHalfExtent:{value:new THREE.Vector3()},uSize:{value:.5},uGrid:{value:0},uPackOrigin:{value:new THREE.Vector3()},uPackShift:{value:new THREE.Vector3()},uVolume:{value:stub},uMask:{value:mask},uVolumeOrigin:{value:new THREE.Vector3(...v.source_edge_origin_xyz_mm)},uVolumeExtent:{value:new THREE.Vector3(...v.shape_xyz.map(n=>n*v.display_spacing_mm))},uTexel:{value:new THREE.Vector3(...v.shape_xyz.map(n=>1/n))},uVolumeReady:{value:0},uAxis:{value:new THREE.Vector3(0,1,0)},uClip:{value:0},uSide:{value:1},uRoot:{value:1.3},uTransition:{value:10},uCurvature:{value:8},uMaskSpacing:{value:.018},uMaskU:{value:new THREE.Vector3(1,0,0)},uMaskV:{value:new THREE.Vector3(0,1,0)},uPCACenter:{value:new THREE.Vector3(...config.pca.center_scanner_mm)},uClipEnabled:{value:0},uNativeClip:{value:0},uPart:{value:0},uAppearance:{value:0},uPlane:{value:0},uMaskBefore:{value:1},uMaskOrigin:{value:new THREE.Vector3(...config.mask.scanner_origin_xyz_mm.map(x=>x-.009))},uMaskExtent:{value:new THREE.Vector3(config.mask.native_shape_zyx[2]*.018,config.mask.native_shape_zyx[1]*.018,.018)}};
+  this.material=new THREE.RawShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:this.uniforms,glslVersion:THREE.GLSL3,side:THREE.DoubleSide,toneMapped:false,alphaToCoverage:true});
   this.configureMotionPlanes();
   try{
    this.worker=new Worker(new URL('./native-stream-r15.js?v=10',import.meta.url),{type:'module'});
@@ -646,7 +692,7 @@ export class NativeEngine{
  ensureNatural(){if(this.photoReady)return Promise.resolve();if(!this.ready)return Promise.reject(Error('Complete native geometry is still preparing'));if(!this.photoPromise){this.photoVertices=0;this.photoPromise=new Promise((resolve,reject)=>{this.resolvePhoto=resolve;this.rejectPhoto=reject;this.worker.postMessage({type:'natural'});});}return this.photoPromise;}
  requestMask(z,view){if(view.sectionOnly||view.showPlane)this.loadSectionVolume();view.maskTicket=(view.maskTicket||0)+1;this.worker.postMessage({type:'mask',axis:'native',z,target:view.element.id,peak_rule:view.peakRule,request_id:view.maskTicket});}
  requestSection(axis,offset_mm,sampling_mm,view,frame){if(view.sectionOnly||view.showPlane)this.loadSectionVolume();view.maskTicket=(view.maskTicket||0)+1;this.worker.postMessage({type:'section',axis,offset_mm,sampling_mm,frame,target:view.element.id,peak_rule:view.peakRule,request_id:view.maskTicket});}
- configure(v,part=0,offset=0){const u=this.uniforms;u.uTubeOverlay.value=0;u.uTubeSlab.value=0;u.uContour.value=!v.contours?0:v.peakRule==='conservative6MAD'?2:1;u.uPoints.value=v.mesh==='vertices'&&this.ready?1:0;u.uAppearance.value=v.mode===11&&!this.photoReady?(v.pendingPhotoMode??2):v.mode;u.uPart.value=part;u.uRoot.value=this.rootLevel;u.uTransition.value=this.transition;u.uCurvature.value=this.curvature;const m=v.maskRecord;u.uMask.value=v.maskTexture||this.stubMask;if(m){u.uMaskOrigin.value.set(...m.plane_origin_mm);u.uMaskU.value.set(...m.u);u.uMaskV.value.set(...m.v);u.uMaskExtent.value.set(m.width*m.sampling_mm,m.height*m.sampling_mm,m.sampling_mm);u.uMaskSpacing.value=m.sampling_mm;}u.uOffset.value.set(0,0,offset);u.uPlane.value=0;u.uGrid.value=this.ready?1:0;u.uSize.value=this.size/100;u.uMaskBefore.value=v.maskBefore?1:0;u.uClipEnabled.value=v.cut==='none'?0:1;const pca=v.cut==='oblique'?v.userFrame:v.cut.startsWith('pca')?this.config.pca.axes[Number(v.cut.slice(3))-1]:null;u.uNativeClip.value=pca?2:v.cut==='native'?1:0;if(pca)u.uAxis.value.set(...pca.normal);else u.uAxis.value.set(v.cut==='x'?1:0,v.cut==='y'?1:0,v.cut==='z'?1:0);u.uClip.value=pca?v.cutValue:v.cut==='native'?this.config.mask.scanner_origin_xyz_mm[2]+v.cutValue*.018:v.cutValue/(this.size/100);u.uSide.value=v.flip;this.material.uniformsNeedUpdate=true;}
+ configure(v,part=0,offset=0){const u=this.uniforms;u.uTubeOverlay.value=0;u.uTubeSlab.value=0;u.uCavityInward.value=v.cavityDisplay==='inward'?1:0;u.uContour.value=!v.contours?0:v.peakRule==='conservative6MAD'?2:1;u.uPoints.value=v.mesh==='vertices'&&this.ready?1:0;u.uAppearance.value=v.mode===11&&!this.photoReady?(v.pendingPhotoMode??2):v.mode;u.uPart.value=part;u.uRoot.value=this.rootLevel;u.uTransition.value=this.transition;u.uCurvature.value=this.curvature;const m=v.maskRecord;u.uMask.value=v.maskTexture||this.stubMask;if(m){u.uMaskOrigin.value.set(...m.plane_origin_mm);u.uMaskU.value.set(...m.u);u.uMaskV.value.set(...m.v);u.uMaskExtent.value.set(m.width*m.sampling_mm,m.height*m.sampling_mm,m.sampling_mm);u.uMaskSpacing.value=m.sampling_mm;}u.uOffset.value.set(0,0,offset);u.uPlane.value=0;u.uGrid.value=this.ready?1:0;u.uSize.value=this.size/100;u.uMaskBefore.value=v.maskBefore?1:0;u.uClipEnabled.value=v.cut==='none'?0:1;const pca=v.cut==='oblique'?v.userFrame:v.cut.startsWith('pca')?this.config.pca.axes[Number(v.cut.slice(3))-1]:null;u.uNativeClip.value=pca?2:v.cut==='native'?1:0;if(pca)u.uAxis.value.set(...pca.normal);else u.uAxis.value.set(v.cut==='x'?1:0,v.cut==='y'?1:0,v.cut==='z'?1:0);u.uClip.value=pca?v.cutValue:v.cut==='native'?this.config.mask.scanner_origin_xyz_mm[2]+v.cutValue*.018:v.cutValue/(this.size/100);u.uSide.value=v.flip;this.material.uniformsNeedUpdate=true;}
  upload(group){
   const visible=this.bundles.map(g=>g.visible);this.bundles.forEach(g=>g.visible=false);const priorPreview=this.preview?.visible;if(this.preview)this.preview.visible=false;group.visible=true;
   const v=this.views[0];this.configure({...v,mode:0,cut:'none'});this.uniforms.uGrid.value=1;this.uniforms.uPart.value=0;this.uniforms.uOffset.value.set(0,0,0);this.renderer.setScissorTest(true);this.renderer.setViewport(0,0,1,1);this.renderer.setScissor(0,0,1,1);this.renderer.setClearColor(0,0);this.renderer.clear(true,true,true);this.renderer.render(this.scene,v.camera);

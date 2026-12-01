@@ -50,6 +50,27 @@ void main(){
   fragColour=vec4(vColour,1.);
 }`;
 
+const crispShader = `
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+in vec3 vColour;
+flat in int vSlice;
+uniform float uPixelSize;
+uniform sampler2D uSliceWeight;
+out vec4 fragColour;
+void main(){
+  // Preserve the source centre and a fully resolved point core. The
+  // antialias ramp occupies one raster pixel and never spreads along z.
+  float distancePx=length(gl_PointCoord-vec2(.5))*uPixelSize;
+  float radiusPx=.5*(uPixelSize-1.);
+  float coverage=1.-smoothstep(radiusPx-.4,radiusPx+.4,distancePx);
+  if(coverage<=0.)discard;
+  // Optional documented scan-band correction is a visibility weight only.
+  float balance=clamp(sqrt(texelFetch(uSliceWeight,ivec2(vSlice,0),0).r),.72,1.);
+  fragColour=vec4(vColour,coverage*balance);
+}`;
+
 const accumulationShader = `
 precision highp float;
 precision highp int;
@@ -237,6 +258,13 @@ export async function createCavityVolume(engine, center) {
   scene.add(points);
   const transformScale=new THREE.Vector3(1,0,0).applyMatrix3(source.uR.value).length();
   const displayWeights=await loadDisplayWeights(record);
+  const uniformWeights=new THREE.DataTexture(new Float32Array(record.shape_zyx[0]).fill(1),record.shape_zyx[0],1,THREE.RedFormat,THREE.FloatType);
+  uniformWeights.needsUpdate=true;
+  const crispMaterial=new THREE.RawShaderMaterial({
+    vertexShader,fragmentShader:crispShader,glslVersion:THREE.GLSL3,toneMapped:false,
+    uniforms:{...uniforms,uSliceWeight:{value:uniformWeights}},
+    transparent:true,depthWrite:true,alphaToCoverage:true,
+  });
   let accumulator;
   return {
     record,
@@ -249,6 +277,19 @@ export async function createCavityVolume(engine, center) {
       const cutFrame=engine.motionFrames[view.cut];
       uniforms.uSlabHalf.value=section?record.pitch_mm/(2*(cutFrame?.canonical?cutFrame.scale:1)):0;
       const through=section||view.cavityAtlasThrough!==false;
+      if(view.cavityDisplay==='inward'){
+        view.element.dataset.cavityAtlasDisplay=section?'native-slab-edge-aa':'native-voxels-edge-aa';
+        uniforms.uPixelSize.value=Math.min(32,Math.max(1.5,record.pitch_mm*pixelsPerMm*ratio)+1);
+        crispMaterial.uniforms.uSliceWeight.value=through&&!section&&!view.cavityAtlasSourceMarks
+          ?displayWeights?.texture||uniformWeights:uniformWeights;
+        crispMaterial.uniformsNeedUpdate=true;
+        points.material=crispMaterial;
+        if(through)renderer.clearDepth();
+        renderer.render(scene,camera);
+        if(through)renderer.clearDepth();
+        points.material=material;
+        return;
+      }
       const smooth=through&&!section&&view.cavityAtlasSourceMarks!==true&&displayWeights&&
         renderer.extensions.has('EXT_color_buffer_float');
       if(smooth){
