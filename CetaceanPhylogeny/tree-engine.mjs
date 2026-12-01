@@ -49,7 +49,7 @@ export function mrca(nodes) {
   return null;
 }
 
-export function inducedView(tree,group='all',branchId=null) {
+export function inducedView(tree,group='all',branchId=null,scopeIds=null) {
   const focus=branchId?tree.byId.get(branchId):tree.root;
   if(!focus)return inducedView(tree,group,null);
   let permitted=null;
@@ -59,7 +59,7 @@ export function inducedView(tree,group='all',branchId=null) {
   }
   function keep(n){
     const children=(n.children||[]).map(keep).filter(Boolean);
-    if(!n.children?.length && permitted && !permitted.has(n.id))return null;
+    if(!n.children?.length && (permitted&&!permitted.has(n.id)||scopeIds&&!scopeIds.has(n.id)))return null;
     if(n.children?.length&&!children.length)return null;
     return {data:n,children};
   }

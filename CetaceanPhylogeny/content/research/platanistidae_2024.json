@@ -1,0 +1,32 @@
+{
+  "sourceURL": "https://doi.org/10.1126/sciadv.adk6320",
+  "reviewedOn": "2026-12-01",
+  "taxa": ["Pebanista", "Pebanista yacuruna"],
+  "locality": "Holotype MUSM 4017: Rio Napo, Loreto, Peru; upper Pebas Formation. The Ipururo record is a separately identified cf. Pebanista specimen.",
+  "holotypeOccurrence": {
+    "collection_no": "literature-MUSM-4017",
+    "collection_name": "Rio Napo, Loreto · holotype locality",
+    "specimen": "MUSM 4017 · holotype skull",
+    "cc": "PE",
+    "state": "Loreto",
+    "formation": "Pebas",
+    "localsection": "Upper part of the Pebas Formation",
+    "zone": "T-13 to T-15, Jaramillo et al.",
+    "zone_type": "palynological",
+    "max_ma": 17,
+    "min_ma": 14,
+    "early_interval": "late Early Miocene",
+    "late_interval": "Middle Miocene",
+    "lat": -3.012468,
+    "lng": -73.404855,
+    "stratcomments": "The published palynological interval is approximately 17–14 Ma; the paper's maximum-likelihood age estimate is approximately 16.5 Ma. Upper formation position is documented; a numbered bed awaits source-level extraction.",
+    "sourceURL": "https://doi.org/10.1126/sciadv.adk6320",
+    "sourceLabel": "Benites-Palomino et al. (2024) · locality, age and horizon",
+    "primary_reference": "Benites-Palomino et al. (2024), Science Advances 10, eadk6320. Locality, age and horizon; supplementary section S1."
+  },
+  "referredSpecimen": {
+    "collection_no": "234348",
+    "specimen": "MUSM 3593 · rostral fragment",
+    "identificationQualifier": "cf. Pebanista; tentative referral, separate from the holotype"
+  }
+}

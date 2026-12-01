@@ -6,7 +6,7 @@ const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
 export function isSpecies(name){return /^[A-Z][a-z]+ [a-z][a-z-]+$/.test(String(name).replaceAll('_',' '))&&!/ (sp|indet|cf|aff)$/.test(String(name).replaceAll('_',' '));}
 export function attachProfiles(tree,profiles={}){
  tree.maxTopoDepth=Math.max(...tree.nodes.map(n=>n.topoDepth),1);
- for(const n of tree.leaves){n.profile=profiles[normalise(n.name)]||null;n.statusUncertain=n.profile?.currentStatus==='possibly_extinct';n.living=n.occurrenceMa?.[0]>0?false:Boolean(n.profile?.living||n.occurrenceMa?.[0]===0&&n.occurrenceMa?.[1]===0);n.family=n.profile?.family||null;n.rank=n.profile?.rank||(isSpecies(n.display)?'species':'source unit');}
+ for(const n of tree.leaves){n.profile=profiles[normalise(n.name)]||null;n.statusUncertain=n.profile?.currentStatus==='possibly_extinct';n.living=n.occurrenceMa?.[0]>0?false:Boolean(n.profile?.living||n.occurrenceMa?.[0]===0&&n.occurrenceMa?.[1]===0);n.family=n.profile?.family||null;if(n.group==='other'&&(['Platanistidae','Squalodelphinidae','Iniidae','Pontoporiidae','Lipotidae'].includes(n.family)||n.profile?.classification?.some(x=>x.name==='Odontoceti')))n.group='odontocetes';n.rank=n.profile?.rank||(isSpecies(n.display)?'species':'source unit');}
  function annotate(n){if(!n.children?.length){n.hasLivingDescendant=n.living;n.lineageRange=occurrence(n);n.lineageExtinctionType=extinctionType(n);return;}n.children.forEach(annotate);n.hasLivingDescendant=n.children.some(c=>c.hasLivingDescendant);const ranges=n.children.map(c=>c.lineageRange);n.lineageRange=ranges.every(Boolean)?[Math.min(...ranges.map(r=>r[0])),Math.max(...ranges.map(r=>r[1]))]:null;n.lineageExtinctionType=ranges.every(Boolean)?'implicit':'uncertain';}
  annotate(tree.root);
  return tree;
