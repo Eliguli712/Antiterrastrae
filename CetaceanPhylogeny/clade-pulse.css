@@ -1,0 +1,128 @@
+.clade-pulse {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  overflow: hidden;
+  animation: clade-colour-wash 840ms ease-out both;
+}
+
+.clade-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+    circle at center,
+    transparent 35%,
+    color-mix(in srgb, var(--pulse-colour) 24%, transparent) 48%,
+    color-mix(in srgb, var(--pulse-colour) 56%, transparent) 54%,
+    transparent 63%
+  );
+  animation: clade-ring-expand 840ms cubic-bezier(.2,.65,.36,1) both;
+}
+
+@keyframes clade-colour-wash {
+  0% { opacity: 0; background-color: transparent; }
+  12% { opacity: .8; background-color: color-mix(in srgb, var(--pulse-colour) 10%, transparent); }
+  100% { opacity: 0; background-color: transparent; }
+}
+
+@keyframes clade-ring-expand {
+  from { transform: scale(.14); }
+  to { transform: scale(1.66); }
+}
+
+.branch-colour-key {
+  border-top: 1px solid var(--line, #355763);
+  padding: .6rem 1.15rem .7rem;
+  color: #bcd2d7;
+  font-size: .86rem;
+}
+
+.branch-colour-key summary {
+  width: fit-content;
+  cursor: pointer;
+  color: #bcf4e6;
+}
+
+.branch-colour-key p {
+  max-width: 72ch;
+  margin: .3rem 0 0;
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clade-pulse { display: none; }
+}
+
+.score-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  color: #b9f0e3;
+}
+
+#topPlay::before {
+  content: "▶";
+  margin-inline-end: .5em;
+  font-size: .8em;
+}
+
+#topPlay[aria-pressed="true"]::before {
+  content: "Ⅱ";
+}
+
+.taxon-scientific {
+  display: block;
+  margin-block-start: .2em;
+  font-size: .64em;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.name-evidence {
+  display: block;
+  margin-block: .35rem;
+  font-size: .78rem;
+  color: #afcad3;
+}
+
+.name-evidence a { color: inherit }
+.naming-sources { margin-block: 1.25rem }
+.naming-sources ul { padding-inline-start: 1.4rem }
+
+@media (max-width: 1000px) {
+  .top-nav .score-launch { display: inline-flex }
+}
+
+@media (max-width: 730px) {
+  .top-nav .score-launch {
+    position: relative;
+    justify-content: center;
+    min-width: 44px;
+  }
+
+  .score-launch [data-i18n] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 440px) {
+  .masthead {
+    height: auto;
+    min-height: 69px;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-block: 8px;
+  }
+
+  .masthead .languages {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}

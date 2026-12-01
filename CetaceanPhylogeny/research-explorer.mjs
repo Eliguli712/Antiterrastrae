@@ -1,6 +1,8 @@
 import {prepareTree} from './tree-engine.mjs';
 import {entriesFor, matches, comparePath, nearestEntries} from './research-distance.mjs';
 
+import {chineseTaxonAliases,localTaxonName} from './taxon-labels.mjs';
+
 const $=id=>document.getElementById(id);
 const locales=['zh','en'];
 const userLang=new URLSearchParams(location.search).get('lang');
@@ -29,13 +31,13 @@ const tr=key=>copy()[key]||key;
 const choose=(zh,en)=>state.lang==='zh'?zh:en;
 const node=(tag,text='',cls='')=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 const format=(value,digits=3)=>new Intl.NumberFormat(state.lang,{maximumFractionDigits:digits}).format(value);
-const label=e=>state.lang==='zh'?(e.labelZh||e.label):e.label;
+const label=e=>state.lang==='zh'?(e.labelZh||localTaxonName(e.label,'zh')):e.label;
 function link(text,href){const a=node('a',text);a.href=href;return a;}
 const load=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path+': '+r.status);return r.json();};
 const getEntry=id=>state.entries.find(entry=>entry.id===id);
 const status=e=>e.type==='clade'?choose('锚定支系','Anchor clade'):e.role==='living'?choose('现生','Living'):e.role==='fossil'?choose('化石','Fossil'):choose('年代状态未明','Age status uncertain');
 function treeLink(e) {
- return './atlas.html?tree=cetacea-time&'+(e.type==='clade'?'branch='+encodeURIComponent(e.node.id):'taxon='+encodeURIComponent(e.name));
+ return './atlas.html?tree=cetacea-time&lang='+state.lang+'&'+(e.type==='clade'?'branch='+encodeURIComponent(e.node.id):'taxon='+encodeURIComponent(e.name));
 }
 function chooseEntry(entry,target) {
  state[target]=entry;
@@ -43,7 +45,7 @@ function chooseEntry(entry,target) {
 }
 function searchPriority(entry,query) {
  const term=query.toLowerCase();
- if([entry.name,entry.labelZh].some(name=>name?.toLowerCase()===term))return 2;
+ if([entry.name,entry.labelZh,...chineseTaxonAliases(entry.name)].some(name=>name?.toLowerCase()===term))return 2;
  return Number(entry.type==='clade'&&entry.aliases[1]?.toLowerCase()===term);
 }
 function renderSearch() {
@@ -147,7 +149,8 @@ for(const button of document.querySelectorAll('[data-window]'))button.addEventLi
 setLocale(state.lang);
 try {
  const [raw,profiles]=await Promise.all([load('./data/cetacea-time.json'),load('./data/taxon-profiles.json')]);
- state.entries=entriesFor(prepareTree(raw.root,raw.meta),profiles.profiles);
+ state.entries=entriesFor(prepareTree(raw.root,raw.meta),profiles.profiles)
+  .map(entry=>({...entry,aliases:[...new Set([...entry.aliases,...chineseTaxonAliases(entry.name)])]}));
  state.a=state.entries.find(e=>e.name==='Orcinus orca')||state.entries[0];
  state.b=state.entries.find(e=>e.name==='Tursiops truncatus')||state.entries[1];
  $('keyword').disabled=false;

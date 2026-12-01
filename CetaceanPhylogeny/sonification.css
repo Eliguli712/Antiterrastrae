@@ -100,3 +100,31 @@ input { accent-color:var(--mint) }
  .playhead-control { grid-template-columns:1fr }
  .sitehead { padding-inline:.9rem }
 }
+.intro .transport { margin:.95rem 0 .35rem }
+.transport button,.transport .check { min-height:44px }
+.play { display:inline-flex; align-items:center; justify-content:center; gap:.65rem; min-height:48px }
+.play-icon { font:700 .9em system-ui,sans-serif }
+.audio-status { color:var(--ochre); font-size:.85rem; margin:.38rem 0 }
+.audio-status:empty { display:none }
+.controls .readout { max-width:22rem }
+.active-taxa { grid-column:1/-1 }
+.taxon-chips { display:flex; flex-wrap:wrap; gap:.45rem; margin:.55rem 0 0 }
+.taxon-chips:empty { margin:0 }
+.taxon-chips button { display:inline-flex; align-items:center; gap:.55rem; min-height:44px; padding:.4rem .6rem; font-size:.86rem; text-align:left; touch-action:manipulation }
+.taxon-chips small { font-size:.72rem; color:var(--quiet); white-space:nowrap }
+.current-cue { grid-column:1/-1; color:var(--ochre); font-size:.83rem }
+#chart .tree-future .tree-line { opacity:.48 }
+#chart .tree-ended .tree-line { opacity:.71 }
+#chart [role=button]:is(:hover,:focus-visible,[aria-pressed=true]) .tree-line { opacity:1 }
+#chart .split-point { fill:#9cddd3; stroke:#17434b; stroke-width:1.2 }
+#chart .split-past .split-point { fill:#d0f5ee }
+.sample.split { background:#9cddd3; border-radius:0; width:.56rem; height:.56rem; transform:rotate(45deg) }
+.sound-library { border:1px solid var(--line); border-radius:.75rem; padding:clamp(1rem,2.7vw,1.9rem); margin-top:1.15rem }
+.sound-library p { color:var(--quiet); font-size:.88rem }
+.tone-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.5rem }
+.tone-list button { display:flex; align-items:center; justify-content:space-between; gap:.65rem; min-height:44px; font-size:.85rem; text-align:left; touch-action:manipulation }
+.tone-list button small { color:var(--quiet); font-variant-numeric:tabular-nums; white-space:nowrap }
+.sound-display { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.68rem; padding:0 clamp(.9rem,2vw,1.9rem) .9rem }
+.sound-display figure { min-width:0; margin:0; padding:.45rem .65rem; border:1px solid var(--line); border-radius:.45rem; background:#0c2530 }
+.sound-display figcaption { font-size:.74rem; color:var(--quiet); margin-bottom:.28rem }
+.sound-display canvas { display:block; width:100%; height:clamp(2.3rem,5vw,4.15rem) }

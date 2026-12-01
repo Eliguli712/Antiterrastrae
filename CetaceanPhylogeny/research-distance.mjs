@@ -70,7 +70,7 @@ export function entriesFor(tree,profiles={}) {
 export function matches(query,entry) {
  const normalized=key(query);
  if(!normalized)return true;
- const words=normalized.split(/s+/g);
+ const words=normalized.split(/\s+/u);
  const searchable=key([entry.name,entry.labelZh,entry.role,...entry.aliases,
   ...(entry.domain?[entry.domain[0],'Pelagic',entry.domain[0]==='Pelagic-Worldwide'?'全球性 大洋 开阔海':'区域 大洋 开阔海']:[]),
   ...(entry.role==='fossil'?['化石 extinct']:entry.role==='living'?['现生 extant']:['支系 分支 clade'])].filter(Boolean).join(' '));
