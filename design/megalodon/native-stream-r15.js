@@ -2,6 +2,7 @@ import{NativeSections}from'./native-section-r15.js?v=5';
 import{decodedBytes,decodeBuffer,sourceBytes,cacheInventory,setPersistence}from'./native-store-r15.js?v=2';
 const NATIVE_FACES=74293846;
 let config,sections,allParts=[],geometryStarted=false,geometryActive=false,stopped=false,naturalActive=false,naturalComplete=false,cacheRun;
+let cacheRequested=false,cachePhase='idle',cacheMessage='';
 let previewTask, volumeTask;
 const waiting=new Map();
 const stats={cacheHits:0,cacheWrites:0,sourceReads:0,sourceBytes:0};
@@ -12,12 +13,12 @@ function upload(type,id,buffer){
   postMessage({type,id,buffer},[buffer]);
  });
 }
-async function reportCache(type){
+async function reportCache(){
  const {missing,...info}=await cacheInventory(allParts);
  const missingKeys=new Set(missing.map(part=>part.sha256));
  const geometryTotal=config.geometry.chunks.length;
  const geometryAvailable=config.geometry.chunks.filter(part=>!missingKeys.has(part.sha256)).length;
- send(type,{...info,geometryTotal,geometryAvailable});
+ send('cache-progress',{...info,geometryTotal,geometryAvailable,cachePhase,cacheMessage});
  return {missing,...info};
 }
 function loadPreview(){
@@ -69,6 +70,7 @@ async function loadGeometry(){
    await upload('bundle',i,buffer);
    submitted+=chunks[i].triangles;
    send('progress',{faces:submitted,total:NATIVE_FACES});
+   if(cacheRequested&&i%5===4)void reportCache().catch(()=>{});
    if(config.constrained)prepare(i+concurrency);
   }
   if(stopped)return;
@@ -76,7 +78,7 @@ async function loadGeometry(){
   send('geometry-complete',{faces:submitted});
   loadVolume();
  }catch(e){if(!stopped)send('error',{message:String(e.message||e)});}
- finally{geometryActive=false;reportCache('cache-progress').catch(()=>{});}
+ finally{geometryActive=false;resumeCache();}
 }
 async function loadNatural(){
  if(naturalActive||naturalComplete||stopped)return;
@@ -90,32 +92,78 @@ async function loadNatural(){
   }
   if(!stopped){naturalComplete=true;send('photo-complete');}
  }catch(e){if(!stopped)send('natural-error',{message:String(e.message||e)});}
- finally{naturalActive=false;reportCache('cache-progress').catch(()=>{});}
+ finally{naturalActive=false;resumeCache();}
 }
+
+function resumeCache(){
+ if(cacheRequested&&!cacheRun&&!geometryActive&&!naturalActive)prepareCache();
+ else void reportCache().catch(()=>{});
+}
+
 function prepareCache(){
- if(cacheRun||geometryActive||naturalActive)return;
+ if(cacheRun)return;
+ cacheRequested=true;
+ cachePhase='loading';
+ cacheMessage='';
+ if(geometryActive||naturalActive){
+  void reportCache().catch(()=>{});
+  return;
+ }
+ cacheRequested=false;
  cacheRun=(async()=>{
-  const {missing,supported}=await reportCache('cache-progress');
-  if(!supported)return;
   stats.storageWarning='';
-  for(let i=0;i<missing.length;i++){
-   if(geometryActive||naturalActive)return;
-   await sourceBytes(missing[i],stats);
-   if(stats.storageWarning){
-    await reportCache('cache-progress');
-    return;
-   }
-   if(i%5===4)await reportCache('cache-progress');
+  const {missing,supported}=await reportCache();
+  if(!supported){
+   cachePhase='unavailable';
+   cacheMessage='This browser did not allow a local source cache.';
+   await reportCache();
+   return;
   }
-  await reportCache('cache-ready');
- })().catch(error=>send('cache-warning',{message:String(error.message||error)})).finally(()=>{cacheRun=null;});
+  let next=0,failed=0,lastError='',yieldToViewer=false;
+  const runners=config.constrained?1:2;
+  await Promise.all(Array.from({length:runners},async()=>{
+   while(next<missing.length&&!stats.storageWarning){
+    if(geometryActive||naturalActive){
+     yieldToViewer=true;
+     return;
+    }
+    const i=next++;
+    const part=missing[i];
+    try{await sourceBytes(part,stats);}
+    catch(error){failed++;lastError=String(error.message||error);}
+    if(i%5===4)await reportCache();
+   }
+  }));
+  if(yieldToViewer){
+   cacheRequested=true;
+   return;
+  }
+  const remaining=await cacheInventory(allParts);
+  if(!remaining.missing.length&&remaining.supported)cachePhase='complete';
+  else{
+   cachePhase='incomplete';
+   cacheMessage=stats.storageWarning
+    ?'Browser storage could not retain every source bundle.'
+    :failed?`${failed} source bundle${failed===1?'':'s'} could not be verified. ${lastError}`
+    :'Some source bundles were not retained by the browser.';
+  }
+  await reportCache();
+ })().catch(async error=>{
+  cachePhase='incomplete';
+  cacheMessage=String(error.message||error);
+  await reportCache().catch(()=>send('cache-warning',{message:cacheMessage}));
+ }).finally(()=>{
+  cacheRun=null;
+  if(cacheRequested&&!geometryActive&&!naturalActive)prepareCache();
+ });
 }
 self.onmessage=({data:d})=>{
  if(d.type==='init'){
   config=d.config;
   setPersistence(config.persistent);
   sections=new NativeSections(config,stats,p=>postMessage(p,[p.data.buffer,...(p.overlay?[p.overlay.buffer]:[]),...(p.blend?[p.blend.buffer]:[])]));
-  allParts=[...config.geometry.chunks,config.preview.file,config.volume.file,...config.mask.slabs,...(config.extra_sources||[]),...(config.natural?.chunks||[])];
+  const parts=[...config.geometry.chunks,config.preview.file,config.volume.file,...config.mask.slabs,...(config.extra_sources||[]),...(config.natural?.chunks||[])];
+  allParts=[...new Map(parts.map(part=>[part.sha256,part])).values()];
  }else if(d.type==='load-preview')loadPreview().catch(error=>send('preview-error',{message:String(error.message||error)}));
  else if(d.type==='load-volume')loadVolume();
  else if(d.type==='load-geometry')loadGeometry();
@@ -129,6 +177,6 @@ self.onmessage=({data:d})=>{
  }else if(d.type==='cancel-section')sections.cancel(d.target);
  else if(d.type==='mask'||d.type==='section')sections.request(d).catch(e=>send('mask-error',{message:e.message,target:d.target,request_id:d.request_id}));
  else if(d.type==='cache'||d.type==='cache-only')prepareCache();
- else if(d.type==='cache-status')reportCache('cache-progress').catch(e=>send('cache-warning',{message:e.message}));
+ else if(d.type==='cache-status')reportCache().catch(e=>send('cache-warning',{message:e.message}));
  else if(d.type==='natural')loadNatural();
 };

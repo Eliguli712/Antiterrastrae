@@ -1,5 +1,6 @@
 const dialog = document.querySelector('#native-study-gateway');
 const meter = dialog.querySelector('progress');
+const cacheMeter = dialog.querySelector('#study-entry-cache-progress');
 const status = dialog.querySelector('.study-entry-status');
 const cacheStatus = dialog.querySelector('.study-entry-cache');
 const enter = dialog.querySelector('.study-entry-enter');
@@ -14,11 +15,13 @@ let bootstrapError = '';
 let lastProgressAt;
 let lastFaces;
 let downloadRequested;
+let cacheRequested;
+let lastCached;
 
-function setProgress(value) {
-  if (meter.value === value && meter.parentElement.style.getPropertyValue('--study-progress')) return;
-  meter.value = value;
-  meter.parentElement.style.setProperty('--study-progress', String(value / meter.max));
+function setProgress(progress, value, max = progress.max) {
+  progress.max = max;
+  progress.value = value;
+  progress.parentElement.style.setProperty('--study-progress', String(progress.position));
 }
 
 function goToStudy() {
@@ -40,18 +43,21 @@ function showState(state, message, retryLabel = '') {
   if (retryLabel && retry.textContent !== retryLabel) retry.textContent = retryLabel;
 }
 
-function storageReadout(engine) {
-  const cache = document.querySelector('#nativeCacheStatus');
-  const {chunks} = engine.config.geometry;
-  const report = engine.cacheReport;
-  const found = Number(report?.geometryAvailable ?? cache?.dataset.geometrySources ?? 0);
-  const mb = Math.ceil(chunks.reduce((sum, part) => sum + Number(part.bytes || 0), 0) / 1e6);
-  if (found === chunks.length) return `All ${chunks.length} source bundles are in this browser’s cache.`;
-  if (report?.supported === false) return 'Browser storage is unavailable. The full mesh can still stream for this visit.';
-  if (document.querySelector('#nativeStorageStatus')?.dataset.warning) return 'Browser storage is full. The mesh can still stream for this visit.';
-  if (engine.ready && !report) return 'The full mesh is ready. Checking which source bundles were retained.';
-  if (found) return `${found} of ${chunks.length} source bundles already cached. Full source: ${mb} MB.`;
-  return `Full source: ${mb} MB. Verified downloads can be reused from this browser’s cache.`;
+function storageReadout(report) {
+  if (!report) return 'Checking this browser’s source cache…';
+  if (!report.supported) return 'Browser storage is unavailable. You can still use the online view.';
+  const counts = `Both sizes · ${report.geometryAvailable} / ${report.geometryTotal} native bundles · All sources ${report.available} / ${report.total} · ${(report.bytes / 1e6).toFixed(1)} MB retained.`;
+  return report.cacheMessage ? `${counts} ${report.cacheMessage}` : counts;
+}
+
+function cacheComplete(report) {
+  return report?.cachePhase === 'complete' && report.supported && report.total > 0 &&
+    report.available === report.total && report.geometryAvailable === report.geometryTotal;
+}
+
+function requestCache(engine) {
+  cacheRequested = true;
+  engine.prepareCache();
 }
 
 function checkViewer() {
@@ -75,42 +81,61 @@ function checkViewer() {
     lastProgressAt = now;
     engine.loadFull3D();
   }
-  if (engine.fullUnavailable || engine.unavailable) {
-    showState('paused', engine.fullUnavailable || engine.unavailable);
-    cacheStatus.textContent = 'Continue to the study to use its preview and CT videos.';
-    return;
-  }
-  if (engine.failed || engine.lost) {
-    showState('paused', 'Full 3D stopped on this device.', 'Retry full 3D');
-    cacheStatus.textContent = 'A new attempt can reuse verified bundles already in this browser.';
-    return;
+  if (!cacheRequested && engine.worker && crypto?.subtle) requestCache(engine);
+  const report = engine.cacheReport;
+  const storage = storageReadout(report);
+  if (cacheStatus.textContent !== storage) cacheStatus.textContent = storage;
+  const cached = report?.available ?? 0;
+  if (cached !== lastCached || cacheMeter.max !== (report?.total || 1)) {
+    lastCached = cached;
+    lastProgressAt = now;
+    setProgress(cacheMeter, cached, report?.total || 1);
   }
 
   const faces = engine.ready ? meter.max : Math.min(engine.faces, meter.max);
   if (faces !== lastFaces) {
     lastFaces = faces;
     lastProgressAt = now;
-    setProgress(faces);
+    setProgress(meter, faces);
+  }
+  const slow = now - lastProgressAt > 30000;
+  if (engine.failed || engine.lost) {
+    showState('paused', 'Full 3D stopped on this device. The source cache can continue.', 'Retry full 3D');
+    return;
+  }
+  if (engine.fullUnavailable || engine.unavailable) {
+    showState('paused', engine.fullUnavailable || engine.unavailable,
+      report?.cachePhase === 'incomplete' ? 'Retry source cache' : '');
+    return;
   }
   if (engine.ready) {
-    showState('ready', 'All 74,293,846 surface triangles are ready.');
-    preview.hidden = true;
-    pendingEntry ??= setTimeout(() => {
-      if (dialog.open && dialog.dataset.state === 'ready') goToStudy();
-    }, 380);
+    if (cacheComplete(report)) {
+      showState('ready', 'All 74,293,846 surface triangles and two colour fields are ready. The source cache is complete.');
+      preview.hidden = true;
+      pendingEntry ??= setTimeout(() => {
+        pendingEntry = undefined;
+        if (dialog.open && dialog.dataset.state === 'ready' && cacheComplete(engine.cacheReport)) goToStudy();
+      }, 380);
+    } else {
+      preview.hidden = false;
+      const incomplete = report?.cachePhase === 'incomplete';
+      const unavailable = report?.supported === false || report?.cachePhase === 'unavailable';
+      showState(incomplete || unavailable ? 'paused' : 'loading',
+        incomplete || unavailable ? 'Full 3D is ready. The local source cache is incomplete.' :
+          'Full 3D is ready. Verifying and retaining the remaining source bundles…',
+        incomplete ? 'Retry source cache' : slow && !unavailable ? 'Retry loading' : '');
+    }
   } else {
     const percent = Math.floor(100 * faces / meter.max);
     const progress = faces ? `${format.format(faces)} / ${format.format(meter.max)} triangles · ${percent}%` :
       'Checking this browser’s cache and preparing the full mesh…';
-    const slow = now - lastProgressAt > 30000;
     showState('loading', slow ? `${progress} Waiting for the next bundle.` : progress, slow ? 'Retry full 3D' : '');
   }
-  const storage = storageReadout(engine);
-  if (cacheStatus.textContent !== storage) cacheStatus.textContent = storage;
 }
 
 function openStudy() {
-  if (!dialog.showModal || window.__nativeSharedR15?.engine?.ready) {
+  const engine = window.__nativeSharedR15?.engine;
+  if (!dialog.showModal || (engine?.ready && cacheComplete(engine.cacheReport))) {
     goToStudy();
     return;
   }
@@ -121,9 +146,12 @@ function openStudy() {
   preview.hidden = false;
   cacheStatus.textContent = '';
   downloadRequested = false;
+  cacheRequested = false;
   lastFaces = 0;
+  lastCached = -1;
   lastProgressAt = performance.now();
-  setProgress(0);
+  setProgress(meter, 0);
+  setProgress(cacheMeter, 0, 1);
   showState('loading', 'Preparing the study viewer…');
   dialog.showModal();
   checkViewer();
@@ -140,6 +168,12 @@ for (const link of document.querySelectorAll('[data-native-study-entry]')) {
 enter.addEventListener('click', goToStudy);
 preview.addEventListener('click', goToStudy);
 retry.addEventListener('click', () => {
+  const engine = window.__nativeSharedR15?.engine;
+  if (retry.textContent === 'Retry source cache' && engine?.worker) {
+    requestCache(engine);
+    showState('loading', 'Retrying the missing source bundles…');
+    return;
+  }
   // A fresh document resets a failed module load or graphics context and keeps verified caches.
   history.replaceState(null, '', '#study');
   location.reload();
@@ -163,7 +197,7 @@ if (!location.hash || location.hash === target || location.hash === '#study') {
 }
 
 // Keep the entry dialog responsive even while downloading the 3D module and its dependencies.
-import('./native-app-r15.js?v=26').catch(error => {
+import('./native-app-r15.js?v=27').catch(error => {
   console.error('Native study viewer startup failed:', error);
   bootstrapError ||= 'The 3D viewer module could not load. Check the connection and retry.';
   checkViewer();

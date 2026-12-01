@@ -1,4 +1,4 @@
-/* Native CT study entrance. The progress value is set only from uploaded geometry. */
+/* Keep the geometry and verified browser-cache progress visible independently. */
 .study-entry-link {
   width: fit-content;
   display: inline-flex;
