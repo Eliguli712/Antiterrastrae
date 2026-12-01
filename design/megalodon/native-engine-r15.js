@@ -26,9 +26,9 @@ function isConstrainedDevice(){
  return mobile||handheld||appleTablet||navigator.connection?.saveData||(navigator.deviceMemory>0&&navigator.deviceMemory<8);
 }
 const VERT=`precision highp float;precision highp int;
-in vec3 position;in vec3 color;in vec3 photoColour;in vec3 color100;
+in vec3 position;in vec3 color;in vec3 photoColour;in vec3 color100;in float archiveStress;
 uniform float uPointSize;uniform mat4 projectionMatrix,modelViewMatrix;uniform mat3 uR,uInvR;uniform vec3 uT,uOffset,uMotionOrigin,uMotionHalfExtent,uMaskU,uMaskV;uniform float uSize;uniform int uGrid,uAppearance,uPalette100,uTubeOverlay,uPlane,uRefineSurface;uniform vec3 uPackOrigin,uPackShift;
-out vec3 vC,vSource,vColour,vPhoto,vView;out float vRough;
+out vec3 vC,vSource,vColour,vPhoto,vView;out float vRough,vArchiveVM;
 vec3 toLinear(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}
 void main(){vec3 d;float rough=0.;if(uGrid==1){
  uint word=uint(position.x)|(uint(position.y)<<16u);
@@ -46,10 +46,10 @@ void main(){vec3 d;float rough=0.;if(uGrid==1){
   float excess=max(vC.y-wall,0.);
   vC.y-=.96*width*band*excess*excess/(excess+.025);
  }
- vColour=uTubeOverlay>0?toLinear(color):(uAppearance==0?toLinear(uPalette100==1?color100:color):vec3(0.));vPhoto=uAppearance==11?toLinear(photoColour):vec3(0.);vRough=.22+.05*rough;vec4 p=modelViewMatrix*vec4(vC*uSize+uOffset,1.);vView=p.xyz;gl_Position=projectionMatrix*p;gl_PointSize=uPointSize;}`;
+ vArchiveVM=archiveStress;vColour=uTubeOverlay>0?toLinear(color):(uAppearance==0?toLinear(uPalette100==1?color100:color):vec3(0.));vPhoto=uAppearance==11?toLinear(photoColour):vec3(0.);vRough=.22+.05*rough;vec4 p=modelViewMatrix*vec4(vC*uSize+uOffset,1.);vView=p.xyz;gl_Position=projectionMatrix*p;gl_PointSize=uPointSize;}`;
 const FRAG=`precision highp float;precision highp int;precision highp sampler3D;
-in vec3 vC,vSource,vColour,vPhoto,vView;in float vRough;
-uniform sampler3D uVolume,uFossilArchive;uniform sampler2D uMask,uNeckGuide,uCTSliceBias,uFigurePhoto,uFigureDepth;
+in vec3 vC,vSource,vColour,vPhoto,vView;in float vRough,vArchiveVM;
+uniform sampler3D uVolume,uFossilArchive;uniform sampler2D uMask,uNeckGuide,uCTSliceBias,uFigurePhoto,uFigureDepth,uArchivePalette;
 uniform int uFigurePhotoReady,uFossilArchiveReady,uGrid,uCavityInward;
 uniform vec3 uFossilArchiveOrigin,uFossilArchiveExtent;
 uniform vec4 uFigurePhotoBounds;
@@ -227,8 +227,13 @@ void main(){
   return;
  }
  if(uAppearance==11&&uPlane==0){result=vec4(mix(toSRGB(vPhoto),vec3(.048),ink*.94),1.);return;}
+ if(uAppearance==12&&uPlane==0){
+  vec3 c=texture(uArchivePalette,vec2((255.*vArchiveVM+.5)/256.,.5)).rgb;
+  result=vec4(mix(c,vec3(.048),ink*.93),1.);
+  return;
+ }
  if(uAppearance==0&&uPlane==0){result=vec4(mix(toSRGB(vColour),vec3(.048),ink*.93),1.);return;}
- if(uPlane==1&&(uAppearance==0||uAppearance==1||uAppearance==6||uAppearance==8||uAppearance==9)){vec3 c=vec3(mask);if(uAppearance==6){vec3 dd=vSource-uMaskOrigin;vec2 cell=vec2(dot(dd,uMaskU),dot(dd,uMaskV))/uMaskSpacing,edge=min(fract(cell),1.-fract(cell));vec2 pixel=max(fwidth(cell),vec2(.0001));float zoomed=1.-smoothstep(.5,1.2,max(pixel.x,pixel.y));float grid=1.-smoothstep(.02,.075,min(edge.x,edge.y));c=mix(c,vec3(.23,.46,.52),grid*zoomed*.65);}result=vec4(boundaryTint(c,boundaryWeight,boundaryLine),coverage);return;}
+ if(uPlane==1&&(uAppearance==0||uAppearance==1||uAppearance==6||uAppearance==8||uAppearance==9||uAppearance==12)){vec3 c=vec3(mask);if(uAppearance==6){vec3 dd=vSource-uMaskOrigin;vec2 cell=vec2(dot(dd,uMaskU),dot(dd,uMaskV))/uMaskSpacing,edge=min(fract(cell),1.-fract(cell));vec2 pixel=max(fwidth(cell),vec2(.0001));float zoomed=1.-smoothstep(.5,1.2,max(pixel.x,pixel.y));float grid=1.-smoothstep(.02,.075,min(edge.x,edge.y));c=mix(c,vec3(.23,.46,.52),grid*zoomed*.65);}result=vec4(boundaryTint(c,boundaryWeight,boundaryLine),coverage);return;}
  vec3 uvw=(vSource-uVolumeOrigin)/uVolumeExtent;bool inVolume=inCT(uvw);
  vec4 density=uVolumeReady==1&&inVolume&&intensityMode()?texture(uVolume,uvw):vec4(.72,.72,.72,1.);
  float value=ctValue(density,uvw,uVolumeReady==1&&inVolume);
@@ -282,13 +287,17 @@ export class NativeEngine{
   rgba.needsUpdate=true;
   const depthMap=new THREE.DataTexture(new Float32Array([1e3]),1,1,THREE.RedFormat,THREE.FloatType);
   depthMap.needsUpdate=true;
-  this.uniforms={uFigurePhoto:{value:rgba},uFigureDepth:{value:depthMap},uFigurePhotoReady:{value:0},
+  const archivePalette=config.archive?.turbo||Array.from({length:256},()=>[0,0,0]);
+  const archiveTexture=new THREE.DataTexture(Uint8Array.from(archivePalette.flatMap(rgb=>[...rgb,255])),256,1,THREE.RGBAFormat);
+  archiveTexture.minFilter=archiveTexture.magFilter=THREE.LinearFilter;
+  archiveTexture.needsUpdate=true;
+  this.uniforms={uArchivePalette:{value:archiveTexture},uFigurePhoto:{value:rgba},uFigureDepth:{value:depthMap},uFigurePhotoReady:{value:0},
    uFossilArchive:{value:stub.clone()},uFossilArchiveReady:{value:0},uFossilArchiveOrigin:{value:new THREE.Vector3()},uFossilArchiveExtent:{value:new THREE.Vector3(1,1,1)},
    uFigurePhotoBounds:{value:new THREE.Vector4(0,0,1,1)},uCTSliceBias:{value:sliceBias},uRefineSurface:{value:1},uNeckGuide:{value:neckTexture},uPointSize:{value:2},uPoints:{value:0},uContour:{value:0},uTubeOverlay:{value:0},uTubeSlab:{value:0},uPalette100:{value:0},uContourCoverage:{value:1},uCavityInward:{value:0},uR:{value:r},uInvR:{value:inverse},uT:{value:new THREE.Vector3(...config.geometry.display_affine_T)},uOffset:{value:new THREE.Vector3()},uMotionOrigin:{value:new THREE.Vector3()},uMotionHalfExtent:{value:new THREE.Vector3()},uSize:{value:.5},uGrid:{value:0},uPackOrigin:{value:new THREE.Vector3()},uPackShift:{value:new THREE.Vector3()},uVolume:{value:stub},uMask:{value:mask},uVolumeOrigin:{value:new THREE.Vector3(...v.source_edge_origin_xyz_mm)},uVolumeExtent:{value:new THREE.Vector3(...v.shape_xyz.map(n=>n*v.display_spacing_mm))},uTexel:{value:new THREE.Vector3(...v.shape_xyz.map(n=>1/n))},uVolumeReady:{value:0},uAxis:{value:new THREE.Vector3(0,1,0)},uClip:{value:0},uSide:{value:1},uRoot:{value:1.3},uTransition:{value:10},uCurvature:{value:8},uMaskSpacing:{value:.018},uMaskU:{value:new THREE.Vector3(1,0,0)},uMaskV:{value:new THREE.Vector3(0,1,0)},uPCACenter:{value:new THREE.Vector3(...config.pca.center_scanner_mm)},uClipEnabled:{value:0},uNativeClip:{value:0},uPart:{value:0},uAppearance:{value:0},uPlane:{value:0},uMaskBefore:{value:1},uMaskOrigin:{value:new THREE.Vector3(...config.mask.scanner_origin_xyz_mm.map(x=>x-.009))},uMaskExtent:{value:new THREE.Vector3(config.mask.native_shape_zyx[2]*.018,config.mask.native_shape_zyx[1]*.018,.018)}};
   this.material=new THREE.RawShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:this.uniforms,glslVersion:THREE.GLSL3,side:THREE.DoubleSide,toneMapped:false,alphaToCoverage:true});
   this.configureMotionPlanes();
   try{
-   this.worker=new Worker(new URL('./native-stream-r15.js?v=11',import.meta.url),{type:'module'});
+   this.worker=new Worker(new URL('./native-stream-r15.js?v=12',import.meta.url),{type:'module'});
    this.worker.onmessage=e=>{try{this.message(e.data);}catch(error){this.fail(error.message);}};
    this.worker.onerror=()=>this.fail('The native data worker stopped. Static renders and cavity videos remain available.');
   }catch{
@@ -512,16 +521,18 @@ export class NativeEngine{
   if(this.failed&&['preview','bundle','photo-bundle','photo-complete','volume','progress','geometry-complete'].includes(d.type))return;
   if(d.type==='preview'){
    this.previewLoading=false;
-   if(!this.ready&&!this.preview)this.makePreview(d.buffer);
+   if(!this.ready&&!this.preview)this.makePreview(d.buffer,d.archive);
   }
   else if(d.type==='preview-error'){
    this.previewLoading=false;
    if(!this.fullLoading&&!this.ready)this.hooks.graphicsState?.('preview-error');
    this.hooks.note?.('The light 3D preview could not be loaded. Reload to try again.');
   }
-  else if(d.type==='bundle'){const p=arrays(d.buffer),group=new THREE.Group();group.visible=false;let count=0;
-   for(const m of p.header.meshlets){const prefix=m.prefix,position=p.out[prefix+'_grid'],index=p.out[prefix+'_index'],colour=p.out[prefix+'_c50'],colour100=p.out[prefix+'_c100'],rough=p.out[prefix+'_rough'];if(position.length!==m.vertices*3||index.length!==m.triangles*3||m.source_first_face!==p.header.source_first_face+count)throw Error('Native meshlet coverage mismatch');if(colour.length!==m.vertices*3||colour100.length!==m.vertices*3||rough.length!==m.vertices)throw Error('Native meshlet attribute length mismatch');const grid=packNativeGrid(position,rough),geometry=readonlyGeometry(grid.packed,index,colour,2),mesh=new THREE.Mesh(geometry,this.material);geometry.setAttribute('color100',released(new Uint8Array(colour100),3,true));this.bindPackedGrid(mesh,grid);mesh.frustumCulled=false;mesh.userData.nativeFaceCount=m.triangles;group.add(mesh);count+=m.triangles;}
-   if(count!==p.header.triangles)throw Error('Native bundle face count mismatch');this.scene.add(group);const points=new THREE.Group();points.visible=false;for(const mesh of group.children){const g=new THREE.BufferGeometry();for(const name of['position','color','photoColour','color100'])g.setAttribute(name,mesh.geometry.getAttribute(name));g.boundingSphere=mesh.geometry.boundingSphere;const point=new THREE.Points(g,this.material);point.onBeforeRender=mesh.onBeforeRender;point.frustumCulled=false;points.add(point);this.pointCount+=mesh.geometry.getAttribute('position').count;}this.pointGroups[d.id]=points;this.pointScene.add(points);this.bundles[d.id]=group;this.uploadQueue.push({group,id:d.id,faces:count});this.dirty=true;
+  else if(d.type==='bundle'){const p=arrays(d.buffer),group=new THREE.Group();group.visible=false;let count=0,archiveOffset=0;
+   const archive=d.archive?new Uint8Array(d.archive):null;
+   if(this.config.archive&&(!archive||archive.length!==p.header.meshlets.reduce((sum,m)=>sum+m.vertices,0)))throw Error('Archive stress coverage does not match the native meshlets');
+   for(const m of p.header.meshlets){const prefix=m.prefix,position=p.out[prefix+'_grid'],index=p.out[prefix+'_index'],colour=p.out[prefix+'_c50'],colour100=p.out[prefix+'_c100'],rough=p.out[prefix+'_rough'];if(position.length!==m.vertices*3||index.length!==m.triangles*3||m.source_first_face!==p.header.source_first_face+count)throw Error('Native meshlet coverage mismatch');if(colour.length!==m.vertices*3||colour100.length!==m.vertices*3||rough.length!==m.vertices)throw Error('Native meshlet attribute length mismatch');const grid=packNativeGrid(position,rough),geometry=readonlyGeometry(grid.packed,index,colour,2),mesh=new THREE.Mesh(geometry,this.material);geometry.setAttribute('color100',released(new Uint8Array(colour100),3,true));if(archive){geometry.setAttribute('archiveStress',released(archive.subarray(archiveOffset,archiveOffset+m.vertices),1,true));archiveOffset+=m.vertices;}this.bindPackedGrid(mesh,grid);mesh.frustumCulled=false;mesh.userData.nativeFaceCount=m.triangles;group.add(mesh);count+=m.triangles;}
+   if(count!==p.header.triangles)throw Error('Native bundle face count mismatch');this.scene.add(group);const points=new THREE.Group();points.visible=false;for(const mesh of group.children){const g=new THREE.BufferGeometry();for(const name of['position','color','photoColour','color100','archiveStress']){const attr=mesh.geometry.getAttribute(name);if(attr)g.setAttribute(name,attr);};g.boundingSphere=mesh.geometry.boundingSphere;const point=new THREE.Points(g,this.material);point.onBeforeRender=mesh.onBeforeRender;point.frustumCulled=false;points.add(point);this.pointCount+=mesh.geometry.getAttribute('position').count;}this.pointGroups[d.id]=points;this.pointScene.add(points);this.bundles[d.id]=group;this.uploadQueue.push({group,id:d.id,faces:count});this.dirty=true;
   }else if(d.type==='photo-bundle'){const p=arrays(d.buffer),group=this.bundles[d.id],points=this.pointGroups[d.id];if(!group)throw Error('Photo field has no native geometry');for(let j=0;j<p.header.meshlets.length;j++){const m=p.header.meshlets[j],rgb=p.out[m.prefix+'_cnatural'];if(!rgb||rgb.length!==group.children[j].geometry.getAttribute('position').count*3)throw Error('Photo colour correspondence mismatch');let a=group.children[j].geometry.getAttribute('photoColour');if(a===group.children[j].geometry.getAttribute('color'))a=released(new Uint8Array(rgb),3,true);else{a.array=new Uint8Array(rgb);a.needsUpdate=true;}group.children[j].geometry.setAttribute('photoColour',a);points.children[j].geometry.setAttribute('photoColour',a);this.photoVertices+=a.count;}this.photoQueue.push({group,id:d.id});this.dirty=true;}
   else if(d.type==='photo-complete'){if(this.photoVertices!==this.pointCount)return this.fail('Photo vertex coverage mismatch');this.photoReady=true;this.resolvePhoto?.();this.hooks.photoReady?.();this.dirty=true;}
   else if(d.type==='volume')this.setVolume(d.buffer);
@@ -542,10 +553,14 @@ export class NativeEngine{
    this.material.uniformsNeedUpdate=true;
   };
  }
- makePreview(buffer){
+ makePreview(buffer,archive){
   const {header,out}=arrays(buffer);
   const geometry=readonlyGeometry(new Float32Array(out.positions),new Uint32Array(out.indices),new Uint8Array(out.colors50));
   geometry.setAttribute('color100',released(new Uint8Array(out.colors100),3,true));
+  if(this.config.archive){
+   if(!archive||archive.byteLength!==geometry.getAttribute('position').count)throw Error('Archive stress preview coverage mismatch');
+   geometry.setAttribute('archiveStress',released(new Uint8Array(archive),1,true));
+  }
   this.preview=new THREE.Mesh(geometry,this.material);
   this.preview.frustumCulled=false;
   this.preview.userData.faces=header.triangles;

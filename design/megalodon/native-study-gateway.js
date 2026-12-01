@@ -46,7 +46,7 @@ function showState(state, message, retryLabel = '') {
 function storageReadout(report) {
   if (!report) return 'Checking this browser’s source cache…';
   if (!report.supported) return 'Browser storage is unavailable. You can still use the online view.';
-  const counts = `Both sizes · ${report.geometryAvailable} / ${report.geometryTotal} native bundles · All sources ${report.available} / ${report.total} · ${(report.bytes / 1e6).toFixed(1)} MB retained.`;
+  const counts = `Shared native geometry · ${report.geometryAvailable} / ${report.geometryTotal} native bundles · All sources ${report.available} / ${report.total} · ${(report.bytes / 1e6).toFixed(1)} MB retained.`;
   return report.cacheMessage ? `${counts} ${report.cacheMessage}` : counts;
 }
 
@@ -110,7 +110,7 @@ function checkViewer() {
   }
   if (engine.ready) {
     if (cacheComplete(report)) {
-      showState('ready', 'All 74,293,846 surface triangles and two colour fields are ready. The source cache is complete.');
+      showState('ready', 'All 74,293,846 surface triangles and the specimen-scale von Mises field are ready. The source cache is complete.');
       preview.hidden = true;
       pendingEntry ??= setTimeout(() => {
         pendingEntry = undefined;
@@ -197,7 +197,7 @@ if (!location.hash || location.hash === target || location.hash === '#study') {
 }
 
 // Keep the entry dialog responsive even while downloading the 3D module and its dependencies.
-import('./native-app-r15.js?v=27').catch(error => {
+import('./native-app-r15.js?v=28').catch(error => {
   console.error('Native study viewer startup failed:', error);
   bootstrapError ||= 'The 3D viewer module could not load. Check the connection and retry.';
   checkViewer();

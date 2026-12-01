@@ -1,0 +1,2069 @@
+{
+  "schema": "native74-archived-von-mises-display-v1",
+  "geometry_source_sha256": "69928fc1d776a0cb2cd3da389802e0b08d226395005bbf4a2094180e90622b73",
+  "source_faces": 74293846,
+  "source_vertices": 37951699,
+  "native_longitudinal_height_mm": 51.63315333301228,
+  "source_case": "Figure 1(c) \u00b7 historical COMSOL export",
+  "source_sha256": "5617ee4bea61d8e459a4d4ca912cb6b4d1c90d109cf0353eb44a320bfcc00ee6",
+  "source_sample_count": 191031,
+  "projected_native_scalar_sha256": "88c34020f9fae0c2ef5cfd3c5b342d1d09b5dd24693c876884264b9b47a57ceb",
+  "source_coordinate_registration": "Native 18 um Z -> legacy forced 16 um Z for the archived sample lookup.",
+  "load_provenance": "Undocumented historical load; no new mechanical solve or stress rescaling.",
+  "native_projection": "Original archived nearest-sample field in native vertex order. Every lossless meshlet index was reconstructed from original face IDs and compared exactly against the published geometry.",
+  "encoding": "Gzip raw unsigned 8-bit Turbo indices concatenated per meshlet in exact published meshlet order.",
+  "colourbar_Pa": {
+    "min": 56766.44283690944,
+    "max": 326888.21709539363,
+    "scale": "linear",
+    "palette": "Matplotlib Turbo",
+    "lighting_for_quantitative_view": "unlit"
+  },
+  "turbo": [
+    [
+      48,
+      18,
+      59
+    ],
+    [
+      50,
+      21,
+      67
+    ],
+    [
+      51,
+      24,
+      74
+    ],
+    [
+      52,
+      27,
+      81
+    ],
+    [
+      53,
+      30,
+      88
+    ],
+    [
+      54,
+      33,
+      95
+    ],
+    [
+      55,
+      36,
+      102
+    ],
+    [
+      56,
+      39,
+      109
+    ],
+    [
+      57,
+      42,
+      115
+    ],
+    [
+      58,
+      45,
+      121
+    ],
+    [
+      59,
+      47,
+      128
+    ],
+    [
+      60,
+      50,
+      134
+    ],
+    [
+      61,
+      53,
+      139
+    ],
+    [
+      62,
+      56,
+      145
+    ],
+    [
+      63,
+      59,
+      151
+    ],
+    [
+      63,
+      62,
+      156
+    ],
+    [
+      64,
+      64,
+      162
+    ],
+    [
+      65,
+      67,
+      167
+    ],
+    [
+      65,
+      70,
+      172
+    ],
+    [
+      66,
+      73,
+      177
+    ],
+    [
+      66,
+      75,
+      181
+    ],
+    [
+      67,
+      78,
+      186
+    ],
+    [
+      68,
+      81,
+      191
+    ],
+    [
+      68,
+      84,
+      195
+    ],
+    [
+      68,
+      86,
+      199
+    ],
+    [
+      69,
+      89,
+      203
+    ],
+    [
+      69,
+      92,
+      207
+    ],
+    [
+      69,
+      94,
+      211
+    ],
+    [
+      70,
+      97,
+      214
+    ],
+    [
+      70,
+      100,
+      218
+    ],
+    [
+      70,
+      102,
+      221
+    ],
+    [
+      70,
+      105,
+      224
+    ],
+    [
+      70,
+      107,
+      227
+    ],
+    [
+      71,
+      110,
+      230
+    ],
+    [
+      71,
+      113,
+      233
+    ],
+    [
+      71,
+      115,
+      235
+    ],
+    [
+      71,
+      118,
+      238
+    ],
+    [
+      71,
+      120,
+      240
+    ],
+    [
+      71,
+      123,
+      242
+    ],
+    [
+      70,
+      125,
+      244
+    ],
+    [
+      70,
+      128,
+      246
+    ],
+    [
+      70,
+      130,
+      248
+    ],
+    [
+      70,
+      133,
+      250
+    ],
+    [
+      70,
+      135,
+      251
+    ],
+    [
+      69,
+      138,
+      252
+    ],
+    [
+      69,
+      140,
+      253
+    ],
+    [
+      68,
+      143,
+      254
+    ],
+    [
+      67,
+      145,
+      254
+    ],
+    [
+      66,
+      148,
+      255
+    ],
+    [
+      65,
+      150,
+      255
+    ],
+    [
+      64,
+      153,
+      255
+    ],
+    [
+      62,
+      155,
+      254
+    ],
+    [
+      61,
+      158,
+      254
+    ],
+    [
+      59,
+      160,
+      253
+    ],
+    [
+      58,
+      163,
+      252
+    ],
+    [
+      56,
+      165,
+      251
+    ],
+    [
+      55,
+      168,
+      250
+    ],
+    [
+      53,
+      171,
+      248
+    ],
+    [
+      51,
+      173,
+      247
+    ],
+    [
+      49,
+      175,
+      245
+    ],
+    [
+      47,
+      178,
+      244
+    ],
+    [
+      46,
+      180,
+      242
+    ],
+    [
+      44,
+      183,
+      240
+    ],
+    [
+      42,
+      185,
+      238
+    ],
+    [
+      40,
+      188,
+      235
+    ],
+    [
+      39,
+      190,
+      233
+    ],
+    [
+      37,
+      192,
+      231
+    ],
+    [
+      35,
+      195,
+      228
+    ],
+    [
+      34,
+      197,
+      226
+    ],
+    [
+      32,
+      199,
+      223
+    ],
+    [
+      31,
+      201,
+      221
+    ],
+    [
+      30,
+      203,
+      218
+    ],
+    [
+      28,
+      205,
+      216
+    ],
+    [
+      27,
+      208,
+      213
+    ],
+    [
+      26,
+      210,
+      210
+    ],
+    [
+      26,
+      212,
+      208
+    ],
+    [
+      25,
+      213,
+      205
+    ],
+    [
+      24,
+      215,
+      202
+    ],
+    [
+      24,
+      217,
+      200
+    ],
+    [
+      24,
+      219,
+      197
+    ],
+    [
+      24,
+      221,
+      194
+    ],
+    [
+      24,
+      222,
+      192
+    ],
+    [
+      24,
+      224,
+      189
+    ],
+    [
+      25,
+      226,
+      187
+    ],
+    [
+      25,
+      227,
+      185
+    ],
+    [
+      26,
+      228,
+      182
+    ],
+    [
+      28,
+      230,
+      180
+    ],
+    [
+      29,
+      231,
+      178
+    ],
+    [
+      31,
+      233,
+      175
+    ],
+    [
+      32,
+      234,
+      172
+    ],
+    [
+      34,
+      235,
+      170
+    ],
+    [
+      37,
+      236,
+      167
+    ],
+    [
+      39,
+      238,
+      164
+    ],
+    [
+      42,
+      239,
+      161
+    ],
+    [
+      44,
+      240,
+      158
+    ],
+    [
+      47,
+      241,
+      155
+    ],
+    [
+      50,
+      242,
+      152
+    ],
+    [
+      53,
+      243,
+      148
+    ],
+    [
+      56,
+      244,
+      145
+    ],
+    [
+      60,
+      245,
+      142
+    ],
+    [
+      63,
+      246,
+      138
+    ],
+    [
+      67,
+      247,
+      135
+    ],
+    [
+      70,
+      248,
+      132
+    ],
+    [
+      74,
+      248,
+      128
+    ],
+    [
+      78,
+      249,
+      125
+    ],
+    [
+      82,
+      250,
+      122
+    ],
+    [
+      85,
+      250,
+      118
+    ],
+    [
+      89,
+      251,
+      115
+    ],
+    [
+      93,
+      252,
+      111
+    ],
+    [
+      97,
+      252,
+      108
+    ],
+    [
+      101,
+      253,
+      105
+    ],
+    [
+      105,
+      253,
+      102
+    ],
+    [
+      109,
+      254,
+      98
+    ],
+    [
+      113,
+      254,
+      95
+    ],
+    [
+      117,
+      254,
+      92
+    ],
+    [
+      121,
+      254,
+      89
+    ],
+    [
+      125,
+      255,
+      86
+    ],
+    [
+      128,
+      255,
+      83
+    ],
+    [
+      132,
+      255,
+      81
+    ],
+    [
+      136,
+      255,
+      78
+    ],
+    [
+      139,
+      255,
+      75
+    ],
+    [
+      143,
+      255,
+      73
+    ],
+    [
+      146,
+      255,
+      71
+    ],
+    [
+      150,
+      254,
+      68
+    ],
+    [
+      153,
+      254,
+      66
+    ],
+    [
+      156,
+      254,
+      64
+    ],
+    [
+      159,
+      253,
+      63
+    ],
+    [
+      161,
+      253,
+      61
+    ],
+    [
+      164,
+      252,
+      60
+    ],
+    [
+      167,
+      252,
+      58
+    ],
+    [
+      169,
+      251,
+      57
+    ],
+    [
+      172,
+      251,
+      56
+    ],
+    [
+      175,
+      250,
+      55
+    ],
+    [
+      177,
+      249,
+      54
+    ],
+    [
+      180,
+      248,
+      54
+    ],
+    [
+      183,
+      247,
+      53
+    ],
+    [
+      185,
+      246,
+      53
+    ],
+    [
+      188,
+      245,
+      52
+    ],
+    [
+      190,
+      244,
+      52
+    ],
+    [
+      193,
+      243,
+      52
+    ],
+    [
+      195,
+      241,
+      52
+    ],
+    [
+      198,
+      240,
+      52
+    ],
+    [
+      200,
+      239,
+      52
+    ],
+    [
+      203,
+      237,
+      52
+    ],
+    [
+      205,
+      236,
+      52
+    ],
+    [
+      208,
+      234,
+      52
+    ],
+    [
+      210,
+      233,
+      53
+    ],
+    [
+      212,
+      231,
+      53
+    ],
+    [
+      215,
+      229,
+      53
+    ],
+    [
+      217,
+      228,
+      54
+    ],
+    [
+      219,
+      226,
+      54
+    ],
+    [
+      221,
+      224,
+      55
+    ],
+    [
+      223,
+      223,
+      55
+    ],
+    [
+      225,
+      221,
+      55
+    ],
+    [
+      227,
+      219,
+      56
+    ],
+    [
+      229,
+      217,
+      56
+    ],
+    [
+      231,
+      215,
+      57
+    ],
+    [
+      233,
+      213,
+      57
+    ],
+    [
+      235,
+      211,
+      57
+    ],
+    [
+      236,
+      209,
+      58
+    ],
+    [
+      238,
+      207,
+      58
+    ],
+    [
+      239,
+      205,
+      58
+    ],
+    [
+      241,
+      203,
+      58
+    ],
+    [
+      242,
+      201,
+      58
+    ],
+    [
+      244,
+      199,
+      58
+    ],
+    [
+      245,
+      197,
+      58
+    ],
+    [
+      246,
+      195,
+      58
+    ],
+    [
+      247,
+      193,
+      58
+    ],
+    [
+      248,
+      190,
+      57
+    ],
+    [
+      249,
+      188,
+      57
+    ],
+    [
+      250,
+      186,
+      57
+    ],
+    [
+      251,
+      184,
+      56
+    ],
+    [
+      251,
+      182,
+      55
+    ],
+    [
+      252,
+      179,
+      54
+    ],
+    [
+      252,
+      177,
+      54
+    ],
+    [
+      253,
+      174,
+      53
+    ],
+    [
+      253,
+      172,
+      52
+    ],
+    [
+      254,
+      169,
+      51
+    ],
+    [
+      254,
+      167,
+      50
+    ],
+    [
+      254,
+      164,
+      49
+    ],
+    [
+      254,
+      161,
+      48
+    ],
+    [
+      254,
+      158,
+      47
+    ],
+    [
+      254,
+      155,
+      45
+    ],
+    [
+      254,
+      153,
+      44
+    ],
+    [
+      254,
+      150,
+      43
+    ],
+    [
+      254,
+      147,
+      42
+    ],
+    [
+      254,
+      144,
+      41
+    ],
+    [
+      253,
+      141,
+      39
+    ],
+    [
+      253,
+      138,
+      38
+    ],
+    [
+      252,
+      135,
+      37
+    ],
+    [
+      252,
+      132,
+      35
+    ],
+    [
+      251,
+      129,
+      34
+    ],
+    [
+      251,
+      126,
+      33
+    ],
+    [
+      250,
+      123,
+      31
+    ],
+    [
+      249,
+      120,
+      30
+    ],
+    [
+      249,
+      117,
+      29
+    ],
+    [
+      248,
+      114,
+      28
+    ],
+    [
+      247,
+      111,
+      26
+    ],
+    [
+      246,
+      108,
+      25
+    ],
+    [
+      245,
+      105,
+      24
+    ],
+    [
+      244,
+      102,
+      23
+    ],
+    [
+      243,
+      99,
+      21
+    ],
+    [
+      242,
+      96,
+      20
+    ],
+    [
+      241,
+      93,
+      19
+    ],
+    [
+      240,
+      91,
+      18
+    ],
+    [
+      239,
+      88,
+      17
+    ],
+    [
+      237,
+      85,
+      16
+    ],
+    [
+      236,
+      83,
+      15
+    ],
+    [
+      235,
+      80,
+      14
+    ],
+    [
+      234,
+      78,
+      13
+    ],
+    [
+      232,
+      75,
+      12
+    ],
+    [
+      231,
+      73,
+      12
+    ],
+    [
+      229,
+      71,
+      11
+    ],
+    [
+      228,
+      69,
+      10
+    ],
+    [
+      226,
+      67,
+      10
+    ],
+    [
+      225,
+      65,
+      9
+    ],
+    [
+      223,
+      63,
+      8
+    ],
+    [
+      221,
+      61,
+      8
+    ],
+    [
+      220,
+      59,
+      7
+    ],
+    [
+      218,
+      57,
+      7
+    ],
+    [
+      216,
+      55,
+      6
+    ],
+    [
+      214,
+      53,
+      6
+    ],
+    [
+      212,
+      51,
+      5
+    ],
+    [
+      210,
+      49,
+      5
+    ],
+    [
+      208,
+      47,
+      5
+    ],
+    [
+      206,
+      45,
+      4
+    ],
+    [
+      204,
+      43,
+      4
+    ],
+    [
+      202,
+      42,
+      4
+    ],
+    [
+      200,
+      40,
+      3
+    ],
+    [
+      197,
+      38,
+      3
+    ],
+    [
+      195,
+      37,
+      3
+    ],
+    [
+      193,
+      35,
+      2
+    ],
+    [
+      190,
+      33,
+      2
+    ],
+    [
+      188,
+      32,
+      2
+    ],
+    [
+      185,
+      30,
+      2
+    ],
+    [
+      183,
+      29,
+      2
+    ],
+    [
+      180,
+      27,
+      1
+    ],
+    [
+      178,
+      26,
+      1
+    ],
+    [
+      175,
+      24,
+      1
+    ],
+    [
+      172,
+      23,
+      1
+    ],
+    [
+      169,
+      22,
+      1
+    ],
+    [
+      167,
+      20,
+      1
+    ],
+    [
+      164,
+      19,
+      1
+    ],
+    [
+      161,
+      18,
+      1
+    ],
+    [
+      158,
+      16,
+      1
+    ],
+    [
+      155,
+      15,
+      1
+    ],
+    [
+      152,
+      14,
+      1
+    ],
+    [
+      149,
+      13,
+      1
+    ],
+    [
+      146,
+      11,
+      1
+    ],
+    [
+      142,
+      10,
+      1
+    ],
+    [
+      139,
+      9,
+      2
+    ],
+    [
+      136,
+      8,
+      2
+    ],
+    [
+      133,
+      7,
+      2
+    ],
+    [
+      129,
+      6,
+      2
+    ],
+    [
+      126,
+      5,
+      2
+    ],
+    [
+      122,
+      4,
+      3
+    ]
+  ],
+  "preview_source": "Existing labelled lightweight closed-solid proxy; positions inverse-transformed into native coordinates and mapped in the same legacy registration to the archived scalar samples.",
+  "preview_max_sample_distance_legacy_units": 0.39230425561269044,
+  "preview": {
+    "url": "./assets/archive-von-mises-r30/preview.u8.gz",
+    "bytes": 74635,
+    "sha256": "696fc837f962e6ef62749c24fc247406675f9cf053e35ef2b3c8e11aad66a5a9",
+    "decoded_bytes": 82615,
+    "decoded_sha256": "c65900e07ce988e96912333abc9c914f8fd3bb8f0e4d7d76dfe0a02efc96bbf8",
+    "vertices": 82615,
+    "triangles": 165942,
+    "preview_only": true,
+    "geometry_sha256": "6b2af2cdca100e586dc376a596c82e005fc8ca1856bda7e68d1efa8369c230a0"
+  },
+  "chunks": [
+    {
+      "url": "./assets/archive-von-mises-r30/native-00.u8.gz",
+      "bytes": 122142,
+      "sha256": "63e0ba82f75699deb81565a299f910d8377bff286d15a4221c5767ad5f6600b3",
+      "decoded_bytes": 514004,
+      "decoded_sha256": "bf5bcb59d0d05749067f3edb65e0357b4cff9b94c8fee45ba0a0057a9649936b",
+      "source_first_face": 0,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-01.u8.gz",
+      "bytes": 146009,
+      "sha256": "f49ca832238f8d232671285b2e7b7f713cbf3f0b2176b8b4a77d4590110ee346",
+      "decoded_bytes": 522879,
+      "decoded_sha256": "ee469f1261ed50f19591875aae1d3640d9f114e9ab3ca8458d80830996aca3a6",
+      "source_first_face": 1000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-02.u8.gz",
+      "bytes": 156009,
+      "sha256": "e49e00e066c99d22d52a53f396d99d2faac5471bb7d43c3144131f6389a64951",
+      "decoded_bytes": 527379,
+      "decoded_sha256": "e819415bf75c0a8595d8d3cfc021f8024b0c378b189fe71a1f6f601429ba194c",
+      "source_first_face": 2000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-03.u8.gz",
+      "bytes": 164301,
+      "sha256": "cda070677e44ebd7b4e1134a3321a8891a5bb1d8746052f2c7b2fa8015c9dc11",
+      "decoded_bytes": 530990,
+      "decoded_sha256": "c0853536fbb03d33941e2986399325c00f743869b6cef14c9892dc9e5c08cb3c",
+      "source_first_face": 3000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-04.u8.gz",
+      "bytes": 167241,
+      "sha256": "dd3407a9fd6cdfda48c57c120c1b74e22bcb8b24e1af70e64b3534d58bf38527",
+      "decoded_bytes": 536262,
+      "decoded_sha256": "137640873cf9af8241d07b1a64df7800971188fd86909dc0c46d90ac177ebf6f",
+      "source_first_face": 4000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-05.u8.gz",
+      "bytes": 171816,
+      "sha256": "6a6c36cfd07bf5a335b795b8434810e8c096bc0faf9b83b7ecfbdf16bd19b3bf",
+      "decoded_bytes": 540702,
+      "decoded_sha256": "a624d2d5082d01df552c53e9193af33de5bf170defb0113edc38a403f0b6af32",
+      "source_first_face": 5000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-06.u8.gz",
+      "bytes": 177282,
+      "sha256": "998f8f4d9776f6801117b3629042a391cc6ce987f822191c28a87cdd3061a523",
+      "decoded_bytes": 543676,
+      "decoded_sha256": "3cf27ccdeaf417713ac9bfb06168847d0d2a9d697bf6d26d217971fcaba42f73",
+      "source_first_face": 6000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-07.u8.gz",
+      "bytes": 176210,
+      "sha256": "1551120501a2c34d8bc25764204832fb3b33f1b003b0a9c3c3f417702b07df41",
+      "decoded_bytes": 552431,
+      "decoded_sha256": "5e5c1fe5fa387130b7f442a22127282b640bf676cd4acda59ca64afaaa5e7a45",
+      "source_first_face": 7000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-08.u8.gz",
+      "bytes": 175097,
+      "sha256": "8282c622188ac01f1f2b480872e7342f096b6d56dd54ff4df35e7a4b8d2a31f5",
+      "decoded_bytes": 556113,
+      "decoded_sha256": "3748b1557508bf782ebc24d47a96a30cf9e98505ab1e39ef4f684261702a541d",
+      "source_first_face": 8000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-09.u8.gz",
+      "bytes": 176477,
+      "sha256": "0656076a24b6f0c02b798a5a1f5fc92bc33b951ff578e41e6b62c0cd135aa558",
+      "decoded_bytes": 556706,
+      "decoded_sha256": "ebed9559260b4aab40eba6a223dac0764629378786b4743c4973940fa0a633e1",
+      "source_first_face": 9000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-10.u8.gz",
+      "bytes": 187186,
+      "sha256": "371c0cc04dde07c1ad9b31e0a16e10aaf4ad41b3a14c414d62fe939f5eb0a468",
+      "decoded_bytes": 571537,
+      "decoded_sha256": "f5aeb803936d42906604408fd8de0982c3112ae37933a4f31f5c0b890e97bf4d",
+      "source_first_face": 10000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-11.u8.gz",
+      "bytes": 185544,
+      "sha256": "22485d639044bfd091ba3a2ce82b69c8cec99091c8ea0dce044b20c1124a90e5",
+      "decoded_bytes": 577712,
+      "decoded_sha256": "528ddae78b5f5bd0f6a0a03257f7f3a5fc5c8e4e6d7131a4ac2d79d7374ba034",
+      "source_first_face": 11000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-12.u8.gz",
+      "bytes": 187571,
+      "sha256": "51175bf8b1bcf3d4b704b7349244c6e53ea3a9a7f3f10d95d248e47b0b25da1e",
+      "decoded_bytes": 585884,
+      "decoded_sha256": "21206cd1166f694d69ac81fd1ccd0a76ceab9683f7c5c7afad36af0d3b7d0d6c",
+      "source_first_face": 12000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-13.u8.gz",
+      "bytes": 177446,
+      "sha256": "aa68b7bd301e5da98b123979eb16f127b524f158230dc5ba72f136d6d521f1a2",
+      "decoded_bytes": 576153,
+      "decoded_sha256": "13b6d70da91a7219cbc6d75cfb36bf395dbca13e4eacd090f6ada63f9ab22f4c",
+      "source_first_face": 13000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-14.u8.gz",
+      "bytes": 196380,
+      "sha256": "bbe2304ffea29ed2f6eafdc1728f7dd2a8d2448378d9ad61a4cf589bd539f2b4",
+      "decoded_bytes": 605599,
+      "decoded_sha256": "16e5f8d8854ace63eac86e042c016736c24d140e64e8824bf3022e6d662d8d58",
+      "source_first_face": 14000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-15.u8.gz",
+      "bytes": 201365,
+      "sha256": "ba10c1cba86663ae65e323e92a6a49f9c28d9bb456f45629134c6f631a88e173",
+      "decoded_bytes": 616571,
+      "decoded_sha256": "fd57c3377060e961e35293bd6c45d413f25241cd3a08d45926d6336825f18f5b",
+      "source_first_face": 15000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-16.u8.gz",
+      "bytes": 207610,
+      "sha256": "fc8baab6da1a37a1762940975139ff6599a869ab2c0cf6215ac6b76cdf07ce39",
+      "decoded_bytes": 622882,
+      "decoded_sha256": "a90c2165ff4f6f121dc9428fac1b7f0fa33367c7648d9bf83393174436aba23a",
+      "source_first_face": 16000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-17.u8.gz",
+      "bytes": 212884,
+      "sha256": "d8f3fcb1dff694f89240bc2eebcafc88dbe3f888e12e03735687b3f2f4de82d6",
+      "decoded_bytes": 640334,
+      "decoded_sha256": "58f9b2edd999092895d5d6177293c0f68c2627ddf022279d8fe647b0372f1b3b",
+      "source_first_face": 17000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-18.u8.gz",
+      "bytes": 217134,
+      "sha256": "4e5005635d835c5591b06da6aea4bb51976d5d497c8817d0eeff75faa9a8db01",
+      "decoded_bytes": 652115,
+      "decoded_sha256": "1f8398737aa8b7c9fa1529d0f41809b0b4550d5a64f2adc91a51420a5432458d",
+      "source_first_face": 18000000,
+      "triangles": 1000000,
+      "meshlets": 11
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-19.u8.gz",
+      "bytes": 228582,
+      "sha256": "d0e5817f097c6d0de62365c791e2af6c229fea947872dfa019d222b31f5ceaa8",
+      "decoded_bytes": 670427,
+      "decoded_sha256": "dd99609a4b2df9bdfa299ae09853172450fcb923700b5d0d73cb9ed631192455",
+      "source_first_face": 19000000,
+      "triangles": 1000000,
+      "meshlets": 11
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-20.u8.gz",
+      "bytes": 190092,
+      "sha256": "a4113360c42a080918efe38929a653e89d180628679ae31fb6cb5f3cade50775",
+      "decoded_bytes": 605290,
+      "decoded_sha256": "9097d7048ccba2bfd62845f1837a56596dba9a12e71156ddcb07c0197d285876",
+      "source_first_face": 20000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-21.u8.gz",
+      "bytes": 250413,
+      "sha256": "ac036bd2b7e3299d78b2a95ffd31e315c505821eb8239b1bc8053e370d61390f",
+      "decoded_bytes": 707433,
+      "decoded_sha256": "fdd8e0c5a83876a20bbb2fd4d7b5aa6f6e302cc8d068a10b18eae3d6fd1f97a6",
+      "source_first_face": 21000000,
+      "triangles": 1000000,
+      "meshlets": 11
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-22.u8.gz",
+      "bytes": 258136,
+      "sha256": "6002e9fc8654b9434f1a841bdc6fda094fdbd542889c1ee57208e8a3df122740",
+      "decoded_bytes": 738559,
+      "decoded_sha256": "91623d4f22cca2dc1b27d7fe4dcf7461b19ba2114874510bda8169ba9d68cd99",
+      "source_first_face": 22000000,
+      "triangles": 1000000,
+      "meshlets": 12
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-23.u8.gz",
+      "bytes": 262687,
+      "sha256": "ccacc30d5452a78e53837c134e9a41ffbe66281507bd29901012c4098f5db3fb",
+      "decoded_bytes": 733488,
+      "decoded_sha256": "e3229cc32583340fd1823a38619cec2c4f0842d95f7756b3fb9ba47bb4e908d7",
+      "source_first_face": 23000000,
+      "triangles": 1000000,
+      "meshlets": 12
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-24.u8.gz",
+      "bytes": 268055,
+      "sha256": "c47c1a656db4324472a7b145c46d703d26d6ec2890849611decffe42a563dd04",
+      "decoded_bytes": 749447,
+      "decoded_sha256": "e825a04e5da3f5aecbe0b2ec3396b7cc0a43b0be060bb7db2393e94654771c38",
+      "source_first_face": 24000000,
+      "triangles": 1000000,
+      "meshlets": 12
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-25.u8.gz",
+      "bytes": 264839,
+      "sha256": "935f697fe2101c425578d6e40ccee38c11954862e224652b06efa8b513b41e5f",
+      "decoded_bytes": 736459,
+      "decoded_sha256": "283a4ae2984adfd6c4ef1715baff3e27ae56c352e411c932370558f8d8503072",
+      "source_first_face": 25000000,
+      "triangles": 1000000,
+      "meshlets": 12
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-26.u8.gz",
+      "bytes": 280479,
+      "sha256": "3922f9c3919932cd485075896fec1ea2fd8740d5a3f471043819340f42830dc3",
+      "decoded_bytes": 779016,
+      "decoded_sha256": "13e1619e8fa91c8c053435c2e792aa6e86da1a698739e1980dc5e5c8ed269ff2",
+      "source_first_face": 26000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-27.u8.gz",
+      "bytes": 286277,
+      "sha256": "5c5d7839937d2d09aa824cb7769aaa02670ef6708463e49171c263ed8aa7f8b0",
+      "decoded_bytes": 789074,
+      "decoded_sha256": "ac5bce6ac1f1fc2a8a2f92742d63a4d15a2b6c8a6599c730c9d0cf3450a441de",
+      "source_first_face": 27000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-28.u8.gz",
+      "bytes": 298067,
+      "sha256": "139bd8068d76339a50ca3b6f7b7bb7deb283d25e354016e3baeca4d4dec234b4",
+      "decoded_bytes": 802218,
+      "decoded_sha256": "d66ced0986f47d77413725d70198f9afea956db2c2c8db03a27857e4f6f3757f",
+      "source_first_face": 28000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-29.u8.gz",
+      "bytes": 305401,
+      "sha256": "3909c8a1fa4b992f25f7a7d70878bbb859982a2e20346fd0ea715c7e19a9359b",
+      "decoded_bytes": 810758,
+      "decoded_sha256": "20b4a64edb7399310ed2ec5a3353ccbbbfa322a4e42537f505d1448300671d9a",
+      "source_first_face": 29000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-30.u8.gz",
+      "bytes": 307139,
+      "sha256": "97b8619fbad2c044cb9653e3e1e4474da409651a1617541f00fc94d1dc518f7c",
+      "decoded_bytes": 816732,
+      "decoded_sha256": "78afc4631f01cd6dc59f93fb35d04d84fbaea1de39439ccb4d554aa57655a8d1",
+      "source_first_face": 30000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-31.u8.gz",
+      "bytes": 225384,
+      "sha256": "4b44e30c049f0cfa3ae8229474c6b29c43d4232814029f671f7da74fca8ff125",
+      "decoded_bytes": 656565,
+      "decoded_sha256": "2755a284892835e986aeac15a4ae40c96466d7c868c0607422116921bab867c7",
+      "source_first_face": 31000000,
+      "triangles": 1000000,
+      "meshlets": 11
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-32.u8.gz",
+      "bytes": 290431,
+      "sha256": "67e38f71029e65149ecc35774bba2b0c3df7fe634f03974d9a0d00428067d41c",
+      "decoded_bytes": 800835,
+      "decoded_sha256": "acb784d971856d929e844db3d48fce6df177e8a553719a23b0485f83db4f1403",
+      "source_first_face": 32000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-33.u8.gz",
+      "bytes": 323864,
+      "sha256": "8debdc3aad30aa67108d45b9ec05cd7407c339739cd4fbe95b7f44988287ca3e",
+      "decoded_bytes": 869926,
+      "decoded_sha256": "3ed1e40ad08ec924dae7220ab1599cc80ed752744d7d240bdc7c52e286ad08fb",
+      "source_first_face": 33000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-34.u8.gz",
+      "bytes": 324125,
+      "sha256": "67df3b5e2b585e9ced9df43faecc5ba203d58fb4734e2ff3a212223f6b6853df",
+      "decoded_bytes": 868204,
+      "decoded_sha256": "331c860ad2a8e3480ff1d86882180fd9543e5fe47b1a651ba9f57cb27bb58574",
+      "source_first_face": 34000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-35.u8.gz",
+      "bytes": 320250,
+      "sha256": "6e4032eeb522231a3daea72afa431799f0a0d70f2b0aad6441f66368ab8092cc",
+      "decoded_bytes": 862881,
+      "decoded_sha256": "d20a663019c0237f9616ff891dfdc481773678836051104007984bcaf0dc8837",
+      "source_first_face": 35000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-36.u8.gz",
+      "bytes": 315052,
+      "sha256": "7963053708e75543f5078f617b1ec4091de76465c1f5104473149d305e034286",
+      "decoded_bytes": 860610,
+      "decoded_sha256": "37d116b62d701316fa4d04f1f0f2d521e1c513375a2853301369e83854c849fe",
+      "source_first_face": 36000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-37.u8.gz",
+      "bytes": 314007,
+      "sha256": "dc8e6bcdea1558a6533f8af420d8fc581ec952ba6a6b82790db07aa383054665",
+      "decoded_bytes": 860325,
+      "decoded_sha256": "e86a04cf91af8331cd9a2e3cc2d2465097a20b887e438e7e49c3e8ea8fc5f93d",
+      "source_first_face": 37000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-38.u8.gz",
+      "bytes": 309419,
+      "sha256": "50ed91290323896594bbd006f70ff56cd88650072ee74e4e75fa8d619ad58d17",
+      "decoded_bytes": 857943,
+      "decoded_sha256": "e5b47e2a74905f561b43e9d60d7c3df8dca441a352bc59fcd87d7ed154e4fe0e",
+      "source_first_face": 38000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-39.u8.gz",
+      "bytes": 316068,
+      "sha256": "a22aaadab7b4c4a00999408391e041bcdb036e28b4da7c8280ba051931856198",
+      "decoded_bytes": 858805,
+      "decoded_sha256": "965545cdd5dd5894eecb7c4a77291e0e1c49612dd98aca34eed75bf1a5ae5979",
+      "source_first_face": 39000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-40.u8.gz",
+      "bytes": 314798,
+      "sha256": "50a7021f8d4bf4df4189eeb8726c3bed66efbef9638b4458226084b5942fe189",
+      "decoded_bytes": 859890,
+      "decoded_sha256": "362950dc6ff1bdd8ddbe34c297211c45a7545c25065633231c06114f58e72634",
+      "source_first_face": 40000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-41.u8.gz",
+      "bytes": 313407,
+      "sha256": "17d762db7d2f23462c26448bd725241c2a3b7b4951fad9dc0e0966dea1ab9ec6",
+      "decoded_bytes": 858450,
+      "decoded_sha256": "f2a1f5bcabdd4035c3f405f3c4d558ffe5c8c678221f91d7d55ebe91a4e070bc",
+      "source_first_face": 41000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-42.u8.gz",
+      "bytes": 312708,
+      "sha256": "982bf3fab46c1c439917269fdd21981b4b339d0322f2e483807a37325ce668fa",
+      "decoded_bytes": 859767,
+      "decoded_sha256": "8688ac8fd900af9315a0970065ef649ed317eee1cbe8b46eac914d49630e6d89",
+      "source_first_face": 42000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-43.u8.gz",
+      "bytes": 312167,
+      "sha256": "60cccccae71641b5ab60be9e63c411a4513931490e44bbb3ac1e4c4c53038104",
+      "decoded_bytes": 857876,
+      "decoded_sha256": "3964113b69562f4dd7aa4c19e6c7fc6858c58e817990e6c30efe02cbeb74f167",
+      "source_first_face": 43000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-44.u8.gz",
+      "bytes": 312464,
+      "sha256": "f9813ad0a72795345f871c77549275d4492a60213b90f8dafed560c2d1773cae",
+      "decoded_bytes": 856463,
+      "decoded_sha256": "fcdddb6eb7bb3ba044d47bac8f23d9387240a531f91c775a9e321bd052dd44db",
+      "source_first_face": 44000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-45.u8.gz",
+      "bytes": 307713,
+      "sha256": "cfad0c10791dc886171d692a39359cb467a6201aaed1366cdbbb355cba43a3f1",
+      "decoded_bytes": 853651,
+      "decoded_sha256": "9a38b3bfffb8e8c9aa62c3bb4e72ca701eb3c8819e1e934a603af6d4ec344afd",
+      "source_first_face": 45000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-46.u8.gz",
+      "bytes": 305053,
+      "sha256": "d6b6ca2787ebfd9c1585f96142ce31c2fbe357060bf2c9025f1136ce667c751d",
+      "decoded_bytes": 852330,
+      "decoded_sha256": "6b1adba5d93314c11d307540220674c39685e8a3f40a0e78c06722e6fdb697ad",
+      "source_first_face": 46000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-47.u8.gz",
+      "bytes": 295817,
+      "sha256": "a44535d34f6201943645eefb6744716da4d662d0a4227ecc7bb078b9e5e1a21f",
+      "decoded_bytes": 827833,
+      "decoded_sha256": "b5fd9debbe3aced5dc18d0a3d11268901883b9501b8c7066cff1570eed73b4fc",
+      "source_first_face": 47000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-48.u8.gz",
+      "bytes": 237240,
+      "sha256": "db04b7d7a0e69bcf6890a1505a7528efe7085a6a92ce42e43d605213615d6d54",
+      "decoded_bytes": 707987,
+      "decoded_sha256": "901f5af439b08e3105edc2175e9135d4e0d6a8610f8387221845c585ef27fde6",
+      "source_first_face": 48000000,
+      "triangles": 1000000,
+      "meshlets": 11
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-49.u8.gz",
+      "bytes": 279334,
+      "sha256": "d1c3650cb10f42fb31357177b994401c7d21a7bfc3be780957ab1d6866dc77c7",
+      "decoded_bytes": 816186,
+      "decoded_sha256": "109fb839441fd583cd84ce440e926f60473c8962cb88f63608d03d1e047c872f",
+      "source_first_face": 49000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-50.u8.gz",
+      "bytes": 285694,
+      "sha256": "6b8e3816ca5d5bf31883fc16dc5fd2e5dcd33ff576c406452969f9b8efb71897",
+      "decoded_bytes": 842015,
+      "decoded_sha256": "7d6afbe790363bef13ef8a7eb577cedcde597112cb417d85dcbe5ca030e5595d",
+      "source_first_face": 50000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-51.u8.gz",
+      "bytes": 283015,
+      "sha256": "1eaf43a22fe385b522306c1e02b8d35183af6b90d3f1acbe6d76021e3c0096aa",
+      "decoded_bytes": 840426,
+      "decoded_sha256": "7c9ac0f4db37da395cb754dfeedd8324d17878f99533ffca101b353559da03b2",
+      "source_first_face": 51000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-52.u8.gz",
+      "bytes": 279140,
+      "sha256": "c3b9e79bf7668ac1bbaa44f648fd31f4290ed9bfaa893948ccb0e41c756b7795",
+      "decoded_bytes": 838672,
+      "decoded_sha256": "89bc2101e7d4212ac8a5a7b8f38249463e631e0a7d3d2cfb6c07657d104bb020",
+      "source_first_face": 52000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-53.u8.gz",
+      "bytes": 278056,
+      "sha256": "e1497013a7cd25cd7b5e4887207cd74f72c7ad50fed8f8d6f29cb72c3b1fcff5",
+      "decoded_bytes": 838044,
+      "decoded_sha256": "48720c4080c4ff00e268a602d43c7e494443734331e7d13ecc36291904f9d660",
+      "source_first_face": 53000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-54.u8.gz",
+      "bytes": 278117,
+      "sha256": "b9b273a31f53ec5501a8a31e821f82f5f9c2451260b404a97e150c77eee50e7a",
+      "decoded_bytes": 836018,
+      "decoded_sha256": "a0095aaae6a41d70c36483d52be853c57addb65fa38b4bd1bebfa6f3cde8ae09",
+      "source_first_face": 54000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-55.u8.gz",
+      "bytes": 273985,
+      "sha256": "5416bdabb3f2d67d490d04203ff5f50fe63644b8f0b44943a8dfd3067e84a463",
+      "decoded_bytes": 836037,
+      "decoded_sha256": "b16bb54656bc895bff496d03fb852df6948ebbcdf8ac7cc85a055c6d8d3470a7",
+      "source_first_face": 55000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-56.u8.gz",
+      "bytes": 278613,
+      "sha256": "82dd7931286b8fabc6a59ff0d9fbcb51636272864ab60950ca4c206e80e5d3f5",
+      "decoded_bytes": 839122,
+      "decoded_sha256": "086d4c146055fc18ce62ec92d3af21a05e10075307f5ce20761f020b17d6190d",
+      "source_first_face": 56000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-57.u8.gz",
+      "bytes": 273780,
+      "sha256": "5fad74689b7afcb693a3771f4b1454fd1136c50c4390e2f3307eba9b52dd6ff7",
+      "decoded_bytes": 835892,
+      "decoded_sha256": "639c5085d13d69c369cb1924af3183c9ffb31c9659ce49590aa287a714990500",
+      "source_first_face": 57000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-58.u8.gz",
+      "bytes": 284597,
+      "sha256": "a9ef29d61628e092c0e31baff1f6738b3c24501143229667a41c2949e1e7bc0f",
+      "decoded_bytes": 844616,
+      "decoded_sha256": "3ce95b7a16ddec8f5df826e4d0ef73a8b7e27cf5f6deab358a2dce66449631dd",
+      "source_first_face": 58000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-59.u8.gz",
+      "bytes": 272089,
+      "sha256": "eb7a6ea51e3cbde5ea746e0a152f65f4b3530c67ac6424e66e9b894a0f26813f",
+      "decoded_bytes": 833287,
+      "decoded_sha256": "e237a85565a91356ff65940e56ea616a88819d3e6a2969b209a5f2762f615916",
+      "source_first_face": 59000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-60.u8.gz",
+      "bytes": 272827,
+      "sha256": "e96d7462f0b52b50f2aca649956bcef4cf21607c1f9aad94633af7416282fe83",
+      "decoded_bytes": 833817,
+      "decoded_sha256": "e90597882a77a42cf8e38f821c6aaee69c83c4640730df0d1183ce0e4d6850d0",
+      "source_first_face": 60000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-61.u8.gz",
+      "bytes": 272240,
+      "sha256": "aba512e39991d94d2c5c442a56ec80c4ab137cf62487313fd0ebaadb4214a212",
+      "decoded_bytes": 833855,
+      "decoded_sha256": "dbce425d4ef09c23a49e2eb7a1a88296095e4780263cf2205af0e279c1f85141",
+      "source_first_face": 61000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-62.u8.gz",
+      "bytes": 267899,
+      "sha256": "68cfee911928155bf193435e0b4a17c32842e643c0e8f9366626e601b6a71db5",
+      "decoded_bytes": 832340,
+      "decoded_sha256": "c24f1cd85207a76b4725664f8d27f91c6a7106dd7bee89a8cce12816f0feb0ed",
+      "source_first_face": 62000000,
+      "triangles": 1000000,
+      "meshlets": 14
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-63.u8.gz",
+      "bytes": 257020,
+      "sha256": "33f8ec278de6ff596b0d9c9f29ff745ce993a52fb1e180d66c9a506038fde70f",
+      "decoded_bytes": 828586,
+      "decoded_sha256": "3cc0d0a3539d3a1a8178e716f7b38a944a3a59f298e2638c5a34533f85cc99f3",
+      "source_first_face": 63000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-64.u8.gz",
+      "bytes": 254391,
+      "sha256": "9eada8fbef57e26766b5b4b9965ccae4b402821a51a81ca6f3da727031a4a246",
+      "decoded_bytes": 823606,
+      "decoded_sha256": "2e528cbe862438cdf194a8f78d880c0824207959b628f7e354ad2bda8cafd3b9",
+      "source_first_face": 64000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-65.u8.gz",
+      "bytes": 232147,
+      "sha256": "cc1f79bffad2e52d0f1459ffe513cf7c85539d450efbbc0f429d7d88752e662c",
+      "decoded_bytes": 795381,
+      "decoded_sha256": "9ffc38ade3bca69480af03ad8c18881e9299d8a0afdaed24efe23dfd07945c52",
+      "source_first_face": 65000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-66.u8.gz",
+      "bytes": 193058,
+      "sha256": "3d9456ef0dc8d0012fd5ec5a93b14c1e536bbf97307cca1d3650fe70e09847ab",
+      "decoded_bytes": 708566,
+      "decoded_sha256": "c72f82caf2e145498083ce70a66b758d51c49eade4f2ab5bc5c3c942d3c2ec96",
+      "source_first_face": 66000000,
+      "triangles": 1000000,
+      "meshlets": 11
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-67.u8.gz",
+      "bytes": 198487,
+      "sha256": "46f46b6677140b462506bad51a98ed1f8301f3a75b1509407ccae50375368572",
+      "decoded_bytes": 763286,
+      "decoded_sha256": "2ede7661b088956df192067e9c609bcf4d52267d4d130eb24601f11061b6b66b",
+      "source_first_face": 67000000,
+      "triangles": 1000000,
+      "meshlets": 12
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-68.u8.gz",
+      "bytes": 209850,
+      "sha256": "b3537732a7f3d7d9bea5080ca45181c091bb3a7c3d30cd10ad97fcf679fa5185",
+      "decoded_bytes": 792013,
+      "decoded_sha256": "99ed98cfc351ed20e201f6409ba14ccbd4c8e24964ab3530b0aaacfb5c397d62",
+      "source_first_face": 68000000,
+      "triangles": 1000000,
+      "meshlets": 13
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-69.u8.gz",
+      "bytes": 183760,
+      "sha256": "b675a0696b5fc59ce4814d25192e3f88342d2d3c8afb7aec543ab0ab2691bd68",
+      "decoded_bytes": 690323,
+      "decoded_sha256": "8ac0aea84b863fe625cd9b6a4671b98cce7c565c3d16a3e31588f85ab78c3e82",
+      "source_first_face": 69000000,
+      "triangles": 1000000,
+      "meshlets": 11
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-70.u8.gz",
+      "bytes": 175034,
+      "sha256": "8daf1a73e07e256458ba85c5c81672082c8d00d2aa109ab8b099b4ca513b4aaa",
+      "decoded_bytes": 578590,
+      "decoded_sha256": "debc42d0170437b78d71e200462828de5a68e88996fcbdecc2b1913e09f0c8c2",
+      "source_first_face": 70000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-71.u8.gz",
+      "bytes": 164266,
+      "sha256": "cae31bf807b52cfc137e201a93f5ad669e8b776da3f59e9e62f82f0a2d9ea3ff",
+      "decoded_bytes": 543232,
+      "decoded_sha256": "d65e704fe4d95bff998c65c5e3ef663469b75cbd9bb91400f7123cc56aa5953f",
+      "source_first_face": 71000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-72.u8.gz",
+      "bytes": 146729,
+      "sha256": "6ca1b87c6f46ba166af07111239072960359295f68e4ff76e5ca2deec8dc13c8",
+      "decoded_bytes": 525105,
+      "decoded_sha256": "0d1782b76ccd73daf7bfaeea295af5ec6d575a62d659a78bd0a5c8acf25bab36",
+      "source_first_face": 72000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-73.u8.gz",
+      "bytes": 133115,
+      "sha256": "8d1e2586fd01c17a71a27e230d299f735a6314349e81a2ae174582c92efbf1f5",
+      "decoded_bytes": 516193,
+      "decoded_sha256": "06ecd5ee83e99a7efd94fd7e769d7a50ebcfab74844aa61172dc756080056d9a",
+      "source_first_face": 73000000,
+      "triangles": 1000000,
+      "meshlets": 10
+    },
+    {
+      "url": "./assets/archive-von-mises-r30/native-74.u8.gz",
+      "bytes": 30488,
+      "sha256": "6bd12ee9cdea5db0553c5f6e579be062f591cbf297593ebf9006b2026e299874",
+      "decoded_bytes": 149104,
+      "decoded_sha256": "fab1c464eae2a7f601e5af0212584e2f1a2a029a023da85c23db9c4e5109ba8b",
+      "source_first_face": 74000000,
+      "triangles": 293846,
+      "meshlets": 3
+    }
+  ]
+}
