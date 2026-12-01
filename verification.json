@@ -1,19 +1,359 @@
 {
-  "source_commit": "d6c7768f5ac416885c2386bfd2175a99181b9c71",
-  "verified_at": "2026-12-01T11:47:13.763760+00:00",
+  "source_commit": "cf8c120b0ff93340c18b1e7c10cc30775dab9fe8",
+  "verified_at": "2026-12-01T11:58:57.944971+00:00",
   "execution": "GitHub Actions",
-  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/46639017983",
+  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/46640699282",
   "sites": {
     "github_pages": {
       "url": "https://eliguli712.github.io/Antiterrastrae/",
-      "http": "failed",
-      "error": "Published file differs: cv.html; expected SHA-256 50fd51167c7aa2a6d34da4fcb06dd26b9bd1b488da298ad5b8403855bac3d1bf, observed a6edd3f6a91bccb464dc2381951f0a5c0c722f05b17e164ba95f739ce59e1689",
-      "attempts": 4
+      "http": "passed",
+      "checked_files": [
+        {
+          "path": "cv.html",
+          "bytes": 1050064,
+          "sha256": "50fd51167c7aa2a6d34da4fcb06dd26b9bd1b488da298ad5b8403855bac3d1bf",
+          "matches": true
+        },
+        {
+          "path": "publications/catalog.json",
+          "bytes": 21155,
+          "sha256": "1770cb01c30ecbd7fe3353102d629dfc026de6f1a3a6fa92ee2366a4871db593",
+          "matches": true
+        },
+        {
+          "path": "cv.pdf",
+          "bytes": 669358,
+          "sha256": "14c7aa9d3a6a567a42373ba9f60360dc13c7e78503386dc052a407f603cb8c35",
+          "matches": true
+        },
+        {
+          "path": "cv.docx",
+          "bytes": 27072,
+          "sha256": "49e7d65839bd7e51d2aefe6b9b52593b8a9773aabe3b8a25bad0e904eb65e197",
+          "matches": true
+        },
+        {
+          "path": "cv.md",
+          "bytes": 6541,
+          "sha256": "7e3fabc75b2551946234c1a78b18b58973c8e0addf84ddf52176d5848861ffa6",
+          "matches": true
+        },
+        {
+          "path": "assets/cv-additions.css",
+          "bytes": 7693,
+          "sha256": "69ff56a3897cd16b3ff0f0715128c9ed705874b9bde3aec6d9994be59999c35a",
+          "matches": true
+        },
+        {
+          "path": "assets/publications.js",
+          "bytes": 591,
+          "sha256": "bee55682296feb53b269407945832802d6cca263683da7bec4c69646c64bbb76",
+          "matches": true
+        },
+        {
+          "path": "assets/portfolio/gallery.js",
+          "bytes": 6231,
+          "sha256": "fc2bf37b1d76e2e751e174129dfaf70d705d0a4b7d04371ac3f125244ba26d8e",
+          "matches": true
+        },
+        {
+          "path": "assets/portfolio/cards.json",
+          "bytes": 2497,
+          "sha256": "e8ed556e83ae5d46774080984d14f2ab395e478d40475b935738ba3c8e85cea9",
+          "matches": true
+        },
+        {
+          "path": "assets/portfolio/card-backs/CardBack.pdf",
+          "bytes": 4013134,
+          "sha256": "c997b93a1a4bc9a32420e97d0ad4d80d7f466c71cd8d7166b341d8b660601c31",
+          "matches": true
+        },
+        {
+          "path": "assets/portfolio/card-backs/provenance.json",
+          "bytes": 668,
+          "sha256": "8c4aeb2d480b59da327f9ccaca89bacc3397eec4148264ec6c3c79e5bac0b80d",
+          "matches": true
+        },
+        {
+          "path": "assets/portfolio/card-backs/coronodon-back.png",
+          "bytes": 1193401,
+          "sha256": "b3ff6b83c7966c01ff26fc0532f7f07782e3240710436a7e8f7ce4b48f3b1413",
+          "matches": true
+        },
+        {
+          "path": "assets/portfolio/card-backs/zygophyseter-back.png",
+          "bytes": 1229860,
+          "sha256": "37a826dfb7e5075cbcc2680c78ef52d77fee9fb8676a34277de3d98d3357b296",
+          "matches": true
+        },
+        {
+          "path": "publications/research-index.html",
+          "bytes": 120103,
+          "sha256": "bd140691ff98cffaa08b0e438a7c598a168dfd73ba37d80a7c106eea5c2f4561",
+          "matches": true
+        },
+        {
+          "path": "publications/work-directory.json",
+          "bytes": 142306,
+          "sha256": "8b6b23fae3a591117591d4639e078d62e7d88e85b27e33d23ecce2965671055e",
+          "matches": true
+        },
+        {
+          "path": "publications/library-entry.html",
+          "bytes": 1189,
+          "sha256": "f179dfbfc52ad59e8d640d6b25d5f020f8bc722a9cf21243282a36bf61bc7bb5",
+          "matches": true
+        },
+        {
+          "path": "assets/library-entry.js",
+          "bytes": 2165,
+          "sha256": "a874b537007da3a57bd81eb64c2298cd92296d105e78bafd075c1ecfad44091d",
+          "matches": true
+        },
+        {
+          "path": "assets/work-directory.css",
+          "bytes": 3849,
+          "sha256": "dfcacbcc6251ec5d91ebd4c7d201ab28eb5ac09ad4eb07b50144015ff39e539d",
+          "matches": true
+        },
+        {
+          "path": "assets/work-directory.js",
+          "bytes": 1917,
+          "sha256": "bb745a99b6eec5ed616dfb3931e7d93f4783f45aec137bfeef691a2e69bc32f8",
+          "matches": true
+        },
+        {
+          "path": "publications/card.html",
+          "bytes": 1320,
+          "sha256": "43e7f2007219819a8c4cd8a6663e1fcbc3c7328e17eb6ad77752f49025e58577",
+          "matches": true
+        },
+        {
+          "path": "assets/card-reader.css",
+          "bytes": 1347,
+          "sha256": "e4d4b7e653f99ab23b15561c658eed7d75397e0b3be80682d572d090e04b5182",
+          "matches": true
+        },
+        {
+          "path": "assets/card-reader.js",
+          "bytes": 2417,
+          "sha256": "5f479561ff5d113affdf6661f9b5e91311d8217c146c62478ff818a4f56c4cf5",
+          "matches": true
+        },
+        {
+          "path": "assets/cynthiacetus/viewer.js",
+          "bytes": 6229,
+          "sha256": "1e3216df27f1f3d1d2b798bbe6eb4ba44a31e745c02c92adc539b2cfb7c3d586",
+          "matches": true
+        },
+        {
+          "path": "assets/cynthiacetus/chunked-model.js",
+          "bytes": 2002,
+          "sha256": "ed99b93be16d3d97787854b80a483a82fcd54362f8d7958159139ff110de0a7b",
+          "matches": true
+        },
+        {
+          "path": "publications/reader.html",
+          "bytes": 1559,
+          "sha256": "7cf98de18f2553ccd622733353643d37ec42d9f67ec3b6db0dd96bb1864daaba",
+          "matches": true
+        },
+        {
+          "path": "publications/reader.js",
+          "bytes": 9054,
+          "sha256": "c6b01dc507490d38d972813e643062a8043fc8456a20b9ac0dade653a1750ac6",
+          "matches": true
+        },
+        {
+          "path": "publications/reader.css",
+          "bytes": 2320,
+          "sha256": "5df65dcba5699948a565636b168f80c089d9b0da246071954c4917b26b9762b6",
+          "matches": true
+        },
+        {
+          "path": "downloads/cynthiacetus/Cynthiacetus_Skull_Supports_1-20.3mf",
+          "bytes": 2413016,
+          "sha256": "567bc0cd06ecf6075811b826bb3e3d884fa693d0afff38f3836525739483cfd2",
+          "matches": true
+        },
+        {
+          "path": "assets/cynthiacetus/print-project-manifest.json",
+          "bytes": 1416,
+          "sha256": "0b59642b2e926c9ab3396929ac559ca020de1c4513f13dadc2490543a043fcac",
+          "matches": true
+        },
+        {
+          "path": "assets/cynthiacetus/print-project-1-20-supports.parts.json",
+          "bytes": 738,
+          "sha256": "f67f7a292ad6705bb9e123bea3ff6cec5d6d62f479b2409cb448de4036a973b6",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-current-preprint.pdf",
+          "bytes": 49773361,
+          "sha256": "10f43a1154bb768561ff094909bd002feb8c9ecc4ac2714b7c09d6f99a72aa9e",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-29-cavity-fracture-mapping.pdf",
+          "bytes": 46882100,
+          "sha256": "51f01ae613ac47dde254764b539efc41f6970a9f1d4a2f561148d416e1af8a69",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-28-fossil-cervical-compact.pdf",
+          "bytes": 46879144,
+          "sha256": "a9b767f1c5d180777a06fae51d2343b0043da38488c29d84488ec21e51d6b189",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-27-native-void-topology.pdf",
+          "bytes": 52714746,
+          "sha256": "48669ffe3544f4550210c06e3e7189eca763fb3cf7a4054792cb60c0ee45ee37",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-27-cervical-ct.pdf",
+          "bytes": 52814986,
+          "sha256": "534f9328f7a62cb961c65e30000970fbb8d8f94d6eebaa7023287fed5d1724c2",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-25-verified-preprint.pdf",
+          "bytes": 46927105,
+          "sha256": "ed1c88ef28c89240ac6d0f2958f0b5c440d837111a0f04be057e273818b4f690",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-25-qian-legacy.pdf",
+          "bytes": 47555924,
+          "sha256": "6905920cd7796f5e113027bab1e844f98257ccbc94694b8b52d664de1022ac09",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-25-ct-mechanics.pdf",
+          "bytes": 18864148,
+          "sha256": "fd459ff845a27808f8f9e7a8712bbfbee70159999c58560ff3fc8a7645624e48",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-25-crown-root.pdf",
+          "bytes": 20571127,
+          "sha256": "4f51ea3636be0afa1b1904ea6f935749a9dc624b8b6f2e38317aeb126d3999b8",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-25-development.pdf",
+          "bytes": 19403314,
+          "sha256": "076be7167ffb36a490877964c1ccedfb38065925346eca08ac0a0ee7afa6e9ba",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-23-development.pdf",
+          "bytes": 19402190,
+          "sha256": "411c053d4f3b460e75f7cc118adcf6484a4269fe2bf33837de3b4dbb648c8b53",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-9page-report.pdf",
+          "bytes": 9819706,
+          "sha256": "2f0e465c25db57de7080e338ed655d10fe16f7fb9f5d84df2797b9714c33fe6c",
+          "matches": true
+        },
+        {
+          "path": "publications/massa-corporis.pdf",
+          "bytes": 247190,
+          "sha256": "5e64608fb5053bb01e1730c0825118e7309e37cec36382fa9857944867ec67f3",
+          "matches": true
+        },
+        {
+          "path": "publications/song-before-civilisation.pdf",
+          "bytes": 723479,
+          "sha256": "27e3bf7011a18340e47105f6bdd28fda260e1b8004ada4d72ae4d24a2048cb9f",
+          "matches": true
+        },
+        {
+          "path": "publications/ancient-greek-semantic-dags.pdf",
+          "bytes": 253921,
+          "sha256": "3889d991a9f2643b63778c73eca9108ce5964cd90ec623705bfa18b69f65fa10",
+          "matches": true
+        },
+        {
+          "path": "publications/brownian-motion-notes.pdf",
+          "bytes": 4277648,
+          "sha256": "49dffa642a02987ff2650ecd68d1ee2b14d9a3f7ee33910e3916ae2052c6e928",
+          "matches": true
+        },
+        {
+          "path": "publications/mathematical-probability-report.pdf",
+          "bytes": 1197707,
+          "sha256": "78a6d597e389ea577d82a58ffff1c242edb31f0a2c1b84cb66c4d26ab142d51a",
+          "matches": true
+        },
+        {
+          "path": "publications/mathematical-statistics-practice.pdf",
+          "bytes": 401296,
+          "sha256": "25fbd86731ed6b9e6d7d8bf3d5c72561e4d3b0cc2e6c1cf704ff00aadbe256c4",
+          "matches": true
+        },
+        {
+          "path": "publications/kakeya-conditional-reduction.pdf",
+          "bytes": 125333,
+          "sha256": "7df9afda60c33ebe1078913876a5b0955015eb576ddcc69e02d25dd44ca85d28",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-20page-revised.pdf",
+          "bytes": 17320316,
+          "sha256": "be932f214e424b8e36b140d0b6a45ec4bca8ace9207c2d08ce2ddcd170729fc4",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-26page-recalculated.pdf",
+          "bytes": 4726620,
+          "sha256": "bd12eacb43add935aaf027f8e2e51d6397f1c0e6d48a9295aa3cc13fa81714fe",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-durf-report.pdf",
+          "bytes": 2600932,
+          "sha256": "127bfd1396bd07dc43005723c68e576c2a412df27d601eb4fbc624cd84954d1b",
+          "matches": true
+        },
+        {
+          "path": "publications/K_class_q_copy_m_slot_markov_symmetry_report.pdf",
+          "bytes": 518043,
+          "sha256": "2f9b2f35024d0aa6d424786d5fce3c22fb5a7929e04205e09cb73ad541325774",
+          "matches": true
+        },
+        {
+          "path": "assets/cynthiacetus/print-project-1-20-supports.part-001.bin",
+          "bytes": 16777216,
+          "sha256": "712b91b62ed6af03e9a9adad35674297cf2cb17c9bb472feb039213421485661",
+          "matches": true
+        },
+        {
+          "path": "assets/cynthiacetus/print-project-1-20-supports.part-002.bin",
+          "bytes": 16777216,
+          "sha256": "26487c8f8e97d0bee2db55a90e06968bb489bc17627d1eec0377b73792991d11",
+          "matches": true
+        },
+        {
+          "path": "assets/cynthiacetus/print-project-1-20-supports.part-003.bin",
+          "bytes": 10783828,
+          "sha256": "f9586c6cc67c0adc7cd9c9907a88c2c5f60f6c37aa982aee9de409328fec2785",
+          "matches": true
+        }
+      ],
+      "browser": {
+        "outcome": "failed",
+        "error": "Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#library-open:not([hidden])\") to be visible\n"
+      }
     },
     "vercel": {
       "url": "https://eliguli.vercel.app/",
       "http": "failed",
-      "error": "Published file differs: cv.html; expected SHA-256 50fd51167c7aa2a6d34da4fcb06dd26b9bd1b488da298ad5b8403855bac3d1bf, observed a6edd3f6a91bccb464dc2381951f0a5c0c722f05b17e164ba95f739ce59e1689",
+      "error": "Published file differs: publications/research-index.html; expected SHA-256 bd140691ff98cffaa08b0e438a7c598a168dfd73ba37d80a7c106eea5c2f4561, observed 17fa25d324fe3ef6b9c785be6ea546db4501a27afe58134ee84ede3556e3b6d6",
       "attempts": 4
     }
   },
