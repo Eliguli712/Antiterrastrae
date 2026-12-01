@@ -136,8 +136,8 @@ function setFinish(entry, name) {
       color: original.color?.clone().lerp(new Color(0x9fbfc6), 0.48) ?? new Color(0xb5d1d7),
       roughnessMap: null, metalnessMap: null,
       roughness: 0.18, metalness: 0.33, ior: 1.52,
-      iridescence: 1, iridescenceIOR: 1.31, iridescenceThicknessRange: [145, 420],
-      clearcoat: 0.64, clearcoatRoughness: 0.055
+      // The thin film supplies angle-dependent reflections without a second coat.
+      iridescence: 1, iridescenceIOR: 1.31, iridescenceThicknessRange: [145, 420]
     });
   }
   material.needsUpdate = true;
