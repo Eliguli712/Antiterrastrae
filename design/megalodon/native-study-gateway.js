@@ -163,7 +163,7 @@ if (!location.hash || location.hash === target || location.hash === '#study') {
 }
 
 // Keep the entry dialog responsive even while downloading the 3D module and its dependencies.
-import('./native-app-r15.js?v=25').catch(error => {
+import('./native-app-r15.js?v=26').catch(error => {
   console.error('Native study viewer startup failed:', error);
   bootstrapError ||= 'The 3D viewer module could not load. Check the connection and retry.';
   checkViewer();

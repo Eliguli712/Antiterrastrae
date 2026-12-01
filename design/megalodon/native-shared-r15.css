@@ -299,3 +299,23 @@ html[data-native-shared-r15]{scroll-behavior:auto}
 .ct-movie-grid .native-axis-movie>p{color:#b7cfd3;font-size:.91rem;line-height:1.55;}
 .ct-movie-grid .native-axis-movie h4{padding:.65rem 0;}
 .ct-movie-grid .native-pca-metrics{margin-top:.65rem;}
+
+/* Figure 1 appearance stills retain their source crop, at an illustrative scale. */
+.native-fossil-poster .native-stage-poster{
+ left:50%;top:50%;width:calc(100% - 2rem);height:calc(100% - 3.75rem);
+ transform:translate(-50%,-50%);object-fit:contain;
+}
+.native-fossil-poster .native-stage-ruler{display:none!important}
+.native-paper-photographs{padding:.75rem 1.2rem 1rem}
+.native-paper-photographs>div{display:flex;flex-wrap:wrap;gap:1rem;margin:.75rem 0}
+.native-paper-photographs figure{margin:0;width:min(100%,18rem)}
+.native-paper-photographs img{display:block;width:auto;height:min(60vw,19rem);max-width:100%;object-fit:contain}
+.native-paper-photographs figcaption{margin-top:.4rem}
+.paper-stress-grid figure { margin: 0; min-width: 0; }
+.paper-stress-grid img {
+ width: 100%;
+ height: clamp(15rem, 38vw, 28rem);
+ object-fit: contain;
+ background: white;
+}
+.paper-stress-grid figcaption { max-width: 56ch; }

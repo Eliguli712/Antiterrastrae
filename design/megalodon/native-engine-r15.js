@@ -414,7 +414,7 @@ export class NativeEngine{
   view.controls=new OrbitControls(view.camera,hit);view.controls.enableDamping=true;view.controls.dampingFactor=.14;view.controls.screenSpacePanning=true;view.controls.minZoom=.4;view.controls.maxZoom=128;view.controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
   view.controls.addEventListener('change',()=>{this.dirty=true;if(this.sync&&!this.syncing&&!view.sectionOnly)this.synchronize(view);});
   view.fallback=on=>{
-   const showing=Boolean(on||(!this.preview&&!this.ready)||this.failed||this.lost);
+   const showing=Boolean(on||(!this.preview&&!this.ready)||this.failed||this.lost||view.appearancePending);
    view.posterVisible=showing;
    element.classList.toggle('native-poster-visible',showing);
    for(const layer of element.querySelectorAll('.native-stage-poster,.native-stage-ruler')){

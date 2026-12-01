@@ -1,0 +1,38 @@
+{
+  "source": "../../../../publications/megalodon-current-preprint.pdf",
+  "source_sha256": "10f43a1154bb768561ff094909bd002feb8c9ecc4ac2714b7c09d6f99a72aa9e",
+  "paper_version": "2026-11-30",
+  "render": "Lossless crop of manuscript PDF, including original labels and colour scales.",
+  "panels": {
+    "paper-2026-11-30-fig4c.webp": {
+      "page": 6,
+      "crop_points": [
+        251.2,
+        146.5,
+        366.3,
+        279.65
+      ],
+      "sha256": "56589b010c15da44893611dc026d8dab92a6c4915611ad5ffb068e08131b3eaa"
+    },
+    "paper-2026-11-30-fig1f.webp": {
+      "page": 2,
+      "crop_points": [
+        476,
+        174.9,
+        543,
+        287
+      ],
+      "sha256": "4d851c62aa7eeb0f82317385da5ae82deb8109d87cf2b3c4f1e3615b4e70774f"
+    },
+    "paper-2026-11-30-fig1e1.webp": {
+      "page": 2,
+      "crop_points": [
+        207,
+        174.8,
+        317,
+        286
+      ],
+      "sha256": "7a1b1431ef754c46cda429516e81fe0865d4cbd6e67bfc84844e8c9a12089a02"
+    }
+  }
+}

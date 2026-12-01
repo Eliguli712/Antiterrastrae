@@ -1,0 +1,49 @@
+{
+  "pdf": "/publications/megalodon-current-preprint.pdf",
+  "pdf_sha256": "10f43a1154bb768561ff094909bd002feb8c9ecc4ac2714b7c09d6f99a72aa9e",
+  "page": 2,
+  "figure": 1,
+  "extraction": "Embedded RGB images decoded directly from PDF XObjects and stored losslessly. Annotations already present in the source are retained.",
+  "images": {
+    "photo-a": {
+      "file": "photo-a.webp",
+      "pdf_xobject": 79,
+      "width": 576,
+      "height": 793,
+      "sha256": "48dfd98df4a6f0a3502a4b718bbe6c11eb61fce5d43aa0fedd91b1e4109be0de",
+      "label": "Figure 1(a), oblique photograph of the fossil"
+    },
+    "photo-b": {
+      "file": "photo-b.webp",
+      "pdf_xobject": 80,
+      "width": 987,
+      "height": 1130,
+      "sha256": "6259783ba1052aa01dbc1b85acd025054a42a75c37474478e42959c61e5ade46",
+      "label": "Figure 1(b), frontal photograph of the fossil"
+    },
+    "front": {
+      "file": "front.webp",
+      "pdf_xobject": 82,
+      "width": 760,
+      "height": 895,
+      "sha256": "f0ba31fe65620319ba2369eb68c2bd044f0ccea5aab854327036aacf8ae00f08",
+      "label": "Figure 1, archived natural appearance, front"
+    },
+    "oblique": {
+      "file": "oblique.webp",
+      "pdf_xobject": 84,
+      "width": 760,
+      "height": 895,
+      "sha256": "db639b11fb353db4d9253fdcedc3c9ef501574fe39422f470730c84c1d603955",
+      "label": "Figure 1, archived natural appearance, oblique"
+    },
+    "reverse": {
+      "file": "reverse.webp",
+      "pdf_xobject": 86,
+      "width": 760,
+      "height": 895,
+      "sha256": "cb6b5c5d1f91870df5d84d3f72c715b775df946322c842ebd2a933ee0d77ca6f",
+      "label": "Figure 1, archived natural appearance, reverse (inferred)"
+    }
+  }
+}
