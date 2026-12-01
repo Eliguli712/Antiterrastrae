@@ -129,7 +129,8 @@ function setFinish(entry, name) {
   } else if (name === 'clear') {
     material.setValues({
       color: new Color(0xffffff), metalness: 0, roughness: 0.021,
-      transmission: 1, ior: 1.49, thickness: 0.18, attenuationDistance: 20
+      // A transparent thin shell works with the surface scans and their open cuts.
+      transmission: 1, ior: 1.49, thickness: 0, attenuationDistance: Infinity
     });
   } else if (name === 'opal') {
     material.setValues({
