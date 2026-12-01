@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2eef3">
+<meta name="description" content="Interact with full-resolution skull, mandible and print-support models of Cynthiacetus peruvianus, or download the original 3MF files.">
+<link rel="canonical" href="https://liveorca.com/cynthiacetus">
+<title>Cynthiacetus peruvianus | Digital Cranial Anatomy</title>
+<script defer src="https://live-orca.vercel.app/visitor-counts.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2eef3;color:#352a3f;font:16px/1.55 system-ui,sans-serif}
+body.viewer-open{overflow:hidden}
+a{color:#514386}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #9a6051;outline-offset:3px}
+.wrap{width:min(1100px,calc(100% - 48px));margin-inline:auto}
+.site-bar{border-bottom:1px solid #ded6e3;padding:17px 0}
+.site-bar nav,.links{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.site-bar a{font-size:.85rem}
+.hero{padding:clamp(32px,7vw,92px) 0 24px}
+h1{font:normal clamp(2.35rem,7vw,5rem)/1 Georgia,serif;margin:0;letter-spacing:-.045em}
+h1 span{display:block;font-size:clamp(1.3rem,3.7vw,2.25rem);margin-top:.52em;letter-spacing:-.03em;color:#6b5c78}
+.hero p{max-width:680px;margin:24px 0}
+.hero .primary{display:inline-flex;padding:.75em 1em;background:#514386;color:#fff;border-radius:6px;text-decoration:none}
+footer{border-top:1px solid #ded6e3;padding:24px 0 34px;margin-top:36px}
+footer p{margin:0}
+[hidden]{display:none!important}
+/* Source model downloads */
+.specimen-collection{margin:26px 0 24px;padding:24px;border:1px solid #dcd5e5;border-radius:12px;background:#fbfafc;scroll-margin-top:24px}
+.specimen-header{max-width:560px}
+.specimen-header h2{font:normal 30px/1.14 Georgia,serif;letter-spacing:-.5px;margin:10px 0 13px;color:#312a3d}
+.specimen-header>p:not(.plate-eyebrow){font-size:11.5px;line-height:1.8;color:#6b6275}
+.specimen-badges{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0 22px}
+.specimen-badges span{border:1px solid #e1dbe8;border-radius:20px;padding:6px 10px;font-size:9px;color:#6f6080;background:#fff}
+.specimen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.specimen-card{margin:0;min-width:0;border:1px solid #e1dbe8;border-radius:8px;overflow:hidden;background:#fff}
+.specimen-image{display:block;cursor:zoom-in;background:#f6f4f9}
+.specimen-image img{display:block;width:100%;height:auto;aspect-ratio:1200/825;object-fit:contain}
+.specimen-body{padding:18px}
+.specimen-index{font-size:8px;letter-spacing:1.1px;color:#8b7b98;font-weight:600}
+.specimen-card h3{font:normal 23px/1.2 Georgia,serif;color:#3d314b;margin:8px 0 9px}
+.specimen-card h3 span{display:block;font:10px/1.6 Arial,sans-serif;color:#8a7e94;margin-top:6px;letter-spacing:1px}
+.specimen-meta{font-size:9px;line-height:1.6;color:#81738e}
+.specimen-download{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;padding:11px 12px;margin-top:17px;background:#514386;color:#fff;border-radius:6px;font-size:10px;font-weight:650;text-decoration:none}
+.specimen-download span{font-size:9px;font-weight:400;color:#e1daef;white-space:nowrap}
+.specimen-download:hover{background:#41356f;text-decoration:none}
+.specimen-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.specimen-tools button,.specimen-tools a{font:600 10px/1.4 Arial,sans-serif;color:#67557e;border:0;background:none;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:#d7cde2;text-underline-offset:4px}
+.specimen-footer{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-top:22px;padding-top:18px;border-top:1px solid #e4deeb}
+.specimen-bundle{display:inline-flex;align-items:center;min-height:44px;padding:10px 13px;border:1px solid #cfc4de;border-radius:6px;font-size:10px;font-weight:650;background:#fff}
+.specimen-footer>div>p{font-size:9px;color:#8a7c96;margin-top:7px}
+.specimen-edition{font-size:10px;line-height:1.75;max-width:285px;color:#7e718a}
+.specimen-integrity{margin-top:17px;border-top:1px solid #e8e2ed;padding-top:13px;font-size:9px;line-height:1.8;color:#87778f}
+.specimen-integrity summary{cursor:pointer;min-height:32px;color:#65516f}
+.specimen-integrity p{margin-top:9px}.specimen-integrity strong{display:block}.specimen-integrity code{overflow-wrap:anywhere;font-size:9px}
+.model-dialog{width:min(1200px,calc(100vw - 24px));height:auto;max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid #d1c5de;border-radius:12px;background:#faf8fc;color:#382d45;box-shadow:0 24px 100px #100b2050;overflow:auto}
+.model-dialog::backdrop{background:#171020d9}
+.model-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid #e1dae7;background:#fff}
+.model-dialog-head h2{font:normal 24px/1.25 Georgia,serif;margin:6px 0 0}
+.model-dialog button,.model-dialog-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid #d2c6de;border-radius:6px;color:#5f4a73;background:#fff;font:600 11px/1.5 Arial,sans-serif;cursor:pointer}
+.model-dialog button[hidden]{display:none}
+model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;background:#f6f4f9;--poster-color:#f6f4f9}
+.model-dialog-footer{padding:15px 22px 20px;border-top:1px solid #e1dae7;background:#fff}
+#model-status{font-size:11px;line-height:1.6;color:#695b77}
+.model-instructions{font-size:10px;color:#95879f;margin-top:5px;line-height:1.6}
+.model-dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.model-dialog-actions a:last-child{background:#514386;color:#fff;border-color:#514386}
+@media(max-width:600px){.specimen-collection{padding:18px 14px}.specimen-header h2{font-size:27px}.specimen-grid{grid-template-columns:1fr;gap:16px}.specimen-body{padding:17px}.specimen-card h3{font-size:25px}.specimen-download{font-size:12px;min-height:48px}.specimen-tools button,.specimen-tools a{font-size:11px}.specimen-footer{flex-direction:column;gap:16px}.specimen-edition{max-width:none}.specimen-bundle{font-size:11px}.model-dialog{width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}.model-dialog-head{padding:14px}.model-dialog-head h2{font-size:20px}.model-dialog-footer{padding:14px}.model-dialog-actions{gap:6px}.model-dialog button,.model-dialog-actions a{font-size:10px;padding:9px 11px}model-viewer{height:47dvh}}
+@media print{.model-dialog{display:none!important}}
+
+
+.plate-eyebrow{font-size:.75rem;color:#6a527b;letter-spacing:.055em;font-weight:650}
+.specimen-header{max-width:660px}
+.specimen-header h2,.print-project h2{font:normal clamp(1.8rem,4vw,2.4rem)/1.15 Georgia,serif;margin:0 0 14px}
+.specimen-header>p:not(.plate-eyebrow),.print-project>p:not(.plate-eyebrow){font:inherit;color:#564b60}
+.specimen-badges span,.specimen-meta,.specimen-tools button,.specimen-tools a,.specimen-download,.specimen-download span,.specimen-bundle,.specimen-integrity,.specimen-footer>div>p,.specimen-edition{font-size:.875rem}
+.specimen-meta,.specimen-integrity,.specimen-edition{color:#5f536a}
+.specimen-card h3 span{font-size:.85rem;color:#64586e}
+.specimen-tools button{background:#ede6f2;padding:8px 13px;border-radius:5px;text-decoration:none;color:#423257}
+.specimen-tools button:hover{background:#e4d9eb}
+.print-project-image{display:block;border:1px solid #e1dbe8;border-radius:8px;overflow:hidden;cursor:zoom-in}
+.print-project-image img{display:block;width:100%;height:auto}
+.print-project-key{display:flex;flex-wrap:wrap;gap:10px 18px;padding:12px 0;font-size:.85rem}
+.print-project-key i{display:inline-block;width:.75em;height:.75em;margin-right:.4em;border-radius:50%;background:#a6a4a3}
+.print-project-key .support-key{background:#387f75}
+.print-project details code{overflow-wrap:anywhere}
+.model-instructions,#model-status,.model-dialog button,.model-dialog-actions a{font-size:.85rem}
+.model-instructions{color:#6e6077}
+@media(max-width:600px){.wrap{width:calc(100% - 24px)}}
+</style>
+</head>
+<body>
+<header class="site-bar">
+  <nav class="wrap" aria-label="Site navigation">
+    <a href="cv.html">Research CV</a>
+    <a href="https://liveorca.com/orca/gallery">Live Orca</a>
+  </nav>
+</header>
+<main class="wrap">
+  <header class="hero">
+    <h1><i>Cynthiacetus peruvianus</i><span>Digital Cranial Anatomy</span></h1>
+    <p>Rotate the textured skull and mandible, inspect the 1:20 print-support layout, or download the original 3MF files.</p>
+    <nav class="links" aria-label="Specimen views">
+      <a class="primary" href="#cynthiacetus-downloads">Open the cranial models</a>
+      <a href="#cynthiacetus-print-project">View print supports</a>
+      <a href="https://vrontiki-cynth.vercel.app/" rel="noopener">Legacy full-skeleton viewer · 165 STL parts</a>
+    </nav>
+  </header>
+  <section class="specimen-collection" id="cynthiacetus-downloads" aria-labelledby="specimen-title">
+<div class="specimen-header"><h2 id="specimen-title">Skull and mandible</h2><p>1:10 Opal edition, with the skull and mandible packaged separately. Each 3D view retains every source triangle and the original color texture.</p><div class="specimen-badges"><span>1:10 scale</span><span>Opal finish</span><span>No supports</span></div></div>
+<div class="specimen-grid"><article class="specimen-card">
+<a class="specimen-image" href="assets/cynthiacetus/skull-full.png" aria-label="View full-resolution skull image"><img src="assets/cynthiacetus/skull-poster.webp" width="1200" height="825" loading="lazy" decoding="async" alt="Skull & upper jaw of Cynthiacetus, rendered from the downloadable 1:10 Opal 3MF"></a>
+<div class="specimen-body"><h3>Skull & upper jaw<span lang="zh">头骨与上颌</span></h3><p class="specimen-meta">98,812 triangles · Original Opal texture</p>
+<a class="specimen-download" href="downloads/cynthiacetus/Opal_1-10_Skull_OriginalAnatomy_NoSupports.3mf" download="Opal_1-10_Skull_OriginalAnatomy_NoSupports.3mf">Download skull .3mf <span>7.70 MB</span></a>
+<div class="specimen-tools"><button type="button" data-explore-model="skull" data-title="Skull & upper jaw · 1:10 Opal" data-src="assets/cynthiacetus/skull.glb" data-poster="assets/cynthiacetus/skull-poster.webp" data-image="assets/cynthiacetus/skull-full.png" data-download="downloads/cynthiacetus/Opal_1-10_Skull_OriginalAnatomy_NoSupports.3mf" data-faces="98,812">Explore in 3D</button><a href="assets/cynthiacetus/skull-full.png" target="_blank" rel="noopener">Full-size image</a></div>
+</div></article>
+<article class="specimen-card">
+<a class="specimen-image" href="assets/cynthiacetus/mandible-full.png" aria-label="View full-resolution mandible image"><img src="assets/cynthiacetus/mandible-poster.webp" width="1200" height="825" loading="lazy" decoding="async" alt="Mandible of Cynthiacetus, rendered from the downloadable 1:10 Opal 3MF"></a>
+<div class="specimen-body"><h3>Mandible<span lang="zh">下颌</span></h3><p class="specimen-meta">55,660 triangles · Original Opal texture</p>
+<a class="specimen-download" href="downloads/cynthiacetus/Opal_1-10_Mandible_OriginalAnatomy_NoSupports.3mf" download="Opal_1-10_Mandible_OriginalAnatomy_NoSupports.3mf">Download mandible .3mf <span>4.34 MB</span></a>
+<div class="specimen-tools"><button type="button" data-explore-model="mandible" data-title="Mandible · 1:10 Opal" data-src="assets/cynthiacetus/mandible.glb" data-poster="assets/cynthiacetus/mandible-poster.webp" data-image="assets/cynthiacetus/mandible-full.png" data-download="downloads/cynthiacetus/Opal_1-10_Mandible_OriginalAnatomy_NoSupports.3mf" data-faces="55,660">Explore in 3D</button><a href="assets/cynthiacetus/mandible-full.png" target="_blank" rel="noopener">Full-size image</a></div>
+</div></article></div>
+<div class="specimen-footer"><div><a class="specimen-bundle" href="downloads/cynthiacetus/Cynthiacetus_Opal_1-10_Skull_and_Mandible_NoSupports.zip" download>Download both parts (ZIP)</a><p>Original .3mf files · 12.04 MB combined</p></div><p class="specimen-edition">Original 1:10 anatomy with intact thin walls. The 1:20 print project and its generated supports are available below.</p></div>
+<details class="specimen-integrity"><summary>File details &amp; checksums</summary><p>Source files are published unchanged. Full-resolution images: 3200 × 2200 pixels. 3D previews retain all 154,472 source triangles across both parts.</p><p><strong>Skull · SHA-256</strong><code>2ace6e4a005cf59fe423d48ee547229e359b952010b21f757bbaa4fa919c10d6</code></p><p><strong>Mandible · SHA-256</strong><code>385e163ebd009d8d8d9d1da1675f2544994ae342c992bae6193af3a605100a34</code></p><a href="assets/cynthiacetus/manifest.json" target="_blank" rel="noopener">View complete file information</a></details>
+</section>
+<section class="specimen-collection print-project" id="cynthiacetus-print-project" aria-labelledby="print-project-title">
+<p class="plate-eyebrow">PrusaSlicer project / 1:20 reference edition</p>
+<h2 id="print-project-title">Anatomy and its print supports.</h2>
+<p>The supplied project contains the complete skull and mandible on one plate. Explore the full source geometry, then select <strong>Display support</strong> to reveal its generated organic supports and raft in the same view.</p>
+<a class="print-project-image" href="assets/cynthiacetus/print-project-1-20-full.png" aria-label="View full-resolution supported print project"><img src="assets/cynthiacetus/print-project-1-20-poster.webp" width="1200" height="825" loading="lazy" decoding="async" alt="Complete Cynthiacetus skull and mandible in the 1:20 print layout; generated support paths shown in teal"></a>
+<div class="print-project-key"><span><i aria-hidden="true"></i>Source anatomy</span><span><i class="support-key" aria-hidden="true"></i>Supports &amp; raft</span><span>154,472 anatomy triangles · No simplification</span></div>
+<a class="specimen-download" href="downloads/cynthiacetus/Cynthiacetus_Skull_Supports_1-20.3mf" download="Cynthiacetus_Skull_Supports_1-20.3mf">Download PrusaSlicer project <span>2.41 MB</span></a>
+<div class="specimen-tools"><button type="button" data-explore-model="print-1-20" data-camera-orbit="-15deg 45deg 115%" data-title="Skull &amp; mandible · 1:20 print project" data-src="assets/cynthiacetus/print-project-1-20.glb" data-support-src="assets/cynthiacetus/print-project-1-20-supports.parts.json" data-support-download="downloads/cynthiacetus/Cynthiacetus_Skull_Supports_1-20.3mf" data-poster="assets/cynthiacetus/print-project-1-20-poster.webp" data-image="assets/cynthiacetus/print-project-1-20-full.png" data-download="downloads/cynthiacetus/Cynthiacetus_Skull_Supports_1-20.3mf" data-faces="154,472" data-appearance="1:20 print-project geometry">Explore in 3D &amp; display supports</button><a href="assets/cynthiacetus/print-project-1-20-full.png" target="_blank" rel="noopener">Full-size image</a></div>
+<p>FFF reference project with organic support settings. Select your printer and material in PrusaSlicer before printing. The original file is unchanged; this separate 1:20 edition retains the original plate arrangement.</p>
+<details><summary>Preview &amp; source details</summary><p>The preview retains every source anatomy triangle. Teal supports reproduce all 120,915 support and interface extrusion segments from PrusaSlicer 2.7.4, including the raft. The display uses the recorded path widths and heights. The source project contains no textures, so the anatomy uses a neutral finish. The optional complete support view downloads approximately 44 MB.</p><p>Source SHA-256: <code>567bc0cd06ecf6075811b826bb3e3d884fa693d0afff38f3836525739483cfd2</code></p><a href="assets/cynthiacetus/print-project-manifest.json" target="_blank" rel="noopener">Source and preview manifest</a></details>
+</section>
+</main>
+<footer class="wrap">
+  <nav class="links" aria-label="Background and sources">
+    <a href="cv.html#project-plates">Reinforcement study</a>
+    <a href="downloads/cynthiacetus/README.md">Model provenance and reproduction</a>
+    <a href="https://github.com/Eliguli712/Antiterrastrae/tree/main/assets/cynthiacetus">GitHub model and viewer source</a>
+  </nav>
+</footer>
+<dialog class="model-dialog" id="model-dialog" aria-labelledby="model-dialog-title">
+<div class="model-dialog-head"><div><p class="plate-eyebrow">Full geometry / Interactive view</p><h2 id="model-dialog-title">Cynthiacetus</h2></div><button type="button" id="model-close" aria-label="Close 3D view">Close</button></div>
+<model-viewer camera-controls touch-action="pan-y" environment-image="neutral" shadow-intensity="0.25" exposure="1" interaction-prompt="none" camera-orbit="-10deg 75deg auto"></model-viewer>
+<div class="model-dialog-footer"><p id="model-status" role="status" aria-live="polite">Loading…</p><p class="model-instructions">Drag to rotate · Scroll or pinch to zoom · Shift-drag to pan</p><div class="model-dialog-actions"><button type="button" id="model-reset">Reset view</button><button type="button" id="model-support" aria-pressed="false" hidden>Display support</button><a id="model-support-download" download hidden>Download PrusaSlicer project</a><button type="button" id="model-retry" hidden>Try again</button><a id="model-original-image" target="_blank" rel="noopener">Full-size image</a><a id="model-download" download>Download .3mf</a></div></div>
+</dialog>
+<script type="module" src="assets/cynthiacetus/viewer.js"></script>
+</body>
+</html>
