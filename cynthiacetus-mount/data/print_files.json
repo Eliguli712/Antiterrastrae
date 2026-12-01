@@ -1,0 +1,245 @@
+{
+"B1_Neck_C2-C7_atlas-pegs.stl": {
+"bodies": 28,
+"tris": 207274,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 2,
+"faces_sampled": 19989,
+"neg_share": 0.0003,
+"w2_share": 0.2957
+},
+"B2_Thorax-I_T1-T6.stl": {
+"bodies": 36,
+"tris": 293210,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 7,
+"faces_sampled": 19978,
+"neg_share": 0.00025,
+"w2_share": 0.2048
+},
+"B3_Thorax-II_T7-T13.stl": {
+"bodies": 43,
+"tris": 315602,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 1,
+"faces_sampled": 19992,
+"neg_share": 0.00065,
+"w2_share": 0.1071
+},
+"B4_Thorax-III_T14-T20.stl": {
+"bodies": 57,
+"tris": 366954,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19970,
+"neg_share": 0.0003,
+"w2_share": 0.1045
+},
+"B5_Lumbar-I_L1-L9_print-in-place.stl": {
+"bodies": 97,
+"tris": 871776,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19980,
+"neg_share": 0.0019,
+"w2_share": 0.0653
+},
+"Block_A1_Skull_with_jaw_balls_and_I1_cusps.stl": {
+"bodies": 5,
+"tris": 516780,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19959,
+"neg_share": 0.0,
+"w2_share": 0.0281
+},
+"Block_A2_Mandible_with_ball_cups_and_hyoid_strut_holes_grip0.03.stl": {
+"bodies": 7,
+"tris": 338018,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19972,
+"neg_share": 5e-05,
+"w2_share": 0.0351
+},
+"Block_A2_Mandible_with_ball_cups_and_hyoid_strut_holes_grip0.05.stl": {
+"bodies": 7,
+"tris": 338078,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19971,
+"neg_share": 0.0001,
+"w2_share": 0.0364
+},
+"Block_A2_Mandible_with_ball_cups_and_hyoid_strut_holes_grip0.08.stl": {
+"bodies": 7,
+"tris": 338234,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19970,
+"neg_share": 5e-05,
+"w2_share": 0.0363
+},
+"Block_A3_Hyoid_fossil_pose_with_6_pins.stl": {
+"bodies": 25,
+"tris": 189030,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19962,
+"neg_share": 0.00045,
+"w2_share": 0.1227
+},
+"Block_A4_Atlas_with_peg_holes_J0_saddle_and_clip.stl": {
+"bodies": 8,
+"tris": 120304,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 4,
+"faces_sampled": 19990,
+"neg_share": 0.0,
+"w2_share": 0.0384
+},
+"Block_B6_Sternal_set_with_sleeve_and_rod.stl": {
+"bodies": 123,
+"tris": 359296,
+"open_or_flipped_edges": 6,
+"neg_volume_bodies": 72,
+"faces_sampled": 19940,
+"neg_share": 0.01174,
+"w2_share": 0.2229
+},
+"Block_B7_Pectoral_sling_rods.stl": {
+"bodies": 2,
+"tris": 16000,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 14394,
+"neg_share": 0.46617,
+"w2_share": 0.2288
+},
+"Block_B8L_Left_scapula_with_sleeve_and_glenoid_peg.stl": {
+"bodies": 6,
+"tris": 102970,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19941,
+"neg_share": 0.0,
+"w2_share": 0.2782
+},
+"Block_B8R_Right_scapula_with_sleeve_and_glenoid_peg.stl": {
+"bodies": 4,
+"tris": 113972,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19944,
+"neg_share": 0.0,
+"w2_share": 0.3125
+},
+"Block_B9L_Left_arm_with_glenoid_socket.stl": {
+"bodies": 39,
+"tris": 148378,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 22,
+"faces_sampled": 19947,
+"neg_share": 0.0,
+"w2_share": 0.2532
+},
+"Block_B9R_Right_arm_with_glenoid_socket.stl": {
+"bodies": 56,
+"tris": 142628,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 25,
+"faces_sampled": 19958,
+"neg_share": 0.00065,
+"w2_share": 0.2422
+},
+"Block_C4L_Left_pelvic_limb_with_sleeve_and_rod.stl": {
+"bodies": 15,
+"tris": 74808,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19740,
+"neg_share": 0.04757,
+"w2_share": 0.2882
+},
+"Block_C4R_Right_pelvic_limb_with_sleeve_and_rod.stl": {
+"bodies": 15,
+"tris": 76604,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 2,
+"faces_sampled": 19738,
+"neg_share": 0.05082,
+"w2_share": 0.2494
+},
+"C1_Lumbar-II_L10-L17_print-in-place.stl": {
+"bodies": 76,
+"tris": 976006,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19981,
+"neg_share": 0.0008,
+"w2_share": 0.0816
+},
+"C2_Caudal-I_Ca1-Ca10_print-in-place.stl": {
+"bodies": 96,
+"tris": 1146530,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19977,
+"neg_share": 0.0009,
+"w2_share": 0.0876
+},
+"C3_Caudal-II_Ca11-Ca21.stl": {
+"bodies": 60,
+"tris": 97338,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19961,
+"neg_share": 0.0,
+"w2_share": 0.465
+},
+"Chevrons_plate.stl": {
+"bodies": 44,
+"tris": 58860,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 15,
+"faces_sampled": 19935,
+"neg_share": 0.0,
+"w2_share": 0.376
+},
+"Coupon_jaw_ball_0.03-0.05-0.08.stl": {
+"bodies": 6,
+"tris": 389928,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 19955,
+"neg_share": 0.0,
+"w2_share": 0.0803
+},
+"Coupon_spine_joint_grip0.10-0.15-0.20.stl": {
+"bodies": 6,
+"tris": 900422,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 0,
+"faces_sampled": 20000,
+"neg_share": 0.0,
+"w2_share": 0.0
+},
+"Ribs_plate_1.stl": {
+"bodies": 188,
+"tris": 1005888,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 78,
+"faces_sampled": 19982,
+"neg_share": 0.0003,
+"w2_share": 0.1449
+},
+"Ribs_plate_2.stl": {
+"bodies": 95,
+"tris": 411862,
+"open_or_flipped_edges": 0,
+"neg_volume_bodies": 38,
+"faces_sampled": 19958,
+"neg_share": 0.00015,
+"w2_share": 0.1401
+}
+}

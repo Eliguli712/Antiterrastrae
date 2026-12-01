@@ -22,6 +22,10 @@ Serve the directory with any static web server for mobile browser access. GitHub
 
 The prototype combines three-dimensional surface and volumetric geometry, acoustic propagation and echo rendering, and a tetrahedral finite-element module for scalar acoustic eigenmodes. It is an exploratory research and visualization project.
 
+## Cynthiacetus 1:10 mount
+
+The [interactive mount viewer](https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/) shows the 1:10 *Cynthiacetus peruvianus* mount (MNHN.F.PRU10) in its fourth, all-PLA version: 20 print blocks, the lumbar and caudal spine printed in place, every rib on its natural facet with a hidden pin, and the mandible carrying the hyoid on two printed ball joints, with every mesh at full precision. A switch shows the first, metal-supported build, and the skeleton atlas that [vrontiki-cynth.vercel.app](https://vrontiki-cynth.vercel.app/) shows is kept unchanged at [`cynthiacetus-mount/skeleton-atlas/`](https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount/skeleton-atlas/). The [design note](cynthiacetus-mount/README.md) lists every block, joint and check; the five-page paper and its LaTeX source are in `cynthiacetus-mount/paper/`. The print packs, CAD files (3MF, GLB, STEP) and papers of each version are in the releases [v4](https://github.com/Eliguli712/Antiterrastrae/releases/tag/cynthiacetus-1-10-v4), [v3](https://github.com/Eliguli712/Antiterrastrae/releases/tag/cynthiacetus-1-10-v3), [v2](https://github.com/Eliguli712/Antiterrastrae/releases/tag/cynthiacetus-1-10-v2) and [v1](https://github.com/Eliguli712/Antiterrastrae/releases/tag/cynthiacetus-1-10-v1).
+
 ## Research CV and visual portfolio
 
 Open [the research CV and portfolio](https://eliguli712.github.io/Antiterrastrae/cv.html) for the personal geometric emblem, Cynthiacetus cranial visualization in English, Greek and German, the **Yi qi (奇翼龙) reconstruction**, and Zygophyseter / Coronodon card concepts. Images retain their original proportions and bytes. Select an image to view it at full size. Word, Markdown and PDF downloads contain the research CV.
