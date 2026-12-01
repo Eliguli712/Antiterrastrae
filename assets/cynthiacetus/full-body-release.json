@@ -1,0 +1,14 @@
+{
+  "source": "https://vrontiki-cynth.vercel.app/",
+  "source_html_sha256": "904096c5902a70837e02515e115bc65f75ae01dab2146dc0f34b47d68ef9f2fb",
+  "geometry_sha256": "4007d5422951e8e2fe2bc7316c5428fc4f9c56af4e8f5bf3b8fa07016592e48b",
+  "geometry_gzip_bytes": 13551985,
+  "numbered_stl_parts": 165,
+  "reference_parts": 2,
+  "source_triangles": 1284846,
+  "compatibility_view_triangles": 83502,
+  "model_scale": "1:10",
+  "geometry_preserved": true,
+  "legacy_opal": "/cynthiacetus-legacy-opal",
+  "file": "/assets/cynthiacetus/whole-skeleton-4007d5422951.bin.gz"
+}
