@@ -1,6 +1,6 @@
 import{mountInlineVideoControls}from'./inline-video-controls-r17.js?v=3';
 import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=15';
-import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=24';
+import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=25';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
 import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=3';
@@ -1068,7 +1068,7 @@ try{
  foldSections(engine);
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=28',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=29',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
  if(location.hash==='#native-full-axial-scan')void openFullAxial();

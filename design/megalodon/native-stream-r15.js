@@ -139,7 +139,7 @@ function prepareCache(){
   const runners=prebuild||config.constrained?1:4;
   await Promise.all(Array.from({length:runners},async()=>{
    while(next<queue.length&&!stats.storageWarning){
-    if(!prebuild&&viewerActive()){
+    if(prebuild!==viewerActive()){
      yieldToViewer=true;
      return;
     }
