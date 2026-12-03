@@ -1,3 +1,4 @@
+import {createSoundtrack} from './soundtrack.mjs';
 import {boundedRotation} from './stable-camera.mjs';
 import {EVENT_COLORS,clamp,attachProfiles,nodeProgress,branchState,timelineEvents,timelineStats,relationship,nearestRelations,rankPath,occurrence,shortestRotation} from './evolution.mjs';
 import {normalise,displayName,descendants,genusOf,COLORS} from './tree-engine.mjs';
@@ -10,6 +11,13 @@ const COPY={
 };
 import {chineseTaxonAliases,localTaxonName,localTaxonRank} from './taxon-labels.mjs';
 
+const MUSIC_COPY={
+  en:['Soundtrack','Audio is unavailable. Try the soundtrack switch again.'],
+  de:['Filmmusik','Audio ist nicht verfügbar. Versuchen Sie den Musikschalter erneut.'],
+  el:['Μουσική','Ο ήχος δεν είναι διαθέσιμος. Δοκιμάστε ξανά τον διακόπτη.'],
+  zh:['配乐','音频暂不可用。可再次尝试配乐开关。']
+};
+
 export class EvolutionController{
  constructor(renderer,api,data){this.renderer=renderer;this.api=api;this.profiles=data.profiles.profiles;this.times=data.times;this.media=data.media.records;this.progress=1;this.enabled=false;this.mode='birth';this.playing=false;this.speed=1;this.rotation=0;this.follow=true;this.ranks=true;this.crown=false;this.fade=true;this.region='';this.placements=[];try{this.placements=JSON.parse(localStorage.getItem('cetacean-provisional-placements')||'[]').filter(p=>p.name&&p.anchor&&p.dataset);}catch{}this.mount();this.bind();this.localise();}
  get lang(){return this.api.getLang();} t(key){return COPY[this.lang]?.[key]||COPY.en[key]||key;}
@@ -17,8 +25,30 @@ export class EvolutionController{
  localise(){this.panel.querySelectorAll('[data-evo]').forEach(el=>el.textContent=this.t(el.dataset.evo));this.syncPlayButtons();this.$('evoMode').setAttribute('aria-label',this.t('title'));if(this.tree)this.$('evoTimeKind').textContent=this.t(this.tree.meta.dated?'dated':'topology');this.$('evoScrubber').setAttribute('aria-label',this.t(this.tree?.meta.dated?'dated':'topology'));this.$('evoRegion').setAttribute('aria-label',this.t('regional'));if(this.tree){this.renderRegions();this.renderTimelines();this.renderRelations();this.update(true);}}
  setTree(tree,view){attachProfiles(tree,this.profiles);const changed=this.tree?.meta.id!==tree.meta.id;this.tree=tree;this.view=view;this.scope=view.leaves.map(n=>n.data);this.scopeIds=new Set(view.nodes.map(n=>n.data.id));this.events=timelineEvents(tree).filter(e=>this.scopeIds.has(e.node.id));this.statsCache=null;if(changed){this.pause();this.progress=1;this.enabled=false;this.rotation=0;this.$('relationA').value='';this.$('relationB').value='';this.pairResult=null;this.pairTaxa=null;this.reference=null;this.$('relationResult').innerHTML='';}this.$('sourceTaxa').innerHTML=tree.leaves.map(n=>`<option value="${escape(n.display)}"></option>`).join('');this.$('evoTimeKind').textContent=this.t(tree.meta.dated?'dated':'topology');this.$('evoScrubber').setAttribute('aria-label',this.t(tree.meta.dated?'dated':'topology'));this.renderRegions();this.renderTimelines();this.renderRelations();this.renderPlacements();this.update(true);}
  bind(){this.$('evoPlay').onclick=()=>this.playing?this.pause():this.play();this.$('evoRestart').onclick=()=>{this.pause();this.enabled=true;this.progress=0;this.rotation=0;this.update(true);};this.$('evoFull').onclick=()=>{this.pause();this.enabled=false;this.progress=1;this.rotation=0;this.update(true);};this.$('evoMode').onchange=e=>{this.mode=e.target.value;this.update(true);};this.$('evoSpeed').onchange=e=>this.speed=Number(e.target.value);this.$('evoScrubber').oninput=e=>{this.pause();this.enabled=true;this.progress=Number(e.target.value)/1000;this.update(true);};for(const [id,key]of [['evoFollow','follow'],['evoRanks','ranks'],['evoFade','fade'],['evoCrown','crown']])this.$(id).onchange=e=>{this[key]=e.target.checked;if(key==='follow'&&!this.follow)this.rotation=0;this.update(true);};this.$('evoRegion').onchange=e=>{this.region=e.target.value;this.renderTimelines();};this.$('locateReference').onclick=()=>this.locateReference();this.$('comparePair').onclick=()=>this.comparePair();this.$('addPlacement').onclick=()=>this.addPlacement();this.$('exportPlacements').onclick=()=>this.api.download(JSON.stringify(this.placements,null,2),'application/json','cetacean-provisional-placements.json');this.panel.addEventListener('click',e=>{const n=e.target.closest('[data-relation-node]');if(n){const node=this.tree.byId.get(n.dataset.relationNode);if(node)this.api.selectNode(node,true);}const remove=e.target.closest('[data-remove-placement]');if(remove){this.placements.splice(Number(remove.dataset.removePlacement),1);this.savePlacements();this.renderPlacements();}});document.addEventListener('visibilitychange',()=>{if(document.hidden)this.pause();});}
- play(){if(!this.tree)return;if(!this.enabled||this.progress>=1){this.progress=0;this.rotation=0;}this.enabled=true;this.playing=true;this.lastFrame=null;this.syncPlayButtons();this.tick=stamp=>{if(!this.playing)return;const dt=this.lastFrame?Math.min(stamp-this.lastFrame,100):0;this.lastFrame=stamp;this.progress=clamp(this.progress+dt/60000*this.speed);this.update(false,dt);if(this.progress>=1)this.pause();else this.frame=requestAnimationFrame(this.tick);};this.frame=requestAnimationFrame(this.tick);}
- pause(){this.playing=false;if(this.frame)cancelAnimationFrame(this.frame);this.frame=null;this.syncPlayButtons();}
+ play(){if(!this.tree)return;if(!this.enabled||this.progress>=1){this.progress=0;this.rotation=0;}this.enabled=true;this.playing=true;this.lastFrame=null;this.syncPlayButtons();void this.startMusic();this.tick=stamp=>{if(!this.playing)return;const dt=this.lastFrame?Math.min(stamp-this.lastFrame,100):0;this.lastFrame=stamp;this.music?.update(this.musicPosition());this.progress=clamp(this.progress+dt/60000*this.speed);this.update(false,dt);if(this.progress>=1)this.pause();else this.frame=requestAnimationFrame(this.tick);};this.frame=requestAnimationFrame(this.tick);}
+ pause(){this.playing=false;this.music?.stop();if(this.frame)cancelAnimationFrame(this.frame);this.frame=null;this.syncPlayButtons();}
+ musicPosition(){return this.progress*60/this.speed;}
+ musicText(){return MUSIC_COPY[this.lang]||MUSIC_COPY.en;}
+ async startMusic(){
+  const input=document.getElementById('topSound');
+  if(!input?.checked)return;
+  const status=document.getElementById('topSoundStatus');
+  try{
+   if(!this.audio){
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    this.audio=new Audio();
+    const volume=this.audio.createGain();
+    volume.gain.value=.30;
+    volume.connect(this.audio.destination);
+    this.music=createSoundtrack(this.audio,volume);
+   }
+   await this.audio.resume();
+   if(this.playing&&input.checked){this.music.start(this.musicPosition());status.textContent='';}
+  }catch{
+   input.checked=false;
+   status.textContent=this.musicText()[1];
+  }
+ }
  syncPlayButtons(){
   const label=this.t(this.playing?'pause':'play');
   this.$('evoPlay').textContent=label;

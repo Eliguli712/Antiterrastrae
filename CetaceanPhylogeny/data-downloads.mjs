@@ -33,3 +33,31 @@ window.addEventListener('pagehide', event => {
   if (!event.persisted && downloadUrl) URL.revokeObjectURL(downloadUrl);
 });
 updateTransitionMatrix();
+
+
+const localeControls = document.getElementById('download-languages');
+function setLocale(language) {
+  document.documentElement.lang = language;
+  document.documentElement.dataset.ui = language;
+  document.title = language === 'zh' ? '数据与矩阵下载 | CetaceanPhylogeny' : 'Data and matrix downloads | CetaceanPhylogeny';
+  for (const button of localeControls.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.selectLang === language));
+  }
+  for (const link of document.querySelectorAll('[data-locale-link]')) {
+    const target = new URL(link.href);
+    target.searchParams.set('lang', language);
+    link.href = target;
+  }
+}
+const requested = new URLSearchParams(location.search).get('lang');
+setLocale(requested === 'zh' ? 'zh' : 'en');
+localeControls.addEventListener('click', event => {
+  const button = event.target.closest('[data-select-lang]');
+  if (!button) return;
+  const language = button.dataset.selectLang;
+  setLocale(language);
+  const current = new URL(location.href);
+  current.searchParams.set('lang', language);
+  history.replaceState(null, '', current);
+});
+localeControls.hidden = false;

@@ -1,82 +1,82 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a2530">
-<title>鲸类最近亲与中新世多样性 | CetaceanPhylogeny</title>
-<meta name="description" content="在已发表的鲸类年代树中比较物种与支系之间的枝长距离，并查看大洋栖息地证据和中新世多样性文献。">
+<title>Cetacean relatives &amp; Miocene diversity | CetaceanPhylogeny</title>
+<meta name="description" content="Compare species and lineages on a published time-calibrated cetacean tree and explore Miocene diversity and pelagic habitat evidence.">
 <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/research-explorer">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./research-explorer.css">
 <script type="module" src="./research-explorer.mjs"></script>
 </head>
 <body>
-<a class="skip" href="#compare" data-copy="skip">跳到亲缘距离</a>
+<a class="skip" href="#compare" data-copy="skip">Skip to related taxa</a>
 <header class="sitehead">
- <a class="brand" href="./atlas.html">Cetacean<span>Phylogeny</span></a>
- <nav aria-label="CetaceanPhylogeny"><a href="./data-downloads.html" data-copy="downloads">下载图谱 HTML、数据与 CSV</a><a href="./atlas.html" data-copy="atlas">演化图谱</a><a href="./sonification.html" data-copy="sound">演化声谱</a><a href="https://liveorca.com/" data-copy="cv">研究简历</a></nav>
- <div class="languages"><button type="button" data-lang="zh" lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div>
+ <a class="brand" href="./atlas.html" data-locale-link>Cetacean<span>Phylogeny</span></a>
+ <nav aria-label="CetaceanPhylogeny"><a href="./data-downloads.html" data-locale-link data-copy="downloads">Atlas HTML, JSON &amp; CSV downloads</a><a href="./atlas.html" data-locale-link data-copy="atlas">Phylogeny atlas</a><a href="./sonification.html" data-locale-link data-copy="sound">Evolution in sound</a><a href="https://liveorca.com/" data-copy="cv">Research CV</a></nav>
+ <div class="languages"><button type="button" data-lang="zh" lang="zh" aria-pressed="false">中文</button><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button></div>
 </header>
 <main>
  <section class="intro">
-  <div><p class="kicker" data-copy="kicker">CetaceanPhylogeny · 亲缘与多样性</p><h1 data-copy="title">从枝长找最近亲</h1>
-  <p class="lede" data-copy="intro">选择有样本的物种或支系，在原始年代树上查看最近的比较对象。关键词也可查找有来源的大洋栖息地标签。</p></div>
-  <dl class="stats"><div><dt data-copy="sourceTree">已发表的年代树</dt><dd>719</dd><dt data-copy="tips">末端分类单元</dt></div><div><dt data-copy="timeReference">根节点年代</dt><dd>54.599</dd><dt>Ma</dt></div></dl>
+  <div><p class="kicker" data-copy="kicker">CetaceanPhylogeny · Relationships &amp; diversity</p><h1 data-copy="title">Find relatives by branch length</h1>
+  <p class="lede" data-copy="intro">Select a sampled species or clade to explore its closest comparisons on the published dated tree. Search also includes sourced oceanic-habitat tags.</p></div>
+  <dl class="stats"><div><dt data-copy="sourceTree">Published dated tree</dt><dd>719</dd><dt data-copy="tips">terminal taxa</dt></div><div><dt data-copy="timeReference">Root age</dt><dd>54.599</dd><dt>Ma</dt></div></dl>
  </section>
  <section class="panel" id="compare" aria-labelledby="compare-title">
-  <div class="panelhead"><div><h2 id="compare-title" data-copy="compare">亲缘距离</h2><p data-copy="method">路径距离等于两者各自到最近共同祖先的枝长之和。单位为百万年（Myr）。</p></div><a class="sourcechip" href="https://doi.org/10.1093/sysbio/syab002">Lloyd &amp; Slater (2021)</a></div>
+  <div class="panelhead"><div><h2 id="compare-title" data-copy="compare">Phylogenetic distance</h2><p data-copy="method">Path length is the sum of both branch arms to their most recent common ancestor. Distances are in millions of years (Myr).</p></div><a class="sourcechip" href="https://doi.org/10.1093/sysbio/syab002">Lloyd &amp; Slater (2021)</a></div>
   <div class="compare-grid">
    <div class="chooser">
     <div class="target-control" role="group" aria-label="Selection target">
-     <button type="button" data-target="a" aria-pressed="true" data-copy="targetA">选取焦点 A</button>
-     <button type="button" data-target="b" aria-pressed="false" data-copy="targetB">选取比较对象 B</button>
+     <button type="button" data-target="a" aria-pressed="true" data-copy="targetA">Choose focal A</button>
+     <button type="button" data-target="b" aria-pressed="false" data-copy="targetB">Choose comparison B</button>
     </div>
-    <label for="keyword" data-copy="keyword">关键词</label>
-    <input id="keyword" type="search" placeholder="虎鲸、Mysticeti 或 Pelagic" autocomplete="off" aria-controls="search-results" disabled>
+    <label for="keyword" data-copy="keyword">Keyword</label>
+    <input id="keyword" type="search" placeholder="Orcinus, Mysticeti or Pelagic" autocomplete="off" aria-controls="search-results" disabled>
     <div class="examples" aria-label="Popular searches">
      <button type="button" data-search="Orcinus orca">Orcinus orca</button><button type="button" data-search="Mysticeti">Mysticeti</button><button type="button" data-search="Pelagic">Pelagic</button>
     </div>
-    <p id="match-count" aria-live="polite" data-copy="loading">正在加载已发表的年代树…</p>
+    <p id="match-count" aria-live="polite" data-copy="loading">Loading the published dated tree…</p>
     <ul id="search-results" class="search-results" aria-label="Search results"></ul>
    </div>
    <div class="compare-content">
     <div id="pair" class="pair" aria-live="polite"></div>
-    <div class="ranking-head"><h3 data-copy="nearest">焦点 A 的最近比较对象</h3>
+    <div class="ranking-head"><h3 data-copy="nearest">Closest comparisons to focal A</h3>
      <div class="filters">
-      <label><span data-copy="level">比较层级</span><select id="level"><option value="species" data-copy="species">物种</option><option value="clade" data-copy="clades">支系</option><option value="all" data-copy="allLevels">两者</option></select></label>
-      <label><span data-copy="ageScope">年代范围</span><select id="status-filter"><option value="all" data-copy="allAges">不限年代</option><option value="living" data-copy="living">仅现生物种</option><option value="fossil" data-copy="fossil">仅化石物种</option></select></label>
-      <label><span data-copy="habitatScope">有来源的栖息地标签</span><select id="domain-filter"><option value="all" data-copy="anyDomain">全部</option><option value="Pelagic">Pelagic</option><option value="Pelagic-Worldwide">Pelagic-Worldwide</option></select></label>
+      <label><span data-copy="level">Comparison level</span><select id="level"><option value="species" data-copy="species">Species</option><option value="clade" data-copy="clades">Clades</option><option value="all" data-copy="allLevels">Both</option></select></label>
+      <label><span data-copy="ageScope">Age scope</span><select id="status-filter"><option value="all" data-copy="allAges">Any age</option><option value="living" data-copy="living">Living species</option><option value="fossil" data-copy="fossil">Fossil species</option></select></label>
+      <label><span data-copy="habitatScope">Sourced habitat tag</span><select id="domain-filter"><option value="all" data-copy="anyDomain">All records</option><option value="Pelagic">Pelagic</option><option value="Pelagic-Worldwide">Pelagic-Worldwide</option></select></label>
      </div>
     </div>
     <div id="nearest" aria-live="polite"></div>
-    <p class="fine" data-copy="limits">等距的结果按同一名次显示。枝长、分叉节点及数据采样会影响排名，距离本身不表示支持度。</p>
+    <p class="fine" data-copy="limits">Equal distances share a rank. Sampling, branch lengths and tree topology influence the ordering. The distances do not score support.</p>
    </div>
   </div>
  </section>
  <section class="panel chronology" aria-labelledby="chrono-title">
-  <div class="panelhead"><div><h2 id="chrono-title" data-copy="chronology">中新世多样性演变</h2><p data-copy="windows">色带表示文献所述的时期，纵向位置用于分隔证据，不代表物种数量。</p></div><a class="sourcechip" href="https://stratigraphy.org/chart/">ICS</a></div>
+  <div class="panelhead"><div><h2 id="chrono-title" data-copy="chronology">Miocene changes in diversity</h2><p data-copy="windows">The colored bands indicate evidence windows. Their vertical positions separate studies and do not represent counts.</p></div><a class="sourcechip" href="https://stratigraphy.org/chart/">ICS</a></div>
   <div class="timeline-rail" role="group" aria-label="Miocene study intervals">
-   <div class="epochs" aria-hidden="true"><span data-copy="lateOl">渐新世晚期</span><span data-copy="earlyMi">中新世早期</span><span data-copy="middleMi">中新世中期</span><span data-copy="lateMi">中新世晚期</span></div>
+   <div class="epochs" aria-hidden="true"><span data-copy="lateOl">Late Oligocene</span><span data-copy="earlyMi">Early Miocene</span><span data-copy="middleMi">Middle Miocene</span><span data-copy="lateMi">Late Miocene</span></div>
    <div class="windows">
-    <button type="button" data-window="rise" aria-pressed="true" class="rise" data-copy="rise">恢复与扩张</button>
-    <button type="button" data-window="decline" aria-pressed="false" class="decline" data-copy="decline">晚中新世下降</button>
+    <button type="button" data-window="rise" aria-pressed="true" class="rise" data-copy="rise">Recovery and expansion</button>
+    <button type="button" data-window="decline" aria-pressed="false" class="decline" data-copy="decline">Later decline</button>
    </div>
    <div class="ticks" aria-hidden="true"><span>27.3 Ma</span><span>23.04 Ma</span><span>15.98 Ma</span><span>11.63 Ma</span><span>5.333 Ma</span></div>
   </div>
   <div id="window-detail" class="window-detail" aria-live="polite">
-   <h3>渐新世晚期至中新世中期</h3>
-   <p>Uhen 与 Pyenson 汇编的已报道属数在渐新世晚期开始恢复，并在中新世中期超过 75 个属。属数受到岩层出露、采集强度与分类修订的影响。</p>
+   <h3>Late Oligocene through Middle Miocene</h3>
+   <p>Uhen and Pyenson’s compilation found a recovery in reported genera in the late Oligocene and a mid-Miocene peak above 75 genera. Rock exposure, collecting effort and taxonomy affect these counts.</p>
    <p><a href="https://www.palaeo-electronica.org/2007_2/00123/index.html">Uhen &amp; Pyenson (2007)</a></p>
   </div>
  </section>
  <section class="note" aria-label="Evidence methods">
-  <h2 data-copy="notes">怎样读这些结果</h2>
-  <p data-copy="sampleLimits">焦点为支系时，节点由明确列出的锚定末端计算。嵌套的祖先与后代不参与最近近邻排名，但可以直接比较。没有纳入所选年代树的物种无法获得这套枝长距离。</p>
-  <p data-copy="domainLimits">Pelagic 标记有深水或大洋栖息地证据的区域性物种。Pelagic-Worldwide 另须有跨大洋分布的来源，不能据此推断每片海域都有记录。化石与未核实物种不自动获得标签。</p>
-  <p class="source-links"><a href="./research-sources.html" data-copy="references">研究引文</a><a href="https://doi.org/10.5061/dryad.vq83bk3qf" data-copy="rawTree">下载已发表的年代树数据</a><a href="./atlas.html" data-copy="atlas">演化图谱</a><a href="./sonification.html" data-copy="sound">演化声谱</a></p>
+  <h2 data-copy="notes">How to read these results</h2>
+  <p data-copy="sampleLimits">Clade nodes are computed from explicit anchor tips. Ancestor–descendant pairs are excluded from nearest-neighbor rankings and remain available for direct comparison. Only taxa sampled in this dated tree have these distances.</p>
+  <p data-copy="domainLimits">Pelagic identifies a sourced regional deep-water or oceanic taxon. Pelagic-Worldwide also needs published cross-basin range evidence. The label does not imply presence in every sea, and is not propagated to fossil relatives or unevaluated taxa.</p>
+  <p class="source-links"><a href="./research-sources.html" data-locale-link data-copy="references">Research sources</a><a href="https://doi.org/10.5061/dryad.vq83bk3qf" data-copy="rawTree">Download published dated tree data</a><a href="./atlas.html" data-locale-link data-copy="atlas">Phylogeny atlas</a><a href="./sonification.html" data-locale-link data-copy="sound">Evolution in sound</a></p>
  </section>
 </main>
-<noscript><p>亲缘距离计算需要 JavaScript。<a href="./downloads/Cetacea_Dangerous_median_paged.pdf">打开已发表年代树 PDF</a>。</p></noscript>
+<noscript><p>Phylogenetic distances require JavaScript. <a href="./downloads/Cetacea_Dangerous_median_paged.pdf">Open the published time tree PDF</a>.</p></noscript>
 </body>
 </html>

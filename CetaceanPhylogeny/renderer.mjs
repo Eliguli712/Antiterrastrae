@@ -3,6 +3,7 @@ import {branchState,nodeProgress,EVENT_COLORS} from './evolution.mjs';
 import {measureBranchPalette} from './branch-palette.mjs';
 import {pulseOnCladeChange,installBranchColourKey} from './clade-pulse.mjs';
 import {localTaxonName,localTaxonRank} from './taxon-labels.mjs';
+import {GHOST_COPY,GHOST_DASH,ghostBranchColour,ghostSpansOnPath,measureGhostLineages} from './ghost-lineages.mjs';
 const treeLabel=name=>localTaxonName(name,document.documentElement.lang);
 const TAU=Math.PI*2;
 const EXEMPLARS=new Set(['Cynthiacetus peruvianus','Basilosaurus cetoides','Basilosaurus isis','Dorudon atrox','Saghacetus osiris','Masracetus markgrafi','Pakicetus attocki','Ambulocetus natans','Orcinus orca','Balaenoptera musculus','Megaptera novaeangliae','Balaena mysticetus','Caperea marginata','Physeter macrocephalus','Livyatan melvillei','Acrophyseter deinodon','Brygmophyseter shigensis','Zygophyseter varolai','Kogia breviceps','Tursiops truncatus','Monodon monoceros','Delphinapterus leucas','Phocoena phocoena','Ziphius cavirostris','Berardius minimus','Platanista gangetica','Inia geoffrensis','Llanocetus denticrenatus','Mystacodon selenensis','Miophyseter gunmaensis']);
@@ -11,10 +12,32 @@ const escapeXML=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').
 export class TreeRenderer{
  constructor(canvas,{onSelect,onHover,onCamera,t}){
   this.canvas=canvas;this.ctx=canvas.getContext('2d');this.onSelect=onSelect;this.onHover=onHover;this.onCamera=onCamera;this.t=t;this.camera={x:0,y:0,k:1};this.pointers=new Map();this.labelBoxes=[];this.showTime=true;this.showLabels=false;this.lastSize={w:0,h:0};
-  this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(canvas);this.bind();installBranchColourKey(canvas);
+  this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(canvas);this.bind();this.updateGhostKey=installBranchColourKey(canvas);
  }
  resize(){const b=this.canvas.getBoundingClientRect();this.w=b.width;this.h=b.height;this.dpr=Math.min(window.devicePixelRatio||1,2.5);this.canvas.width=Math.round(this.w*this.dpr);this.canvas.height=Math.round(this.h*this.dpr);if(this.view&&(!this.lastSize.w||Math.abs(this.w-this.lastSize.w)>80)){this.fit();}this.lastSize={w:this.w,h:this.h};this.schedule();}
- setView(view,meta){this.view=view;this.meta=meta;this.branchPalette=measureBranchPalette(view.root,{dated:meta.dated,rootAge:meta.rootAgeMa});pulseOnCladeChange(this.canvas,view,meta);this.selectionId=null;this.hoverId=null;this.fit();this.schedule();}
+ setView(view,meta){
+  this.view=view;this.meta=meta;
+  this.branchPalette=measureBranchPalette(view.root,{dated:meta.dated,rootAge:meta.rootAgeMa});
+  const root=view.root?.data;
+  let sourceRoot=root;
+  while(sourceRoot?.parent)sourceRoot=sourceRoot.parent;
+  const gaps=measureGhostLineages({root:sourceRoot,meta});
+  this.ghostEdges=new Map();
+  if(gaps.size){
+    for(const node of view.nodes){
+      if(!node.parent)continue;
+      const older=node.parent.data.age, duration=older-node.data.age;
+      const spans=ghostSpansOnPath(node.parent.data,node.data,gaps);
+      if(!spans.length||duration<=0)continue;
+      this.ghostEdges.set(node.data.id,spans.map(({olderMa,youngerMa})=>({
+        olderMa,youngerMa,start:(older-olderMa)/duration,end:(older-youngerMa)/duration
+      })));
+    }
+  }
+  this.updateGhostKey?.(meta.dated,this.ghostEdges.size);
+  pulseOnCladeChange(this.canvas,view,meta);
+  this.selectionId=null;this.hoverId=null;this.fit();this.schedule();
+ }
  select(id){this.selectionId=id;this.schedule();}
  fit(){if(!this.view?.root)return;const v=this.view;if(v.kind==='radial'){this.camera.k=Math.min((this.w-110)/660,(this.h-150)/660);this.camera.x=this.w/2;this.camera.y=this.h/2+28;}else{this.camera.k=Math.min((this.w-115)/(v.width+235),(this.h-165)/(v.height+45));this.camera.x=42;this.camera.y=115;}this.camera.k=Math.max(this.camera.k,.01);this.fitScale=this.camera.k;this.onCamera?.(this.camera.k/this.fitScale);this.schedule();}
  panTo(id){const n=this.view?.nodes.find(v=>v.data.id===id);if(!n)return;const min=this.view.kind==='radial'?2:Math.max(1.1,this.view.leaves.length/50);if(this.camera.k<min)this.camera.k=min;this.camera.x=this.w*.47-n.px*this.camera.k;this.camera.y=this.h*.5-n.py*this.camera.k;this.onCamera?.(this.camera.k/this.fitScale);this.schedule();}
@@ -28,7 +51,7 @@ export class TreeRenderer{
   const pathIds=new Set(evo?.pairIds||[]);let selected=this.view.nodes.find(n=>n.data.id===this.selectionId),cur=selected;while(cur){pathIds.add(cur.data.id);cur=cur.parent;}
   const descendantIds=new Set();function mark(n){descendantIds.add(n.data.id);n.children.forEach(mark);}if(selected?.children.length)mark(selected);
   c.save();c.beginPath();c.rect(0,103,this.w,this.h-147);c.clip();
-  for(const n of this.view.nodes){if(!n.parent)continue;const state=states.get(n.data.id);if(!state.visible)continue;const active=pathIds.has(n.data.id),inBranch=descendantIds.has(n.data.id),hover=n.data.id===this.hoverId;c.globalAlpha=(active?1:inBranch?.9:.58)*state.alpha;c.lineWidth=active?2:hover?1.7:.8;c.strokeStyle=active?'#efd0a6':activeEvolution&&state.type!=='birth'&&state.alpha<.95?EVENT_COLORS[state.type]:this.edgeColour(c,n);this.edge(c,n,state.fraction);c.stroke();
+  for(const n of this.view.nodes){if(!n.parent)continue;const state=states.get(n.data.id);if(!state.visible)continue;const active=pathIds.has(n.data.id),inBranch=descendantIds.has(n.data.id),hover=n.data.id===this.hoverId;c.globalAlpha=(active?1:inBranch?.9:.58)*state.alpha;c.lineWidth=active?2:hover?1.7:.8;const colour=active?'#efd0a6':activeEvolution&&state.type!=='birth'&&state.alpha<.95?EVENT_COLORS[state.type]:this.edgeColour(c,n);this.drawBranch(c,n,state.fraction,colour);
    if(activeEvolution&&state.fraction>0&&state.fraction<1){const p=this.frontier(n,state.fraction);c.globalAlpha=.9;c.fillStyle=EVENT_COLORS.birth;c.shadowColor=EVENT_COLORS.birth;c.shadowBlur=9;c.beginPath();c.arc(p.x,p.y,2.6,0,TAU);c.fill();c.shadowBlur=0;}
   }
   for(const n of this.view.leaves){const state=states.get(n.data.id);if(!state.visible||state.fraction<=0)continue;const p=state.fraction<1?this.frontier(n,state.fraction):this.point(n);if(p.x<0||p.y<100||p.x>this.w||p.y>this.h-43)continue;const active=n.data.id===this.selectionId;c.globalAlpha=state.alpha;c.strokeStyle=active?'#f4d4aa':activeEvolution&&state.alpha<.95?EVENT_COLORS[state.type]:COLORS[n.data.group]||COLORS.other;if(n.data.statusUncertain)c.strokeStyle=EVENT_COLORS.uncertain;c.fillStyle=c.strokeStyle;c.lineWidth=active?1.8:1;c.beginPath();c.arc(p.x,p.y,active?4:n.data.living?2.3:1.8,0,TAU);if(n.data.living||active)c.fill();else c.stroke();
@@ -44,14 +67,38 @@ export class TreeRenderer{
   c.restore();
   if(this.view.kind==='radial'&&this.camera.k<1.4){const p=this.xy(0,0);if(p.x>60&&p.x<this.w-60&&p.y>145&&p.y<this.h-85){c.textAlign='center';c.font='italic 15px Georgia,serif';c.fillStyle='#b7d0d84d';c.fillText(treeLabel(this.view.leaves.length>100?'Cetacea':this.meta.source==='marx'?'Pelagiceti':'Physeteroidea'),p.x,p.y-3);c.font='12px system-ui,sans-serif';c.fillStyle='#6d94a46e';c.fillText(this.view.leaves.length+' '+this.t('tips'),p.x,p.y+15);}}
  }
- edgeColour(c,n){
+ edgeColour(c,n,ghost=false){
   const colours=this.branchPalette.get(n.data.id);
-  if(!colours)return COLORS[n.data.group]||COLORS.other;
+  const paint=colour=>ghost?ghostBranchColour(colour):colour;
+  if(!colours)return paint(COLORS[n.data.group]||COLORS.other);
   const a=this.frontier(n,0),b=this.point(n);
-  if(a.x===b.x&&a.y===b.y)return colours.to;
+  if(a.x===b.x&&a.y===b.y)return paint(colours.to);
   const gradient=c.createLinearGradient(a.x,a.y,b.x,b.y);
-  gradient.addColorStop(0,colours.from);gradient.addColorStop(1,colours.to);
+  gradient.addColorStop(0,paint(colours.from));gradient.addColorStop(1,paint(colours.to));
   return gradient;
+ }
+ drawBranch(c,n,fraction,colour){
+  c.strokeStyle=colour;
+  const spans=this.ghostEdges.get(n.data.id);
+  if(!spans||spans[0].start>=fraction){this.edge(c,n,fraction);c.stroke();return;}
+  this.edge(c,n,0);c.stroke();
+  const ghostColour=this.edgeColour(c,n,true);
+  const width=c.lineWidth;
+  const stroke=(from,to)=>{
+   if(to<=from)return;
+   const a=this.frontier(n,from),b=this.frontier(n,to);
+   c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();
+  };
+  let at=0;
+  for(const span of spans){
+   stroke(at,Math.min(fraction,span.start));
+   if(span.start>=fraction)return;
+   c.setLineDash(GHOST_DASH);c.strokeStyle=ghostColour;c.lineWidth=Math.max(width,.95);
+   at=Math.min(fraction,span.end);
+   stroke(span.start,at);
+   c.setLineDash([]);c.strokeStyle=colour;c.lineWidth=width;
+  }
+  stroke(at,fraction);
  }
  frontier(n,fraction){if(!n.parent)return this.point(n);if(this.view.kind==='radial'){const r=n.parent.radius+(n.radius-n.parent.radius)*fraction;return this.xy(Math.cos(n.angle)*r,Math.sin(n.angle)*r);}return this.xy(n.parent.px+(n.px-n.parent.px)*fraction,n.py);}
  drawRankLabels(c,states){
@@ -92,16 +139,46 @@ export class TreeRenderer{
  }
  startPinch(){const ar=[...this.pointers.values()];if(ar.length===2)this.pinch={centre:{x:(ar[0].x+ar[1].x)/2,y:(ar[0].y+ar[1].y)/2},distance:Math.hypot(ar[0].x-ar[1].x,ar[0].y-ar[1].y)};}
  svg(title,source){const duplicate=n=>({data:n.data,children:n.children.map(duplicate)});const root=duplicate(this.view.root),nodes=[],leaves=[];const walk=(n,parent=null)=>{n.parent=parent;nodes.push(n);n.children.forEach(c=>walk(c,n));if(!n.children.length)leaves.push(n);};walk(root);const radial=this.view.kind==='radial';const v={root,nodes,leaves};layoutTree(v,this.view.kind,this.meta.dated,{width:1250,height:Math.max(480,leaves.length*19),radius:Math.max(600,leaves.length*3.4)});const margin=radial?390:70,w=radial?(v.radius+margin)*2:1900,h=radial?w:v.height+170;const ox=radial?w/2:70,oy=radial?h/2:100;
-  let out=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><title>${escapeXML(title)}</title><desc>${escapeXML(source+' · source topology preserved')}</desc><rect width="100%" height="100%" fill="#091e2b"/><text x="32" y="35" fill="#f0f6f6" font-family="Georgia,serif" font-size="23">${escapeXML(title)}</text><text x="32" y="59" fill="#91b5c6" font-family="Arial,sans-serif" font-size="13">${escapeXML(source)}</text><g transform="translate(${ox},${oy})">`;
-  for(const [index,n] of nodes.entries()){if(!n.parent)continue;let color=COLORS[n.data.group]||COLORS.other;let d;if(radial){const p=n.parent,r=p.radius,a=p.angle,b=n.angle;const sx=Math.cos(a)*r,sy=Math.sin(a)*r,ex=Math.cos(b)*r,ey=Math.sin(b)*r;d=`M${sx},${sy} A${r},${r} 0 ${Math.abs(b-a)>Math.PI?1:0},${b>a?1:0} ${ex},${ey} L${n.px},${n.py}`;}else d=`M${n.parent.px},${n.parent.py} V${n.py} H${n.px}`;const colours=this.branchPalette.get(n.data.id);
-   const x1=radial?Math.cos(n.angle)*n.parent.radius:n.parent.px;
-   const y1=radial?Math.sin(n.angle)*n.parent.radius:n.py;
-   if(colours && (x1!==n.px || y1!==n.py)){
-    const id='branch-colour-'+index;
-    out+=`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" x2="${n.px}" y1="${y1}" y2="${n.py}"><stop offset="0" stop-color="${colours.from}"/><stop offset="1" stop-color="${colours.to}"/></linearGradient></defs>`;
-    color=`url(#${id})`;
-   }else if(colours)color=colours.to;
-   out+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="1.1"/>`;}
+  const locale=document.documentElement.lang;
+  const ghost=GHOST_COPY[locale]||GHOST_COPY.en;
+  const count=this.ghostEdges.size;
+  const dateLabel=new Intl.NumberFormat(locale,{maximumFractionDigits:2});
+  const explanation=count?' · '+ghost.label+' · '+ghost.detail:'';
+  const key=count?`<path d="M32,78 H61" stroke="#7895a1" stroke-width="2" stroke-dasharray="${GHOST_DASH.join(' ')}"/><text x="70" y="82" fill="#bcd2d7" font-family="Arial,sans-serif" font-size="13">${escapeXML(ghost.label)}</text>`:'';
+  let out=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><title>${escapeXML(title)}</title><desc>${escapeXML(source+' · source topology preserved'+explanation)}</desc><rect width="100%" height="100%" fill="#091e2b"/><text x="32" y="35" fill="#f0f6f6" font-family="Georgia,serif" font-size="23">${escapeXML(title)}</text><text x="32" y="59" fill="#91b5c6" font-family="Arial,sans-serif" font-size="13">${escapeXML(source)}</text>${key}<g transform="translate(${ox},${oy})">`;
+  for(const [index,n] of nodes.entries()){
+   if(!n.parent)continue;
+   const p=n.parent;
+   const x1=radial?Math.cos(n.angle)*p.radius:p.px;
+   const y1=radial?Math.sin(n.angle)*p.radius:n.py;
+   const connector=radial
+      ?`M${p.px},${p.py} A${p.radius},${p.radius} 0 ${Math.abs(n.angle-p.angle)>Math.PI?1:0},${n.angle>p.angle?1:0} ${x1},${y1}`
+      :`M${p.px},${p.py} V${n.py}`;
+   const colours=this.branchPalette.get(n.data.id);
+   const gradient=(id,from,to)=>{
+    if(x1===n.px&&y1===n.py)return to;
+    out+=`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" x2="${n.px}" y1="${y1}" y2="${n.py}"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>`;
+    return `url(#${id})`;
+   };
+   const colour=colours?gradient('branch-colour-'+index,colours.from,colours.to):COLORS[n.data.group]||COLORS.other;
+   const spans=this.ghostEdges.get(n.data.id);
+   if(!spans){
+    out+=`<path d="${connector} L${n.px},${n.py}" fill="none" stroke="${colour}" stroke-width="1.1"/>`;
+    continue;
+   }
+   const muted=colours?gradient('ghost-colour-'+index,ghostBranchColour(colours.from),ghostBranchColour(colours.to)):ghostBranchColour(colour);
+   out+=`<path d="${connector}" fill="none" stroke="${colour}" stroke-width="1.1"/>`;
+   const at=t=>`${x1+(n.px-x1)*t},${y1+(n.py-y1)*t}`;
+   function stroke(from,to,span){
+    if(to<=from)return '';
+    const style=span?`stroke="${muted}" stroke-dasharray="${GHOST_DASH.join(' ')}"`:`stroke="${colour}"`;
+    const label=span?`<title>${escapeXML(ghost.label+' · '+dateLabel.format(span.olderMa)+'–'+dateLabel.format(span.youngerMa)+' Ma')}</title>`:'';
+    return `<path d="M${at(from)} L${at(to)}" fill="none" ${style} stroke-width="1.1">${label}</path>`;
+   }
+   let position=0;
+   for(const span of spans){out+=stroke(position,span.start)+stroke(span.start,span.end,span);position=span.end;}
+   out+=stroke(position,1);
+  }
   for(const n of leaves){const left=radial&&Math.cos(n.angle)<0,rot=radial?n.angle*180/Math.PI+(left?180:0):0;out+=`<g transform="translate(${n.px},${n.py}) rotate(${rot})"><circle r="2" fill="${COLORS[n.data.group]||COLORS.other}"/><text x="${left?-8:8}" y="4" text-anchor="${left?'end':'start'}" fill="#d5e6ed" font-family="Arial,sans-serif" font-size="12">${escapeXML(treeLabel(n.data.display))}</text></g>`;}return out+'</g></svg>';
  }
 }

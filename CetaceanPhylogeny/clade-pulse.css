@@ -148,3 +148,23 @@
   .lineage-filters button { flex: none }
   .rail-title, .rail-note, .rail-footer, .lineage-rail .catalogue-launch { display: none }
 }
+
+.atlas-ghost-key {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2rem;
+  padding: .35rem .85rem;
+  border-block-start: 1px solid #345260;
+  background: #122c38;
+  color: #c6dae0;
+  font-size: .8rem;
+}
+
+.atlas-ghost-swatch {
+  width: 1.8rem;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #7794a0 0 5px, transparent 5px 8px);
+}
+
+.branch-colour-key a { color: #b9e6e9; }

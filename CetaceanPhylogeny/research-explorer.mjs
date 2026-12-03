@@ -6,7 +6,7 @@ import {chineseTaxonAliases,localTaxonName} from './taxon-labels.mjs';
 const $=id=>document.getElementById(id);
 const locales=['zh','en'];
 const userLang=new URLSearchParams(location.search).get('lang');
-const state={lang:locales.includes(userLang)?userLang:'zh',target:'a',entries:[],a:null,b:null,window:'rise'};
+const state={lang:locales.includes(userLang)?userLang:'en',target:'a',entries:[],a:null,b:null,window:'rise'};
 const EN={
  skip:'Skip to related taxa',atlas:'Phylogeny atlas',sound:'Evolution in sound',cv:'Research CV',kicker:'CetaceanPhylogeny · Relationships & diversity',title:'Find relatives by branch length',
  intro:'Select a sampled species or clade to explore its closest comparisons on the published dated tree. Search also includes sourced oceanic-habitat tags.',
@@ -23,8 +23,48 @@ const EN={
  rawTree:'Download published dated tree data',downloads:'Atlas HTML, JSON & CSV downloads',references:'Research sources',
 };
 const CH={
- ...Object.fromEntries(Array.from(document.querySelectorAll('[data-copy]'),e=>[e.dataset.copy,e.textContent])),
- downloads:'下载图谱 HTML、数据与 CSV',references:'研究引文',
+ "skip": "跳到亲缘距离",
+ "downloads": "下载图谱 HTML、数据与 CSV",
+ "atlas": "演化图谱",
+ "sound": "演化声谱",
+ "cv": "研究简历",
+ "kicker": "CetaceanPhylogeny · 亲缘与多样性",
+ "title": "从枝长找最近亲",
+ "intro": "选择有样本的物种或支系，在原始年代树上查看最近的比较对象。关键词也可查找有来源的大洋栖息地标签。",
+ "sourceTree": "已发表的年代树",
+ "tips": "末端分类单元",
+ "timeReference": "根节点年代",
+ "compare": "亲缘距离",
+ "method": "路径距离等于两者各自到最近共同祖先的枝长之和。单位为百万年（Myr）。",
+ "targetA": "选取焦点 A",
+ "targetB": "选取比较对象 B",
+ "keyword": "关键词",
+ "loading": "正在加载已发表的年代树…",
+ "nearest": "焦点 A 的最近比较对象",
+ "level": "比较层级",
+ "species": "物种",
+ "clades": "支系",
+ "allLevels": "两者",
+ "ageScope": "年代范围",
+ "allAges": "不限年代",
+ "living": "仅现生物种",
+ "fossil": "仅化石物种",
+ "habitatScope": "有来源的栖息地标签",
+ "anyDomain": "全部",
+ "limits": "等距的结果按同一名次显示。枝长、分叉节点及数据采样会影响排名，距离本身不表示支持度。",
+ "chronology": "中新世多样性演变",
+ "windows": "色带表示文献所述的时期，纵向位置用于分隔证据，不代表物种数量。",
+ "lateOl": "渐新世晚期",
+ "earlyMi": "中新世早期",
+ "middleMi": "中新世中期",
+ "lateMi": "中新世晚期",
+ "rise": "恢复与扩张",
+ "decline": "晚中新世下降",
+ "notes": "怎样读这些结果",
+ "sampleLimits": "焦点为支系时，节点由明确列出的锚定末端计算。嵌套的祖先与后代不参与最近近邻排名，但可以直接比较。没有纳入所选年代树的物种无法获得这套枝长距离。",
+ "domainLimits": "Pelagic 标记有深水或大洋栖息地证据的区域性物种。Pelagic-Worldwide 另须有跨大洋分布的来源，不能据此推断每片海域都有记录。化石与未核实物种不自动获得标签。",
+ "references": "研究引文",
+ "rawTree": "下载已发表的年代树数据"
 };
 const copy=()=>state.lang==='en'?EN:CH;
 const tr=key=>copy()[key]||key;
@@ -141,6 +181,11 @@ function setLocale(language){
  for(const button of document.querySelectorAll('[data-lang]'))button.setAttribute('aria-pressed',String(button.dataset.lang===language));
  $('keyword').placeholder=choose('虎鲸、Mysticeti 或 Pelagic','Orcinus, Mysticeti or Pelagic');
  const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);
+ for(const link of document.querySelectorAll('[data-locale-link]')){
+  const target=new URL(link.href);
+  target.searchParams.set('lang',language);
+  link.href=target;
+ }
  showWindow(state.window);
  if(state.a){renderSearch();renderPair();renderNearest();}
 }

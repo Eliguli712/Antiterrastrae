@@ -1,6 +1,8 @@
 import { COLORS, normalise, prepareTree } from './tree-engine.mjs';
 import {localTaxonName} from './taxon-labels.mjs';
 import { measureBranchPalette } from './branch-palette.mjs';
+import {createSoundtrack,noteFrequency,SCORE_BPM} from './soundtrack.mjs';
+import {measureGhostLineages,ghostSpansOnPath,ghostBranchColour,GHOST_DASH,GHOST_COPY} from './ghost-lineages.mjs';
 
 const LEGEND = {
  all:['Shared branch','Gemeinsamer Ast','Κοινός κλάδος','共同分支',45],
@@ -31,18 +33,22 @@ const DETAILS = {
  en:{waveform:'Waveform', spectrum:'Frequency spectrum · 0–2 kHz', library:'Research library', splitKey:'Modeled split', near:'Nearest documented representatives', noActive:'No selected fossil range includes this age.',
  atAge:'Representatives recorded at this age', toneLibrary:'Lineage tones', toneLibraryIntro:'Tap a lineage to hear the pitch used in the score.',
  grid:'Each grid division', elapsed:'Playback duration', branchNote:'Branch lengths represent model time. Audible branch cue lengths are compressed.',
+ soundtrackNote:'An instrumental soundtrack plays across the timeline. Short branch and fossil cues are layered over it.',
  gradientKey:'Branch gradients encode distance from the root, the share of displayed descendant tips and distance to the youngest displayed descendant.'},
  de:{waveform:'Wellenform', spectrum:'Frequenzspektrum · 0–2 kHz', library:'Forschungsbibliothek', splitKey:'Modellierte Aufspaltung', near:'Zeitlich nächste belegte Vertreter', noActive:'Kein ausgewähltes Fossilintervall umfasst diesen Zeitpunkt.',
  atAge:'Für dieses Alter belegte Vertreter', toneLibrary:'Klangbibliothek', toneLibraryIntro:'Tippen Sie auf eine Linie, um ihren Ton in der Partitur zu hören.',
  grid:'Pro Rasterteilung', elapsed:'Spieldauer', branchNote:'Die Astlängen zeigen die Modellzeit. Die Astsignale werden hörbar verkürzt.',
+ soundtrackNote:'Instrumentalmusik begleitet die gesamte Zeitleiste. Kurze Signale für Äste und Fossilfunde kommen hinzu.',
  gradientKey:'Astfarbverläufe zeigen Abstand zur Wurzel, den Anteil dargestellter Nachfahren und Abstand zum jüngsten dargestellten Endtaxon.'},
  el:{waveform:'Κυματομορφή', spectrum:'Φάσμα συχνοτήτων · 0–2 kHz', library:'Ερευνητική βιβλιοθήκη', splitKey:'Εκτιμώμενη διακλάδωση', near:'Χρονικά πλησιέστεροι τεκμηριωμένοι εκπρόσωποι', noActive:'Κανένα επιλεγμένο διάστημα δεν καλύπτει αυτή την ηλικία.',
  atAge:'Καταγεγραμμένοι εκπρόσωποι αυτής της ηλικίας', toneLibrary:'Βιβλιοθήκη ήχων', toneLibraryIntro:'Πατήστε μια γραμμή για να ακούσετε τον αντίστοιχο τόνο.',
  grid:'Ανά υποδιαίρεση', elapsed:'Διάρκεια αναπαραγωγής', branchNote:'Τα μήκη των κλάδων δείχνουν χρόνο του μοντέλου. Οι ήχοι των κλάδων έχουν συντομευμένη διάρκεια.',
+ soundtrackNote:'Ορχηστρική μουσική συνοδεύει ολόκληρο το χρονολόγιο. Σύντομοι ήχοι σηματοδοτούν κλάδους και απολιθώματα.',
  gradientKey:'Οι διαβαθμίσεις δείχνουν την απόσταση από τη ρίζα, το μερίδιο των εμφανιζόμενων απογόνων και την απόσταση από το νεότερο εμφανιζόμενο άκρο.'},
  zh:{waveform:'实时声轨波形', spectrum:'实时频谱 · 0–2 kHz', library:'研究资料库', splitKey:'模型分叉', near:'年代最接近的已记录代表物种', noActive:'所选代表物种的化石区间未覆盖此年代。',
  atAge:'此年代有记录的代表物种', toneLibrary:'支系音色库', toneLibraryIntro:'轻触支系即可试听演化声谱中的音高。',
  grid:'每格时值', elapsed:'完整播放时长', branchNote:'枝长表示模型时间，提示音时长经过压缩。',
+ soundtrackNote:'器乐声轨贯穿播放过程，分支和化石界限的提示音叠加在声轨上。',
  gradientKey:'分支渐变编码距根节点的距离、显示样本中的后代比例，以及距最晚采样末端的距离。'},
 };
 const CUE_KEYS = {branch:'branchKey',split:'splitKey',early:'earlyKey',late:'lateKey',living:'livingKey'};
@@ -50,26 +56,29 @@ const EPOCHS = {
  Eocene:{el:'Ηώκαινο',zh:'始新世'},Oligocene:{el:'Ολιγόκαινο',zh:'渐新世'},Miocene:{el:'Μειόκαινο',zh:'中新世'},
  Pliocene:{el:'Πλειόκαινο',zh:'上新世'},Pleistocene:{el:'Πλειστόκαινο',zh:'更新世'},Holocene:{el:'Ολόκαινο',zh:'全新世'},
 };
-const SVG='http://www.w3.org/2000/svg', BPM=90, SECONDS_PER_BEAT=60/BPM;
+const SVG='http://www.w3.org/2000/svg', BPM=SCORE_BPM, SECONDS_PER_BEAT=60/BPM;
 const $=id=>document.getElementById(id);
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const read=async path=>{const response=await fetch(path);if(!response.ok)throw Error(path);return response.json();};
 function language() {
  const requested=new URLSearchParams(location.search).get('lang');
  if(LANGS.includes(requested)) return requested;
- try {const previous=JSON.parse(localStorage.getItem('cetacean-atlas')||'{}').lang;if(LANGS.includes(previous))return previous;}catch{}
  return 'en';
 }
 const state={lang:language(),age:null,root:null,nodes:[],tips:[],epochs:[],selected:null,playing:false,
  scale:2,division:2,repeat:0,events:[],frame:0,lastCue:null};
-const text=key=>DETAILS[state.lang][key]??COPY[state.lang][key]??COPY.en[key]??key;
+const ghostText=()=>GHOST_COPY[state.lang]||GHOST_COPY.en;
+function text(key){
+ if(key==='ghostKey')return ghostText().label;
+ if(key==='ghostMethod')return ghostText().detail;
+ return DETAILS[state.lang][key]??COPY[state.lang][key]??COPY.en[key]??key;
+}
 const number=(n,d=2)=>new Intl.NumberFormat(state.lang,{maximumFractionDigits:d}).format(n);
 const ma=(n,d)=>number(n,d)+' Ma';
 const older=(a,b)=>Math.max(a,b), younger=(a,b)=>Math.min(a,b);
 const groupName=group=>(LEGEND[group]||LEGEND.other)[LANGS.indexOf(state.lang)];
 const midi=group=>(LEGEND[group]||LEGEND.other)[4];
 const pitch=m=>['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][m%12]+(Math.floor(m/12)-1);
-const noteFrequency=n=>440*Math.pow(2,(n-69)/12);
 const boundSpan=r=>r&&[older(...r),younger(...r)];
 function tag(name,attributes={},content='') {
  const element=document.createElementNS(SVG,name);
@@ -86,10 +95,12 @@ function treeSubset(node,representatives,force=false) {
 }
 function buildTree(tree) {
  const representatives=new Set(TAXA.map(name=>tree.byName.get(normalise(name))?.id).filter(Boolean));
+ const fullGhostMap=measureGhostLineages(tree);
  let row=0;
  const root=treeSubset(tree.root,representatives,true);
  function index(node,parent=null) {
   node.parent=parent;
+  node.ghosts=parent?ghostSpansOnPath(parent.data,node.data,fullGhostMap):[];
   node.age=node.data.age<1e-7?0:node.data.age;
   node.range=boundSpan(node.data.occurrenceMa);
   node.group=node.data.group || 'other';
@@ -116,7 +127,8 @@ function cue(node,kind) {
 }
 function cueLabel(data) {
  const name=data.node.children.length?groupName(data.node.group):localTaxonName(data.node.data.display,state.lang);
- return name+' · '+text(CUE_KEYS[data.kind]);
+ const suffix=data.kind==='branch'&&data.node.ghosts.length?' · '+ghostText().label:'';
+ return name+' · '+text(CUE_KEYS[data.kind])+suffix;
 }
 function createEvents() {
  const events=state.nodes.filter(n=>n.parent&&n.parent.age>n.age).map(n=>cue(n,'branch'));
@@ -197,15 +209,28 @@ function renderChart() {
  for(const node of state.nodes)if(node.parent) {
   const data=cue(node,'branch'),y=node.y,x1=pixelAt(data.start),x2=pixelAt(data.end),col=COLORS[node.group]||COLORS.other;
   const line={x1,x2,y1:y,y2:y},palette=branches.get(node.data.id);
-  let stroke=col;
-  if(palette&&x2>x1) {
-   const id='score-gradient-'+treeMarks.length;
-   const gradient=tag('linearGradient',{id,gradientUnits:'userSpaceOnUse',x1,x2,y1:y,y2:y});
-   gradient.append(tag('stop',{offset:'0%','stop-color':palette.from}),tag('stop',{offset:'100%','stop-color':palette.to}));
-   defs.append(gradient);
-   stroke='url(#'+id+')';
+  const stops=[palette?.from||col,palette?.to||col];
+  const gradientId='score-gradient-'+treeMarks.length;
+  function gradient(id,colours){
+   if(x2<=x1)return colours[1];
+   const shape=tag('linearGradient',{id,gradientUnits:'userSpaceOnUse',...line});
+   shape.append(...colours.map((stroke,i)=>tag('stop',{offset:i, 'stop-color':stroke})));
+   defs.append(shape);
+   return 'url(#'+id+')';
   }
-  const element=marker(data,tag('line',{...line,class:'hit'}),tag('line',{...line,class:'tree-line pick',stroke}));
+  const stroke=gradient(gradientId,stops),parts=[];
+  const ghostStroke=node.ghosts.length?gradient(gradientId+'-ghost',stops.map(ghostBranchColour)):null;
+  const ordinary=(start,end)=>tag('line',{...line,x1:start,x2:end,class:'tree-line pick',stroke});
+  let cursor=x1;
+  for(const gap of node.ghosts){
+   const start=pixelAt(gap.olderMa),end=pixelAt(gap.youngerMa);
+   if(start>cursor)parts.push(ordinary(cursor,start));
+   const mark=tag('line',{...line,x1:start,x2:end,class:'tree-line ghost-line',stroke:ghostStroke,'stroke-dasharray':GHOST_DASH.join(' ')});
+   mark.append(tag('title',{},ghostText().label+' · '+ma(gap.olderMa,3)+' → '+ma(gap.youngerMa,3)));
+   parts.push(mark);cursor=end;
+  }
+  if(cursor<x2||!parts.length)parts.push(ordinary(cursor,x2));
+  const element=marker(data,tag('line',{...line,class:'hit'}),...parts);
   branchGroup.append(element);
   treeMarks.push({element,start:data.start,end:data.end});
  }
@@ -316,6 +341,11 @@ function showSelection(data) {
   const span=data.start-data.end;
   panel.append(html('p',text('selectedTree')+' · '+ma(data.start,3)+' → '+ma(data.end,3)),
    html('p',text('duration')+' · '+ma(span,3)+' · '+number(span/state.scale,3)+' ♩'),html('p',text('branchNote')));
+  if(data.node.ghosts.length){
+   const head=html('p'),list=html('ul');head.append(html('strong',ghostText().label));
+   for(const gap of data.node.ghosts)list.append(html('li',ma(gap.olderMa,3)+' → '+ma(gap.youngerMa,3)));
+   panel.append(head,list);
+  }
  } else if(data.kind==='split')panel.append(html('p',text('age')+' · '+ma(data.start,3)));
  else if(data.kind==='living')panel.append(html('p',text('unknown')));
  else panel.append(html('p',text('age')+' · '+ma(data.start,3)),html('p',text('fossil')+' · '+ma(data.node.range[0],3)+' → '+ma(data.node.range[1],3)),html('p',text('duration')+' · '+ma(data.node.range[0]-data.node.range[1],3)));
@@ -333,7 +363,7 @@ function select(data,withAudio) {
  showSelection(data);
  if(withAudio){setCurrentCue(data);updatePosition(data.start);void prepareAudio().then(()=>playCue(data));}
 }
-let audio,master,analyser,waveData,frequencyData,meterFrame;
+let audio,master,analyser,waveData,frequencyData,meterFrame,soundtrack;
 const voices=new Set();
 function renderToneLibrary(){
  const tones=$('tone-list');
@@ -355,7 +385,7 @@ function drawSoundtrack() {
  meterFrame=undefined;
  const wave=$('waveform'),spectrum=$('spectrum');
  const w=wave.getContext('2d'),f=spectrum.getContext('2d');
- const active=analyser&&$('sound').checked;
+ const active=analyser&&$('sound').checked&&(state.playing||voices.size);
  if(active) {
   analyser.getByteTimeDomainData(waveData);
   analyser.getByteFrequencyData(frequencyData);
@@ -388,7 +418,7 @@ function wakeSoundtrack() {
 }
 
 async function prepareAudio() {
- if(!$('sound').checked)return;
+ if(!$('sound').checked)return false;
  try{
   if(!audio){
    const Audio=window.AudioContext||window.webkitAudioContext;
@@ -399,11 +429,14 @@ async function prepareAudio() {
    waveData=new Uint8Array(analyser.fftSize);
    frequencyData=new Uint8Array(analyser.frequencyBinCount);
    master.connect(analyser);analyser.connect(audio.destination);
+   soundtrack=createSoundtrack(audio,master);
   }
   await audio.resume();
+  return audio.state==='running';
  }catch{
   $('sound').checked=false;
   $('audio-status').textContent=text('audioError');
+  return false;
  }
 }
 function playCue(data) {
@@ -424,22 +457,27 @@ function playCue(data) {
 }
 function pause() {
  state.playing=false;cancelAnimationFrame(state.frame);
+ soundtrack?.stop();
  setTransport();
+ wakeSoundtrack();
  for(const voice of voices)try{voice.stop();}catch{}
 }
 async function play() {
  if(!state.root||state.playing)return;
  const ticket=++state.repeat;
- await prepareAudio();
+ const soundReady=await prepareAudio();
  if(ticket!==state.repeat)return;
  const offset=state.age<=1e-7?0:elapsed(state.age), began=performance.now();
  state.events=createEvents();
  let index=state.events.findIndex(event=>event.at>=offset-.015);
  if(index<0)index=state.events.length;
  state.playing=true;setTransport();
+ if(soundReady&&$('sound').checked)soundtrack.start(offset/state.scale*SECONDS_PER_BEAT);
+ wakeSoundtrack();
  function frame(now) {
   if(!state.playing)return;
   const elapsedMa=clamp(offset+(now-began)/1000/SECONDS_PER_BEAT*state.scale,0,state.root.age);
+  soundtrack?.update(elapsedMa/state.scale*SECONDS_PER_BEAT);
   while(index<state.events.length&&state.events[index].at<=elapsedMa+.001) {
    const event=state.events[index++];
    playCue(event);
@@ -448,7 +486,7 @@ async function play() {
   updatePosition(state.root.age-elapsedMa);
   if(elapsedMa<state.root.age)state.frame=requestAnimationFrame(frame);
   else{
-   state.playing=false;setTransport();
+   state.playing=false;soundtrack?.stop();setTransport();wakeSoundtrack();
   }
  }
  state.frame=requestAnimationFrame(frame);
@@ -476,9 +514,13 @@ for(const [field,property] of [['pulse','scale'],['division','division']]){
   if(state.root)renderChart();
  });
 }
-$('sound').addEventListener('change',()=>{
- if($('sound').checked&&state.playing)void prepareAudio();
- else if(!$('sound').checked)for(const voice of voices)try{voice.stop();}catch{}
+$('sound').addEventListener('change',async()=>{
+ if(!$('sound').checked){
+  soundtrack?.stop();
+  for(const voice of voices)try{voice.stop();}catch{}
+ }else if(state.playing&&await prepareAudio()&&state.playing&&$('sound').checked){
+  soundtrack.start(elapsed(state.age)/state.scale*SECONDS_PER_BEAT);
+ }
  wakeSoundtrack();
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){state.repeat++;pause();}});

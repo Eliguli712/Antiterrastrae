@@ -1,4 +1,5 @@
 import {COLORS} from './tree-engine.mjs';
+import {GHOST_COPY,GHOST_REFERENCE} from './ghost-lineages.mjs';
 
 const text = {
   en: ['Branch colours', 'Hue identifies the lineage. Lightness follows distance from the source root and saturation follows the share of displayed tips below each branch. The accent shifts toward the youngest displayed descendant. Dated trees use Ma. Topology-only trees use branch steps and the deepest displayed descendant.'],
@@ -59,12 +60,42 @@ export function installBranchColourKey(canvas) {
   key.className = 'branch-colour-key';
   const title = document.createElement('summary');
   const description = document.createElement('p');
-  key.append(title, description);
-  canvas.closest('.visual-area')?.after(key);
+  const ghostDescription = document.createElement('p');
+  const method = document.createElement('a');
+  method.href = GHOST_REFERENCE;
+  method.target = '_blank';
+  method.rel = 'noopener';
+  method.textContent = 'Benton & Hitchin (1997)';
+  key.append(title, description, ghostDescription);
+  const visual = canvas.closest('.visual-area');
+  visual?.after(key);
+
+  const ghostKey = document.createElement('div');
+  ghostKey.className = 'atlas-ghost-key';
+  const swatch = document.createElement('span');
+  swatch.className = 'atlas-ghost-swatch';
+  swatch.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  ghostKey.append(swatch,label);
+  visual?.before(ghostKey);
+  let dated = true;
+  let count = 0;
   function localise() {
-    const [heading, copy] = text[document.documentElement.lang] || text.en;
+    const locale=document.documentElement.lang;
+    const [heading, copy] = text[locale] || text.en;
+    const ghost=GHOST_COPY[locale]||GHOST_COPY.en;
     title.textContent = heading;
     description.textContent = copy;
+    ghostDescription.replaceChildren(ghost.detail+' ',method);
+    label.textContent=dated?(count?ghost.label:ghost.empty):ghost.undated;
+    ghostKey.title=count?ghost.detail:'';
+    swatch.hidden=!count;
+  }
+  function updateGhostKey(isDated, edgeCount) {
+    dated=isDated;
+    count=edgeCount;
+    ghostKey.dataset.ghostEdgeCount=String(count);
+    localise();
   }
   localise();
   new MutationObserver(localise).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
@@ -72,7 +103,7 @@ export function installBranchColourKey(canvas) {
   // A new category can select the same tips as the previous filter.
   // Keep that change visible without producing a second pulse after a tree update.
   const filters = document.querySelector('#lineageFilters');
-  if (!filters) return;
+  if (!filters) return updateGhostKey;
   let category;
   const scope = () => document.querySelector('#taxonomicScope')?.value || 'all';
   function checkCategory() {
@@ -86,4 +117,5 @@ export function installBranchColourKey(canvas) {
   document.addEventListener('change', event => {
     if (event.target.id === 'taxonomicScope') checkCategory();
   });
+  return updateGhostKey;
 }

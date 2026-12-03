@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en" data-ui="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Primary papers, reproducible tree data, and evidence for Miocene cetacean diversification. 鲸类系统发育数据、中新世多样化与衰退的原始研究。">
-  <title>研究资料 · Research sources | CetaceanPhylogeny</title>
+  <title>Research sources | CetaceanPhylogeny</title>
   <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/research-sources">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <style>
@@ -51,7 +51,7 @@
       <a href="./sonification.html" data-locale-link><span data-language="zh" lang="zh-Hans">演化声化</span><span data-language="en" lang="en">Evolution sonification</span></a>
       <div class="languages" id="languages" hidden>
         <button type="button" data-select-lang="zh" aria-pressed="false" lang="zh-Hans">简体中文</button>
-        <button type="button" data-select-lang="en" aria-pressed="false" lang="en">English</button>
+        <button type="button" data-select-lang="en" aria-pressed="true" lang="en">English</button>
       </div>
     </nav>
     <header>
@@ -182,8 +182,14 @@
       }
     }
     const requested = new URLSearchParams(location.search).get("lang");
-    setLanguage(requested === "en" ? "en" : "zh");
-    for (const button of buttons) button.addEventListener("click", () => setLanguage(button.dataset.selectLang));
+    setLanguage(requested === "zh" ? "zh" : "en");
+    for (const button of buttons) button.addEventListener("click", () => {
+      const language = button.dataset.selectLang;
+      setLanguage(language);
+      const current = new URL(location.href);
+      current.searchParams.set("lang", language);
+      history.replaceState(null, "", current);
+    });
     controls.hidden = false;
   </script>
 </body>

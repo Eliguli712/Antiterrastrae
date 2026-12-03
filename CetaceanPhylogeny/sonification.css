@@ -128,3 +128,14 @@ input { accent-color:var(--mint) }
 .sound-display figure { min-width:0; margin:0; padding:.45rem .65rem; border:1px solid var(--line); border-radius:.45rem; background:#0c2530 }
 .sound-display figcaption { font-size:.74rem; color:var(--quiet); margin-bottom:.28rem }
 .sound-display canvas { display:block; width:100%; height:clamp(2.3rem,5vw,4.15rem) }
+
+.sample.ghost {
+ width: 1.5rem;
+ height: .2rem;
+ border-radius: 0;
+ background: repeating-linear-gradient(90deg,#91a4a9 0 5px,transparent 5px 8px);
+}
+
+#chart .ghost-line { stroke-width: 2.4; stroke-linecap: butt }
+#chart .tree-future .ghost-line { opacity: .84 }
+.detail ul { margin-block: .35rem; padding-inline-start: 1.3rem; color: var(--quiet); font-size: .9rem }
