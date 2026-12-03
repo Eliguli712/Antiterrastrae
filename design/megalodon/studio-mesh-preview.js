@@ -1,4 +1,6 @@
 import { TouchNavigation, panFocus } from './touch-navigation.js';
+import {fieldColor} from './stress-palette.js';
+import {loadStudioStress} from './studio-stress-finish.js?v=1';
 
 const source = 'https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/5d5316eba77b04e9cea85228a942224c0d087960/assets/';
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -45,6 +47,8 @@ function createPreview(host, meshes, {
   let yaw, pitch, zoom, focus;
   let visible = false, frame = 0, capMode = 'vertical', capDrag = null;
   let projectedCap = [], offset = [0, 0, 0], finish = 'resin';
+  let requestedFinish='resin',stressColours;
+  const tooth=meshes.find(mesh=>mesh.name==='tooth');
   let showRuler = false, showWire = false;
   const gestures = new TouchNavigation();
   const viewHeight = () => Math.max(size, size * .55 * host.clientHeight / Math.max(1, host.clientWidth)) / zoom;
@@ -108,9 +112,12 @@ function createPreview(host, meshes, {
         const brightness = .49 + .51 * Math.max(0, (-.25 * nx + .35 * ny - .9 * nz) / Math.hypot(nx, ny, nz));
         let colour, opacity;
         if (name === 'tooth') {
-          const z = (a[3] + b[3] + c[3]) / 3;
-          const shade = brightness * clamp((z - 85) / 100, .44, 1);
-          colour = finishes[finish].map(channel => Math.round(channel * shade));
+          if(finish==='von-mises')colour=stressColours.subarray(i,i+3);
+          else{
+            const z = (a[3] + b[3] + c[3]) / 3;
+            const shade = brightness * clamp((z - 85) / 100, .44, 1);
+            colour = finishes[finish].map(channel => Math.round(channel * shade));
+          }
           opacity = 1;
         } else if (name === 'support') {
           colour = [185, 167, 223].map(channel => Math.round(channel * brightness));
@@ -245,6 +252,7 @@ function createPreview(host, meshes, {
   });
   new ResizeObserver(invalidate).observe(host);
   host.dataset.renderMode = 'canvas';
+  host.dataset.toothFinish = finish;
   reset();
   return {
     reset,
@@ -265,11 +273,26 @@ function createPreview(host, meshes, {
       if (next === 'free') setOffset(offset);
     },
     resetCap() { setOffset([0, 0, 0]); },
-    setToothFinish(next) {
-      if (!Object.hasOwn(finishes, next)) return;
+    async setToothFinish(next) {
+      if (!Object.hasOwn(finishes,next)&&next!=='von-mises') return;
+      requestedFinish=next;
+      let field;
+      if(next==='von-mises'){
+        field=await loadStudioStress('tooth-soft',tooth.points.length/tooth.stride);
+        if(requestedFinish!==next)return;
+        if(!stressColours){
+          stressColours=new Uint8ClampedArray(tooth.index.length);
+          for(let i=0;i<tooth.index.length;i+=3){
+            const [a,b,c]=tooth.index.subarray(i,i+3);
+            const mean=(field.values[a]+field.values[b]+field.values[c])/3;
+            stressColours.set(fieldColor(mean,field),i);
+          }
+        }
+      }
       finish = next;
       host.dataset.toothFinish = finish;
       invalidate();
+      return field;
     },
     async setRuler(on) { showRuler = on; invalidate(); },
     setWireframe(on) { showWire = on; invalidate(); },

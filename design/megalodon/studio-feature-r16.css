@@ -181,3 +181,25 @@ html[data-studio-embed] .studio-feature-section video { max-height: none; }
  clip-path: polygon(0 50%, 2.5% 0, 97.5% 0, 100% 50%, 97.5% 100%, 2.5% 100%);
  border-radius: 0;
 }
+
+.studio-stress-legend {
+  display: grid;
+  max-width: 39rem;
+  gap: .35rem;
+  margin: .55rem 0 .7rem;
+  padding: .65rem .8rem;
+  color: #e3edf1;
+  border: 1px solid #496671;
+  background: #14242d;
+}
+.studio-stress-legend[hidden], #studioStressStatus[hidden] { display: none; }
+.studio-stress-legend small { color: #b9cdd6; }
+.studio-stress-legend a { justify-self: start; font-size: .84rem; }
+.studio-stress-scale {
+  display: grid;
+  grid-template-columns: max-content minmax(4rem, 1fr) max-content;
+  align-items: center;
+  gap: .5rem;
+  font-variant-numeric: tabular-nums;
+}
+.studio-stress-scale i { height: .65rem; }

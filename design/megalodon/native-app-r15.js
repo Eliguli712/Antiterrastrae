@@ -24,9 +24,12 @@ const count=n=>Number(n).toLocaleString('en-US'),q=s=>document.querySelector(s),
 let nativeSize;
 const state={size:null,part:'whole',root:51.3,gap:6,transition:10,curvature:8,pose:'front',rulerFixed:true,rulerX:0,rulerZ:0,sync:true};
 const stressMode=0, fossilMode=9, archiveMode=12;
-const archiveAssets='./assets/archive-von-mises-r30/';
+const historicalField=new URLSearchParams(location.search).get('fea')==='archived';
+const alternateField=new URLSearchParams(location.search);
+if(historicalField)alternateField.delete('fea');else alternateField.set('fea','archived');
+const archiveAssets=historicalField?'./assets/archive-von-mises-r30/':'./assets/a3-von-mises/';
 const selectedSize=key=>key==='native'?nativeSize:Number(key);
-const archiveAppearance='Archived von Mises · Figure 1(c)';
+const archiveAppearance=historicalField?'Archived von Mises · Figure 1(c)':'Verified A3 von Mises · Figure 4(c)';
 const stressAppearance=()=>state.size===100?'FEA equivalent stress · MR5':'Archived 3MF colours';
 const fossilPaper='./assets/figure1-photo-projection/paper-2026-11-30/';
 const modes=[['0',stressAppearance()],['1','Voxel mask · before colour'],['2','Original masked CT intensity'],['3','Art · basic filtration'],['4','Art · matte MPPCA'],['5','MPPCA display residual'],['6','Native voxels · exact 18 µm plane'],['7','MPPCA voxel reconstructed CT intensity'],['8','Cavities · native void contours'],['9','Fossil colour · Figure 1'],['10','Region colours · matte PLA'],['11','Archived photographic appearance'],['12',archiveAppearance]];
@@ -47,9 +50,9 @@ function card(key,title,mode,cut){
  <label>3D cut direction<select class="native-sweep-direction"><option value="forward">Increasing position</option><option value="reverse">Decreasing position</option><option value="bounce">Back and forth</option></select></label>
  </div>`:''}<p class="native-mask-readout">The complete native mesh retains every original cavity wall. Select a native axial plane for the exact 18 µm binary mask.</p></details><div class="native-view-tools native-view-footer"><button class="native-spin" aria-pressed="false">Play rotation</button><button class="native-reset">Reset view</button> ${key==='exterior'?'<button type="button" class="native-figure-photo">Fossil colour · Figure 1</button>':''}<button class="native-ruler-lock" type="button" aria-pressed="false">Move ruler</button><button class="native-focus">Focus view</button><button class="native-paper-colours">${stressAppearance()}</button><button class="native-part-colour">Separate 3 regions · matte PLA</button><button class="native-zoom" data-zoom="16">Voxel zoom ×16</button><button class="native-zoom" data-zoom="64">Voxel zoom ×64</button><button class="native-photo" aria-pressed="false">Static reference</button><a href="#nativeRulerFixed">Lock / move ruler</a></div><p class="native-source-note">Complete 3D keeps every native triangle resident. The three-region display classifies the crown, transition and root in original coordinates before applying display offsets and colours. The upper guide follows the colour and gloss boundary of the archived natural 3MF. The lower guide follows the visible growth-line endings on the front. The reverse lower guide is estimated. <a href="./assets/curved-zone-guide.json?v=4">Boundary measurements</a>.</p></section>`;
 }
-q('#nativeExteriorMount').innerHTML=card('exterior','Exterior · original fossil von Mises',archiveMode,'none');
+q('#nativeExteriorMount').innerHTML=card('exterior','Exterior · '+archiveAppearance,archiveMode,'none');
 q('#nativeExteriorMount .native-view-heading').insertAdjacentHTML('beforeend',`
- <p><a href="../../publications/megalodon-current-preprint.pdf#page=2">Figure 1(c) · Archived COMSOL field</a> · <a href="${archiveAssets}manifest.json">Native projection and checksums</a></p>`);
+ <p><a href="../../publications/megalodon-current-preprint.pdf#page=${historicalField?2:6}">${historicalField?'Figure 1(c) · Archived COMSOL field':'Figure 4(c) · Verified A3 equivalent stress'}</a> · <a href="${archiveAssets}manifest.json">Field provenance and checksums</a> · <a href="?${alternateField}#nativeExteriorMount">${historicalField?'Open verified A3 finish':'Open archived Figure 1(c) finish'}</a></p>`);
 q('#nativeExteriorMount .native-view-card').insertAdjacentHTML('beforeend',`
  <details class="native-paper-photographs">
   <summary>Specimen photographs · Figure 1(a, b)</summary>
@@ -155,17 +158,25 @@ async function prepareFossilColour(view){
 }
 function legends(){
  for(const entry of viewList){const root=entry.card,mode=entry.view.mode,gradient=root.querySelector('.native-legend-gradient'),label=root.querySelector('.native-legend-label');root.querySelector('.batch-axis').hidden=[4,8,9,10,11].includes(mode);
-  root.querySelector('.native-appearance option[value="0"]').textContent=stressAppearance();
+  const scaledField=root.querySelector('.native-appearance option[value="0"]');
+  scaledField.hidden=state.size===nativeSize;
+  scaledField.textContent=stressAppearance();
   root.querySelector('.native-paper-colours').textContent=state.size===nativeSize?archiveAppearance:stressAppearance();
   gradient.dataset.scaleKind=[8,9,10,11].includes(mode)?'categorical':'continuous';
-  const limits=archive.colourbar_Pa;
+  const limits=archive.colourbar_Pa, logarithmic=limits.scale==='log';
   root.querySelectorAll('.batch-axis span').forEach((tick,i)=>{
    const q=i/5;
-   tick.textContent=mode===archiveMode?((limits.min+q*(limits.max-limits.min))/1e6).toFixed(3):String(q);
+   const pa=logarithmic?limits.min*(limits.max/limits.min)**q:limits.min+q*(limits.max-limits.min);
+   tick.textContent=mode===archiveMode?(logarithmic?String(Number((pa/1e6).toPrecision(3))):(pa/1e6).toFixed(3)):String(q);
   });
   if(mode===archiveMode){
-   gradient.style.background='linear-gradient(90deg,'+archive.turbo.map(rgb=>'rgb('+rgb.join(',')+')').join(',')+')';
-   label.textContent='Archived COMSOL von Mises stress · MPa · linear scale, Figure 1(c). Whole specimen at the measured '+nativeSize.toFixed(3)+' mm height. Archived load and support are undocumented.';
+   gradient.style.background='linear-gradient(90deg,'+archive.turbo.slice(logarithmic?1:0).map(rgb=>'rgb('+rgb.join(',')+')').join(',')+')';
+   if(historicalField){
+    label.textContent='Archived COMSOL von Mises stress · MPa · linear scale, Figure 1(c). Original '+nativeSize.toFixed(3)+' mm specimen. Archived load and support are undocumented.';
+   }else{
+    const mesh=archive.source_mesh;
+    label.textContent=`A3 closed-solid P1 equivalent stress · MPa · logarithmic scale. The ${nativeSize.toFixed(3)} mm specimen uses ${count(mesh.elements)} solved tetrahedra and ${count(mesh.free_displacement_dof)} free displacement degrees of freedom. The solved field is projected onto the full CT surface. Lavender marks locations beyond the 1.5 mm support limit.`;
+   }
   }
   else if(mode===stressMode){gradient.style.background='linear-gradient(90deg,'+palette.map((c,i)=>`rgb(${c.join(',')}) ${i*100/255}%`).join(',')+')';const l=fields[state.size===100?100:50].legend;label.textContent=state.size!==100?'Archived 50 mm 3MF RGB · dimensionless display coordinate 0–1.':`100 mm closed-solid MR5 equivalent stress · Section 6.5. Normalized colour range 0–1 = ${l.display_min_Pa.toFixed(3)}–${l.display_max_Pa.toFixed(3)} Pa. The display clips at the 2nd and 98th percentiles. Raw field values remain downloadable.`;}
   else if(mode===fossilMode){
@@ -196,7 +207,7 @@ function posters(){
   if(image.getAttribute('src')!==src)image.src=src;
   image.alt=fossil
    ?`Figure 1 · fossil appearance · ${pose}${pose==='reverse'?' (inferred)':''}`
-   :`${archived?'Archived COMSOL von Mises':state.size===100?'100 mm closed-solid MR5 equivalent stress':'Archived 3MF colours'} · ${pose}`;
+   :`${archived?archiveAppearance:state.size===100?'100 mm closed-solid MR5 equivalent stress':'Archived 3MF colours'} · ${pose}`;
   let ruler=card.querySelector('.native-stage-ruler');
   const layout=()=>{
    if(view.mode!==fossilMode)layoutCadScale(view.element,image,ruler,state.size);
@@ -414,6 +425,11 @@ function changeSize(size){
  state.size=size;
  engine.setSize(size);
  const exterior=viewList.find(entry=>entry.key==='exterior');
+ if(size===nativeSize)for(const entry of viewList){
+  if(entry.view.mode!==stressMode)continue;
+  entry.view.mode=archiveMode;
+  entry.card.querySelector('.native-appearance').value=String(archiveMode);
+ }
  if(exterior&&[archiveMode,stressMode].includes(exterior.view.mode)){
   const mode=size===nativeSize?archiveMode:stressMode;
   exterior.view.mode=mode;
@@ -808,7 +824,7 @@ function activateUI(){
 
  for(const entry of viewList){const{card,view}=entry;
   card.querySelector('.native-appearance').onchange=async e=>{
-   const selected=e.target.value;
+   const selected=state.size===nativeSize&&Number(e.target.value)===stressMode?String(archiveMode):e.target.value;
    if(selected in atlasModes){
     if(!await entry.setCavityAtlas(atlasModes[selected],{section:true}))e.target.value=String(view.mode);
     return;
@@ -819,7 +835,7 @@ function activateUI(){
    view.appearanceFailed=false;
    if(view.mode===fossilMode)void prepareFossilColour(view);
    if(view.mode===11&&entry.key==='internal')loadFossilArchive().catch(error=>console.info(error.message));
-   posters();updatePlaneToggle(entry);view.static=false;view.fallback(false);if(entry.key==='internal'){updateCavityPlayback();}card.querySelector('.native-photo').setAttribute('aria-pressed','false');card.querySelector('.native-photo').disabled=view.mode===11;if(view.mode===11&&!engine.photoReady){note('Preparing archived photograph colours; complete geometry is reused.');engine.ensureNatural().then(()=>{sourceState();engine.dirty=true;}).catch(error=>{view.mode=0;card.querySelector('.native-photo').disabled=false;card.querySelector('.native-appearance').value='0';legends();sourceState();note(error.message);engine.dirty=true;});}if(view.mode===6){const details=card.querySelector('.native-cut-tools');details.open=true;card.querySelector('.native-cut').value='pca3';card.querySelector('.native-pca-sampling').value='.018';cutSetup(entry);engine.camera(view,'front');}legends();sourceState();engine.dirty=true;};card.querySelector('.native-mesh').onchange=e=>{view.mesh=e.target.value;sourceState();engine.dirty=true;};card.querySelectorAll('.native-zoom').forEach(b=>b.onclick=()=>engine.zoom(view,Number(b.dataset.zoom)));
+   posters();updatePlaneToggle(entry);view.static=false;view.fallback(false);if(entry.key==='internal'){updateCavityPlayback();}card.querySelector('.native-photo').setAttribute('aria-pressed','false');card.querySelector('.native-photo').disabled=view.mode===11;if(view.mode===11&&!engine.photoReady){note('Preparing archived photograph colours; complete geometry is reused.');engine.ensureNatural().then(()=>{sourceState();engine.dirty=true;}).catch(error=>{view.mode=state.size===nativeSize?archiveMode:stressMode;card.querySelector('.native-photo').disabled=false;card.querySelector('.native-appearance').value=String(view.mode);legends();sourceState();note(error.message);engine.dirty=true;});}if(view.mode===6){const details=card.querySelector('.native-cut-tools');details.open=true;card.querySelector('.native-cut').value='pca3';card.querySelector('.native-pca-sampling').value='.018';cutSetup(entry);engine.camera(view,'front');}legends();sourceState();engine.dirty=true;};card.querySelector('.native-mesh').onchange=e=>{view.mesh=e.target.value;sourceState();engine.dirty=true;};card.querySelectorAll('.native-zoom').forEach(b=>b.onclick=()=>engine.zoom(view,Number(b.dataset.zoom)));
   const figurePhotoButton=card.querySelector('.native-figure-photo');
   if(figurePhotoButton)figurePhotoButton.onclick=()=>{
    const appearance=card.querySelector('.native-appearance');
@@ -953,7 +969,7 @@ try{
     archive.chunks.length!==geometry.chunks.length||archive.turbo.length!==256||
     archive.chunks.some((part,i)=>part.source_first_face!==geometry.chunks[i].source_first_face||
       part.triangles!==geometry.chunks[i].triangles||part.meshlets!==geometry.chunks[i].meshlets)){
-  throw Error('The archived von Mises field does not match this specimen mesh.');
+  throw Error('The von Mises field does not match this specimen mesh.');
  }
  state.size=nativeSize;
  archive.preview=absolute(archive.preview,location.href);
@@ -1068,7 +1084,7 @@ try{
  foldSections(engine);
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=29',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=30',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
  if(location.hash==='#native-full-axial-scan')void openFullAxial();
