@@ -1,8 +1,8 @@
 {
-  "source_commit": "9756171693f5089f6254e6c93d2a50be5f3a0ae3",
-  "verified_at": "2026-12-03T11:21:16.517622+00:00",
+  "source_commit": "019be02de6967706e035bbbed7007159f4fbf72a",
+  "verified_at": "2026-12-04T12:12:17.481261+00:00",
   "execution": "GitHub Actions",
-  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/47094132336",
+  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/47331216654",
   "sites": {
     "github_pages": {
       "url": "https://eliguli712.github.io/Antiterrastrae/",
@@ -10,8 +10,8 @@
       "checked_files": [
         {
           "path": "cv.html",
-          "bytes": 1050935,
-          "sha256": "ea5deec1b8805aaf817cf3cf5be2f176759d2f576db083078e4e41b179004f7e",
+          "bytes": 1051007,
+          "sha256": "4c8ec9b3b2fbfd6736f59b03cf1b4bcab4e5d3a46428de0b8d9a17ec9f27091a",
           "matches": true
         },
         {
