@@ -1,5 +1,6 @@
 
 import {spectrumGradient} from './stress-palette.js';
+import {isStudioStressFinish} from './studio-stress-finish.js?v=2';
 
 const root = document.documentElement;
 const art = document.getElementById('studioArtDisplay');
@@ -21,10 +22,12 @@ const translations = {
   studioABSFinish: ['ABS plastic', 'ABS-Kunststoff', 'Πλαστικό ABS'],
   studioPLAFinish: ['Matte PLA · artwork colours', 'Mattes PLA · Kunstfarben', 'Ματ PLA · χρώματα έργου'],
   studioVonMisesFinish: ['Von Mises cloud · archived', 'Von-Mises-Feld · Archiv', 'Πεδίο von Mises · αρχείο'],
+  studioA3Finish:['Von Mises cloud · verified A3','Von-Mises-Feld · geprüftes A3','Πεδίο von Mises · επαληθευμένο A3'],
+  studioA3Note:['A3 field for the 51.633 mm fossil. Same logarithmic MPa scale as the gallery. Lavender marks unsupported locations.','A3-Feld des 51,633 mm langen Fossils. Dieselbe logarithmische MPa-Skala wie in der Galerie. Lavendel markiert nicht gestützte Stellen.','Πεδίο A3 του απολιθώματος 51,633 mm. Ίδια λογαριθμική κλίμακα MPa με την έκθεση. Το λιλά δείχνει θέσεις εκτός της αντιστοίχισης.'],
   studioStressTitle: ['Von Mises equivalent stress · MPa', 'Von-Mises-Vergleichsspannung · MPa', 'Ισοδύναμη τάση von Mises · MPa'],
   studioStressNote: ['Historical numerical field for the ~51 mm fossil, transferred to the mounted artwork mesh. Grey marks unmapped vertices. The original loading conditions are undocumented.', 'Historisches Zahlenfeld des etwa 51 mm langen Fossils, auf das montierte Kunstmodell übertragen. Grau markiert nicht zugeordnete Eckpunkte. Die ursprüngliche Belastung ist nicht dokumentiert.', 'Ιστορικό αριθμητικό πεδίο του απολιθώματος μήκους περίπου 51 mm, μεταφερμένο στο πλέγμα του έργου. Το γκρι δείχνει μη αντιστοιχισμένες κορυφές. Οι αρχικές συνθήκες φόρτισης είναι άγνωστες.'],
   studioStressSource: ['Field provenance', 'Herkunft des Feldes', 'Προέλευση πεδίου'],
-  studioStressLoading: ['Loading the archived stress field…', 'Archiviertes Spannungsfeld wird geladen…', 'Φόρτωση του πεδίου τάσεων…'],
+  studioStressLoading: ['Loading the stress field…', 'Archiviertes Spannungsfeld wird geladen…', 'Φόρτωση του πεδίου τάσεων…'],
   studioStressUnavailable: ['The stress field could not load. Select Von Mises cloud to retry.', 'Das Spannungsfeld konnte nicht geladen werden. Wählen Sie das Von-Mises-Feld erneut.', 'Το πεδίο τάσεων δεν φορτώθηκε. Επιλέξτε ξανά το πεδίο von Mises.'],
   studioFinishHelp: ['Changes the tooth appearance. The stand and cap keep their original materials.', 'Ändert das Aussehen des Zahns. Ständer und Kappe behalten ihre Originalmaterialien.', 'Αλλάζει την εμφάνιση του δοντιού. Η βάση και το κάλυμμα διατηρούν τα αρχικά υλικά τους.'],
   studioLiftMeasure: ['Lift cap', 'Kappe anheben', 'Ανύψωση καλύμματος'],
@@ -85,6 +88,8 @@ if (root.dataset.studioDisplay === 'workbench') {
   const capMode=element('studioArtCapMode'),capSlider=element('studioArtCapSlide');
   const capPosition=element('studioArtCapPosition'),capHelp=element('studioArtCapHelp');
   const toothFinish=element('studioArtToothFinish');
+  const query=new URLSearchParams(location.search).get('finish');
+  if([...toothFinish.options].some(option=>option.value===query))toothFinish.value=query;
   const stressLegend=element('studioStressLegend'),stressStatus=element('studioStressStatus');
   stressLegend.querySelector('i').style.background=spectrumGradient();
   let currentField,stressNotice,finishTicket=0;
@@ -97,6 +102,13 @@ if (root.dataset.studioDisplay === 'workbench') {
     stressStatus.hidden=!live||!stressNotice;
     if(stressNotice)stressStatus.textContent=window.designI18n.t(stressNotice);
     if(currentField){
+      const a3=currentField.scale==='log';
+      const note=stressLegend.querySelector('small');
+      note.dataset.i18n=a3?'studioA3Note':'studioStressNote';
+      note.textContent=window.designI18n.t(note.dataset.i18n);
+      stressLegend.querySelector('a').href=a3?'./assets/a3-von-mises/studio.json':'./assets/native-stress-provenance.json';
+      stressLegend.querySelector('i').style.background=a3?'linear-gradient(90deg,'+
+        currentField.palette.filter((_,i)=>i>0&&(i===1||i%8===0||i===255)).map(rgb=>'rgb('+rgb.join(',')+')').join(',')+')':spectrumGradient();
       const format=new Intl.NumberFormat(window.designI18n.locale(),{maximumSignificantDigits:4});
       element('studioStressMin').textContent=format.format(currentField.min/1e6);
       element('studioStressMax').textContent=format.format(currentField.max/1e6);
@@ -107,7 +119,7 @@ if (root.dataset.studioDisplay === 'workbench') {
     if(!viewer)return;
     const ticket=++finishTicket,view=viewer,requested=toothFinish.value;
     currentField=null;
-    stressNotice=requested==='von-mises'?'studioStressLoading':null;
+    stressNotice=isStudioStressFinish(requested)?'studioStressLoading':null;
     paintStress();
     try{
       const field=await view.setToothFinish(requested);
@@ -177,12 +189,12 @@ if (root.dataset.studioDisplay === 'workbench') {
     const options={onCapMove:paintCapPosition};
     const fallback=async()=>{
       canvas.replaceChildren();
-      const {mountStudioMeshPreview}=await import('./studio-mesh-preview.js?v=2');
+      const {mountStudioMeshPreview}=await import('./studio-mesh-preview.js?v=3');
       const view=await mountStudioMeshPreview(canvas,options);
       compatibility=true;
       return view;
     };
-    loading=(fallbackOnly?fallback():import('./studio-art-view-r16.js?v=4')
+    loading=(fallbackOnly?fallback():import('./studio-art-view-r16.js?v=5')
       .then(({mountStudioArt})=>mountStudioArt(canvas,options)).catch(fallback))
       .then(view=>{
         viewer=view;

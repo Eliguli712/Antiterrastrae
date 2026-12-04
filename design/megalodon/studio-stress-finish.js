@@ -38,3 +38,23 @@ export function loadStudioStress(name,vertices){
  }));
  return downloads.get(name);
 }
+
+export const isStudioStressFinish=finish=>finish==='von-mises'||finish==='a3-von-mises';
+export function loadStudioFinish(finish,name,vertices){
+ if(finish==='von-mises')return loadStudioStress(name,vertices);
+ const key='a3:'+name;
+ if(!downloads.has(key)){
+  const request=fetchAsset('a3-von-mises/studio.json').then(response=>response.json()).then(async record=>{
+   const mesh=record.meshes[name],{min,max,scale}=record.colourbar_Pa;
+   if(mesh?.vertices!==vertices||scale!=='log'||min!==500000||max!==500000000||record.palette.length!==256)
+    throw new Error('A3 artwork data do not match the mesh');
+   const bytes=await fetchAsset('a3-von-mises/'+mesh.file).then(response=>response.arrayBuffer());
+   const digest=await crypto.subtle.digest('SHA-256',bytes);
+   const sha=Array.from(new Uint8Array(digest),value=>value.toString(16).padStart(2,'0')).join('');
+   if(sha!==mesh.scalar_sha256||bytes.byteLength!==vertices*4)throw new Error('A3 artwork field checksum mismatch');
+   return {values:new Float32Array(bytes),min,max,palette:record.palette,scale};
+  }).catch(error=>{downloads.delete(key);throw error;});
+  downloads.set(key,request);
+ }
+ return downloads.get(key);
+}

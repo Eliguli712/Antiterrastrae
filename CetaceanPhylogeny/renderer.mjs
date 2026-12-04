@@ -1,3 +1,4 @@
+import {SWEEP_MS} from './lineage-sweep.mjs';
 import {COLORS,displayName,pointSegmentDistance,layoutTree} from './tree-engine.mjs';
 import {branchState,nodeProgress,EVENT_COLORS} from './evolution.mjs';
 import {measureBranchPalette} from './branch-palette.mjs';
@@ -39,13 +40,14 @@ export class TreeRenderer{
   this.selectionId=null;this.hoverId=null;this.fit();this.schedule();
  }
  select(id){this.selectionId=id;this.schedule();}
- fit(){if(!this.view?.root)return;const v=this.view;if(v.kind==='radial'){this.camera.k=Math.min((this.w-110)/660,(this.h-150)/660);this.camera.x=this.w/2;this.camera.y=this.h/2+28;}else{this.camera.k=Math.min((this.w-115)/(v.width+235),(this.h-165)/(v.height+45));this.camera.x=42;this.camera.y=115;}this.camera.k=Math.max(this.camera.k,.01);this.fitScale=this.camera.k;this.onCamera?.(this.camera.k/this.fitScale);this.schedule();}
+ fit(){if(!this.view?.root||!this.w||!this.h)return;const v=this.view;if(v.kind==='radial'){this.camera.k=Math.min((this.w-110)/660,(this.h-150)/660);this.camera.x=this.w/2;this.camera.y=this.h/2+28;}else{this.camera.k=Math.min((this.w-115)/(v.width+235),(this.h-165)/(v.height+45));this.camera.x=42;this.camera.y=115;}this.camera.k=Math.max(this.camera.k,.01);this.fitScale=this.camera.k;this.onCamera?.(this.camera.k/this.fitScale);this.schedule();}
  panTo(id){const n=this.view?.nodes.find(v=>v.data.id===id);if(!n)return;const min=this.view.kind==='radial'?2:Math.max(1.1,this.view.leaves.length/50);if(this.camera.k<min)this.camera.k=min;this.camera.x=this.w*.47-n.px*this.camera.k;this.camera.y=this.h*.5-n.py*this.camera.k;this.onCamera?.(this.camera.k/this.fitScale);this.schedule();}
  zoom(factor,anchor={x:this.w/2,y:this.h/2}){const old=this.camera.k,next=old*factor;if(!Number.isFinite(next)||next<=0)return;const wx=(anchor.x-this.camera.x)/old,wy=(anchor.y-this.camera.y)/old;this.camera.k=next;this.camera.x=anchor.x-wx*next;this.camera.y=anchor.y-wy*next;this.onCamera?.(this.camera.k/this.fitScale);this.schedule();}
  point(n){return this.xy(n.px,n.py);}
  xy(x,y){const a=this.view?.kind==='radial'?(this.evolution?.rotation||0):0;return{x:(x*Math.cos(a)-y*Math.sin(a))*this.camera.k+this.camera.x,y:(x*Math.sin(a)+y*Math.cos(a))*this.camera.k+this.camera.y};}
  schedule(){if(this.raf)return;this.raf=requestAnimationFrame(()=>{this.raf=null;this.draw();});}
  draw(){
+  if(!this.w||!this.h)return;
   const c=this.ctx;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,this.w,this.h);this.labelBoxes=[];if(!this.view?.root)return;this.drawGuides();
   const evo=this.evolution,activeEvolution=!!evo?.enabled,states=new Map(this.view.nodes.map(n=>[n.data.id,activeEvolution?branchState(n.data,evo.tree,evo.progress,evo.mode):{visible:true,fraction:1,alpha:1,type:'birth'}]));this.animationStates=states;
   const pathIds=new Set(evo?.pairIds||[]);let selected=this.view.nodes.find(n=>n.data.id===this.selectionId),cur=selected;while(cur){pathIds.add(cur.data.id);cur=cur.parent;}
@@ -63,6 +65,21 @@ export class TreeRenderer{
   for(const n of adaptive?[]:sorted){const state=states.get(n.data.id);if(!state.visible||state.fraction<=0||state.alpha<.15)continue;if(!this.showLabels&&spacing<13&&!this.priority(n)&&!evo?.autoLabels)continue;c.globalAlpha=state.alpha;this.drawLabel(c,n,spacing,state.fraction<1?this.frontier(n,state.fraction):null);}
   if(adaptive)this.drawAdaptiveLabels(c,states);c.globalAlpha=1;if(evo?.ranks)this.drawRankLabels(c,states);
   if(activeEvolution)for(const event of evo.recent||[]){const n=this.view.nodes.find(n=>n.data.id===event.id);if(!n)continue;const state=states.get(n.data.id);if(!state.visible)continue;const p=this.frontier(n,state.fraction),intensity=Math.max(0,1-(evo.progress-event.at)/.015);c.strokeStyle=EVENT_COLORS[event.type]||EVENT_COLORS.birth;c.globalAlpha=intensity*.85;c.lineWidth=1.8;c.beginPath();c.arc(p.x,p.y,4+(1-intensity)*23,0,TAU);c.stroke();c.globalAlpha=1;}
+  const sweep=evo?.sweep,progress=sweep?(performance.now()-sweep.stamp)/SWEEP_MS:1;
+  if(progress<1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   c.save();c.globalAlpha=Math.pow(1-Math.max(0,progress),1.45)*.9;
+   c.lineWidth=2.3;c.lineCap='round';
+   sweep.ids.forEach((id,index)=>{
+    const n=this.view.nodes.find(item=>item.data.id===id);
+    if(!n)return;
+    const p=this.frontier(n,states.get(id)?.fraction??1);
+    const radius=12+Math.max(0,progress)*Math.min(210,this.w*.26);
+    const angle=Math.atan2(p.y-this.h*.53,p.x-this.w*.5)+index*Math.PI*.44;
+    c.strokeStyle=COLORS[n.data.group]||COLORS.all;
+    c.beginPath();c.arc(p.x,p.y,radius,angle-.78,angle+.78);c.stroke();
+   });
+   c.restore();
+  }
   for(const h of this.provisional||[]){const n=this.view.nodes.find(n=>n.data.id===h.anchor);if(!n)continue;const p=this.point(n),sign=p.x>this.w/2?-1:1;c.save();c.setLineDash([4,4]);c.strokeStyle='#f1c67b';c.lineWidth=1.3;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+sign*70,p.y-35);c.stroke();c.font='14px system-ui';c.fillStyle='#f1d09b';c.textAlign=sign<0?'right':'left';c.fillText(h.name+' [hypothesis]',p.x+sign*76,p.y-37);c.restore();}
   c.restore();
   if(this.view.kind==='radial'&&this.camera.k<1.4){const p=this.xy(0,0);if(p.x>60&&p.x<this.w-60&&p.y>145&&p.y<this.h-85){c.textAlign='center';c.font='italic 15px Georgia,serif';c.fillStyle='#b7d0d84d';c.fillText(treeLabel(this.view.leaves.length>100?'Cetacea':this.meta.source==='marx'?'Pelagiceti':'Physeteroidea'),p.x,p.y-3);c.font='12px system-ui,sans-serif';c.fillStyle='#6d94a46e';c.fillText(this.view.leaves.length+' '+this.t('tips'),p.x,p.y+15);}}

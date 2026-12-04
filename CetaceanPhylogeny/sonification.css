@@ -139,3 +139,10 @@ input { accent-color:var(--mint) }
 #chart .ghost-line { stroke-width: 2.4; stroke-linecap: butt }
 #chart .tree-future .ghost-line { opacity: .84 }
 .detail ul { margin-block: .35rem; padding-inline-start: 1.3rem; color: var(--quiet); font-size: .9rem }
+
+.transport label:not(.check){display:grid;gap:.2rem;color:var(--quiet);font-size:.78rem}
+.transport select {min-height:36px}
+#score[data-view=tree] .sound-display,#score[data-view=sound] :is(.chart-scroll,.legend){display:none}
+.score-sweep {pointer-events:none;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:300;animation:sweep-score 1180ms ease-out both}
+@keyframes sweep-score {from {stroke-dashoffset:300;opacity:.95} to {stroke-dashoffset:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.score-sweep{display:none}}

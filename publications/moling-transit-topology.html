@@ -27,22 +27,23 @@
 <script defer src="https://live-orca.vercel.app/visitor-counts.js"></script><link rel="canonical" href="https://liveorca.com/publications/moling-transit-topology"><meta name="description" content="查看 Moling Atlas v30 的河湖与轨道交通等效拓扑，下载 PDF、SVG、PNG 或 JPEG 版本。"></head>
 <body>
   <header>
-    <h1>Moling Atlas · 河湖与轨道等效拓扑 v30</h1>
+    <h1>Moling Atlas · 地形曲线与轨道拓扑</h1>
     <nav aria-label="秣陵图册导航">
       <a href="../cv.html#moling-project">返回作品首页</a>
-      <a href="../downloads/moling-atlas/capital-traffic-equivalent-v30.pdf" download>PDF</a> · <a href="../downloads/moling-atlas/capital-traffic-equivalent-v30.svg" download>SVG</a> · <a href="../downloads/moling-atlas/capital-traffic-equivalent-v30.png" download>PNG · 6,800 × 5,000</a> · <a href="../downloads/moling-atlas/capital-traffic-equivalent-v30.jpg" download>JPEG · 6,800 × 5,000</a>
-      <a href="../downloads/moling-atlas/topology-v30.html#q0000" target="_blank" rel="noopener">单独打开交互图</a>
+      <a href="../downloads/moling-atlas/capital-traffic-equivalent-v30.pdf" download>早期 PDF</a> · <a href="../downloads/moling-atlas/capital-traffic-equivalent-v30.svg" download>早期 SVG</a> · <a href="../downloads/moling-atlas/capital-traffic-equivalent-v30.png" download>早期 PNG · 6,800 × 5,000</a> · <a href="../downloads/moling-atlas/capital-traffic-equivalent-v30.jpg" download>早期 JPEG · 6,800 × 5,000</a>
+      <a href="https://eliguli712.github.io/moling-atlas-mobile/topology-v30.html?export=1#q0000" target="_blank" rel="noopener">打开曲线图并导出 SVG、PNG 或 PDF</a>
     </nav>
     <p>191 条线路 · 2052 个共享站点 · 671 个换乘站。交通、站台及出入口为架空规划。</p>
   </header>
   <main id="map" class="map" aria-label="轨道等效拓扑图">
     <figure class="preview">
       <figcaption id="preview-status" role="status">建康矢量预览</figcaption>
-      <img src="../downloads/moling-atlas/capital-traffic-equivalent-v30.svg" width="6800" height="5000"
+      <img src="https://eliguli712.github.io/moling-atlas-mobile/capital-traffic-equivalent-v30.svg" width="6800" height="5000"
+           onerror="this.onerror=null;this.src='../downloads/moling-atlas/capital-traffic-equivalent-v30.svg'"
            alt="建康交通等效拓扑图，含地铁、轻轨、快速轨道、换乘站和河湖">
     </figure>
     <iframe id="topology" title="Moling Atlas v30 河湖与轨道交互拓扑图"
-            data-src="../downloads/moling-atlas/topology-v30.html#q0000"
+            data-src="https://eliguli712.github.io/moling-atlas-mobile/topology-v30.html#q0000"
             aria-hidden="true" inert></iframe>
   </main>
   <script>
@@ -52,8 +53,8 @@
     const status = document.querySelector('#preview-status');
 
     function showInteractive(event) {
-      if (event.origin !== location.origin || event.source !== frame.contentWindow ||
-          event.data !== 'moling-topology-drawn') return;
+      if (event.origin !== 'https://eliguli712.github.io' || event.source !== frame.contentWindow ||
+          (event.data?.type !== 'moling-topology-ready' || event.data.terrain !== true)) return;
       clearTimeout(waiting);
       map.classList.add('interactive');
       frame.removeAttribute('aria-hidden');

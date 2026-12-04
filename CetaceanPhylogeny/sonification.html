@@ -10,6 +10,8 @@
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./sonification.css">
 <script type="module" src="./sonification.mjs"></script>
+<link rel="stylesheet" href="./fossil-gallery.css">
+<script type="module" src="./fossil-gallery.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#score" data-copy="skip">Skip to the score</a>
@@ -25,6 +27,10 @@
    <div class="transport">
      <button type="button" class="play" id="play" aria-pressed="false" disabled><span class="play-icon" id="play-icon" aria-hidden="true">▶</span><span id="play-label" data-copy="play">Play score</span></button>
      <button type="button" id="reset" data-copy="reset" disabled>Restart</button>
+     <label><span data-copy="displayMode">View</span><select id="score-view">
+       <option value="both" data-copy="bothViews">Tree and soundtrack</option><option value="tree" data-copy="treeView">Tree focus</option><option value="sound" data-copy="soundView">Soundtrack focus</option></select></label>
+     <label><span data-copy="character">Sound character</span><select id="sound-character">
+       <option value="ocean" data-copy="ocean">Ocean-inspired</option><option value="clear" data-copy="clear">Clear tones</option></select></label>
      <label class="check"><input type="checkbox" id="sound" checked><span data-copy="sound">Sound</span></label>
    </div>
    <p id="audio-status" class="audio-status" role="status"></p>
@@ -75,6 +81,7 @@
    <h2 data-copy="method">From age to musical time</h2>
    <p data-copy="how">At 90 BPM, the chosen number of million years maps to one quarter note. The subdivision snaps cue onsets to the nearest grid position. Branch length and fossil intervals remain at their original ages.</p>
    <p data-copy="limits">Pitches identify display lineages. Rising and falling cues mark the older and younger fossil bounds. Fossil bounds measure the published record. The date a species appeared or became extinct can fall outside those bounds.</p>
+   <p data-copy="sweepNote">Expanding arcs use moving pitches. Two simultaneous arcs signal overlapping fossil records from different displayed groups.</p>
    <p data-copy="soundtrackNote">An instrumental soundtrack plays across the timeline. Short branch and fossil cues are layered over it.</p>
    <p data-copy="recordings">All cues are synthesized tones. The atlas provides the full tree and evidence records.</p>
    <p data-copy="ghostMethod">Muted dashes show minimum gaps in the sampled fossil record inferred from sister lineages.</p>
@@ -87,6 +94,7 @@
   <p data-copy="toneLibraryIntro">Tap a lineage to hear its pitch. These are the notes used in the score.</p>
   <div id="tone-list" class="tone-list"></div>
  </section>
+ <section id="fossil-illustrations" class="fossil-illustrations" data-fossil-gallery></section>
 </main>
 <noscript><p class="no-script">The interactive score uses JavaScript. The <a href="./downloads/Cetacea_Dangerous_median_paged.pdf">published dated tree PDF</a> is available directly.</p></noscript>
 </body>

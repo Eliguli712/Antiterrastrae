@@ -4,6 +4,15 @@ import { measureBranchPalette } from './branch-palette.mjs';
 import {createSoundtrack,noteFrequency,SCORE_BPM} from './soundtrack.mjs';
 import {measureGhostLineages,ghostSpansOnPath,ghostBranchColour,GHOST_DASH,GHOST_COPY} from './ghost-lineages.mjs';
 
+import {playLineageSweep,coexistingGroups,SWEEP_MS} from './lineage-sweep.mjs';
+
+const MODES={
+ en:['View','Tree and soundtrack','Tree focus','Soundtrack focus','Sound character','Ocean-inspired','Clear tones','Expanding arcs use moving pitches. Paired arcs mark overlapping fossil records from different displayed groups.'],
+ de:['Ansicht','Baum und Musik','Baumansicht','Musikansicht','Klang','Ozeanisch','Klare Töne','Wachsende Bögen erklingen mit gleitenden Tonhöhen. Doppelbögen markieren zeitlich überlappende Fossilbefunde.'],
+ el:['Προβολή','Δέντρο και μουσική','Δέντρο','Μουσική','Ήχος','Ωκεάνιος','Καθαροί τόνοι','Τα τόξα συνοδεύονται από κινούμενες συχνότητες. Τα ζεύγη δείχνουν επικαλυπτόμενες καταγραφές.'],
+ zh:['显示','演化树与声轨','演化树','专注聆听','音色','海洋音色','清晰音符','弧线扩展时播放滑音。两道弧线对应不同显示支系的化石记录在时间上重叠。']
+};
+const MODE_KEYS=['displayMode','bothViews','treeView','soundView','character','ocean','clear','sweepNote'];
 const LEGEND = {
  all:['Shared branch','Gemeinsamer Ast','Κοινός κλάδος','共同分支',45],
  archaeocetes:['Early whales','Frühe Wale','Πρώιμα κητώδη','早期鲸类',48],
@@ -69,6 +78,8 @@ const state={lang:language(),age:null,root:null,nodes:[],tips:[],epochs:[],selec
  scale:2,division:2,repeat:0,events:[],frame:0,lastCue:null};
 const ghostText=()=>GHOST_COPY[state.lang]||GHOST_COPY.en;
 function text(key){
+ const modeIndex=MODE_KEYS.indexOf(key);
+ if(modeIndex>=0)return MODES[state.lang][modeIndex];
  if(key==='ghostKey')return ghostText().label;
  if(key==='ghostMethod')return ghostText().detail;
  return DETAILS[state.lang][key]??COPY[state.lang][key]??COPY.en[key]??key;
@@ -115,6 +126,7 @@ function buildTree(tree) {
  }
  index(root);
  state.root=root;
+ state.sampledGroups=state.tips.filter(node=>node.range).map(node=>({group:node.group,range:[node.range[1],node.range[0]],node}));
 }
 function elapsed(age) {return state.root.age-age;}
 function beatAt(age,subdivision=state.division) {
@@ -144,7 +156,7 @@ function createEvents() {
  return events.map(event=>({...event,at:clamp(beatAt(event.start)*state.scale,0,state.root.age)}))
    .sort((a,b)=>a.at-b.at || b.start-a.start);
 }
-let chartMarks=[],treeMarks=[],splitMarks=[],branchElements=new Map(),cursor,cursorPoint,pixelAt,representativeKey='';
+let chartMarks=[],treeMarks=[],splitMarks=[],branchElements=new Map(),cursor,cursorPoint,pixelAt,representativeKey='',sweepLayer,stopSweep;
 
 function setTransport() {
  $('play').setAttribute('aria-pressed',String(state.playing));
@@ -266,6 +278,7 @@ function renderChart() {
  cursor=tag('line',{x1:left,x2:left,y1:43,y2:height-19,class:'time-playhead'});
  cursorPoint=tag('circle',{cx:left,cy:43,r:4,class:'time-point'});
  chart.append(cursor,cursorPoint);
+ sweepLayer=tag('g',{'aria-hidden':'true'});chart.append(sweepLayer);
  chart.removeAttribute('hidden');
  updatePosition(state.age);
 }
@@ -356,6 +369,26 @@ function showSelection(data) {
   const paragraph=html('p');paragraph.append(link);panel.append(paragraph);
  }
 }
+function sweepFor(node,overlap){
+ if(!sweepLayer)return;
+ stopSweep?.();
+ const paired=Boolean(overlap),x=pixelAt(state.age),y=node.y;
+ const arc=tag('g',{'data-kind':paired?'overlap':'split'});
+ const colour=COLORS[node.group]||COLORS.all,direction=x>700?-1:1;
+ const makePath=(x0,y0,sign,hue)=>{
+  const end=x0+direction*132;
+  return tag('path',{class:'score-sweep',stroke:hue,d:`M ${x0} ${y0} Q ${end} ${y0-125*sign} ${end+direction*98} ${y0-18*sign}`});
+ };
+ arc.append(makePath(x,y,1,colour));
+ if(paired)arc.append(makePath(x,overlap.y,-1,COLORS[overlap.group]||COLORS.all));
+ sweepLayer.replaceChildren(arc);
+ setTimeout(()=>arc.remove(),SWEEP_MS+40);
+ if($('sound').checked)stopSweep=playLineageSweep(audio,master,{
+  midi:midi(node.group),direction,paired,character:$('sound-character').value
+ });
+ wakeSoundtrack();
+}
+
 function select(data,withAudio) {
  if(state.selected)branchElements.get(state.selected.id)?.forEach(element=>element.setAttribute('aria-pressed','false'));
  state.selected=data;
@@ -458,6 +491,7 @@ function playCue(data) {
 function pause() {
  state.playing=false;cancelAnimationFrame(state.frame);
  soundtrack?.stop();
+ stopSweep?.();
  setTransport();
  wakeSoundtrack();
  for(const voice of voices)try{voice.stop();}catch{}
@@ -469,6 +503,7 @@ async function play() {
  if(ticket!==state.repeat)return;
  const offset=state.age<=1e-7?0:elapsed(state.age), began=performance.now();
  state.events=createEvents();
+ let overlapKey='',lastSweep=-Infinity;
  let index=state.events.findIndex(event=>event.at>=offset-.015);
  if(index<0)index=state.events.length;
  state.playing=true;setTransport();
@@ -478,12 +513,22 @@ async function play() {
   if(!state.playing)return;
   const elapsedMa=clamp(offset+(now-began)/1000/SECONDS_PER_BEAT*state.scale,0,state.root.age);
   soundtrack?.update(elapsedMa/state.scale*SECONDS_PER_BEAT);
+  let split;
   while(index<state.events.length&&state.events[index].at<=elapsedMa+.001) {
    const event=state.events[index++];
+   if(event.kind==='split')split=event.node;
    playCue(event);
    setCurrentCue(event);
   }
   updatePosition(state.root.age-elapsedMa);
+  const groups=coexistingGroups(state.sampledGroups,state.age);
+  const pair=[...groups.values()].slice(0,2);
+  const key=pair.length===2?pair.map(item=>item.group).join('/'):'';
+  if(now-lastSweep>=SWEEP_MS*.72){
+   if(key&&key!==overlapKey){sweepFor(...pair);lastSweep=now;}
+   else if(split){sweepFor(split);lastSweep=now;}
+   overlapKey=key;
+  }
   if(elapsedMa<state.root.age)state.frame=requestAnimationFrame(frame);
   else{
    state.playing=false;soundtrack?.stop();setTransport();wakeSoundtrack();
@@ -517,6 +562,7 @@ for(const [field,property] of [['pulse','scale'],['division','division']]){
 $('sound').addEventListener('change',async()=>{
  if(!$('sound').checked){
   soundtrack?.stop();
+  stopSweep?.();
   for(const voice of voices)try{voice.stop();}catch{}
  }else if(state.playing&&await prepareAudio()&&state.playing&&$('sound').checked){
   soundtrack.start(elapsed(state.age)/state.scale*SECONDS_PER_BEAT);
@@ -524,6 +570,7 @@ $('sound').addEventListener('change',async()=>{
  wakeSoundtrack();
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){state.repeat++;pause();}});
+$('score-view').addEventListener('change',event=>$('score').dataset.view=event.target.value);
 localise(state.lang);
 wakeSoundtrack();
 try {

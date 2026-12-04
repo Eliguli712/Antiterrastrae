@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {ModelViewer} from './viewer.js';
 import {cadRuler} from './cad-palaeo-ruler-r14.js?v=1';
-import {loadStudioStress} from './studio-stress-finish.js?v=1';
+import {isStudioStressFinish,loadStudioFinish} from './studio-stress-finish.js?v=2';
 
 const modelURL='https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/5d5316eba77b04e9cea85228a942224c0d087960/assets/model.json';
 const rulerURL='https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/37ea516b75facd7dacbaacb332c4b5c522d15ad1/assets/palaeo-ruler-r14/Palaeontological_Ruler_50mm.json';
@@ -247,14 +247,14 @@ export async function mountStudioArt(container,{onCapMove=()=>{}}={}){
   resetCap,
   setCap:setCapDistance,
   async setToothFinish(finish){
-   if(!['resin','abs','pla','von-mises'].includes(finish))return;
+   if(!['resin','abs','pla'].includes(finish)&&!isStudioStressFinish(finish))return;
    requestedFinish=finish;
    let field;
-   if(finish==='von-mises'){
-    field=await loadStudioStress('tooth',viewer.tooth.geometry.getAttribute('position').count);
+   if(isStudioStressFinish(finish)){
+    field=await loadStudioFinish(finish,'tooth',viewer.tooth.geometry.getAttribute('position').count);
     if(requestedFinish!==finish)return;
+    viewer.setToothField(field);
     if(!toothFinishes[finish]){
-     viewer.setToothField(field);
      toothFinishes[finish]=new THREE.MeshBasicMaterial({
       vertexColors:true,toneMapped:false,side:THREE.DoubleSide
      });

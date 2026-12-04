@@ -1,0 +1,9 @@
+.fossil-illustrations { margin:1.5rem clamp(1rem,3vw,2rem); padding:clamp(.9rem,2vw,1.6rem); border:1px solid var(--line,#496472); border-radius:.75rem }
+.fossil-illustrations h2 { margin:0 0 .85rem; font:600 clamp(1.35rem,3vw,1.9rem) Georgia,serif }
+.fossil-illustrations-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.9rem }
+.fossil-illustrations figure { margin:0; overflow:hidden; border:1px solid var(--line,#496472); border-radius:.55rem }
+.fossil-illustrations img { display:block; width:100%; height:clamp(8rem,19vw,13rem); object-fit:contain; background:#fff }
+.fossil-illustrations figcaption { padding:.8rem; font-size:.9rem }
+.fossil-illustrations figcaption h3 { margin:0; font-size:1rem }
+.fossil-illustrations h3 i,.fossil-illustrations small { display:block; margin:.25em 0; font-size:.82em; opacity:.85 }
+.fossil-illustrations p { margin:.55em 0; line-height:1.5 }

@@ -1,7 +1,37 @@
 // Chinese display names and search aliases. Scientific tree identities stay intact.
-export const chineseTaxonSources = Object.freeze({"modern-author": {"label": "作者用名《非滤食性海洋捕食者》第6版（2026-09-18）"}, "author": {"label": "《论利维坦鲸的本性》及修订版 De natura Livyatanis"}, "fisheries": {"label": "中国水产科学研究院黄海水产研究所鲸类识别与检索系统", "url": "https://www.ysfri.ac.cn/info/1108/60898.htm"}, "gazette": {"label": "《海洋保育类野生动物名录》", "url": "https://www.oca.gov.tw/ch/home.jsp?id=455&parentpath=0%2C296%2C354"}, "cites": {"label": "《濒危野生动植物种国际贸易公约》中文附录", "url": "https://www.forestry.gov.cn/u/cms/www/202603/07094239sawe.pdf"}, "smm-translation": {"label": "海洋哺乳动物学会英文俗名的中文译称", "url": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"}, "edna": {"label": "《利用环境DNA揭示南海鲸类与鱼类资源的关系》", "url": "https://doi.org/10.15886/j.cnki.hdxbzkb.2024041601"}, "ivpp": {"label": "《基干鲸类的多样性及其与中兽和偶蹄类的系统关系》", "url": "https://www.vertpala.ac.cn/EN/Y2015/V53/I2/153"}, "synonym": {"label": "图谱资料中的历史异名或其他属组合"}, "atlas": {"label": "图谱既有中文名称"}, "scientific": {"label": "数据源学名", "url": "https://www.iczn.org/outreach/faqs/"}});
+export const chineseTaxonSources = Object.freeze({"atlas-translation":{"label":"古鲸拟译名 · 依据学名及原始描述"},"modern-author": {"label": "作者用名《非滤食性海洋捕食者》第6版（2026-09-18）"}, "author": {"label": "《论利维坦鲸的本性》及修订版 De natura Livyatanis"}, "fisheries": {"label": "中国水产科学研究院黄海水产研究所鲸类识别与检索系统", "url": "https://www.ysfri.ac.cn/info/1108/60898.htm"}, "gazette": {"label": "《海洋保育类野生动物名录》", "url": "https://www.oca.gov.tw/ch/home.jsp?id=455&parentpath=0%2C296%2C354"}, "cites": {"label": "《濒危野生动植物种国际贸易公约》中文附录", "url": "https://www.forestry.gov.cn/u/cms/www/202603/07094239sawe.pdf"}, "smm-translation": {"label": "海洋哺乳动物学会英文俗名的中文译称", "url": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"}, "edna": {"label": "《利用环境DNA揭示南海鲸类与鱼类资源的关系》", "url": "https://doi.org/10.15886/j.cnki.hdxbzkb.2024041601"}, "ivpp": {"label": "《基干鲸类的多样性及其与中兽和偶蹄类的系统关系》", "url": "https://www.vertpala.ac.cn/EN/Y2015/V53/I2/153"}, "synonym": {"label": "图谱资料中的历史异名或其他属组合"}, "atlas": {"label": "图谱既有中文名称"}, "scientific": {"label": "数据源学名", "url": "https://www.iczn.org/outreach/faqs/"}});
 
 const entries = new Map(Object.entries({
+  "aegyptocetus tarfa": ["atlas-translation", "塔尔法埃及鲸"],
+  "albertocetus": ["atlas-translation", "阿尔伯特鲸属"],
+  "albertocetus meffordorum": ["atlas-translation", "梅福德氏阿尔伯特鲸"],
+  "ambulocetus natans": ["atlas-translation", "善泳游走鲸"],
+  "ankylorhiza": ["atlas-translation", "固根鲸属"],
+  "ankylorhiza tiedemani": ["atlas-translation", "蒂德曼固根鲸"],
+  "basilosaurus cetoides": ["atlas-translation", "鲸形龙王鲸"],
+  "basilosaurus isis": ["atlas-translation", "伊西斯龙王鲸"],
+  "coronodon": ["atlas-translation", "冠齿鲸属"],
+  "coronodon havensteini": ["atlas-translation", "海文斯坦冠齿鲸"],
+  "coronodon newtonorum": ["atlas-translation", "牛顿氏冠齿鲸"],
+  "coronodon planifrons": ["atlas-translation", "平额冠齿鲸"],
+  "dorudon": ["atlas-translation", "矛齿鲸属"],
+  "dorudon atrox": ["atlas-translation", "凶猛矛齿鲸"],
+  "llanocetus": ["atlas-translation", "辽阔鲸属"],
+  "llanocetus denticrenatus": ["atlas-translation", "锯齿辽阔鲸"],
+  "mystacodon": ["atlas-translation", "须牙鲸属"],
+  "mystacodon selenensis": ["atlas-translation", "塞莱内须牙鲸"],
+  "pakicetus attocki": ["atlas-translation", "阿托克巴基鲸"],
+  "pakicetus inachus": ["atlas-translation", "伊纳科斯巴基鲸"],
+  "peregocetus": ["atlas-translation", "远行鲸属"],
+  "peregocetus pacificus": ["atlas-translation", "太平洋远行鲸"],
+  "perucetus colossus": ["atlas-translation", "巨像秘鲁鲸"],
+  "phiomicetus": ["atlas-translation", "法尤姆鲸属"],
+  "phiomicetus anubis": ["atlas-translation", "阿努比斯法尤姆鲸"],
+  "rodhocetus kasranii": ["atlas-translation", "卡斯拉尼罗德鲸"],
+  "saghacetus": ["atlas-translation", "萨赫鲸属"],
+  "saghacetus osiris": ["atlas-translation", "奥西里斯萨赫鲸"],
+  "tutcetus rayanensis": ["atlas-translation", "拉扬图特鲸"],
+
   "acrophyseter": ["author", "尖㐱鲸属", "尖㐱鲸", "尖抹香鲸", "尖喙鲸类"],
   "acrophyseter deinodon": ["author", "恐齿尖㐱鲸"],
   "acrophyseter robustus": ["author", "强健尖㐱鲸"],
