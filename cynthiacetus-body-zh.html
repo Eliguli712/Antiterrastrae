@@ -12,8 +12,8 @@
 <link rel="alternate" hreflang="el" href="https://liveorca.com/cynthiacetus-body-el">
 <link rel="alternate" hreflang="zh" href="https://liveorca.com/cynthiacetus-body-zh">
 <link rel="alternate" hreflang="x-default" href="https://liveorca.com/cynthiacetus-body">
-<link rel="stylesheet" href="./assets/cynthiacetus/body-v4.css">
-<link rel="stylesheet" href="./assets/cynthiacetus/ray-panel.css">
+<link rel="stylesheet" href="./assets/cynthiacetus/body-v4.css?v=2">
+<link rel="stylesheet" href="./assets/cynthiacetus/ray-panel.css?v=20261207">
 <meta property="og:site_name" content="LiveOrca">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cynthiacetus peruvianus 始新世古鲸三维骨架 | LiveOrca">
@@ -36,12 +36,13 @@
 <h2 id="view-heading">光线追踪材质</h2>
 <div data-ray-auto data-ray-poster="./assets/cynthiacetus/v4-assembly-poster.webp"></div>
 <p class="interaction"><a href="./assets/cynthiacetus/ray-assembly.json">渲染网格来源</a></p>
-<details class="ray-archive"><summary>原始三维装配与动作</summary>
+<details class="ray-archive"><summary>完整 V4 三维装配与动作 · 401 个部件</summary>
 <div class="model-body" id="model-body">
 <model-viewer id="body-model" alt="秘鲁辛西娅鲸 V4 全身骨架交互模型" camera-controls touch-action="pan-y" interaction-prompt="none" exposure="1.08" shadow-intensity="0" tabindex="0" camera-orbit="0deg 80deg 120%" orientation="-90deg -90deg 0deg" loading="eager"></model-viewer>
 <div class="model-start" id="model-start"><img class="v4-poster" src="./assets/cynthiacetus/v4-assembly-poster.webp" width="2100" height="887" alt="">
 <button type="button" class="primary" id="model-open">打开完整精度 3D</button>
-<p id="model-hint">原始 GLB 解压后为 188 MB。点击打开视图后开始加载。</p>
+<p id="model-hint">展开面板即开始加载完整 V4 模型。浏览器有可用空间时会保存经校验的本地副本。</p>
+<progress class="model-meter" id="model-meter" max="1" value="0" hidden aria-label="完整 V4 模型加载进度"></progress>
 </div>
 </div>
 <div class="viewer-status">
@@ -57,8 +58,8 @@
 <p>标本依据为 MNHN.F.PRU10。V4 为包含工程关节及连接件的可打印装配。 <a href="https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/cynthiacetus-v4-data/assets/cynthiacetus-v4/assembly.parts.json">查看文件清单</a></p>
 </section>
 </main>
-<script id="body-v4-text" type="application/json">{"fetch": "正在下载并校验 V4 装配…", "opening": "正在打开已校验的 GLB…", "ready": "原始 V4 装配已就绪。", "fail": "无法载入 V4 模型。请重试或使用下方下载链接。", "retry": "重试", "play": "播放", "pause": "暂停"}</script>
-<script type="module" src="./assets/cynthiacetus/body-v4.js"></script>
-<script type="module" src="./assets/cynthiacetus/ray-panel.js"></script>
+<script id="body-v4-text" type="application/json">{"fetch": "正在下载并校验 V4 装配…", "opening": "正在打开已校验的 GLB…", "ready": "原始 V4 装配已就绪。", "fail": "无法载入 V4 模型。请重试或使用下方下载链接。", "retry": "重试", "play": "播放", "pause": "暂停", "checking": "正在检查已预处理的 V4 模型…", "verify": "正在校验原始 GLB…", "saving": "正在保存已校验的 V4 装配，供下次访问…", "counts": "{triangles} 个三角形 · {parts} 个独立部件", "cached": "已从本地校验副本载入", "saved": "已保存校验装配，供下次访问", "session": "本次访问已载入校验装配"}</script>
+<script type="module" src="./assets/cynthiacetus/body-v4.js?v=2"></script>
+<script type="module" src="./assets/cynthiacetus/ray-panel.js?v=20261207"></script>
 </body>
 </html>

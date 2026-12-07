@@ -1,8 +1,9 @@
 import {
   ACESFilmicToneMapping, Box3, Color, DoubleSide, Float32BufferAttribute, Group, MathUtils, MeshPhysicalMaterial,
-  OrbitControls, PerspectiveCamera, ProceduralEquirectTexture, Scene, Vector3, WebGLPathTracer,
+  OrbitControls, PerspectiveCamera, Plane, ProceduralEquirectTexture, Scene, Vector3, WebGLPathTracer,
   WebGLRenderer, GLTFLoader
 } from './ray-engine.js';
+import {installRayDenoiser} from './ray-display.js';
 import {anatomyRegion, boneRamps, fittingColours} from './ray-anatomy-palette.js';
 
 const defaultAsset = {url: new URL('./ray-assembly.glb', import.meta.url).href, orientation: [-90, 0, 90], anatomyPalette: true};
@@ -69,7 +70,7 @@ function fittedCameraPosition(bounds, direction, camera) {
   return direction.clone().multiplyScalar(distance);
 }
 
-function tracedSection(tracer) {
+function tracedSection(tracer, transparentBackdrop) {
   const shader = tracer._pathTracer.material;
   const uniforms = {clipHeight: {value: 0}, discardSide: {value: 0}};
   const signature = 'int traceScene(';
@@ -97,6 +98,14 @@ function tracedSection(tracer) {
       }
       surfaceHit.dist += advance;
     `);
+  if (transparentBackdrop) {
+    // Only rays that miss the specimen show the independently animated water.
+    // Secondary transmission rays retain the studio backdrop used by clear resin.
+    shader.fragmentShader = shader.fragmentShader.replace(
+      'gl_FragColor.a = backgroundAlpha;',
+      'gl_FragColor.a = state.firstRay ? backgroundAlpha : 1.0;'
+    );
+  }
   Object.assign(shader.uniforms, uniforms);
   shader.needsUpdate = true;
   return uniforms;
@@ -206,45 +215,74 @@ function readAsset(asset) {
 
 export function mountRayViewer(host, options = {}) {
   const asset = readAsset(options.asset);
+  const hybrid = options.interactivePreview === true;
+  const clippingPlane = new Plane(new Vector3(0, -1, 0), 0);
   const supportsMaterial = name => materialNames.has(name) || (asset.anatomyPalette && name === 'anatomy');
   let finish = supportsMaterial(options.material) ? options.material : (asset.anatomyPalette ? 'anatomy' : 'bone');
   let sectionFraction = options.section ?? null;
   let sectionSide = options.sectionSide === 'above' ? 'above' : 'below';
   let targetSamples = options.targetSamples ?? 24;
   let renderer, tracer, controls, camera, observer, visibility, section, contextLost, resizeFrame;
-  let environment, backdrop, renderId, container, heightMin, heightMax, bounds, initialDirection;
+  let environment, backdrop, renderId, world, container, heightMin, heightMax, bounds, initialDirection;
   let killed = false, compiled = false, onScreen = true, userMoved = false;
-  let pixelBudget = 480000;
+  let pixelBudget = hybrid ? 780000 : 480000;
+  let displayBudget = 1_650_000;
+  let settleTimer, interacting = false, cooling = false;
+  let updateDenoiser;
+  let viewport = {width: 0, height: 0, ratio: 0};
   let triangles = 0;
   let lastReported = -1;
+  let lastPhase;
   const ownedGeometries = new Set();
   const ownedTextures = new Set();
   const sourceMaterials = new Set();
   const finishes = new Map();
   const abort = new AbortController();
   const status = (phase, error) => options.onStatus?.({
-    phase, samples: Math.floor(tracer?.samples ?? 0), targetSamples, triangles, error
+    phase, samples: phase === 'moving' ? 0 : Math.floor(tracer?.samples ?? 0), targetSamples, triangles, error
   });
 
   function draw() {
     renderId = undefined;
     if (!compiled || killed || !onScreen || !renderer.domElement.isConnected) return;
+    if (hybrid && (interacting || cooling)) {
+      renderer.render(world, camera);
+      if (lastPhase !== 'moving') status('moving');
+      lastReported = 0;
+      lastPhase = 'moving';
+      return;
+    }
     controls.update();
+    tracer.pausePathTracing = hybrid && tracer.samples >= targetSamples;
+    updateDenoiser?.(tracer.samples);
     tracer.renderSample();
     const pass = Math.floor(tracer.samples);
-    if (pass !== lastReported) {
+    const complete = pass >= targetSamples && (!hybrid || tracer._quad.material.opacity >= 1);
+    const phase = complete ? 'ready' : 'tracing';
+    if (pass !== lastReported || phase !== lastPhase) {
       lastReported = pass;
-      status(pass >= targetSamples ? 'ready' : 'tracing');
+      lastPhase = phase;
+      status(phase);
     }
-    if (tracer.samples < targetSamples) schedule();
+    if (!complete) schedule();
   }
 
   function schedule() {
     if (!renderId && compiled && !killed && onScreen) renderId = requestAnimationFrame(draw);
   }
 
-  function restart() {
+  function waitForStillView() {
+    clearTimeout(settleTimer);
+    cooling = true;
+    settleTimer = setTimeout(() => {
+      cooling = false;
+      schedule();
+    }, 140);
+  }
+
+  function restart(preview = false) {
     if (!compiled || killed) return;
+    if (hybrid && preview) waitForStillView();
     lastReported = -1;
     tracer.reset();
     schedule();
@@ -254,13 +292,19 @@ export function mountRayViewer(host, options = {}) {
     if (!section) return;
     section.discardSide.value = sectionFraction === null ? 0 : sectionSide === 'above' ? -1 : 1;
     section.clipHeight.value = sectionFraction === null ? 0 : MathUtils.lerp(heightMin, heightMax, sectionFraction);
+    if (hybrid) {
+      const discard = section.discardSide.value;
+      clippingPlane.normal.set(0, -discard, 0);
+      clippingPlane.constant = section.clipHeight.value * discard;
+      renderer.localClippingEnabled = discard !== 0;
+    }
   }
 
   function setSection(fraction, side = sectionSide) {
     sectionFraction = fraction === null || !Number.isFinite(Number(fraction)) ? null : MathUtils.clamp(Number(fraction), 0, 1);
     sectionSide = side === 'above' ? 'above' : 'below';
     applySection();
-    restart();
+    restart(true);
   }
 
   function setMaterial(name) {
@@ -269,7 +313,7 @@ export function mountRayViewer(host, options = {}) {
     for (const entry of finishes.values()) setFinish(entry, name);
     if (compiled) {
       tracer.updateMaterials();
-      restart();
+      restart(true);
     }
   }
 
@@ -279,13 +323,13 @@ export function mountRayViewer(host, options = {}) {
     controls.target.set(0, 0, 0);
     camera.position.copy(fittedCameraPosition(bounds, initialDirection, camera));
     controls.update();
-    restart();
+    restart(true);
   }
 
   function setTargetSamples(samples) {
     if (!Number.isFinite(samples)) return;
     targetSamples = MathUtils.clamp(Math.round(samples), 4, 128);
-    status(tracer?.samples >= targetSamples ? 'ready' : 'tracing');
+    status(tracer?.samples >= targetSamples && (!hybrid || tracer._quad.material.opacity >= 1) ? 'ready' : 'tracing');
     schedule();
   }
 
@@ -293,9 +337,14 @@ export function mountRayViewer(host, options = {}) {
     if (!renderer || killed) return;
     const {width, height} = host.getBoundingClientRect();
     if (!width || !height) return;
-    const pixelRatio = Math.min(window.devicePixelRatio, 1.25, Math.sqrt(pixelBudget / (width * height)));
+    const w = Math.round(width), h = Math.round(height);
+    const pixelRatio = Math.min(window.devicePixelRatio, hybrid ? 2 : 1.25,
+      Math.sqrt((hybrid ? displayBudget : pixelBudget) / (w * h)));
+    if (w === viewport.width && h === viewport.height && pixelRatio === viewport.ratio) return;
+    viewport = {width: w, height: h, ratio: pixelRatio};
     renderer.setPixelRatio(pixelRatio);
-    renderer.setSize(Math.round(width), Math.round(height), false);
+    renderer.setSize(w, h, false);
+    tracer.renderScale = hybrid ? Math.min(1, Math.sqrt(pixelBudget / (w * h)) / pixelRatio) : 1;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     if (!userMoved) {
@@ -333,13 +382,14 @@ export function mountRayViewer(host, options = {}) {
     offset.setLength(MathUtils.clamp(offset.length() * scale, controls.minDistance, controls.maxDistance));
     camera.position.copy(controls.target).add(offset);
     controls.update();
-    restart();
+    restart(true);
   }
 
   function dispose() {
     if (killed) return;
     killed = true;
     abort.abort();
+    clearTimeout(settleTimer);
     if (renderId) cancelAnimationFrame(renderId);
     if (resizeFrame) cancelAnimationFrame(resizeFrame);
     observer?.disconnect();
@@ -364,16 +414,22 @@ export function mountRayViewer(host, options = {}) {
   async function load() {
     status('loading');
     const canvas = document.createElement('canvas');
-    const context = canvas.getContext('webgl2', {alpha: false, antialias: false, powerPreference: 'high-performance'});
+    const context = canvas.getContext('webgl2', {alpha: hybrid, antialias: hybrid, powerPreference: 'high-performance'});
     if (!context?.getExtension('EXT_color_buffer_float')) {
       context?.getExtension('WEBGL_lose_context')?.loseContext();
       throw new Error('Ray tracing requires WebGL 2 with floating-point color buffers.');
     }
     const info = context.getExtension('WEBGL_debug_renderer_info');
     const gpu = info ? String(context.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
-    if (/swiftshader|llvmpipe|software rasterizer|softpipe/i.test(gpu)) pixelBudget = 39000;
-    else if ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4) pixelBudget = 225000;
-    renderer = new WebGLRenderer({canvas, context, antialias: false, alpha: false});
+    if (/swiftshader|llvmpipe|software rasterizer|softpipe/i.test(gpu)) {
+      pixelBudget = hybrid ? 48000 : 39000;
+      displayBudget = 240000;
+    } else if ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4) {
+      pixelBudget = 225000;
+      displayBudget = 500000;
+    }
+    renderer = new WebGLRenderer({canvas, context, antialias: hybrid, alpha: hybrid});
+    if (hybrid) renderer.setClearAlpha(0);
     renderer.debug.onShaderError = (gl, program, vertex, fragment) => {
       console.warn('Cynthiacetus path tracing shader', gl.getProgramInfoLog(program),
         gl.getShaderInfoLog(vertex), gl.getShaderInfoLog(fragment));
@@ -419,9 +475,9 @@ export function mountRayViewer(host, options = {}) {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     if (killed) return;
 
-    const world = new Scene();
+    world = new Scene();
     backdrop = buildBackdrop();
-    world.background = backdrop;
+    world.background = hybrid ? null : backdrop;
     environment = buildLighting();
     world.environment = environment;
     world.environmentIntensity = 0.9;
@@ -458,6 +514,7 @@ export function mountRayViewer(host, options = {}) {
         if (!finishes.has(key)) {
           const entry = {original, vertexColors, region, material: new MeshPhysicalMaterial({side: DoubleSide})};
           setFinish(entry, finish);
+          if (hybrid) entry.material.clippingPlanes = [clippingPlane];
           finishes.set(key, entry);
         }
         return finishes.get(key).material;
@@ -480,26 +537,36 @@ export function mountRayViewer(host, options = {}) {
     controls.enableDamping = false;
     controls.screenSpacePanning = true;
     controls.update();
-    controls.addEventListener('start', () => { userMoved = true; });
+    controls.addEventListener('start', () => {
+      userMoved = true;
+      if (hybrid) interacting = true;
+    });
+    if (hybrid) controls.addEventListener('end', () => {
+      interacting = false;
+      if (cooling || lastPhase === 'moving') waitForStillView();
+    });
     tracer = new WebGLPathTracer(renderer);
     tracer.bounces = 5;
     tracer.transmissiveBounces = 9;
     tracer.renderDelay = 0;
-    tracer.fadeDuration = 0;
-    tracer.minSamples = 1;
+    tracer.fadeDuration = hybrid ? 180 : 0;
+    tracer.minSamples = hybrid ? 6 : 1;
     tracer.dynamicLowRes = false;
-    tracer.rasterizeScene = false;
+    tracer.rasterizeScene = hybrid;
+    tracer.stableNoise = hybrid;
     tracer.tiles.set(1, 1);
+    if (hybrid) updateDenoiser = installRayDenoiser(tracer._quad.material);
     tracer.filterGlossyFactor = 0.07;
     resize();
-    section = tracedSection(tracer);
+    section = tracedSection(tracer, hybrid);
     applySection();
     tracer.setScene(world, camera);
+    if (hybrid) tracer._pathTracer.material.backgroundMap = backdrop;
     compiled = true;
     lastReported = -1;
     controls.addEventListener('change', () => {
       tracer.updateCamera();
-      restart();
+      restart(true);
     });
     observer = new ResizeObserver(() => {
       if (resizeFrame) cancelAnimationFrame(resizeFrame);
@@ -510,7 +577,7 @@ export function mountRayViewer(host, options = {}) {
     if ('IntersectionObserver' in window) {
       visibility = new IntersectionObserver(entries => {
         onScreen = entries.some(entry => entry.isIntersecting);
-        if (tracer.samples < targetSamples) schedule();
+        if (tracer.samples < targetSamples || (hybrid && tracer._quad.material.opacity < 1)) schedule();
       }, {rootMargin: '100px'});
       visibility.observe(host);
     }

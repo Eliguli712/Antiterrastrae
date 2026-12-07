@@ -1,12 +1,10 @@
-const original = {
-  bytes: 188221976,
-  sha256: 'd8aab8e2ceeaeb6bc3d682ed0e4e64743e26c5b8226645eebd52d39fabfdaaa2'
-};
 const viewer = document.querySelector('#v4-view');
 const model = document.querySelector('#body-model');
 const start = document.querySelector('#model-start');
 const open = document.querySelector('#model-open');
 const progress = document.querySelector('#model-progress');
+const meter = document.querySelector('#model-meter');
+const archive = document.querySelector('.ray-archive');
 const hint = document.querySelector('#model-hint');
 const controls = document.querySelector('#model-controls');
 const animation = document.querySelector('#model-animation');
@@ -14,74 +12,48 @@ const play = document.querySelector('#model-play');
 const text = JSON.parse(document.querySelector('#body-v4-text').textContent);
 const manifestURL = new URL(viewer.dataset.manifest, document.baseURI);
 const initialOrbit = model.getAttribute('camera-orbit');
+const format = new Intl.NumberFormat(document.documentElement.lang);
+let assembly;
 let modelURL;
 let loading = false;
 
-async function sha256(bytes) {
-  const buffer = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(buffer), value => value.toString(16).padStart(2, '0')).join('');
+function report(phase, fraction, suffix = '') {
+  const message = text[phase] + suffix;
+  if (hint.textContent !== message) hint.textContent = message;
+  if (progress.textContent !== message) progress.textContent = message;
+  meter.hidden = !Number.isFinite(fraction);
+  if (!meter.hidden) meter.value = fraction;
+  viewer.dataset.assemblyState = phase;
 }
 
-async function fetchChecked(url, signal) {
-  const response = await fetch(url, {signal});
-  if (!response.ok) throw new Error(`V4 release request failed (${response.status}).`);
-  return response;
-}
-
-async function readAssembly(signal) {
-  const manifest = await (await fetchChecked(manifestURL, signal)).json();
-  const separateEncoding = manifest.encoding === 'gzip';
-  if (manifest.format !== 'chunked-file-v1' || !Array.isArray(manifest.parts) || manifest.parts.length < 1 ||
-      manifest.parts.length > 100 || !Number.isSafeInteger(manifest.bytes) || manifest.bytes < 1 ||
-      manifest.bytes > original.bytes ||
-      (separateEncoding ? manifest.decodedBytes !== original.bytes || manifest.decodedSha256 !== original.sha256
-                        : manifest.bytes !== original.bytes || manifest.sha256 !== original.sha256)) {
-    throw new Error('Unexpected Cynthiacetus V4 manifest.');
-  }
-  let byteOffset = 0;
-  const names = new Set();
-  const parts = manifest.parts.map(part => {
-    if (typeof part.path !== 'string' || !/^[\w.-]+\.bin$/.test(part.path) || names.has(part.path) ||
-        !Number.isSafeInteger(part.bytes) || part.bytes < 1 || !/^[0-9a-f]{64}$/.test(part.sha256)) {
-      throw new Error('Invalid V4 assembly part descriptor.');
-    }
-    names.add(part.path);
-    const offset = byteOffset;
-    byteOffset += part.bytes;
-    return {...part, offset};
-  });
-  if (byteOffset !== manifest.bytes) throw new Error('V4 transport length mismatch.');
-
-  const packed = new Uint8Array(manifest.bytes);
-  let received = 0;
-  const lanes = 3;
-  async function lane(index) {
-    for (let i = index; i < parts.length; i += lanes) {
-      const part = parts[i];
-      const bytes = await (await fetchChecked(new URL(part.path, manifestURL), signal)).arrayBuffer();
-      if (bytes.byteLength !== part.bytes || await sha256(bytes) !== part.sha256) {
-        throw new Error('An assembly part failed its checksum.');
+function prepareAssembly(worker) {
+  return new Promise((resolve, reject) => {
+    worker.addEventListener('message', ({data}) => {
+      switch (data.phase) {
+        case 'ready':
+          resolve(data);
+          break;
+        case 'failure':
+          reject(new Error(data.message));
+          break;
+        case 'fetch': {
+          const fraction = data.total ? data.received / data.total : 0;
+          report('fetch', fraction * .86, data.total ? ` ${Math.round(fraction * 100)}%` : '');
+          break;
+        }
+        case 'verify':
+          report('verify', .89);
+          break;
+        case 'saving':
+          report('saving', .94);
+          break;
+        default:
+          report('checking', .01);
       }
-      packed.set(new Uint8Array(bytes), part.offset);
-      received += bytes.byteLength;
-      hint.textContent = `${text.fetch} ${Math.round(received / manifest.bytes * 100)}%`;
-      progress.textContent = hint.textContent;
-    }
-  }
-  await Promise.all(Array.from({length: lanes}, (_, index) => lane(index)));
-  if (await sha256(packed) !== manifest.sha256) throw new Error('The joined V4 transport failed its checksum.');
-  hint.textContent = text.opening;
-  progress.textContent = text.opening;
-  const bytes = separateEncoding
-    ? await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-    : packed.buffer;
-  if (bytes.byteLength !== original.bytes || await sha256(bytes) !== original.sha256) {
-    throw new Error('The restored GLB does not match the supplied CAD archive.');
-  }
-  const header = new DataView(bytes);
-  if (header.getUint32(0, true) !== 0x46546c67 || header.getUint32(4, true) !== 2 ||
-      header.getUint32(8, true) !== bytes.byteLength) throw new Error('Unexpected V4 GLB header.');
-  return URL.createObjectURL(new Blob([bytes], {type: 'model/gltf-binary'}));
+    });
+    worker.addEventListener('error', event => reject(new Error(event.message || text.fail)), {once: true});
+    worker.postMessage({manifestURL: manifestURL.href});
+  });
 }
 
 function showFailure(error) {
@@ -93,36 +65,54 @@ function showFailure(error) {
   controls.hidden = true;
   open.disabled = false;
   open.textContent = text.retry;
-  hint.textContent = text.fail;
-  progress.textContent = text.fail;
+  report('fail');
   console.error('Cynthiacetus V4:', error);
 }
 
-open.addEventListener('click', async () => {
+async function openAssembly() {
   if (loading || modelURL) return;
   loading = true;
   open.disabled = true;
-  hint.textContent = text.fetch;
-  progress.textContent = text.fetch;
-  const controller = new AbortController();
+  report('checking', .01);
+  let worker;
   try {
-    const [url] = await Promise.all([
-      readAssembly(controller.signal),
+    worker = new Worker(new URL('./full-assembly-worker.js?v=1', import.meta.url));
+    [assembly] = await Promise.all([
+      prepareAssembly(worker),
       import('./model-viewer-4.1.0.min.js')
     ]);
-    modelURL = url;
-    model.src = url;
+    modelURL = URL.createObjectURL(assembly.blob);
+    // The object URL owns the payload during rendering.
+    delete assembly.blob;
+    report('opening', .98);
+    model.src = modelURL;
   } catch (error) {
-    controller.abort();
     showFailure(error);
+  } finally {
+    worker?.terminate();
   }
+}
+open.addEventListener('click', openAssembly);
+archive.addEventListener('toggle', () => {
+  if (archive.open && !viewer.dataset.assemblyState) void openAssembly();
 });
+if (archive.open) void openAssembly();
+
 model.addEventListener('load', () => {
   if (!modelURL) return;
   loading = false;
   start.hidden = true;
   controls.hidden = false;
-  progress.textContent = text.ready;
+  report('ready');
+  const description = text.counts.replace('{triangles}', format.format(assembly.triangles))
+    .replace('{parts}', format.format(assembly.parts));
+  const cacheMessage = assembly.source === 'cache' ? text.cached
+    : (assembly.prepared ? text.saved : text.session);
+  progress.textContent = `${description} · ${cacheMessage}`;
+  viewer.dataset.assemblySource = assembly.source;
+  viewer.dataset.assemblyPrepared = String(assembly.prepared);
+  viewer.dataset.assemblyTriangles = String(assembly.triangles);
+  viewer.dataset.assemblyParts = String(assembly.parts);
   const names = new Set(model.availableAnimations);
   for (const option of animation.options) option.disabled = Boolean(option.value && !names.has(option.value));
 });
