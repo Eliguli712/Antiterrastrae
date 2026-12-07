@@ -1,8 +1,8 @@
 {
-  "source_commit": "019be02de6967706e035bbbed7007159f4fbf72a",
-  "verified_at": "2026-12-04T12:12:17.481261+00:00",
+  "source_commit": "f4ce71b11bde14c1a7112fc969cea9284a00a812",
+  "verified_at": "2026-12-07T22:44:17.207045+00:00",
   "execution": "GitHub Actions",
-  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/47331216654",
+  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/47935917812",
   "sites": {
     "github_pages": {
       "url": "https://eliguli712.github.io/Antiterrastrae/",
@@ -10,14 +10,14 @@
       "checked_files": [
         {
           "path": "cv.html",
-          "bytes": 1051007,
-          "sha256": "4c8ec9b3b2fbfd6736f59b03cf1b4bcab4e5d3a46428de0b8d9a17ec9f27091a",
+          "bytes": 1051381,
+          "sha256": "290d7ee634a13bb804c411d00870faa0026143553b849e856b38cf69da7cf2e2",
           "matches": true
         },
         {
           "path": "publications/catalog.json",
-          "bytes": 21155,
-          "sha256": "1770cb01c30ecbd7fe3353102d629dfc026de6f1a3a6fa92ee2366a4871db593",
+          "bytes": 22915,
+          "sha256": "15586485066b22519e8b789a99340875d314a843603384ee6ce3b07b13389435",
           "matches": true
         },
         {
@@ -190,6 +190,12 @@
         },
         {
           "path": "publications/megalodon-current-preprint.pdf",
+          "bytes": 49002384,
+          "sha256": "3041eb0e1f919743f08d36d26739e8d460e6ff1536586663f1953a708bd2a6e0",
+          "matches": true
+        },
+        {
+          "path": "publications/megalodon-2026-11-30-native-cavity-atlas.pdf",
           "bytes": 49773361,
           "sha256": "10f43a1154bb768561ff094909bd002feb8c9ecc4ac2714b7c09d6f99a72aa9e",
           "matches": true
