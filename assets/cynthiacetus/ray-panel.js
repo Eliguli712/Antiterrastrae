@@ -9,7 +9,7 @@ const labels = {
     ready: 'Image passes complete', idle: 'Preparing studio…', retry: 'Retry ray tracing',
     failed: 'This device could not start the ray-traced view. Use the source viewer below or retry.',
     orbit: 'Drag to orbit · scroll or pinch to zoom · arrow keys to orbit',
-    passes: 'Image passes', samples: 'samples per pixel', triangles: 'triangles in the ray-traced view',
+    moving: 'Interactive preview', water: 'Water ripples', passes: 'Image passes', samples: 'samples per pixel', triangles: 'triangles in the ray-traced view',
     optics: 'The horizontal plane selects the anatomy shown. The finishes are visual experiments under studio lighting.',
   },
   de: {
@@ -20,7 +20,7 @@ const labels = {
     ready: 'Bildberechnung abgeschlossen', idle: 'Studio wird vorbereitet…', retry: 'Strahlenverfolgung erneut starten',
     failed: 'Die Strahlenverfolgung konnte auf diesem Gerät nicht starten. Die Quellansicht bleibt verfügbar.',
     orbit: 'Ziehen zum Drehen · Scrollen oder Aufziehen zum Zoomen · Pfeiltasten zum Drehen',
-    passes: 'Bilddurchgänge', samples: 'Lichtpfade pro Pixel', triangles: 'Dreiecke in der Strahlenverfolgung',
+    moving: 'Interaktive Vorschau', water: 'Wasserwellen', passes: 'Bilddurchgänge', samples: 'Lichtpfade pro Pixel', triangles: 'Dreiecke in der Strahlenverfolgung',
     optics: 'Die waagerechte Ebene legt die sichtbare Anatomie fest. Die Oberflächen zeigen Materialvarianten unter Studiolicht.',
   },
   el: {
@@ -31,7 +31,7 @@ const labels = {
     ready: 'Οι υπολογισμοί ολοκληρώθηκαν', idle: 'Προετοιμασία στούντιο…', retry: 'Δοκιμάστε ξανά',
     failed: 'Η ανίχνευση ακτίνων δεν ξεκίνησε σε αυτή τη συσκευή. Η προβολή πηγής παραμένει διαθέσιμη.',
     orbit: 'Σύρετε ή χρησιμοποιήστε τα βέλη για περιστροφή · κάντε κύλιση για ζουμ',
-    passes: 'Περάσματα εικόνας', samples: 'δείγματα ανά εικονοστοιχείο', triangles: 'τρίγωνα στην ανίχνευση ακτίνων',
+    moving: 'Διαδραστική προεπισκόπηση', water: 'Κυματισμοί νερού', passes: 'Περάσματα εικόνας', samples: 'δείγματα ανά εικονοστοιχείο', triangles: 'τρίγωνα στην ανίχνευση ακτίνων',
     optics: 'Το οριζόντιο επίπεδο επιλέγει την ορατή ανατομία. Οι επιφάνειες παρουσιάζουν υλικά σε φωτισμό στούντιο.',
   },
   zh: {
@@ -42,7 +42,7 @@ const labels = {
     ready: '图像计算完成', idle: '正在准备渲染…', retry: '重试光线追踪',
     failed: '此设备无法启动光线追踪。可继续使用原始模型查看器。',
     orbit: '拖动或按方向键旋转 · 滚动或捏合缩放',
-    passes: '图像计算轮次', samples: '条光路 / 像素', triangles: '个参与追踪的三角面',
+    moving: '交互预览', water: '水波纹', passes: '图像计算轮次', samples: '条光路 / 像素', triangles: '个参与追踪的三角面',
     optics: '水平截面定义显示的解剖范围。材质选项展示同一几何模型在工作室照明下的表面效果。',
   },
 };
@@ -93,6 +93,7 @@ export function mountRayPanel(host, options = {}) {
       <button type="button" data-ray-reset>${t.reset}</button>
     </div>
     <div class="ray-scene">
+      ${hasAnatomy ? '<div class="ray-water" aria-hidden="true" hidden></div>' : ''}
       <div class="ray-canvas" tabindex="0" aria-label="${t.render}. ${t.orbit}" aria-describedby="${labelId}"></div>
       <div class="ray-placeholder"></div>
     </div>
@@ -102,11 +103,29 @@ export function mountRayPanel(host, options = {}) {
       <label class="ray-quality">${t.passes}<select data-ray-passes><option>12</option><option>24</option><option>48</option><option>96</option></select></label>
       <button type="button" data-ray-retry hidden>${t.retry}</button>
     </div>
+    ${hasAnatomy ? `<label class="ray-water-control"><input type="checkbox" data-ray-water checked> ${t.water}</label>` : ''}
     ${legend}
     <p class="ray-help">${t.orbit}</p>
     <p class="ray-note">${t.optics}</p>`;
   const stage = host.querySelector('.ray-canvas');
   const placeholder = host.querySelector('.ray-placeholder');
+  const water = host.querySelector('.ray-water');
+  const waterControl = host.querySelector('[data-ray-water]');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  let waterObserver;
+  if (water) {
+    waterControl.checked = !motionPreference.matches;
+    water.hidden = !waterControl.checked;
+    waterControl.addEventListener('change', () => { water.hidden = !waterControl.checked; });
+    if ('IntersectionObserver' in window) {
+      waterObserver = new IntersectionObserver(entries => {
+        water.classList.toggle('ray-water-visible', entries.some(entry => entry.isIntersecting));
+      });
+      waterObserver.observe(water.parentElement);
+    } else {
+      water.classList.add('ray-water-visible');
+    }
+  }
   const status = host.querySelector('[data-ray-status]');
   const samples = host.querySelector('[data-ray-samples]');
   const material = host.querySelector('[data-ray-material]');
@@ -115,7 +134,7 @@ export function mountRayPanel(host, options = {}) {
   const heightValue = host.querySelector('[data-ray-height-value]');
   const retry = host.querySelector('[data-ray-retry]');
   const passes = host.querySelector('[data-ray-passes]');
-  passes.value = String(options.targetSamples ?? (host.clientWidth > 600 ? 24 : 12));
+  passes.value = String(options.targetSamples ?? (host.clientWidth > 600 ? (hasAnatomy ? 48 : 24) : 12));
   if (options.poster) {
     const img = new Image();
     img.src = options.poster;
@@ -148,7 +167,7 @@ export function mountRayPanel(host, options = {}) {
       samples.textContent = `${countLabel}${targetSamples ? ' / '+number.format(targetSamples) : ''} ${t.samples}${triangles ? ' · '+number.format(triangles)+' '+t.triangles : ''}`;
     }
     if (phase === 'error') status.textContent = t.failed;
-    hasFrame ||= count > 0 || phase === 'ready';
+    hasFrame ||= count > 0 || phase === 'ready' || phase === 'moving';
     placeholder.hidden = hasFrame && phase !== 'error';
   }
 
@@ -168,7 +187,7 @@ export function mountRayPanel(host, options = {}) {
     hasFrame = false;
     onStatus({phase: 'loading', samples: 0});
     try {
-      const {mountRayViewer} = await import('./ray-viewer.js');
+      const {mountRayViewer} = await import('./ray-viewer.js?v=20261207');
       if (disposed || current !== run) return;
       const target = Number(passes.value);
       const next = await mountRayViewer(stage, {
@@ -177,6 +196,7 @@ export function mountRayPanel(host, options = {}) {
         section: mode.value === 'full' ? null : Number(height.value) / 100,
         sectionSide: mode.value,
         targetSamples: target,
+        interactivePreview: hasAnatomy,
         onStatus(report) {
           if (!disposed && current === run) onStatus(report);
         },
@@ -220,6 +240,7 @@ export function mountRayPanel(host, options = {}) {
       disposed = true;
       ++run;
       observer?.disconnect();
+      waterObserver?.disconnect();
       viewer?.dispose();
       host.replaceChildren();
     },

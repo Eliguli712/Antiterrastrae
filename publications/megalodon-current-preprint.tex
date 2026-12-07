@@ -70,7 +70,7 @@
 \renewcommand{\headrulewidth}{.20pt}
 \title{\bfseries Tooth-scale Stress Localisation in a $\mu$CT-derived \textit{Otodus megalodon} Model:  Calibrated Geometry, Numerical Verification and Regional Sensitivity}
 \author{Eliguli Han\\\footnotesize Mathematics and Computer Science, New York University\\\footnotesize Faculty advisor in the original project record: Leslie Greengard}
-\date{Preprint\\30 November 2026}
+\date{Preprint\\7 December 2026}
 \hypersetup{pdftitle={Tooth-scale stress localisation in a micro-CT-derived Otodus megalodon model},pdfauthor={Eliguli Han},pdfsubject={Calibrated geometry, curvature statistics and reproducible regional stresses}}
 \begin{document}
 \nocite{CT32,CT74,Mask18,Exterior200M}
@@ -144,8 +144,8 @@ Lossless native reconstruction uses no voxel downsampling, binary closing, inter
 \begin{figure*}[!t]\centering
 \includegraphics[width=177mm]{figures/geometry_pack_2_gold_voids.pdf}
 \par\vspace{1.25pt}
-\includegraphics[width=177mm]{figures/native_cavity_spatial_atlas_2026-11-30.pdf}
-\caption{\textbf{Native CT sections, directional profiles and cavity atlas.} (a--c) Maximum-area planes $Z=1849$, $Y=1368$ and $X=749$ in LPS millimetres. Native intensities share the raw window $[-3292,26623]$. Fine gold rims trace enclosed gaps down to one native pixel. Brighter gold marks registered candidate centrelines within the 18~$\mu$m slab. (d--f) Area and mean intensity are scaled for display. Correlations use unscaled values above 1\% of maximum area. (g,h) Minimum wall depth of the sealed components along sagittal and coronal rays. (i) Depth of sealed-component intersections on the acquired sagittal plane at $X=17.658$~mm. Geometry uses the original 18~$\mu$m mask \citep{Mask18,CavityReplay2026}.}\label{fig:sections}
+\includegraphics[width=177mm]{figures/native_cavity_spatial_atlas_2026-12-07.pdf}
+\caption{\textbf{Native CT sections, directional profiles and cavity atlas.} (a--c) Maximum-area planes $Z=1849$, $Y=1368$ and $X=749$ in LPS millimetres. Native intensities share the raw window $[-3292,26623]$. Fine gold rims trace enclosed gaps down to one native pixel. Brighter gold marks registered candidate centrelines within the 18~$\mu$m slab. (d--f) Area and mean intensity are scaled for display. Correlations use unscaled values above 1\% of maximum area. (g,h) Minimum wall depth along sagittal and coronal rays, with scan-band attenuation and native-scale antialiasing applied to display coverage. (i) Depth of sealed-component intersections on the acquired sagittal plane at $X=17.658$~mm. Geometry uses the original 18~$\mu$m mask \citep{Mask18,CavityReplay2026}.}\label{fig:sections}
 \end{figure*}
 
 
@@ -163,7 +163,7 @@ This map acts on the through-slice coordinate. Boundary approximation and interi
 
 Table~\ref{tab:geometry} separates native CT surfaces, appearance geometry and the mechanical proxy. The native surface has a signed material volume of 5,649.938794~mm$^3$. Its 803,442 inward-oriented closed components enclose 12.936868~mm$^3$; these are segmented surface components, not a confirmed count of anatomical pores. The optimised surface retains the recorded component count and Euler characteristic but encloses only 10.990583~mm$^3$ of closed void space, 15.04\% less. Topology retention therefore does not imply exact pore-shape or pore-volume preservation.
 
-\textbf{Closed-void spatial atlas (Figure~\ref{fig:sections}g--i).} Run-length encoding of background rows allows face-connected unions and flood labelling of the crop exterior \citep{HeChaoSuzuki2011,CavityReplay2026}. All remaining runs give 930,788 closed components (3,760,962 voxels, 21.934~mm$^3$). For each component, a bounding-box hierarchy prunes exact squared-distance searches between axis-aligned voxel-wall faces and the outer material faces. Minimum wall depth has median 1.157~mm and 95th percentile 3.119~mm. The 33,486 zero distances are edge or corner contacts under face connectivity. These distances measure separation from the exterior. The native tooth height along the registered apicobasal axis is 51.63~mm, referenced to the basal support plane. The gallery attenuates repeated scan-axis bands with display weights. Occupancy and distance calculations use the unchanged native mask.
+\textbf{Closed-void spatial atlas (Figure~\ref{fig:sections}g--i).} Run-length encoding of background rows allows face-connected unions and flood labelling of the crop exterior \citep{HeChaoSuzuki2011,CavityReplay2026}. All remaining runs give 930,788 closed components (3,760,962 voxels, 21.934~mm$^3$). For each component, a bounding-box hierarchy prunes exact squared-distance searches between axis-aligned voxel-wall faces and the outer material faces. Minimum wall depth has median 1.157~mm and 95th percentile 3.119~mm. The 33,486 zero distances are edge or corner contacts under face connectivity. These distances measure separation from the exterior. The native tooth height along the registered apicobasal axis is 51.63~mm, referenced to the basal support plane. Panels (g,h) use the gallery's scan-phase calibration to correct depth-specific display coverage and use a subvoxel antialiasing footprint. Every occupied ray contributes its measured minimum depth. Occupancy and distance calculations use the unchanged native mask.
 
 The archived bidirectional surface sampling tested 145,352 points. Its 99th-percentile and maximum sampled distances were 3.808 and 8.801~$\mu$m. These are sample statistics, not an exhaustive Hausdorff bound. Across seven sampled axial sections, low-density pixel retention was 2.46\% in the legacy supplied model, 98.94\% in the optimised CT model and 100\% in the native reconstruction. These values compare threshold-derived section occupancies; they do not measure whole-volume anatomical accuracy.
 
@@ -326,9 +326,9 @@ Balance, energy and kernel checks verify the discrete implementation. Write $J(h
 
 \begin{figure*}[tbp]\centering
 \begin{minipage}[t]{.662\textwidth}\vspace{0pt}\centering
-\reviewartwork[width=.94\linewidth]{figures/field_qf_black_cervical.pdf}{figures/field_qf_black_cervical_preview.pdf}
+\reviewartwork[width=.94\linewidth]{figures/field_qf_topological_cervical.pdf}{figures/field_qf_topological_cervical_preview.pdf}
 \setcounter{figure}{3}
-\caption{\textbf{Crown, root and mechanical boundaries.} (a) Frontal fossil photograph with the fitted cervical trace. (b) Red marks A3 exterior faces with three fixed nodes. (b--e) The thin black trace is registered in the specimen frame. Band colour shows the cervical display region on the native surface and fitted seat. (c,d) Native stress display and A3 regional summaries. (f,g) Jaw refinement is measured relative to each law's L2 result.}\label{fig:field}\label{fig:jawqf}
+\caption{\textbf{Crown, root and mechanical boundaries.} (a) Frontal fossil photograph with the original gold ridge-end and dashed cyan colour-break traces. (b) Red marks A3 exterior faces with three fixed nodes. (b--e) The two photo-derived guides are transferred into the native specimen frame. The cervical band lies between them on the native surface and fitted seat. (c,d) Native stress display and A3 regional summaries. (f,g) Jaw refinement is measured relative to each law's L2 result.}\label{fig:field}\label{fig:jawqf}
 \end{minipage}\hfill
 \begin{minipage}[t]{.318\textwidth}\vspace{0pt}\centering
 \includegraphics[width=.94\linewidth]{figures/mesh_convergence_stages.pdf}

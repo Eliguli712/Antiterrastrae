@@ -115,3 +115,45 @@ body:has(.ray-modal[open]) { overflow: hidden; }
   border: 1px solid rgb(234 247 243 / .35);
   border-radius: 9px;
 }
+
+.ray-water-control {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  width: fit-content;
+  padding: .15rem clamp(.7rem, 2vw, 1.25rem) .65rem;
+  color: var(--ray-ink);
+  font: 600 .8rem/1.4 system-ui, sans-serif;
+}
+.ray-water-control input { accent-color: var(--ray-focus); }
+.ray-water {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 53% 32%, #235259 2%, #15353d 53%, #0d262d 94%);
+}
+.ray-water::before, .ray-water::after {
+  content: '';
+  position: absolute;
+  inset: 42% -36% -44%;
+  transform-origin: 50% 0;
+  transform: perspective(550px) rotateX(36deg) scale(1.08);
+  mask-image: linear-gradient(transparent 1%, #000a 26%, #000 70%);
+  background: repeating-radial-gradient(ellipse at 39% 18%,
+    transparent 0 16px, rgb(103 237 230 / .12) 18px,
+    rgb(171 247 239 / .28) 19px, rgb(67 193 196 / .11) 21px, transparent 25px 38px);
+}
+.ray-water::after {
+  inset: 48% -40% -45%;
+  background: repeating-radial-gradient(ellipse at 61% 10%,
+    transparent 0 19px, rgb(105 183 205 / .17) 21px, transparent 23px 43px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ray-water-visible::before { animation: ray-tide 8s ease-in-out infinite alternate; }
+  .ray-water-visible::after { animation: ray-tide 11s ease-in-out infinite alternate-reverse; }
+}
+@keyframes ray-tide {
+  from { transform: perspective(550px) rotateX(36deg) scale(1.08) translateX(-1.6%); }
+  to { transform: perspective(550px) rotateX(39deg) scale(1.14) translateX(2%); }
+}

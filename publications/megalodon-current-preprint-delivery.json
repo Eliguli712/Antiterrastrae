@@ -1,13 +1,13 @@
 {
   "document": "megalodon-current-preprint.pdf",
-  "date": "30 November 2026",
-  "bytes": 49773361,
-  "sha256": "10f43a1154bb768561ff094909bd002feb8c9ecc4ac2714b7c09d6f99a72aa9e",
+  "date": "7 December 2026",
+  "bytes": 49002384,
+  "sha256": "3041eb0e1f919743f08d36d26739e8d460e6ff1536586663f1953a708bd2a6e0",
   "pages": 12,
   "source": "DebunkMeg_complete_2026-11-19.tex",
-  "source_sha256": "0d0083f117af7b4e8f2adbfba308ded98515fcf87ab95aab4fcee69d31e4e182",
-  "source_archive": "megalodon-2026-11-30-native-cavity-atlas-source.zip",
-  "source_archive_sha256": "caaada47cba672d89cf9b1fbe7fcb93879714e92f667bf26e50d74d8f1206b49",
-  "included_plate": "figures/native_cavity_spatial_atlas_2026-11-30.pdf",
-  "previous_edition": "megalodon-2026-11-29-cavity-fracture-mapping.pdf"
+  "source_sha256": "effa245ae0192cff7f6c6736e379c76c14b8cbb9377e3a551092500ffb74e5ec",
+  "source_archive": "megalodon-2026-12-07-restored-partition-cavity-projections-source.zip",
+  "source_archive_sha256": "df3514757ee59c78a04a2e126d7aab0068f797e986b1e17a454efce1c9b73a7c",
+  "included_plate": "figures/native_cavity_spatial_atlas_2026-12-07.pdf",
+  "previous_edition": "megalodon-2026-11-30-native-cavity-atlas.pdf"
 }
