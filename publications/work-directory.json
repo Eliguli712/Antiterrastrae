@@ -5,9 +5,35 @@
   "main_manuscripts": 29,
   "pdf_entries": 223,
   "source_archives": 3,
-  "public_pdf_entries": 19,
-  "public_groups": 13,
+  "public_pdf_entries": 20,
+  "public_groups": 14,
   "groups": [
+    {
+      "id": "cynthiacetus-1-10-mount-paper-v4",
+      "title": "Modular Vertebral Articulation and Living Postures in a 1:10 Cynthiacetus peruvianus Mount with an all-PLA snap-fit build",
+      "category": "Palaeobiology and Mechanics",
+      "hosted_document": "cynthiacetus-1-10-mount-paper-v4",
+      "source": "site-publication",
+      "entries": [
+        {
+          "id": "cynthiacetus-1-10-mount-paper-v4",
+          "source_filename": "cynthiacetus-1-10-mount-paper-v4.pdf",
+          "primary": false,
+          "pages": 5,
+          "listed_size": "2.17 MB",
+          "saved_date": "1 December 2026",
+          "kind": "pdf",
+          "title": "Modular Vertebral Articulation and Living Postures in a 1:10 Cynthiacetus peruvianus Mount with an all-PLA snap-fit build",
+          "public_edition": {
+            "file": "cynthiacetus-1-10-mount-paper-v4.pdf",
+            "pages": 5,
+            "bytes": 2167395,
+            "sha256": "0aed72359f3728c60e9fda12b2b0a895377a2299e7adc3c3d43b395308b58498"
+          }
+        }
+      ],
+      "main_work": false
+    },
     {
       "id": "cubic-wallis",
       "title": "Cubic Wallis Products and Optimal Truncation at Integer Zeta Values",

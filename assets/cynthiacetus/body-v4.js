@@ -8,14 +8,105 @@ const archive = document.querySelector('.ray-archive');
 const hint = document.querySelector('#model-hint');
 const controls = document.querySelector('#model-controls');
 const animation = document.querySelector('#model-animation');
-const play = document.querySelector('#model-play');
+const region = document.querySelector('#model-body');
 const text = JSON.parse(document.querySelector('#body-v4-text').textContent);
 const manifestURL = new URL(viewer.dataset.manifest, document.baseURI);
-const initialOrbit = model.getAttribute('camera-orbit');
+const initialOrbit = '0deg 80deg '+(matchMedia('(max-width:650px)').matches?'110%':'92%');
+model.setAttribute('camera-orbit',initialOrbit);
 const format = new Intl.NumberFormat(document.documentElement.lang);
-let assembly;
-let modelURL;
-let loading = false;
+const localeOrder = ['en','de','el','zh'];
+const lang = Math.max(0,localeOrder.indexOf(document.documentElement.lang.split('-')[0]));
+const fieldCopy = {
+  heading:['Full-resolution skeleton','Skelett in voller Auflösung','Σκελετός πλήρους ανάλυσης','全分辨率骨架'],
+  mesh:['Full mesh','Vollständiges Netz','Πλήρες πλέγμα','完整网格'],
+  vertices:['All native vertices','Alle Originalknoten','Όλες οι αρχικές κορυφές','全部原始顶点'],
+  'surface-10m':['10M surface points','10 Mio. Oberflächenpunkte','10 εκατ. σημεία επιφάνειας','1,000 万个表面点'],
+  mode:['Geometry display','Geometrieansicht','Προβολή γεωμετρίας','几何显示'],
+  field:['Interactive skeletal point field','Interaktives Punktfeld des Skeletts','Διαδραστικό πεδίο σημείων του σκελετού','交互式骨架点场'],
+  index:['Preparing source vertices…','Originalknoten werden vorbereitet…','Προετοιμασία αρχικών κορυφών…','正在准备原始顶点…'],
+  sample:['Sampling the surface…','Oberfläche wird abgetastet…','Δειγματοληψία επιφάνειας…','正在采样表面…'],
+  cache:['Saving prepared points…','Vorbereitete Punkte werden gespeichert…','Αποθήκευση σημείων…','正在缓存预处理点集…'],
+  points:['{points} points · {parts} independent part groups','{points} Punkte · {parts} unabhängige Teilegruppen','{points} σημεία · {parts} ανεξάρτητες ομάδες','{points} 个点 · {parts} 个独立部件组'],
+  original:['All source vertices in assembly coordinates','Alle Quellknoten in Baugruppenkoordinaten','Όλες οι κορυφές σε συντεταγμένες συναρμολόγησης','保留全部原始顶点及装配坐标'],
+  representative:['Area-weighted sampling, with coverage of every part','Flächengewichtete Abtastung mit Abdeckung aller Teile','Δειγματοληψία βάσει εμβαδού σε κάθε εξάρτημα','按面积采样，覆盖每个部件'],
+  cached:['Validated point cache','Validierter Punktcache','Ελεγμένη προσωρινή μνήμη σημείων','已校验点缓存'],
+  positions:['Download full XYZ buffer','Vollständigen XYZ-Puffer herunterladen','Λήψη πλήρους πίνακα XYZ','下载完整 XYZ 点数据'],
+  groups:['Download all group ranges','Alle Teilebereiche herunterladen','Λήψη όλων των ευρετηρίων ομάδων','下载全部部件索引'],
+  reset:['Reset view','Ansicht zurücksetzen','Επαναφορά προβολής','重置视图'],
+  failure:['The point view could not open. Retry it or choose Full mesh.','Punktansicht konnte nicht geöffnet werden. Erneut versuchen oder das vollständige Netz wählen.','Η προβολή σημείων δεν άνοιξε. Δοκιμάστε ξανά ή επιλέξτε πλήρες πλέγμα.','点场未能打开。请重试或切换到完整网格。'],
+  retry:['Retry selected view','Ansicht erneut öffnen','Επανάληψη επιλεγμένης προβολής','重试当前视图'],
+  keyboard:['Drag to orbit, pinch to zoom, or use the arrow and plus/minus keys.','Ziehen zum Drehen, mit zwei Fingern zoomen oder Pfeil- und Plus-/Minustasten verwenden.','Σύρετε για περιστροφή, κάντε ζουμ με δύο δάχτυλα ή χρησιμοποιήστε τα βέλη και τα πλήκτρα συν/πλην.','拖动旋转，双指缩放，或使用方向键与加减键。'],
+};
+const local = key => fieldCopy[key][lang];
+
+let assembly, assemblyPromise, modelURL, modelLoaded=false, openingModel=false;
+let mode='mesh', modeToken=0, pointRenderer, pointData, fieldTask, warmField;
+let assemblyControls, activePartIds=null;
+const modeButtons=new Map();
+const pointModes=new Set(['vertices','surface-10m']);
+const requestedView=new URL(location.href).searchParams.get('view');
+
+function makeButton(label, callback) {
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=label;
+  button.addEventListener('click',callback);
+  return button;
+}
+
+const modes=document.createElement('div');
+modes.className='native-modes';
+modes.setAttribute('role','group');
+modes.setAttribute('aria-label',local('mode'));
+for (const choice of ['mesh',...pointModes]) {
+  const button=makeButton(local(choice),()=>activate(choice));
+  button.dataset.nativeView=choice;
+  modes.append(button);
+  modeButtons.set(choice,button);
+}
+region.before(modes);
+
+const canvas=document.createElement('canvas');
+canvas.id='native-field';
+canvas.className='native-field-canvas';
+canvas.tabIndex=0;
+canvas.hidden=true;
+canvas.setAttribute('aria-label',local('field')+' · '+local('keyboard'));
+region.append(canvas);
+
+const fieldControls=document.createElement('div');
+fieldControls.className='native-field-controls';
+fieldControls.hidden=true;
+fieldControls.append(
+  makeButton(local('reset'),()=>pointRenderer?.reset()),
+  makeButton(local('positions'),()=>downloadField(false)),
+  makeButton(local('groups'),()=>downloadField(true)),
+);
+controls.after(fieldControls);
+
+void import('./native-assembly-controls.js?v=1').then(({createAssemblyControls})=>
+  createAssemblyControls({model,toolbar:modes,controls,region,language:lang,format,text,onSelection:ids=>{
+    activePartIds=ids;
+    if (mode===pointData?.mode && pointRenderer) showPointStatus(pointData);
+  }})
+).then(driver=>{
+  assemblyControls=driver;
+  if (modelLoaded) driver.onLoad();
+}).catch(error=>console.warn('Cynthiacetus V4 assembly controls:',error));
+
+const rayPanel=viewer.querySelector('[data-ray-auto]');
+const heading=document.querySelector('#view-heading');
+if (rayPanel && heading) {
+  const rayPreview=document.createElement('details');
+  rayPreview.className='ray-preview';
+  const summary=document.createElement('summary');
+  summary.textContent=heading.textContent;
+  heading.textContent=local('heading');
+  const provenance=rayPanel.nextElementSibling;
+  rayPreview.append(summary,rayPanel);
+  if (provenance?.classList.contains('interaction')) rayPreview.append(provenance);
+  archive.after(rayPreview);
+}
 
 function report(phase, fraction, suffix = '') {
   const message = text[phase] + suffix;
@@ -27,129 +118,290 @@ function report(phase, fraction, suffix = '') {
 }
 
 function prepareAssembly(worker) {
-  return new Promise((resolve, reject) => {
-    worker.addEventListener('message', ({data}) => {
+  return new Promise((resolve,reject)=>{
+    worker.addEventListener('message',({data})=>{
       switch (data.phase) {
-        case 'ready':
-          resolve(data);
-          break;
-        case 'failure':
-          reject(new Error(data.message));
-          break;
+        case 'ready': resolve(data); break;
+        case 'failure': reject(new Error(data.message)); break;
         case 'fetch': {
-          const fraction = data.total ? data.received / data.total : 0;
-          report('fetch', fraction * .86, data.total ? ` ${Math.round(fraction * 100)}%` : '');
+          const fraction=data.total?data.received/data.total:0;
+          report('fetch',fraction*.86,data.total?' '+Math.round(fraction*100)+'%':'');
           break;
         }
-        case 'verify':
-          report('verify', .89);
-          break;
-        case 'saving':
-          report('saving', .94);
-          break;
-        default:
-          report('checking', .01);
+        case 'verify': report('verify',.89); break;
+        case 'saving': report('saving',.94); break;
+        default: report('checking',.01);
       }
     });
-    worker.addEventListener('error', event => reject(new Error(event.message || text.fail)), {once: true});
-    worker.postMessage({manifestURL: manifestURL.href});
+    worker.addEventListener('error',event=>reject(new Error(event.message || text.fail)),{once:true});
+    worker.postMessage({manifestURL:manifestURL.href});
   });
 }
 
-function showFailure(error) {
-  if (modelURL) URL.revokeObjectURL(modelURL);
-  modelURL = undefined;
-  model.removeAttribute('src');
-  loading = false;
-  start.hidden = false;
-  controls.hidden = true;
-  open.disabled = false;
-  open.textContent = text.retry;
-  report('fail');
-  console.error('Cynthiacetus V4:', error);
+function getAssembly() {
+  if (assembly) return Promise.resolve(assembly);
+  if (assemblyPromise) return assemblyPromise;
+  report('checking',.01);
+  const worker=new Worker(new URL('./full-assembly-worker.js?v=2',import.meta.url));
+  assemblyPromise=prepareAssembly(worker).then(result=>{
+    assembly=result;
+    viewer.dataset.assemblySource=assembly.source;
+    viewer.dataset.assemblyPrepared=String(assembly.prepared);
+    viewer.dataset.assemblyTriangles=String(assembly.triangles);
+    viewer.dataset.assemblyParts=String(assembly.parts);
+    viewer.dataset.assemblyVertices=String(assembly.nativeVertices);
+    return result;
+  }).finally(()=>{
+    worker.terminate();
+    assemblyPromise=null;
+  });
+  return assemblyPromise;
 }
 
-async function openAssembly() {
-  if (loading || modelURL) return;
-  loading = true;
-  open.disabled = true;
-  report('checking', .01);
-  let worker;
-  try {
-    worker = new Worker(new URL('./full-assembly-worker.js?v=1', import.meta.url));
-    [assembly] = await Promise.all([
-      prepareAssembly(worker),
-      import('./model-viewer-4.1.0.min.js')
-    ]);
-    modelURL = URL.createObjectURL(assembly.blob);
-    // The object URL owns the payload during rendering.
-    delete assembly.blob;
-    report('opening', .98);
-    model.src = modelURL;
-  } catch (error) {
-    showFailure(error);
-  } finally {
-    worker?.terminate();
-  }
-}
-open.addEventListener('click', openAssembly);
-archive.addEventListener('toggle', () => {
-  if (archive.open && !viewer.dataset.assemblyState) void openAssembly();
-});
-if (archive.open) void openAssembly();
-
-model.addEventListener('load', () => {
-  if (!modelURL) return;
-  loading = false;
-  start.hidden = true;
-  controls.hidden = false;
+function showMeshStatus() {
+  start.hidden=true;
+  controls.hidden=false;
+  fieldControls.hidden=true;
+  model.hidden=false;
+  canvas.hidden=true;
   report('ready');
-  const description = text.counts.replace('{triangles}', format.format(assembly.triangles))
-    .replace('{parts}', format.format(assembly.parts));
-  const cacheMessage = assembly.source === 'cache' ? text.cached
-    : (assembly.prepared ? text.saved : text.session);
-  progress.textContent = `${description} · ${cacheMessage}`;
-  viewer.dataset.assemblySource = assembly.source;
-  viewer.dataset.assemblyPrepared = String(assembly.prepared);
-  viewer.dataset.assemblyTriangles = String(assembly.triangles);
-  viewer.dataset.assemblyParts = String(assembly.parts);
-  const names = new Set(model.availableAnimations);
-  for (const option of animation.options) option.disabled = Boolean(option.value && !names.has(option.value));
-});
-model.addEventListener('error', event => {
-  if (modelURL) showFailure(event.detail?.type || 'WebGL or GLB decode error');
-});
-model.addEventListener('play', () => { play.textContent = text.pause; });
-model.addEventListener('pause', () => { play.textContent = text.play; });
-animation.addEventListener('change', () => {
-  model.pause();
-  if (model.animationName) model.currentTime = 0;
-  play.textContent = text.play;
-  play.disabled = !animation.value;
-  if (animation.value) {
-    model.animationName = animation.value;
-    model.currentTime = 0;
+  const description = text.counts.replace('{triangles}',format.format(assembly.triangles))
+    .replace('{parts}',format.format(assembly.parts));
+  const cacheMessage=assembly.source==='cache'?text.cached:assembly.prepared?text.saved:text.session;
+  progress.textContent=description+' · '+cacheMessage;
+}
+
+function showFailure(error, stage) {
+  if (stage==='mesh') {
+    if (modelURL) URL.revokeObjectURL(modelURL);
+    modelURL=undefined;
+    modelLoaded=false;
+    openingModel=false;
+    model.removeAttribute('src');
   }
-});
-play.addEventListener('click', () => {
-  if (!animation.value) return;
-  if (model.paused) {
-    model.animationName = animation.value;
-    model.play();
-    play.textContent = text.pause;
+  start.hidden=false;
+  controls.hidden=true;
+  fieldControls.hidden=true;
+  open.hidden=false;
+  open.disabled=false;
+  open.textContent=stage==='mesh'?text.retry:local('retry');
+  if (stage==='mesh') report('fail');
+  else {
+    viewer.dataset.fieldState='failure';
+    hint.textContent=progress.textContent=local('failure');
+    meter.hidden=true;
+  }
+  console.error('Cynthiacetus V4 '+stage,error);
+}
+
+async function openMesh() {
+  if (modelLoaded) { showMeshStatus(); return; }
+  if (openingModel) return;
+  openingModel=true;
+  try {
+    const [result]=await Promise.all([getAssembly(),import('./model-viewer-4.1.0.min.js')]);
+    if (mode!=='mesh') return;
+    modelURL=URL.createObjectURL(result.blob);
+    report('opening',.98);
+    model.src=modelURL;
+  } catch (error) {
+    if (mode==='mesh') showFailure(error,'mesh');
+  } finally {
+    if (!modelURL) openingModel=false;
+  }
+}
+
+function runFieldWorker(blob, choice, signal, onProgress) {
+  return new Promise((resolve,reject)=>{
+    if (signal.aborted) { reject(signal.reason); return; }
+    const worker=new Worker(new URL('./native-field-worker.js?v=1',import.meta.url));
+    function done() {
+      worker.terminate();
+      signal.removeEventListener('abort',abort);
+    }
+    function abort() { done(); reject(signal.reason); }
+    signal.addEventListener('abort',abort,{once:true});
+    worker.addEventListener('message',({data})=>{
+      if (data.phase==='ready') { done(); resolve(data); }
+      else if (data.phase==='failure') { done(); reject(new Error(data.message)); }
+      else if (data.phase==='progress') onProgress(data);
+    });
+    worker.addEventListener('error',event=>{ done(); reject(new Error(event.message || local('failure'))); },{once:true});
+    worker.postMessage({blob,mode:choice});
+  });
+}
+
+function getField(choice) {
+  if (warmField?.mode===choice) return Promise.resolve(warmField);
+  if (pointData?.mode===choice) return Promise.resolve(pointData);
+  if (fieldTask?.choice===choice) return fieldTask.promise;
+  fieldTask?.controller.abort();
+  const controller=new AbortController();
+  const promise=getAssembly().then(result=>runFieldWorker(result.blob,choice,controller.signal,data=>{
+    if (mode!==choice) return;
+    hint.textContent=local(data.stage);
+    progress.textContent=hint.textContent;
+    meter.hidden=!Number.isFinite(data.fraction);
+    if (!meter.hidden) meter.value=data.fraction;
+  })).finally(()=>{
+    if (fieldTask?.controller===controller) fieldTask=null;
+  });
+  fieldTask={choice,controller,promise};
+  return promise;
+}
+
+function idle(callback) {
+  if (window.requestIdleCallback) window.requestIdleCallback(callback,{timeout:1300});
+  else window.setTimeout(callback,250);
+}
+
+let initialFieldWarm = false;
+function warmVertices() {
+  if (initialFieldWarm) return;
+  initialFieldWarm=true;
+  idle(()=>{
+    if (mode!=='mesh' || fieldTask) return;
+    void getField('vertices').then(data=>{
+      viewer.dataset.fieldPreload=data.cached?'cached':'session';
+      if (!data.cached && mode==='mesh') warmField=data;
+    }).catch(()=>{
+      if (mode==='mesh') viewer.dataset.fieldPreload='unavailable';
+    });
+  });
+}
+
+function showPointStatus(data) {
+  canvas.hidden=false;
+  model.hidden=true;
+  start.hidden=true;
+  controls.hidden=true;
+  fieldControls.hidden=false;
+  const visible=pointRenderer.selectMeshes(activePartIds);
+  const parts=activePartIds?.size ?? data.parts.length;
+  const size=local('points').replace('{points}',format.format(visible)).replace('{parts}',format.format(parts));
+  progress.textContent=[size,local(data.mode==='vertices'?'original':'representative'),
+    data.source==='cache'?local('cached'):''].filter(Boolean).join(' · ');
+  meter.hidden=true;
+  viewer.dataset.fieldState='ready';
+  viewer.dataset.fieldPoints=String(data.count);
+  viewer.dataset.fieldParts=String(data.parts.length);
+  viewer.dataset.fieldVisiblePoints=String(visible);
+  viewer.dataset.fieldSource=data.source;
+}
+
+async function openPointField(choice, token) {
+  viewer.dataset.fieldState='preparing';
+  try {
+    if (pointData?.mode===choice && pointRenderer) {
+      showPointStatus(pointData);
+      pointRenderer.repaint();
+      return;
+    }
+    const [{createNativeField},data]=await Promise.all([import('./native-field-view.js?v=1'),getField(choice)]);
+    if (token!==modeToken || mode!==choice) return;
+    if (!pointRenderer) pointRenderer=createNativeField(canvas,{onError:error=>{
+      pointRenderer?.dispose();
+      pointRenderer=null;
+      if (pointModes.has(mode)) showFailure(error,'field');
+    }});
+    pointRenderer.setData(data);
+    pointData=data;
+    warmField=undefined;
+    showPointStatus(data);
+    pointRenderer.repaint();
+  } catch (error) {
+    if (token===modeToken && mode===choice) showFailure(error,'field');
+  }
+}
+
+function activate(choice, user = true) {
+  mode=choice;
+  const token=++modeToken;
+  if (user) {
+    const url=new URL(location.href);
+    if (choice==='mesh') url.searchParams.delete('view');
+    else url.searchParams.set('view',choice);
+    history.replaceState(null,'',url);
+  }
+  viewer.dataset.nativeView=choice;
+  for (const [key,button] of modeButtons) button.setAttribute('aria-pressed',String(choice===key));
+  open.hidden=true;
+  open.disabled=true;
+  controls.hidden=true;
+  fieldControls.hidden=true;
+  canvas.hidden=true;
+  start.hidden=false;
+  model.hidden=choice!=='mesh';
+  if (choice==='mesh') {
+    pointRenderer?.dispose();
+    pointRenderer=null;
+    if (assembly && !modelLoaded) report('opening',.98);
+    void openMesh();
   } else {
-    model.pause();
-    play.textContent = text.play;
+    assemblyControls?.suspend();
+    model.pause?.();
+    hint.textContent=progress.textContent=assembly?local('index'):text.checking;
+    void openPointField(choice,token);
+  }
+}
+
+function downloadField(metadataOnly) {
+  if (!pointData || mode!==pointData.mode) return;
+  const name='Cynthiacetus-v4-'+mode;
+  const payload=metadataOnly
+    ? new Blob([JSON.stringify({
+      format:'float32-xyz-little-endian', file:name+'.f32', coordinateSpace:'native GLB assembly world',
+      count:pointData.count, mode, bounds:pointData.bounds, parts:pointData.parts,
+      sourceTriangles:pointData.triangles, sourceVertices:pointData.nativeVertices,
+      sourceSha256:'d8aab8e2ceeaeb6bc3d682ed0e4e64743e26c5b8226645eebd52d39fabfdaaa2',
+      attribution:'Eliguli Han, Cynthiacetus V4 mount; specimen MNHN.F.PRU10, MorphoMuseuM M3#1130.',
+      license:'https://creativecommons.org/licenses/by-nc/4.0/',
+    },null,2)+'\n'],{type:'application/json'})
+    : new Blob([pointData.positions],{type:'application/octet-stream'});
+  const url=URL.createObjectURL(payload);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=name+(metadataOnly?'.json':'.f32');
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+open.addEventListener('click',()=>activate(mode,false));
+model.addEventListener('load',()=>{
+  if (!modelURL) return;
+  modelLoaded=true;
+  openingModel=false;
+  const names=new Set(model.availableAnimations);
+  for (const option of animation.options) option.disabled=Boolean(option.value && !names.has(option.value));
+  try {
+    assemblyControls?.onLoad();
+  } catch (error) {
+    console.warn('Cynthiacetus V4 assembly bindings:',error);
+  }
+  if (mode==='mesh') { showMeshStatus(); warmVertices(); }
+});
+model.addEventListener('error',event=>{
+  if (!modelURL) return;
+  if (mode==='mesh') showFailure(event.detail?.type || 'WebGL or GLB decode error','mesh');
+  else {
+    URL.revokeObjectURL(modelURL);
+    modelURL=undefined;
+    openingModel=false;
+    model.removeAttribute('src');
   }
 });
-document.querySelector('#model-reset').addEventListener('click', () => {
-  model.cameraOrbit = initialOrbit;
-  model.cameraTarget = 'auto auto auto';
-  model.fieldOfView = 'auto';
+document.querySelector('#model-reset').addEventListener('click',()=>{
+  model.cameraOrbit=initialOrbit;
+  model.cameraTarget='auto auto auto';
+  model.fieldOfView='auto';
   model.jumpCameraToGoal();
 });
-document.querySelector('#model-fullscreen').addEventListener('click', () => {
-  const region = document.querySelector('#model-body');
+document.querySelector('#model-fullscreen').addEventListener('click',()=>{
   if (document.fullscreenElement) void document.exitFullscreen();
-  else if (region.requestFullscreen) void region.requestFullscreen().catch(error => console.info(error.message));
+  else if (region.requestFullscreen) void region.requestFullscreen().catch(error=>console.info(error.message));
 });
+
+archive.open=true;
+const firstMode=pointModes.has(requestedView)?requestedView:'mesh';
+for (const [key,button] of modeButtons) button.setAttribute('aria-pressed',String(firstMode===key));
+idle(()=>{ if (!modeToken) activate(firstMode,false); });

@@ -22,6 +22,18 @@
       "reproducibility_file": "megalodon-2026-11-25-reproducibility.zip"
     },
     {
+      "id": "cynthiacetus-1-10-mount-paper-v4",
+      "file": "cynthiacetus-1-10-mount-paper-v4.pdf",
+      "title": "Modular Vertebral Articulation and Living Postures in a 1:10 Cynthiacetus peruvianus Mount with an all-PLA snap-fit build",
+      "category": "Fossil engineering",
+      "status": "V4 engineering note",
+      "date": "1 December 2026",
+      "description": "Eliguli Han describes a tendon-guided skeletal mount and an all-PLA snap-fit build with 24 articulating lumbar and caudal joints. The paper documents assembly, jaw motion, and neutral, undulating, and living-arch postures.",
+      "pages": 5,
+      "bytes": 2167395,
+      "sha256": "0aed72359f3728c60e9fda12b2b0a895377a2299e7adc3c3d43b395308b58498"
+    },
+    {
       "id": "megalodon-2026-11-30-native-cavity-atlas",
       "file": "megalodon-2026-11-30-native-cavity-atlas.pdf",
       "title": "Tooth-scale Stress Localisation: 30 November Native Cavity Atlas Edition",

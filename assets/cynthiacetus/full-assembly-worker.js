@@ -2,7 +2,8 @@ const ORIGINAL = {
   bytes: 188221976,
   sha256: 'd8aab8e2ceeaeb6bc3d682ed0e4e64743e26c5b8226645eebd52d39fabfdaaa2',
   triangles: 7826442,
-  parts: 401
+  parts: 401,
+  nativeVertices: 3912887
 };
 const FORMAT = 'model/gltf-binary';
 const cacheName = 'cynthiacetus-v4-prepared-' + ORIGINAL.sha256;
@@ -46,6 +47,7 @@ async function inspectAssembly(blob) {
   const visited = new Set();
   const instances = new Set();
   let triangles = 0;
+  let nativeVertices = 0;
   function visit(index) {
     if (visited.has(index)) throw new Error('Unexpected node reuse in the V4 scene.');
     visited.add(index);
@@ -54,20 +56,23 @@ async function inspectAssembly(blob) {
       if (instances.has(node.mesh)) throw new Error('Unexpected shared mesh in the V4 scene.');
       instances.add(node.mesh);
       for (const primitive of assembly.meshes[node.mesh].primitives) {
+        const positions = assembly.accessors[primitive.attributes.POSITION];
         const count = assembly.accessors[primitive.indices ?? primitive.attributes.POSITION].count;
         if ((primitive.mode ?? 4) !== 4 || !Number.isSafeInteger(count) || count < 3 || count % 3) {
           throw new Error('Unexpected primitive in the V4 scene.');
         }
         triangles += count / 3;
+        nativeVertices += positions.count;
       }
     }
     for (const child of node.children ?? []) visit(child);
   }
   scene.nodes.forEach(visit);
-  if (triangles !== ORIGINAL.triangles || instances.size !== ORIGINAL.parts) {
-    throw new Error('The restored V4 scene has an unexpected triangle or part count.');
+  if (triangles !== ORIGINAL.triangles || instances.size !== ORIGINAL.parts ||
+      nativeVertices !== ORIGINAL.nativeVertices) {
+    throw new Error('The restored V4 scene has an unexpected triangle, vertex, or part count.');
   }
-  return {triangles, parts: instances.size};
+  return {triangles, parts: instances.size, nativeVertices};
 }
 
 async function readPrepared(cache) {

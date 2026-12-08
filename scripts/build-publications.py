@@ -13,6 +13,10 @@ DOCUMENTS = [
     ('megalodon-current-preprint', 'Tooth-scale Stress Localisation in a µCT-derived Otodus megalodon Model',
      'Computational biomechanics', 'Work in progress', '25 November 2026',
      'Calibrated CT geometry, regional stress quantiles, and same-domain P1/P2 verification. Twelve fitted tooth–jaw finite-element cases test how attachment stiffness and loading direction redistribute principal tensile stress at the cutting margins. Includes native-surface figures, material and attachment sensitivity, and links to public geometry and numerical data.'),
+    ('cynthiacetus-1-10-mount-paper-v4',
+     'Modular Vertebral Articulation and Living Postures in a 1:10 Cynthiacetus peruvianus Mount with an all-PLA snap-fit build',
+     'Fossil engineering', 'V4 engineering note', '1 December 2026',
+     'Eliguli Han describes a tendon-guided skeletal mount and an all-PLA snap-fit build with 24 articulating lumbar and caudal joints. The paper documents assembly, jaw motion, and neutral, undulating, and living-arch postures.'),
     ('megalodon-2026-11-25-ct-mechanics', 'Tooth-scale Stress Localisation: 25 November CT and Mechanics Edition',
      'Research archive', 'Legacy development edition', '25 November 2026',
      'Preserved twelve-page draft preceding the fitted tooth–jaw connection study.'),
@@ -86,6 +90,8 @@ def disclosure(paper):
     source_link = ''
     if paper.get('source_file'):
         source_link = f'<a href="publications/{escape(paper["source_file"])}" download>LaTeX source for this edition</a>'
+    if slug == 'cynthiacetus-1-10-mount-paper-v4':
+        source_link += '<a href="cynthiacetus-body.html">Explore the V4 assembly</a>'
     return f'''<details class="paper-entry" id="paper-{slug}">
 <summary><span><span class="paper-category">{escape(paper['category'])}</span><strong>{title}</strong><span class="paper-meta">{status} · {paper['pages']} pages · {escape(paper['date'])}</span></span><span class="paper-expand" aria-hidden="true"></span></summary>
 <div class="paper-content"><p>{escape(paper['description'])}</p><div class="paper-actions"><a href="{reader}">Read full paper</a><a href="publications/{escape(paper['file'])}" download="{escape(paper['file'])}">Download PDF <small>{size}</small></a>{source_link}</div><iframe data-reader="{reader}&amp;embedded=1" title="Complete paper: {title}" loading="lazy"></iframe><p class="paper-return"><a href="#cv">Research CV</a></p></div>
