@@ -417,9 +417,16 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 <style id="cenozoic-special-style">
 #special-projects{scroll-margin-top:35px}.chronicle-project{border:1px solid #b8c7bd;border-radius:4px;overflow:hidden;background:#f3f5ef;margin:18px 0 26px}.chronicle-project .chronicle-copy{padding:25px}.chronicle-project h3{font:400 28px/1.35 Georgia,serif;margin:0 0 12px;color:#173e40}.chronicle-project .chronicle-caption{font-size:12px;color:#41645e;letter-spacing:.5px;margin-bottom:10px}.chronicle-project p{font-size:14px;line-height:1.8}.chronicle-project img{display:block;width:100%;height:auto}.chronicle-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.chronicle-links a{padding:10px 18px;border:1px solid #98b1a7;background:#e8eee4;border-radius:2px;font-size:14px;color:#214f50;text-decoration:none}.chronicle-links a:first-child{background:#214f50;color:#fff}.chronicle-language-text{display:grid;grid-template-columns:1fr 1fr;gap:24px}.chronicle-language-text p{margin:0}.chronicle-project .paper-entry{margin:0;border:0;border-top:1px solid #c8d3c4;border-radius:0}.chronicle-project .paper-content{padding:15px}.chronicle-project .paper-content iframe{width:100%;height:760px;border:1px solid #c8d3c4;border-radius:2px}.chronicle-project summary{font-size:14px}.chronicle-project .paper-meta{font-size:12px}.chronicle-tags{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 0}.chronicle-tags span{font-size:12px;padding:4px 8px;border:1px solid #c2d0c0;color:#41645e}@media(max-width:650px){.chronicle-project .chronicle-copy{padding:20px}.chronicle-language-text{grid-template-columns:1fr;gap:15px}.chronicle-project h3{font-size:25px}.chronicle-project .paper-content{padding:7px}.chronicle-project .paper-content iframe{height:680px}}
 </style><link rel="stylesheet" href="assets/cv-serif.css?v=20261125-badges"/><style>
-.exhibit-shortcuts{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+.exhibit-shortcuts{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:.55rem;max-width:80rem;margin:1rem auto;padding-inline:1rem}
 .exhibit-shortcuts a,.exhibit-entry{display:inline-flex;padding:.55rem .8rem;border-radius:.35rem;background:#354b45;color:white!important;text-decoration:none;font-weight:650}
+.exhibit-shortcuts a{display:block;max-width:100%;text-align:center;overflow-wrap:anywhere}
 .exhibit-shortcuts a:hover,.exhibit-entry:hover{background:#486557}
+.avian-project{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:1rem;margin:18px 0;padding:.8rem;border:1px solid #d9d3e7;border-radius:9px}
+.avian-project h3{margin:0 0 .35rem}
+.avian-project p{margin:.3rem 0 .65rem}
+.avian-project .avian-project-image{display:block;overflow:hidden;border-radius:6px}
+.avian-project img{display:block;width:100%;height:auto}
+@media(max-width:530px){.avian-project{grid-template-columns:minmax(0,1fr)}}
 .map-downloads{margin:.65rem 0;font-size:.9rem}.map-downloads summary{cursor:pointer;font-weight:650}.map-downloads p{margin:.45rem 0}
 </style><script defer src="https://live-orca.vercel.app/visitor-counts.js"></script><style id="cetacean-phylogeny-cv-style">#cetacean-phylogeny-project{scroll-margin-top:30px;border-left:2px solid #427784;padding:5px 0 5px 16px;margin:17px 0 24px}#cetacean-phylogeny-project p{font-size:13px;line-height:1.8}#cetacean-phylogeny-project p[lang]{font-size:12px;color:#527078}.phylogeny-cv-links{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.phylogeny-cv-links a{display:inline-block;padding:8px 11px;border:1px solid #bbced3;border-radius:4px;font-size:12px;background:#f0f5f6;color:#315e6a}#cetacean-phylogeny-project .paper-entry{margin:12px 0 0}@media print{#cetacean-phylogeny-project .paper-entry{display:none}}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://liveorca.com/#eliguli-han", "name": "Eliguli Han", "url": "https://liveorca.com/", "affiliation": {"@type": "CollegeOrUniversity", "name": "New York University"}, "sameAs": ["https://github.com/Eliguli712", "https://www.linkedin.com/in/hans-frederic-wilhelm-53046a364/", "https://www.pixiv.net/users/70818748"]}</script><link rel="stylesheet" href="./assets/cynthiacetus/ray-panel.css">
 <meta property="og:site_name" content="LiveOrca">
@@ -459,7 +466,7 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 
 <a href="https://liveorca.com/orca/gallery">Orca Gallery</a>
 <a href="https://liveorca.com/faav">FAAV Assembly Lab</a>
-<a href="https://liveorca.com/aviansimulation">Avian Simulation</a>
+<a href="https://liveorca.com/aviansimulation?lang=en&amp;mode=swim">Avian Simulation</a>
 <a href="design/megalodon/gallery.html">Megalodon Gallery · Tooth CT &amp; mechanics</a>
 <a href="cynthiacetus-body.html"><i>Cynthiacetus peruvianus</i>&nbsp; · 3D fossil whale skeleton</a>
 <a href="https://eliguli712.github.io/moling-atlas-mobile/">Open Moling Atlas</a>
@@ -606,6 +613,15 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 <li>Extracts localized visible crown, alveolar-margin and surface-depression candidates from the native scan, transfers shared evidence across display resolutions, and offers learned display stabilization with direct comparison to the original movement record.</li>
 </ul>
 <p class="subline"><a href="https://liveorca.com/orca/gallery" target="_blank" rel="noopener" class="exhibit-entry">Orca Gallery</a> · <a href="https://github.com/Eliguli712/live-orca">Viewer source code</a> · <a href="https://zenodo.org/records/13308835" target="_blank" rel="noopener">Original movement dataset</a></p>
+</article>
+
+<article class="entry avian-project" id="avian-simulation-project">
+<a class="avian-project-image" href="https://liveorca.com/aviansimulation?lang=en&amp;mode=swim"><img src="assets/avian-simulation-swim.png" alt="Open Swimming mode, previewed with the FAAV robot amid cyan flow trails" width="708" height="440" loading="lazy" decoding="async"></a>
+<div>
+<h3><a href="https://liveorca.com/aviansimulation?lang=en&amp;mode=swim">Avian Simulation</a></h3>
+<p>Explore flight, swimming and surfacing with the MIT AURA Lab and EPFL FAAV model and experimental data.</p>
+<a href="https://liveorca.com/faav#model">FAAV Assembly Lab</a>
+</div>
 </article>
 
 <article class="entry">
