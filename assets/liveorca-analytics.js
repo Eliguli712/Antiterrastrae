@@ -31,12 +31,17 @@
 
     const path = location.pathname.startsWith('/faav') ? '/faav' : '/';
     const referrer = document.referrer ? new URL(document.referrer) : null;
+    const page = {
+      page_location: location.origin + path,
+      page_referrer: referrer ? referrer.origin + referrer.pathname : '',
+    };
     gtag('config', measurementId, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      page_location: location.origin + path,
-      page_referrer: referrer ? referrer.origin + referrer.pathname : '',
+      send_page_view: false,
+      ...page,
     });
+    gtag('event', 'page_view', { send_to: measurementId, ...page });
 
     const script = document.createElement('script');
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
