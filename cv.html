@@ -127,6 +127,11 @@ body::before{content:"";position:fixed;right:-120px;top:6vh;width:min(680px,75vw
 .masthead{position:relative;isolation:isolate}
 .masthead::before{content:"";position:absolute;right:-25px;top:-30px;width:230px;height:214px;background:url("assets/portfolio/geometric-emblem.jpg") center/contain no-repeat;opacity:.055;mix-blend-mode:multiply;pointer-events:none;z-index:-1}
 .identity-row{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.kayeka-figure{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);align-items:center;gap:1rem;margin:1rem 0 0;padding:.7rem;border:1px solid #d7cde7;border-radius:10px;background:#f8f5fc}
+.kayeka-figure img{display:block;width:100%;height:auto;border-radius:6px}
+.kayeka-figure figcaption{min-width:0;font-size:.9rem;line-height:1.5}
+.kayeka-figure figcaption strong,.kayeka-figure figcaption a{display:block}
+@media(max-width:530px){.kayeka-figure{grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:.7rem}}
 .identity-mark{width:61px;height:57px;object-fit:contain;mix-blend-mode:multiply;flex:none}
 .toolbar .button{border-color:#c7bfdc}
 .download-option:hover,.download-option:focus-visible{background:#f1eef8}
@@ -483,7 +488,12 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 <li><a href="#projects">Antiterrastrae biosonar simulation</a><small>Interactive geometry, acoustic propagation and finite-element experiments.</small><span class="pub-state cv-development-badge">Prototype in development</span></li>
 <li><a href="publications/research-index.html#work-markov-symmetry">Mathematics and computational models</a><small>Probability, algebra, recurrences and geometric visualisation.</small><span class="pub-state cv-development-badge">Working manuscripts</span></li>
 <li><a href="publications/reader.html?paper=ancient-greek-semantic-dags">Ancient Greek semantic graphs</a><small>Inspectable language-analysis layers and corpus-based graph evaluation.</small><span class="pub-state cv-development-badge">Project in development</span></li>
-</ul></section>
+</ul>
+<figure class="kayeka-figure" id="kayeka-order-4">
+<a href="assets/kayeka-order-4.png"><img src="assets/kayeka-order-4.png" alt="Order-4 Kayeka graph with overlapping violet sectors" width="1280" height="1184" loading="lazy" decoding="async"></a>
+<figcaption><strong>Order-4 Kayeka graph</strong><a href="#paper-kakeya-conditional-reduction">Kakeya research note</a></figcaption>
+</figure>
+</section>
 <section aria-labelledby="education">
 <h2 id="education">Education &amp; Mathematical Training</h2>
 <div class="entry">
