@@ -19,7 +19,8 @@ const enter = dialog.querySelector('.study-entry-enter');
 const preview = dialog.querySelector('.study-entry-preview');
 const retry = dialog.querySelector('.study-entry-retry');
 const format = new Intl.NumberFormat();
-const target = '#native-study-statistics';
+const target = '#native-statistics';
+const studyAnchors = new Set([target, '#native-study-statistics']);
 let monitor;
 let pendingEntry;
 let automaticEntry = false;
@@ -204,14 +205,18 @@ window.addEventListener('native-study-unavailable', event => {
 });
 
 const { hash } = location;
-const archivedEntry = archived && (!hash || hash === '#native-statistics');
-if (hash === '#study' || hash === target || archivedEntry) {
+const archivedEntry = archived && (!hash || studyAnchors.has(hash));
+if (hash === '#study' || archivedEntry) {
   automaticEntry = true;
   openStudy();
 }
 
 // Keep the entry dialog responsive even while downloading the 3D module and its dependencies.
-import('./native-app-r15.js?v=33').catch(error => {
+import('./native-app-r15.js?v=34').then(() => {
+  if (!dialog.open && studyAnchors.has(location.hash)) {
+    document.querySelector(location.hash)?.scrollIntoView({block: 'start'});
+  }
+}).catch(error => {
   console.error('Native study viewer startup failed:', error);
   bootstrapError ||= 'The 3D viewer module could not load. Check the connection and retry.';
   checkViewer();
