@@ -1,4 +1,15 @@
 const dialog = document.querySelector('#native-study-gateway');
+if (new URLSearchParams(location.search).get('fea') === 'archived') {
+  const plate = dialog.querySelector('#study-entry-fea');
+  const image = plate.querySelector('img');
+  const reference = plate.querySelector('a');
+  image.src = 'assets/archive-von-mises-r30/front.webp';
+  image.alt = 'Native tooth with the archived Figure 1(c) von Mises field';
+  plate.querySelector('strong').textContent = 'Original fossil · 1:1';
+  plate.querySelector('figcaption span').textContent = 'Archived von Mises · 0.056766–0.326888 MPa · ';
+  reference.textContent = 'Figure 1(c)';
+  reference.href = '../../publications/megalodon-current-preprint.pdf#page=2';
+}
 const meter = dialog.querySelector('progress');
 const cacheMeter = dialog.querySelector('#study-entry-cache-progress');
 const status = dialog.querySelector('.study-entry-status');
@@ -197,7 +208,7 @@ if (!location.hash || location.hash === target || location.hash === '#study') {
 }
 
 // Keep the entry dialog responsive even while downloading the 3D module and its dependencies.
-import('./native-app-r15.js?v=31').catch(error => {
+import('./native-app-r15.js?v=32').catch(error => {
   console.error('Native study viewer startup failed:', error);
   bootstrapError ||= 'The 3D viewer module could not load. Check the connection and retry.';
   checkViewer();

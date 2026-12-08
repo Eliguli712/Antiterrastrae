@@ -1,0 +1,51 @@
+img {
+  -webkit-touch-callout: none;
+}
+
+.gallery-image-download {
+  max-width: min(26rem, calc(100vw - 2rem));
+  box-sizing: border-box;
+  padding: 1.25rem;
+  border: 1px solid #527381;
+  border-radius: .75rem;
+  background: #0f2731;
+  color: #eff9f9;
+}
+
+.gallery-image-download::backdrop {
+  background: #06111899;
+}
+
+.gallery-image-download h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.gallery-image-download p {
+  margin: .5rem 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+.gallery-image-download div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .75rem;
+}
+
+.gallery-image-download a,
+.gallery-image-download button {
+  display: inline-block;
+  padding: .5rem .7rem;
+  border: 1px solid #7ca8b2;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.gallery-image-download a[href] {
+  background: #c9f5ec;
+  color: #12303a;
+  text-decoration: none;
+}
