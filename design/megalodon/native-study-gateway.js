@@ -1,5 +1,6 @@
 const dialog = document.querySelector('#native-study-gateway');
-const archived = new URLSearchParams(location.search).get('fea') === 'archived';
+const parameters = new URLSearchParams(location.search);
+const archived = parameters.get('fea') === 'archived';
 if (archived) {
   const plate = dialog.querySelector('#study-entry-fea');
   const image = plate.querySelector('img');
@@ -205,14 +206,14 @@ window.addEventListener('native-study-unavailable', event => {
 });
 
 const { hash } = location;
-const archivedEntry = archived && (!hash || studyAnchors.has(hash));
+const archivedEntry = archived && parameters.get('mesh') !== 'preview' && (!hash || studyAnchors.has(hash));
 if (hash === '#study' || archivedEntry) {
   automaticEntry = true;
   openStudy();
 }
 
 // Keep the entry dialog responsive even while downloading the 3D module and its dependencies.
-import('./native-app-r15.js?v=34').then(() => {
+import('./native-app-r15.js?v=35').then(() => {
   if (!dialog.open && studyAnchors.has(location.hash)) {
     document.querySelector(location.hash)?.scrollIntoView({block: 'start'});
   }

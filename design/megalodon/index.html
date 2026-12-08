@@ -44,7 +44,7 @@
  </div>
  <section id="native-micro-motion" aria-label="Three native microstructure motion pictures">
  <div class="native-micro-toolbar">
-  <button type="button" id="nativeMicroMotionToggle" aria-pressed="false">Play all three</button>
+  <button type="button" id="nativeMicroMotionToggle" aria-pressed="false" aria-controls="nativeMicro1500 nativeMicro1900 nativeMicro2100">Play all three</button>
   <a href="assets/native-micro-motion/micro-sweeps-audit.json">Native planes and denoising audit</a>
  </div>
  <div class="native-micro-grid" tabindex="0" aria-label="Three aligned axial microstructure sweeps">
@@ -89,7 +89,7 @@
   </a>
   <p>The motion views filter intensity within each acquired plane and preserve the original boundary pixels. The original signed16 files supply all measurements and segmentation counts.</p>
  </details>
- <script type="module" src="native-micro-motion.js?v=1"></script>
+ <script type="module" src="native-micro-motion.js?v=2"></script>
 </section>
  <div class="ct-movie-grid ct-movie-grid-aligned" aria-label="Three aligned CT sweep videos" tabindex="0">
 <article class="ct-movie-card"><h3 data-t="broadfaceTitle">Along the natural tooth plane</h3><video controls="" id="ctBroadface" playsinline="" poster="assets/ct-r10/CT_broadface_poster.jpg" preload="none"><source src="assets/ct-r10/CT_broadface_longitudinal_3050.mp4" type="video/mp4"/><a href="assets/ct-r10/CT_broadface_longitudinal_3050.mp4">Play or download MP4</a></video><p data-t="broadfaceIntro">A longitudinal plane stays parallel to the crown–root face and moves through the tooth’s thickness. The apex points upward; both roots remain below.</p><div class="ct-downloads"><a download="" href="assets/ct-r10/CT_broadface_longitudinal_3050.mp4">MP4 · 1920 × 1080</a><a download="" href="assets/ct-r10/CT_broadface_longitudinal_3050.gif">Animated GIF</a><a data-t="framePositions" download="" href="assets/ct-r10/broadface_frame_coordinates.csv">Frame positions &amp; line data</a></div></article>
@@ -253,6 +253,6 @@
   </div>
  </div>
 </dialog>
-<script src="native-study-gateway.js?v=13" type="module"></script>
+<script src="native-study-gateway.js?v=14" type="module"></script>
 <script src="image-download.js?v=1" type="module"></script>
 <script src="plane-strain-series.js?v=2" type="module"></script></body></html>
