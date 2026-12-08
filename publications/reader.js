@@ -169,6 +169,15 @@ try {
   document.title = `${paper.title} · Eliguli Han`;
   document.getElementById('paper-title').textContent = paper.title;
   document.getElementById('return-cv').href = `../cv.html#paper-${paper.id}`;
+  if (paper.xsci_url) {
+    const preprint = document.getElementById('paper-xsci');
+    preprint.href = paper.xsci_url;
+    if (paper.xsci_doi_url) {
+      const doi = new URL(paper.xsci_doi_url).pathname.slice(1);
+      preprint.querySelector('small').textContent = `XSci · DOI ${doi}`;
+    }
+    preprint.hidden = false;
+  }
   const download = document.getElementById('paper-download');
   download.href = paper.file; download.download = paper.file; download.hidden = false;
   status.textContent = 'Loading the complete paper…';

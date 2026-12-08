@@ -10,7 +10,17 @@ function revealPaper() {
   let id;
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   const paper = document.getElementById(id);
-  if (paper?.matches('details.paper-entry')) paper.open = true;
+  let opened = false;
+  for (let item = paper; item; item = item.parentElement) {
+    if (!item.matches('details.paper-entry, details.version-timeline') || item.open) continue;
+    item.open = true;
+    opened = true;
+  }
+  if (opened) requestAnimationFrame(() => paper.scrollIntoView({ block: 'start' }));
 }
 addEventListener('hashchange', revealPaper);
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.getAttribute('href') === location.hash) revealPaper();
+});
 revealPaper();

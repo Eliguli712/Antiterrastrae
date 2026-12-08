@@ -11,6 +11,8 @@
       "pages": 12,
       "bytes": 49002384,
       "sha256": "3041eb0e1f919743f08d36d26739e8d460e6ff1536586663f1953a708bd2a6e0",
+      "xsci_url": "https://xsci.com/manuscript/76d3fbc3-ae8b-42eb-87bf-49952d972339",
+      "xsci_doi_url": "https://doi.org/10.66977/xsci.2611.004y",
       "axis_data_file": "megalodon-archive-axis-data.zip",
       "p1_p2_data_file": "megalodon-P1-P2-validation.zip",
       "interface_data_file": "megalodon-interface-validation.zip",
