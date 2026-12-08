@@ -1,5 +1,6 @@
 const dialog = document.querySelector('#native-study-gateway');
-if (new URLSearchParams(location.search).get('fea') === 'archived') {
+const archived = new URLSearchParams(location.search).get('fea') === 'archived';
+if (archived) {
   const plate = dialog.querySelector('#study-entry-fea');
   const image = plate.querySelector('img');
   const reference = plate.querySelector('a');
@@ -18,7 +19,7 @@ const enter = dialog.querySelector('.study-entry-enter');
 const preview = dialog.querySelector('.study-entry-preview');
 const retry = dialog.querySelector('.study-entry-retry');
 const format = new Intl.NumberFormat();
-const target = '#native-statistics';
+const target = '#native-study-statistics';
 let monitor;
 let pendingEntry;
 let automaticEntry = false;
@@ -202,13 +203,15 @@ window.addEventListener('native-study-unavailable', event => {
   checkViewer();
 });
 
-if (!location.hash || location.hash === target || location.hash === '#study') {
+const { hash } = location;
+const archivedEntry = archived && (!hash || hash === '#native-statistics');
+if (hash === '#study' || hash === target || archivedEntry) {
   automaticEntry = true;
   openStudy();
 }
 
 // Keep the entry dialog responsive even while downloading the 3D module and its dependencies.
-import('./native-app-r15.js?v=32').catch(error => {
+import('./native-app-r15.js?v=33').catch(error => {
   console.error('Native study viewer startup failed:', error);
   bootstrapError ||= 'The 3D viewer module could not load. Check the connection and retry.';
   checkViewer();
