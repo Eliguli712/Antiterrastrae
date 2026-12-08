@@ -10,6 +10,9 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS = ROOT / 'publications'
 DOCUMENTS = [
+    ('durf-cranio-dental-research-proposal', 'From dentition to cranial form and mechanics',
+     'Research proposal', 'Public proposal edition', '1 December 2026',
+     'Eliguli Han proposes using preserved teeth, cranial anatomy, and phylogeny to reconstruct missing skull geometry, then testing topology-optimized internal supports against held-out CT and mechanical evidence. This public edition omits one administrative milestone from the mentor-review draft.'),
     ('megalodon-current-preprint', 'Tooth-scale Stress Localisation in a µCT-derived Otodus megalodon Model',
      'Computational biomechanics', 'Work in progress', '25 November 2026',
      'Calibrated CT geometry, regional stress quantiles, and same-domain P1/P2 verification. Twelve fitted tooth–jaw finite-element cases test how attachment stiffness and loading direction redistribute principal tensile stress at the cutting margins. Includes native-surface figures, material and attachment sensitivity, and links to public geometry and numerical data.'),

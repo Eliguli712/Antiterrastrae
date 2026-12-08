@@ -5,9 +5,36 @@
   "main_manuscripts": 29,
   "pdf_entries": 223,
   "source_archives": 3,
-  "public_pdf_entries": 20,
-  "public_groups": 14,
+  "public_pdf_entries": 21,
+  "public_groups": 15,
   "groups": [
+    {
+      "id": "durf-cranio-dental-research-proposal",
+      "title": "From dentition to cranial form and mechanics",
+      "category": "Research Plans and Technical Records",
+      "hosted_document": "durf-cranio-dental-research-proposal",
+      "source": "site-publication",
+      "publication_type": "Research proposal",
+      "entries": [
+        {
+          "id": "durf-cranio-dental-research-proposal",
+          "source_filename": "durf-cranio-dental-research-proposal.pdf",
+          "primary": false,
+          "pages": 42,
+          "listed_size": "0.58 MB",
+          "saved_date": "1 December 2026",
+          "kind": "pdf",
+          "title": "From dentition to cranial form and mechanics",
+          "public_edition": {
+            "file": "durf-cranio-dental-research-proposal.pdf",
+            "pages": 42,
+            "bytes": 579361,
+            "sha256": "d51fb6905f0a33b9e8bb5fab48d261a3149ab5472bbe9f6c697d07f9aa9be220"
+          }
+        }
+      ],
+      "main_work": false
+    },
     {
       "id": "cynthiacetus-1-10-mount-paper-v4",
       "title": "Modular Vertebral Articulation and Living Postures in a 1:10 Cynthiacetus peruvianus Mount with an all-PLA snap-fit build",

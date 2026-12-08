@@ -36,6 +36,18 @@
       "sha256": "0aed72359f3728c60e9fda12b2b0a895377a2299e7adc3c3d43b395308b58498"
     },
     {
+      "id": "durf-cranio-dental-research-proposal",
+      "file": "durf-cranio-dental-research-proposal.pdf",
+      "title": "From dentition to cranial form and mechanics",
+      "category": "Research proposal",
+      "status": "Public proposal edition",
+      "date": "1 December 2026",
+      "description": "Eliguli Han proposes using preserved teeth, cranial anatomy, and phylogeny to reconstruct missing skull geometry, then testing topology-optimized internal supports against held-out CT and mechanical evidence. This public edition omits one administrative milestone from the mentor-review draft.",
+      "pages": 42,
+      "bytes": 579361,
+      "sha256": "d51fb6905f0a33b9e8bb5fab48d261a3149ab5472bbe9f6c697d07f9aa9be220"
+    },
+    {
       "id": "megalodon-2026-11-30-native-cavity-atlas",
       "file": "megalodon-2026-11-30-native-cavity-atlas.pdf",
       "title": "Tooth-scale Stress Localisation: 30 November Native Cavity Atlas Edition",

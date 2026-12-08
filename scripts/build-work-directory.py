@@ -174,16 +174,15 @@ def attach_public_editions(groups, out):
     return len(matches)
 
 
-def cynthiacetus_group(out):
-    identity = 'cynthiacetus-1-10-mount-paper-v4'
+def site_publication_group(out, identity, category, publication_type=None):
     documents = json.loads((out / 'catalog.json').read_text())['documents']
     document = next(paper for paper in documents if paper['id'] == identity)
     path = out / document['file']
     contents = path.read_bytes()
     if len(contents) != document['bytes'] or sha256(contents).hexdigest() != document['sha256']:
         raise ValueError(f'Public PDF contents differ for {path.name}')
-    return {
-        'id': identity, 'title': document['title'], 'category': 'Palaeobiology and Mechanics',
+    group = {
+        'id': identity, 'title': document['title'], 'category': category,
         'hosted_document': identity, 'source': 'site-publication',
         'entries': [{
             'id': identity, 'source_filename': path.name, 'primary': False,
@@ -193,6 +192,9 @@ def cynthiacetus_group(out):
         }],
         'main_work': False,
     }
+    if publication_type:
+        group['publication_type'] = publication_type
+    return group
 
 
 def render_group(group):
@@ -214,7 +216,7 @@ def render_group(group):
         rows.append(f'<li data-entry="{e(entry["id"])}" {attrs}><a href="{e(link)}">{e(entry["title"])}</a>{primary}{access}<small>{e(metadata)}</small></li>')
     main = 'Main manuscript' if group['main_work'] else ('Reference literature' if group['category'] == 'Reference Literature' else 'Additional material')
     if group.get('source') == 'site-publication':
-        main = 'Hosted engineering note'
+        main = e(group.get('publication_type', 'Hosted engineering note'))
     visible = 'data-has-public="true"' if public_count or hosted else 'data-has-public="false" hidden'
     numbers = f'{count} catalog {"entry" if count == 1 else "entries"}'
     availability = 'Public full text available' if public_count or hosted else 'Catalog access only'
@@ -226,8 +228,13 @@ def main():
     groups = parse_source(source.decode())
     out = ROOT / 'publications'
     public_pdf_entries = attach_public_editions(groups, out)
-    groups.insert(0, cynthiacetus_group(out))
-    public_pdf_entries += 1
+    hosted_groups = [
+        site_publication_group(out, 'durf-cranio-dental-research-proposal',
+                               'Research Plans and Technical Records', 'Research proposal'),
+        site_publication_group(out, 'cynthiacetus-1-10-mount-paper-v4', 'Palaeobiology and Mechanics'),
+    ]
+    groups[:0] = hosted_groups
+    public_pdf_entries += len(hosted_groups)
     public_groups = sum(bool(group['hosted_document']) or any('public_edition' in entry for entry in group['entries']) for group in groups)
     result = {'date': '2026-11-01', 'display_language': 'en', 'source_sha256': sha256(source).hexdigest(),
               'main_manuscripts': 29, 'pdf_entries': 223, 'source_archives': 3,
