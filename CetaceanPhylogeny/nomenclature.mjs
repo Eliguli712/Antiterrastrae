@@ -32,11 +32,12 @@ function addLink(cell,text,url){
 function renderRow(name){
  const row=element('tr');
  const label=element('td');
- if(name.supplemental)label.append(element('i',name.scientific),element('small','图谱外补充条目'));
- else addLink(label,name.scientific,'./atlas.html?'+new URLSearchParams({lang:'zh',tree:name.tree,taxon:name.scientific}));
+ if(name.tree)addLink(label,name.scientific,'./atlas.html?'+new URLSearchParams({lang:'zh',tree:name.tree,taxon:name.scientific}));
+ else label.append(element('i',name.scientific));
+ if(name.supplemental)label.append(element('small','补充分类条目'));
  const chinese=element('td',name.zh);
  if(name.genusLabel&&name.genusLabel!==name.zh)chinese.append(element('small','属名 · '+name.genusLabel));
- if(name.aliases.length)chinese.append(element('small','旧译 · '+name.aliases.slice(0,3).join('、')));
+ if(name.aliases.length)chinese.append(element('small','别名 · '+name.aliases.slice(0,3).join('、')));
  const meaning=element('td',name.note);
  meaning.append(element('small',methods[name.basis]));
  const source=element('td');

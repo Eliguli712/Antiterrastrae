@@ -199,7 +199,7 @@ const entries = new Map(Object.entries({
   "orcaella brevirostris": ["modern-author", "伊河海豚", "伊洛瓦底江豚"],
   "orcaella heinsohni": ["modern-author", "澳洲短吻海豚", "矮鳍海豚"],
   "orcinus": ["fisheries", "虎鲸属"],
-  "orcinus orca": ["modern-author", "虎鲸", "虎鲸(广义)", "逆戟鲸", "杀人鲸", "杀手鲸"],
+  "orcinus orca": ["modern-author", "虎鲸", "虎鲸(广义)", "杀人鲸", "杀手鲸"],
   "orcinus orca ater": ["modern-author", "定居型虎鲸", "居民型虎鲸"],
   "orcinus orca orca": ["smm-translation", "普通虎鲸亚种", "虎鲸指名亚种"],
   "orcinus orca rectipinnus": ["modern-author", "Bigg型虎鲸", "虎鲸 Bigg-Typ", "过客型虎鲸", "比格氏虎鲸"],

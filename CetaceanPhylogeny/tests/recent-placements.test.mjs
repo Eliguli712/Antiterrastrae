@@ -61,12 +61,21 @@ test('all atlas labels have a Chinese reading with the original scientific spell
   'Physeter antiquus':'古抹香鲸',
   'Eophyseter':'始抹香鲸',
   'Eophyseter damarcoi':'达马尔科氏始抹香鲸',
+  'Hoplocetus':'具装鲸',
+  'Hoplocetus crassidens':'厚齿具装鲸',
+  'Orcinus orca rectipinnus':'逆戟鲸',
+  'Orcinus rectipinnus':'逆戟鲸',
+  'Masracetus':'埃及鲸',
+  'Masracetus markgrafi':'马克格拉夫氏埃及鲸',
  };
  for(const [scientific,chinese] of Object.entries(preferred)){
   assert.equal(chineseTaxon(scientific).label,chinese,scientific);
  }
  assert.ok(chineseTaxon('Cynthiacetus_maxwelli').aliases.includes('麦斯韦尔辛西娅鲸'));
  assert.ok(chineseTaxon('Scaldicetus caretti').aliases.includes('贾斯迪氏斯卡尔鲸'));
+ assert.ok(chineseTaxon('Hoplocetus').aliases.includes('武装鲸'));
+ assert.ok(!chineseTaxon('Orcinus orca').aliases.includes('逆戟鲸'));
+ assert.ok(chineseTaxon('Masracetus markgrafi').aliases.includes('马克格拉夫氏米斯尔鲸'));
 });
 
 test('indeterminate source labels put the identified taxon before the museum accession',()=>{
