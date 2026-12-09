@@ -8,14 +8,16 @@ const text=(english,chinese)=>lang==='zh'?chinese:english;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const focals=new Set(['Tohoraonepu nihokaiwaiu','Kekenodon onamata','OU 22023','OU 22294']);
 const publishedSites={
- 'OU 22100':['Oceania · New Zealand · unnamed basilosaurid assigned to Zygorhiza sp. in the 2022 analysis.',
-  '大洋洲 · 新西兰 · 2022 年分析暂列为 Zygorhiza sp. 的未命名龙王鲸类。','https://zenodo.org/records/7381136'],
+ 'OU 22100':['Oceania · New Zealand · Bortonian–Kaiatan · listed as Zygorhiza sp. in the 2023 fossil checklist.',
+  '大洋洲 · 新西兰 · Bortonian–Kaiatan 地方阶 · 2023 年化石名录列为 Zygorhiza sp.。','https://www.researchgate.net/publication/376602155_Kingdom_Animalia_phylum_Chordata_class_Mammalia_marine_mammals'],
  'OU 22294':['Oceania · New Zealand · Awamoko Valley, Waitaki · Kokoamu Greensand · late Oligocene.',
   '大洋洲 · 新西兰 · 怀塔基地区 Awamoko 谷 · Kokoamu 绿砂岩 · 晚渐新世。','https://gsnz.org.nz/assets/Uploads/Shop/Products/GSNZ_annual_conference/MP139_2014_New_Plymouth/MP139A_2014_GSNZ_conference_New_Plymouth_abstract_volume.pdf#page=30'],
  'OU 22023':['Oceania · New Zealand · Waihao · Kokoamu Greensand · late Oligocene.',
   '大洋洲 · 新西兰 · Waihao · Kokoamu 绿砂岩 · 晚渐新世。','https://doi.org/10.1371/journal.pone.0116557.t001'],
  'ChM PV 5720':['North America · United States · South Carolina · Oligocene.',
   '北美洲 · 美国 · 南卡罗来纳州 · 渐新世。','https://doi.org/10.5252/geodiversitas2019v41a11'],
+ 'Tohoraonepu nihokaiwaiu':['Oceania · New Zealand · Awamoko Valley, North Otago · Kokoamu Greensand · 27.3–25.2 Ma.',
+  '大洋洲 · 新西兰 · 北奥塔哥 Awamoko 谷 · Kokoamu 绿砂岩 · 27.3–25.2 Ma。','https://doi.org/10.1080/03036758.2024.2363436'],
  'Mystacodon selenensis':['South America · Peru · Playa Media Luna, Pisco Basin · Yumaque Member · late Eocene.',
   '南美洲 · 秘鲁 · 皮斯科盆地 Playa Media Luna · Yumaque 段 · 晚始新世。','https://zenodo.org/records/3704892'],
 };

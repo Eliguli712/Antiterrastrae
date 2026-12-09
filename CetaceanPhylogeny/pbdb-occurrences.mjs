@@ -37,7 +37,7 @@ export function occurrenceQuery(name) {
   if (!/^[\p{L}][\p{L}-]+(?: [\p{L}][\p{L}-]+){0,2}$/u.test(taxon) ||
       /(?:^| )(?:sp|spp|aff|cf|indet|unidentified)(?: |$)/i.test(taxon)) return null;
   const url = new URL('list.json',api);
-  url.search = new URLSearchParams({taxon_name:taxon,show:'coords,loc,paleoloc,strat,env',
+  url.search = new URLSearchParams({base_name:taxon,show:'coords,loc,paleoloc,strat,env',
     vocab:'pbdb',rowcount:'',limit:String(limit)}).toString();
   return url;
 }
@@ -108,13 +108,14 @@ export function createOccurrencePanel() {
     host.innerHTML=`<summary>${escape(t('heading'))}</summary><div class="pbdb-body">
       <p><button type="button" class="focus-button" data-pbdb-load>${escape(t('lookup'))}</button>
       <a href="${navigatorURL}" target="_blank" rel="noopener">${escape(t('source'))}</a> ·
-      <a href="${escape(url.href)}" target="_blank" rel="noopener">${escape(t('query'))}</a></p>
+      <a href="${escape(url.href)}" data-pbdb-query target="_blank" rel="noopener">${escape(t('query'))}</a></p>
       <div data-pbdb-results></div></div>`;
     container.append(host);
     const result=host.querySelector('[data-pbdb-results]');
     const button=host.querySelector('[data-pbdb-load]');
     function display(data) {
       button.hidden=true;
+      current.querySelector('[data-pbdb-query]').href=data.url;
       if (!data.rows.length) {
         result.textContent=t('empty');
         mountHabitatGlobe(result,{lang,name});
@@ -172,10 +173,21 @@ export function createOccurrencePanel() {
       try {
         const response=await fetch(url,{signal:request.signal});
         if (!response.ok) throw new Error(String(response.status));
-        const json=await response.json();
+        let json=await response.json();
         if ((!Array.isArray(json.records) && json.records_found!==0) || json.errors?.length) throw new Error('PBDB');
+        let resultURL=url.href;
+        // PBDB sometimes returns a named species only through its direct taxon filter.
+        if (!json.records?.length) {
+          const direct=new URL(url);
+          direct.searchParams.set('taxon_name',direct.searchParams.get('base_name'));
+          direct.searchParams.delete('base_name');
+          const alternate=await fetch(direct,{signal:request.signal}).catch(()=>null);
+          if (request.signal.aborted) return;
+          const exact=alternate?.ok?await alternate.json().catch(()=>null):null;
+          if (Array.isArray(exact?.records)&&exact.records.length) {json=exact;resultURL=direct.href;}
+        }
         const rows=occurrenceRows(json);
-        const data={rows,total:numeric(json.records_found)??rows.length};
+        const data={rows,total:numeric(json.records_found)??rows.length,url:resultURL};
         if (cache.size>=24) cache.delete(cache.keys().next().value);
         cache.set(key,data);
         if (host===current) display(data);

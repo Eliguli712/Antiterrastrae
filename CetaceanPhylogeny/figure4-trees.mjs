@@ -20,11 +20,11 @@ const pelocetus=iw=>P('Diorocetus hiatus',P('Pelocetus calvertensis',livingMysti
 const groupKekenodon=iw=>P(iw?'OU 22294':'Kekenodon onamata',
  P(iw?'Kekenodon onamata':'OU 22294',P('OU 22023',tohora)));
 const crownEW=P(odontocetes(false),C([P(fucaia,chone),P(co,P(we,po,54),51),P(eomysticetes,pelocetus(false),56)]));
-const moreDerivedEW=P('Llanocetus denticrenatus',P('Mystacodon selenesis',
+const moreDerivedEW=P('Llanocetus denticrenatus',P('Mystacodon selenensis',
  P(P('ChM PV 5720',C(coronodon.children,87),53),P(mammalodontids(false),crownEW))));
 const crownIW=P(odontocetes(true),P(P(P(fucaia,chone,70),P(co,P(we,po,64))),
  P(eomysticetes,pelocetus(true)),57));
-const moreDerivedIW=C(['Llanocetus denticrenatus','Mystacodon selenesis',
+const moreDerivedIW=C(['Llanocetus denticrenatus','Mystacodon selenensis',
  P('ChM PV 5720',C(coronodon.children,86),80),P(mammalodontids(true),crownIW)]);
 const root=(derived)=>P('Artiocetus clavis',P('Georgiacetus vogtlensis',derived,99),100);
 export const figureTrees={
