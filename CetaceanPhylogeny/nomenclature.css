@@ -1,0 +1,20 @@
+.nomenclature { width:min(100% - 2rem, 104rem); margin:1.5rem auto 4rem; }
+.nomenclature h1 { margin:.2rem 0 .7rem; font:600 clamp(1.85rem,4vw,3.25rem)/1.12 var(--serif,Georgia); }
+.nomenclature h2 { margin-top:2rem; font-size:1.35rem; }
+.nomenclature-intro p { max-width:54rem; line-height:1.68; color:#b8d1d7; }
+.nomenclature a { color:#abe9db; text-underline-offset:.19em; text-decoration:underline; }
+.nomenclature-links, .nomenclature-controls { display:flex; flex-wrap:wrap; gap:.55rem 1rem; align-items:center; }
+.nomenclature-links { margin-top:1rem; }
+.nomenclature-controls :is(input, select) { padding:.55rem .65rem; max-width:100%; color:inherit; background:#102c39; border:1px solid #46707d; border-radius:.35rem; }
+#name-query { width:min(26rem,100%); }
+#name-status { color:#b8d1d7; }
+.nomenclature-table { overflow:auto; max-height:72vh; border:1px solid #375762; border-radius:.45rem; }
+.nomenclature table { border-collapse:separate; border-spacing:0; width:100%; min-width:44rem; background:#0b2431; }
+.nomenclature :is(th,td) { padding:.7rem .8rem; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+.nomenclature td { border-bottom:1px solid #294954; }
+.nomenclature th { position:sticky; top:0; background:#173744; }
+.nomenclature td:nth-child(1),.nomenclature td:nth-child(2) { min-width:12rem; }
+.nomenclature td small { display:block; color:#aac4ce; line-height:1.5; margin-top:.22rem; }
+.nomenclature .name-source { display:block; margin-bottom:.28rem; }
+.nomenclature tr:nth-child(even) { background:#0e2a38; }
+.nomenclature :focus-visible { outline:2px solid #ffda9a; outline-offset:2px; }

@@ -7,3 +7,11 @@
 .fossil-illustrations figcaption h3 { margin:0; font-size:1rem }
 .fossil-illustrations h3 i,.fossil-illustrations small { display:block; margin:.25em 0; font-size:.82em; opacity:.85 }
 .fossil-illustrations p { margin:.55em 0; line-height:1.5 }
+.fossil-feeding-comparison { margin:0 0 1.15rem; padding:.85rem 0 1.15rem; border-block:1px solid var(--line,#496472) }
+.fossil-feeding-comparison > h3 { margin:0; font:600 clamp(1.15rem,2.5vw,1.5rem) Georgia,serif }
+.fossil-feeding-comparison > p { max-width:78ch; margin:.5rem 0 1rem }
+.fossil-feeding-comparison .fossil-illustrations-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.fossil-illustrations figcaption a { text-underline-offset:.14em }
+@media(max-width:640px){
+ .fossil-feeding-comparison .fossil-illustrations-grid { grid-template-columns:1fr }
+}

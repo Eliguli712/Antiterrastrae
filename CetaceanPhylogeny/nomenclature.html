@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091e2b">
+<title>鲸类中文译名与词源 · CetaceanPhylogeny</title>
+<meta name="description" content="查阅鲸类演化图谱的 826 个分类标签、中文译名、拉丁文与希腊文词义、原始命名出处和馆藏编号。">
+<link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/nomenclature">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./nomenclature.css">
+<script type="module" src="./nomenclature.mjs"></script>
+</head>
+<body>
+<header class="masthead">
+ <a class="brand" href="./atlas.html?lang=zh"><span>Cetacean<span class="brand-light">Phylogeny</span></span></a>
+ <nav class="top-nav" aria-label="鲸类图谱导航"><a href="./atlas.html?lang=zh">演化图谱</a><a href="./sonification.html?lang=zh">演化声谱</a><a href="./research-sources.html?lang=zh">论文资料</a></nav>
+</header>
+<main class="nomenclature">
+ <header class="nomenclature-intro">
+  <h1>鲸类中文译名与词源</h1>
+  <p>查阅图谱中的 826 个分类标签，包括已命名物种、未定标本和属科标签。能辨认的拉丁语、古希腊语和地名按原义翻译，纪念人名一般用「氏」，已有通行名与指定译名一并收录。</p>
+  <p>「词义拟译」来自可以辨认的词形。「音译暂名」表示原始词源还未核实。命名文献索引供查阅原始发表资料，其中有些文献未说明词源。</p>
+  <div class="nomenclature-links"><a class="text-button" href="./downloads/cetacean-nomenclature-zh.csv" download>下载完整 CSV</a><a href="https://paleobiodb.org/">Paleobiology Database</a><a href="https://logeion.uchicago.edu/">古典语言词典</a></div>
+ </header>
+ <section aria-labelledby="names-heading">
+  <h2 id="names-heading">分类名称</h2>
+  <div class="nomenclature-controls">
+   <label for="name-query">搜索学名、中文名或编号</label>
+   <input id="name-query" type="search" autocomplete="off" placeholder="例如 锐鼻白诡鲸 或 Albicetus">
+   <label for="name-basis">译名依据</label>
+   <select id="name-basis"><option value="">全部</option></select>
+  </div>
+  <p id="name-status" role="status">正在读取译名…</p>
+  <div class="nomenclature-table" tabindex="0" role="region" aria-label="分类名称表">
+   <table>
+    <thead><tr><th scope="col">来源标签</th><th scope="col">中文译名</th><th scope="col">词义与依据</th><th scope="col">参考资料</th></tr></thead>
+    <tbody id="name-rows"></tbody>
+   </table>
+  </div>
+ </section>
+ <noscript><p>筛选需要 JavaScript。完整表格可在上方下载。</p></noscript>
+</main>
+</body>
+</html>

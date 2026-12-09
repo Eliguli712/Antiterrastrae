@@ -33,33 +33,40 @@ test('each of the 28 additions has a real source-tree reference in all six total
  assert.equal(physeters.find(row=>row.record.latinName==='Cochimicetus convexus').status,'outside');
 });
 
-test('Chinese names transliterate -cetus genera and place the epithet first in all source views',()=>{
- const terms=[...sourceViews.flatMap(tree=>tree.leaves.map(tip=>tip.name)),...recent.taxa.map(species=>species.latinName),
-  ...read('catalogue.json').taxa.map(species=>species.latinName),...Object.values(read('taxon-profiles.json').profiles).map(profile=>profile.name)];
- for(const term of terms){
-  const genus=normalise(term).match(/^(?:(?:cf\.?|aff\.?|\?) )?([a-z]+cetus)\b/u)?.[1];
-  if(!genus)continue;
-  const genusLabel=chineseTaxon(genus).label;
-  const speciesLabel=chineseTaxon(term).label;
-  assert.match(genusLabel,/^\p{Script=Han}+鲸$/u,genus);
-  assert.ok(speciesLabel.includes(genusLabel),term);
-  if(new RegExp('^'+genus+' [a-z]+$','u').test(normalise(term))&&!/(?:_| )sp$/iu.test(term)){
-   assert.match(speciesLabel,/^\p{Script=Han}+鲸$/u,term);
-   assert.ok(speciesLabel.endsWith(genusLabel)&&speciesLabel.length>genusLabel.length,term);
-  }
+test('all atlas labels have a Chinese reading with the original scientific spelling and evidence grade',()=>{
+ const {rows,supplemental}=read('nomenclature-zh.json');
+ const expected=new Set([...sourceViews.flatMap(tree=>tree.leaves.map(tip=>normalise(tip.name))),
+  ...recent.taxa.map(record=>normalise(record.latinName))]);
+ assert.equal(rows.length,manifest.uniqueDisplayedLabels);
+ assert.deepEqual(new Set(rows.map(row=>normalise(row.scientific))),expected);
+ for(const row of [...rows,...supplemental]){
+  assert.match(row.zh,/\p{Script=Han}/u,row.scientific);
+  assert.equal(chineseTaxon(row.scientific).label,row.zh,row.scientific);
+  assert.equal(chineseTaxon(row.scientific).scientific,row.scientific);
+  if(row.basis==='primary')assert.match(row.etymologySource,/^https:\/\//u,row.scientific);
+  if(row.referenceScope==='该标签的命名文献索引')assert.ok(row.authority||row.reference,row.scientific);
  }
- assert.equal(chineseTaxon('Cynthiacetus_maxwelli').label,'麦斯韦尔氏辛西娅鲸');
+ const preferred={
+  'Aulophyseter mediatlanticus':'中大西洋箫抹香鲸',
+  'Cynthiacetus_maxwelli':'麦斯威尔辛西娅鲸',
+  'Scaldicetus caretti':'加斯蒂斯卡尔鲸',
+  'Coronodon havensteini':'哈维氏冠齿鲸',
+  'Cynthiacetus peruvianus':'秘鲁辛西娅鲸',
+  'Albertocetus meffordorum':'梅福德氏艾伯塔鲸',
+  'Phiomicetus anubis':'法尤姆死神鲸',
+  'Ankylorhiza tiedemani':'梯德曼轭根鲸',
+  'Albicetus oxymycterus':'锐鼻白诡鲸',
+  'Livyatan melvillei':'梅尔维尔鲸',
+  'Llanocetus denticrenatus':'锐齿阔野鲸',
+  'Physeter antiquus':'古抹香鲸',
+  'Eophyseter':'始抹香鲸',
+  'Eophyseter damarcoi':'达马尔科氏始抹香鲸',
+ };
+ for(const [scientific,chinese] of Object.entries(preferred)){
+  assert.equal(chineseTaxon(scientific).label,chinese,scientific);
+ }
  assert.ok(chineseTaxon('Cynthiacetus_maxwelli').aliases.includes('麦斯韦尔辛西娅鲸'));
- assert.equal(chineseTaxon('Cynthiacetus peruvianus').label,'佩鲁维亚努斯辛西娅鲸');
- assert.equal(chineseTaxon('Scaldicetus').label,'斯卡尔鲸');
- assert.ok(chineseTaxon('Scaldicetus').aliases.includes('斯卡尔迪鲸'));
- assert.equal(chineseTaxon('Scaldicetus caretti').label,'贾斯迪氏斯卡尔鲸');
- assert.ok(chineseTaxon('Scaldicetus caretti').aliases.includes('贾斯迪斯卡尔鲸'));
- assert.equal(chineseTaxon('Scaldicetus antwerpiensis').label,'安特卫普恩西斯斯卡尔鲸');
- assert.equal(chineseTaxon('Miminiacetus barrancai').label,'巴兰卡氏米米尼亚鲸');
- assert.equal(chineseTaxon('Rhaphicetus valenciae').label,'瓦伦西亚氏拉菲鲸');
- assert.equal(chineseTaxon('Tiucetus rosae').label,'罗萨蒂乌鲸');
- assert.ok(chineseTaxon('Ambulocetus').aliases.includes('游走鲸属'));
+ assert.ok(chineseTaxon('Scaldicetus caretti').aliases.includes('贾斯迪氏斯卡尔鲸'));
 });
 
 test('indeterminate source labels put the identified taxon before the museum accession',()=>{
@@ -75,9 +82,9 @@ test('indeterminate source labels put the identified taxon before the museum acc
    assert.deepEqual(accession.match(/\d+/gu),term.match(/\d+/gu),term);
   }else assert.match(translated.label,/未定/u,term);
  }
- assert.equal(chineseTaxon('Acrophyseter sp MUSM 2182').label,'尖㐱鲸属 · MUSM 2182');
+ assert.match(chineseTaxon('Acrophyseter sp MUSM 2182').label,/ · MUSM 2182$/u);
  assert.equal(chineseTaxon('cf Cynthiacetus sp CCNHM 167').label,'近似辛西娅鲸 · CCNHM 167');
- assert.equal(chineseTaxon('Orycterocetus sp MAUL 29 slash 1').label,'奥里克特罗鲸 · MAUL 29/1');
+ assert.match(chineseTaxon('Orycterocetus sp MAUL 29 slash 1').label,/ · MAUL 29\/1$/u);
  assert.equal(chineseTaxon('MUSM 1917').label,'塞莱内须牙鲸 · MUSM 1917');
  assert.equal(chineseTaxon('OU_22023').label,'凯克诺齿鲸科 · OU 22023');
 });

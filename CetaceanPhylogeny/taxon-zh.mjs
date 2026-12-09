@@ -1,8 +1,11 @@
 import {cetusPrefixes} from './cetus-prefix-zh.mjs';
 import {cetusEpithets} from './cetus-epithet-zh.mjs';
+import {nomenclatureLabels} from './nomenclature-display-zh.mjs';
 
 // Chinese display names and search aliases. Scientific tree identities stay intact.
-export const chineseTaxonSources = Object.freeze({"phonetic-genus":{"label":"按学名音译的图谱中文名"},"atlas-translation":{"label":"古鲸拟译名 · 依据学名及原始描述"},"modern-author": {"label": "作者用名《非滤食性海洋捕食者》第6版（2026-09-18）"}, "author": {"label": "《论利维坦鲸的本性》及修订版 De natura Livyatanis"}, "fisheries": {"label": "中国水产科学研究院黄海水产研究所鲸类识别与检索系统", "url": "https://www.ysfri.ac.cn/info/1108/60898.htm"}, "gazette": {"label": "《海洋保育类野生动物名录》", "url": "https://www.oca.gov.tw/ch/home.jsp?id=455&parentpath=0%2C296%2C354"}, "cites": {"label": "《濒危野生动植物种国际贸易公约》中文附录", "url": "https://www.forestry.gov.cn/u/cms/www/202603/07094239sawe.pdf"}, "smm-translation": {"label": "海洋哺乳动物学会英文俗名的中文译称", "url": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"}, "edna": {"label": "《利用环境DNA揭示南海鲸类与鱼类资源的关系》", "url": "https://doi.org/10.15886/j.cnki.hdxbzkb.2024041601"}, "ivpp": {"label": "《基干鲸类的多样性及其与中兽和偶蹄类的系统关系》", "url": "https://www.vertpala.ac.cn/EN/Y2015/V53/I2/153"}, "synonym": {"label": "图谱资料中的历史异名或其他属组合"}, "atlas": {"label": "图谱既有中文名称"}, "scientific": {"label": "数据源学名", "url": "https://www.iczn.org/outreach/faqs/"}});
+export const chineseTaxonSources = Object.freeze({
+  preferred:{label:"指定译名"},primary:{label:"原始文献"},lexical:{label:"词义拟译"},conventional:{label:"中文通行名"},phonetic:{label:"音译暂名"},uncertain:{label:"旧译待考"},specimen:{label:"馆藏或未定标签"},
+  "phonetic-genus":{"label":"按学名音译的图谱中文名"},"atlas-translation":{"label":"古鲸拟译名 · 依据学名及原始描述"},"modern-author": {"label": "作者用名《非滤食性海洋捕食者》第6版（2026-09-18）"}, "author": {"label": "《论利维坦鲸的本性》及修订版 De natura Livyatanis"}, "fisheries": {"label": "中国水产科学研究院黄海水产研究所鲸类识别与检索系统", "url": "https://www.ysfri.ac.cn/info/1108/60898.htm"}, "gazette": {"label": "《海洋保育类野生动物名录》", "url": "https://www.oca.gov.tw/ch/home.jsp?id=455&parentpath=0%2C296%2C354"}, "cites": {"label": "《濒危野生动植物种国际贸易公约》中文附录", "url": "https://www.forestry.gov.cn/u/cms/www/202603/07094239sawe.pdf"}, "smm-translation": {"label": "海洋哺乳动物学会英文俗名的中文译称", "url": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"}, "edna": {"label": "《利用环境DNA揭示南海鲸类与鱼类资源的关系》", "url": "https://doi.org/10.15886/j.cnki.hdxbzkb.2024041601"}, "ivpp": {"label": "《基干鲸类的多样性及其与中兽和偶蹄类的系统关系》", "url": "https://www.vertpala.ac.cn/EN/Y2015/V53/I2/153"}, "synonym": {"label": "图谱资料中的历史异名或其他属组合"}, "atlas": {"label": "图谱既有中文名称"}, "scientific": {"label": "数据源学名", "url": "https://www.iczn.org/outreach/faqs/"}});
 
 const entries = new Map(Object.entries({
   "aegyptocetus tarfa": ["atlas-translation", "塔尔法埃及鲸"],
@@ -351,10 +354,7 @@ function indeterminateLabel(clean, key) {
   return null;
 }
 
-export function chineseTaxon(scientificName) {
-  const scientific = String(scientificName ?? '').trim();
-  const clean = scientific.normalize('NFKC').replace(/[_\s]+/gu,' ');
-  const key = clean.toLowerCase();
+function legacyTaxon(scientific,clean,key) {
   const entry = entries.get(key);
   const specimen = indeterminateLabel(clean,key);
   if (specimen) return {label:specimen,scientific,source:'phonetic-genus',aliases:[scientific]};
@@ -373,6 +373,18 @@ export function chineseTaxon(scientificName) {
   if (!entry) return {label:scientific,scientific,source:'scientific',aliases:[]};
   const [source,label,...aliases] = entry;
   return {label,scientific,source,aliases};
+}
+
+export function chineseTaxon(scientificName) {
+  const scientific=String(scientificName??'').trim();
+  const clean=scientific.normalize('NFKC').replace(/[_\s]+/gu,' ');
+  const key=clean.toLowerCase();
+  const old=legacyTaxon(scientific,clean,key);
+  if(!Object.hasOwn(nomenclatureLabels,key))return old;
+  const [label,source,...curatedAliases]=nomenclatureLabels[key];
+  const aliases=[...new Set([...curatedAliases,old.label,...old.aliases])]
+    .filter(alias=>alias!==label&&(source==='specimen'||alias!==scientific));
+  return {label,scientific,source,aliases,nomenclature:true};
 }
 
 export function localTaxonName(name, lang) {
