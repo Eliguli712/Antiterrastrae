@@ -83,6 +83,7 @@ input { accent-color:var(--mint) }
 .time-context { padding:.25rem clamp(.9rem,2vw,1.9rem) .75rem }
 .score-strata-row { gap:.28rem; margin-top:.33rem }
 .score-strata-row button { padding:.32rem .5rem; font-size:.78rem }
+#score-climate-label { padding-right:.24rem; color:var(--quiet); font-size:.78rem; font-weight:650 }
 .chart-scroll { max-height:73vh; overscroll-behavior:contain }
 #chart .epochs g:hover rect,#chart .epochs g:focus-visible rect { fill-opacity:.65 }
 #chart .time-label[role=button]:hover,#chart .time-label[role=button]:focus-visible { fill:#ffe0a1 }

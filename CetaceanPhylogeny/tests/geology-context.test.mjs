@@ -16,6 +16,12 @@ test('every atlas interval has source-linked whale context and a keyboard-native
  }
  const buttons=geologyBrowseHTML(units,'zh').match(/<button /g);
  assert.equal(buttons.length,units.length);
+ for(const event of events){
+  assert.match(event.name.zh,/\p{Script=Han}/u,event.name.en);
+  assert.match(event.note.zh,/\p{Script=Han}/u,event.name.en);
+  assert.equal(geologicalName(event,'zh'),event.name.zh);
+ }
+ assert.equal(events.find(event=>event.name.en==='Quaternary').note.zh,'冰期—间冰期旋回');
 });
 
 test('geological ages use a single interval at shared boundaries and express Holocene ages in ka',()=>{

@@ -16,6 +16,7 @@ const refs = {
   pisco: ['Bosio et al. (2021)', 'https://doi.org/10.1371/journal.pone.0254395'],
   gigantism: ['Slater et al. (2017)', 'https://doi.org/10.1098/rspb.2017.0546'],
   holocene: ['Alter et al. (2015)', 'https://doi.org/10.1111/mec.13121'],
+  glacialCycles: ['IPCC 第六次评估报告术语表', 'https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Glossary_Chinese.pdf#page=17'],
   mediterranean: ['Hsu et al. (1973)', 'https://doi.org/10.1038/242240a0'],
   otuma: ['Martínez-Cáceres & de Muizon (2011)', 'https://doi.org/10.1016/j.crpv.2011.03.006'],
   ics: ['International Commission on Stratigraphy', 'https://stratigraphy.org/chart/'],
@@ -65,6 +66,7 @@ const events = {
   'Miocene climatic optimum': ['A broad warm interval spanning parts of the early and middle Miocene.', 'It is a time reference for contrasting the composition of fossil whale assemblages before and after the mid-Miocene cooling.', '这一温暖时期横跨早中新世和中中新世的部分阶段。', '可用于对照中中新世降温前后各地鲸类化石群的组成。', ['climate','diversity']],
   'Middle Miocene climate transition': ['This interval records cooling and growth of land ice following Miocene warmth.', 'Whale fossil change around the interval can be evaluated against oceanography and differences in preservation and sampling.', '这一时期记录了中新世暖期之后的降温和陆地冰盖扩张。', '可结合海洋环境变化与保存、采样差异，评估这一时期前后的鲸类化石变化。', ['climate','diversity']],
   'Messinian basin isolation phase': ['Restricted exchanges between the Mediterranean and adjacent ocean basins caused intense regional salinity changes.', 'It is relevant to the Mediterranean fossil record. Whale occurrence changes elsewhere require separate evidence.', '地中海与邻近海盆之间的水体交换受限，导致该区域盐度剧烈变化。', '该事件可用于解读地中海化石记录，其他海盆的鲸类记录变化需要结合当地证据。', ['mediterranean','diversity']],
+  Quaternary: ['During the Quaternary, colder glacial intervals alternated with warmer interglacials. Ice-sheet growth and retreat drove large changes in global sea level.', 'Comparing dated fossils and ancient DNA across these cycles can help reconstruct changes in whale ranges and populations.', '第四纪的寒冷冰期和温暖间冰期反复交替。冰盖随之扩张或消退，全球海平面大幅升降。', '比较不同时段的化石年代和古 DNA，可帮助重建鲸类分布与种群的变化。', ['glacialCycles','holocene']],
 };
 
 const formations = {

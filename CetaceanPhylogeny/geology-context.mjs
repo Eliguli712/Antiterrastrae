@@ -55,9 +55,6 @@ const chineseNames = {
   Messinian:'墨西拿期', Zanclean:'赞克尔期', Piacenzian:'皮亚琴察期', Gelasian:'格拉斯期',
   Calabrian:'卡拉布里亚期', Chibanian:'千叶期', UpperPleistocene:'晚更新世', Greenlandian:'格陵兰期',
   Northgrippian:'诺斯格里皮安期', Meghalayan:'梅加拉亚期',
-  'Early Eocene climatic optimum':'始新世早期气候最适期', 'Eocene–Oligocene transition':'始新世—渐新世过渡',
-  'Miocene climatic optimum':'中新世气候最适期', 'Middle Miocene climate transition':'中中新世气候过渡',
-  'Messinian basin isolation phase':'墨西拿期盆地隔离阶段',
 };
 
 const localeCopy = lang => copy[lang] ?? copy.en;

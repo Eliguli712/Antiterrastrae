@@ -46,22 +46,22 @@ const COPY = {
  zh:{skip:'跳到演化声谱',kicker:'CetaceanPhylogeny · 数据声化',title:'聆听鲸类演化',intro:'从始新世到今天，探索代表性鲸类谱系。播放时间轴，或轻触分支、化石年代界限或物种名称，聆听对应提示音。',atlas:'返回系统发育树',cv:'研究简历',sourceTree:'已发表的演化树',tips:'个末端分类单元',scoreTime:'地质时间',score:'种系发生声谱',instructions:'分支、化石年代范围与音乐节拍共用一条时间轴。',play:'播放声谱',pause:'暂停',reset:'从头开始',sound:'声音',scale:'每个四分音符对应的地质时长',division:'音乐分度',quarter:'四分音符',eighth:'八分音符',sixteenth:'十六分音符',timePosition:'时间位置',loading:'正在加载具年代标定的演化树…',failure:'演化树加载失败，请刷新页面。',chartTitle:'鲸类演化分支与化石年代范围',chartDescription:'左侧为较早年代。树枝表示模型节点年龄，淡色线段表示化石年龄范围，现代端点以圆点标出。',branchKey:'模型分支',earlyKey:'化石记录较早界限',lateKey:'化石记录较晚界限',livingKey:'现生端点',selection:'所选提示音',selectHint:'轻触一条分支或一个化石标记，查看年代并播放声音。',method:'地质年代如何映射为音乐',how:'演奏速度为 90 BPM。所选的百万年数对应一个四分音符。提示音的起始位置吸附到最近的音乐分度，树枝长度与化石范围保持原始年代。',limits:'音高用于标识图中展示的谱系。升音与降音分别表示化石记录的较早与较晚界限。物种实际首次出现和灭绝的年代可能超出已发表记录的范围。',recordings:'所有提示音均为合成音。完整演化树与证据见图谱。',dataset:'演化树源数据',strata:'国际地层委员会时间表',atAge:'这个年代有记录的代表物种',noActive:'所选代表物种在这个位置没有对应的化石年代范围。',age:'年龄',duration:'图示时长',pitch:'音高',bar:'小节',beat:'拍',unknown:'现生端点位于现在，该记录没有提供物种首现时间。',selectedTree:'所展示节点之间的演化路径',fossil:'化石年代范围',openTaxon:'在完整演化树中查看物种',audioError:'当前浏览器无法播放声音，仍可查看时间轴动画。',present:'现在'},
 };
 const DETAILS = {
- en:{waveform:'Waveform', spectrum:'Frequency spectrum · 0–2 kHz', library:'Research library', splitKey:'Modeled split', near:'Nearest documented representatives', noActive:'No selected fossil range includes this age.',
+ en:{waveform:'Waveform', spectrum:'Frequency spectrum · 0–2 kHz', library:'Research library', splitKey:'Modeled split', near:'Nearest documented representatives', noActive:'No selected fossil range includes this age.', climateEvents:'Climate events',
  atAge:'Representatives recorded at this age', toneLibrary:'Lineage tones', toneLibraryIntro:'Tap a lineage to hear the pitch used in the score.',
  grid:'Each grid division', elapsed:'Playback duration', branchNote:'Branch lengths represent model time. Audible branch cue lengths are compressed.',
  soundtrackNote:'An instrumental score plays across the timeline. Lineage, depth and branch order shape the pitches. Branch splits and fossil bounds have distinct note patterns.',
  gradientKey:'Branch gradients encode distance from the root, the share of displayed descendant tips and distance to the youngest displayed descendant.'},
- de:{waveform:'Wellenform', spectrum:'Frequenzspektrum · 0–2 kHz', library:'Forschungsbibliothek', splitKey:'Modellierte Aufspaltung', near:'Zeitlich nächste belegte Vertreter', noActive:'Kein ausgewähltes Fossilintervall umfasst diesen Zeitpunkt.',
+ de:{waveform:'Wellenform', spectrum:'Frequenzspektrum · 0–2 kHz', library:'Forschungsbibliothek', splitKey:'Modellierte Aufspaltung', near:'Zeitlich nächste belegte Vertreter', noActive:'Kein ausgewähltes Fossilintervall umfasst diesen Zeitpunkt.', climateEvents:'Klimaereignisse',
  atAge:'Für dieses Alter belegte Vertreter', toneLibrary:'Klangbibliothek', toneLibraryIntro:'Tippen Sie auf eine Linie, um ihren Ton in der Partitur zu hören.',
  grid:'Pro Rasterteilung', elapsed:'Spieldauer', branchNote:'Die Astlängen zeigen die Modellzeit. Die Astsignale werden hörbar verkürzt.',
  soundtrackNote:'Instrumentalmusik begleitet die Zeitleiste. Abstammungsgruppe, Tiefe und Astfolge prägen die Tonhöhen. Verzweigungen und Altersgrenzen von Fossilien haben eigene Tonfolgen.',
  gradientKey:'Astfarbverläufe zeigen Abstand zur Wurzel, den Anteil dargestellter Nachfahren und Abstand zum jüngsten dargestellten Endtaxon.'},
- el:{waveform:'Κυματομορφή', spectrum:'Φάσμα συχνοτήτων · 0–2 kHz', library:'Ερευνητική βιβλιοθήκη', splitKey:'Εκτιμώμενη διακλάδωση', near:'Χρονικά πλησιέστεροι τεκμηριωμένοι εκπρόσωποι', noActive:'Κανένα επιλεγμένο διάστημα δεν καλύπτει αυτή την ηλικία.',
+ el:{waveform:'Κυματομορφή', spectrum:'Φάσμα συχνοτήτων · 0–2 kHz', library:'Ερευνητική βιβλιοθήκη', splitKey:'Εκτιμώμενη διακλάδωση', near:'Χρονικά πλησιέστεροι τεκμηριωμένοι εκπρόσωποι', noActive:'Κανένα επιλεγμένο διάστημα δεν καλύπτει αυτή την ηλικία.', climateEvents:'Κλιματικά γεγονότα',
  atAge:'Καταγεγραμμένοι εκπρόσωποι αυτής της ηλικίας', toneLibrary:'Βιβλιοθήκη ήχων', toneLibraryIntro:'Πατήστε μια γραμμή για να ακούσετε τον αντίστοιχο τόνο.',
  grid:'Ανά υποδιαίρεση', elapsed:'Διάρκεια αναπαραγωγής', branchNote:'Τα μήκη των κλάδων δείχνουν χρόνο του μοντέλου. Οι ήχοι των κλάδων έχουν συντομευμένη διάρκεια.',
  soundtrackNote:'Ορχηστρική μουσική συνοδεύει το χρονολόγιο. Η γενεαλογική ομάδα, το βάθος και η σειρά των κλάδων καθορίζουν τα ύψη των φθόγγων. Οι διακλαδώσεις και τα ηλικιακά όρια απολιθωμάτων έχουν διακριτά μοτίβα.',
  gradientKey:'Οι διαβαθμίσεις δείχνουν την απόσταση από τη ρίζα, το μερίδιο των εμφανιζόμενων απογόνων και την απόσταση από το νεότερο εμφανιζόμενο άκρο.'},
- zh:{waveform:'实时声轨波形', spectrum:'实时频谱 · 0–2 kHz', library:'研究资料库', splitKey:'模型分叉', near:'年代最接近的已记录代表物种', noActive:'所选代表物种的化石区间未覆盖此年代。',
+ zh:{waveform:'实时声轨波形', spectrum:'实时频谱 · 0–2 kHz', library:'研究资料库', splitKey:'模型分叉', near:'年代最接近的已记录代表物种', noActive:'所选代表物种的化石区间未覆盖此年代。', climateEvents:'气候事件',
  atAge:'此年代有记录的代表物种', toneLibrary:'支系音色库', toneLibraryIntro:'轻触支系即可试听演化声谱中的音高。',
  grid:'每格时值', elapsed:'完整播放时长', branchNote:'枝长表示模型时间，提示音时长经过压缩。',
  soundtrackNote:'器乐声轨贯穿时间轴。支系、分支深度和顺序影响音高。分叉与化石年代上下界各有不同音型。',
@@ -96,7 +96,7 @@ function language() {
  if(LANGS.includes(requested)) return requested;
  return 'en';
 }
-const state={lang:language(),age:null,root:null,nodes:[],tips:[],units:[],selected:null,playing:false,
+const state={lang:language(),age:null,root:null,nodes:[],tips:[],units:[],climateEvents:[],selected:null,playing:false,
  scope:'full',groups:new Set(),picked:new Map(),scale:2,division:2,repeat:0,events:[],frame:0,lastCue:null,timeframe:null};
 let sourceTree, recentPlacements=[];
 const taxaByName=new Map(), taxaByAlias=new Map();
@@ -230,6 +230,7 @@ function marker(data,...parts) {
 }
 function bindGeology(element,unit,label) {
  element.setAttribute('aria-label',label);
+ element.setAttribute('aria-haspopup','dialog');
  const activate=()=>openGeologyContext(unit,state.lang);
  element.addEventListener('click',activate);
  if(element.namespaceURI===SVG){
@@ -307,15 +308,29 @@ function renderTimeframePicker(){
 function renderStrata() {
  const strip=$('score-strata');
  strip.replaceChildren();
- for(const rank of ['period','epoch','age']) {
+ const groups=['period','epoch','age'].map(rank=>state.units.filter(unit=>unit.rank===rank));
+ groups.push(state.climateEvents);
+ for(const units of groups) {
+  const visible=units.filter(unit=>unit.younger<state.root.age).sort((a,b)=>b.older-a.older);
+  if(!visible.length)continue;
   const row=html('div');row.className='score-strata-row';
-  for(const unit of state.units.filter(u=>u.rank===rank&&u.younger<state.root.age).sort((a,b)=>b.older-a.older)){
+  const climate=units===state.climateEvents;
+  if(climate){
+   const heading=html('span',text('climateEvents'));
+   heading.id='score-climate-label';
+   row.id='score-climate-events';
+   row.setAttribute('role','group');
+   row.setAttribute('aria-labelledby',heading.id);
+   row.append(heading);
+  }
+  for(const unit of visible){
    const label=geologyName(unit),button=html('button',label);
-   button.type='button';button.dataset.unit=unit.id;
+   button.type='button';
+   if(!climate)button.dataset.unit=unit.id;
    button.title=label+' · '+ma(unit.older,3)+' → '+ma(unit.younger,3);
    bindGeology(button,unit,button.title);row.append(button);
   }
-  if(row.childElementCount)strip.append(row);
+  strip.append(row);
  }
 }
 function renderChart() {
@@ -1092,6 +1107,7 @@ wakeSoundtrack();
 try {
  const [raw,strata,recent,definitions]=await Promise.all([read('./data/cetacea-time.json'),read('./data/stratigraphy.json'),read('./data/new-species-2024-26.json'),read('./data/recent-placements.json')]);
  state.units=strata.units;
+ state.climateEvents=strata.events??[];
  sourceTree=prepareTree(raw.root,raw.meta);
  recentPlacements=resolveRecentPlacements(sourceTree,recent,Object.fromEntries(Object.entries(definitions).map(([name,row])=>[normalise(name),row])));
  for(const node of sourceTree.leaves)taxaByName.set(normalise(node.name),{node,label:node.display});

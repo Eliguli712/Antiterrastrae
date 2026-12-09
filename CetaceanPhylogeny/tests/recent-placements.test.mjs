@@ -70,6 +70,9 @@ test('all atlas labels have a Chinese reading with the original scientific spell
   'Pachycetus':'宽椎鲸',
   'Pachycetinae':'宽椎鲸亚科',
   'Pachycetus sp GMTSNUK 15':'宽椎鲸 · GMTSNUK 15',
+  'Antaecetus aithai':'真理安泰鲸',
+  'Platyosphys aithai':'真理宽腰鲸',
+  'Pachycetus aithai':'真理宽椎鲸',
  };
  for(const [scientific,chinese] of Object.entries(preferred)){
   assert.equal(chineseTaxon(scientific).label,chinese,scientific);
