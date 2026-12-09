@@ -67,6 +67,9 @@ test('all atlas labels have a Chinese reading with the original scientific spell
   'Orcinus rectipinnus':'逆戟鲸',
   'Masracetus':'埃及鲸',
   'Masracetus markgrafi':'马克格拉夫氏埃及鲸',
+  'Pachycetus':'宽椎鲸',
+  'Pachycetinae':'宽椎鲸亚科',
+  'Pachycetus sp GMTSNUK 15':'宽椎鲸 · GMTSNUK 15',
  };
  for(const [scientific,chinese] of Object.entries(preferred)){
   assert.equal(chineseTaxon(scientific).label,chinese,scientific);
@@ -76,6 +79,7 @@ test('all atlas labels have a Chinese reading with the original scientific spell
  assert.ok(chineseTaxon('Hoplocetus').aliases.includes('武装鲸'));
  assert.ok(!chineseTaxon('Orcinus orca').aliases.includes('逆戟鲸'));
  assert.ok(chineseTaxon('Masracetus markgrafi').aliases.includes('马克格拉夫氏米斯尔鲸'));
+ assert.ok(chineseTaxon('Pachycetus').aliases.includes('厚鲸'));
 });
 
 test('indeterminate source labels put the identified taxon before the museum accession',()=>{

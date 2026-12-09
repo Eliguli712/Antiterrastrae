@@ -3,8 +3,8 @@ import {normalise} from './tree-engine.mjs';
 const CATALOGUE_ZH = {
  'tutcetus rayanensis': ['埃及发现的中始新世小型龙王鲸科鲸类。其牙齿发育显示，在完全水生的早期鲸类中，它的生活史进程异常迅速。','巴尔顿期早期，约 4100 万年前（41 Ma）'],
  'perucetus colossus': ['秘鲁发现的龙王鲸科鲸类，骨骼格外厚重致密。保存不全的骨架记录了一种极端的骨骼增重形式。','巴尔顿期。含化石层位的年代约束为 39.8–37.84 Ma'],
- 'antaecetus aithai': ['2022 年修订的龙王鲸科厚鲸亚科成员。致密的椎骨及相伴保存的颅骨可用于细致的解剖比较。','中始新世巴尔顿期'],
- 'pachycetus paulsonii': ['2022 年重新评述的欧洲龙王鲸科鲸类。加厚而致密的椎骨是其厚鲸亚科谱系的特征。','中始新世'],
+ 'antaecetus aithai': ['2022 年修订的龙王鲸科宽椎鲸亚科成员。致密的椎骨及相伴保存的颅骨可用于细致的解剖比较。','中始新世巴尔顿期'],
+ 'pachycetus paulsonii': ['2022 年重新评述的欧洲龙王鲸科鲸类。宽阔而具致密骨皮质的椎骨是这一支系的解剖特征。','中始新世'],
  'bartoncetus wanklyni': ['根据英国始新世标本重新评估的小型龙王鲸科鲸类。重新发现的幼体骨架支持新的属级归属。','巴尔顿期中期，40.5–39.5 Ma'],
  'dorudon serratus': ['2026 年的颅骨修订将数件北美标本重新归入该物种，并厘清了与 Zygorhiza 的比较。','晚始新世'],
  'zygorhiza kochii': ['对历史标本 TM 8501 的 CT 检查改进了其鉴定。2026 年研究仍保留对该物种模式材料的不确定性。','晚始新世'],
@@ -54,7 +54,7 @@ const CATALOGUE_ZH = {
 };
 
 const GROUPS_ZH = {
- Basilosauridae:'龙王鲸科', Pachycetinae:'厚鲸亚科', Physeteroidea:'抹香鲸总科',
+ Basilosauridae:'龙王鲸科', Pachycetinae:'宽椎鲸亚科', Physeteroidea:'抹香鲸总科',
  Physeteridae:'抹香鲸科', Kogiidae:'小抹香鲸科', Scaphokogiinae:'Scaphokogia 所属亚科',
  Mysticeti:'须鲸类', Balaenopteridae:'须鲸科', Odontoceti:'齿鲸类', Delphinidae:'海豚科',
  Kentriodontidae:'肯特海豚科', Platanistidae:'恒河豚科', Pontoporiidae:'小头鼠海豚科',
