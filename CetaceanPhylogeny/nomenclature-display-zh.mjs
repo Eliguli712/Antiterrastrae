@@ -683,7 +683,7 @@ export const nomenclatureLabels=Object.freeze({
 "mesoplodon carlhubbsi":["哈布斯氏中喙鲸","conventional"],
 "mesoplodon densirostris":["密吻中喙鲸","lexical"],
 "mesoplodon europaeus":["欧洲中喙鲸","lexical"],
-"mesoplodon ginkgodens":["银杏齿中喙鲸","lexical"],
+"mesoplodon ginkgodens":["银杏齿中喙鲸","primary"],
 "mesoplodon grayi":["格雷氏中喙鲸","conventional"],
 "mesoplodon hectori":["赫克托氏中喙鲸","conventional"],
 "mesoplodon hotaula":["尖吻中喙鲸","primary"],

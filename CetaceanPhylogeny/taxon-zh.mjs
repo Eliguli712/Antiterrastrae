@@ -172,7 +172,7 @@ const entries = new Map(Object.entries({
   "mesoplodon densirostris": ["modern-author", "柏氏中喙鲸", "布氏中喙鲸", "高密齿喙鲸", "长喙鲸", "钝喙鲸"],
   "mesoplodon eueu": ["modern-author", "拉马里喙鲸", "拉玛丽氏中喙鲸"],
   "mesoplodon europaeus": ["modern-author", "杰氏中喙鲸"],
-  "mesoplodon ginkgodens": ["modern-author", "银杏齿喙鲸", "银杏齿中喙鲸", "银杏喙鲸", "日本喙鲸"],
+  "mesoplodon ginkgodens": ["modern-author", "银杏齿中喙鲸", "银杏齿喙鲸", "银杏喙鲸", "日本喙鲸"],
   "mesoplodon grayi": ["modern-author", "格氏中喙鲸", "哥氏中喙鲸"],
   "mesoplodon hectori": ["modern-author", "赫氏中喙鲸", "贺氏中喙鲸"],
   "mesoplodon hotaula": ["modern-author", "德氏中喙鲸"],
