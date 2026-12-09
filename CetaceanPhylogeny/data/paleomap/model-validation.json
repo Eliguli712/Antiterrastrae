@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "defaultBlend": 0.28659363330330484,
+  "agesMa": [
+    5,
+    10,
+    15,
+    20
+  ],
+  "method": "Minimum-curvature natural cubic knot derivatives with a monotone Hermite slope limiter and an area-weighted ridge-calibrated blend with linear interpolation.",
+  "validationDesign": {
+    "fitting": "Minimize area-weighted squared error across the two omitted-slice predictions plus 0.03 times the squared magnitude of the spline adjustment. Constrain blend to [0, 1].",
+    "calibrated": "The same two held-out ages select this blend. These errors are calibration diagnostics.",
+    "transfer": "Fit blend on the reconstruction error at the opposite held-out age and apply it to the target reconstruction. The two folds share source maps.",
+    "coast": "Compare elevation sign in held-out nodes within ±200 m of the model sea level. Zero and positive elevation count as land.",
+    "weighting": "Global spherical cell area. Half weight at each ±180° endpoint and exact latitude strip area.",
+    "ridgeStrength": 0.03,
+    "coastalBandM": 200
+  },
+  "raster": {
+    "width": 3601,
+    "height": 1801,
+    "sourceNodesPerFold": 6485401,
+    "encoding": "Int16 little-endian, metre"
+  },
+  "validation": [
+    {
+      "heldMa": 10,
+      "inputAgesMa": [
+        5,
+        15,
+        20
+      ],
+      "nodes": 6485401,
+      "fittedBlendAtThisAge": 0.5746559789240695,
+      "transferFitMa": 15,
+      "coastalNodes": 1049377,
+      "linear": {
+        "blend": 0,
+        "rmseM": 587.596404,
+        "maeM": 323.838123,
+        "biasM": -0.570481,
+        "coastalAgreementFraction": 0.798955
+      },
+      "variational": {
+        "blend": 1,
+        "rmseM": 584.001862,
+        "maeM": 313.048305,
+        "biasM": -1.709623,
+        "coastalAgreementFraction": 0.799309
+      },
+      "calibrated": {
+        "blend": 0.28659363330330484,
+        "rmseM": 582.56131,
+        "maeM": 319.630262,
+        "biasM": -0.896952,
+        "coastalAgreementFraction": 0.797127
+      },
+      "transfer": {
+        "blend": 0.07336367097800627,
+        "rmseM": 586.005853,
+        "maeM": 322.700512,
+        "biasM": -0.654053,
+        "coastalAgreementFraction": 0.796783
+      }
+    },
+    {
+      "heldMa": 15,
+      "inputAgesMa": [
+        5,
+        10,
+        20
+      ],
+      "nodes": 6485401,
+      "fittedBlendAtThisAge": 0.07336367097800627,
+      "transferFitMa": 10,
+      "coastalNodes": 907899,
+      "linear": {
+        "blend": 0,
+        "rmseM": 513.596397,
+        "maeM": 254.496049,
+        "biasM": 2.727931,
+        "coastalAgreementFraction": 0.856595
+      },
+      "variational": {
+        "blend": 1,
+        "rmseM": 538.570648,
+        "maeM": 270.004484,
+        "biasM": 2.470683,
+        "coastalAgreementFraction": 0.854485
+      },
+      "calibrated": {
+        "blend": 0.28659363330330484,
+        "rmseM": 514.76504,
+        "maeM": 256.185679,
+        "biasM": 2.654206,
+        "coastalAgreementFraction": 0.85475
+      },
+      "transfer": {
+        "blend": 0.5746559789240695,
+        "rmseM": 520.879293,
+        "maeM": 260.290809,
+        "biasM": 2.580102,
+        "coastalAgreementFraction": 0.854095
+      }
+    }
+  ],
+  "limitations": [
+    "The source maps are four reconstructions produced by one project. Omitted-slice errors are differences between reconstructions, and the two available interior dates do not provide independent temporal replication.",
+    "The blend learns one scalar. No plate rotation, ice-sheet, current, tectonic or sea-level history is inferred between those input dates.",
+    "Display step controls sample the interpolating curve. They do not establish sub-million-year geological resolution or provide a calibrated confidence interval."
+  ],
+  "provenance": {
+    "inputGrids": [
+      {
+        "ageMa": 5,
+        "file": "5ma.i16.gz",
+        "gzipSha256": "6016faa2d75003672f94a6f0ea607ff9bce30a44a554f01f8d17caee6a45ec60",
+        "rasterSha256": "9a52376ca8afb2c0c7434ba068eaa47bc99e7041619ed034f8278bb5d098124d"
+      },
+      {
+        "ageMa": 10,
+        "file": "10ma.i16.gz",
+        "gzipSha256": "72ad049b27f89730a10294dc4780f26bf3df6376442f7dd1bc1e926ae4460fb6",
+        "rasterSha256": "4e4ed60f46461b8f5cc86205149bfdb0f6cf8159694bdadd45f68a2619dc2bc8"
+      },
+      {
+        "ageMa": 15,
+        "file": "15ma.i16.gz",
+        "gzipSha256": "fee839510b145e1b89345c0baef64aa3523ae03f2a3d545b0a0a584af952b32e",
+        "rasterSha256": "cf816a5d03ee2e556f4cbd34f33b03c0988fc16b5737f3f2aa0f8d60c2fd8b44"
+      },
+      {
+        "ageMa": 20,
+        "file": "20ma.i16.gz",
+        "gzipSha256": "b95437d6ae8ef7514fd49a25a1b84a02a936957a98e40b4f382f14208df5cf38",
+        "rasterSha256": "203474bfd1ddc788f0988cfd78f6e1f6a2146ec3c1e658955da428c3717d327e"
+      }
+    ],
+    "source": "https://doi.org/10.5281/zenodo.5460860",
+    "naturalSplineVariationalCharacterization": "https://personal.math.vt.edu/embree/math5466/nanotes.pdf#page=70",
+    "command": "node CetaceanPhylogeny/scripts/validate-paleomap-model.mjs",
+    "runtime": "Node v25.6.1"
+  }
+}

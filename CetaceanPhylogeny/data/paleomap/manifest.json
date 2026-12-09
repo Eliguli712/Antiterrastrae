@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "agesMa": [
+    5,
+    10,
+    15,
+    20
+  ],
+  "encoding": "gzip-int16-le",
+  "units": "m",
+  "grid": {
+    "width": 3601,
+    "height": 1801,
+    "longitudeStart": -180,
+    "latitudeStart": 90,
+    "longitudeStep": 0.1,
+    "latitudeStep": -0.1
+  },
+  "previewGrid": {
+    "width": 721,
+    "height": 361,
+    "longitudeStart": -180,
+    "latitudeStart": 90,
+    "longitudeStep": 0.5,
+    "latitudeStep": -0.5
+  },
+  "registration": "node",
+  "antimeridian": "Both longitude endpoints are retained; their source values differ.",
+  "previewSampling": "Every fifth source row and column, including the endpoints.",
+  "slices": {
+    "5": {
+      "file": "5ma.i16.gz",
+      "sha256": "6016faa2d75003672f94a6f0ea607ff9bce30a44a554f01f8d17caee6a45ec60",
+      "previewFile": "5ma.preview.i16.gz",
+      "previewSha256": "c1789cc146da7dea268dc2ced79fa65cbedf2120dc28949e7ccea3cda3f163e0",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map03_PALEOMAP_6min_Pliocene_5Ma.nc",
+      "sourceSha256": "e12f519ea85559c5fdf80347896bc5e02cff82335b407d6a7fecea8c8d8b88cc",
+      "sourceFile": "PALEOMAP_5Ma_0p1deg.zip",
+      "sourceArchiveBytes": 4839456,
+      "sourceArchiveSha256": "7148770849aa18a3de10c715f8b714d18fb50f40ebd686ccbee9fc09b5c257a5",
+      "minimumMetres": -9000,
+      "maximumMetres": 10500,
+      "differentAntimeridianRows": 1634
+    },
+    "10": {
+      "file": "10ma.i16.gz",
+      "sha256": "72ad049b27f89730a10294dc4780f26bf3df6376442f7dd1bc1e926ae4460fb6",
+      "previewFile": "10ma.preview.i16.gz",
+      "previewSha256": "acc6413f8b68f547898b4e42a58bfddfc7474c25879d310e858226293efaa2bd",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map05_PALEOMAP_6min_middle_Late_Miocene_10Ma.nc",
+      "sourceSha256": "532141ec3c16431125fed60e19e61064e0d825214b1701189d53fbb3151c17be",
+      "sourceFile": "PALEOMAP_10Ma_0p1deg.zip",
+      "sourceArchiveBytes": 4819721,
+      "sourceArchiveSha256": "4c063d3143ab6dd5d63742d52d2b8ba49ae6f62a27e8ae004158f86eb86fef7f",
+      "minimumMetres": -8000,
+      "maximumMetres": 10200,
+      "differentAntimeridianRows": 1337
+    },
+    "15": {
+      "file": "15ma.i16.gz",
+      "sha256": "fee839510b145e1b89345c0baef64aa3523ae03f2a3d545b0a0a584af952b32e",
+      "previewFile": "15ma.preview.i16.gz",
+      "previewSha256": "0162add0df24185678b29576dfa4c6907d747dd45b03b5e239a83cf520e75448",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map06_PALEOMAP_6min_Middle_Miocene_15Ma.nc",
+      "sourceSha256": "4d4d7d9db52412dc999121025c4b7b027eb0b1f3af76cdb5b4d7e50f27c11c29",
+      "sourceFile": "PALEOMAP_15Ma_0p1deg.zip",
+      "sourceArchiveBytes": 4601880,
+      "sourceArchiveSha256": "cff7b74f721c4bb656b9af126443ea89274042a50f3c51d221ef6d5ee7f9287b",
+      "minimumMetres": -7000,
+      "maximumMetres": 10200,
+      "differentAntimeridianRows": 1655
+    },
+    "20": {
+      "file": "20ma.i16.gz",
+      "sha256": "b95437d6ae8ef7514fd49a25a1b84a02a936957a98e40b4f382f14208df5cf38",
+      "previewFile": "20ma.preview.i16.gz",
+      "previewSha256": "eae6215bb0bf83416300f11da920f002eed3bfe157085cbcba79243e68d6df29",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map07_PALEOMAP_6min_Early_Miocene_20Ma.nc",
+      "sourceSha256": "21b0b669d103e1fd6c77c81947905cd83128038cf897e02bfce55dd5c756a431",
+      "sourceFile": "PALEOMAP_20Ma_0p1deg.zip",
+      "sourceArchiveBytes": 4754440,
+      "sourceArchiveSha256": "bb146481d856ecee5517f28552f9e9d0727a8c23d1cecfd6e71caa6f687fef38",
+      "minimumMetres": -9000,
+      "maximumMetres": 10200,
+      "differentAntimeridianRows": 1587
+    }
+  },
+  "source": {
+    "title": "PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic",
+    "authors": [
+      "Christopher R. Scotese",
+      "Nicky M. Wright"
+    ],
+    "year": 2018,
+    "version": "v2",
+    "doi": "10.5281/zenodo.5460860",
+    "url": "https://zenodo.org/records/5460860",
+    "archiveUrl": "https://zenodo.org/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip?download=1",
+    "archiveBytes": 207273848,
+    "archiveMd5": "89eb50d8645707ab221b023078535bda",
+    "archiveSha256": "ab360184d8260a815ef5ed6b8b4e0abdbf99ef5ee8aa87dfd070af323ceb42da",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

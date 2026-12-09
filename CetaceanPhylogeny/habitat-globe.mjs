@@ -161,7 +161,13 @@ export function mountHabitatGlobe(host,{lang,name}){
   const note=document.createElement('p');note.className='pbdb-note';note.textContent=l[7]+' '+l[10]+' ';
   const source=document.createElement('a');source.href='https://doi.org/10.5281/zenodo.5460860';source.textContent=l[11];
   note.append(source);
-  content.replaceChildren(controls,canvas,report,note);
+  const reconstruction=document.createElement('a');
+  reconstruction.href='./paleomap.html?'+new URLSearchParams({taxon:name});
+  reconstruction.textContent=({zh:'打开古地理重建与发现地地图',de:'Paläogeografie und Fundorte öffnen',el:'Άνοιγμα παλαιογεωγραφίας και θέσεων ευρημάτων'})[lang]||'Open paleogeography and fossil localities';
+  const mapLink=document.createElement('p');
+  mapLink.className='pbdb-note';
+  mapLink.append(reconstruction);
+  content.replaceChildren(controls,canvas,report,note,mapLink);
   slider.addEventListener('input',()=>{distance.textContent=slider.value+' km';update();});
   settings.addEventListener('change',()=>{projection=Number(settings.value);repaint();});
   canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});

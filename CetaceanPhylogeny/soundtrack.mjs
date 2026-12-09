@@ -17,11 +17,11 @@ const progression=[
 ];
 const levels=[.096,.069,.046,.028];
 
-export function createSoundtrack(context,destination){
+export function createSoundtrack(context,destination,bpm=SCORE_BPM){
  let playing;
  function update(seconds){
   if(!playing)return;
-  const measure=Math.floor(Math.max(0,seconds)*SCORE_BPM/240)%progression.length;
+  const measure=Math.floor(Math.max(0,seconds)*bpm/240)%progression.length;
   if(measure===playing.measure)return;
   playing.measure=measure;
   const now=context.currentTime;
@@ -34,7 +34,7 @@ export function createSoundtrack(context,destination){
  function start(seconds=0){
   if(playing){update(seconds);return;}
   const now=context.currentTime;
-  const measure=Math.floor(Math.max(0,seconds)*SCORE_BPM/240)%progression.length;
+  const measure=Math.floor(Math.max(0,seconds)*bpm/240)%progression.length;
   const output=context.createGain(),pulse=context.createGain();
   output.gain.setValueAtTime(0,now);
   output.gain.setTargetAtTime(1,now,.024);
@@ -43,7 +43,7 @@ export function createSoundtrack(context,destination){
 
   // A positive gain floor keeps the harmony audible between beats.
   const clock=context.createOscillator(),depth=context.createGain();
-  clock.frequency.value=SCORE_BPM/60;
+  clock.frequency.value=bpm/60;
   depth.gain.value=.18;
   clock.connect(depth).connect(pulse.gain);
   clock.start(now);

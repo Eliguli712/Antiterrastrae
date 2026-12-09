@@ -52,13 +52,13 @@
    <div><h2 id="score-heading" data-copy="score">Phylogeny score</h2><p data-copy="instructions">The tree, fossil bounds and musical grid share the same time axis.</p></div>
   </div>
   <div class="controls">
-   <label><span data-copy="scale">Geological time per quarter note</span><select id="pulse"><option value="0.25" data-copy="extendedScale">Extended · 0.25 Ma / ♩</option><option value="0.5">0.5 Ma · ♩</option><option value="1">1 Ma · ♩</option><option value="2" selected>2 Ma · ♩</option><option value="4">4 Ma · ♩</option><option value="8">8 Ma · ♩</option><option value="12">12 Ma · ♩</option></select></label>
+   <label><span data-copy="scale">Geological time per quarter note</span><select id="pulse"><option value="0.25" data-copy="extendedScale" selected>0.25 Ma / ♩ · 1 Ma per bar</option><option value="0.5">0.5 Ma / ♩</option><option value="1">1 Ma / ♩</option><option value="2">2 Ma / ♩</option><option value="4">4 Ma / ♩</option><option value="8">8 Ma / ♩</option><option value="12">12 Ma / ♩</option></select></label>
    <label><span data-copy="division">Beat division</span><select id="division"><option value="1" data-copy="quarter">Quarter notes</option><option value="2" data-copy="eighth" selected>Eighth notes</option><option value="4" data-copy="sixteenth">Sixteenth notes</option></select></label>
    <label><span data-copy="playbackMode">Playback mode</span><select id="playback-mode">
-    <option value="continuous" data-copy="continuousPlayback">Continuous score</option><option value="timeframe" data-copy="timeframePlayback">Listen to a timeframe</option>
+    <option value="continuous" data-copy="continuousPlayback">Continuous score</option><option value="timeframe" data-copy="timeframePlayback" selected>Listen to a timeframe</option>
    </select></label>
    <label class="check"><input type="checkbox" id="score-new-species" aria-controls="chart" checked><span data-copy="showNewSpecies">Show new-species markers</span></label>
-   <div class="readout"><strong id="play-age">54.60 Ma</strong><span id="beat-readout">90 BPM · 4/4</span><span id="grid-readout"></span></div>
+   <div class="readout"><strong id="play-age">54.60 Ma</strong><span id="beat-readout"></span><span id="grid-readout"></span></div>
   </div>
   <div id="timeframe-picker" class="timeframe-picker" hidden>
    <label for="timeframe-select" data-copy="chooseTimeframe">Timeframe</label><select id="timeframe-select" aria-describedby="timeframe-hint"></select>

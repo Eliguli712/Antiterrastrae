@@ -1,0 +1,329 @@
+const radians = Math.PI / 180;
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+export const wrapLongitude = longitude => ((longitude + 180) % 360 + 360) % 360 - 180;
+
+export function mapCamera(width, height, view) {
+ const lon = view.longitude * radians;
+ const lat = view.latitude * radians;
+ const cosLat = Math.cos(lat);
+ const sinLat = Math.sin(lat);
+ const right = [-Math.sin(lon), Math.cos(lon), 0];
+ const up = [-sinLat * Math.cos(lon), -sinLat * Math.sin(lon), cosLat];
+ const center = [cosLat * Math.cos(lon), cosLat * Math.sin(lon), sinLat];
+ const radius = Math.min(width, height) * .47 * view.zoom;
+ const flatWidth = Math.min(width * .484, height * .934) * view.zoom;
+ const flatHeight = flatWidth / 2;
+ return {width,height,right,up,center,radius,flatWidth,flatHeight,
+  projection:view.projection,longitude:view.longitude,latitude:view.latitude};
+}
+
+const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+export function projectPoint(longitude, latitude, camera) {
+ const {width,height,projection,radius,flatWidth,flatHeight}=camera;
+ if (projection==='flat') {
+  const x=width/2+wrapLongitude(longitude-camera.longitude)/180*flatWidth;
+  const y=height/2-(Math.sin(latitude*radians)-Math.sin(camera.latitude*radians))*flatHeight;
+  return {x,y,visible:x>=0&&x<=width&&y>=0&&y<=height};
+ }
+ const lon=longitude*radians,lat=latitude*radians;
+ const v=[Math.cos(lat)*Math.cos(lon),Math.cos(lat)*Math.sin(lon),Math.sin(lat)];
+ const x=width/2+dot(v,camera.right)*radius,y=height/2-dot(v,camera.up)*radius;
+ return {x,y,visible:dot(v,camera.center)>=0&&x>=0&&x<=width&&y>=0&&y<=height};
+}
+
+export function locatePoint(x,y,camera) {
+ const dx=x-camera.width/2,dy=camera.height/2-y;
+ if (camera.projection==='flat') {
+  const fx=dx/camera.flatWidth;
+  const sy=dy/camera.flatHeight+Math.sin(camera.latitude*radians);
+  if(Math.abs(fx)>1||Math.abs(sy)>1)return null;
+  return {longitude:wrapLongitude(camera.longitude+180*fx),latitude:Math.asin(sy)/radians};
+ }
+ const sx=dx/camera.radius,sy=dy/camera.radius;
+ const length=sx*sx+sy*sy;
+ if(length>1)return null;
+ const z=Math.sqrt(1-length);
+ const v=camera.right.map((axis,index)=>axis*sx+camera.up[index]*sy+camera.center[index]*z);
+ return {longitude:Math.atan2(v[1],v[0])/radians,latitude:Math.asin(clamp(v[2],-1,1))/radians};
+}
+
+function interpolateGrid(point,spec,sample) {
+ const x=clamp((point.longitude-spec.longitudeStart)/spec.longitudeStep,0,spec.width-1);
+ const y=clamp((point.latitude-spec.latitudeStart)/spec.latitudeStep,0,spec.height-1);
+ const i=Math.min(Math.floor(x),spec.width-2),j=Math.min(Math.floor(y),spec.height-2);
+ const a=x-i,b=y-j;
+ const p=j*spec.width+i;
+ const lower=sample(p)*(1-a)+sample(p+1)*a;
+ const upper=sample(p+spec.width)*(1-a)+sample(p+spec.width+1)*a;
+ return lower*(1-b)+upper*b;
+}
+export function heightAt(point, grid, model, linear=false) {
+ const sample=linear?model.linearSample:model.sample;
+ return interpolateGrid(point,grid.spec,index=>sample(grid.values,index));
+}
+
+const vertex = `#version 300 es
+void main(){
+ vec2 p=vec2(gl_VertexID==1 ? 3. : -1.,gl_VertexID==2 ? 3. : -1.);
+ gl_Position=vec4(p,0.,1.);
+}`;
+const fragment = `#version 300 es
+precision highp float;
+precision highp int;
+precision highp isampler2DArray;
+uniform isampler2DArray u_raster;
+uniform sampler2D u_modern;
+uniform vec2 u_size, u_flat, u_gap;
+uniform float u_radius, u_longitude, u_latitude, u_t, u_h, u_blend;
+uniform int u_projection, u_mode, u_graticule, u_hasRaster;
+uniform vec3 u_right, u_up, u_center;
+uniform vec4 u_grid, u_derivYoung, u_derivOld;
+uniform ivec4 u_indices;
+uniform ivec2 u_cells;
+out vec4 color;
+const float PI=3.141592653589793;
+
+vec4 source(ivec2 p) {
+ return vec4(texelFetch(u_raster,ivec3(p,0),0).r,texelFetch(u_raster,ivec3(p,1),0).r,
+             texelFetch(u_raster,ivec3(p,2),0).r,texelFetch(u_raster,ivec3(p,3),0).r);
+}
+float limitSlope(float m,float s,float adjacent) {
+ if(m*s<=0. || adjacent*s<=0.)return 0.;
+ return sign(s)*min(abs(m),1.5*min(abs(s),abs(adjacent)));
+}
+vec2 temporal(vec4 v) {
+ float a=v[u_indices.y],b=v[u_indices.z];
+ float linear=mix(a,b,u_t);
+ if(u_blend==0. || u_h==0. || a==b)return vec2(linear);
+ float s=(b-a)/u_h;
+ float before=u_indices.x<0?s:(a-v[clamp(u_indices.x,0,3)])/u_gap.x;
+ float after=u_indices.w<0?s:(v[clamp(u_indices.w,0,3)]-b)/u_gap.y;
+ float m0=limitSlope(dot(u_derivYoung,v-vec4(a)),s,before);
+ float m1=limitSlope(dot(u_derivOld,v-vec4(a)),s,after);
+ float t2=u_t*u_t, t3=t2*u_t;
+ float cubic=(2.*t3-3.*t2+1.)*a+(t3-2.*t2+u_t)*u_h*m0+(-2.*t3+3.*t2)*b+(t3-t2)*u_h*m1;
+ return vec2(mix(linear,cubic,u_blend),linear);
+}
+vec2 relief(vec2 coordinate) {
+ vec2 g=clamp((coordinate-u_grid.xy)/u_grid.zw,vec2(0.),vec2(u_cells-1));
+ ivec2 p=min(ivec2(floor(g)),u_cells-2);
+ vec2 f=g-vec2(p);
+ return mix(mix(temporal(source(p)),temporal(source(p+ivec2(1,0))),f.x),
+            mix(temporal(source(p+ivec2(0,1))),temporal(source(p+ivec2(1,1))),f.x),f.y);
+}
+vec3 terrain(float h) {
+ vec3 abyss=vec3(.056,.145,.267),ocean=vec3(.087,.302,.451),shelf=vec3(.35,.73,.71);
+ vec3 low=vec3(.44,.60,.344),mid=vec3(.73,.60,.366),high=vec3(.96,.89,.77);
+ if(h<0.)return mix(mix(abyss,ocean,smoothstep(-7000.,-2100.,h)),shelf,smoothstep(-1150.,0.,h));
+ return mix(mix(low,mid,smoothstep(0.,1450.,h)),high,smoothstep(1050.,4900.,h));
+}
+void main(){
+ vec2 pixel=gl_FragCoord.xy-u_size/2.;
+ vec2 coord;
+ float shade=1.;
+ if(u_projection==0){
+  vec2 p=pixel/u_flat;
+  p.y+=sin(u_latitude);
+  if(abs(p.x)>1. || abs(p.y)>1.)discard;
+  coord=vec2(mod(u_longitude*180./PI+180.*p.x+180.,360.)-180.,asin(p.y)*180./PI);
+ }else{
+  vec2 p=pixel/u_radius;
+  float r=dot(p,p);
+  if(r>1.)discard;
+  float z=sqrt(1.-r);
+  vec3 v=u_right*p.x+u_up*p.y+u_center*z;
+  coord=vec2(atan(v.y,v.x),asin(clamp(v.z,-1.,1.)))*180./PI;
+  shade=.57+.34*z+.09*dot(p,vec2(-.38,.92));
+ }
+ vec3 result;
+ if(u_mode==2){
+  float land=texture(u_modern,vec2((coord.x+180.)/360.,(90.-coord.y)/180.)).r;
+  result=mix(vec3(.077,.218,.352),vec3(.35,.54,.43),land);
+ } else if(u_hasRaster==1) {
+  vec2 v=relief(coord);
+  if(u_mode==1) {
+   float d=clamp(log2(1.+abs(v.x-v.y))/9.,0.,1.);
+   result=mix(mix(vec3(.071,.205,.33),vec3(.159,.523,.53),d*1.4),vec3(.992,.704,.297),smoothstep(.44,1.,d));
+  }else{
+   result=terrain(v.x);
+   vec2 delta=clamp(vec2(dFdx(v.x),dFdy(v.x))*.0025,-.45,.45);
+   result*=1.+dot(delta,vec2(-.33,.64));
+  }
+ }else result=vec3(.087,.20,.28);
+ if(u_graticule==1){
+  vec2 g=coord/30.;
+  vec2 dist=abs(fract(g+.5)-.5)/max(fwidth(g),vec2(.001));
+  float line=1.-smoothstep(.18,.8,min(dist.x,dist.y));
+  result=mix(result,vec3(.56,.71,.76),line*.20);
+ }
+ color=vec4(result*shade,1.);
+}`;
+
+class WebGLMap {
+ constructor(canvas) {
+  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false});
+  if(!gl)throw Error('WebGL2');
+  this.gl=gl;
+  const makeShader=(type,source)=>{
+   const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);
+   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
+   return shader;
+  };
+  const program=gl.createProgram();
+  gl.attachShader(program,makeShader(gl.VERTEX_SHADER,vertex));
+  gl.attachShader(program,makeShader(gl.FRAGMENT_SHADER,fragment));
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  this.program=program;
+  this.locations=new Map();
+  this.dataTexture=gl.createTexture();
+  this.modernTexture=gl.createTexture();
+  gl.useProgram(program);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D_ARRAY,this.dataTexture);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texImage3D(gl.TEXTURE_2D_ARRAY,0,gl.R16I,2,2,4,0,gl.RED_INTEGER,gl.SHORT,null);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D,this.modernTexture);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,1,1,0,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array([0]));
+  this.uniform('u_raster','1i',0);
+  this.uniform('u_modern','1i',1);
+ }
+ uniform(name,kind,...args) {
+  if(!this.locations.has(name))this.locations.set(name,this.gl.getUniformLocation(this.program,name));
+  this.gl['uniform'+kind](this.locations.get(name),...args);
+ }
+ setGrid(grid){
+  if(grid===this.grid)return;
+  const {gl}=this;
+  const {width,height}=grid.spec;
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D_ARRAY,this.dataTexture);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  gl.texImage3D(gl.TEXTURE_2D_ARRAY,0,gl.R16I,width,height,4,0,gl.RED_INTEGER,gl.SHORT,null);
+  grid.values.forEach((raster,i)=>gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,i,width,height,1,gl.RED_INTEGER,gl.SHORT,raster));
+  if(gl.getError()!==gl.NO_ERROR)throw Error('Raster texture upload failed');
+  this.grid=grid;
+ }
+ setModern(image){
+  if(image===this.modern||!image)return;
+  const gl=this.gl;
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D,this.modernTexture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+  this.modern=image;
+ }
+ draw(camera,options){
+  const gl=this.gl,{canvas}=gl;
+  const {grid,model,modern,mode,graticule}=options;
+  if(grid)this.setGrid(grid);
+  this.setModern(modern);
+  gl.viewport(0,0,canvas.width,canvas.height);
+  gl.clearColor(.025,.071,.102,1);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  const uniform=this.uniform.bind(this);
+  const ratio=canvas.width/camera.width;
+  uniform('u_size','2f',canvas.width,canvas.height);
+  uniform('u_projection','1i',Number(camera.projection==='globe'));
+  uniform('u_flat','2f',camera.flatWidth*ratio,camera.flatHeight*ratio);
+  uniform('u_radius','1f',camera.radius*ratio);
+  uniform('u_longitude','1f',camera.longitude*radians);
+  uniform('u_latitude','1f',camera.latitude*radians);
+  uniform('u_right','3fv',camera.right);
+  uniform('u_up','3fv',camera.up);
+  uniform('u_center','3fv',camera.center);
+  uniform('u_graticule','1i',Number(graticule));
+  uniform('u_mode','1i',mode==='modern'?2:mode==='difference'?1:0);
+  uniform('u_hasRaster','1i',Number(Boolean(grid&&model)));
+  if(grid&&model){
+   const s=grid.spec,{before,younger,older,after}=model.neighborIndices;
+   uniform('u_grid','4f',s.longitudeStart,s.latitudeStart,s.longitudeStep,s.latitudeStep);
+   uniform('u_cells','2i',s.width,s.height);
+   uniform('u_indices','4i',before,younger,older,after);
+   uniform('u_t','1f',model.t);
+   uniform('u_h','1f',model.intervalMa);
+   uniform('u_blend','1f',model.blend);
+   uniform('u_gap','2f',model.neighborGaps.before,model.neighborGaps.after);
+   uniform('u_derivYoung','4fv',Array.from(model.derivativeWeights.younger));
+   uniform('u_derivOld','4fv',Array.from(model.derivativeWeights.older));
+  }
+  gl.drawArrays(gl.TRIANGLES,0,3);
+ }
+}
+
+const stops=[[-9000,12,39,74],[-4000,21,69,110],[-600,47,139,153],[-1,96,183,176],[0,104,150,91],[1500,184,154,93],[5000,240,225,200]];
+function gradient(stops,value,output,index){
+ let hi=stops.findIndex(([limit])=>limit>=value);
+ if(hi===0)hi=1;
+ if(hi<0)hi=stops.length-1;
+ const lo=stops[hi-1],up=stops[hi],t=clamp((value-lo[0])/(up[0]-lo[0]),0,1);
+ for(let k=1;k<=3;k++)output[index+k-1]=lo[k]+(up[k]-lo[k])*t;
+}
+
+class CanvasMap {
+ constructor(canvas){this.ctx=canvas.getContext('2d',{alpha:false});}
+ draw(camera,{grid,model,modern,mode,graticule}) {
+  const canvas=this.ctx.canvas,scale=canvas.width/camera.width;
+  if(modern&&modern!==this.modern){
+   const raster=document.createElement('canvas');
+   raster.width=modern.width;raster.height=modern.height;
+   const ctx=raster.getContext('2d');ctx.drawImage(modern,0,0);
+   this.land=ctx.getImageData(0,0,raster.width,raster.height);
+   this.modern=modern;
+  }
+  const {width,height}=canvas;
+  const image=this.ctx.createImageData(width,height);
+  const data=image.data;
+  const difference=[[0,15,47,76],[55,46,126,134],[300,243,177,76],[900,255,214,132]];
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+   const index=(y*width+x)*4,point=locatePoint((x+.5)/scale,(y+.5)/scale,camera);
+   data[index]=7;data[index+1]=22;data[index+2]=32;data[index+3]=255;
+   if(!point)continue;
+   if(mode==='modern'&&this.land){
+    const {width:w,height:h,data:mask}=this.land;
+    const px=clamp(Math.floor((point.longitude+180)*w/360),0,w-1),py=clamp(Math.floor((90-point.latitude)*h/180),0,h-1);
+    const land=mask[(py*w+px)*4]/255;
+    data[index]=20+68*land;data[index+1]=55+81*land;data[index+2]=90+21*land;
+   }else if(grid&&model){
+    const value=heightAt(point,grid,model);
+    if(mode==='difference')gradient(difference,Math.abs(value-heightAt(point,grid,model,true)),data,index);
+    else gradient(stops,value,data,index);
+   }
+   if(graticule&&(Math.abs(point.latitude%30)<.16||Math.abs(point.longitude%30)<.2)){
+    for(let k=0;k<3;k++)data[index+k]=data[index+k]*.8+32;
+   }
+  }
+  this.ctx.putImageData(image,0,0);
+ }
+}
+
+export function makeReliefRenderer(canvas) {
+ let painter;
+ function activateFallback(){
+  const replacement=canvas.cloneNode();
+  canvas.replaceWith(replacement);
+  canvas=replacement;
+  painter=new CanvasMap(canvas);
+ }
+ try {painter=new WebGLMap(canvas);}
+ catch {activateFallback();}
+ return {
+  get canvas(){return canvas;},
+  get fallback(){return painter instanceof CanvasMap;},
+  draw(camera,options){
+   try {
+    if(painter instanceof WebGLMap&&painter.gl.isContextLost())activateFallback();
+    painter.draw(camera,options);
+   }catch(error){
+    if(painter instanceof CanvasMap)throw error;
+    activateFallback();
+    painter.draw(camera,options);
+   }
+  },
+ };
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2029">
+<meta name="description" content="在鲸类演化图谱中探索中新世古地理。对 PALEOMAP 0.1° 古高程和古海深切片做时间插值，并与古生物数据库的化石发现地对照。">
+<title>中新世古地理重建 · CetaceanPhylogeny</title>
+<link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/paleomap">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./paleomap.css">
+</head>
+<body>
+<a class="skip" href="#workspace">跳到交互地图</a>
+<header class="masthead">
+ <a class="brand" href="./atlas.html?lang=zh"><span class="brand-mark" aria-hidden="true">◈</span> Cetacean<span>Phylogeny</span></a>
+ <nav aria-label="页面导航"><a href="./atlas.html?lang=zh">演化图谱</a><a href="./sonification.html?lang=zh">演化声谱</a><a href="#method">数据与方法</a></nav>
+</header>
+<main>
+ <header class="intro">
+  <p class="kicker">中新世 · 古地理重建</p>
+  <h1>古海洋与化石发现地</h1>
+  <p class="intro-copy">从兰盖期到托尔托纳期，在古高程与海底深度上对照鲸类化石的古坐标和现代发现地。</p>
+ </header>
+ <div class="workspace" id="workspace">
+  <section class="map-panel" aria-label="古地理地图">
+   <div class="map-toolbar">
+    <div class="switch" aria-label="地图坐标"><button id="paleo-mode" type="button" aria-pressed="true">古地理</button><button id="modern-mode" type="button" aria-pressed="false">现代发现地</button></div>
+    <div class="switch" aria-label="地图投影"><button id="flat" type="button" aria-pressed="true">等面积地图</button><button id="globe" type="button" aria-pressed="false">三维球面</button></div>
+    <button id="fit" type="button">重置视角</button>
+   </div>
+   <div class="map-stage" id="map-stage" tabindex="0" role="group" aria-label="交互地图，方向键平移，正负号缩放">
+    <canvas id="relief" aria-hidden="true"></canvas>
+    <canvas id="points" aria-hidden="true"></canvas>
+    <div class="map-readout"><output id="map-status" role="status">正在读取古地理网格…</output><output id="probe"></output></div>
+    <div class="zoom" aria-label="地图缩放"><button id="zoom-in" type="button" aria-label="放大">+</button><button id="zoom-out" type="button" aria-label="缩小">−</button></div>
+   </div>
+   <div class="map-caption"><span id="scale-caption">高程与海深（米）</span><div class="ramp" id="ramp" aria-hidden="true"></div><span id="scale-range">−6000 · 0 · +4000</span><span class="point-key"><i></i> 化石发现地</span></div>
+   <section class="timeline" aria-labelledby="timeline-title">
+    <div class="timeline-head"><div><h2 id="timeline-title">重建年代</h2><p id="generation"></p></div><output class="big-age" id="age-display" for="age">13.82 Ma</output></div>
+    <div class="stages" id="stages" aria-label="地质期"></div>
+    <label class="sr-only" for="age">距今年代，以百万年为单位</label>
+    <input id="age" type="range" min="7.246" max="15.98" step="any" value="13.8">
+    <div class="time-boundaries"><span id="range-older">15.98 Ma</span><span id="range-younger">7.246 Ma</span></div>
+    <div class="timeline-controls">
+     <button id="play" class="primary" type="button" aria-pressed="false">播放</button>
+     <label>取样步长<select id="precision"><option value="0.1">10 万年</option><option value="0.01">1 万年</option><option value="0.0001">100 年</option></select></label>
+     <label>距今年代（Ma）<input id="time-number" type="number" step="any" min="7.246" max="15.98" value="13.8"></label>
+     <label>时间范围<select id="extent"><option value="miocene">兰盖期至托尔托纳期</option><option value="all">全部切片 · 20–5 Ma</option></select></label>
+    </div>
+    <div class="source-slices" id="source-slices" aria-label="官方原始切片"></div>
+   </section>
+  </section>
+  <aside class="side-panel">
+   <section class="controls-panel" aria-labelledby="layers-title">
+    <h2 id="layers-title">重建图层</h2>
+    <label>时间插值<select id="method-select"><option value="variational">约束变分插值</option><option value="linear">线性插值</option></select></label>
+    <label>地形显示<select id="field"><option value="terrain">高程与海深</option><option value="difference">变分与线性差值</option></select></label>
+    <label class="check"><input type="checkbox" id="graticule" checked> 显示经纬网</label>
+    <p class="muted fine">官方切片间隔为 500 万年。较细的取样步长只细分插值画面，地质年代的不确定性仍由源资料决定。</p>
+   </section>
+   <section class="controls-panel discoveries" aria-labelledby="discoveries-title">
+    <h2 id="discoveries-title">化石发现地区</h2>
+    <label>查找物种或属<input id="taxon" type="search" list="taxa" placeholder="中文名或学名" autocomplete="off"></label>
+    <datalist id="taxa"></datalist>
+    <label>发现国家或地区<select id="country"><option value="">全部国家或地区</option></select></label>
+    <label class="check"><input type="checkbox" id="active-only" checked> 仅显示所选年代相交的记录</label>
+    <p id="occurrence-count" class="muted fine" role="status">正在读取化石记录…</p>
+    <div id="discovery-list" class="discovery-list" aria-label="化石发现地列表"></div>
+    <article id="site-detail" class="site-detail" hidden></article>
+   </section>
+  </aside>
+ </div>
+ <section id="method" class="method-panel" aria-labelledby="method-title">
+  <h2 id="method-title">数据与方法</h2>
+  <div class="method-grid">
+   <div><h3>古地形与年代</h3><p>Scotese 与 Wright 发布的 PALEOMAP PaleoDEM 提供 20、15、10、5 Ma 四个切片，格距为 0.1° × 0.1°。中间画面按同一经纬网格估算，四个切片的值保持原样。数字单位为距今百万年（Ma）。</p><div class="source-links"><a href="https://zenodo.org/records/5460860">PALEOMAP 数据、署名及许可</a><a href="https://zenodo.org/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip?download=1">下载完整官方 NetCDF ZIP</a><a href="https://stratigraphy.org/chart/">国际地层委员会年代图</a></div></div>
+   <div><h3>拟合与验证</h3><p>变分模型通过约束时间曲线的曲率和斜率，在相邻切片之间估算高程与海深。留出切片与线性基准用于衡量模型误差。地形差值图体现两种插值的分歧。</p><div id="validation"></div></div>
+   <div><h3>化石坐标</h3><p>发现国家、地区和地层来自古生物数据库。古坐标采用数据库返回的古板块重建坐标，年代取该记录年龄区间的中点。现代发现地使用数据库现今坐标和 Natural Earth 陆地边界。古坐标与 PALEOMAP 使用的板块模型不同，叠放时保留这种差异和原始坐标。</p><div class="source-links"><a href="https://paleobiodb.org/navigator/">PBDB Navigator</a><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth 现代陆地</a></div></div>
+  </div>
+ </section>
+</main>
+<script type="module" src="./paleomap.mjs"></script>
+</body>
+</html>

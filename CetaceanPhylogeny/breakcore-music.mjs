@@ -5,7 +5,6 @@ import {tunedFrequency} from './tuning.mjs';
 
 export const BREAKCORE_BPM = 180;
 export const BREAKCORE_BAR_SECONDS = 240 / BREAKCORE_BPM;
-const sixteenth = BREAKCORE_BAR_SECONDS / 16;
 const breaks = [
   {kick: [0, 6, 11], snare: [4, 9, 12]},
   {kick: [0, 3, 7, 14], snare: [5, 10, 12]},
@@ -16,7 +15,8 @@ const bassPhrases = [[0, 7, 3, 0], [0, 2, 7, 10], [0, 7, 9, 3], [0, 11, 3, 7]];
 const unit = value => Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
 const buffers = new WeakMap();
 
-export function breakcorePattern({bar = 0, progress = 0, intensity = 0, rhythm, tuning} = {}) {
+export function breakcorePattern({bar = 0, progress = 0, intensity = 0, rhythm, tuning, barSeconds = BREAKCORE_BAR_SECONDS} = {}) {
+  const sixteenth = barSeconds / 16;
   const position = unit(progress);
   const activity = unit(intensity);
   const phase = ((Math.trunc(bar) % breaks.length) + breaks.length) % breaks.length;
@@ -58,7 +58,7 @@ export function breakcorePattern({bar = 0, progress = 0, intensity = 0, rhythm, 
       events.push({kind: 'click', at: echo + delay, level: .24 - index * .035,
         band: 1430 + position * 130, pan: phase % 2 ? .62 : -.62, tuning}));
   }
-  return events.filter(event => event.at < BREAKCORE_BAR_SECONDS).sort((a, b) => a.at - b.at);
+  return events.filter(event => event.at < barSeconds).sort((a, b) => a.at - b.at);
 }
 
 function voiceBuffer(audio, {kind, band = 0, dualBand, tuning}) {
@@ -111,19 +111,19 @@ function voiceBuffer(audio, {kind, band = 0, dualBand, tuning}) {
 
 export function playBreakcoreBar(audio, destination,
   {bar = 0, progress = 0, intensity = 0, rhythm, tuning, when = audio.currentTime + .025,
-    from = 0, to = BREAKCORE_BAR_SECONDS} = {}, voices = new Set()) {
+    barSeconds = BREAKCORE_BAR_SECONDS, from = 0, to = barSeconds} = {}, voices = new Set()) {
   let count = 0;
   const start = Math.max(0, from);
-  const end = Math.min(to, BREAKCORE_BAR_SECONDS);
+  const end = Math.min(to, barSeconds);
   const now = Math.max(when, audio.currentTime);
   if (!(end > start)) return 0;
 
-  for (const event of breakcorePattern({bar, progress, intensity, rhythm, tuning})) {
+  for (const event of breakcorePattern({bar, progress, intensity, rhythm, tuning, barSeconds})) {
     if (event.at < start || event.at >= end) continue;
     const at = now + event.at - start;
     // Limit selected slices to their actual endpoint. Let full bars ring into
     // the following bar so stitched phrases keep their short acoustic tails.
-    const available = to < BREAKCORE_BAR_SECONDS ? end - event.at : Infinity;
+    const available = to < barSeconds ? end - event.at : Infinity;
     if (available <= .003) continue;
     const gain = audio.createGain();
     const pan = event.pan ? audio.createStereoPanner?.() : null;

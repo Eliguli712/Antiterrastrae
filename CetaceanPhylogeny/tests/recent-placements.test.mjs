@@ -74,6 +74,8 @@ test('all atlas labels have a Chinese reading with the original scientific spell
   'Platyosphys aithai':'真理宽腰鲸',
   'Pachycetus aithai':'真理宽椎鲸',
   'Mesoplodon ginkgodens':'银杏齿中喙鲸',
+  'Koristocetus':'具装小抹香鲸',
+  'Koristocetus pescei':'佩谢氏具装小抹香鲸',
  };
  for(const [scientific,chinese] of Object.entries(preferred)){
   assert.equal(chineseTaxon(scientific).label,chinese,scientific);

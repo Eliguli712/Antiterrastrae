@@ -25,6 +25,17 @@ test('the six-click choice keeps the one-five onset timing across measures', () 
   }
 });
 
+test('a slower score rescales drum subdivisions and keeps the six-click timing', () => {
+  const barSeconds = 240 / 164;
+  const events = breakcorePattern({barSeconds, rhythm: 'one-five'});
+  const snare = events.find(event => event.kind === 'snare');
+  assert.equal(snare.at, barSeconds / 4);
+  assert.ok(events.every(event => event.at < barSeconds));
+  const clicks = events.filter(event => event.kind === 'click');
+  assert.deepEqual(clicks.map(event => Math.round((event.at - clicks[0].at) * 1000)),
+    [0, 320, 390, 460, 530, 600]);
+});
+
 test('the audio scheduler only starts events in the selected slice and ends their tails at its boundary', () => {
   const starts = [], stops = [];
   const node = () => ({connect(target) {return target;}, disconnect() {}});

@@ -5,6 +5,7 @@ import {measureBranchPalette} from './branch-palette.mjs';
 import {pulseOnCladeChange,installBranchColourKey} from './clade-pulse.mjs';
 import {localTaxonName,localTaxonRank} from './taxon-labels.mjs';
 import {GHOST_COPY,GHOST_DASH,ghostBranchColour,ghostSpansOnPath,measureGhostLineages} from './ghost-lineages.mjs';
+import {drawRadiationRays,installRadiationControl,measureRadiationRays} from './radiation-rays.mjs';
 const treeLabel=name=>localTaxonName(name,document.documentElement.lang);
 const TAU=Math.PI*2;
 const EXEMPLARS=new Set(['Cynthiacetus peruvianus','Basilosaurus cetoides','Basilosaurus isis','Dorudon atrox','Saghacetus osiris','Masracetus markgrafi','Pakicetus attocki','Ambulocetus natans','Orcinus orca','Balaenoptera musculus','Megaptera novaeangliae','Balaena mysticetus','Caperea marginata','Physeter macrocephalus','Livyatan melvillei','Acrophyseter deinodon','Brygmophyseter shigensis','Zygophyseter varolai','Kogia breviceps','Tursiops truncatus','Monodon monoceros','Delphinapterus leucas','Phocoena phocoena','Ziphius cavirostris','Berardius minimus','Platanista gangetica','Inia geoffrensis','Llanocetus denticrenatus','Mystacodon selenensis','Miophyseter gunmaensis']);
@@ -14,11 +15,16 @@ export class TreeRenderer{
  constructor(canvas,{onSelect,onHover,onCamera,t}){
   this.canvas=canvas;this.ctx=canvas.getContext('2d');this.onSelect=onSelect;this.onHover=onHover;this.onCamera=onCamera;this.t=t;this.camera={x:0,y:0,k:1};this.pointers=new Map();this.labelBoxes=[];this.showTime=true;this.showLabels=false;this.lastSize={w:0,h:0};
   this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(canvas);this.bind();this.updateGhostKey=installBranchColourKey(canvas);
+  this.radiationControl=installRadiationControl(canvas,()=>this.schedule());
  }
  resize(){const b=this.canvas.getBoundingClientRect();this.w=b.width;this.h=b.height;this.dpr=Math.min(window.devicePixelRatio||1,2.5);this.canvas.width=Math.round(this.w*this.dpr);this.canvas.height=Math.round(this.h*this.dpr);if(this.view&&(!this.lastSize.w||Math.abs(this.w-this.lastSize.w)>80)){this.fit();}this.lastSize={w:this.w,h:this.h};this.schedule();}
  setView(view,meta){
   this.view=view;this.meta=meta;
   this.branchPalette=measureBranchPalette(view.root,{dated:meta.dated,rootAge:meta.rootAgeMa});
+  if(this.radiationControl){
+   this.radiationRays=measureRadiationRays(view,this.branchPalette);
+   this.radiationControl.show(this.radiationRays.length>0);
+  }
   const root=view.root?.data;
   let sourceRoot=root;
   while(sourceRoot?.parent)sourceRoot=sourceRoot.parent;
@@ -53,6 +59,7 @@ export class TreeRenderer{
   const pathIds=new Set(evo?.pairIds||[]);let selected=this.view.nodes.find(n=>n.data.id===this.selectionId),cur=selected;while(cur){pathIds.add(cur.data.id);cur=cur.parent;}
   const descendantIds=new Set();function mark(n){descendantIds.add(n.data.id);n.children.forEach(mark);}if(selected?.children.length)mark(selected);
   c.save();c.beginPath();c.rect(0,103,this.w,this.h-147);c.clip();
+  if(this.radiationControl?.enabled())drawRadiationRays(c,this,states,activeEvolution);
   for(const n of this.view.nodes){if(!n.parent)continue;const state=states.get(n.data.id);if(!state.visible)continue;const active=pathIds.has(n.data.id),inBranch=descendantIds.has(n.data.id),hover=n.data.id===this.hoverId;c.globalAlpha=(active?1:inBranch?.9:.58)*state.alpha;c.lineWidth=active?2:hover?1.7:.8;const colour=active?'#efd0a6':activeEvolution&&state.type!=='birth'&&state.alpha<.95?EVENT_COLORS[state.type]:this.edgeColour(c,n);this.drawBranch(c,n,state.fraction,colour);
    if(activeEvolution&&state.fraction>0&&state.fraction<1){const p=this.frontier(n,state.fraction);c.globalAlpha=.9;c.fillStyle=EVENT_COLORS.birth;c.shadowColor=EVENT_COLORS.birth;c.shadowBlur=9;c.beginPath();c.arc(p.x,p.y,2.6,0,TAU);c.fill();c.shadowBlur=0;}
   }
