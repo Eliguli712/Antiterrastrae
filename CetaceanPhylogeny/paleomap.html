@@ -9,6 +9,10 @@
 <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/paleomap">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./paleomap.css">
+<link rel="stylesheet" href="./strata-shelf.css">
+<link rel="stylesheet" href="./paleomap-tectonics.css">
+<link rel="stylesheet" href="./paleomap-circulation.css">
+<link rel="stylesheet" href="./paleomap-export.css">
 </head>
 <body>
 <a class="skip" href="#workspace" data-map-copy="skip">Skip to interactive map</a>
@@ -30,6 +34,7 @@
     <div class="switch" aria-label="Map projection" data-map-aria="projection"><button id="flat" type="button" aria-pressed="true" data-map-copy="flat">Equal-area map</button><button id="globe" type="button" aria-pressed="false" data-map-copy="globe">Spherical globe</button></div>
     <button id="fit" type="button" data-map-copy="reset">Reset view</button>
    </div>
+   <div class="paleomap-chronology"><output id="map-age-tag">55 Mya</output><span id="map-chronostratigraphy"></span></div>
    <div class="map-stage" id="map-stage" tabindex="0" role="group" aria-label="Interactive map. Use arrow keys to pan and plus or minus to zoom." data-map-aria="interactive">
     <canvas id="relief" aria-hidden="true"></canvas>
     <canvas id="points" aria-hidden="true"></canvas>
@@ -56,6 +61,7 @@
      <label><span data-map-copy="ageMa">Age (Ma)</span><input id="time-number" type="number" step="any" min="0" max="55" value="55"></label>
      <label><span data-map-copy="extent">Time span</span><select id="extent"><option value="miocene" data-map-copy="miocene">Langhian through Tortonian</option><option value="all" selected data-map-copy="all">Full range · 55 Ma to present</option></select></label>
     </div>
+    <div class="strata-shelf" id="all-map-strata"></div>
     <div class="source-slices" id="source-slices" aria-label="Original source maps" data-map-aria="sourceMaps"></div>
    </section>
   </section>
@@ -65,8 +71,11 @@
     <label><span data-map-copy="method">Time interpolation</span><select id="method-select"><option value="variational" data-map-copy="variational">Constrained variational interpolation</option><option value="linear" data-map-copy="linear">Linear interpolation</option></select></label>
     <label><span data-map-copy="terrainLayer">Terrain layer</span><select id="field"><option value="terrain" data-map-copy="terrain">Elevation and depth</option><option value="difference" data-map-copy="difference">Variational–linear difference</option></select></label>
     <label class="check"><input type="checkbox" id="graticule" checked> <span data-map-copy="graticule">Show graticule</span></label>
+    <div id="circulation-layers"></div>
     <p class="muted fine" data-map-copy="cadence">Source maps are 5 million years apart. Finer steps sample the interpolation. The source evidence still governs geological uncertainty.</p>
    </section>
+   <section class="controls-panel" id="tectonics-panel"></section>
+   <section class="controls-panel" id="paleomap-export"></section>
    <section class="controls-panel discoveries" aria-labelledby="discoveries-title">
     <h2 id="discoveries-title" data-map-copy="discoveries">Fossil discovery regions</h2>
     <form id="taxon-search" class="taxon-search">

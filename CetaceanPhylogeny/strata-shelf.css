@@ -1,0 +1,7 @@
+.strata-shelf { margin-block:.7rem }
+.strata-shelf summary { width:fit-content; cursor:pointer; font-weight:650 }
+.strata-shelf-group { margin-top:.65rem }
+.strata-shelf-group h3 { margin:0 0 .32rem; font-size:.83rem }
+.strata-shelf-group > div { display:flex; flex-wrap:wrap; gap:.32rem }
+.strata-shelf-group button { display:grid; border-inline-start-width:4px; padding:.28rem .48rem; min-height:36px; font-size:.79rem; text-align:left }
+.strata-shelf-group small { margin-top:.08rem; opacity:.82; font-variant-numeric:tabular-nums }

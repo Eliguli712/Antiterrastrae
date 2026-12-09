@@ -27,7 +27,7 @@ console.log('Built Eliguli: CV homepage, local prototype, publications and downl
 
 
 // Count only top-level pages. Embedded viewers are skipped by the client.
-const visitorScript = 'https://live-orca.vercel.app/visitor-counts.js';
+const visitorScript = '/assets/visitor-counts.js';
 function instrumentPages(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const file = join(directory, entry.name);

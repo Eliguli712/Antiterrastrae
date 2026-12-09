@@ -1,0 +1,7 @@
+.paleomap-export { display:flex; flex-wrap:wrap; align-items:end; gap:.45rem .7rem; border:1px solid var(--line); border-radius:9px; margin:1rem 0 0; padding:.65rem .8rem .7rem }
+.paleomap-export legend { padding:0 .3rem; font-weight:700 }
+.paleomap-export label { display:grid; gap:.2rem; color:var(--muted); font-size:.82rem }
+.paleomap-export-credit { flex-basis:100%; font-size:.82rem; color:var(--muted); margin:0 }
+.paleomap-export progress { width:min(16rem,100%); accent-color:var(--accent) }
+.paleomap-export progress[hidden], .paleomap-export button[hidden] { display:none }
+.paleomap-export-status { color:var(--muted); font-size:.85rem }

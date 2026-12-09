@@ -208,3 +208,7 @@ input { accent-color:var(--mint) }
 #chart .score-recent text { fill: #ffe8c0; font: 7.5px system-ui,sans-serif; }
 #chart[data-hide-new-species] .score-recent { display:none }
 #chart .score-recent [role=button]:is(:hover,:focus-visible) circle { fill: #8e592d; }
+.score-fossil-links a { cursor:pointer }
+.score-fossil-links rect { fill:#174046; stroke:#436d70 }
+.score-fossil-links text { fill:#bcebd8; font:650 10px system-ui,sans-serif; pointer-events:none }
+.score-fossil-links a:hover rect, .score-fossil-links a:focus-visible rect { fill:#28655d; stroke:#bcebd8 }

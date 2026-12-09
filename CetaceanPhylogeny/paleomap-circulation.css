@@ -1,0 +1,12 @@
+.circulation-scenarios { margin:.8rem 0 0; border-top:1px solid var(--line); padding-top:.65rem; }
+.circulation-scenarios > summary { cursor:pointer; font-weight:650; color:var(--accent); }
+.circulation-options { margin-top:.62rem; }
+.circulation-phase { display:grid; grid-template-columns:auto minmax(4rem,1fr) auto; gap:.45rem; align-items:center; color:var(--muted); font-size:.79rem; }
+.circulation-phase > input { min-width:3rem; }
+.circulation-phase > output { font-variant-numeric:tabular-nums; }
+.circulation-proxy:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:.34rem .48rem; font-size:.76rem; margin:.48rem 0; }
+.circulation-proxy span:first-child { flex-basis:100%; color:var(--muted); }
+.circulation-ramp { height:.45rem; flex:1 1 4rem; border-radius:4px; background:linear-gradient(90deg,#1e3162,#305ba6,#19a9ac,#99d354,#fae26f); }
+.circulation-scenarios p { margin:.52rem 0; }
+.circulation-sources { display:flex; flex-wrap:wrap; gap:.3rem .67rem; font-size:.77rem; }
+.circulation-sources span { flex-basis:100%; color:var(--muted); }

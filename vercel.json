@@ -46,6 +46,16 @@
   ],
   "rewrites": [
     {
+      "source": "/orca/visitor-counts.js",
+      "has": [
+        {
+          "type": "host",
+          "value": "liveorca\\.com"
+        }
+      ],
+      "destination": "/assets/visitor-counts.js"
+    },
+    {
       "source": "/orca/gallery",
       "has": [
         {

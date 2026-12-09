@@ -26,3 +26,6 @@
 .habitat-globe .habitat-range { flex-basis: 100%; }
 .habitat-time-controls input[type=number] { width: 6rem; }
 .habitat-time-controls button { font-size: .75rem; padding: .3rem .5rem; }
+.pbdb-map a { cursor:pointer; outline:none }
+.pbdb-map a:hover circle, .pbdb-map a:focus-visible circle { fill:#aef5ce; stroke:#fff; stroke-width:1.5 }
+.pbdb-shortcuts a { font-weight:650 }

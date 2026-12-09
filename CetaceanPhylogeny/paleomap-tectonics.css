@@ -1,0 +1,17 @@
+.paleomap-tectonics > p { margin: .5rem 0 0; }
+.paleomap-tectonics .check { margin: .55rem 0; }
+.paleomap-tectonics .paleomap-tectonic-note,
+.paleomap-tectonics .paleomap-tectonic-status { color: var(--muted, #b5cad3); }
+.paleomap-tectonics .paleomap-tectonic-legend {
+ display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .55rem 0 .35rem;
+ list-style: none; font-size: .8rem;
+}
+.paleomap-tectonics .paleomap-tectonic-legend li { display: inline-flex; gap: .35rem; align-items: center; }
+.paleomap-tectonics .paleomap-tectonic-legend i { width: .9rem; height: .16rem; border-radius: .16rem; }
+.paleomap-tectonics .paleomap-tectonic-events { margin-top: .55rem; }
+.paleomap-tectonics .paleomap-tectonic-events details { border-top: 1px solid #7fabb345; padding: .45rem .25rem; }
+.paleomap-tectonics .paleomap-tectonic-events details.relevant { border-left: 2px solid #ffd879; padding-left: .45rem; }
+.paleomap-tectonics .paleomap-tectonic-events summary { cursor: pointer; font-weight: 600; font-size: .87rem; }
+.paleomap-tectonics .paleomap-tectonic-events small { display: block; margin: .12rem 0 0 1.05rem; color: var(--muted, #b5cad3); }
+.paleomap-tectonics .paleomap-tectonic-events p { margin: .4rem 0 .15rem; overflow-wrap: anywhere; font-size: .83rem; }
+.paleomap-tectonics [hidden] { display: none !important; }
