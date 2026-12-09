@@ -88,3 +88,24 @@ p:last-child { margin-bottom:0 }
 @media(max-width:760px) { .workspace,.method-grid { grid-template-columns:minmax(0,1fr) } .masthead { min-height:56px; padding:.45rem 12px; flex-wrap:wrap; font-size:.85rem } .masthead nav { gap:.4rem .8rem } .map-toolbar { padding:.6rem } .map-caption,.timeline { padding:.65rem } .intro { padding-top:1.5rem } .map-toolbar>button { margin-left:0 } .point-key { margin-left:0 } }
 @media(max-width:390px) { .map-toolbar button { min-height:34px; font-size:.78rem; padding:.2rem .45rem } .timeline-controls label { max-width:100% } }
 .source-downloads { display:flex; flex-wrap:wrap; gap:.15rem .55rem; margin-top:.2rem }
+
+.map-stage [hidden], .map-fossil-detail[hidden] { display:none }
+.map-coordinates { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem .8rem; padding:.6rem .95rem; color:var(--muted); font-size:.82rem }
+.map-coordinates #coordinate-value { color:var(--text); font-variant-numeric:tabular-nums; flex:1 1 15rem }
+.map-coordinates #graticule-scale { font-variant-numeric:tabular-nums }
+.map-coordinates button { min-height:30px; padding:.2rem .55rem }
+.map-coordinates > span:not(.sr-only) { flex:1 1 16rem }
+.selected-map-marker { position:absolute; z-index:2; inset:auto; transform:translate(-50%,-50%); min-height:28px; width:28px; padding:0; border:1px solid #aef5ce; border-radius:50%; background:#102f3422; box-shadow:0 0 0 2px #071822aa }
+.selected-map-marker:hover { background:#aef5ce30; border-color:#e7fff3 }
+.map-fossil-detail { position:relative; margin:.2rem .92rem .75rem; padding:.85rem 1rem; background:#0a2430; border:1px solid var(--line); border-radius:10px }
+.map-fossil-detail h3 { padding-right:5.5rem }
+.map-fossil-detail dl { display:grid; grid-template-columns:minmax(6rem,.35fr) minmax(0,1fr); gap:.25rem .7rem; margin:.65rem 0 }
+.map-fossil-detail dt { color:var(--muted) }
+.map-fossil-detail dd { margin:0; overflow-wrap:anywhere }
+.map-fossil-detail .close-fossil { position:absolute; top:.55rem; right:.55rem; min-height:30px; padding:.15rem .6rem }
+.species-context { border-top:1px solid var(--line); margin-top:.7rem; padding-top:.65rem; overflow-wrap:anywhere }
+.species-context h4, .species-context p { margin:0 0 .45rem }
+.species-context a { display:inline-block; margin:0 .8rem .35rem 0 }
+.taxon-search { display:flex; align-items:end; gap:.45rem }
+.taxon-search label { min-width:0; flex:1 }
+.taxon-search input { min-width:0; width:100% }

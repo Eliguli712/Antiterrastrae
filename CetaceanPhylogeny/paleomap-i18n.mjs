@@ -1,6 +1,24 @@
 export const mapLocales = ['zh','en','de','el'];
 
 const copy = {
+ copyCoordinates:['复制经纬度','Copy coordinates','Koordinaten kopieren','Αντιγραφή συντεταγμένων'],
+ arcgis:['在 ArcGIS 中定位','Open in ArcGIS','In ArcGIS öffnen','Άνοιγμα στο ArcGIS'],
+ arcgisDiscovery:['在 ArcGIS 中查看现代发现地','Modern discovery site in ArcGIS','Heutiger Fundort in ArcGIS','Σημερινή θέση ευρήματος στο ArcGIS'],
+ zoomLimit:['缩放会细化坐标网格，地形原始格距为 0.1°。ArcGIS 使用现代底图。','Zoom refines the coordinate grid. Original terrain spacing is 0.1°. ArcGIS uses a modern basemap.','Zoomen verfeinert das Gradnetz. Das ursprüngliche Geländeraster beträgt 0,1°. ArcGIS zeigt eine moderne Grundkarte.','Η μεγέθυνση πυκνώνει το πλέγμα. Το αρχικό ανάγλυφο έχει βήμα 0,1°. Το ArcGIS χρησιμοποιεί σύγχρονο υπόβαθρο.'],
+ coordinateGrid:['网格间距 · 经度 {longitude}° · 纬度 {latitude}°','Grid spacing · longitude {longitude}° · latitude {latitude}°','Gitterabstand · Länge {longitude}° · Breite {latitude}°','Βήμα πλέγματος · μήκος {longitude}° · πλάτος {latitude}°'],
+ coordinateModern:['WGS84 · 经度 {longitude}° · 纬度 {latitude}°','WGS84 · longitude {longitude}° · latitude {latitude}°','WGS84 · Länge {longitude}° · Breite {latitude}°','WGS84 · μήκος {longitude}° · πλάτος {latitude}°'],
+ coordinatePaleo:['古地理坐标 · 经度 {longitude}° · 纬度 {latitude}°','Paleo coordinates · longitude {longitude}° · latitude {latitude}°','Paläokoordinaten · Länge {longitude}° · Breite {latitude}°','Παλαιοσυντεταγμένες · μήκος {longitude}° · πλάτος {latitude}°'],
+ coordinatesCopied:['已复制经度和纬度','Longitude and latitude copied','Längen- und Breitengrad kopiert','Το μήκος και το πλάτος αντιγράφηκαν'],
+ copyUnavailable:['无法访问剪贴板，请选择显示的坐标。','Clipboard unavailable. Select the displayed coordinates to copy them.','Zwischenablage nicht verfügbar. Die angezeigten Koordinaten lassen sich markieren.','Το πρόχειρο δεν είναι διαθέσιμο. Επιλέξτε τις εμφανιζόμενες συντεταγμένες.'],
+ findAndLocate:['定位','Locate','Orten','Εντοπισμός'],
+ geologicalInterval:['定位年代所在的地质时段','Geological interval at mapped age','Geologischer Abschnitt am dargestellten Alter','Γεωλογικό διάστημα στη χαρτογραφημένη ηλικία'],
+ speciesContext:['物种与演化证据','Species and evolutionary evidence','Art und Evolutionsevidenz','Είδος και εξελικτικά στοιχεία'],
+ speciesSource:['物种资料来源','Species profile source','Quelle des Artprofils','Πηγή του προφίλ είδους'],
+ tohoraonepuPlacement:['原论文将该物种归入凯克诺齿鲸科，位于所取样龙王鲸类的冠向一侧、现代鲸类冠群之外。该科的分支支持较弱。','The published trees place this species in Kekenodontidae, crownward of the sampled basilosaurids and outside Neoceti. Support for Kekenodontidae is weak.','In den publizierten Stammbäumen gehört die Art zu den Kekenodontidae, näher an der Kronengruppe als die untersuchten Basilosauriden und außerhalb der Neoceti. Die Kekenodontidae sind schwach gestützt.','Στα δημοσιευμένα δέντρα το είδος ανήκει στα Kekenodontidae, πιο κοντά στην ομάδα στέμματος από τους δειγματοληπτημένους βασιλοσαυρίδες και εκτός των Neoceti. Η υποστήριξη των Kekenodontidae είναι ασθενής.'],
+ speciationAge:['化石年龄范围为已知记录。该物种分化的确切时间仍不确定。','The fossil interval dates the known record. The exact time of speciation remains uncertain.','Das Fossilintervall datiert den bekannten Fund. Die genaue Zeit der Artbildung bleibt unsicher.','Το διάστημα χρονολογεί το γνωστό απολίθωμα. Η ακριβής στιγμή ειδογένεσης παραμένει αβέβαιη.'],
+ lineageInAtlas:['在图谱中查看演化位置','View evolutionary placement in the atlas','Position im Evolutionsatlas anzeigen','Προβολή εξελικτικής θέσης στον άτλαντα'],
+ readFossil:['查看 {taxon} 化石与演化资料','View fossil and evolutionary details for {taxon}','Fossil- und Evolutionsdetails zu {taxon} anzeigen','Στοιχεία απολιθώματος και εξέλιξης για {taxon}'],
+ closeFossil:['关闭','Close','Schließen','Κλείσιμο'],
  title:['新生代古地理重建','Cenozoic paleogeography','Paläogeografie des Känozoikums','Παλαιογεωγραφία του Καινοζωικού'],
  skip:['跳到交互地图','Skip to interactive map','Zur interaktiven Karte','Μετάβαση στον διαδραστικό χάρτη'],
  navigation:['页面导航','Page navigation','Seitennavigation','Πλοήγηση στη σελίδα'],
@@ -31,6 +49,8 @@ const copy = {
  ageAria:['距今年代，以百万年为单位','Age in millions of years before present','Alter in Millionen Jahren vor heute','Ηλικία σε εκατομμύρια χρόνια πριν από σήμερα'],
  play:['播放','Play','Abspielen','Αναπαραγωγή'],
  pause:['暂停','Pause','Pause','Παύση'],
+ loadingPlayback:['正在准备播放所需的切片…','Preparing map playback…','Wiedergabe wird vorbereitet…','Προετοιμασία αναπαραγωγής χάρτη…'],
+ playbackError:['部分切片加载失败。请重新点击播放。','Some source maps could not load. Press Play to retry.','Einige Quellkarten konnten nicht geladen werden. Erneut auf Abspielen klicken.','Ορισμένοι χάρτες δεν φορτώθηκαν. Πατήστε Αναπαραγωγή για νέα προσπάθεια.'],
  step:['取样步长','Sampling step','Abtastschritt','Βήμα δειγματοληψίας'],
  step100k:['10 万年','100,000 years','100.000 Jahre','100.000 έτη'],
  step10k:['1 万年','10,000 years','10.000 Jahre','10.000 έτη'],
@@ -117,7 +137,7 @@ const continentNames={
 };
 
 export function mapLanguage(requested) {
- return mapLocales.includes(requested)?requested:'zh';
+ return mapLocales.includes(requested)?requested:'en';
 }
 export function mapCopy(key,lang,values={}) {
  return (copy[key]?.[mapLocales.indexOf(lang)]||copy[key]?.[1]||key)

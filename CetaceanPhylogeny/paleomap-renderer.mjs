@@ -1,6 +1,9 @@
 const radians = Math.PI / 180;
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
-export const wrapLongitude = longitude => ((longitude + 180) % 360 + 360) % 360 - 180;
+export function wrapLongitude(longitude) {
+ const wrapped=longitude%360;
+ return wrapped>=180?wrapped-360:wrapped< -180?wrapped+360:wrapped;
+}
 
 export function mapCamera(width, height, view) {
  const lon = view.longitude * radians;
@@ -13,7 +16,7 @@ export function mapCamera(width, height, view) {
  const radius = Math.min(width, height) * .47 * view.zoom;
  const flatWidth = Math.min(width * .484, height * .934) * view.zoom;
  const flatHeight = flatWidth / 2;
- return {width,height,right,up,center,radius,flatWidth,flatHeight,
+ return {width,height,right,up,center,radius,flatWidth,flatHeight,zoom:view.zoom,
   projection:view.projection,longitude:view.longitude,latitude:view.latitude};
 }
 
@@ -23,12 +26,13 @@ export function projectPoint(longitude, latitude, camera) {
  if (projection==='flat') {
   const x=width/2+wrapLongitude(longitude-camera.longitude)/180*flatWidth;
   const y=height/2-(Math.sin(latitude*radians)-Math.sin(camera.latitude*radians))*flatHeight;
-  return {x,y,visible:x>=0&&x<=width&&y>=0&&y<=height};
+  return {x,y,front:true,visible:x>=0&&x<=width&&y>=0&&y<=height};
  }
  const lon=longitude*radians,lat=latitude*radians;
  const v=[Math.cos(lat)*Math.cos(lon),Math.cos(lat)*Math.sin(lon),Math.sin(lat)];
  const x=width/2+dot(v,camera.right)*radius,y=height/2-dot(v,camera.up)*radius;
- return {x,y,visible:dot(v,camera.center)>=0&&x>=0&&x<=width&&y>=0&&y<=height};
+ const front=dot(v,camera.center)>=0;
+ return {x,y,front,visible:front&&x>=0&&x<=width&&y>=0&&y<=height};
 }
 
 export function locatePoint(x,y,camera) {
@@ -44,7 +48,7 @@ export function locatePoint(x,y,camera) {
  if(length>1)return null;
  const z=Math.sqrt(1-length);
  const v=camera.right.map((axis,index)=>axis*sx+camera.up[index]*sy+camera.center[index]*z);
- return {longitude:Math.atan2(v[1],v[0])/radians,latitude:Math.asin(clamp(v[2],-1,1))/radians};
+ return {longitude:Math.atan2(v[1],v[0])/radians,latitude:Math.atan2(v[2],Math.hypot(v[0],v[1]))/radians};
 }
 
 function interpolateGrid(point,spec,sample) {
@@ -75,7 +79,7 @@ uniform isampler2DArray u_raster;
 uniform sampler2D u_modern;
 uniform vec2 u_size, u_flat, u_gap;
 uniform float u_radius, u_longitude, u_latitude, u_t, u_h, u_blend;
-uniform int u_projection, u_mode, u_graticule, u_hasRaster;
+uniform int u_projection, u_mode, u_hasRaster;
 uniform vec3 u_right, u_up, u_center;
 uniform vec4 u_grid, u_derivYoung, u_derivOld;
 uniform ivec4 u_indices;
@@ -150,12 +154,6 @@ void main(){
    result*=1.+dot(delta,vec2(-.33,.64));
   }
  }else result=vec3(.087,.20,.28);
- if(u_graticule==1){
-  vec2 g=coord/30.;
-  vec2 dist=abs(fract(g+.5)-.5)/max(fwidth(g),vec2(.001));
-  float line=1.-smoothstep(.18,.8,min(dist.x,dist.y));
-  result=mix(result,vec3(.56,.71,.76),line*.20);
- }
  color=vec4(result*shade,1.);
 }`;
 
@@ -220,7 +218,7 @@ class WebGLMap {
  }
  draw(camera,options){
   const gl=this.gl,{canvas}=gl;
-  const {grid,model,modern,mode,graticule}=options;
+  const {grid,model,modern,mode}=options;
   if(grid)this.setGrid(grid);
   this.setModern(modern);
   gl.viewport(0,0,canvas.width,canvas.height);
@@ -237,7 +235,6 @@ class WebGLMap {
   uniform('u_right','3fv',camera.right);
   uniform('u_up','3fv',camera.up);
   uniform('u_center','3fv',camera.center);
-  uniform('u_graticule','1i',Number(graticule));
   uniform('u_mode','1i',mode==='modern'?2:mode==='difference'?1:0);
   uniform('u_hasRaster','1i',Number(Boolean(grid&&model)));
   if(grid&&model){
@@ -267,7 +264,7 @@ function gradient(stops,value,output,index){
 
 class CanvasMap {
  constructor(canvas){this.ctx=canvas.getContext('2d',{alpha:false});}
- draw(camera,{grid,model,modern,mode,graticule}) {
+ draw(camera,{grid,model,modern,mode}) {
   const canvas=this.ctx.canvas,scale=canvas.width/camera.width;
   if(modern&&modern!==this.modern){
    const raster=document.createElement('canvas');
@@ -294,16 +291,13 @@ class CanvasMap {
     if(mode==='difference')gradient(difference,Math.abs(value-heightAt(point,grid,model,true)),data,index);
     else gradient(stops,value,data,index);
    }
-   if(graticule&&(Math.abs(point.latitude%30)<.16||Math.abs(point.longitude%30)<.2)){
-    for(let k=0;k<3;k++)data[index+k]=data[index+k]*.8+32;
-   }
   }
   this.ctx.putImageData(image,0,0);
  }
 }
 
 export function makeReliefRenderer(canvas) {
- let painter;
+ let painter,precisionPainter;
  function activateFallback(){
   const replacement=canvas.cloneNode();
   canvas.replaceWith(replacement);
@@ -314,8 +308,28 @@ export function makeReliefRenderer(canvas) {
  catch {activateFallback();}
  return {
   get canvas(){return canvas;},
-  get fallback(){return painter instanceof CanvasMap;},
+  get fallback(){return painter instanceof CanvasMap||Boolean(precisionPainter&&!precisionPainter.ctx.canvas.hidden);},
   draw(camera,options){
+   // A small double-precision raster preserves local relief gradients after
+   // global coordinates exceed the precision of the WebGL fragment shader.
+   if(camera.zoom>2**15&&painter instanceof WebGLMap) {
+    if(!precisionPainter) {
+     const detail=canvas.cloneNode();
+     detail.removeAttribute('id');
+     canvas.after(detail);
+     precisionPainter=new CanvasMap(detail);
+    }
+    const detail=precisionPainter.ctx.canvas;
+    const scale=Math.min(192/camera.width,144/camera.height);
+    detail.width=Math.max(1,Math.round(camera.width*scale));
+    detail.height=Math.max(1,Math.round(camera.height*scale));
+    detail.hidden=false;
+    canvas.hidden=true;
+    precisionPainter.draw(camera,options);
+    return;
+   }
+   canvas.hidden=false;
+   if(precisionPainter)precisionPainter.ctx.canvas.hidden=true;
    try {
     if(painter instanceof WebGLMap&&painter.gl.isContextLost())activateFallback();
     painter.draw(camera,options);

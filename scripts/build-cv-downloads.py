@@ -12,6 +12,8 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+PORTFOLIO_START = '<!-- portfolio-profile:start -->'
+PORTFOLIO_END = '<!-- portfolio-profile:end -->'
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -20,10 +22,16 @@ class Quiet(SimpleHTTPRequestHandler):
 
 
 def main():
+    markdown = (ROOT / 'cv.md').read_text()
+    portfolio = markdown.split(PORTFOLIO_START, 1)[1].split(PORTFOLIO_END, 1)[0]
+    portfolio_html = subprocess.run(['pandoc', '--from=markdown', '--to=html5'],
+                                    input=portfolio, capture_output=True, text=True, check=True).stdout
+    section_break = '\n```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n'
     with tempfile.TemporaryDirectory() as directory:
         stage = Path(directory)
-        subprocess.run(['pandoc', str(ROOT / 'cv.md'), '--reference-doc=' + str(ROOT / 'cv.docx'),
-                        '-o', str(stage / 'cv.docx')], check=True)
+        subprocess.run(['pandoc', '--from=markdown', '--reference-doc=' + str(ROOT / 'cv.docx'),
+                        '-o', str(stage / 'cv.docx')], input=markdown.replace(PORTFOLIO_END, section_break),
+                       text=True, check=True)
         server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
@@ -34,8 +42,20 @@ def main():
                     args=['--no-sandbox', '--disable-dev-shm-usage'])
                 page = browser.new_page()
                 page.goto(f'http://127.0.0.1:{server.server_port}/cv.html', wait_until='networkidle')
-                page.evaluate('''() => {
+                page.add_style_tag(content='''@media print {
+                  .manuscripts, .exhibit-shortcuts, .liveorca-counts { display: none !important; }
+                  .portable-portfolio { break-after: page; }
+                  .portable-portfolio p { margin: 5px 0; }
+                  .portable-portfolio h3 { margin-top: 9px; }
+                  .portable-portfolio a { color: var(--accent); text-decoration: underline; }
+                  .research-pub-list small, .research-pub-list .pub-state { margin-inline-start: .35em; }
+                }''')
+                page.evaluate('''portfolio => {
                   document.title='Eliguli Han | Research CV';
+                  const profile=document.createElement('section');
+                  profile.className='portable-portfolio';
+                  profile.innerHTML=portfolio;
+                  document.querySelector('#cv > .summary').after(profile);
                   for (const link of document.querySelectorAll('a[href]')) {
                     const url=new URL(link.href);
                     if(url.hostname==='127.0.0.1') link.href='https://eliguli712.github.io/Antiterrastrae'+url.pathname+url.search+url.hash;
@@ -46,7 +66,7 @@ def main():
                     const link=document.createElement('a'); link.href=paper.href;
                     title.replaceWith(link); link.append(title);
                   }
-                }''')
+                }''', portfolio_html)
                 page.pdf(path=str(stage / 'cv.pdf'), prefer_css_page_size=True, print_background=False)
                 browser.close()
         finally:
@@ -56,6 +76,7 @@ def main():
         normalized = ' '.join(text.lower().split())
         compact = re.sub(r'\s+', '', normalized)
         assert 'researchpublications' in compact and 'workinprogress' in compact
+        assert 'astraeuskrystallisia' in compact and 'xsci.2612.0011' in compact and 'xsci.2611.004y' in compact
         assert '223 pdf' not in normalized, 'The research CV must not print the entire works directory'
         assert (stage / 'cv.pdf').read_bytes().startswith(b'%PDF-')
         source = (ROOT / 'cv.html').read_text()

@@ -6,9 +6,43 @@ New York University · Mathematics & Computer Science Undergraduate
 
 New York, NY · hh3494@nyu.edu · github.com/Eliguli712 · LinkedIn
 
-[CV and project portfolio](https://eliguli712.github.io/Antiterrastrae/cv.html)
+[LiveOrca.com · CV and project portfolio](https://liveorca.com/)
 
 Mathematics and computer science undergraduate developing computational approaches to animal anatomy, acoustics and environmental perception. Research interests include fossil cetacean cranial anatomy, temnospondyl biomechanics, and the connection between three-dimensional geometry and biological function.
+
+<!-- portfolio-profile:start -->
+## Portfolio Introduction
+
+**Astraeus Krystallisia** · [@eliguli.bsky.social](https://bsky.app/profile/eliguli.bsky.social) · sein/seid
+
+NYU Class of 2028, majoring in mathematics and computer science. Amateur paleontologist, artist, and digital museum curator. My work spans independent paleobiomechanics research with an American Museum of Natural History (AMNH) focus and creative writing, including paleobiomechanics fanfiction.
+
+**Research methods and interests** — Stochastic processes, finite element analysis (FEA), and the fast multipole method (FMM). Hellenic and Byzantine cultures and German studies (Germanistik).
+
+[LiveOrca.com](https://liveorca.com/) · [GitHub repositories](https://github.com/Eliguli712?tab=repositories) · [ORCID 0009-0004-5654-6579](https://orcid.org/0009-0004-5654-6579) · [XSci profile](https://xsci.com/profile/6c0be38d-e996-4ce3-a915-47612523b4a3) · [ResearchGate profile](https://www.researchgate.net/profile/Eliguli-Han)
+
+### Current Projects & Academic Research
+
+- **[Orca Simulator](https://liveorca.com/orca/gallery)** — Interactive killer whale anatomy and measured movement.
+- **[Ancient Greek Semantic Graphs](https://liveorca.com/publications/reader?paper=ancient-greek-semantic-dags)** — Inspectable semantic graphs and corpus evaluation.
+- **Cetacean Phylogeny** — [Evolutionary atlas](https://liveorca.com/CetaceanPhylogeny/atlas?lang=en&tree=cetacea-time&view=radial&taxon=Cynthiacetus+peruvianus), [evolution in sound](https://liveorca.com/CetaceanPhylogeny/sonification?lang=en&taxon=Cynthiacetus+peruvianus), and [playable paleogeographic map, 55 Ma to present](https://liveorca.com/CetaceanPhylogeny/paleomap?age=55).
+- **[FAAV AvianJet Performance Replication](https://liveorca.com/faav)** — Independent aero- and hydrodynamics replication based on the MIT AURA Lab and EPFL team's work. [Avian Simulation](https://liveorca.com/aviansimulation?lang=en&mode=swim).
+- **[Cynthiacetus Curation](https://liveorca.com/cynthiacetus-body)** — Full-resolution V4 skeleton with 7,826,442 triangles, 401 parts, anatomical colouring, and articulated jaw and spine motion.
+
+### Game Development, Creative Work & Cartography
+
+- **[Cetacean: Evolution](https://liveorca.com/antiterrastrae?demo=1#antiterrastrae)** — The *Antiterrastrae* prototype. *Antiterrastrae* and *Drachu* explore non-anthropocentric civilisation and evolutionary niches for the stage.
+- **Proposed talk** — *When Two Worlds Meet: A Collision of Biodiversity and Modernity*.
+- **Creative projects** — *Genera Cetacea — Dinosauria of Our Era* and *Jenseits über Bioethnographie und nichtmenschliche Entitäten von Erkenntnis und Nachbewusstsein*.
+- **[Moling Atlas](https://eliguli712.github.io/moling-atlas-mobile/)** — Maps and cartography.
+
+### Selected Preprints & Repository Records
+
+- **Concurrent noise can strictly increase the quantum Fisher information of a fixed sensing protocol: an exactly solvable example**. [XSci · DOI 10.66977/xsci.2612.0011](https://xsci.com/manuscript/9aa0bf4f-8989-4fd2-b653-7400d7995fa6), [ResearchGate](https://www.researchgate.net/publication/418968770_Concurrent_noise_can_strictly_increase_the_quantum_Fisher_information_of_a_fixed_sensing_protocol_an_exactly_solvable_example).
+- **Tooth-scale Stress Localisation in a µCT-derived Otodus megalodon Model: Calibrated Geometry, Numerical Verification and Regional Sensitivity**. [XSci · DOI 10.66977/xsci.2611.004y](https://xsci.com/manuscript/76d3fbc3-ae8b-42eb-87bf-49952d972339), [ResearchGate · corresponding edition](https://www.researchgate.net/publication/418429296_Tooth-scale_Stress_Localisation_in_a_CT-derived_Otodus_megalodon_Model_Calibrated_Geometry_Numerical_Verification_and_Regional_Sensitivity), [ResearchGate · DOI 10.66977/xsci.2611.005x edition](https://www.researchgate.net/publication/418495035_Tooth-scale_Stress_Localisation_in_a_CT-derived_Otodus_megalodon_Model_Calibrated_Geometry_Numerical_Verification_and_Regional_Sensitivity).
+
+**HAL (France)** — Repository availability reported by the author.
+<!-- portfolio-profile:end -->
 
 ## Research Publications
 

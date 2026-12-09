@@ -1,83 +1,93 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b2029">
-<meta name="description" content="在鲸类演化图谱中探索 55 Ma 至今的古地理。对 PALEOMAP 0.1° 古高程和古海深切片做时间插值，并与古生物数据库的化石发现地对照。">
-<title>新生代古地理重建 · CetaceanPhylogeny</title>
+<meta name="description" content="Explore 55 million years of Cenozoic paleogeography on the cetacean evolution atlas. Interpolate original 0.1° PALEOMAP terrain grids and compare them with fossil localities from the Paleobiology Database.">
+<title>Cenozoic paleogeography · CetaceanPhylogeny</title>
 <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/paleomap">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./paleomap.css">
 </head>
 <body>
-<a class="skip" href="#workspace" data-map-copy="skip">跳到交互地图</a>
+<a class="skip" href="#workspace" data-map-copy="skip">Skip to interactive map</a>
 <header class="masthead">
- <a class="brand" href="./atlas.html?lang=zh"><span class="brand-mark" aria-hidden="true">◈</span> Cetacean<span>Phylogeny</span></a>
- <nav aria-label="页面导航" data-map-aria="navigation"><a href="./atlas.html?lang=zh" data-map-copy="atlas">演化图谱</a><a href="./sonification.html?lang=zh" data-map-copy="score">演化声谱</a><a href="#method" data-map-copy="methods">数据与方法</a></nav>
- <label class="language-control"><span class="sr-only" data-map-copy="language">语言</span><select id="map-language"><option value="zh">中文</option><option value="en">English</option><option value="de">Deutsch</option><option value="el">Ελληνικά</option></select></label>
+ <a class="brand" href="./atlas.html?lang=en"><span class="brand-mark" aria-hidden="true">◈</span> Cetacean<span>Phylogeny</span></a>
+ <nav aria-label="Page navigation" data-map-aria="navigation"><a href="./atlas.html?lang=en" data-map-copy="atlas">Evolution atlas</a><a href="./sonification.html?lang=en" data-map-copy="score">Evolution in sound</a><a href="#method" data-map-copy="methods">Data and methods</a></nav>
+ <label class="language-control"><span class="sr-only" data-map-copy="language">Language</span><select id="map-language"><option value="en" selected>English</option><option value="zh">中文</option><option value="de">Deutsch</option><option value="el">Ελληνικά</option></select></label>
 </header>
 <main>
  <header class="intro">
-  <p class="kicker" data-map-copy="kicker">始新世至今 · 古地理重建</p>
-  <h1 data-map-copy="headline">古海洋与化石发现地</h1>
-  <p class="intro-copy" data-map-copy="intro">从距今 5500 万年至今，在古高程与海底深度上对照鲸类化石的古坐标和现代发现地。</p>
+  <p class="kicker" data-map-copy="kicker">Eocene to present · Paleogeography</p>
+  <h1 data-map-copy="headline">Ancient oceans and fossil localities</h1>
+  <p class="intro-copy" data-map-copy="intro">Compare cetacean fossil paleocoordinates and modern discovery sites against reconstructed elevations and seafloor depths from 55 million years ago to the present.</p>
  </header>
  <div class="workspace" id="workspace">
-  <section class="map-panel" aria-label="古地理地图" data-map-aria="map">
+  <section class="map-panel" aria-label="Paleogeographic map" data-map-aria="map">
    <div class="map-toolbar">
-    <div class="switch" aria-label="地图坐标" data-map-aria="coordinates"><button id="paleo-mode" type="button" aria-pressed="true" data-map-copy="paleo">古地理</button><button id="modern-mode" type="button" aria-pressed="false" data-map-copy="modern">现代发现地</button></div>
-    <div class="switch" aria-label="地图投影" data-map-aria="projection"><button id="flat" type="button" aria-pressed="true" data-map-copy="flat">等面积地图</button><button id="globe" type="button" aria-pressed="false" data-map-copy="globe">三维球面</button></div>
-    <button id="fit" type="button" data-map-copy="reset">重置视角</button>
+    <div class="switch" aria-label="Map coordinates" data-map-aria="coordinates"><button id="paleo-mode" type="button" aria-pressed="true" data-map-copy="paleo">Paleogeography</button><button id="modern-mode" type="button" aria-pressed="false" data-map-copy="modern">Modern localities</button></div>
+    <div class="switch" aria-label="Map projection" data-map-aria="projection"><button id="flat" type="button" aria-pressed="true" data-map-copy="flat">Equal-area map</button><button id="globe" type="button" aria-pressed="false" data-map-copy="globe">Spherical globe</button></div>
+    <button id="fit" type="button" data-map-copy="reset">Reset view</button>
    </div>
-   <div class="map-stage" id="map-stage" tabindex="0" role="group" aria-label="交互地图，方向键平移，正负号缩放" data-map-aria="interactive">
+   <div class="map-stage" id="map-stage" tabindex="0" role="group" aria-label="Interactive map. Use arrow keys to pan and plus or minus to zoom." data-map-aria="interactive">
     <canvas id="relief" aria-hidden="true"></canvas>
     <canvas id="points" aria-hidden="true"></canvas>
-    <div class="map-readout"><output id="map-status" role="status" data-map-copy="loadingGrid">正在读取古地理网格…</output><output id="probe"></output></div>
-    <div class="zoom" aria-label="地图缩放" data-map-aria="zoom"><button id="zoom-in" type="button" aria-label="放大" data-map-aria="zoomIn">+</button><button id="zoom-out" type="button" aria-label="缩小" data-map-aria="zoomOut">−</button></div>
+    <button id="selected-map-marker" class="selected-map-marker" type="button" hidden></button>
+    <div class="map-readout"><output id="map-status" role="status" data-map-copy="loadingGrid">Loading paleogeographic grids…</output><output id="probe"></output></div>
+    <div class="zoom" aria-label="Map zoom" data-map-aria="zoom"><button id="zoom-in" type="button" aria-label="Zoom in" data-map-aria="zoomIn">+</button><button id="zoom-out" type="button" aria-label="Zoom out" data-map-aria="zoomOut">−</button></div>
    </div>
-   <div class="map-caption"><span id="scale-caption">高程与海深（米）</span><div class="ramp" id="ramp" aria-hidden="true"></div><span id="scale-range">−6000 · 0 · +4000</span><span class="point-key"><i></i> <span data-map-copy="fossil">化石发现地</span></span></div>
+   <div class="map-coordinates">
+    <output id="coordinate-value"></output><button id="copy-coordinates" type="button" data-map-copy="copyCoordinates">Copy coordinates</button>
+    <a id="arcgis-coordinates" href="https://www.arcgis.com/apps/mapviewer/index.html" target="_blank" rel="noopener" data-map-copy="arcgis">Open in ArcGIS</a>
+    <output id="graticule-scale"></output><span data-map-copy="zoomLimit">Zoom refines the coordinate grid. Original terrain spacing is 0.1°.</span><span class="sr-only" id="copy-status" role="status"></span>
+   </div>
+   <article id="map-fossil-detail" class="map-fossil-detail" tabindex="-1" hidden></article>
+   <div class="map-caption"><span id="scale-caption">Elevation and depth (m)</span><div class="ramp" id="ramp" aria-hidden="true"></div><span id="scale-range">−6000 · 0 · +4000</span><span class="point-key"><i></i> <span data-map-copy="fossil">Fossil locality</span></span></div>
    <section class="timeline" aria-labelledby="timeline-title">
-    <div class="timeline-head"><div><h2 id="timeline-title" data-map-copy="age">重建年代</h2><p id="generation"></p></div><output class="big-age" id="age-display" for="age">13.82 Ma</output></div>
-    <div class="stages" id="stages" aria-label="地质期" data-map-aria="intervals"></div>
-    <label class="sr-only" for="age" data-map-copy="ageAria">距今年代，以百万年为单位</label>
-    <input id="age" type="range" min="0" max="55" step="any" value="13.8">
+    <div class="timeline-head"><div><h2 id="timeline-title" data-map-copy="age">Reconstruction age</h2><p id="generation"></p></div><output class="big-age" id="age-display" for="age">55 Ma</output></div>
+    <div class="stages" id="stages" aria-label="Geological intervals" data-map-aria="intervals"></div>
+    <label class="sr-only" for="age" data-map-copy="ageAria">Age in millions of years before present</label>
+    <input id="age" type="range" min="0" max="55" step="any" value="55">
     <div class="time-boundaries"><span id="range-older">55 Ma</span><span id="range-younger">0 Ma</span></div>
     <div class="timeline-controls">
-     <button id="play" class="primary" type="button" aria-pressed="false" data-map-copy="play">播放</button>
-     <label><span data-map-copy="step">取样步长</span><select id="precision"><option value="0.1" data-map-copy="step100k">10 万年</option><option value="0.01" data-map-copy="step10k">1 万年</option><option value="0.0001" data-map-copy="step100">100 年</option></select></label>
-     <label><span data-map-copy="ageMa">距今年代（Ma）</span><input id="time-number" type="number" step="any" min="0" max="55" value="13.8"></label>
-     <label><span data-map-copy="extent">时间范围</span><select id="extent"><option value="miocene" data-map-copy="miocene">兰盖期至托尔托纳期</option><option value="all" selected data-map-copy="all">完整范围 · 55 Ma 至今</option></select></label>
+     <button id="play" class="primary" type="button" aria-pressed="false" data-map-copy="play">Play</button>
+     <label><span data-map-copy="step">Sampling step</span><select id="precision"><option value="0.1" data-map-copy="step100k">100,000 years</option><option value="0.01" data-map-copy="step10k">10,000 years</option><option value="0.0001" data-map-copy="step100">100 years</option></select></label>
+     <label><span data-map-copy="ageMa">Age (Ma)</span><input id="time-number" type="number" step="any" min="0" max="55" value="55"></label>
+     <label><span data-map-copy="extent">Time span</span><select id="extent"><option value="miocene" data-map-copy="miocene">Langhian through Tortonian</option><option value="all" selected data-map-copy="all">Full range · 55 Ma to present</option></select></label>
     </div>
-    <div class="source-slices" id="source-slices" aria-label="官方原始切片" data-map-aria="sourceMaps"></div>
+    <div class="source-slices" id="source-slices" aria-label="Original source maps" data-map-aria="sourceMaps"></div>
    </section>
   </section>
   <aside class="side-panel">
    <section class="controls-panel" aria-labelledby="layers-title">
-    <h2 id="layers-title" data-map-copy="layers">重建图层</h2>
-    <label><span data-map-copy="method">时间插值</span><select id="method-select"><option value="variational" data-map-copy="variational">约束变分插值</option><option value="linear" data-map-copy="linear">线性插值</option></select></label>
-    <label><span data-map-copy="terrainLayer">地形显示</span><select id="field"><option value="terrain" data-map-copy="terrain">高程与海深</option><option value="difference" data-map-copy="difference">变分与线性差值</option></select></label>
-    <label class="check"><input type="checkbox" id="graticule" checked> <span data-map-copy="graticule">显示经纬网</span></label>
-    <p class="muted fine" data-map-copy="cadence">官方切片间隔为 500 万年。较细的取样步长只细分插值画面，地质年代的不确定性仍由源资料决定。</p>
+    <h2 id="layers-title" data-map-copy="layers">Reconstruction layers</h2>
+    <label><span data-map-copy="method">Time interpolation</span><select id="method-select"><option value="variational" data-map-copy="variational">Constrained variational interpolation</option><option value="linear" data-map-copy="linear">Linear interpolation</option></select></label>
+    <label><span data-map-copy="terrainLayer">Terrain layer</span><select id="field"><option value="terrain" data-map-copy="terrain">Elevation and depth</option><option value="difference" data-map-copy="difference">Variational–linear difference</option></select></label>
+    <label class="check"><input type="checkbox" id="graticule" checked> <span data-map-copy="graticule">Show graticule</span></label>
+    <p class="muted fine" data-map-copy="cadence">Source maps are 5 million years apart. Finer steps sample the interpolation. The source evidence still governs geological uncertainty.</p>
    </section>
    <section class="controls-panel discoveries" aria-labelledby="discoveries-title">
-    <h2 id="discoveries-title" data-map-copy="discoveries">化石发现地区</h2>
-    <label><span data-map-copy="find">查找物种或属</span><input id="taxon" type="search" list="taxa" placeholder="中文名或学名" data-map-placeholder="searchPlaceholder" autocomplete="off"></label>
+    <h2 id="discoveries-title" data-map-copy="discoveries">Fossil discovery regions</h2>
+    <form id="taxon-search" class="taxon-search">
+     <label><span data-map-copy="find">Find a species or genus</span><input id="taxon" type="search" list="taxa" placeholder="Scientific or Chinese name" data-map-placeholder="searchPlaceholder" autocomplete="off"></label>
+     <button type="submit" data-map-copy="findAndLocate">Locate</button>
+    </form>
     <datalist id="taxa"></datalist>
-    <label><span data-map-copy="country">发现国家或地区</span><select id="country"><option value="" data-map-copy="allCountries">全部国家或地区</option></select></label>
-    <label class="check"><input type="checkbox" id="active-only" checked> <span data-map-copy="activeOnly">仅显示所选年代相交的记录</span></label>
-    <p id="occurrence-count" class="muted fine" role="status" data-map-copy="loadingOccurrences">正在读取化石记录…</p>
-    <div id="discovery-list" class="discovery-list" aria-label="化石发现地列表" data-map-aria="discoveryList"></div>
+    <label><span data-map-copy="country">Discovery country or region</span><select id="country"><option value="" data-map-copy="allCountries">All countries and regions</option></select></label>
+    <label class="check"><input type="checkbox" id="active-only" checked> <span data-map-copy="activeOnly">Only records overlapping the selected age</span></label>
+    <p id="occurrence-count" class="muted fine" role="status" data-map-copy="loadingOccurrences">Loading fossil records…</p>
+    <div id="discovery-list" class="discovery-list" aria-label="List of fossil localities" data-map-aria="discoveryList"></div>
     <article id="site-detail" class="site-detail" hidden></article>
    </section>
   </aside>
  </div>
  <section id="method" class="method-panel" aria-labelledby="method-title">
-  <h2 id="method-title" data-map-copy="methods">数据与方法</h2>
+  <h2 id="method-title" data-map-copy="methods">Data and methods</h2>
   <div class="method-grid">
-   <div><h3 data-map-copy="reliefMethod">古地形与年代</h3><p data-map-copy="terrainDescription">Scotese 与 Wright 的 PALEOMAP PaleoDEM 提供从 55 Ma 至今每隔 5 Ma 的原始切片，格距为 0.1°。中间画面在同一经纬网格估算。</p><div class="source-links"><a href="https://zenodo.org/records/5460860" data-map-copy="sourceCredit">PALEOMAP 数据、署名及许可</a><a href="https://zenodo.org/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip?download=1" data-map-copy="archive">下载完整官方 NetCDF ZIP</a><a href="https://stratigraphy.org/chart/" data-map-copy="ics">国际地层委员会年代图</a></div></div>
-   <div><h3 data-map-copy="fitTitle">拟合与验证</h3><p data-map-copy="fitDescription">变分模型通过约束时间曲线的曲率和斜率，在相邻切片之间估算高程与海深。留出切片与线性基准用于衡量模型误差。地形差值图体现两种插值的分歧。</p><div id="validation"></div></div>
-   <div><h3 data-map-copy="fossilCoords">化石坐标</h3><p data-map-copy="fossilDescription">发现国家、地区和地层来自古生物数据库。古坐标采用数据库返回的古板块重建坐标，年代取该记录年龄区间的中点。现代发现地使用数据库现今坐标和 Natural Earth 陆地边界。古坐标与 PALEOMAP 使用的板块模型不同，叠放时保留这种差异和原始坐标。</p><div class="source-links"><a href="https://paleobiodb.org/navigator/">PBDB Navigator</a><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/" data-map-copy="naturalEarth">Natural Earth 现代陆地</a></div></div>
+   <div><h3 data-map-copy="reliefMethod">Terrain and age</h3><p data-map-copy="terrainDescription">Scotese and Wright’s PALEOMAP PaleoDEM provides 0.1° grids every 5 Ma from 55 Ma to the present. Intermediate terrain is estimated on the same geographic grid. Source-age grid values are preserved.</p><div class="source-links"><a href="https://zenodo.org/records/5460860" data-map-copy="sourceCredit">PALEOMAP data, credit, and license</a><a href="https://zenodo.org/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip?download=1" data-map-copy="archive">Download the official NetCDF archive</a><a href="https://stratigraphy.org/chart/" data-map-copy="ics">International Chronostratigraphic Chart</a></div></div>
+   <div><h3 data-map-copy="fitTitle">Model fit and validation</h3><p data-map-copy="fitDescription">The variational model constrains temporal curvature and slopes between source maps. Omitted slices and a linear baseline measure model differences. The difference layer shows the absolute gap between the two methods.</p><div id="validation"></div></div>
+   <div><h3 data-map-copy="fossilCoords">Fossil coordinates</h3><p data-map-copy="fossilDescription">The Paleobiology Database provides discovery regions, formations, and paleocoordinates. Paleocoordinates use the midpoint of the fossil age range and a different plate model from the PALEOMAP terrain. Modern land outlines are from Natural Earth.</p><div class="source-links"><a href="https://paleobiodb.org/navigator/">PBDB Navigator</a><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/" data-map-copy="naturalEarth">Natural Earth modern outlines</a></div></div>
   </div>
  </section>
 </main>
