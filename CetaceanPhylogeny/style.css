@@ -9,23 +9,3 @@
 
 /* Readable interface labels; small type is reserved for plot metadata. */
 .eyebrow,.rail-title,.new-label,.select-field label,.source-chip,.detail-kicker,.detail-metadata span,.detail-section-title,.time-data dt,.detail-source,.record-meta,.source-card .source-year,.zoom-level,.gesture-hint,.rail-footer small{font-size:12px}.select-field select,.view-switch button span,.search-area input,.check,.workspace-footer button,.relative-list button,.focus-button,.text-button,.catalogue-launch strong,.rail-note p{font-size:14px}.workspace-footer>span,.below-explorer p,.source-card a,.source-card button,.record-actions{font-size:12px}.record-card p,.method-points p,.method-copy{font-size:14px}.languages button{font-size:14px}@media(max-width:730px){.masthead{padding:0 12px;gap:5px}.brand{font-size:19px;gap:6px}.brand svg{width:25px;height:25px}.languages{padding-left:0}.languages button{font-size:13px;min-width:28px}.intro .eyebrow{font-size:11px}.select-field label{font-size:11px}.select-field select{font-size:13px}.view-switch button span{font-size:12px}.lineage-filters button{font-size:13px}.chart-topline .source-chip{font-size:11px}.chart-topline p{font-size:12px;max-width:245px}.check{font-size:12px}.workspace-footer button{font-size:12px}.detail-panel .description,.relative-list button,.record-card p{font-size:14px}.detail-metadata span,.time-data dt,.detail-section-title,.detail-source,.below-explorer p{font-size:12px}.catalogue-note{font-size:14px}.search-area input{font-size:14px}}
-
-.pbdb-occurrences { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .7rem; }
-.pbdb-occurrences summary { font-weight: 700; cursor: pointer; }
-.pbdb-body p { margin: .65rem 0; }
-.pbdb-body a { color: var(--accent, #83e5d9); }
-.pbdb-body .focus-button { margin: 0 .3rem .4rem 0; }
-.pbdb-body [hidden] { display: none; }
-.pbdb-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem; margin-bottom: .55rem; }
-.pbdb-controls label { display: grid; font-size: .8rem; }
-.pbdb-controls select { max-width: 100%; }
-.pbdb-map { display: block; width: 100%; height: auto; border: 1px solid #52727b; background: #142832; }
-.pbdb-map circle { fill: #fcba79; stroke: #071219; stroke-width: .65; }
-.pbdb-graticule { fill: none; stroke: #718e93; stroke-opacity: .55; stroke-width: .35; }
-.pbdb-records { max-height: 14rem; overflow: auto; padding-left: 1rem; }
-.pbdb-records li { margin-bottom: .35rem; }
-.pbdb-records small { display: block; }
-.pbdb-count, .pbdb-note, .pbdb-records { font-size: .8rem; }
-.study-placement h3 { margin: 0; }
-.study-placement p { margin: .45rem 0; }
-.study-placement-link { display: inline-block; padding: .55rem 0; color: var(--accent, #83e5d9); font-size: .9rem; }

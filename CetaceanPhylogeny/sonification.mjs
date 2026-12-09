@@ -2,6 +2,7 @@ import { COLORS, normalise, prepareTree } from './tree-engine.mjs';
 import {localTaxonName} from './taxon-labels.mjs';
 import { measureBranchPalette } from './branch-palette.mjs';
 import {createSoundtrack,noteFrequency,SCORE_BPM} from './soundtrack.mjs';
+import {branchPitch,playBranchMotif} from './branch-music.mjs';
 import {measureGhostLineages,ghostSpansOnPath,ghostBranchColour,GHOST_DASH,GHOST_COPY} from './ghost-lineages.mjs';
 
 import {playLineageSweep,coexistingGroups,SWEEP_MS} from './lineage-sweep.mjs';
@@ -42,22 +43,22 @@ const DETAILS = {
  en:{waveform:'Waveform', spectrum:'Frequency spectrum · 0–2 kHz', library:'Research library', splitKey:'Modeled split', near:'Nearest documented representatives', noActive:'No selected fossil range includes this age.',
  atAge:'Representatives recorded at this age', toneLibrary:'Lineage tones', toneLibraryIntro:'Tap a lineage to hear the pitch used in the score.',
  grid:'Each grid division', elapsed:'Playback duration', branchNote:'Branch lengths represent model time. Audible branch cue lengths are compressed.',
- soundtrackNote:'An instrumental soundtrack plays across the timeline. Short branch and fossil cues are layered over it.',
+ soundtrackNote:'An instrumental score plays across the timeline. Lineage, depth and branch order shape the pitches. Branch splits and fossil bounds have distinct note patterns.',
  gradientKey:'Branch gradients encode distance from the root, the share of displayed descendant tips and distance to the youngest displayed descendant.'},
  de:{waveform:'Wellenform', spectrum:'Frequenzspektrum · 0–2 kHz', library:'Forschungsbibliothek', splitKey:'Modellierte Aufspaltung', near:'Zeitlich nächste belegte Vertreter', noActive:'Kein ausgewähltes Fossilintervall umfasst diesen Zeitpunkt.',
  atAge:'Für dieses Alter belegte Vertreter', toneLibrary:'Klangbibliothek', toneLibraryIntro:'Tippen Sie auf eine Linie, um ihren Ton in der Partitur zu hören.',
  grid:'Pro Rasterteilung', elapsed:'Spieldauer', branchNote:'Die Astlängen zeigen die Modellzeit. Die Astsignale werden hörbar verkürzt.',
- soundtrackNote:'Instrumentalmusik begleitet die gesamte Zeitleiste. Kurze Signale für Äste und Fossilfunde kommen hinzu.',
+ soundtrackNote:'Instrumentalmusik begleitet die Zeitleiste. Abstammungsgruppe, Tiefe und Astfolge prägen die Tonhöhen. Verzweigungen und Altersgrenzen von Fossilien haben eigene Tonfolgen.',
  gradientKey:'Astfarbverläufe zeigen Abstand zur Wurzel, den Anteil dargestellter Nachfahren und Abstand zum jüngsten dargestellten Endtaxon.'},
  el:{waveform:'Κυματομορφή', spectrum:'Φάσμα συχνοτήτων · 0–2 kHz', library:'Ερευνητική βιβλιοθήκη', splitKey:'Εκτιμώμενη διακλάδωση', near:'Χρονικά πλησιέστεροι τεκμηριωμένοι εκπρόσωποι', noActive:'Κανένα επιλεγμένο διάστημα δεν καλύπτει αυτή την ηλικία.',
  atAge:'Καταγεγραμμένοι εκπρόσωποι αυτής της ηλικίας', toneLibrary:'Βιβλιοθήκη ήχων', toneLibraryIntro:'Πατήστε μια γραμμή για να ακούσετε τον αντίστοιχο τόνο.',
  grid:'Ανά υποδιαίρεση', elapsed:'Διάρκεια αναπαραγωγής', branchNote:'Τα μήκη των κλάδων δείχνουν χρόνο του μοντέλου. Οι ήχοι των κλάδων έχουν συντομευμένη διάρκεια.',
- soundtrackNote:'Ορχηστρική μουσική συνοδεύει ολόκληρο το χρονολόγιο. Σύντομοι ήχοι σηματοδοτούν κλάδους και απολιθώματα.',
+ soundtrackNote:'Ορχηστρική μουσική συνοδεύει το χρονολόγιο. Η γενεαλογική ομάδα, το βάθος και η σειρά των κλάδων καθορίζουν τα ύψη των φθόγγων. Οι διακλαδώσεις και τα ηλικιακά όρια απολιθωμάτων έχουν διακριτά μοτίβα.',
  gradientKey:'Οι διαβαθμίσεις δείχνουν την απόσταση από τη ρίζα, το μερίδιο των εμφανιζόμενων απογόνων και την απόσταση από το νεότερο εμφανιζόμενο άκρο.'},
  zh:{waveform:'实时声轨波形', spectrum:'实时频谱 · 0–2 kHz', library:'研究资料库', splitKey:'模型分叉', near:'年代最接近的已记录代表物种', noActive:'所选代表物种的化石区间未覆盖此年代。',
  atAge:'此年代有记录的代表物种', toneLibrary:'支系音色库', toneLibraryIntro:'轻触支系即可试听演化声谱中的音高。',
  grid:'每格时值', elapsed:'完整播放时长', branchNote:'枝长表示模型时间，提示音时长经过压缩。',
- soundtrackNote:'器乐声轨贯穿播放过程，分支和化石界限的提示音叠加在声轨上。',
+ soundtrackNote:'器乐声轨贯穿时间轴。支系、分支深度和顺序影响音高。分叉与化石年代上下界各有不同音型。',
  gradientKey:'分支渐变编码距根节点的距离、显示样本中的后代比例，以及距最晚采样末端的距离。'},
 };
 const CUE_KEYS = {branch:'branchKey',split:'splitKey',early:'earlyKey',late:'lateKey',living:'livingKey'};
@@ -109,15 +110,17 @@ function buildTree(tree) {
  const fullGhostMap=measureGhostLineages(tree);
  let row=0;
  const root=treeSubset(tree.root,representatives,true);
- function index(node,parent=null) {
+ function index(node,parent=null,sibling=0) {
   node.parent=parent;
+  node.depth=parent?parent.depth+1:0;
+  node.sibling=sibling;
   node.ghosts=parent?ghostSpansOnPath(parent.data,node.data,fullGhostMap):[];
   node.age=node.data.age<1e-7?0:node.data.age;
   node.range=boundSpan(node.data.occurrenceMa);
   node.group=node.data.group || 'other';
   state.nodes.push(node);
   if(node.children.length) {
-   node.children.forEach(child=>index(child,node));
+   node.children.forEach((child,indexInClade)=>index(child,node,indexInClade));
    node.y=(node.children[0].y+node.children.at(-1).y)/2;
   } else {
    node.y=122+row++*34;
@@ -135,7 +138,7 @@ function beatAt(age,subdivision=state.division) {
 function cue(node,kind) {
  const start=kind==='branch'?node.parent.age:kind==='early'?node.range[0]:kind==='late'?node.range[1]:node.age;
  const end=kind==='branch'?node.age:start;
- return {node,kind,start,end,midi:midi(node.group),id:node.data.id+':'+kind};
+ return {node,kind,start,end,midi:branchPitch(midi(node.group),node.depth,node.sibling),id:node.data.id+':'+kind};
 }
 function cueLabel(data) {
  const name=data.node.children.length?groupName(data.node.group):localTaxonName(data.node.data.display,state.lang);
@@ -474,19 +477,10 @@ async function prepareAudio() {
 }
 function playCue(data) {
  if(!audio||audio.state!=='running'||!$('sound').checked)return;
- if(voices.size>=12)return;
- const now=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
- const duration=data.kind==='branch'?clamp((data.start-data.end)/state.scale*SECONDS_PER_BEAT,.12,1.75):.28;
- const frequency=noteFrequency(data.midi);
- osc.type=data.kind==='branch'?'triangle':'sine';
- osc.frequency.setValueAtTime(frequency,now);
- if(data.kind==='early'||data.kind==='late')osc.frequency.exponentialRampToValueAtTime(frequency*(data.kind==='early'?1.5:2/3),now+duration*.8);
- gain.gain.setValueAtTime(.0001,now);
- gain.gain.exponentialRampToValueAtTime(.23,now+.025);
- gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
- osc.connect(gain);gain.connect(master);osc.start();osc.stop(now+duration+.015);
- voices.add(osc);wakeSoundtrack();
- osc.onended=()=>{voices.delete(osc);osc.disconnect();gain.disconnect();};
+ const duration=data.kind==='branch'?(data.start-data.end)/state.scale*SECONDS_PER_BEAT:.31;
+ const bottom=state.tips.at(-1)?.y||1;
+ playBranchMotif(audio,master,{midi:data.midi,group:data.node.group,kind:data.kind,duration,pan:1.32*(data.node.y/bottom-.5)},voices);
+ wakeSoundtrack();
 }
 function pause() {
  state.playing=false;cancelAnimationFrame(state.frame);

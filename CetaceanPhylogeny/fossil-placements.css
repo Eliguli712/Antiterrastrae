@@ -25,3 +25,17 @@ section{margin-top:2rem}
 table{width:100%;border-collapse:collapse;text-align:left}
 td,th{padding:.32rem .45rem;border-bottom:1px solid var(--line)}
 tr.best td:last-child{color:var(--accent);font-weight:bold}
+.figure-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(17rem,1fr);gap:.75rem;align-items:start}
+.figure-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.figure-canvas{padding:.4rem;overflow:auto}
+.figure-canvas svg{width:100%;min-width:30rem;display:block}
+.figure-inspector{min-width:0}
+.tree-lines{fill:none;stroke:#8ba9ad;stroke-width:1.05}
+.tree-tip{cursor:pointer}
+.tree-tip rect{fill:transparent}
+.tree-tip text{fill:#deeeeb;font:11.8px system-ui}
+.tree-tip.focal-tip text{fill:#ffcc91;font-weight:750}
+.tree-tip:is(:focus,:hover,.selected-tip) rect{fill:#25504e}
+.tree-tip.playing-tip rect{fill:#42577d}
+.gc{fill:#abc2cb;font:7px system-ui}
+@media(max-width:800px){.figure-layout{grid-template-columns:minmax(0,1fr)}.figure-inspector{grid-row:1}}

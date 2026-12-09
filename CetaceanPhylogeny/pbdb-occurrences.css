@@ -1,0 +1,24 @@
+.pbdb-occurrences { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .7rem; }
+.pbdb-occurrences summary { font-weight: 700; cursor: pointer; }
+.pbdb-body p { margin: .65rem 0; }
+.pbdb-body a { color: var(--accent, #83e5d9); }
+.pbdb-body .focus-button { margin: 0 .3rem .4rem 0; }
+.pbdb-body [hidden] { display: none; }
+.pbdb-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem; margin-bottom: .55rem; }
+.pbdb-controls label { display: grid; font-size: .8rem; }
+.pbdb-controls select { max-width: 100%; }
+.pbdb-map { display: block; width: 100%; height: auto; border: 1px solid #52727b; background: #142832; }
+.pbdb-map circle { fill: #fcba79; stroke: #071219; stroke-width: .65; }
+.pbdb-graticule { fill: none; stroke: #718e93; stroke-opacity: .55; stroke-width: .35; }
+.pbdb-records { max-height: 14rem; overflow: auto; padding-left: 1rem; }
+.pbdb-records li { margin-bottom: .35rem; }
+.pbdb-records small { display: block; }
+.pbdb-count, .pbdb-note, .pbdb-records { font-size: .8rem; }
+.study-placement h3 { margin: 0; }
+.study-placement p { margin: .45rem 0; }
+.study-placement-link { display: inline-block; padding: .55rem 0; color: var(--accent, #83e5d9); font-size: .9rem; }
+.habitat-globe { margin-top: .8rem; padding: .5rem; border: 1px solid #50717a; }
+.habitat-globe canvas { width: 100%; height: auto; display: block; cursor: grab; touch-action: none; }
+.habitat-globe canvas[hidden] { display: none; }
+.habitat-globe .pbdb-controls { margin-top: .5rem; }
+.habitat-globe input[type=range] { max-width: 100%; }

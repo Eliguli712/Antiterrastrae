@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Interactive comparison of all 41 terminals in Corrie and Fordyce’s two published Kekenodontidae consensus trees.">
+ <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/kekenodontid-trees">
+ <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="./fossil-placements.css">
+<link rel="stylesheet" href="./pbdb-occurrences.css">
+ <title>Kekenodontidae source trees | CetaceanPhylogeny</title>
+</head>
+<body>
+<main class="kekenodontid-trees">
+ <nav><a id="atlas-return" href="./atlas.html">CetaceanPhylogeny</a><a id="matrix-return" href="./fossil-placements.html#matrices">Placements and matrices</a></nav>
+ <h1 id="title">Kekenodontidae in Figure 4</h1>
+ <p id="context"></p>
+ <div class="links">
+  <a href="https://doi.org/10.1080/03036758.2023.2297696">Corrie &amp; Fordyce (2024)</a>
+  <a href="https://doi.org/10.6084/m9.figshare.24311248">Source figure and matrix</a>
+ </div>
+ <div class="figure-tools">
+  <button type="button" id="equal" aria-pressed="true">Equal weighting</button>
+  <button type="button" id="implied" aria-pressed="false">Implied weighting</button>
+  <button type="button" id="listen">Play branch sequence</button>
+ </div>
+ <p id="tree-detail" role="status"></p>
+ <div class="figure-layout">
+  <div class="card figure-canvas"><svg id="consensus" role="group" aria-labelledby="title"></svg></div>
+  <aside class="card figure-inspector" id="inspector"></aside>
+ </div>
+</main>
+<script type="module" src="./kekenodontid-trees.mjs"></script>
+</body>
+</html>

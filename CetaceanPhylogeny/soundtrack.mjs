@@ -5,7 +5,15 @@ const progression=[
  [38,45,53,60], // D minor seventh
  [34,41,50,57], // B-flat major seventh
  [41,48,52,57], // F major seventh
- [36,43,50,52]  // C add ninth
+ [36,43,50,52], // C add ninth
+ [43,50,58,65], // G minor seventh
+ [39,46,53,62], // E-flat major seventh
+ [40,47,55,62], // E minor seventh
+ [45,52,55,61], // A dominant seventh
+ [38,45,52,59], // D Dorian color
+ [36,43,55,64],
+ [46,53,60,65],
+ [45,52,55,61]
 ];
 const levels=[.096,.069,.046,.028];
 

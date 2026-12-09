@@ -40,6 +40,7 @@ function renderCopy(){
   document.querySelectorAll('button[data-lang]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===ui)));
   $('back-atlas').href='./atlas.html?lang='+atlasLanguage;
   $('back-sources').href='./research-sources.html?lang='+ui;
+  $('interactive-figure-four').href='./kekenodontid-trees.html?lang='+ui;
   renderScores();
   renderSpecies();
 }

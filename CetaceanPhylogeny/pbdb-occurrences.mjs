@@ -1,3 +1,5 @@
+import {discoveryPlace,loadHabitatGrids,mountHabitatGlobe} from './habitat-globe.mjs';
+
 const api = 'https://paleobiodb.org/data1.2/occs/';
 const navigatorURL = 'https://paleobiodb.org/navigator/';
 const limit = 150;
@@ -5,6 +7,7 @@ const copy = {
   heading: ['PBDB fossil occurrences','PBDB-Fossilfunde','Απολιθωμένες καταγραφές PBDB','PBDB 化石产出'],
   lookup: ['Show time and occurrence map','Fundalter und Fundkarte anzeigen','Εμφάνιση ηλικίας και χάρτη ευρημάτων','显示年代与产出地图'],
   source: ['Open PBDB Navigator','PBDB Navigator öffnen','Άνοιγμα PBDB Navigator','打开 PBDB Navigator'],
+  query: ['PBDB records for this taxon','PBDB-Daten für dieses Taxon','Εγγραφές PBDB για την ταξινομική μονάδα','该类群的 PBDB 原始记录'],
   loading: ['Loading published occurrences…','Fossilfunde werden geladen…','Φόρτωση δημοσιευμένων ευρημάτων…','正在读取已发表的化石记录…'],
   empty: ['PBDB returned no occurrences for this name.','Für diesen Namen meldet PBDB keine Funde.','Η PBDB δεν επέστρεψε ευρήματα για αυτό το όνομα.','PBDB 未返回该名称的产出记录。'],
   failed: ['The PBDB request failed. You can retry or open Navigator.','Die PBDB-Abfrage ist fehlgeschlagen. Erneut versuchen oder Navigator öffnen.','Το αίτημα απέτυχε. Δοκιμάστε ξανά ή ανοίξτε το Navigator.','PBDB 请求失败。可重试或打开 Navigator。'],
@@ -21,6 +24,7 @@ const copy = {
     '化石地点反映已知产出，记录可能存在采样空缺。仅凭产出地点无法确定支系的起源。古坐标采用 PBDB 提供的重建模型。'],
   location: ['Locality not given','Fundort nicht angegeben','Δεν δηλώνεται τοποθεσία','记录未给出地点'],
   record: ['PBDB occurrence','PBDB-Fund','Εύρημα PBDB','PBDB 产出记录'],
+  discovery: ['Discovery regions','Fundregionen','Περιοχές εύρεσης','化石发现地区'],
 };
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
@@ -33,7 +37,7 @@ export function occurrenceQuery(name) {
   if (!/^[\p{L}][\p{L}-]+(?: [\p{L}][\p{L}-]+){0,2}$/u.test(taxon) ||
       /(?:^| )(?:sp|spp|aff|cf|indet|unidentified)(?: |$)/i.test(taxon)) return null;
   const url = new URL('list.json',api);
-  url.search = new URLSearchParams({base_name:taxon,show:'coords,loc,paleoloc,strat',
+  url.search = new URLSearchParams({taxon_name:taxon,show:'coords,loc,paleoloc,strat,env',
     vocab:'pbdb',rowcount:'',limit:String(limit)}).toString();
   return url;
 }
@@ -49,6 +53,10 @@ export function occurrenceRows(json) {
       id, name: raw.accepted_name || raw.identified_name || '',
       interval: [raw.early_interval, raw.late_interval].filter(Boolean).filter((item,i,items)=>items.indexOf(item)===i).join(' – '),
       place: [raw.formation,raw.county,raw.state,raw.cc].filter(Boolean).join(' · '),
+      country: raw.cc,
+      landAreas: [raw.state,raw.county].filter(Boolean),
+      formation: raw.formation,
+      environment: raw.environment,
       older: younger != null && older != null && older >= younger && younger >= 0 ? older : null,
       younger: younger != null && older != null && older >= younger && younger >= 0 ? younger : null,
       coordinates: [numeric(raw.lng),numeric(raw.lat)], paleo: [numeric(raw.paleolng),numeric(raw.paleolat)],
@@ -99,14 +107,19 @@ export function createOccurrencePanel() {
     const current=host;
     host.innerHTML=`<summary>${escape(t('heading'))}</summary><div class="pbdb-body">
       <p><button type="button" class="focus-button" data-pbdb-load>${escape(t('lookup'))}</button>
-      <a href="${navigatorURL}" target="_blank" rel="noopener">${escape(t('source'))}</a></p>
+      <a href="${navigatorURL}" target="_blank" rel="noopener">${escape(t('source'))}</a> ·
+      <a href="${escape(url.href)}" target="_blank" rel="noopener">${escape(t('query'))}</a></p>
       <div data-pbdb-results></div></div>`;
     container.append(host);
     const result=host.querySelector('[data-pbdb-results]');
     const button=host.querySelector('[data-pbdb-load]');
     function display(data) {
       button.hidden=true;
-      if (!data.rows.length) { result.textContent=t('empty'); return; }
+      if (!data.rows.length) {
+        result.textContent=t('empty');
+        mountHabitatGlobe(result,{lang,name});
+        return;
+      }
       const dated=data.rows.filter(row=>row.older!=null);
       const bands=[...new Set(dated.flatMap(row=>[row.younger,row.older]))].sort((a,b)=>b-a);
       const options=bands.map(value=>`<option value="${value}">${format(value)} Ma</option>`).join('');
@@ -116,9 +129,13 @@ export function createOccurrencePanel() {
           <option value="modern">${escape(t('modern'))}</option>
           <option value="paleo">${escape(t('paleo'))}</option></select></div>
         <div data-pbdb-map></div><p class="pbdb-count" data-pbdb-count></p>
-        <ul class="pbdb-records"></ul><p class="pbdb-note">${escape(t('note'))}</p>`;
+        <p class="pbdb-note" data-discovery-regions></p>
+        <ul class="pbdb-records"></ul><p class="pbdb-note">${escape(t('note'))}</p><div data-habitat-globe></div>`;
       const ages=result.querySelector('[data-pbdb-age]');
       const system=result.querySelector('[data-pbdb-coordinates]');
+      const updateHabitat=mountHabitatGlobe(result.querySelector('[data-habitat-globe]'),{lang,name});
+      let regions;
+      loadHabitatGrids().then(lookup=>{if(host===current){regions=lookup;paint();}}).catch(()=>{});
       function paint() {
         const age=numeric(ages.value);
         const rows=age==null ? data.rows : dated.filter(row=>row.younger<=age && row.older>=age);
@@ -129,12 +146,17 @@ export function createOccurrencePanel() {
           ${system.value==='modern'?'<image href="./pbdb-land.svg" width="360" height="180" />':''}
           <path class="pbdb-graticule" d="${pointPath()}"/>
           ${dots.map(({row,x,y})=>`<circle cx="${x}" cy="${y}" r="2.3"><title>${escape(row.place||row.name)}</title></circle>`).join('')}</svg>`;
+        const localities=[...new Set(rows.map(row=>discoveryPlace(row,regions,lang).join(' / ')).filter(Boolean))];
+        result.querySelector('[data-discovery-regions]').textContent=localities.length?
+          `${t('discovery')} · ${localities.slice(0,6).join(' · ')}${localities.length>6?' · +'+format(localities.length-6):''}`:'';
         result.querySelector('.pbdb-records').innerHTML=rows.map(row=>{
           const when=row.older==null ? row.interval : `${format(row.older)}–${format(row.younger)} Ma`;
-          const details=[row.name,row.place||t('location'),when,system.value==='paleo'?row.model:''].filter(Boolean).join(' · ');
+          const locality=[...discoveryPlace(row,regions,lang),row.formation].filter(Boolean).join(' / ');
+          const details=[row.name,locality||row.place||t('location'),when,row.environment,system.value==='paleo'?row.model:''].filter(Boolean).join(' · ');
           return `<li><a href="${api}single.json?id=occ:${row.id}&amp;show=coords,loc,paleoloc,strat&amp;vocab=pbdb" target="_blank" rel="noopener">${escape(t('record'))} ${row.id}</a>
             <small>${escape(details)}</small></li>`;
         }).join('');
+        updateHabitat(rows,age);
       }
       ages.addEventListener('change',paint);
       system.addEventListener('change',paint);
