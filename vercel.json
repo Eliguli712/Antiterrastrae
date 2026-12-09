@@ -8,6 +8,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/CetaceanPhylogeny",
+      "destination": "/CetaceanPhylogeny/atlas",
+      "permanent": true
+    },
+    {
+      "source": "/cetacean-evolution",
+      "destination": "/CetaceanPhylogeny/atlas",
+      "permanent": true
+    },
+    {
+      "source": "/cetaceanevolution",
+      "destination": "/CetaceanPhylogeny/atlas",
+      "permanent": true
+    },
+    {
       "source": "/fea_research/high_res_meg_teeth",
       "destination": "/fea_research/high_res_meg_teeth/archive",
       "permanent": true

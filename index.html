@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en"><head><link rel="canonical" href="https://liveorca.com/antiterrastrae"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark"><title>Antiterrastrae | Volumetric Biosonar</title><meta name="description" content="Interactive volumetric biosonar prototype by Eliguli Han.">
+<meta name="color-scheme" content="light dark"><title>Antiterrastrae | Cetacean Biosonar and Echolocation</title>
+<meta name="description" content="Explore cetacean echolocation in Antiterrastrae, Eliguli Han’s interactive 3D biosonar simulator. Emit sonar pulses, inspect echoes and follow the companion cetacean evolution atlas.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LiveOrca">
+<meta property="og:url" content="https://liveorca.com/antiterrastrae"><meta property="og:title" content="Antiterrastrae | Cetacean Biosonar and Echolocation">
+<meta property="og:description" content="An interactive 3D prototype for exploring how underwater echoes change with geometry and water conditions.">
 <style>:root{--void:#03060b;--echo:#6fe3ff;--dim:#28576e;--spec:#eaffff;--warm:#ffb27a;--ink:#bfe0ee;--diff:#4a9fc4}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--void);color:var(--ink);font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace;overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none;touch-action:none}
@@ -675,7 +679,18 @@ input[type=range]{animation:none}
 
 <nav id="atNav" aria-label="Simulation controls"><a id="atBack" href="#cv">Home</a><a id="atCv" href="cv.html">CV</a><button id="atStart" type="button">Start simulation</button><span id="atStatus" role="status">Ready</span></nav>
 <pre id="atError" role="alert"></pre><noscript><p id="atNoScript">This preview does not run JavaScript. Open the downloaded HTML in a browser with JavaScript enabled.</p></noscript>
-</section><div id="cvPage"><nav class="toolbar"><span class="toolbar-label">ANTITERRASTRAE · Volumetric Biosonar</span><a class="button primary" href="#antiterrastrae" data-at-open>Start simulation</a></nav><main class="sheet"><h1>ANTITERRASTRAE</h1><p class="summary">Interactive volumetric biosonar prototype. Select Start simulation to enter the scene and emit the first sonar pulse. Tap the scene for another pulse; drag to rotate the view.</p></main></div>
+</section><div id="cvPage">
+<nav class="toolbar"><span class="toolbar-label">ANTITERRASTRAE · Volumetric Biosonar</span><a class="button primary" href="#antiterrastrae" data-at-open>Start simulation</a></nav>
+<main class="sheet">
+<h1>Antiterrastrae</h1>
+<p class="discipline">An interactive 3D cetacean biosonar prototype by Eliguli Han</p>
+<p class="summary">Toothed whales such as sperm whales and dolphins use echolocation to sense their surroundings. Antiterrastrae lets you send a simulated sonar pulse through an underwater scene, rotate the view and inspect changes in the echoes as shape and water conditions vary.</p>
+<p class="summary">Select Start simulation to send the first pulse. Tap the scene to send another pulse or drag to rotate the view.</p>
+<section aria-labelledby="related-research">
+<h2 id="related-research">Cetacean evolution and sound</h2>
+<p><a href="https://liveorca.com/CetaceanPhylogeny/atlas">CetaceanPhylogeny · Cetacean evolution atlas</a> traces fossil and living whale lineages using published trees. Its <a href="https://liveorca.com/CetaceanPhylogeny/sonification">Evolution in Sound</a> score maps branch positions and fossil ages onto a musical timeline.</p>
+</section>
+</main></div>
 <script id="atmain">window.__AT_INITIALIZE = function(){
 if(window.__AT_BOOT) return;
 

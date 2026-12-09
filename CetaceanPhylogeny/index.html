@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#091e2b"><meta name="description" content="Explore the published evolutionary trees of fossil and living whales. An English, German, Greek and Chinese atlas with radial and rectangular phylogenies, geological time and cited taxon profiles by Eliguli Han.">
-<title>CetaceanPhylogeny · An atlas of deep time</title>
+<meta name="theme-color" content="#091e2b"><meta name="description" content="Explore cetacean evolution with 10 published tree views of fossil and living whales, dolphins and porpoises, dated fossil records, and 28 recently described species.">
+<title>Cetacean Evolution | CetaceanPhylogeny</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./evolution.css"><link rel="stylesheet" href="./atlas-extras.css"><link rel="stylesheet" href="./clade-pulse.css">
 <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/atlas">
@@ -21,7 +21,7 @@
 </header>
 <main>
  <section class="intro">
-  <div><p class="eyebrow" data-i18n="eyebrow">EVOLUTIONARY ATLAS · FOSSIL & LIVING WHALES</p><h1 data-i18n="headline">An atlas of deep time.</h1><p class="intro-copy" data-i18n="intro">Trace the branches from early whales to living ocean giants. Every tree keeps its published history.</p><p><a class="text-button" href="./research-explorer.html" data-i18n="researchExplorer">Research explorer</a> <a class="text-button" href="./research-sources.html" data-i18n="researchSources">Papers and data sources</a> <a class="text-button" href="./data-downloads.html" data-i18n="matrixDownloads">Data and matrices · CSV</a></p></div>
+  <div><p class="eyebrow" data-i18n="eyebrow">EVOLUTIONARY ATLAS · FOSSIL & LIVING WHALES</p><h1 data-i18n="headline">Cetacean Evolution</h1><p class="intro-copy" data-i18n="intro">Explore the evolution of whales, dolphins and porpoises from Eocene fossils to living species. Compare published family trees, fossil ages and placements for newly described species.</p><p><a class="text-button" href="./research-explorer.html" data-i18n="researchExplorer">Research explorer</a> <a class="text-button" href="./research-sources.html" data-i18n="researchSources">Papers and data sources</a> <a class="text-button" href="./data-downloads.html" data-i18n="matrixDownloads">Data and matrices · CSV</a></p></div>
   <div class="intro-stats"><div><strong id="uniqueCount">826</strong><span id="uniqueCountLabel">Total unique labels</span></div><div><strong id="datasetCount">10</strong><span data-i18n="treeStudies">tree views</span></div><div><strong id="recentCount">28</strong><span id="recentCountLabel">new species</span></div><div><strong>4</strong><span data-i18n="languages">languages</span></div></div>
  </section>
  <section id="explorer" class="explorer" aria-label="Phylogenetic explorer">
@@ -66,7 +66,14 @@
    <footer class="workspace-footer"><span id="sourceCitation"></span><div><button id="catalogueFooter" data-i18n="recent">Recent literature</button><button id="downloadNewick">Newick</button><button id="downloadSvg">SVG</button><button id="downloadCsv">CSV</button><button id="shareButton" data-i18n="share">Share view</button></div></footer>
   </div>
  </section>
- <section class="below-explorer"><p data-i18n="evidenceNote">Time-calibrated branches and fossil occurrence ranges are shown separately. Polytomies remain part of the evidence.</p><div class="below-links"><button class="text-button" id="recentButton" data-i18n="recentSpecies">Recent species & revisions</button><button class="text-button" id="aboutButton" data-i18n="howToRead">How to read this atlas</button></div></section>
+ <section class="below-explorer" aria-labelledby="atlas-evidence-heading">
+  <div class="atlas-evidence">
+   <h2 id="atlas-evidence-heading" data-i18n="evidenceHeading">Published trees and fossil evidence</h2>
+   <p data-i18n="evidenceScope">Compare 10 source-tree views covering 826 distinct taxon labels, including literature-linked placements for 28 newly described species.</p>
+   <p data-i18n="evidenceNote">Time-calibrated branches and fossil occurrence ranges are shown separately. Polytomies remain part of the evidence.</p>
+   <p><span data-i18n="datedTreeSource">Dated tree source</span> · <a href="https://doi.org/10.1093/sysbio/syab002">Lloyd &amp; Slater (2021)</a> · <a id="evidence-score-link" href="./sonification.html" data-i18n="sonification">Evolution in sound</a> · <a href="https://liveorca.com/antiterrastrae">Antiterrastrae</a></p>
+  </div>
+  <div class="below-links"><button class="text-button" id="recentButton" data-i18n="recentSpecies">Recent species & revisions</button><button class="text-button" id="aboutButton" data-i18n="howToRead">How to read this atlas</button></div></section>
  <section id="fossil-illustrations" class="fossil-illustrations" data-fossil-gallery></section>
 </main>
 <dialog id="libraryDialog" class="library-dialog"><div class="dialog-heading"><div><p class="eyebrow" id="dialogEyebrow"></p><h2 id="dialogTitle"></h2></div><button id="closeDialog" class="icon-button" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>

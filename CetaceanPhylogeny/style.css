@@ -41,3 +41,7 @@
  .context-chart { height: 420px; }
  .intro-stats { flex-wrap: wrap; }
 }
+
+.atlas-evidence h2 { margin:0 0 .35rem; font:600 1.05rem var(--serif) }
+.atlas-evidence p + p { margin-top:.35rem }
+.atlas-evidence a { text-decoration:underline; text-underline-offset:.16em }

@@ -155,7 +155,7 @@ export const cetusPrefixes = Object.freeze({
   saghacetus: '萨赫',
   salishicetus: '萨利希',
   saurocetus: '萨乌罗',
-  scaldicetus: '斯卡尔迪',
+  scaldicetus: '斯卡尔',
   septemtriocetus: '塞普滕特里奥',
   simocetus: '西莫',
   siphonocetus: '西福诺',

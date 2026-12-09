@@ -1,4 +1,5 @@
 import {cetusPrefixes} from './cetus-prefix-zh.mjs';
+import {cetusEpithets} from './cetus-epithet-zh.mjs';
 
 // Chinese display names and search aliases. Scientific tree identities stay intact.
 export const chineseTaxonSources = Object.freeze({"phonetic-genus":{"label":"按学名音译的图谱中文名"},"atlas-translation":{"label":"古鲸拟译名 · 依据学名及原始描述"},"modern-author": {"label": "作者用名《非滤食性海洋捕食者》第6版（2026-09-18）"}, "author": {"label": "《论利维坦鲸的本性》及修订版 De natura Livyatanis"}, "fisheries": {"label": "中国水产科学研究院黄海水产研究所鲸类识别与检索系统", "url": "https://www.ysfri.ac.cn/info/1108/60898.htm"}, "gazette": {"label": "《海洋保育类野生动物名录》", "url": "https://www.oca.gov.tw/ch/home.jsp?id=455&parentpath=0%2C296%2C354"}, "cites": {"label": "《濒危野生动植物种国际贸易公约》中文附录", "url": "https://www.forestry.gov.cn/u/cms/www/202603/07094239sawe.pdf"}, "smm-translation": {"label": "海洋哺乳动物学会英文俗名的中文译称", "url": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"}, "edna": {"label": "《利用环境DNA揭示南海鲸类与鱼类资源的关系》", "url": "https://doi.org/10.15886/j.cnki.hdxbzkb.2024041601"}, "ivpp": {"label": "《基干鲸类的多样性及其与中兽和偶蹄类的系统关系》", "url": "https://www.vertpala.ac.cn/EN/Y2015/V53/I2/153"}, "synonym": {"label": "图谱资料中的历史异名或其他属组合"}, "atlas": {"label": "图谱既有中文名称"}, "scientific": {"label": "数据源学名", "url": "https://www.iczn.org/outreach/faqs/"}});
@@ -118,6 +119,7 @@ const entries = new Map(Object.entries({
   "hyperoodon": ["gazette", "瓶鼻鲸属"],
   "hyperoodon ampullatus": ["modern-author", "北瓶鼻鲸"],
   "hyperoodon planifrons": ["modern-author", "南瓶鼻鲸"],
+  "huaridelphis raimondii": ["atlas", "雷蒙迪氏瓦里海豚"],
   "ichthyolestes pinfoldi": ["atlas", "鱼猎鲸"],
   "idiophyseter": ["author", "奇抹香鲸属", "奇㐱鲸"],
   "idiophyseter merriami": ["author", "挚怡奇抹香鲸", "挚怡奇㐱鲸"],
@@ -236,7 +238,8 @@ const entries = new Map(Object.entries({
   "sagmatias cruciger": ["modern-author", "沙漏斑纹海豚"],
   "sagmatias obliquidens": ["modern-author", "太平洋斑纹海豚"],
   "sagmatias obscurus": ["modern-author", "暗色海豚"],
-  "scaldicetus": ["author", "斯卡尔鲸属", "斯卡尔鲸"],
+  "scaldicetus": ["author", "斯卡尔鲸属", "斯卡尔鲸", "斯卡尔迪鲸"],
+  "scaldicetus caretti": ["phonetic-genus", "贾斯迪氏斯卡尔鲸", "贾斯迪斯卡尔鲸", "卡雷蒂斯卡尔迪鲸"],
   "scaphokogia cochlearis": ["author", "蜗船短首鲸"],
   "scaphokogia totajpe": ["author", "巨面船短首鲸", "巨面船首鲸"],
   "shigophyseter": ["author", "四贺噬抹香鲸"],
@@ -275,22 +278,101 @@ const entries = new Map(Object.entries({
   "zygorhiza kochii": ["author", "厨轭根鲸"]
 }));
 
+const specimenTaxa = Object.freeze({
+  aetiocetidae: '埃蒂奥鲸科',
+  agorophiidae: '集蛇鲸科',
+  agorophius: '集蛇鲸属',
+  balaenula: '巴莱努拉鲸属',
+  cetotheriidae: '鲸兽科',
+  chaeomysticeti: '无齿须鲸类',
+  delphinoidea: '海豚总科',
+  kogiinae: '小抹香鲸亚科',
+  papahu: '帕帕胡鲸属',
+  parietobalaena: '顶露脊鲸属',
+  patriocetidae: '帕特里奥鲸科',
+  platanistinae: '恒河豚亚科',
+  platanistoidea: '恒河豚总科',
+  pomatodelphis: '波马托海豚属',
+  scaphokogiinae: '船小抹香鲸亚科',
+  squalodontidae: '鲨齿鲸科',
+  thalassotherii: '海兽类',
+  xenorophidae: '异顶鲸科',
+  xenorophus: '异顶鲸属',
+});
+
+// Source trees sometimes use the museum ID as the entire tip label.
+const serialOnly = Object.freeze({
+  // Geisler et al. (2024), https://doi.org/10.3390/d16090549.
+  'chm pv 5720': ['冠齿鲸科', 'ChM PV5720'],
+  'chm pv5720': ['冠齿鲸科', 'ChM PV5720'],
+  // The holotype identified by de Muizon et al. (2019), https://doi.org/10.5252/geodiversitas2019v41a11.
+  'musm 1917': ['塞莱内须牙鲸', 'MUSM 1917'],
+  // Marx et al. (2026), https://doi.org/10.1080/02724634.2026.2701156.
+  'nhmw geo 2010 0187 0008': ['龙王鲸科', 'NHMW-GEO-2010-0187-0008'],
+  // Corrie & Fordyce (2022), https://doi.org/10.1093/zoolinnean/zlac019, and Corrie et al. (2024).
+  'ou 22100': ['轭根鲸属', 'OU 22100'],
+  'ou 22023': ['凯克诺齿鲸科', 'OU 22023'],
+  'ou 22294': ['凯克诺齿鲸科', 'OU 22294'],
+});
+
+function qualifierLabel(value) {
+  return {cf:'近似', aff:'近缘', '?':'疑似'}[value?.replace('.', '').toLowerCase()] || '';
+}
+
+function specimenLabel(label, code) {
+  return `${label} · ${code}`;
+}
+
+function formatAccession(value) {
+  return value.replace(/\s+(slash|dash|dot)\s+/giu, (_, mark) => ({slash:'/',dash:'-',dot:'.'}[mark.toLowerCase()]))
+    .replace(/\s+et\s+/giu, '、');
+}
+
+function indeterminateLabel(clean, key) {
+  if (Object.hasOwn(serialOnly,key)) return specimenLabel(...serialOnly[key]);
+  const match = clean.match(/^(?:(cf\.?|aff\.?|\?) )?([a-z]+) (indet\.?|spp?\.?)(?: (.*))?$/iu);
+  if (match) {
+    const [,qualifier,rawTaxon,,rawAccession=''] = match;
+    const taxon = rawTaxon.toLowerCase();
+    const base = Object.hasOwn(cetusPrefixes,taxon) ? cetusPrefixes[taxon]+'鲸' :
+      specimenTaxa[taxon] || entries.get(taxon)?.[1] || rawTaxon;
+    const archive = rawAccession.match(/^aka portisi (.+)$/iu);
+    const label = qualifierLabel(qualifier)+base+(archive?'（旧称波尔蒂西）':'');
+    const accession = archive?.[1] || rawAccession;
+    if (/\d/u.test(accession)) return specimenLabel(label,formatAccession(accession));
+    const source = accession.replace(/\bunreferred\b/giu,'').trim();
+    return label + '（未定' + (source ? '，'+source : '') + '）';
+  }
+  const disputedSpecies = clean.match(/^(cf\.?|aff\.?|\?) ([a-z]+ [a-z]+) (.+\d.*)$/iu);
+  if (disputedSpecies && entries.has(disputedSpecies[2].toLowerCase())) {
+    const [,qualifier,species,accession]=disputedSpecies;
+    return specimenLabel(qualifierLabel(qualifier)+entries.get(species.toLowerCase())[1],formatAccession(accession));
+  }
+  return null;
+}
+
 export function chineseTaxon(scientificName) {
   const scientific = String(scientificName ?? '').trim();
-  const key = scientific.normalize('NFKC').replace(/[_\s]+/gu, ' ').toLowerCase();
+  const clean = scientific.normalize('NFKC').replace(/[_\s]+/gu,' ');
+  const key = clean.toLowerCase();
   const entry = entries.get(key);
-  const cetus = key.match(/^(?:(cf\.?|aff\.?|\?) )?([a-z]+cetus)(?: (.+))?$/u);
+  const specimen = indeterminateLabel(clean,key);
+  if (specimen) return {label:specimen,scientific,source:'phonetic-genus',aliases:[scientific]};
+
+  const cetus = key.match(/^(?:(cf\.?|aff\.?|\?) )?([a-z]+cetus)(?: ([a-z]+))?$/u);
   if (cetus && Object.hasOwn(cetusPrefixes,cetus[2])) {
-    const [,qualifier,genus,remainder]=cetus, genusLabel=cetusPrefixes[genus]+'鲸';
-    const former=entries.get(genus)?.[1].replace(/属$/u,'');
-    const old=entry?.[1], aliases=[...new Set([old,...(entry?.slice(2)||[])].filter(Boolean))];
-    const existing=old?.endsWith(genusLabel)?old:old&&former&&old.endsWith(former)?old.slice(0,-former.length)+genusLabel:null;
-    const reconstructed=existing||[qualifier,genusLabel,remainder].filter(Boolean).join(' ');
-    return {label:reconstructed,scientific,source:reconstructed===old?entry[0]:'phonetic-genus',aliases:aliases.filter(alias=>alias!==reconstructed)};
+    const [,qualifier,genus,epithet]=cetus;
+    const genusLabel=cetusPrefixes[genus]+'鲸';
+    const oldGenusLabel=genus==='scaldicetus'?'斯卡尔迪鲸':genusLabel;
+    const phonetic=cetusEpithets[epithet];
+    const label=qualifierLabel(qualifier)+(phonetic||'')+genusLabel;
+    const aliases=[...new Set([...(entry?.slice(1)||[]),epithet?`${oldGenusLabel} ${epithet}`:oldGenusLabel])];
+    if (epithet && !phonetic) return {label:entry?.[1]||scientific,scientific,source:entry?.[0]||'scientific',aliases};
+    return {label,scientific,source:'phonetic-genus',aliases:aliases.filter(alias=>alias!==label)};
   }
-  if (!entry) return { label: scientific, scientific, source: 'scientific', aliases: [] };
-  const [source, label, ...aliases] = entry;
-  return { label, scientific, source, aliases };
+  if (!entry) return {label:scientific,scientific,source:'scientific',aliases:[]};
+  const [source,label,...aliases] = entry;
+  return {label,scientific,source,aliases};
 }
 
 export function localTaxonName(name, lang) {
