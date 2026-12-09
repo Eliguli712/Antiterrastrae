@@ -53,7 +53,7 @@ input { accent-color:var(--mint) }
 .active-taxa { grid-column:1/-1; min-height:1.5em }
 .chart-scroll { overflow:auto; background:var(--panel-dark); border-block:1px solid var(--line); scrollbar-color:#5e929d var(--panel-dark) }
 .chart-scroll > p { padding:1rem 1.9rem; color:var(--quiet) }
-#chart { width:100%; min-width:790px; display:block; height:auto; font-family:Inter,system-ui,sans-serif }
+#chart { width:100%; min-width:var(--score-min-width,790px); display:block; height:auto; font-family:Inter,system-ui,sans-serif }
 #chart[hidden] { display:none }
 #chart .vertical-grid { stroke:#2a4654; stroke-dasharray:3 5 }
 #chart .bar-grid { stroke:#3d626d }
@@ -126,6 +126,16 @@ input { accent-color:var(--mint) }
 .play-icon { font:700 .9em system-ui,sans-serif }
 .audio-status { color:var(--ochre); font-size:.85rem; margin:.38rem 0 }
 .audio-status:empty { display:none }
+.timeframe-picker { padding:.75rem clamp(.9rem,2vw,1.9rem); display:flex; gap:.55rem .85rem; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--line); background:#0e2834; color:var(--quiet); font-size:.85rem }
+.timeframe-picker[hidden] { display:none }
+.timeframe-picker select { max-width:100%; padding:.43rem .55rem }
+.timeframe-picker p { flex-basis:100%; order:1; margin:0 }
+.timeframe-picker output { color:var(--ochre); font-variant-numeric:tabular-nums }
+#chart .timeframe-highlight { fill:#f9d594; fill-opacity:.10; pointer-events:none }
+#chart .timeframe-bar { fill:transparent; stroke:transparent }
+#chart [data-timeframe]:is(:hover,:focus-visible,[aria-pressed=true]) .timeframe-bar { fill:#f9d594; fill-opacity:.16; stroke:#9d8461; stroke-width:1 }
+#chart .epochs [data-timeframe][aria-pressed=true] rect { fill-opacity:.7; stroke:#ffd694; stroke-width:1.4 }
+#chart [data-timeframe] text { pointer-events:none }
 .controls .readout { max-width:22rem }
 .active-taxa { grid-column:1/-1 }
 .taxon-chips { display:flex; flex-wrap:wrap; gap:.45rem; margin:.55rem 0 0 }

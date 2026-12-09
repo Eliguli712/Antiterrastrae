@@ -8,6 +8,7 @@ import {findGeologicalUnit,geologicalName,openGeologyContext} from './geology-co
 import {getFossilRange,placementCopy,resolveRecentPlacements} from './recent-placement.mjs';
 import {convergenceEvidence} from './convergence-evidence.mjs';
 import {tunedFrequency} from './tuning.mjs';
+import {BREAKCORE_BPM,BREAKCORE_BAR_SECONDS,playBreakcoreBar} from './breakcore-music.mjs';
 import {measureGhostLineages,ghostSpansOnPath,ghostBranchColour,GHOST_DASH,GHOST_COPY} from './ghost-lineages.mjs';
 
 import {playLineageSweep,coexistingGroups,SWEEP_MS} from './lineage-sweep.mjs';
@@ -80,6 +81,12 @@ const mixCopy={
  de:{codaRhythm:'Coda-Rhythmus',variedCoda:'Variabel',tuning:'Stimmung',originalTuning:'Original',tuning47:'47 gleiche Oktavschritte',superposition:'Überlagerung der Linien',convergence:'Konvergente Evolution',traitSound:'Gemeinsames Motiv anhören'},
  el:{codaRhythm:'Ρυθμός coda',variedCoda:'Μεταβλητός',tuning:'Χόρδισμα',originalTuning:'Αρχικό',tuning47:'47 ίσα βήματα ανά οκτάβα',superposition:'Υπέρθεση εξελικτικών γραμμών',convergence:'Συγκλίνουσα εξέλιξη',traitSound:'Ακούστε το κοινό μοτίβο'},
 };
+const timeframeCopy={
+ en:{arrangement:'Arrangement',originalArrangement:'Original',breakcoreArrangement:'Coda breakcore',breakcoreNote:'Syncopated drums and short click bursts run at double time (180 BPM). The synthesized rhythms draw on Project CETI’s sperm-whale coda research.',extendedScale:'Extended · 0.25 Ma / ♩',playbackMode:'Playback mode',continuousPlayback:'Continuous score',timeframePlayback:'Listen to a timeframe',chooseTimeframe:'Timeframe',chooseInterval:'Choose an interval',timeframeHint:'Select an interval here or tap a band or bar in the score. Playback stops at the younger end.',timeframePlay:'Play timeframe',epochIntervals:'Geological epochs',barIntervals:'Score bars'},
+ zh:{arrangement:'编曲',originalArrangement:'原版',breakcoreArrangement:'抹香鲸点击 Breakcore',breakcoreNote:'切分鼓点与短促点击以 180 BPM 的双倍速度交织。合成节律参考 Project CETI 对抹香鲸咔嗒序列的研究。',extendedScale:'长版 · 0.25 Ma / ♩',playbackMode:'播放模式',continuousPlayback:'连续播放',timeframePlayback:'分段试听',chooseTimeframe:'试听区间',chooseInterval:'选择时间区间',timeframeHint:'在这里选择区间，也可轻触谱上的地质时期或小节。播放到较晚的边界时停止。',timeframePlay:'播放选定区间',epochIntervals:'地质时期',barIntervals:'音乐小节'},
+ de:{arrangement:'Arrangement',originalArrangement:'Original',breakcoreArrangement:'Coda-Breakcore',breakcoreNote:'Synkopierte Drums und kurze Klickfolgen laufen im doppelten Tempo (180 BPM). Die Synthese orientiert sich an der Coda-Forschung des Project CETI.',extendedScale:'Langfassung · 0,25 Ma / ♩',playbackMode:'Wiedergabemodus',continuousPlayback:'Ganze Partitur',timeframePlayback:'Zeitraum anhören',chooseTimeframe:'Zeitraum',chooseInterval:'Zeitraum wählen',timeframeHint:'Wählen Sie hier einen Zeitraum oder tippen Sie in der Partitur auf eine Epoche oder einen Takt. Die Wiedergabe endet an der jüngeren Grenze.',timeframePlay:'Zeitraum abspielen',epochIntervals:'Geologische Epochen',barIntervals:'Takte'},
+ el:{arrangement:'Ενορχήστρωση',originalArrangement:'Αρχική',breakcoreArrangement:'Coda breakcore',breakcoreNote:'Συγκοπτόμενα κρουστά και σύντομες ριπές κλικ παίζουν σε διπλό τέμπο (180 BPM). Οι συνθετικοί ρυθμοί εμπνέονται από την έρευνα του Project CETI για τα coda των φυσητήρων.',extendedScale:'Εκτεταμένη · 0,25 Ma / ♩',playbackMode:'Λειτουργία αναπαραγωγής',continuousPlayback:'Ολόκληρη παρτιτούρα',timeframePlayback:'Ακρόαση διαστήματος',chooseTimeframe:'Χρονικό διάστημα',chooseInterval:'Επιλέξτε διάστημα',timeframeHint:'Επιλέξτε διάστημα εδώ ή πατήστε μια εποχή ή ένα μέτρο στην παρτιτούρα. Η αναπαραγωγή σταματά στο νεότερο όριο.',timeframePlay:'Αναπαραγωγή διαστήματος',epochIntervals:'Γεωλογικές εποχές',barIntervals:'Μέτρα'},
+};
 const SVG='http://www.w3.org/2000/svg', BPM=SCORE_BPM, SECONDS_PER_BEAT=60/BPM;
 const $=id=>document.getElementById(id);
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
@@ -90,11 +97,12 @@ function language() {
  return 'en';
 }
 const state={lang:language(),age:null,root:null,nodes:[],tips:[],units:[],selected:null,playing:false,
- scope:'full',groups:new Set(),picked:new Map(),scale:2,division:2,repeat:0,events:[],frame:0,lastCue:null};
+ scope:'full',groups:new Set(),picked:new Map(),scale:2,division:2,repeat:0,events:[],frame:0,lastCue:null,timeframe:null};
 let sourceTree, recentPlacements=[];
 const taxaByName=new Map(), taxaByAlias=new Map();
 const ghostText=()=>GHOST_COPY[state.lang]||GHOST_COPY.en;
 function text(key){
+ if(timeframeCopy.en[key])return timeframeCopy[state.lang][key];
  if(mixCopy.en[key])return mixCopy[state.lang][key]||mixCopy.en[key];
  const extraIndex=extraKeys.indexOf(key);
  if(extraIndex>=0)return extraCopy[state.lang][extraIndex]??extraCopy.en[extraIndex];
@@ -104,7 +112,12 @@ function text(key){
  if(key==='ghostMethod')return ghostText().detail;
  return DETAILS[state.lang][key]??COPY[state.lang][key]??COPY.en[key]??key;
 }
-const number=(n,d=2)=>new Intl.NumberFormat(state.lang,{maximumFractionDigits:d}).format(n);
+const formats=new Map();
+function number(value,digits=2){
+ const key=state.lang+digits;
+ if(!formats.has(key))formats.set(key,new Intl.NumberFormat(state.lang,{maximumFractionDigits:digits}));
+ return formats.get(key).format(value);
+}
 const ma=(n,d)=>number(n,d)+' Ma';
 const older=(a,b)=>Math.max(a,b), younger=(a,b)=>Math.min(a,b);
 const groupName=group=>(LEGEND[group]||LEGEND.other)[LANGS.indexOf(state.lang)];
@@ -187,11 +200,14 @@ function createEvents() {
 }
 let chartMarks=[],treeMarks=[],splitMarks=[],branchElements=new Map(),cursor,cursorPoint,pixelAt,representativeKey='',sweepLayer,overlapLayer,overlapKey='',stopSweep;
 let lineages=new Map(), activeLineages=new Map(), convergenceLayer, convergenceKey='', visibleConvergence=[];
+let chartWidth,frameHighlight,rangeControls=new Map(),timeframes=new Map();
+const timeframeMode=()=>$('playback-mode').value==='timeframe';
+const breakcore=()=>$('arrangement').value==='breakcore';
 
 function setTransport() {
  $('play').setAttribute('aria-pressed',String(state.playing));
  $('play-icon').textContent=state.playing?'Ⅱ':'▶';
- $('play-label').textContent=text(state.playing?'pause':'play');
+ $('play-label').textContent=text(state.playing?'pause':state.timeframe?'timeframePlay':'play');
 }
 
 function setCurrentCue(data) {
@@ -225,6 +241,69 @@ function bindGeology(element,unit,label) {
 }
 const geologyName=unit=>geologicalName(unit,state.lang);
 
+function timeframeLabel(range) {
+ return `${range.label} · ${ma(range.start,3)} → ${ma(range.end,3)}`;
+}
+
+function showTimeframe() {
+ const range=state.timeframe, output=$('active-timeframe');
+ $('timeframe-select').value=range?.key||'';
+ output.hidden=!range;
+ output.textContent=range?timeframeLabel(range):'';
+ for(const edge of ['start','end']){
+  if(range)output.setAttribute('data-age-'+edge,range[edge]);
+  else output.removeAttribute('data-age-'+edge);
+ }
+ for(const [key,control] of rangeControls)control.setAttribute('aria-pressed',String(key===range?.key));
+ if(frameHighlight){
+  frameHighlight.setAttribute('width',range?pixelAt(range.end)-pixelAt(range.start):0);
+  if(range)frameHighlight.setAttribute('x',pixelAt(range.start));
+ }
+ setTransport();
+}
+
+function listenTimeframe(key){
+ const range=timeframes.get(key);
+ state.repeat++;pause();setCurrentCue(null);
+ state.timeframe=range||null;
+ showTimeframe();
+ if(!range)return;
+ updatePosition(range.start);
+ const viewport=$('chart-viewport');
+ const left=pixelAt(range.start)*$('chart').getBoundingClientRect().width/chartWidth;
+ viewport.scrollLeft=Math.max(0,left-viewport.clientWidth*.12);
+ void play();
+}
+
+function registerTimeframe(element,range){
+ timeframes.set(range.key,range);
+ if(!timeframeMode())return;
+ const label=timeframeLabel(range);
+ element.setAttribute('role','button');
+ element.setAttribute('tabindex',0);
+ element.setAttribute('aria-label',label);
+ element.dataset.timeframe=range.key;
+ rangeControls.set(range.key,element);
+ element.addEventListener('click',()=>listenTimeframe(range.key));
+ element.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();listenTimeframe(range.key);}
+ });
+}
+
+function renderTimeframePicker(){
+ $('timeframe-picker').hidden=!timeframeMode();
+ const placeholder=html('option',text('chooseInterval'));placeholder.value='';
+ const epochs=html('optgroup'),bars=html('optgroup');
+ epochs.label=text('epochIntervals');bars.label=text('barIntervals');
+ for(const range of timeframes.values()){
+  const option=html('option',timeframeLabel(range));option.value=range.key;
+  (range.key.startsWith('epoch:')?epochs:bars).append(option);
+ }
+ $('timeframe-select').replaceChildren(placeholder,epochs,bars);
+ if(state.timeframe)state.timeframe=timeframes.get(state.timeframe.key)||null;
+ showTimeframe();
+}
+
 function renderStrata() {
  const strip=$('score-strata');
  strip.replaceChildren();
@@ -240,33 +319,49 @@ function renderStrata() {
  }
 }
 function renderChart() {
- const chart=$('chart'),age=state.root.age, left=35,right=870,height=148+state.tips.length*rowHeight();
+ const chart=$('chart'),age=state.root.age,left=35,barCount=Math.ceil(age/(state.scale*4));
+ const right=Math.max(870,left+barCount*54),height=148+state.tips.length*rowHeight();
  pixelAt=value=>left+(age-clamp(value,0,age))/age*(right-left);
- chart.setAttribute('viewBox','0 0 1120 '+height);
+ chartWidth=right+250;
+ chart.setAttribute('viewBox',`0 0 ${chartWidth} ${height}`);
+ chart.style.setProperty('--score-min-width',`${Math.max(790,Math.floor(chartWidth*.72))}px`);
  chart.replaceChildren(tag('title',{id:'chart-title'},text('chartTitle')),tag('desc',{id:'chart-description'},text('chartDescription')));
  branchElements=new Map();
+ rangeControls=new Map();timeframes=new Map();
  chartMarks=[];
  treeMarks=[];
  splitMarks=[];
  representativeKey='';
  const bands=tag('g',{class:'epochs'});
- for(const epoch of state.units.filter(u=>u.rank==='epoch'&&u.younger<age)) {
+ for(const epoch of state.units.filter(u=>u.rank==='epoch'&&u.younger<age).sort((a,b)=>b.older-a.older)) {
   const x1=pixelAt(epoch.older),x2=pixelAt(epoch.younger),label=geologyName(epoch);
   const band=tag('g');
   band.append(tag('title',{},label+' · '+ma(epoch.older)+' – '+ma(epoch.younger)),
    tag('rect',{x:x1,y:14,width:Math.max(0,x2-x1),height:26,fill:epoch.color,'fill-opacity':.35}));
   if(x2-x1>42)band.append(tag('text',{x:(x1+x2)/2,y:31,'text-anchor':'middle',class:'epoch-label'},label));
-  bindGeology(band,epoch,label);
+  registerTimeframe(band,{key:`epoch:${epoch.id}`,label,start:Math.min(age,epoch.older),end:epoch.younger});
+  if(!timeframeMode())bindGeology(band,epoch,label);
   bands.append(band);
  }
  chart.append(bands);
+ frameHighlight=tag('rect',{y:42,width:0,height:height-62,class:'timeframe-highlight','aria-hidden':'true'});
+ chart.append(frameHighlight);
  const grid=tag('g',{'aria-hidden':'true'});
  for(let i=0;i*state.scale/state.division<=age;i++){
   const value=age-i*state.scale/state.division,x=pixelAt(value),measure=i%(state.division*4)===0;
   grid.append(tag('line',{x1:x,x2:x,y1:44,y2:height-22,class:measure?'bar-grid':'vertical-grid'}));
-  if(measure)grid.append(tag('text',{x:x+3,y:58,class:'time-label'},text('bar')+' '+number(i/(state.division*4)+1,0)));
  }
  chart.append(grid);
+ const bars=tag('g');
+ for(let bar=0;bar<barCount;bar++){
+  const start=age-bar*4*state.scale,end=Math.max(0,start-4*state.scale),x=pixelAt(start);
+  const label=text('bar')+' '+number(bar+1,0),control=tag('g');
+  if(timeframeMode())control.append(tag('rect',{x,y:43,width:pixelAt(end)-x,height:28,class:'timeframe-bar'}));
+  control.append(tag('text',{x:x+3,y:58,class:'time-label'},label));
+  registerTimeframe(control,{key:`bar:${bar}`,label,start,end});
+  bars.append(control);
+ }
+ chart.append(bars);
  const datedTicks=tag('g');
  for(let value=Math.floor(age/5)*5;value>=0;value-=5){
   const label=ma(value,0),tick=tag('text',{x:pixelAt(value),y:82,'text-anchor':'middle',class:'time-label'},label);
@@ -340,7 +435,7 @@ function renderChart() {
    chosen=cue(tip,'living');
    row.append(marker(chosen,tag('circle',{cx:right,cy:y,r:10,fill:'transparent'}),tag('circle',{cx:right,cy:y,r:4,fill:'#e1faee',class:'pick'})));
   }
-  const name=marker(chosen,tag('rect',{x:882,y:tip.y-12,width:232,height:24,fill:'transparent',class:'pick'}),tag('text',{x:891,y:tip.y+4,class:'taxon-label'},localTaxonName(tip.data.display,state.lang)));
+  const name=marker(chosen,tag('rect',{x:right+12,y:tip.y-12,width:232,height:24,fill:'transparent',class:'pick'}),tag('text',{x:right+21,y:tip.y+4,class:'taxon-label'},localTaxonName(tip.data.display,state.lang)));
   chartMarks.push({tip,name,highlight});
   row.append(name);chart.append(row);
  }
@@ -354,6 +449,7 @@ function renderChart() {
  sweepLayer=tag('g',{'aria-hidden':'true'});chart.append(overlapLayer,convergenceLayer,sweepLayer);
  renderRecentMarkers(chart);
  chart.removeAttribute('hidden');
+ renderTimeframePicker();
  renderLayerPanel();
  updatePosition(state.age);
 }
@@ -370,7 +466,7 @@ function renderRecentMarkers(chart){
   const ageX=range?pixelAt((range[0]+range[1])/2):anchorX+18;
   const slot=rowOffsets.get(anchor.y)||0;
   rowOffsets.set(anchor.y,slot+1);
-  const x=clamp(ageX+((slot%3)*18),24,865),y=anchor.y-9-11*Math.floor(slot/3);
+  const x=clamp(ageX+((slot%3)*18),24,pixelAt(0)-5),y=anchor.y-9-11*Math.floor(slot/3);
   const group=tag('g',{role:'button',tabindex:0,'aria-label':`${label} · new-species · ${tones[row.relation]}`,'data-score-placement':name});
   group.append(tag('title',{},`${label} · ${row.record.age} · ${tones[row.relation]}`),
    tag('line',{x1:anchorX,y1:anchor.y,x2:x,y2:y,class:'score-placement-link'}),
@@ -474,20 +570,21 @@ function renderRepresentatives(active) {
 function followTimeCursor(x) {
  if(!state.playing)return;
  const view=$('chart-viewport'),chart=$('chart');
- const position=x*chart.getBoundingClientRect().width/1120;
+ const position=x*chart.getBoundingClientRect().width/chartWidth;
  if(position>view.scrollLeft+view.clientWidth*.78) view.scrollLeft=position-view.clientWidth*.53;
 }
 
-function updatePosition(age) {
+function updatePosition(age,{playheadOnly=false}={}) {
  if(!state.root)return;
  state.age=clamp(age,0,state.root.age);
  $('time-range').value=elapsed(state.age);
- $('play-age').textContent=state.age<1e-7?text('present'):ma(state.age);
- const beat=beatAt(state.age),bar=Math.floor(beat/4)+1;
- $('beat-readout').textContent=BPM+' BPM · 4/4 · '+text('bar')+' '+number(bar,0)+' · '+text('beat')+' '+number(1+beat%4);
- $('grid-readout').textContent=text('grid')+' · '+ma(state.scale/state.division,3)+' = '+number(SECONDS_PER_BEAT/state.division,3)+' s · '+text('elapsed')+' '+number(state.root.age/state.scale*SECONDS_PER_BEAT,1)+' s';
  const x=pixelAt(state.age);
  cursor?.setAttribute('x1',x);cursor?.setAttribute('x2',x);cursorPoint?.setAttribute('cx',x);
+ if(playheadOnly)return;
+ $('play-age').textContent=state.age<1e-7?text('present'):ma(state.age);
+ const beat=beatAt(state.age),bar=Math.floor(beat/4)+1;
+ $('beat-readout').textContent=(breakcore()?`${BREAKCORE_BPM} BPM / `:'')+BPM+' BPM · 4/4 · '+text('bar')+' '+number(bar,0)+' · '+text('beat')+' '+number(1+beat%4);
+ $('grid-readout').textContent=text('grid')+' · '+ma(state.scale/state.division,3)+' = '+number(SECONDS_PER_BEAT/state.division,3)+' s · '+text('elapsed')+' '+number(state.root.age/state.scale*SECONDS_PER_BEAT,1)+' s';
  const active=[], mix=superposed();
  activeLineages=new Map();
  for(const {element,start,end,group} of treeMarks) {
@@ -671,6 +768,9 @@ function select(data,withAudio) {
  branchElements.get(data.id)?.forEach(element=>element.setAttribute('aria-pressed','true'));
  showSelection(data);
  if(withAudio){
+  if(state.timeframe&&(data.start>state.timeframe.start||data.start<state.timeframe.end)){
+   state.timeframe=null;showTimeframe();
+  }
   const ticket=state.repeat;
   setCurrentCue(data);updatePosition(data.start);
   if(data.kind==='split')sweepFor(data.node);
@@ -683,7 +783,7 @@ const equal47=()=>$('score-tuning').value==='47-edo';
 const frequencyFor=(note,offset=0)=>equal47()?tunedFrequency(note,47,offset):noteFrequency(note+offset);
 const pitchReadout=note=>equal47()?`${text('tuning47')} · ${number(frequencyFor(note),2)} Hz`:
  `${pitch(note)} · MIDI ${number(note,0)} · ${number(frequencyFor(note),1)} Hz`;
-const playBed=()=>$('sound-character').value!=='coda'&&!equal47()&&!superposed();
+const playBed=()=>!breakcore()&&$('sound-character').value!=='coda'&&!equal47()&&!superposed();
 
 function fixedVoice(frequency, {level=.16,length=.35,delay=.01,pan=0,wave='sine'}={}){
  if(voices.size>54)return;
@@ -824,34 +924,63 @@ function pause() {
  wakeSoundtrack();
  for(const voice of voices)try{voice.stop();}catch{}
 }
+function scheduleBreakcore(musicFrom, musicTo, transportTime, bar){
+ const start=bar*BREAKCORE_BAR_SECONDS, progress=clamp(start/(state.root.age/state.scale*SECONDS_PER_BEAT),0,1);
+ const maPerSecond=state.scale/SECONDS_PER_BEAT;
+ const divisions=state.events.filter(event=>event.kind==='split'&&event.at>=start*maPerSecond&&event.at<(start+BREAKCORE_BAR_SECONDS)*maPerSecond).length;
+ playBreakcoreBar(audio,master,{
+  bar,progress,intensity:Math.min(1,Math.log1p(divisions)/Math.log(12)),
+  rhythm:$('coda-rhythm').value,tuning:$('score-tuning').value,
+  when:audio.currentTime+Math.max(.012,musicFrom-transportTime),from:musicFrom-start,to:musicTo-start,
+ },voices);
+}
+
 async function play() {
  if(!state.root||state.playing)return;
  const ticket=++state.repeat;
  const soundReady=await prepareAudio();
  if(ticket!==state.repeat)return;
- const offset=state.age<=1e-7?0:elapsed(state.age), began=performance.now();
+ const range=state.timeframe;
+ const initialAge=range?(state.age>range.start||state.age<=range.end+1e-7?range.start:state.age):state.age<=1e-7?state.root.age:state.age;
+ const offset=elapsed(initialAge),stopAt=range?elapsed(range.end):state.root.age;
+ const secondsPerMa=SECONDS_PER_BEAT/state.scale,musicEnd=stopAt*secondsPerMa;
+ let musicFrom=offset*secondsPerMa;
  state.events=createEvents();
- let overlapKey='',lastSweep=-Infinity,lastLayer=-Infinity;
- let index=state.events.findIndex(event=>event.at>=offset-.015);
+ let began,lastVisual=-Infinity,overlapKey='',lastSweep=-Infinity,lastLayer=-Infinity;
+ let index=state.events.findIndex(event=>event.at>=offset-(range?1e-8:.015));
  if(index<0)index=state.events.length;
  state.playing=true;setTransport();
+ if(state.age!==initialAge)updatePosition(initialAge);
  if(soundReady&&$('sound').checked&&playBed())soundtrack.start(offset/state.scale*SECONDS_PER_BEAT);
  wakeSoundtrack();
  function frame(now) {
   if(!state.playing)return;
-  const elapsedMa=clamp(offset+(now-began)/1000/SECONDS_PER_BEAT*state.scale,0,state.root.age);
-  soundtrack?.update(elapsedMa/state.scale*SECONDS_PER_BEAT);
+  began??=now;
+  const elapsedMa=clamp(offset+(now-began)/1000/secondsPerMa,offset,stopAt);
+  const musicNow=elapsedMa*secondsPerMa;
+  soundtrack?.update(musicNow);
+  if(breakcore()&&audio?.state==='running'&&$('sound').checked&&elapsedMa<stopAt){
+   if(musicFrom<musicNow-.09)musicFrom=musicNow;
+   while(musicFrom<Math.min(musicNow+.12,musicEnd)){
+    const bar=Math.floor((musicFrom+1e-8)/BREAKCORE_BAR_SECONDS);
+    const next=Math.min((bar+1)*BREAKCORE_BAR_SECONDS,musicEnd);
+    scheduleBreakcore(musicFrom,next,musicNow,bar);
+    musicFrom=next;
+   }
+  }
   let split;
-  const mix=superposed(), cuedGroups=new Set();
-  while(index<state.events.length&&state.events[index].at<=elapsedMa+.001) {
+  const mix=superposed(), rhythmic=breakcore(), cuedGroups=new Set();
+  while(index<state.events.length&&state.events[index].at<=Math.min(elapsedMa+.001,stopAt)) {
    const event=state.events[index++];
    if(event.kind==='split')split=event.node;
-   if(!mix||(!cuedGroups.has(event.node.group)&&event.kind!=='branch')){
+   if((!mix&&!rhythmic)||(!cuedGroups.has(event.node.group)&&event.kind!=='branch'&&(!rhythmic||cuedGroups.size<3))){
     playCue(event);cuedGroups.add(event.node.group);
    }
    setCurrentCue(event);
   }
-  updatePosition(state.root.age-elapsedMa);
+  const fullFrame=now-lastVisual>=90||elapsedMa>=stopAt;
+  updatePosition(state.root.age-elapsedMa,{playheadOnly:!fullFrame});
+  if(fullFrame)lastVisual=now;
   if(mix&&now-lastLayer>=620){playLineageLayer();lastLayer=now;}
   const groups=coexistingGroups(state.sampledGroups,state.age);
   const pair=[...groups.values()].slice(0,2);
@@ -861,10 +990,9 @@ async function play() {
    else if(split){sweepFor(split);lastSweep=now;}
    overlapKey=key;
   }
-  if(elapsedMa<state.root.age)state.frame=requestAnimationFrame(frame);
-  else{
-   state.playing=false;soundtrack?.stop();setTransport();wakeSoundtrack();
-  }
+  if(elapsedMa<stopAt)state.frame=requestAnimationFrame(frame);
+  else if(range)pause();
+  else {state.playing=false;soundtrack?.stop();setTransport();wakeSoundtrack();}
  }
  state.frame=requestAnimationFrame(frame);
 }
@@ -888,14 +1016,28 @@ function renderTuningNote(){
  if($('coda-rhythm').value==='one-five'&&$('sound-character').value==='coda')parts.push(text('codaOneFive'));
  if(equal47())parts.push(text('edoNote'));
  $('tuning-note').textContent=parts.join(' ');
+ $('breakcore-note').hidden=!breakcore();
 }
 for(const button of document.querySelectorAll('[data-lang]'))button.addEventListener('click',()=>localise(button.dataset.lang));
 $('play').addEventListener('click',()=>state.playing?(state.repeat++,pause()):void play());
-$('reset').addEventListener('click',()=>{state.repeat++;pause();setCurrentCue(null);$('chart-viewport').scrollLeft=0;updatePosition(state.root.age);});
-$('time-range').addEventListener('input',()=>{state.repeat++;pause();setCurrentCue(null);updatePosition(state.root.age-Number($('time-range').value));});
+$('reset').addEventListener('click',()=>{state.repeat++;pause();state.timeframe=null;showTimeframe();setCurrentCue(null);$('chart-viewport').scrollLeft=0;updatePosition(state.root.age);});
+$('time-range').addEventListener('input',()=>{
+ state.repeat++;pause();setCurrentCue(null);
+ const age=state.root.age-Number($('time-range').value);
+ if(state.timeframe&&(age>state.timeframe.start||age<state.timeframe.end)){state.timeframe=null;showTimeframe();}
+ updatePosition(age);
+});
+$('playback-mode').addEventListener('change',()=>{
+ const resume=state.playing&&!state.timeframe;
+ state.repeat++;pause();state.timeframe=null;
+ if(state.root)renderChart();
+ if(resume)void play();
+});
+$('timeframe-select').addEventListener('change',event=>listenTimeframe(event.target.value));
 for(const [field,property] of [['pulse','scale'],['division','division']]){
  $(field).addEventListener('change',()=>{
   state.repeat++;pause();state[property]=Number($(field).value);
+  if(field==='pulse'&&state.timeframe?.key.startsWith('bar:'))state.timeframe=null;
   if(state.root)renderChart();
  });
 }
@@ -922,10 +1064,14 @@ $('relationship-view').addEventListener('change',()=>{
  else {state.repeat++;pause();renderLayerPanel();updatePosition(state.age);}
  if(resume)void play();
 });
-for(const id of ['sound-character','coda-rhythm','score-tuning'])$(id).addEventListener('change',()=>{
+for(const id of ['sound-character','coda-rhythm','score-tuning','arrangement'])$(id).addEventListener('change',()=>{
  const resume=state.playing;
  state.repeat++;pause();
  if(id==='coda-rhythm')$('sound-character').value='coda';
+ if(id==='arrangement'){
+  if(breakcore())$('sound-character').value='coda';
+  if(state.root)updatePosition(state.age);
+ }
  renderTuningNote();renderToneLibrary();
  if(state.lastCue)setCurrentCue(state.lastCue);
  if(state.selected)showSelection(state.selected);
@@ -935,6 +1081,12 @@ $('species-form').addEventListener('submit',event=>{
  event.preventDefault();
  if(chooseSpecies($('species-pick').value))$('species-pick').value='';
 });
+const initialSettings=new URLSearchParams(location.search);
+for(const id of ['pulse','playback-mode','arrangement']){
+ const field=$(id),value=initialSettings.get(id);
+ if([...field.options].some(option=>option.value===value))field.value=value;
+}
+state.scale=Number($('pulse').value);
 localise(state.lang);
 wakeSoundtrack();
 try {

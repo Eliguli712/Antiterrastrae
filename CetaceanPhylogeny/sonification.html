@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091e2b">
 <title>Evolution in sound | CetaceanPhylogeny</title>
-<meta name="description" content="Play a time-calibrated whale phylogeny. Hear musical cues for modeled splits and fossil occurrence bounds from early whales to living cetaceans.">
+<meta name="description" content="Listen to geological intervals in a dated whale phylogeny, with evolutionary branch cues and a sperm-whale-inspired coda breakcore arrangement.">
 <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/sonification">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./sonification.css">
@@ -36,10 +36,13 @@
        <option value="varied" data-copy="variedCoda">Varied</option><option value="one-five">X–XXXXX</option></select></label>
      <label><span data-copy="tuning">Tuning</span><select id="score-tuning">
        <option value="original" data-copy="originalTuning">Original</option><option value="47-edo" data-copy="tuning47">47 equal divisions</option></select></label>
+     <label><span data-copy="arrangement">Arrangement</span><select id="arrangement">
+       <option value="original" data-copy="originalArrangement">Original</option><option value="breakcore" data-copy="breakcoreArrangement" selected>Coda breakcore</option></select></label>
      <label class="check"><input type="checkbox" id="sound" checked><span data-copy="sound">Sound</span></label>
    </div>
    <p id="audio-status" class="audio-status" role="status"></p>
    <p id="tuning-note" class="audio-status"></p>
+   <p id="breakcore-note" class="audio-status" data-copy="breakcoreNote" hidden></p>
    <p class="lede" data-copy="intro">Follow representative whale lineages from the Eocene to the present. Play the timeline or tap a branch, fossil-age bound or species name to hear its cue.</p>
   </div>
   <dl class="intro-metrics"><div><dt data-copy="sourceTree">Published tree</dt><dd>719 <span data-copy="tips">tips</span></dd></div><div><dt data-copy="scoreTime">Deep time</dt><dd id="root-age">54.599363 Ma</dd></div><div><dt data-copy="crownAge">Modeled age of the crown</dt><dd id="crown-age">—</dd></div></dl>
@@ -49,9 +52,17 @@
    <div><h2 id="score-heading" data-copy="score">Phylogeny score</h2><p data-copy="instructions">The tree, fossil bounds and musical grid share the same time axis.</p></div>
   </div>
   <div class="controls">
-   <label><span data-copy="scale">Geological time per quarter note</span><select id="pulse"><option value="1">1 Ma · ♩</option><option value="2" selected>2 Ma · ♩</option><option value="4">4 Ma · ♩</option><option value="8">8 Ma · ♩</option><option value="12">12 Ma · ♩</option></select></label>
+   <label><span data-copy="scale">Geological time per quarter note</span><select id="pulse"><option value="0.25" data-copy="extendedScale">Extended · 0.25 Ma / ♩</option><option value="0.5">0.5 Ma · ♩</option><option value="1">1 Ma · ♩</option><option value="2" selected>2 Ma · ♩</option><option value="4">4 Ma · ♩</option><option value="8">8 Ma · ♩</option><option value="12">12 Ma · ♩</option></select></label>
    <label><span data-copy="division">Beat division</span><select id="division"><option value="1" data-copy="quarter">Quarter notes</option><option value="2" data-copy="eighth" selected>Eighth notes</option><option value="4" data-copy="sixteenth">Sixteenth notes</option></select></label>
+   <label><span data-copy="playbackMode">Playback mode</span><select id="playback-mode">
+    <option value="continuous" data-copy="continuousPlayback">Continuous score</option><option value="timeframe" data-copy="timeframePlayback">Listen to a timeframe</option>
+   </select></label>
    <div class="readout"><strong id="play-age">54.60 Ma</strong><span id="beat-readout">90 BPM · 4/4</span><span id="grid-readout"></span></div>
+  </div>
+  <div id="timeframe-picker" class="timeframe-picker" hidden>
+   <label for="timeframe-select" data-copy="chooseTimeframe">Timeframe</label><select id="timeframe-select" aria-describedby="timeframe-hint"></select>
+   <p id="timeframe-hint" data-copy="timeframeHint">Select an interval here or tap a band or bar in the score. Playback stops at the younger end.</p>
+   <output id="active-timeframe" aria-live="polite" hidden></output>
   </div>
   <div class="score-scope" aria-label="Score taxa">
    <label><span data-copy="scope">Taxa to play</span><select id="scope">
