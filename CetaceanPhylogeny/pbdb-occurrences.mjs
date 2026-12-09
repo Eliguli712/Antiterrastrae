@@ -1,0 +1,173 @@
+const api = 'https://paleobiodb.org/data1.2/occs/';
+const navigatorURL = 'https://paleobiodb.org/navigator/';
+const limit = 150;
+const copy = {
+  heading: ['PBDB fossil occurrences','PBDB-Fossilfunde','Απολιθωμένες καταγραφές PBDB','PBDB 化石产出'],
+  lookup: ['Show time and occurrence map','Fundalter und Fundkarte anzeigen','Εμφάνιση ηλικίας και χάρτη ευρημάτων','显示年代与产出地图'],
+  source: ['Open PBDB Navigator','PBDB Navigator öffnen','Άνοιγμα PBDB Navigator','打开 PBDB Navigator'],
+  loading: ['Loading published occurrences…','Fossilfunde werden geladen…','Φόρτωση δημοσιευμένων ευρημάτων…','正在读取已发表的化石记录…'],
+  empty: ['PBDB returned no occurrences for this name.','Für diesen Namen meldet PBDB keine Funde.','Η PBDB δεν επέστρεψε ευρήματα για αυτό το όνομα.','PBDB 未返回该名称的产出记录。'],
+  failed: ['The PBDB request failed. You can retry or open Navigator.','Die PBDB-Abfrage ist fehlgeschlagen. Erneut versuchen oder Navigator öffnen.','Το αίτημα απέτυχε. Δοκιμάστε ξανά ή ανοίξτε το Navigator.','PBDB 请求失败。可重试或打开 Navigator。'],
+  retry: ['Retry','Erneut versuchen','Επανάληψη','重试'],
+  modern: ['Modern coordinates','Heutige Koordinaten','Σύγχρονες συντεταγμένες','现代坐标'],
+  paleo: ['Reconstructed paleocoordinates','Rekonstruierte Paläokoordinaten','Ανακατασκευασμένες παλαιοσυντεταγμένες','重建古地理坐标'],
+  age: ['Age filter','Altersfilter','Φίλτρο ηλικίας','年代筛选'],
+  all: ['All available ages','Alle verfügbaren Alter','Όλες οι διαθέσιμες ηλικίες','所有可用年代'],
+  count: ['Displayed / returned / total','Angezeigt / geliefert / gesamt','Ορατές / ληφθείσες / σύνολο','显示记录 / 已读取 / 共计'],
+  coords: ['Plotted pairs of coordinates','Koordinatenpaare auf der Karte','Συντεταγμένες στον χάρτη','地图坐标数'],
+  note: ['Fossil sites constrain known occurrence, with sampling gaps. A range of sites alone cannot establish where a lineage originated. Reconstructed points use PBDB paleomodel metadata.',
+    'Fossilfundorte belegen bekannte Vorkommen mit Stichprobenlücken. Der Ursprung einer Linie lässt sich aus Fundorten allein nicht ableiten. Paläokoordinaten stammen aus den PBDB-Modellen.',
+    'Οι θέσεις καταγράφουν τεκμηριωμένη παρουσία με κενά δειγματοληψίας. Η προέλευση μιας γραμμής δεν προκύπτει μόνο από τις θέσεις. Οι παλαιοσυντεταγμένες προέρχονται από τα μοντέλα της PBDB.',
+    '化石地点反映已知产出，记录可能存在采样空缺。仅凭产出地点无法确定支系的起源。古坐标采用 PBDB 提供的重建模型。'],
+  location: ['Locality not given','Fundort nicht angegeben','Δεν δηλώνεται τοποθεσία','记录未给出地点'],
+  record: ['PBDB occurrence','PBDB-Fund','Εύρημα PBDB','PBDB 产出记录'],
+};
+
+const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
+const numeric = value => value != null && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
+const accepted = ['genus','species','subspecies'];
+
+export function occurrenceQuery(name) {
+  const taxon = String(name ?? '').replaceAll('_',' ').trim();
+  if (!/^[\p{L}][\p{L}-]+(?: [\p{L}][\p{L}-]+){0,2}$/u.test(taxon) ||
+      /(?:^| )(?:sp|spp|aff|cf|indet|unidentified)(?: |$)/i.test(taxon)) return null;
+  const url = new URL('list.json',api);
+  url.search = new URLSearchParams({base_name:taxon,show:'coords,loc,paleoloc,strat',
+    vocab:'pbdb',rowcount:'',limit:String(limit)}).toString();
+  return url;
+}
+
+export function occurrenceRows(json) {
+  const seen = new Set();
+  return (json.records ?? []).flatMap(raw => {
+    const id = String(raw.occurrence_no ?? '');
+    if (!/^\d+$/.test(id) || seen.has(id)) return [];
+    seen.add(id);
+    const older = numeric(raw.max_ma), younger = numeric(raw.min_ma);
+    return [{
+      id, name: raw.accepted_name || raw.identified_name || '',
+      interval: [raw.early_interval, raw.late_interval].filter(Boolean).filter((item,i,items)=>items.indexOf(item)===i).join(' – '),
+      place: [raw.formation,raw.county,raw.state,raw.cc].filter(Boolean).join(' · '),
+      older: younger != null && older != null && older >= younger && younger >= 0 ? older : null,
+      younger: younger != null && older != null && older >= younger && younger >= 0 ? younger : null,
+      coordinates: [numeric(raw.lng),numeric(raw.lat)], paleo: [numeric(raw.paleolng),numeric(raw.paleolat)],
+      model: raw.paleomodel ?? '',
+    }];
+  });
+}
+
+function landmarks(rows, system) {
+  return rows.flatMap(row => {
+    const [lon,lat] = system==='paleo' ? row.paleo : row.coordinates;
+    if (lon==null || lat==null || Math.abs(lon)>180 || Math.abs(lat)>90) return [];
+    return [{row,x:lon+180,y:90-lat}];
+  });
+}
+
+function pointPath() {
+  const lines=[];
+  for (let lon=0;lon<=360;lon+=30) lines.push(`M${lon} 0v180`);
+  for (let lat=0;lat<=180;lat+=30) lines.push(`M0 ${lat}h360`);
+  return lines.join(' ');
+}
+
+export function createOccurrencePanel() {
+  const cache=new Map();
+  let controller;
+  let activeKey;
+  let host;
+  let isOpen=false;
+
+  function mount(container,{name,lang,rank}) {
+    const url=(!rank || accepted.includes(rank) || rank==='taxon') ? occurrenceQuery(name) : null;
+    const key=url?.href;
+    if (activeKey!==key) {
+      controller?.abort();
+      isOpen=Boolean(key);
+      activeKey=key;
+    } else if (host?.isConnected && key) {
+      isOpen=host.open;
+    }
+    if (!url) {host=null;return;}
+    const index=({en:0,de:1,el:2,zh:3})[lang] ?? 0;
+    const t=key=>copy[key][index];
+    const format=n=>new Intl.NumberFormat(lang,{maximumFractionDigits:3}).format(n);
+    host=document.createElement('details');
+    host.className='pbdb-occurrences';
+    host.open=isOpen;
+    const current=host;
+    host.innerHTML=`<summary>${escape(t('heading'))}</summary><div class="pbdb-body">
+      <p><button type="button" class="focus-button" data-pbdb-load>${escape(t('lookup'))}</button>
+      <a href="${navigatorURL}" target="_blank" rel="noopener">${escape(t('source'))}</a></p>
+      <div data-pbdb-results></div></div>`;
+    container.append(host);
+    const result=host.querySelector('[data-pbdb-results]');
+    const button=host.querySelector('[data-pbdb-load]');
+    function display(data) {
+      button.hidden=true;
+      if (!data.rows.length) { result.textContent=t('empty'); return; }
+      const dated=data.rows.filter(row=>row.older!=null);
+      const bands=[...new Set(dated.flatMap(row=>[row.younger,row.older]))].sort((a,b)=>b-a);
+      const options=bands.map(value=>`<option value="${value}">${format(value)} Ma</option>`).join('');
+      result.innerHTML=`<div class="pbdb-controls"><label>${escape(t('age'))}
+          <select data-pbdb-age><option value="">${escape(t('all'))}</option>${options}</select></label>
+        <select data-pbdb-coordinates aria-label="${escape(t('coords'))}">
+          <option value="modern">${escape(t('modern'))}</option>
+          <option value="paleo">${escape(t('paleo'))}</option></select></div>
+        <div data-pbdb-map></div><p class="pbdb-count" data-pbdb-count></p>
+        <ul class="pbdb-records"></ul><p class="pbdb-note">${escape(t('note'))}</p>`;
+      const ages=result.querySelector('[data-pbdb-age]');
+      const system=result.querySelector('[data-pbdb-coordinates]');
+      function paint() {
+        const age=numeric(ages.value);
+        const rows=age==null ? data.rows : dated.filter(row=>row.younger<=age && row.older>=age);
+        const dots=landmarks(rows,system.value);
+        result.querySelector('[data-pbdb-count]').textContent=
+          `${t('count')} · ${format(rows.length)} / ${format(data.rows.length)} / ${format(data.total)} · ${t('coords')} ${format(dots.length)}`;
+        result.querySelector('[data-pbdb-map]').innerHTML=`<svg class="pbdb-map" role="img" aria-label="${escape(t(system.value))}" viewBox="0 0 360 180">
+          ${system.value==='modern'?'<image href="./pbdb-land.svg" width="360" height="180" />':''}
+          <path class="pbdb-graticule" d="${pointPath()}"/>
+          ${dots.map(({row,x,y})=>`<circle cx="${x}" cy="${y}" r="2.3"><title>${escape(row.place||row.name)}</title></circle>`).join('')}</svg>`;
+        result.querySelector('.pbdb-records').innerHTML=rows.map(row=>{
+          const when=row.older==null ? row.interval : `${format(row.older)}–${format(row.younger)} Ma`;
+          const details=[row.name,row.place||t('location'),when,system.value==='paleo'?row.model:''].filter(Boolean).join(' · ');
+          return `<li><a href="${api}single.json?id=occ:${row.id}&amp;show=coords,loc,paleoloc,strat&amp;vocab=pbdb" target="_blank" rel="noopener">${escape(t('record'))} ${row.id}</a>
+            <small>${escape(details)}</small></li>`;
+        }).join('');
+      }
+      ages.addEventListener('change',paint);
+      system.addEventListener('change',paint);
+      paint();
+    }
+    async function load() {
+      if (cache.has(key)) { display(cache.get(key)); return; }
+      controller?.abort();
+      const request = new AbortController();
+      controller=request;
+      result.textContent=t('loading');
+      button.disabled=true;
+      try {
+        const response=await fetch(url,{signal:request.signal});
+        if (!response.ok) throw new Error(String(response.status));
+        const json=await response.json();
+        if ((!Array.isArray(json.records) && json.records_found!==0) || json.errors?.length) throw new Error('PBDB');
+        const rows=occurrenceRows(json);
+        const data={rows,total:numeric(json.records_found)??rows.length};
+        if (cache.size>=24) cache.delete(cache.keys().next().value);
+        cache.set(key,data);
+        if (host===current) display(data);
+      } catch (error) {
+        if (host!==current || error.name==='AbortError') return;
+        result.textContent=t('failed');
+        button.textContent=t('retry');
+        button.disabled=false;
+      }
+    }
+    button.addEventListener('click',load);
+    host.addEventListener('toggle',()=>{if (host===current) isOpen=current.open;});
+    if (cache.has(key)) display(cache.get(key));
+    else if (isOpen) load();
+  }
+  return {mount};
+}

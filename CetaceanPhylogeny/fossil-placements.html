@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Source-linked placements for fossil cetaceans, Kekenodontidae hypothesis checks, and downloadable morphological matrices.">
+ <title>Fossil placements and matrices | CetaceanPhylogeny</title>
+ <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/fossil-placements">
+ <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="./fossil-placements.css">
+</head>
+<body>
+<main>
+ <nav aria-label="Atlas"><a id="back-atlas" href="./atlas.html">CetaceanPhylogeny</a><a id="back-sources" href="./research-sources.html">Research sources</a><div class="languages"><button type="button" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div></nav>
+ <header>
+  <h1 data-en="Fossil placements and matrices" data-zh="化石系统位置与形态矩阵">Fossil placements and matrices</h1>
+  <p data-en="Study-specific placements, specimen ages and localities. Published source trees retain their original labels. The catalogue carries evidence for species absent from them." data-zh="查阅各项研究给出的系统位置、标本年代与产地。图谱来源树保留原始标签，树中没有收录的物种可在目录中查证。">Study-specific placements, specimen ages and localities. Published source trees retain their original labels. The catalogue carries evidence for species absent from them.</p>
+ </header>
+ <section aria-labelledby="tohoraonepu-question">
+  <h2 id="tohoraonepu-question" data-en="Why Kekenodontidae?" data-zh="为什么 Tohoraonepu 属于 Kekenodontidae？">Why Kekenodontidae?</h2>
+  <article class="card">
+   <p data-en="Corrie and Fordyce’s 239-character, 41-taxon analysis recovered Tohoraonepu and the unnamed OU 22023 together under equal and implied weighting. Their Kekenodontidae lies crownward of the sampled basilosaurids and outside Neoceti. Tohoraonepu is therefore a stem cetacean in their result. “Stem basilosaurid” would name a different relationship to Basilosauridae." data-zh="Corrie 和 Fordyce 对 41 个末端、239 个性状的分析中，等权与隐含加权均将 Tohoraonepu 与未命名标本 OU 22023 恢复为一支。Kekenodontidae 位于取样龙王鲸类的冠侧、新鲸类之外。因此 Tohoraonepu 是鲸类干群成员。“干群龙王鲸”指的是相对于龙王鲸类的另一种拓扑关系。"></p>
+   <p data-en="The authors report weak support. Character 184 concerns the absence of a dorsomedial extension of the pars cochlearis. Reticulating tooth enamel (34) and the shape of the anterior periotic tip (159) support the Tohoraonepu–OU 22023 pairing. The holotype is juvenile and its probable deciduous dentition needs separate interpretation. The inner-ear hearing study sampled Kekenodon onamata." data-zh="作者报告的支系支持度较弱。性状 184 涉及耳蜗部未向颅腔背内侧延伸。釉质网纹（34）及围耳骨前突尖端形态（159）支持 Tohoraonepu 与 OU 22023 的组合。正模为幼体，疑似乳齿需要结合个体发育解释。内耳听觉研究测量的是 Kekenodon onamata。"></p>
+   <div class="links">
+    <a href="https://doi.org/10.1080/03036758.2023.2297696" data-en="Original description and Fig. 4" data-zh="原始论文与图 4">Original description and Fig. 4</a>
+    <a href="https://ndownloader.figshare.com/files/42688597" data-en="Authors’ equal-weight strict consensus figure" data-zh="作者的等权严格共识图">Authors’ equal-weight strict consensus figure</a>
+    <a href="https://doi.org/10.6084/m9.figshare.24311248" data-en="Published character matrix and supplements" data-zh="原始性状矩阵和补充材料">Published character matrix and supplements</a>
+    <a href="https://doi.org/10.1111/joa.14137" data-en="Kekenodon inner-ear study" data-zh="Kekenodon 内耳研究">Kekenodon inner-ear study</a>
+   </div>
+  </article>
+ </section>
+ <section id="matrices" aria-labelledby="matrix-heading">
+  <h2 id="matrix-heading" data-en="Morphological matrix checks" data-zh="形态矩阵检验">Morphological matrix checks</h2>
+  <article class="card">
+   <p data-en="Compare the three unrooted splits for Tohoraonepu (OU 22394), OU 22023, Basilosaurus isis and Janjucetus hunderi. Each step adds characters in file order and retains only characters singly scored in all four. Scores count minimum changes with unordered state costs. This four-terminal check has limited coverage and does not reproduce the 41-taxon tree search." data-zh="对比 Tohoraonepu（OU 22394）、OU 22023、Basilosaurus isis 与 Janjucetus hunderi 的三种无根四元组划分。逐步按文件顺序加入性状，只计算四个末端均有单一编码的性状。分数为无序状态代价下的最少变化数。此检验仅涉及四个末端，覆盖也有限。原论文的完整树搜索包含 41 个末端。"></p>
+   <label class="filter"><span data-en="Character prefix size" data-zh="性状前缀长度">Character prefix size</span>
+    <select id="prefix"><option>60</option><option>120</option><option>180</option><option selected>239</option></select>
+   </label>
+   <div id="scores" role="status"></div>
+   <p data-en="The association matrix uses nominal Cramér’s V for eight selected characters, with pairwise sample sizes. Blanks mark constant or insufficiently sampled pairs. The occurrence correlation is a separate descriptive calculation." data-zh="八个选定性状的关联矩阵采用适用于名义变量的 Cramér V，并记录各对样本量。空白表示常量性状或样本不足。化石产出的 Pearson 相关另行计算。"></p>
+   <div class="links">
+    <a href="./downloads/kekenodontid-analysis/taxon-distances.csv" download data-en="Pairwise character distances (CSV)" data-zh="两两性状差异（CSV）">Pairwise character distances (CSV)</a>
+    <a href="./downloads/kekenodontid-analysis/progressive-quartet-fit.csv" download data-en="Progressive quartet fits (CSV)" data-zh="逐步四元组拟合（CSV）">Progressive quartet fits (CSV)</a>
+    <a href="./downloads/kekenodontid-analysis/character-association.csv" download data-en="Character association matrix (CSV)" data-zh="性状关联矩阵（CSV）">Character association matrix (CSV)</a>
+    <a href="./downloads/fossil-occurrence-pearson-correlation.csv" download data-en="Fossil occurrence Pearson correlation (CSV)" data-zh="化石产出 Pearson 相关（CSV）">Fossil occurrence Pearson correlation (CSV)</a>
+    <a href="./scripts/compare-kekenodontids.py" download data-en="Reproduce with Python" data-zh="Python 复现代码">Reproduce with Python</a>
+    <a href="./downloads/kekenodontid-analysis/manifest.json" data-en="Audit manifest" data-zh="核验清单">Audit manifest</a>
+   </div>
+  </article>
+ </section>
+ <section aria-labelledby="taxon-heading">
+  <h2 id="taxon-heading" data-en="Species and reference placements" data-zh="物种与文献系统位置">Species and reference placements</h2>
+  <label class="filter"><span data-en="Filter species and groups" data-zh="筛选物种与类群">Filter species and groups</span><input id="filter" type="search" autocomplete="off"></label>
+  <div id="species" class="species-grid" aria-live="polite"></div>
+ </section>
+</main>
+<script type="module" src="./fossil-placements.mjs"></script>
+</body>
+</html>

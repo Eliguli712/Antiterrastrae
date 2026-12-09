@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "claim_id": "CTPHYL-KEKENODONTID-MATRIX-2026-12",
+  "repository": {
+    "commit": "8f296c879d0a23facfa915508893869d669bd4da",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "CetaceanPhylogeny/scripts/compare-kekenodontids.py",
+    ".atlas-inputs/42688621.tnt",
+    "CetaceanPhylogeny/downloads/kekenodontid-analysis"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.14.3"
+      },
+      {
+        "name": "Python",
+        "version": "3.14.3"
+      }
+    ],
+    "hardware": "macOS-14.4-arm64-arm-64bit-Mach-O"
+  },
+  "mathematics": {
+    "assertion_tested": "Tabulate masked unordered-state dissimilarities, minimum-change scores of all three unrooted splits in each of three fixed quartets, and pairwise nominal associations for eight designated characters.",
+    "coefficient_domain": "Exact integer state counts and edge costs. Cramer's V uses floating arithmetic.",
+    "conventions": "Skip ambiguous bracketed states, unknown states, and inapplicable states. Use the same complete characters across the three splits in a given quartet and prefix. Use absolute categorical mismatch and Cramer's V on singly scored OTUs.",
+    "inputs": [
+      "Corrie & Fordyce, Figshare 24311248 file 42688621, original 41-terminal, 239-character TNT matrix"
+    ],
+    "bounds": {
+      "taxa": 41,
+      "characters": 239,
+      "quartets": 3,
+      "prefixes": [
+        60,
+        120,
+        180,
+        239
+      ],
+      "association_characters_one_based": [
+        34,
+        35,
+        159,
+        160,
+        172,
+        174,
+        184,
+        185
+      ],
+      "minimum_association_taxa": 10
+    },
+    "non_claims": [
+      "No full phylogenetic search, bootstrap, implied weighting, character ordering, chronological signal, or independence of coded characters is estimated.",
+      "The chosen quartets and sites do not establish the full-tree placement."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-09T07:03:12.947399+00:00",
+    "runtime_seconds": 0.07233,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 12.0,
+    "max_output_bytes": 12000,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "CetaceanPhylogeny/scripts/compare-kekenodontids.py",
+    ".atlas-inputs/42688621.tnt"
+  ],
+  "input_artifacts": [
+    {
+      "path": "CetaceanPhylogeny/scripts/compare-kekenodontids.py",
+      "sha256": "e90f5229afbd4232e39bb65fee4d5b47b0e6986d22e04e9efb0d549ae1082bdd",
+      "sha256_after": "e90f5229afbd4232e39bb65fee4d5b47b0e6986d22e04e9efb0d549ae1082bdd"
+    },
+    {
+      "path": ".atlas-inputs/42688621.tnt",
+      "sha256": "6efb4466bfe52de20e659d40ebffc576086b6d1e8241b3f8556d688332d539be",
+      "sha256_after": "6efb4466bfe52de20e659d40ebffc576086b6d1e8241b3f8556d688332d539be"
+    }
+  ],
+  "output_directory": "CetaceanPhylogeny/downloads/kekenodontid-analysis",
+  "declared_results": [
+    "CetaceanPhylogeny/downloads/kekenodontid-analysis/taxon-distances.csv",
+    "CetaceanPhylogeny/downloads/kekenodontid-analysis/progressive-quartet-fit.csv",
+    "CetaceanPhylogeny/downloads/kekenodontid-analysis/character-association.csv"
+  ],
+  "outputs": [
+    {
+      "path": "CetaceanPhylogeny/downloads/kekenodontid-analysis/stdout.txt",
+      "sha256": "e58e25d3399e075f545793cde52f70ae520c251698550ca0bab955a656f33d78",
+      "kind": "log"
+    },
+    {
+      "path": "CetaceanPhylogeny/downloads/kekenodontid-analysis/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "CetaceanPhylogeny/downloads/kekenodontid-analysis/taxon-distances.csv",
+      "sha256": "ce631b315053c0abda0c92b1f64a288041ddb4be3058e29b6c19b9a20fe46bd5",
+      "kind": "result"
+    },
+    {
+      "path": "CetaceanPhylogeny/downloads/kekenodontid-analysis/progressive-quartet-fit.csv",
+      "sha256": "1a8b539f4947224ec95e0a8e508d549235ba0fd9fb395205a331cd16785d0c76",
+      "kind": "result"
+    },
+    {
+      "path": "CetaceanPhylogeny/downloads/kekenodontid-analysis/character-association.csv",
+      "sha256": "4b3b3dcfde708c8159e84937dd7158ccc446b417983bf04b4ae4d5a7cb8c9f61",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}
