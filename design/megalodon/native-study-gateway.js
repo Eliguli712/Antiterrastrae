@@ -123,22 +123,13 @@ function checkViewer() {
     return;
   }
   if (engine.ready) {
-    if (cacheComplete(report)) {
-      showState('ready', 'All 74,293,846 surface triangles and the specimen-scale von Mises field are ready. The source cache is complete.');
-      preview.hidden = true;
-      pendingEntry ??= setTimeout(() => {
-        pendingEntry = undefined;
-        if (dialog.open && dialog.dataset.state === 'ready' && cacheComplete(engine.cacheReport)) goToStudy();
-      }, 380);
-    } else {
-      preview.hidden = false;
-      const incomplete = report?.cachePhase === 'incomplete';
-      const unavailable = report?.supported === false || report?.cachePhase === 'unavailable';
-      showState(incomplete || unavailable ? 'paused' : 'loading',
-        incomplete || unavailable ? 'Full 3D is ready. The local source cache is incomplete.' :
-          'Full 3D is ready. Verifying and retaining the remaining source bundles…',
-        incomplete ? 'Retry source cache' : slow && !unavailable ? 'Retry loading' : '');
-    }
+    const readyMessage = 'All 74,293,846 surface triangles and the specimen-scale von Mises field are ready.';
+    showState('ready', cacheComplete(report) ? `${readyMessage} The source cache is complete.` : readyMessage);
+    preview.hidden = true;
+    pendingEntry ??= setTimeout(() => {
+      pendingEntry = undefined;
+      if (dialog.open && dialog.dataset.state === 'ready' && engine.ready && !engine.failed && !engine.lost) goToStudy();
+    }, 380);
   } else {
     const percent = Math.floor(100 * faces / meter.max);
     const progress = faces ? `${format.format(faces)} / ${format.format(meter.max)} triangles · ${percent}%` :
@@ -151,7 +142,7 @@ function openStudy(automatic = false) {
   if (dialog.open) return;
   automaticEntry = automatic;
   const engine = window.__nativeSharedR15?.engine;
-  if (!dialog.showModal || (engine?.ready && cacheComplete(engine.cacheReport))) {
+  if (!dialog.showModal || (engine?.ready && !engine.failed && !engine.lost)) {
     goToStudy();
     return;
   }
