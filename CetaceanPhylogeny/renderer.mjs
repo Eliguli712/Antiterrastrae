@@ -23,7 +23,7 @@ export class TreeRenderer{
   this.branchPalette=measureBranchPalette(view.root,{dated:meta.dated,rootAge:meta.rootAgeMa});
   if(this.radiationControl){
    this.radiationRays=measureRadiationRays(view,this.branchPalette);
-   this.radiationControl.show(this.radiationRays.length>0);
+   this.radiationControl.show(Boolean(this.radiationRays?.rays.length));
   }
   const root=view.root?.data;
   let sourceRoot=root;
@@ -59,7 +59,13 @@ export class TreeRenderer{
   const pathIds=new Set(evo?.pairIds||[]);let selected=this.view.nodes.find(n=>n.data.id===this.selectionId),cur=selected;while(cur){pathIds.add(cur.data.id);cur=cur.parent;}
   const descendantIds=new Set();function mark(n){descendantIds.add(n.data.id);n.children.forEach(mark);}if(selected?.children.length)mark(selected);
   c.save();c.beginPath();c.rect(0,103,this.w,this.h-147);c.clip();
-  if(this.radiationControl?.enabled())drawRadiationRays(c,this,states,activeEvolution);
+  if(this.radiationRays?.rays.length){
+   const time={dated:this.meta.dated,rootAgeMa:this.meta.rootAgeMa,
+    maxTopoDepth:evo?.tree.maxTopoDepth??this.radiationRays.maxTopoDepth,
+    progress:activeEvolution?evo.progress:1};
+   this.radiationControl.update(this.radiationRays,time);
+   if(this.radiationControl.enabled())drawRadiationRays(c,this,states,time,this.radiationControl.mix());
+  }
   for(const n of this.view.nodes){if(!n.parent)continue;const state=states.get(n.data.id);if(!state.visible)continue;const active=pathIds.has(n.data.id),inBranch=descendantIds.has(n.data.id),hover=n.data.id===this.hoverId;c.globalAlpha=(active?1:inBranch?.9:.58)*state.alpha;c.lineWidth=active?2:hover?1.7:.8;const colour=active?'#efd0a6':activeEvolution&&state.type!=='birth'&&state.alpha<.95?EVENT_COLORS[state.type]:this.edgeColour(c,n);this.drawBranch(c,n,state.fraction,colour);
    if(activeEvolution&&state.fraction>0&&state.fraction<1){const p=this.frontier(n,state.fraction);c.globalAlpha=.9;c.fillStyle=EVENT_COLORS.birth;c.shadowColor=EVENT_COLORS.birth;c.shadowBlur=9;c.beginPath();c.arc(p.x,p.y,2.6,0,TAU);c.fill();c.shadowBlur=0;}
   }

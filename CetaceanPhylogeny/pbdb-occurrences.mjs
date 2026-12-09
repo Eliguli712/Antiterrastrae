@@ -12,6 +12,7 @@ const copy = {
   loading: ['Loading published occurrences…','Fossilfunde werden geladen…','Φόρτωση δημοσιευμένων ευρημάτων…','正在读取已发表的化石记录…'],
   empty: ['PBDB returned no occurrences for this name.','Für diesen Namen meldet PBDB keine Funde.','Η PBDB δεν επέστρεψε ευρήματα για αυτό το όνομα.','PBDB 未返回该名称的产出记录。'],
   failed: ['The PBDB request failed. You can retry or open Navigator.','Die PBDB-Abfrage ist fehlgeschlagen. Erneut versuchen oder Navigator öffnen.','Το αίτημα απέτυχε. Δοκιμάστε ξανά ή ανοίξτε το Navigator.','PBDB 请求失败。可重试或打开 Navigator。'],
+  cached: ['Showing the published 55–0 Ma snapshot while PBDB is unavailable.','PBDB ist nicht erreichbar. Angezeigt wird der veröffentlichte Datenstand von 55–0 Ma.','Η PBDB δεν είναι διαθέσιμη. Εμφανίζεται το δημοσιευμένο σύνολο 55–0 Ma.','PBDB 暂不可用，正在显示已发布的 55–0 Ma 数据快照。'],
   retry: ['Retry','Erneut versuchen','Επανάληψη','重试'],
   modern: ['Modern coordinates','Heutige Koordinaten','Σύγχρονες συντεταγμένες','现代坐标'],
   paleo: ['Reconstructed paleocoordinates','Rekonstruierte Paläokoordinaten','Ανακατασκευασμένες παλαιοσυντεταγμένες','重建古地理坐标'],
@@ -32,6 +33,30 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
 const numeric = value => value != null && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
 const accepted = ['genus','species','subspecies'];
+let archivedOccurrences;
+
+function loadArchivedOccurrences() {
+  return archivedOccurrences??=fetch(new URL('./data/paleomap/occurrences.json', import.meta.url)).then(response=>{
+    if(!response.ok)throw new Error('Occurrence snapshot');
+    return response.json();
+  }).catch(error=>{archivedOccurrences=undefined;throw error;});
+}
+
+function archiveRows(data,name) {
+  const query=name.toLowerCase().replaceAll('_',' ').trim();
+  const genus=!query.includes(' ');
+  return data.records.filter(record=>{
+    const label=record.taxon.toLowerCase();
+    return label===query||(genus&&label.startsWith(query+' '));
+  }).map(record=>({
+    id:record.occurrenceId,name:record.taxon,interval:'',
+    country:record.countryCode,place:[record.locality,record.region,record.countryCode].filter(Boolean).join(' · '),
+    landAreas:[record.region,record.county].filter(Boolean),formation:record.formation,
+    collection_no:record.collectionId,older:record.oldestMa,younger:record.youngestMa,
+    environment:record.environment,paleo:[record.paleoLongitude,record.paleoLatitude],
+    coordinates:[record.longitude,record.latitude],model:record.paleoModel,archive:true,
+  }));
+}
 
 export function occurrenceQuery(name) {
   const taxon = String(name ?? '').replaceAll('_',' ').trim();
@@ -39,7 +64,7 @@ export function occurrenceQuery(name) {
       /(?:^| )(?:sp|spp|aff|cf|indet|unidentified)(?: |$)/i.test(taxon)) return null;
   const url = new URL('list.json',api);
   url.search = new URLSearchParams({base_name:taxon,show:'coords,loc,paleoloc,strat,env',
-    vocab:'pbdb',rowcount:'',limit:String(limit)}).toString();
+    pgm:'scotese,gplates',pgs:'mid',vocab:'pbdb',rowcount:'',limit:String(limit)}).toString();
   return url;
 }
 
@@ -50,6 +75,9 @@ export function occurrenceRows(json) {
     if (!/^\d+$/.test(id) || seen.has(id)) return [];
     seen.add(id);
     const older = numeric(raw.max_ma), younger = numeric(raw.min_ma);
+    const primary = [numeric(raw.paleolng),numeric(raw.paleolat)];
+    const alternative = [numeric(raw.paleolng2),numeric(raw.paleolat2)];
+    const fallback = !primary.every(Number.isFinite)&&alternative.every(Number.isFinite);
     return [{
       id, name: raw.accepted_name || raw.identified_name || '',
       interval: [raw.early_interval, raw.late_interval].filter(Boolean).filter((item,i,items)=>items.indexOf(item)===i).join(' – '),
@@ -65,8 +93,8 @@ export function occurrenceRows(json) {
       environment: raw.environment,
       older: younger != null && older != null && older >= younger && younger >= 0 ? older : null,
       younger: younger != null && older != null && older >= younger && younger >= 0 ? younger : null,
-      coordinates: [numeric(raw.lng),numeric(raw.lat)], paleo: [numeric(raw.paleolng),numeric(raw.paleolat)],
-      model: raw.paleomodel ?? '',
+      coordinates: [numeric(raw.lng),numeric(raw.lat)], paleo:fallback?alternative:primary,
+      model:(fallback?raw.paleomodel2:raw.paleomodel)??'',
     }];
   });
 }
@@ -92,6 +120,7 @@ export function createOccurrencePanel() {
   let activeKey;
   let host;
   let isOpen=false;
+  let habitatPreferences={};
 
   function mount(container,{name,lang,rank}) {
     const url=(!rank || accepted.includes(rank) || rank==='taxon') ? occurrenceQuery(name) : null;
@@ -100,6 +129,7 @@ export function createOccurrencePanel() {
       controller?.abort();
       isOpen=Boolean(key);
       activeKey=key;
+      habitatPreferences={};
     } else if (host?.isConnected && key) {
       isOpen=host.open;
     }
@@ -115,32 +145,32 @@ export function createOccurrencePanel() {
       <p><button type="button" class="focus-button" data-pbdb-load>${escape(t('lookup'))}</button>
       <a href="${navigatorURL}" target="_blank" rel="noopener">${escape(t('source'))}</a> ·
       <a href="${escape(url.href)}" data-pbdb-query target="_blank" rel="noopener">${escape(t('query'))}</a></p>
-      <div data-pbdb-results></div></div>`;
+      <div data-pbdb-results></div><div data-habitat-globe></div></div>`;
     container.append(host);
     const result=host.querySelector('[data-pbdb-results]');
     const button=host.querySelector('[data-pbdb-load]');
+    const updateHabitat=mountHabitatGlobe(host.querySelector('[data-habitat-globe]'),{lang,name,preferences:habitatPreferences});
     function display(data) {
       button.hidden=true;
       current.querySelector('[data-pbdb-query]').href=data.url;
       if (!data.rows.length) {
         result.textContent=t('empty');
-        mountHabitatGlobe(result,{lang,name});
+        updateHabitat([],null);
         return;
       }
       const dated=data.rows.filter(row=>row.older!=null);
       const bands=[...new Set(dated.flatMap(row=>[row.younger,row.older]))].sort((a,b)=>b-a);
       const options=bands.map(value=>`<option value="${value}">${format(value)} Ma</option>`).join('');
-      result.innerHTML=`<div class="pbdb-controls"><label>${escape(t('age'))}
+      result.innerHTML=`${data.archived?`<p class="pbdb-note">${escape(t('cached'))}</p>`:''}<div class="pbdb-controls"><label>${escape(t('age'))}
           <select data-pbdb-age><option value="">${escape(t('all'))}</option>${options}</select></label>
         <select data-pbdb-coordinates aria-label="${escape(t('coords'))}">
           <option value="modern">${escape(t('modern'))}</option>
           <option value="paleo">${escape(t('paleo'))}</option></select></div>
         <div data-pbdb-map></div><p class="pbdb-count" data-pbdb-count></p>
         <p class="pbdb-note" data-discovery-regions></p>
-        <ul class="pbdb-records"></ul><p class="pbdb-note">${escape(t('note'))}</p><div data-habitat-globe></div>`;
+        <ul class="pbdb-records"></ul><p class="pbdb-note">${escape(t('note'))}</p>`;
       const ages=result.querySelector('[data-pbdb-age]');
       const system=result.querySelector('[data-pbdb-coordinates]');
-      const updateHabitat=mountHabitatGlobe(result.querySelector('[data-habitat-globe]'),{lang,name});
       bindGeologyContext(result,()=>lang);
       let regions;
       loadHabitatGrids().then(lookup=>{if(host===current){regions=lookup;paint();}}).catch(()=>{});
@@ -203,6 +233,15 @@ export function createOccurrencePanel() {
         if (host===current) display(data);
       } catch (error) {
         if (host!==current || error.name==='AbortError') return;
+        const snapshot=await loadArchivedOccurrences().catch(()=>null);
+        if(host!==current||request.signal.aborted)return;
+        if(snapshot){
+          const records=archiveRows(snapshot,name);
+          if(records.length){
+            display({rows:records.slice(0,limit),total:records.length,url:url.href,archived:true});
+            return;
+          }
+        }
         result.textContent=t('failed');
         button.textContent=t('retry');
         button.disabled=false;

@@ -1,21 +1,31 @@
 {
-  "version": 1,
-  "defaultBlend": 0.28659363330330484,
+  "version": 2,
+  "defaultBlend": 0.5568384047711938,
   "agesMa": [
+    0,
     5,
     10,
     15,
-    20
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
   ],
   "method": "Minimum-curvature natural cubic knot derivatives with a monotone Hermite slope limiter and an area-weighted ridge-calibrated blend with linear interpolation.",
   "validationDesign": {
-    "fitting": "Minimize area-weighted squared error across the two omitted-slice predictions plus 0.03 times the squared magnitude of the spline adjustment. Constrain blend to [0, 1].",
-    "calibrated": "The same two held-out ages select this blend. These errors are calibration diagnostics.",
-    "transfer": "Fit blend on the reconstruction error at the opposite held-out age and apply it to the target reconstruction. The two folds share source maps.",
-    "coast": "Compare elevation sign in held-out nodes within ±200 m of the model sea level. Zero and positive elevation count as land.",
+    "window": "Omit each interior source age in turn and take the four closest bracketing and neighbouring anchors, with the same boundary window as the browser.",
+    "fitting": "Minimize area-weighted squared error across the omitted-slice predictions plus 0.03 times the squared magnitude of the spline adjustment. Constrain blend to [0, 1].",
+    "calibrated": "All held-out ages select this blend. These errors are calibration diagnostics.",
+    "transfer": "Fit blend on all other omitted-age reconstruction errors and apply it to the target age. The folds overlap in their source maps, so this is not an independent validation.",
+    "coast": "Compare elevation sign in held-out nodes within ±200 m of the model sea level. Zero and positive elevation count as land, with a one-micrometre zero tolerance to prevent roundoff changing the score.",
     "weighting": "Global spherical cell area. Half weight at each ±180° endpoint and exact latitude strip area.",
     "ridgeStrength": 0.03,
-    "coastalBandM": 200
+    "coastalBandM": 200,
+    "zeroToleranceM": 0.000001
   },
   "raster": {
     "width": 3601,
@@ -23,18 +33,108 @@
     "sourceNodesPerFold": 6485401,
     "encoding": "Int16 little-endian, metre"
   },
+  "summary": {
+    "linear": {
+      "rmseM": 601.316819,
+      "maeM": 313.975107,
+      "biasM": -0.119777,
+      "coastalAgreementFraction": 0.795635
+    },
+    "variational": {
+      "rmseM": 599.837521,
+      "maeM": 309.517005,
+      "biasM": -0.431961,
+      "coastalAgreementFraction": 0.796417
+    },
+    "calibrated": {
+      "rmseM": 598.00621,
+      "maeM": 310.183455,
+      "biasM": -0.293613,
+      "coastalAgreementFraction": 0.795801
+    },
+    "transfer": {
+      "rmseM": 599.553251,
+      "maeM": 311.14295,
+      "biasM": -0.279892,
+      "coastalAgreementFraction": 0.79553
+    }
+  },
   "validation": [
+    {
+      "heldMa": 5,
+      "inputAgesMa": [
+        0,
+        10,
+        15,
+        20
+      ],
+      "nodes": 6485401,
+      "fittedBlendAtThisAge": 0,
+      "transferFitMa": [
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "coastalNodes": 1038170,
+      "coastalWeight": 896.9479234254248,
+      "linear": {
+        "blend": 0,
+        "rmseM": 545.348713,
+        "maeM": 282.113429,
+        "biasM": -8.293729,
+        "coastalAgreementFraction": 0.840161
+      },
+      "variational": {
+        "blend": 1,
+        "rmseM": 576.862034,
+        "maeM": 298.012738,
+        "biasM": -7.722503,
+        "coastalAgreementFraction": 0.831179
+      },
+      "calibrated": {
+        "blend": 0.5568384047711938,
+        "rmseM": 555.54085,
+        "maeM": 287.004348,
+        "biasM": -7.975648,
+        "coastalAgreementFraction": 0.833137
+      },
+      "transfer": {
+        "blend": 0.7837159561799811,
+        "rmseM": 565.067832,
+        "maeM": 291.911064,
+        "biasM": -7.84605,
+        "coastalAgreementFraction": 0.833019
+      }
+    },
     {
       "heldMa": 10,
       "inputAgesMa": [
+        0,
         5,
         15,
         20
       ],
       "nodes": 6485401,
-      "fittedBlendAtThisAge": 0.5746559789240695,
-      "transferFitMa": 15,
+      "fittedBlendAtThisAge": 1,
+      "transferFitMa": [
+        5,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
       "coastalNodes": 1049377,
+      "coastalWeight": 916.7637273620552,
       "linear": {
         "blend": 0,
         "rmseM": 587.596404,
@@ -44,24 +144,24 @@
       },
       "variational": {
         "blend": 1,
-        "rmseM": 584.001862,
-        "maeM": 313.048305,
-        "biasM": -1.709623,
-        "coastalAgreementFraction": 0.799309
+        "rmseM": 574.40602,
+        "maeM": 310.590352,
+        "biasM": -1.937665,
+        "coastalAgreementFraction": 0.802821
       },
       "calibrated": {
-        "blend": 0.28659363330330484,
-        "rmseM": 582.56131,
-        "maeM": 319.630262,
-        "biasM": -0.896952,
-        "coastalAgreementFraction": 0.797127
+        "blend": 0.5568384047711938,
+        "rmseM": 578.589159,
+        "maeM": 315.586434,
+        "biasM": -1.331781,
+        "coastalAgreementFraction": 0.800264
       },
       "transfer": {
-        "blend": 0.07336367097800627,
-        "rmseM": 586.005853,
-        "maeM": 322.700512,
-        "biasM": -0.654053,
-        "coastalAgreementFraction": 0.796783
+        "blend": 0.49594130169971534,
+        "rmseM": 579.373067,
+        "maeM": 316.390473,
+        "biasM": -1.248524,
+        "coastalAgreementFraction": 0.799715
       }
     },
     {
@@ -69,12 +169,24 @@
       "inputAgesMa": [
         5,
         10,
-        20
+        20,
+        25
       ],
       "nodes": 6485401,
-      "fittedBlendAtThisAge": 0.07336367097800627,
-      "transferFitMa": 10,
+      "fittedBlendAtThisAge": 0.30710915239891395,
+      "transferFitMa": [
+        5,
+        10,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
       "coastalNodes": 907899,
+      "coastalWeight": 844.0270436549864,
       "linear": {
         "blend": 0,
         "rmseM": 513.596397,
@@ -84,34 +196,404 @@
       },
       "variational": {
         "blend": 1,
-        "rmseM": 538.570648,
-        "maeM": 270.004484,
-        "biasM": 2.470683,
-        "coastalAgreementFraction": 0.854485
+        "rmseM": 515.813518,
+        "maeM": 258.044843,
+        "biasM": 3.979077,
+        "coastalAgreementFraction": 0.857317
       },
       "calibrated": {
-        "blend": 0.28659363330330484,
-        "rmseM": 514.76504,
-        "maeM": 256.185679,
-        "biasM": 2.654206,
-        "coastalAgreementFraction": 0.85475
+        "blend": 0.5568384047711938,
+        "rmseM": 513.34102,
+        "maeM": 255.294366,
+        "biasM": 3.424617,
+        "coastalAgreementFraction": 0.856652
       },
       "transfer": {
-        "blend": 0.5746559789240695,
-        "rmseM": 520.879293,
-        "maeM": 260.290809,
-        "biasM": 2.580102,
-        "coastalAgreementFraction": 0.854095
+        "blend": 0.5703781841459463,
+        "rmseM": 513.381541,
+        "maeM": 255.351623,
+        "biasM": 3.441557,
+        "coastalAgreementFraction": 0.856665
+      }
+    },
+    {
+      "heldMa": 20,
+      "inputAgesMa": [
+        10,
+        15,
+        25,
+        30
+      ],
+      "nodes": 6485401,
+      "fittedBlendAtThisAge": 1,
+      "transferFitMa": [
+        5,
+        10,
+        15,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "coastalNodes": 927458,
+      "coastalWeight": 891.4037563295864,
+      "linear": {
+        "blend": 0,
+        "rmseM": 608.056305,
+        "maeM": 332.65111,
+        "biasM": -18.196066,
+        "coastalAgreementFraction": 0.798722
+      },
+      "variational": {
+        "blend": 1,
+        "rmseM": 591.097069,
+        "maeM": 317.05502,
+        "biasM": -15.936097,
+        "coastalAgreementFraction": 0.803992
+      },
+      "calibrated": {
+        "blend": 0.5568384047711938,
+        "rmseM": 596.9976,
+        "maeM": 323.085123,
+        "biasM": -16.937628,
+        "coastalAgreementFraction": 0.801752
+      },
+      "transfer": {
+        "blend": 0.47437438791350345,
+        "rmseM": 598.383071,
+        "maeM": 324.375376,
+        "biasM": -17.123994,
+        "coastalAgreementFraction": 0.801231
+      }
+    },
+    {
+      "heldMa": 25,
+      "inputAgesMa": [
+        15,
+        20,
+        30,
+        35
+      ],
+      "nodes": 6485401,
+      "fittedBlendAtThisAge": 0.5140603690764666,
+      "transferFitMa": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "coastalNodes": 914433,
+      "coastalWeight": 848.0360580574242,
+      "linear": {
+        "blend": 0,
+        "rmseM": 545.015775,
+        "maeM": 276.741512,
+        "biasM": -9.345495,
+        "coastalAgreementFraction": 0.829199
+      },
+      "variational": {
+        "blend": 1,
+        "rmseM": 544.632607,
+        "maeM": 279.236787,
+        "biasM": -15.364226,
+        "coastalAgreementFraction": 0.823206
+      },
+      "calibrated": {
+        "blend": 0.5568384047711938,
+        "rmseM": 543.196434,
+        "maeM": 276.981987,
+        "biasM": -12.696955,
+        "coastalAgreementFraction": 0.824208
+      },
+      "transfer": {
+        "blend": 0.5595019466204733,
+        "rmseM": 543.19743,
+        "maeM": 276.990107,
+        "biasM": -12.712987,
+        "coastalAgreementFraction": 0.824208
+      }
+    },
+    {
+      "heldMa": 30,
+      "inputAgesMa": [
+        20,
+        25,
+        35,
+        40
+      ],
+      "nodes": 6485401,
+      "fittedBlendAtThisAge": 1,
+      "transferFitMa": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        35,
+        40,
+        45,
+        50
+      ],
+      "coastalNodes": 1087235,
+      "coastalWeight": 949.6042162984124,
+      "linear": {
+        "blend": 0,
+        "rmseM": 629.037836,
+        "maeM": 347.267836,
+        "biasM": 19.115402,
+        "coastalAgreementFraction": 0.781681
+      },
+      "variational": {
+        "blend": 1,
+        "rmseM": 612.7202,
+        "maeM": 328.392428,
+        "biasM": 11.980445,
+        "coastalAgreementFraction": 0.786841
+      },
+      "calibrated": {
+        "blend": 0.5568384047711938,
+        "rmseM": 618.25616,
+        "maeM": 335.960588,
+        "biasM": 15.142384,
+        "coastalAgreementFraction": 0.783873
+      },
+      "transfer": {
+        "blend": 0.47463059089293613,
+        "rmseM": 619.583509,
+        "maeM": 337.515889,
+        "biasM": 15.728933,
+        "coastalAgreementFraction": 0.783159
+      }
+    },
+    {
+      "heldMa": 35,
+      "inputAgesMa": [
+        25,
+        30,
+        40,
+        45
+      ],
+      "nodes": 6485401,
+      "fittedBlendAtThisAge": 0.34234697862263197,
+      "transferFitMa": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        45,
+        50
+      ],
+      "coastalNodes": 975501,
+      "coastalWeight": 820.0572152881264,
+      "linear": {
+        "blend": 0,
+        "rmseM": 592.078615,
+        "maeM": 287.051505,
+        "biasM": 1.253603,
+        "coastalAgreementFraction": 0.810564
+      },
+      "variational": {
+        "blend": 1,
+        "rmseM": 593.542133,
+        "maeM": 288.460359,
+        "biasM": 4.162267,
+        "coastalAgreementFraction": 0.809794
+      },
+      "calibrated": {
+        "blend": 0.5568384047711938,
+        "rmseM": 591.66769,
+        "maeM": 286.903267,
+        "biasM": 2.873258,
+        "coastalAgreementFraction": 0.809037
+      },
+      "transfer": {
+        "blend": 0.5678257740468369,
+        "rmseM": 591.690615,
+        "maeM": 286.924036,
+        "biasM": 2.905217,
+        "coastalAgreementFraction": 0.80904
+      }
+    },
+    {
+      "heldMa": 40,
+      "inputAgesMa": [
+        30,
+        35,
+        45,
+        50
+      ],
+      "nodes": 6485401,
+      "fittedBlendAtThisAge": 1,
+      "transferFitMa": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        45,
+        50
+      ],
+      "coastalNodes": 1008999,
+      "coastalWeight": 861.638833006571,
+      "linear": {
+        "blend": 0,
+        "rmseM": 672.442179,
+        "maeM": 354.918866,
+        "biasM": -41.025173,
+        "coastalAgreementFraction": 0.724306
+      },
+      "variational": {
+        "blend": 1,
+        "rmseM": 658.105832,
+        "maeM": 337.826903,
+        "biasM": -34.005584,
+        "coastalAgreementFraction": 0.726136
+      },
+      "calibrated": {
+        "blend": 0.5568384047711938,
+        "rmseM": 662.826599,
+        "maeM": 344.58735,
+        "biasM": -37.116396,
+        "coastalAgreementFraction": 0.723235
+      },
+      "transfer": {
+        "blend": 0.47976471380970975,
+        "rmseM": 663.915616,
+        "maeM": 345.909087,
+        "biasM": -37.657422,
+        "coastalAgreementFraction": 0.722522
+      }
+    },
+    {
+      "heldMa": 45,
+      "inputAgesMa": [
+        35,
+        40,
+        50,
+        55
+      ],
+      "nodes": 6485401,
+      "fittedBlendAtThisAge": 0.23734989907303797,
+      "transferFitMa": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        50
+      ],
+      "coastalNodes": 1084931,
+      "coastalWeight": 920.5945479412621,
+      "linear": {
+        "blend": 0,
+        "rmseM": 617.508968,
+        "maeM": 310.234283,
+        "biasM": -5.005034,
+        "coastalAgreementFraction": 0.782766
+      },
+      "variational": {
+        "blend": 1,
+        "rmseM": 620.099118,
+        "maeM": 312.592953,
+        "biasM": -8.576193,
+        "coastalAgreementFraction": 0.776317
+      },
+      "calibrated": {
+        "blend": 0.5568384047711938,
+        "rmseM": 617.700958,
+        "maeM": 310.558089,
+        "biasM": -6.993592,
+        "coastalAgreementFraction": 0.779687
+      },
+      "transfer": {
+        "blend": 0.5743356074333541,
+        "rmseM": 617.75801,
+        "maeM": 310.60991,
+        "biasM": -7.056078,
+        "coastalAgreementFraction": 0.779664
+      }
+    },
+    {
+      "heldMa": 50,
+      "inputAgesMa": [
+        35,
+        40,
+        45,
+        55
+      ],
+      "nodes": 6485401,
+      "fittedBlendAtThisAge": 0.21627568463164903,
+      "transferFitMa": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "coastalNodes": 1365340,
+      "coastalWeight": 1132.9615757271602,
+      "linear": {
+        "blend": 0,
+        "rmseM": 680.328593,
+        "maeM": 370.438358,
+        "biasM": 58.14127,
+        "coastalAgreementFraction": 0.750325
+      },
+      "variational": {
+        "blend": 1,
+        "rmseM": 691.31029,
+        "maeM": 364.957668,
+        "biasM": 59.100871,
+        "coastalAgreementFraction": 0.760459
+      },
+      "calibrated": {
+        "blend": 0.5568384047711938,
+        "rmseM": 681.564972,
+        "maeM": 365.873002,
+        "biasM": 58.675613,
+        "coastalAgreementFraction": 0.760056
+      },
+      "transfer": {
+        "blend": 0.6556431129938903,
+        "rmseM": 683.073519,
+        "maeM": 365.45194,
+        "biasM": 58.770426,
+        "coastalAgreementFraction": 0.759976
       }
     }
   ],
   "limitations": [
-    "The source maps are four reconstructions produced by one project. Omitted-slice errors are differences between reconstructions, and the two available interior dates do not provide independent temporal replication.",
+    "The source maps are reconstructions produced by one project. Omitted-slice errors are differences between reconstructions, not measurement errors or independent validation.",
     "The blend learns one scalar. No plate rotation, ice-sheet, current, tectonic or sea-level history is inferred between those input dates.",
     "Display step controls sample the interpolating curve. They do not establish sub-million-year geological resolution or provide a calibrated confidence interval."
   ],
   "provenance": {
     "inputGrids": [
+      {
+        "ageMa": 0,
+        "file": "0ma.i16.gz",
+        "gzipSha256": "3564f2ab95a71926203fecf85ab30d920ba1afaf826ac74924d1630d8f4365b7",
+        "rasterSha256": "349c2b781ad6b877e5cfe8059621caa69a743aa41124fde20d323b11599154b7"
+      },
       {
         "ageMa": 5,
         "file": "5ma.i16.gz",
@@ -135,6 +617,48 @@
         "file": "20ma.i16.gz",
         "gzipSha256": "b95437d6ae8ef7514fd49a25a1b84a02a936957a98e40b4f382f14208df5cf38",
         "rasterSha256": "203474bfd1ddc788f0988cfd78f6e1f6a2146ec3c1e658955da428c3717d327e"
+      },
+      {
+        "ageMa": 25,
+        "file": "25ma.i16.gz",
+        "gzipSha256": "3d33543a934223aa007b9e8f0e67e328a6306b1fde078f39114da21b5e607cde",
+        "rasterSha256": "305b3613e6e9bc4c5d5b50e124e6d2c0a735caea4bd5e3350e1c8fd7a26fadb9"
+      },
+      {
+        "ageMa": 30,
+        "file": "30ma.i16.gz",
+        "gzipSha256": "9be59c0865bec339449f720edd16358eadc1d2c966de5c5c955323b88af42f5b",
+        "rasterSha256": "0ca642644d38b79cdaf0535c0967ab4008318d1a6880ca91f8de5f3475bd6028"
+      },
+      {
+        "ageMa": 35,
+        "file": "35ma.i16.gz",
+        "gzipSha256": "c55c49db7928f2ef3d024f88e47361d6728cdca898878b845f79e1d829fb7406",
+        "rasterSha256": "016b2a9bdfb8d0265afb00185e2c86a792f7c6923ab2109a5f57cd77af3d98a4"
+      },
+      {
+        "ageMa": 40,
+        "file": "40ma.i16.gz",
+        "gzipSha256": "9a4d33f211bd46432f3c6f8dfe28c7072cccd219c3d38d3a37f1146d8dbb64e2",
+        "rasterSha256": "a9f95bb9df25193abe3933e2d5fd9f5d8fa25284645879f76b792b744ec94018"
+      },
+      {
+        "ageMa": 45,
+        "file": "45ma.i16.gz",
+        "gzipSha256": "26bec8b1e00ebdd0687ceeb5fba80bb449fe9b33840b78256421574ecf3a6f3b",
+        "rasterSha256": "22922a793217d213f0564036a70e2787b4e5c95f9ec02a00a8ea40dbbb08e59a"
+      },
+      {
+        "ageMa": 50,
+        "file": "50ma.i16.gz",
+        "gzipSha256": "e1a34178ce734863c87c21f6690f78d46ab7fc2afb27440cf59ba6ab4231e3a4",
+        "rasterSha256": "b41ec8b7ff2eff462f0166ac21f7256cc72e91432269349e20f45f98ab881ef1"
+      },
+      {
+        "ageMa": 55,
+        "file": "55ma.i16.gz",
+        "gzipSha256": "205217ac504648315a1fe5641dbfbb0a2ac4223280fdee286e961f0fa6febe35",
+        "rasterSha256": "6f67ebea791d1cc74dbf803be53c057943d01172c207f8c393b9c7f1d35b2240"
       }
     ],
     "source": "https://doi.org/10.5281/zenodo.5460860",

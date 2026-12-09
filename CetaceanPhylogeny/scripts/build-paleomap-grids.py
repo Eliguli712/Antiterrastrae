@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repack the original 0.1° PALEOMAP 5–20 Ma netCDF snapshots for the atlas.
+"""Repack the original 0.1° PALEOMAP 0–55 Ma netCDF snapshots for the atlas.
 
 Requires NumPy and h5py. Pass the full 6-minute ZIP published in Zenodo
 5460860, not the separate 1-degree archive.
@@ -18,7 +18,8 @@ import h5py
 import numpy as np
 
 
-AGES = (5, 10, 15, 20)
+AGES = tuple(range(0, 56, 5))
+DIRECT_DOWNLOAD_AGES = {5, 10, 15, 20}
 ARCHIVE_MD5 = "89eb50d8645707ab221b023078535bda"
 ARCHIVE_NAME = "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip"
 RECORD_URL = "https://zenodo.org/records/5460860"
@@ -67,23 +68,27 @@ def write_snapshot(archive, member, output, age):
     elevation = read_elevation(original)
     raster = output / f"{age}ma.i16.gz"
     preview = output / f"{age}ma.preview.i16.gz"
-    source_bundle = output / f"PALEOMAP_{age}Ma_0p1deg.zip"
-    with ZipFile(source_bundle, "w") as bundle:
-        bundle.writestr(ZipInfo(Path(member.filename).name), original, ZIP_DEFLATED, compresslevel=6)
-    return {
+    snapshot = {
         "file": raster.name,
         "sha256": write_raster(raster, elevation),
         "previewFile": preview.name,
         "previewSha256": write_raster(preview, elevation[::PREVIEW_STRIDE, ::PREVIEW_STRIDE]),
         "sourceMember": member.filename,
         "sourceSha256": sha256(original).hexdigest(),
-        "sourceFile": source_bundle.name,
-        "sourceArchiveBytes": source_bundle.stat().st_size,
-        "sourceArchiveSha256": sha256(source_bundle.read_bytes()).hexdigest(),
         "minimumMetres": int(elevation.min()),
         "maximumMetres": int(elevation.max()),
         "differentAntimeridianRows": int(np.count_nonzero(elevation[:, 0] != elevation[:, -1])),
     }
+    if age in DIRECT_DOWNLOAD_AGES:
+        source_bundle = output / f"PALEOMAP_{age}Ma_0p1deg.zip"
+        with ZipFile(source_bundle, "w") as bundle:
+            bundle.writestr(ZipInfo(Path(member.filename).name), original, ZIP_DEFLATED, compresslevel=6)
+        snapshot.update({
+            "sourceFile": source_bundle.name,
+            "sourceArchiveBytes": source_bundle.stat().st_size,
+            "sourceArchiveSha256": sha256(source_bundle.read_bytes()).hexdigest(),
+        })
+    return snapshot
 
 
 def main():
@@ -99,13 +104,13 @@ def main():
         members = {}
         for member in archive.infolist():
             name = Path(member.filename).name
-            match = re.fullmatch(r"Map\d+_PALEOMAP_6min_.+_(\d+)Ma\.nc", name)
-            if match and 2 <= (age := int(match[1])) <= 20:
+            match = re.fullmatch(r"Map\d+(?:\.\d+)?_PALEOMAP_6min_.+_(\d+)Ma\.nc", name)
+            if match and 0 <= (age := int(match[1])) <= 55:
                 if age in members:
                     raise ValueError(f"Unexpected duplicate snapshot at {age} Ma")
                 members[age] = member
         if sorted(members) != list(AGES):
-            raise ValueError(f"Unexpected source ages in 2–20 Ma: {sorted(members)}")
+            raise ValueError(f"Unexpected source ages in 0–55 Ma: {sorted(members)}")
         args.output.mkdir(parents=True, exist_ok=True)
         slices = {str(age): write_snapshot(archive, members[age], args.output, age) for age in AGES}
 

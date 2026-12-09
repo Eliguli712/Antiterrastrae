@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the 20–5 Ma cetacean discovery layer from PBDB and atlas references."""
+"""Build the 55–0 Ma cetacean discovery layer from PBDB and atlas references."""
 
 import argparse
 import hashlib
@@ -11,8 +11,8 @@ from urllib.request import urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OLDEST = 20
-YOUNGEST = 5
+OLDEST = 55
+YOUNGEST = 0
 PBDB = 'https://paleobiodb.org/data1.2/'
 OCCURRENCES = PBDB + 'occs/list.json?' + urlencode({
     'base_name': 'Cetacea',

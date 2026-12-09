@@ -3,30 +3,31 @@ import {readFileSync, writeFileSync} from 'node:fs';
 import {endianness} from 'node:os';
 import {gunzipSync} from 'node:zlib';
 import {prepareTemporalModel} from '../paleomap-model.mjs';
+import {selectTemporalWindow} from '../paleomap-window.mjs';
 
-const agesMa = [5, 10, 15, 20];
-const heldAges = [10, 15];
-const width = 3601;
-const height = 1801;
+const dataDir = new URL('../data/paleomap/', import.meta.url);
+const manifest = JSON.parse(readFileSync(new URL('manifest.json', dataDir)));
+const {agesMa, grid: {width, height, longitudeStep}} = manifest;
+const heldAges = agesMa.slice(1, -1);
 const size = width * height;
-const longitudeStep = .1;
 const coastalBandM = 200;
 const zeroToleranceM = 1e-6;
 const ridgeStrength = .03;
-const dataDir = new URL('../data/paleomap/', import.meta.url);
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const round = value => Number(value.toFixed(6));
 
 function loadGrid(age) {
-  const file = `${age}ma.i16.gz`;
+  const {file, sha256: expected} = manifest.slices[age];
   const archive = readFileSync(new URL(file, dataDir));
   const raw = gunzipSync(archive);
   if (raw.byteLength !== size * 2) throw new RangeError(`Unexpected raster length for ${file}.`);
   const provenance = {ageMa: age, file, gzipSha256: sha256(archive), rasterSha256: sha256(raw)};
+  if (provenance.gzipSha256 !== expected) throw new Error(`Checksum mismatch for ${file}.`);
   if (endianness() === 'BE') raw.swap16();
   return {provenance, grid: new Int16Array(raw.buffer, raw.byteOffset, size)};
 }
 
-const loaded = agesMa.map(loadGrid);
+const loaded = new Map(agesMa.map(age => [age, loadGrid(age)]));
 const weights = new Float64Array(height);
 const toRadians = Math.PI / 180;
 for (let row = 0; row < height; row++) {
@@ -47,10 +48,9 @@ function forEachCell(visit) {
 }
 
 function prepareHoldout(heldMa) {
-  const heldIndex = agesMa.indexOf(heldMa);
-  const inputAgesMa = agesMa.filter(age => age !== heldMa);
-  const inputs = loaded.filter((_, index) => index !== heldIndex).map(item => item.grid);
-  const truth = loaded[heldIndex].grid;
+  const inputAgesMa = selectTemporalWindow(agesMa.filter(age => age !== heldMa), heldMa);
+  const inputs = inputAgesMa.map(age => loaded.get(age).grid);
+  const truth = loaded.get(heldMa).grid;
   const sampler = prepareTemporalModel(inputAgesMa, heldMa);
   let a = 0;
   let b = 0;
@@ -94,7 +94,6 @@ function measure(holdout, variants) {
       if (coastal && (observed >= 0) === (value >= -zeroToleranceM)) stat.agreement += weight;
     }
   });
-  const round = value => Number(value.toFixed(6));
   const stats = totals.map(stat => ({
     blend: stat.blend,
     rmseM: round(Math.sqrt(stat.square / totalWeight)),
@@ -102,27 +101,38 @@ function measure(holdout, variants) {
     biasM: round(stat.signed / totalWeight),
     coastalAgreementFraction: round(stat.agreement / coastalWeight),
   }));
-  return {coastalNodes, ...Object.fromEntries(Array.from(variants.keys(), (name, i) => [name, stats[i]]))};
+  return {coastalNodes, coastalWeight, ...Object.fromEntries(Array.from(variants.keys(), (name, i) => [name, stats[i]]))};
 }
 
 const holdouts = heldAges.map(prepareHoldout);
 const defaultBlend = fit(holdouts);
 const validation = holdouts.map((holdout, index) => {
-  const transfer = holdouts[1 - index];
-  const variants = new Map([['linear', 0], ['variational', 1], ['calibrated', defaultBlend], ['transfer', fit([transfer])]]);
+  const transfer = holdouts.filter((_, i) => i !== index);
+  const variants = new Map([['linear', 0], ['variational', 1], ['calibrated', defaultBlend], ['transfer', fit(transfer)]]);
   return {heldMa: holdout.heldMa, inputAgesMa: holdout.inputAgesMa, nodes: size,
-    fittedBlendAtThisAge: fit([holdout]), transferFitMa: transfer.heldMa, ...measure(holdout, variants)};
+    fittedBlendAtThisAge: fit([holdout]), transferFitMa: transfer.map(item => item.heldMa), ...measure(holdout, variants)};
 });
 
+const coastalWeight = validation.reduce((sum, row) => sum + row.coastalWeight, 0);
+const mean = read => validation.reduce((sum, row) => sum + read(row), 0) / validation.length;
+const summary = Object.fromEntries(['linear', 'variational', 'calibrated', 'transfer'].map(variant => [variant, {
+  rmseM: round(Math.sqrt(mean(row => row[variant].rmseM ** 2))),
+  maeM: round(mean(row => row[variant].maeM)),
+  biasM: round(mean(row => row[variant].biasM)),
+  coastalAgreementFraction: round(validation.reduce((sum, row) =>
+    sum + row.coastalWeight * row[variant].coastalAgreementFraction, 0) / coastalWeight),
+}]));
+
 const result = {
-  version: 1,
+  version: 2,
   defaultBlend,
   agesMa,
   method: 'Minimum-curvature natural cubic knot derivatives with a monotone Hermite slope limiter and an area-weighted ridge-calibrated blend with linear interpolation.',
   validationDesign: {
-    fitting: 'Minimize area-weighted squared error across the two omitted-slice predictions plus 0.03 times the squared magnitude of the spline adjustment. Constrain blend to [0, 1].',
-    calibrated: 'The same two held-out ages select this blend. These errors are calibration diagnostics.',
-    transfer: 'Fit blend on the reconstruction error at the opposite held-out age and apply it to the target reconstruction. The two folds share source maps.',
+    window: 'Omit each interior source age in turn and take the four closest bracketing and neighbouring anchors, with the same boundary window as the browser.',
+    fitting: 'Minimize area-weighted squared error across the omitted-slice predictions plus 0.03 times the squared magnitude of the spline adjustment. Constrain blend to [0, 1].',
+    calibrated: 'All held-out ages select this blend. These errors are calibration diagnostics.',
+    transfer: 'Fit blend on all other omitted-age reconstruction errors and apply it to the target age. The folds overlap in their source maps, so this is not an independent validation.',
     coast: 'Compare elevation sign in held-out nodes within ±200 m of the model sea level. Zero and positive elevation count as land, with a one-micrometre zero tolerance to prevent roundoff changing the score.',
     weighting: 'Global spherical cell area. Half weight at each ±180° endpoint and exact latitude strip area.',
     ridgeStrength,
@@ -130,14 +140,15 @@ const result = {
     zeroToleranceM,
   },
   raster: {width, height, sourceNodesPerFold: size, encoding: 'Int16 little-endian, metre'},
+  summary,
   validation,
   limitations: [
-    'The source maps are four reconstructions produced by one project. Omitted-slice errors are differences between reconstructions, and the two available interior dates do not provide independent temporal replication.',
+    'The source maps are reconstructions produced by one project. Omitted-slice errors are differences between reconstructions, not measurement errors or independent validation.',
     'The blend learns one scalar. No plate rotation, ice-sheet, current, tectonic or sea-level history is inferred between those input dates.',
     'Display step controls sample the interpolating curve. They do not establish sub-million-year geological resolution or provide a calibrated confidence interval.',
   ],
   provenance: {
-    inputGrids: loaded.map(item => item.provenance),
+    inputGrids: [...loaded.values()].map(item => item.provenance),
     source: 'https://doi.org/10.5281/zenodo.5460860',
     naturalSplineVariationalCharacterization: 'https://personal.math.vt.edu/embree/math5466/nanotes.pdf#page=70',
     command: 'node CetaceanPhylogeny/scripts/validate-paleomap-model.mjs',
@@ -145,4 +156,4 @@ const result = {
   },
 };
 writeFileSync(new URL('model-validation.json', dataDir), JSON.stringify(result, null, 2) + '\n');
-console.log(JSON.stringify({defaultBlend, validation}, null, 2));
+console.log(JSON.stringify({defaultBlend, summary, validation}, null, 2));

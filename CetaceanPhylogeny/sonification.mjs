@@ -25,12 +25,14 @@ const LEGEND = {
  archaeocetes:['Early whales','Frühe Wale','Πρώιμα κητώδη','早期鲸类',48],
  basilosaurids:['Basilosaurids','Basilosauriden','Βασιλοσαυρίδες','龙王鲸科',51],
  mysticetes:['Baleen whales','Bartenwale','Μυστακοκήτη','须鲸类',55],
- odontocetes:['Toothed whales','Zahnwale','Οδοντοκήτη','齿鲸类',57],
- physeteroids:['Sperm whales','Pottwale','Φυσητηροειδή','抹香鲸类',60],
+ odontocetes:['Other toothed whales','Übrige Zahnwale','Λοιπά οδοντοκήτη','其他齿鲸类',57],
+ physeteroids:['Physeteroidea','Physeteroidea','Φυσητηροειδή','抹香鲸总科',60],
  delphinoids:['Delphinoids','Delfinartige','Δελφινοειδή','海豚总科',64],
  ziphiids:['Beaked whales','Schnabelwale','Ζιφιοειδή','喙鲸科',62],
  other:['Other cetaceans','Weitere Wale','Άλλα κητώδη','其他鲸类',59],
 };
+const FILTER_GROUPS=['archaeocetes','basilosaurids','mysticetes','odontocetes','physeteroids','other'];
+const filterGroup=group=>group==='delphinoids'||group==='ziphiids'?'odontocetes':group;
 const TAXA = [
  'Pakicetus attocki','Ambulocetus natans','Rodhocetus kasranii','Basilosaurus isis','Dorudon atrox',
  'Cynthiacetus peruvianus','Mystacodon selenensis','Coronodon havensteini','Simocetus rayi','Janjucetus hunderi',
@@ -40,7 +42,7 @@ const TAXA = [
 ];
 const LANGS=['en','de','el','zh'];
 const COPY = {
- en:{skip:'Skip to the score',kicker:'CetaceanPhylogeny · Sonification',title:'Evolution in sound',intro:'Follow representative whale lineages from the Eocene to the present. Play the timeline or tap a branch, fossil-age bound or species name to hear its cue.',atlas:'Return to the phylogeny',cv:'Research CV',sourceTree:'Published tree',tips:'tips',scoreTime:'Deep time',score:'Phylogeny score',instructions:'The tree, fossil bounds and musical grid share the same time axis.',play:'Play score',pause:'Pause',reset:'Restart',sound:'Sound',scale:'Geological time per quarter note',division:'Beat division',quarter:'Quarter notes',eighth:'Eighth notes',sixteenth:'Sixteenth notes',timePosition:'Time position',loading:'Loading the dated tree…',failure:'The dated tree could not load. Try reloading.',chartTitle:'Dated whale branches and fossil occurrence bounds',chartDescription:'Older ages are at left. Branches use modeled node ages. Pale bars show fossil occurrence intervals and dots at the present mark living tips.',branchKey:'Modeled branch',earlyKey:'Older fossil bound',lateKey:'Younger fossil bound',livingKey:'Living tip',selection:'Selected cue',selectHint:'Select a branch or fossil marker to read its age and sound.',method:'From age to musical time',how:'At 82 BPM, the chosen number of million years maps to one quarter note. The subdivision snaps cue onsets to the nearest grid position. Branch length and fossil intervals remain at their original ages.',limits:'Pitches identify display lineages. Rising and falling cues mark the older and younger fossil bounds. Fossil bounds describe the published record. Actual appearances and extinctions can fall outside them.',recordings:'All cues are synthesized tones. The atlas provides the full tree and evidence records.',dataset:'Source tree data',strata:'ICS time scale',atAge:'Representatives recorded here',noActive:'No selected representative has a fossil interval at this position.',age:'Age',duration:'Displayed span',pitch:'Pitch',bar:'Bar',beat:'beat',unknown:'A living tip marks the present. The source does not give a first occurrence here.',selectedTree:'Tree path between displayed nodes',fossil:'Fossil age interval',openTaxon:'Open taxon in the full tree',audioError:'Audio is unavailable in this browser. The score can still play visually.',present:'Present'},
+ en:{skip:'Skip to the score',kicker:'CetaceanPhylogeny · Sonification',title:'Evolution in sound',intro:'Follow whale lineages from the Eocene to the present. Play the timeline or tap a branch, fossil-age bound or species name to hear its cue.',atlas:'Return to the phylogeny',cv:'Research CV',sourceTree:'Published tree',tips:'tips',scoreTime:'Deep time',score:'Phylogeny score',instructions:'The tree, fossil bounds and musical grid share the same time axis.',play:'Play score',pause:'Pause',reset:'Restart',sound:'Sound',scale:'Geological time per quarter note',division:'Beat division',quarter:'Quarter notes',eighth:'Eighth notes',sixteenth:'Sixteenth notes',timePosition:'Time position',loading:'Loading the dated tree…',failure:'The dated tree could not load. Try reloading.',chartTitle:'Dated whale branches and fossil occurrence bounds',chartDescription:'Older ages are at left. Branches use modeled node ages. Pale bars show fossil occurrence intervals and dots at the present mark living tips.',branchKey:'Modeled branch',earlyKey:'Older fossil bound',lateKey:'Younger fossil bound',livingKey:'Living tip',selection:'Selected cue',selectHint:'Select a branch or fossil marker to read its age and sound.',method:'From age to musical time',how:'At 82 BPM, the chosen number of million years maps to one quarter note. The subdivision snaps cue onsets to the nearest grid position. Branch length and fossil intervals remain at their original ages.',limits:'Pitches identify display lineages. Rising and falling cues mark the older and younger fossil bounds. Fossil bounds describe the published record. Actual appearances and extinctions can fall outside them.',recordings:'All cues are synthesized tones. The atlas provides the full tree and evidence records.',dataset:'Source tree data',strata:'ICS time scale',atAge:'Representatives recorded here',noActive:'No selected representative has a fossil interval at this position.',age:'Age',duration:'Displayed span',pitch:'Pitch',bar:'Bar',beat:'beat',unknown:'A living tip marks the present. The source does not give a first occurrence here.',selectedTree:'Tree path between displayed nodes',fossil:'Fossil age interval',openTaxon:'Open taxon in the full tree',audioError:'Audio is unavailable in this browser. The score can still play visually.',present:'Present'},
  de:{skip:'Zur Partitur springen',kicker:'CetaceanPhylogeny · Sonifikation',title:'Evolution als Klang',intro:'Verfolgen Sie ausgewählte Walstammlinien vom Eozän bis heute. Spielen Sie die Zeitachse ab oder tippen Sie auf einen Ast, eine Fossilgrenze oder einen Artnamen.',atlas:'Zurück zur Phylogenie',cv:'Forschungsprofil',sourceTree:'Publizierter Baum',tips:'Endtaxa',scoreTime:'Geologische Zeit',score:'Phylogenetische Partitur',instructions:'Der Stammbaum, die Fossilgrenzen und das metrische Raster teilen dieselbe Zeitachse.',play:'Partitur abspielen',pause:'Pause',reset:'Neustart',sound:'Ton',scale:'Geologische Zeit pro Viertelnote',division:'Unterteilung',quarter:'Viertelnoten',eighth:'Achtelnoten',sixteenth:'Sechzehntelnoten',timePosition:'Zeitposition',loading:'Datierter Stammbaum wird geladen…',failure:'Der datierte Baum konnte nicht geladen werden. Bitte laden Sie die Seite neu.',chartTitle:'Datierte Waläste und fossile Fundgrenzen',chartDescription:'Ältere Alter liegen links. Linien verwenden modellierte Knotenalter, helle Balken Fossilintervalle und Punkte rezente Taxa.',branchKey:'Modellierter Ast',earlyKey:'Ältere Fossilgrenze',lateKey:'Jüngere Fossilgrenze',livingKey:'Rezentes Endtaxon',selection:'Gewähltes Tonsignal',selectHint:'Ast oder Fossilmarker auswählen, um Alter und Ton abzurufen.',method:'Vom Alter zur musikalischen Zeit',how:'Bei 82 BPM entspricht die gewählte Anzahl Jahrmillionen einer Viertelnote. Die Unterteilung rückt Toneinsätze auf den nächsten Rasterpunkt. Äste und Fossilintervalle behalten ihre Originalalter.',limits:'Tonhöhen kennzeichnen die dargestellten Linien. Auf- und absteigende Töne markieren ältere und jüngere Fossilgrenzen. Sie beschreiben den publizierten Befund. Auftreten und Aussterben können außerhalb liegen.',recordings:'Alle Töne sind synthetisch. Der Atlas enthält den vollständigen Baum und die Belege.',dataset:'Stammbaumdaten',strata:'ICS-Zeitskala',atAge:'Hier belegte Vertreter',noActive:'Kein ausgewählter Vertreter hat hier ein Fossilintervall.',age:'Alter',duration:'Angezeigte Spanne',pitch:'Tonhöhe',bar:'Takt',beat:'Schlag',unknown:'Der rezente Endpunkt markiert die Gegenwart. Die Quelle gibt hier kein Erstauftreten an.',selectedTree:'Stammbaumpfad zwischen dargestellten Knoten',fossil:'Fossiles Altersintervall',openTaxon:'Taxon im vollständigen Baum öffnen',audioError:'Audio ist in diesem Browser nicht verfügbar. Die Partitur läuft weiterhin visuell.',present:'Heute'},
  el:{skip:'Μετάβαση στην παρτιτούρα',kicker:'CetaceanPhylogeny · Ηχοποίηση',title:'Η εξέλιξη σε ήχους',intro:'Ακολουθήστε αντιπροσωπευτικές γραμμές κητωδών από το Ηώκαινο έως σήμερα. Αναπαραγάγετε τον χρόνο ή πατήστε έναν κλάδο, ένα όριο απολιθώματος ή όνομα είδους.',atlas:'Επιστροφή στη φυλογένεση',cv:'Ερευνητικό βιογραφικό',sourceTree:'Δημοσιευμένο δέντρο',tips:'απολήξεις',scoreTime:'Γεωλογικός χρόνος',score:'Φυλογενετική παρτιτούρα',instructions:'Το δέντρο, τα όρια των απολιθωμάτων και το μουσικό πλέγμα έχουν κοινό χρονικό άξονα.',play:'Αναπαραγωγή',pause:'Παύση',reset:'Επανεκκίνηση',sound:'Ήχος',scale:'Γεωλογικός χρόνος ανά τέταρτο',division:'Υποδιαίρεση ρυθμού',quarter:'Τέταρτα',eighth:'Όγδοα',sixteenth:'Δέκατα έκτα',timePosition:'Χρονική θέση',loading:'Φόρτωση του χρονολογημένου δέντρου…',failure:'Το δέντρο δεν φορτώθηκε. Δοκιμάστε ανανέωση.',chartTitle:'Χρονολογημένοι κλάδοι και όρια απολιθωμάτων',chartDescription:'Οι παλαιότερες ηλικίες είναι αριστερά. Οι κλάδοι χρησιμοποιούν ηλικίες μοντέλου, οι φωτεινές γραμμές απολιθωματικά διαστήματα και οι τελείες ζώντα είδη.',branchKey:'Κλάδος μοντέλου',earlyKey:'Παλαιότερο απολιθωματικό όριο',lateKey:'Νεότερο απολιθωματικό όριο',livingKey:'Ζώσα απόληξη',selection:'Επιλεγμένο ηχητικό σήμα',selectHint:'Επιλέξτε κλάδο ή όριο για ηλικία και ήχο.',method:'Από ηλικία σε μουσικό χρόνο',how:'Στα 82 BPM, τα επιλεγμένα εκατομμύρια έτη αντιστοιχούν σε ένα τέταρτο. Η υποδιαίρεση μετακινεί τις ενάρξεις στο πλησιέστερο σημείο. Οι ηλικίες στο δέντρο και στα απολιθώματα διατηρούνται.',limits:'Οι νότες δηλώνουν τις γραμμές της προβολής. Οι ανοδικοί και καθοδικοί ήχοι σηματοδοτούν παλαιότερα και νεότερα όρια απολιθωμάτων. Η πραγματική εμφάνιση ή εξαφάνιση μπορεί να βρίσκεται εκτός αυτών.',recordings:'Όλοι οι τόνοι είναι συνθετικοί. Ο άτλαντας παρέχει το πλήρες δέντρο και τις πηγές.',dataset:'Δεδομένα δέντρου',strata:'Χρονική κλίμακα ICS',atAge:'Αντιπρόσωποι με καταγραφή εδώ',noActive:'Κανένας επιλεγμένος αντιπρόσωπος δεν έχει διάστημα απολιθωμάτων εδώ.',age:'Ηλικία',duration:'Εμφανιζόμενο διάστημα',pitch:'Ύψος',bar:'Μέτρο',beat:'χτύπος',unknown:'Η ζώσα απόληξη δείχνει το παρόν. Η πηγή δεν παρέχει εδώ πρώτη εμφάνιση.',selectedTree:'Διαδρομή μεταξύ εμφανιζόμενων κόμβων',fossil:'Ηλικιακό διάστημα απολιθωμάτων',openTaxon:'Άνοιγμα στο πλήρες δέντρο',audioError:'Ο ήχος δεν διατίθεται σε αυτό το πρόγραμμα. Η παρτιτούρα παίζει οπτικά.',present:'Σήμερα'},
  zh:{skip:'跳到演化声谱',kicker:'CetaceanPhylogeny · 数据声化',title:'聆听鲸类演化',intro:'从始新世到今天，探索代表性鲸类谱系。播放时间轴，或轻触分支、化石年代界限或物种名称，聆听对应提示音。',atlas:'返回系统发育树',cv:'研究简历',sourceTree:'已发表的演化树',tips:'个末端分类单元',scoreTime:'地质时间',score:'种系发生声谱',instructions:'分支、化石年代范围与音乐节拍共用一条时间轴。',play:'播放声谱',pause:'暂停',reset:'从头开始',sound:'声音',scale:'每个四分音符对应的地质时长',division:'音乐分度',quarter:'四分音符',eighth:'八分音符',sixteenth:'十六分音符',timePosition:'时间位置',loading:'正在加载具年代标定的演化树…',failure:'演化树加载失败，请刷新页面。',chartTitle:'鲸类演化分支与化石年代范围',chartDescription:'左侧为较早年代。树枝表示模型节点年龄，淡色线段表示化石年龄范围，现代端点以圆点标出。',branchKey:'模型分支',earlyKey:'化石记录较早界限',lateKey:'化石记录较晚界限',livingKey:'现生端点',selection:'所选提示音',selectHint:'轻触一条分支或一个化石标记，查看年代并播放声音。',method:'地质年代如何映射为音乐',how:'演奏速度为 82 BPM。所选的百万年数对应一个四分音符。提示音的起始位置吸附到最近的音乐分度，树枝长度与化石范围保持原始年代。',limits:'音高用于标识图中展示的谱系。升音与降音分别表示化石记录的较早与较晚界限。物种实际首次出现和灭绝的年代可能超出已发表记录的范围。',recordings:'所有提示音均为合成音。完整演化树与证据见图谱。',dataset:'演化树源数据',strata:'国际地层委员会时间表',atAge:'这个年代有记录的代表物种',noActive:'所选代表物种在这个位置没有对应的化石年代范围。',age:'年龄',duration:'图示时长',pitch:'音高',bar:'小节',beat:'拍',unknown:'现生端点位于现在，该记录没有提供物种首现时间。',selectedTree:'所展示节点之间的演化路径',fossil:'化石年代范围',openTaxon:'在完整演化树中查看物种',audioError:'当前浏览器无法播放声音，仍可查看时间轴动画。',present:'现在'},
@@ -87,6 +89,12 @@ const timeframeCopy={
  de:{arrangement:'Arrangement',originalArrangement:'Original',breakcoreArrangement:'Coda-Breakcore',breakcoreNote:'Synkopierte Drums und kurze Klickfolgen laufen im doppelten Tempo der Partitur. Die Synthese orientiert sich an der Coda-Forschung des Project CETI.',extendedScale:'0,25 Ma / ♩ · 1 Ma pro Takt',playbackMode:'Wiedergabemodus',continuousPlayback:'Ganze Partitur',timeframePlayback:'Zeitraum anhören',chooseTimeframe:'Zeitraum',chooseInterval:'Zeitraum wählen',timeframeHint:'Wählen Sie hier einen Zeitraum oder tippen Sie in der Partitur auf eine Epoche oder einen Takt. Die Wiedergabe endet an der jüngeren Grenze.',timeframePlay:'Zeitraum abspielen',epochIntervals:'Geologische Epochen',barIntervals:'Takte'},
  el:{arrangement:'Ενορχήστρωση',originalArrangement:'Αρχική',breakcoreArrangement:'Coda breakcore',breakcoreNote:'Συγκοπτόμενα κρουστά και σύντομες ριπές κλικ παίζουν στο διπλάσιο τέμπο της παρτιτούρας. Οι συνθετικοί ρυθμοί εμπνέονται από την έρευνα του Project CETI για τα coda των φυσητήρων.',extendedScale:'0,25 Ma / ♩ · 1 Ma ανά μέτρο',playbackMode:'Λειτουργία αναπαραγωγής',continuousPlayback:'Ολόκληρη παρτιτούρα',timeframePlayback:'Ακρόαση διαστήματος',chooseTimeframe:'Χρονικό διάστημα',chooseInterval:'Επιλέξτε διάστημα',timeframeHint:'Επιλέξτε διάστημα εδώ ή πατήστε μια εποχή ή ένα μέτρο στην παρτιτούρα. Η αναπαραγωγή σταματά στο νεότερο όριο.',timeframePlay:'Αναπαραγωγή διαστήματος',epochIntervals:'Γεωλογικές εποχές',barIntervals:'Μέτρα'},
 };
+const selectionCopy={
+ en:{wholeTimeframe:'Whole evolutionary tree',selectedLineages:'Selected lineages',playTaxa:'Taxa to play',allLineages:'Select all lineages',noLineages:'Deselect all lineages',allTaxa:'Select all taxa',noTaxa:'Deselect all taxa',otherOdontocetes:'Odontoceti excluding Physeteroidea',taxaSelected:'taxa selected',selectionGuide:'A taxon plays when its checkbox and its lineage checkbox are both selected. Delphinoids and beaked whales are included in Odontoceti excluding Physeteroidea.'},
+ de:{wholeTimeframe:'Gesamter Evolutionsbaum',selectedLineages:'Ausgewählte Abstammungslinien',playTaxa:'Abzuspielende Taxa',allLineages:'Alle Linien auswählen',noLineages:'Alle Linien abwählen',allTaxa:'Alle Taxa auswählen',noTaxa:'Alle Taxa abwählen',otherOdontocetes:'Odontoceti ohne Physeteroidea',taxaSelected:'Taxa ausgewählt',selectionGuide:'Ein Taxon erklingt, wenn es und seine Linie ausgewählt sind. Delfinartige und Schnabelwale gehören hier zu den Odontoceti ohne Physeteroidea.'},
+ el:{wholeTimeframe:'Ολόκληρο το εξελικτικό δέντρο',selectedLineages:'Επιλεγμένες εξελικτικές γραμμές',playTaxa:'Ομάδες για αναπαραγωγή',allLineages:'Επιλογή όλων των γραμμών',noLineages:'Αποεπιλογή όλων των γραμμών',allTaxa:'Επιλογή όλων των ομάδων',noTaxa:'Αποεπιλογή όλων των ομάδων',otherOdontocetes:'Οδοντοκήτη χωρίς τα Φυσητηροειδή',taxaSelected:'επιλεγμένες ομάδες',selectionGuide:'Μια ομάδα ακούγεται όταν είναι επιλεγμένη τόσο η ίδια όσο και η γραμμή της. Τα Δελφινοειδή και τα Ζιφιοειδή περιλαμβάνονται στα Οδοντοκήτη χωρίς τα Φυσητηροειδή.'},
+ zh:{wholeTimeframe:'整棵演化树',selectedLineages:'所选支系',playTaxa:'要播放的分类单元',allLineages:'全选支系',noLineages:'取消全选支系',allTaxa:'全选分类单元',noTaxa:'取消全选分类单元',otherOdontocetes:'齿鲸类（不含抹香鲸总科）',taxaSelected:'个已选分类单元',selectionGuide:'分类单元及其支系均已勾选时，该分类单元才参与播放。海豚总科与喙鲸科归入不含抹香鲸总科的齿鲸类。'},
+};
 const SVG='http://www.w3.org/2000/svg', BPM=82, BEATS_PER_BAR=4, SECONDS_PER_BEAT=60/BPM;
 const BREAKCORE_BPM=BPM*2, BREAKCORE_BAR_SECONDS=60/BREAKCORE_BPM*BEATS_PER_BAR;
 const $=id=>document.getElementById(id);
@@ -98,11 +106,12 @@ function language() {
  return 'en';
 }
 const state={lang:language(),age:null,root:null,nodes:[],tips:[],units:[],climateEvents:[],selected:null,playing:false,
- scope:'full',groups:new Set(),picked:new Map(),scale:.25,division:2,repeat:0,events:[],frame:0,lastCue:null,timeframe:null};
+ scope:'full',groups:new Set(FILTER_GROUPS),selectedTaxa:new Set(),recent:[],rowCount:0,scale:.25,division:2,repeat:0,events:[],frame:0,lastCue:null,timeframe:null};
 let sourceTree, recentPlacements=[];
 const taxaByName=new Map(), taxaByAlias=new Map();
 const ghostText=()=>GHOST_COPY[state.lang]||GHOST_COPY.en;
 function text(key){
+ if(selectionCopy.en[key])return selectionCopy[state.lang][key];
  if(timeframeCopy.en[key])return timeframeCopy[state.lang][key];
  if(mixCopy.en[key])return mixCopy[state.lang][key]||mixCopy.en[key];
  const extraIndex=extraKeys.indexOf(key);
@@ -132,22 +141,26 @@ function tag(name,attributes={},content='') {
  return element;
 }
 function html(name,content) {const element=document.createElement(name);if(content)element.textContent=content;return element;}
-function treeSubset(node,permitted) {
- const kids=(node.children||[]).map(child=>treeSubset(child,permitted)).filter(Boolean);
- if(!kids.length&&(node.children?.length||!permitted.has(node.id))) return null;
- return {data:node,children:kids,y:0};
+function treeSubset(node,permitted,anchors) {
+ const kids=(node.children||[]).map(child=>treeSubset(child,permitted,anchors)).filter(Boolean);
+ const scheduledTip=permitted.has(node.id);
+ if(!kids.length&&!scheduledTip&&!anchors.has(node.id))return null;
+ return {data:node,children:kids,scheduledTip,audible:scheduledTip||kids.some(child=>child.audible),y:0};
 }
+const selectedForCustom=(name,group)=>state.selectedTaxa.has(normalise(name))&&state.groups.has(filterGroup(group));
 function buildTree(tree) {
  const custom=state.scope==='custom';
  const names=new Set(TAXA.map(normalise));
  const allowed=tree.leaves.filter(node=>state.scope==='full'||
-  (custom?state.groups.has(node.group)||state.picked.has(normalise(node.name)):names.has(normalise(node.name))));
- if(!allowed.length)return false;
+  (custom?selectedForCustom(node.name,node.group):names.has(normalise(node.name))));
+ state.recent=recentPlacements.filter(row=>row.status==='mapped'&&
+  (state.scope==='full'||custom&&selectedForCustom(row.record.latinName,row.record.group)));
+ const anchors=new Set(state.recent.map(row=>row.anchorId));
  const permitted=new Set(allowed.map(node=>node.id));
  const fullGhostMap=measureGhostLineages(tree);
  state.nodes=[];state.tips=[];
  let row=0;
- const root=treeSubset(tree.root,permitted);
+ const root=treeSubset(tree.root,permitted,anchors)||{data:tree.root,children:[],audible:false,y:0};
  function index(node,parent=null,sibling=0) {
   node.parent=parent;
   node.depth=parent?parent.depth+1:0;
@@ -155,22 +168,23 @@ function buildTree(tree) {
   node.ghosts=parent?ghostSpansOnPath(parent.data,node.data,fullGhostMap):[];
   node.age=node.data.age<1e-7?0:node.data.age;
   node.range=boundSpan(node.data.occurrenceMa);
-  node.group=node.data.group || 'other';
+  node.group=node.data.group||'other';
   state.nodes.push(node);
   if(node.children.length) {
    node.children.forEach((child,indexInClade)=>index(child,node,indexInClade));
    node.y=(node.children[0].y+node.children.at(-1).y)/2;
   } else {
    node.y=122+row++*rowHeight();
-   state.tips.push(node);
+   if(node.scheduledTip)state.tips.push(node);
   }
  }
  index(root);
  state.root=root;
+ state.rowCount=row;
  state.sampledGroups=state.tips.filter(node=>node.range).map(node=>({group:node.group,range:[node.range[1],node.range[0]],node}));
- return true;
+ $('play').disabled=!(state.tips.length||state.recent.some(getFossilRange));
 }
-const rowHeight=()=>state.scope==='full'?24:34;
+const rowHeight=()=>state.scope==='full'||state.selectedTaxa.size===taxaByName.size?24:34;
 function elapsed(age) {return state.root.age-age;}
 const maPerBar=()=>state.scale*BEATS_PER_BAR;
 const scoreSeconds=span=>span/state.scale*SECONDS_PER_BEAT;
@@ -185,8 +199,8 @@ function cueLabel(data) {
  return name+' · '+text(CUE_KEYS[data.kind])+suffix;
 }
 function createEvents() {
- const events=state.nodes.filter(n=>n.parent).map(n=>cue(n,'branch'));
- events.push(...state.nodes.filter(n=>n.children.length>1).map(n=>cue(n,'split')));
+ const events=state.nodes.filter(n=>n.parent&&n.audible).map(n=>cue(n,'branch'));
+ events.push(...state.nodes.filter(n=>n.children.filter(child=>child.audible).length>1).map(n=>cue(n,'split')));
  for(const tip of state.tips) {
   if(!tip.range)continue;
   if(tip.range[0]===0)events.push(cue(tip,'living'));
@@ -194,6 +208,15 @@ function createEvents() {
    events.push(cue(tip,'early'));
    if(tip.range[0]!==tip.range[1])events.push(cue(tip,'late'));
   }
+ }
+ const anchors=new Map(state.nodes.map(node=>[node.data.id,node]));
+ for(const row of state.recent){
+  const range=getFossilRange(row),anchor=anchors.get(row.anchorId);
+  if(!range||!anchor)continue;
+  const group=row.record.group,display=row.record.latinName;
+  const node={group,data:{display,id:'recent:'+normalise(display)},children:[],y:anchor.y,depth:anchor.depth,sibling:row.index,range:boundSpan(range)};
+  events.push(cue(node,'early'));
+  if(range[0]!==range[1])events.push(cue(node,'late'));
  }
  return events.map(event=>({...event,at:clamp(elapsed(event.start),0,state.root.age)}))
    .sort((a,b)=>a.at-b.at || b.start-a.start);
@@ -207,7 +230,7 @@ const breakcore=()=>$('arrangement').value==='breakcore';
 function setTransport() {
  $('play').setAttribute('aria-pressed',String(state.playing));
  $('play-icon').textContent=state.playing?'Ⅱ':'▶';
- $('play-label').textContent=text(state.playing?'pause':state.timeframe?'timeframePlay':'play');
+ $('play-label').textContent=text(state.playing?'pause':state.timeframe&&state.timeframe.key!=='full'?'timeframePlay':'play');
 }
 
 function setCurrentCue(data) {
@@ -247,7 +270,8 @@ function timeframeLabel(range) {
 }
 
 function showTimeframe() {
- const range=state.timeframe, output=$('active-timeframe');
+ const range=state.timeframe=timeframeMode()?state.timeframe||timeframes.get('full')||null:null;
+ const output=$('active-timeframe');
  $('timeframe-select').value=range?.key||'';
  output.hidden=!range;
  output.textContent=range?timeframeLabel(range):'';
@@ -257,7 +281,7 @@ function showTimeframe() {
  }
  for(const [key,control] of rangeControls)control.setAttribute('aria-pressed',String(key===range?.key));
  if(frameHighlight){
-  frameHighlight.setAttribute('width',range?pixelAt(range.end)-pixelAt(range.start):0);
+  frameHighlight.setAttribute('width',range&&range.key!=='full'?pixelAt(range.end)-pixelAt(range.start):0);
   if(range)frameHighlight.setAttribute('x',pixelAt(range.start));
  }
  setTransport();
@@ -293,14 +317,15 @@ function registerTimeframe(element,range){
 
 function renderTimeframePicker(){
  $('timeframe-picker').hidden=!timeframeMode();
- const placeholder=html('option',text('chooseInterval'));placeholder.value='';
+ const full=html('option',timeframeLabel(timeframes.get('full')));full.value='full';
  const epochs=html('optgroup'),bars=html('optgroup');
  epochs.label=text('epochIntervals');bars.label=text('barIntervals');
  for(const range of timeframes.values()){
+  if(range.key==='full')continue;
   const option=html('option',timeframeLabel(range));option.value=range.key;
   (range.key.startsWith('epoch:')?epochs:bars).append(option);
  }
- $('timeframe-select').replaceChildren(placeholder,epochs,bars);
+ $('timeframe-select').replaceChildren(full,epochs,bars);
  if(state.timeframe)state.timeframe=timeframes.get(state.timeframe.key)||null;
  showTimeframe();
 }
@@ -335,14 +360,14 @@ function renderStrata() {
 }
 function renderChart() {
  const chart=$('chart'),age=state.root.age,left=35,barSpan=maPerBar(),barCount=Math.ceil(age/barSpan);
- const right=Math.max(870,left+barCount*54),height=148+state.tips.length*rowHeight();
+ const right=Math.max(870,left+barCount*54),height=148+state.rowCount*rowHeight();
  pixelAt=value=>left+(age-clamp(value,0,age))/age*(right-left);
  chartWidth=right+250;
  chart.setAttribute('viewBox',`0 0 ${chartWidth} ${height}`);
  chart.style.setProperty('--score-min-width',`${Math.max(790,Math.floor(chartWidth*.72))}px`);
  chart.replaceChildren(tag('title',{id:'chart-title'},text('chartTitle')),tag('desc',{id:'chart-description'},text('chartDescription')));
  branchElements=new Map();
- rangeControls=new Map();timeframes=new Map();
+ rangeControls=new Map();timeframes=new Map([['full',{key:'full',label:text('wholeTimeframe'),start:age,end:0}]]);
  chartMarks=[];
  treeMarks=[];
  splitMarks=[];
@@ -423,7 +448,7 @@ function renderChart() {
   element.classList.add('score-edge');
   if(palette?.role)element.dataset.crownRole=palette.role;
   branchGroup.append(element);
-  treeMarks.push({element,start:data.start,end:data.end,group:node.group});
+  treeMarks.push({element,start:data.start,end:data.end,group:node.group,audible:node.audible});
  }
  chart.append(defs,branchGroup);
  const splits=tag('g');
@@ -473,6 +498,7 @@ function renderRecentMarkers(chart){
  const visible=new Map(state.nodes.map(node=>[node.data.id,node]));
  const markers=tag('g',{class:'score-recent'}), tones=placementCopy(state.lang), rowOffsets=new Map();
  for(const row of recentPlacements){
+  if(state.scope==='custom'&&!selectedForCustom(row.record.latinName,row.record.group))continue;
   const anchor=visible.get(row.anchorId);
   if(!anchor)continue;
   const name=row.record.latinName,label=localTaxonName(name,state.lang);
@@ -507,7 +533,7 @@ function renderLayerPanel(){
   const row=html('div');row.className='lineage-lane';row.dataset.lineage=group;
   const track=html('span');track.className='lineage-track';
   track.style.setProperty('--voice-colour',COLORS[group]||COLORS.all);
-  const intervals=treeMarks.filter(edge=>edge.group===group).map(edge=>[elapsed(edge.start),elapsed(edge.end)]).sort((a,b)=>a[0]-b[0]);
+  const intervals=treeMarks.filter(edge=>edge.audible&&edge.group===group).map(edge=>[elapsed(edge.start),elapsed(edge.end)]).sort((a,b)=>a[0]-b[0]);
   const spans=[];
   for(const interval of intervals){
    const previous=spans.at(-1);
@@ -603,10 +629,10 @@ function updatePosition(age,{playheadOnly=false}={}) {
  $('grid-readout').textContent=ma(maPerBar(),3)+' / '+text('bar')+' · '+text('grid')+' '+ma(state.scale/state.division,3)+' = '+number(SECONDS_PER_BEAT/state.division,3)+' s · '+text('elapsed')+' '+number(scoreSeconds(state.root.age),1)+' s';
  const active=[], mix=superposed();
  activeLineages=new Map();
- for(const {element,start,end,group} of treeMarks) {
+ for(const {element,start,end,group,audible} of treeMarks) {
   const sounding=state.age<=start&&state.age>end;
   element.classList.toggle('tree-active',sounding);
-  if(sounding&&mix)activeLineages.set(group,(activeLineages.get(group)||0)+1);
+  if(sounding&&mix&&audible)activeLineages.set(group,(activeLineages.get(group)||0)+1);
   element.classList.toggle('tree-future',state.age>start);
   element.classList.toggle('tree-ended',state.age<=end);
  }
@@ -704,56 +730,70 @@ function recentPreview(record,withAudio) {
  }
 }
 
+const scopeControls={lang:null,groups:new Map(),taxa:new Map()};
+
+function makeScopeControl(value,label,selected){
+ const wrapper=html('label'),input=html('input');input.type='checkbox';input.value=value;
+ input.checked=selected.has(value);
+ input.addEventListener('change',()=>{
+  if(input.checked)selected.add(value);else selected.delete(value);
+  applyScope('custom');
+ });
+ wrapper.append(input,html('span',label));
+ return {input,wrapper};
+}
+
 function renderScope() {
- const groups=$('filter-groups');
- groups.replaceChildren(...Object.keys(LEGEND).filter(key=>key!=='all').map(group=>{
-  const label=html('label');
-  const input=html('input');input.type='checkbox';input.dataset.group=group;input.checked=state.groups.has(group);
-  label.append(input,html('span',groupName(group)));
-  input.addEventListener('change',()=>{
-   if(input.checked)state.groups.add(group);else state.groups.delete(group);
-   applyScope('custom');
-  });
-  return label;
- }));
- $('picked-species').replaceChildren(...[...state.picked].map(([key,item])=>{
-  const display=localTaxonName(item.label,state.lang),button=html('button',display+' ×');button.type='button';button.setAttribute('aria-label',display+' ×');
-  button.addEventListener('click',()=>{state.picked.delete(key);applyScope('custom');});
-  return button;
- }));
- if(state.root)$('scope-total').textContent=text('selectedCount')+' · '+number(state.tips.length,0)+' / '+number(sourceTree.leaves.length,0);
+ if(scopeControls.lang!==state.lang||scopeControls.taxa.size!==taxaByName.size){
+  scopeControls.lang=state.lang;
+  const groups=new Map(),taxa=new Map();
+  for(const group of FILTER_GROUPS){
+   const label=group==='odontocetes'?text('otherOdontocetes'):groupName(group);
+   const control=makeScopeControl(group,label,state.groups);
+   control.input.dataset.group=group;
+   groups.set(group,control);
+  }
+  for(const [key,item] of [...taxaByName].sort(([,a],[,b])=>a.label.localeCompare(b.label))){
+   taxa.set(key,makeScopeControl(key,localTaxonName(item.label,state.lang),state.selectedTaxa));
+  }
+  $('filter-groups').replaceChildren(...[...groups.values()].map(item=>item.wrapper));
+  $('taxon-filter-list').replaceChildren(...[...taxa.values()].map(item=>item.wrapper));
+  scopeControls.groups=groups;scopeControls.taxa=taxa;
+ }
+ for(const [group,{input}] of scopeControls.groups)input.checked=state.groups.has(group);
+ for(const [key,{input}] of scopeControls.taxa)input.checked=state.selectedTaxa.has(key);
+ if(state.root){
+  $('scope-total').textContent=text('selectedCount')+' · '+number(state.tips.length,0)+' / '+number(sourceTree.leaves.length,0);
+  $('taxon-filter-total').textContent=number(state.selectedTaxa.size,0)+' / '+number(taxaByName.size,0)+' '+text('taxaSelected');
+  $('scope-message').textContent=$('play').disabled?text('unchecked'):'';
+ }
 }
 
 function applyScope(scope){
  if(!sourceTree)return;
- const previous=state.scope;
  state.repeat++;pause();state.scope=scope;
- if(!buildTree(sourceTree)){
-  state.scope=previous;
-  $('scope-message').textContent=text('unchecked');
-  if(scope==='custom')$('choose-taxa').open=true;
- }else{
-  $('scope-message').textContent='';
-  state.selected=null;
-  setCurrentCue(null);renderChart();showSelection(null);
- }
+ buildTree(sourceTree);
+ state.selected=null;
+ setCurrentCue(null);renderChart();showSelection(null);
  $('scope').value=state.scope;
  renderScope();
 }
 
-function chooseSpecies(value,withAudio=true){
+function chooseSpecies(value,withAudio=true,{focusOnly=false}={}){
  const item=taxaByName.get(normalise(value))||taxaByAlias.get(normalise(value));
  if(!item){$('scope-message').textContent=text('notFound');return false;}
- const key=normalise(item.label);
- state.picked.set(key,item);
- const requested=item.node?'custom':state.scope;
- applyScope(requested);
+ if(!focusOnly){
+  state.selectedTaxa.add(normalise(item.label));
+  state.groups.add(filterGroup(item.node?.group||item.recent?.group||'other'));
+  if(state.scope!=='full'||!item.node)applyScope(state.scope==='full'?'full':'custom');
+  else renderScope();
+ }
  if(item.node){
   const tip=state.tips.find(row=>row.data.id===item.node.id);
   if(tip){
    const data=nearestCue(tip,state.age)||cue(tip,'branch');
    select(data,withAudio);
-   branchElements.get(data.id)?.at(-1)?.scrollIntoView({block:'nearest',inline:'nearest'});
+   if(!focusOnly)branchElements.get(data.id)?.at(-1)?.scrollIntoView({block:'nearest',inline:'nearest'});
   }
  }else recentPreview(item.recent,withAudio);
  return true;
@@ -952,7 +992,7 @@ function scheduleBreakcore(musicFrom, musicTo, transportTime, bar){
 }
 
 async function play() {
- if(!state.root||state.playing)return;
+ if(!state.root||state.playing||$('play').disabled)return;
  const ticket=++state.repeat;
  const soundReady=await prepareAudio();
  if(ticket!==state.repeat)return;
@@ -1056,7 +1096,7 @@ $('time-range').addEventListener('input',()=>{
  updatePosition(age);
 });
 $('playback-mode').addEventListener('change',()=>{
- const resume=state.playing&&!state.timeframe;
+ const resume=state.playing&&(!state.timeframe||state.timeframe.key==='full');
  state.repeat++;pause();state.timeframe=null;
  if(state.root)renderChart();
  if(resume)void play();
@@ -1082,14 +1122,17 @@ $('sound').addEventListener('change',async()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden){state.repeat++;pause();}});
 $('score-view').addEventListener('change',event=>$('score').dataset.view=event.target.value);
 $('scope').addEventListener('change',event=>{
- if(event.target.value==='custom')$('choose-taxa').open=true;
- applyScope(event.target.value);
+ const scope=event.target.value;
+ if(scope==='custom')$('choose-taxa').open=true;
+ if(scope==='full'){
+  for(const group of FILTER_GROUPS)state.groups.add(group);
+  for(const name of taxaByName.keys())state.selectedTaxa.add(name);
+ }
+ applyScope(scope);
 });
 $('relationship-view').addEventListener('change',()=>{
  const resume=state.playing;
- const mix=superposed();
- if(mix&&state.scope!=='full')applyScope('full');
- else {state.repeat++;pause();renderLayerPanel();updatePosition(state.age);}
+ state.repeat++;pause();renderLayerPanel();updatePosition(state.age);
  if(resume)void play();
 });
 for(const id of ['sound-character','coda-rhythm','score-tuning','arrangement'])$(id).addEventListener('change',()=>{
@@ -1105,6 +1148,16 @@ for(const id of ['sound-character','coda-rhythm','score-tuning','arrangement'])$
  if(state.selected)showSelection(state.selected);
  if(resume)void play();
 });
+for(const [id,selection,all] of [
+ ['all-lineages',state.groups,()=>FILTER_GROUPS],['no-lineages',state.groups,()=>[]],
+ ['all-taxa',state.selectedTaxa,()=>taxaByName.keys()],['no-taxa',state.selectedTaxa,()=>[]],
+]){
+ $(id).addEventListener('click',()=>{
+  selection.clear();
+  for(const value of all())selection.add(value);
+  applyScope('custom');
+ });
+}
 $('species-form').addEventListener('submit',event=>{
  event.preventDefault();
  if(chooseSpecies($('species-pick').value))$('species-pick').value='';
@@ -1148,6 +1201,7 @@ try {
   options.append(option);
  }
  $('species-options').append(options);
+ for(const key of taxaByName.keys())state.selectedTaxa.add(key);
  buildTree(sourceTree);
  $('root-age').textContent=ma(state.root.age,6);
  if(sourceTree.crownNode)$('crown-age').textContent=ma(sourceTree.crownNode.age,6);
@@ -1157,7 +1211,7 @@ try {
  state.age=state.root.age;
  renderStrata();renderChart();renderScope();
  const requested=new URLSearchParams(location.search).get('taxon');
- if(requested)chooseSpecies(requested,false);
+ if(requested)chooseSpecies(requested,false,{focusOnly:true});
 } catch(error) {
  $('loading').textContent=text('failure');
  console.warn('Cetacean score',error);

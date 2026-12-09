@@ -1,10 +1,18 @@
 {
   "schema": 1,
   "agesMa": [
+    0,
     5,
     10,
     15,
-    20
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
   ],
   "encoding": "gzip-int16-le",
   "units": "m",
@@ -28,6 +36,17 @@
   "antimeridian": "Both longitude endpoints are retained; their source values differ.",
   "previewSampling": "Every fifth source row and column, including the endpoints.",
   "slices": {
+    "0": {
+      "file": "0ma.i16.gz",
+      "sha256": "3564f2ab95a71926203fecf85ab30d920ba1afaf826ac74924d1630d8f4365b7",
+      "previewFile": "0ma.preview.i16.gz",
+      "previewSha256": "af1250ef3c3bb966b8d6e27a7dbad9394d8a3d18a36cd9626b60b29f6e12ed1d",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map01_PALEOMAP_6min_Holocene_0Ma.nc",
+      "sourceSha256": "619951b7542b92ddb49b0579aa93d970af8daa04c04ff29c0974f879e6153e2b",
+      "minimumMetres": -9000,
+      "maximumMetres": 10500,
+      "differentAntimeridianRows": 1264
+    },
     "5": {
       "file": "5ma.i16.gz",
       "sha256": "6016faa2d75003672f94a6f0ea607ff9bce30a44a554f01f8d17caee6a45ec60",
@@ -35,12 +54,12 @@
       "previewSha256": "c1789cc146da7dea268dc2ced79fa65cbedf2120dc28949e7ccea3cda3f163e0",
       "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map03_PALEOMAP_6min_Pliocene_5Ma.nc",
       "sourceSha256": "e12f519ea85559c5fdf80347896bc5e02cff82335b407d6a7fecea8c8d8b88cc",
-      "sourceFile": "PALEOMAP_5Ma_0p1deg.zip",
-      "sourceArchiveBytes": 4839456,
-      "sourceArchiveSha256": "7148770849aa18a3de10c715f8b714d18fb50f40ebd686ccbee9fc09b5c257a5",
       "minimumMetres": -9000,
       "maximumMetres": 10500,
-      "differentAntimeridianRows": 1634
+      "differentAntimeridianRows": 1634,
+      "sourceFile": "PALEOMAP_5Ma_0p1deg.zip",
+      "sourceArchiveBytes": 4839456,
+      "sourceArchiveSha256": "7148770849aa18a3de10c715f8b714d18fb50f40ebd686ccbee9fc09b5c257a5"
     },
     "10": {
       "file": "10ma.i16.gz",
@@ -49,12 +68,12 @@
       "previewSha256": "acc6413f8b68f547898b4e42a58bfddfc7474c25879d310e858226293efaa2bd",
       "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map05_PALEOMAP_6min_middle_Late_Miocene_10Ma.nc",
       "sourceSha256": "532141ec3c16431125fed60e19e61064e0d825214b1701189d53fbb3151c17be",
-      "sourceFile": "PALEOMAP_10Ma_0p1deg.zip",
-      "sourceArchiveBytes": 4819721,
-      "sourceArchiveSha256": "4c063d3143ab6dd5d63742d52d2b8ba49ae6f62a27e8ae004158f86eb86fef7f",
       "minimumMetres": -8000,
       "maximumMetres": 10200,
-      "differentAntimeridianRows": 1337
+      "differentAntimeridianRows": 1337,
+      "sourceFile": "PALEOMAP_10Ma_0p1deg.zip",
+      "sourceArchiveBytes": 4819721,
+      "sourceArchiveSha256": "4c063d3143ab6dd5d63742d52d2b8ba49ae6f62a27e8ae004158f86eb86fef7f"
     },
     "15": {
       "file": "15ma.i16.gz",
@@ -63,12 +82,12 @@
       "previewSha256": "0162add0df24185678b29576dfa4c6907d747dd45b03b5e239a83cf520e75448",
       "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map06_PALEOMAP_6min_Middle_Miocene_15Ma.nc",
       "sourceSha256": "4d4d7d9db52412dc999121025c4b7b027eb0b1f3af76cdb5b4d7e50f27c11c29",
-      "sourceFile": "PALEOMAP_15Ma_0p1deg.zip",
-      "sourceArchiveBytes": 4601880,
-      "sourceArchiveSha256": "cff7b74f721c4bb656b9af126443ea89274042a50f3c51d221ef6d5ee7f9287b",
       "minimumMetres": -7000,
       "maximumMetres": 10200,
-      "differentAntimeridianRows": 1655
+      "differentAntimeridianRows": 1655,
+      "sourceFile": "PALEOMAP_15Ma_0p1deg.zip",
+      "sourceArchiveBytes": 4601880,
+      "sourceArchiveSha256": "cff7b74f721c4bb656b9af126443ea89274042a50f3c51d221ef6d5ee7f9287b"
     },
     "20": {
       "file": "20ma.i16.gz",
@@ -77,12 +96,89 @@
       "previewSha256": "eae6215bb0bf83416300f11da920f002eed3bfe157085cbcba79243e68d6df29",
       "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map07_PALEOMAP_6min_Early_Miocene_20Ma.nc",
       "sourceSha256": "21b0b669d103e1fd6c77c81947905cd83128038cf897e02bfce55dd5c756a431",
-      "sourceFile": "PALEOMAP_20Ma_0p1deg.zip",
-      "sourceArchiveBytes": 4754440,
-      "sourceArchiveSha256": "bb146481d856ecee5517f28552f9e9d0727a8c23d1cecfd6e71caa6f687fef38",
       "minimumMetres": -9000,
       "maximumMetres": 10200,
-      "differentAntimeridianRows": 1587
+      "differentAntimeridianRows": 1587,
+      "sourceFile": "PALEOMAP_20Ma_0p1deg.zip",
+      "sourceArchiveBytes": 4754440,
+      "sourceArchiveSha256": "bb146481d856ecee5517f28552f9e9d0727a8c23d1cecfd6e71caa6f687fef38"
+    },
+    "25": {
+      "file": "25ma.i16.gz",
+      "sha256": "3d33543a934223aa007b9e8f0e67e328a6306b1fde078f39114da21b5e607cde",
+      "previewFile": "25ma.preview.i16.gz",
+      "previewSha256": "703aef9e2a79b54314f01af0c48d39ca63f990e7b8192ebb4ae1b4d47e182c08",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map08_PALEOMAP_6min_Late_Oligocene_25Ma.nc",
+      "sourceSha256": "782dd97bec67fdb60a0b54de5eb97553f8ff581bc1b0534e504acd6d4194ebc3",
+      "minimumMetres": -7000,
+      "maximumMetres": 9900,
+      "differentAntimeridianRows": 1748
+    },
+    "30": {
+      "file": "30ma.i16.gz",
+      "sha256": "9be59c0865bec339449f720edd16358eadc1d2c966de5c5c955323b88af42f5b",
+      "previewFile": "30ma.preview.i16.gz",
+      "previewSha256": "68b3edf5a9c39b66213c441798d37d54fac0b66d3da13ec4cc40004ea9940327",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map09_PALEOMAP_6min_Early_Oligocene_30Ma.nc",
+      "sourceSha256": "4a2e12ab1674b659e0c303a9b81754cadc30d2eaf3f7f15be29de31984ccc483",
+      "minimumMetres": -8000,
+      "maximumMetres": 10200,
+      "differentAntimeridianRows": 1329
+    },
+    "35": {
+      "file": "35ma.i16.gz",
+      "sha256": "c55c49db7928f2ef3d024f88e47361d6728cdca898878b845f79e1d829fb7406",
+      "previewFile": "35ma.preview.i16.gz",
+      "previewSha256": "cb92ec77c34466e024b022d1776c0b679a3a15c17dada4d784bd5a30ab575067",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map10_PALEOMAP_6min_Late_Eocene_35Ma.nc",
+      "sourceSha256": "cfdf6ddf1523979fe946bd1b31304160bb507613bf39d8e193f9087a247b1626",
+      "minimumMetres": -9000,
+      "maximumMetres": 9000,
+      "differentAntimeridianRows": 1589
+    },
+    "40": {
+      "file": "40ma.i16.gz",
+      "sha256": "9a4d33f211bd46432f3c6f8dfe28c7072cccd219c3d38d3a37f1146d8dbb64e2",
+      "previewFile": "40ma.preview.i16.gz",
+      "previewSha256": "3397e0c9a71cf516d7a37b1e238078a558de389f63a1d8c714fe7d2ea81e002a",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map11_PALEOMAP_6min_late_Middle_Eocene_40Ma.nc",
+      "sourceSha256": "6aa47781f0f40fde4dd5448c8fb825b6f50fcbb83d5dcd85e672d4e17d776dc1",
+      "minimumMetres": -9000,
+      "maximumMetres": 8400,
+      "differentAntimeridianRows": 1579
+    },
+    "45": {
+      "file": "45ma.i16.gz",
+      "sha256": "26bec8b1e00ebdd0687ceeb5fba80bb449fe9b33840b78256421574ecf3a6f3b",
+      "previewFile": "45ma.preview.i16.gz",
+      "previewSha256": "ca7911a865e2e1f5b31a38d73097bc91fcbf64fffb15c44ef029a8c698964684",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map12_PALEOMAP_6min_early_Middle_Eocene_45Ma.nc",
+      "sourceSha256": "8d006f35829b2ee9dcbffd2c7723ce94116f3cf9508adfdf88acb6543049e1dd",
+      "minimumMetres": -7000,
+      "maximumMetres": 4800,
+      "differentAntimeridianRows": 1569
+    },
+    "50": {
+      "file": "50ma.i16.gz",
+      "sha256": "e1a34178ce734863c87c21f6690f78d46ab7fc2afb27440cf59ba6ab4231e3a4",
+      "previewFile": "50ma.preview.i16.gz",
+      "previewSha256": "f6157468057290f319a72df13cf501550af86556fe8d732ef7a5b57c7de69eda",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map13_PALEOMAP_6min_Early_Eocene_50Ma.nc",
+      "sourceSha256": "e8903723ff44728d4e965c3544715f9ce84da3ae0a8437c5b8eb39c604554214",
+      "minimumMetres": -6000,
+      "maximumMetres": 10500,
+      "differentAntimeridianRows": 1372
+    },
+    "55": {
+      "file": "55ma.i16.gz",
+      "sha256": "205217ac504648315a1fe5641dbfbb0a2ac4223280fdee286e961f0fa6febe35",
+      "previewFile": "55ma.preview.i16.gz",
+      "previewSha256": "57e048ea2c16463574cba10fd067e2e341dc4fba4bcec97244a3594db45a51fe",
+      "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map14_PALEOMAP_6min_Paleocene_Eocene_Boundary_55Ma.nc",
+      "sourceSha256": "4904b28feb30f50c9d44a184450c7f5efa454fd3a60664798314b2d8c46f0fa3",
+      "minimumMetres": -5960,
+      "maximumMetres": 3300,
+      "differentAntimeridianRows": 1568
     }
   },
   "source": {

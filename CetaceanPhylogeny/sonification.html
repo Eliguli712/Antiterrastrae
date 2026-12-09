@@ -78,14 +78,30 @@
    </select></label>
    <details id="choose-taxa">
     <summary data-copy="chooseTaxa">Choose lineages and species</summary>
-    <div id="filter-groups" class="filter-groups"></div>
+    <p class="selection-guide" data-copy="selectionGuide">A taxon plays when its checkbox and its lineage checkbox are both selected.</p>
+    <fieldset class="scope-filter">
+     <legend data-copy="selectedLineages">Selected lineages</legend>
+     <div class="selection-actions">
+      <button type="button" id="all-lineages" data-copy="allLineages">Select all lineages</button>
+      <button type="button" id="no-lineages" data-copy="noLineages">Deselect all lineages</button>
+     </div>
+     <div id="filter-groups" class="filter-groups"></div>
+    </fieldset>
+    <fieldset class="scope-filter">
+     <legend data-copy="playTaxa">Taxa to play</legend>
+     <div class="selection-actions">
+      <button type="button" id="all-taxa" data-copy="allTaxa">Select all taxa</button>
+      <button type="button" id="no-taxa" data-copy="noTaxa">Deselect all taxa</button>
+      <output id="taxon-filter-total" aria-live="polite"></output>
+     </div>
+     <div id="taxon-filter-list" class="taxon-filter-list"></div>
+    </fieldset>
     <form id="species-form">
      <label for="species-pick" data-copy="speciesPick">Add a species</label>
      <input id="species-pick" type="search" list="species-options" autocomplete="off">
      <datalist id="species-options"></datalist>
      <button type="submit" data-copy="addSpecies">Add and listen</button>
     </form>
-    <div id="picked-species" class="taxon-chips"></div>
     <p id="scope-message" role="status"></p>
    </details>
    <output id="scope-total" aria-live="polite"></output>

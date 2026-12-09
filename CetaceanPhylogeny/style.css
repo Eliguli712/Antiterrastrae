@@ -18,7 +18,14 @@
 .tree-evidence-legend [data-role=crown]::before { background: #3295b4; }
 .tree-evidence-legend [data-role=transition]::before { background: linear-gradient(90deg, #648888, #85e1c8); }
 .placement-controls { display: flex; flex-wrap: wrap; gap: .35rem 1rem; padding: 0 clamp(15px, 2vw, 22px) .65rem; }
-.radiation-control[hidden] { display: none; }
+.radiation-control[hidden], .radiation-legend[hidden] { display: none; }
+.radiation-legend { max-width: min(100%, 42rem); color: #315862; font-size: .86rem; }
+.radiation-legend summary { cursor: pointer; padding: .15rem .25rem; }
+.radiation-legend[open] { flex-basis: 100%; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: .4rem; }
+.radiation-legend label { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; }
+.radiation-legend select { max-width: 100%; color: var(--ink); background: white; border: 1px solid #9ab8c0; border-radius: .25rem; padding: .2rem .35rem; }
+.radiation-legend p { margin: .4rem 0 0; }
+.radiation-inference { font-weight: 650; }
 .source-position { margin-top: .85rem; font-size: .86rem; }
 .source-position ul { padding-left: 1.1rem; }
 .new-species { display: inline-block; width: fit-content; margin: 0; padding: .1rem .35rem; border: 1px solid #7a9f9e; color: #236569; border-radius: .3rem; font-size: .73rem; }

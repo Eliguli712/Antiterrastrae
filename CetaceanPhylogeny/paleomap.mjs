@@ -1,40 +1,45 @@
 import {prepareTemporalModel} from './paleomap-model.mjs';
+import {selectTemporalWindow} from './paleomap-window.mjs';
 import {makeReliefRenderer,mapCamera,projectPoint,locatePoint,heightAt,wrapLongitude} from './paleomap-renderer.mjs';
-import {chineseTaxonAliases,localTaxonName,localTaxonRank} from './taxon-labels.mjs';
+import {chineseTaxonAliases,localTaxonName} from './taxon-labels.mjs';
+import {geologicalName} from './geology-context.mjs';
+import {mapLanguage,mapCopy,mapContinent,mapRank,greekIntervals,localizeMapDocument} from './paleomap-i18n.mjs';
 
 const $=id=>document.getElementById(id);
 const root=new URL('./data/paleomap/',import.meta.url);
 const params=new URLSearchParams(location.search);
-const stages=[
- {name:'兰盖期',older:15.98,younger:13.82},
- {name:'塞拉瓦尔期',older:13.82,younger:11.63},
- {name:'托尔托纳期',older:11.63,younger:7.246},
-];
-const span={miocene:{younger:7.246,older:15.98},all:{younger:5,older:20}};
+const midMiocene=new Set(['Langhian','Serravallian','Tortonian']);
+const span={miocene:{younger:7.246,older:15.98},all:{younger:0,older:55}};
 const state={
- age:13.8,precision:.1,extent:'miocene',method:'variational',field:'terrain',mode:'paleo',
- projection:'flat',longitude:0,latitude:0,zoom:1,graticule:true,grid:null,modern:null,
+ lang:mapLanguage(params.get('lang')),age:13.8,precision:.1,extent:'all',method:'variational',field:'terrain',mode:'paleo',
+ projection:params.get('projection')==='globe'?'globe':'flat',longitude:0,latitude:0,zoom:1,graticule:true,grid:null,modern:null,
  training:null,records:[],filtered:[],groups:[],markerZones:[],selected:null,taxon:params.get('taxon')||'',
  country:'',activeOnly:true,playing:false,frame:0,camera:null,
 };
-const modernNames=new Intl.DisplayNames(['zh-CN'],{type:'region',fallback:'none'});
-const continents={Africa:'非洲',Asia:'亚洲',Europe:'欧洲','North America':'北美洲','South America':'南美洲',Oceania:'大洋洲',Antarctica:'南极洲',Australasia:'澳大拉西亚'};
+if(params.get('mode')==='modern')state.mode='modern';
 const initialize=Number(params.get('age'));
-if(params.has('age')&&initialize>=5&&initialize<=20){
- state.age=initialize;
- if(initialize<span.miocene.younger||initialize>span.miocene.older)state.extent='all';
-}
-const format=(value,max=2)=>new Intl.NumberFormat('zh-CN',{maximumFractionDigits:max}).format(value);
+if(params.has('age')&&Number.isFinite(initialize))state.age=Math.max(0,Math.min(55,initialize));
+const t=(key,values)=>mapCopy(key,state.lang,values);
+let namesByRegion,numbers;
+const format=(value,max=2)=>{
+ if(!numbers.has(max))numbers.set(max,new Intl.NumberFormat(state.lang,{maximumFractionDigits:max}));
+ return numbers.get(max).format(value);
+};
 const date=(value, max=4)=>format(value,max)+' Ma';
 const text=(type,value)=>Object.assign(document.createElement(type),{textContent:value});
 const clamp=(value,low,high)=>Math.max(low,Math.min(high,value));
 const key=value=>String(value??'').normalize('NFKC').replaceAll('_',' ').trim().toLowerCase();
 const sourcePath=file=>new URL(file,root).href;
-const region=row=>row.countryCode ? modernNames.of(row.countryCode)||row.countryCode : row.marineRegion||'未提供国家或地区';
-const local=name=>localTaxonName(name,'zh');
-const modelName=name=>/^scotese/i.test(name||'')?'Scotese 2021':/^gplates/i.test(name||'')?'GPlates 2013':name||'未提供';
+const countryName=code=>namesByRegion.of(code)||code;
+const region=row=>row.countryCode?countryName(row.countryCode):row.marineRegion||t('noCountry');
+const local=name=>localTaxonName(name,state.lang);
+const modelName=name=>/^scotese/i.test(name||'')?'Scotese 2021':/^gplates/i.test(name||'')?'GPlates 2013':name||t('unavailable');
 const precisionDigits=()=>state.precision===.0001?4:state.precision===.01?2:1;
-const coordinate=(latitude,longitude)=>format(Math.abs(latitude),3)+'°'+(latitude<0?'南':'北')+'，'+format(Math.abs(longitude),3)+'°'+(longitude<0?'西':'东');
+const axes={zh:['北','南','东','西'],en:['N','S','E','W'],de:['N','S','O','W'],el:['Β','Ν','Α','Δ']};
+const coordinate=(latitude,longitude)=>{
+ const cardinals=axes[state.lang];
+ return format(Math.abs(latitude),3)+'° '+cardinals[latitude<0?1:0]+' · '+format(Math.abs(longitude),3)+'° '+cardinals[longitude<0?3:2];
+};
 const pointFor=row=>state.mode==='modern'?[row.latitude,row.longitude]:[row.paleoLatitude,row.paleoLongitude];
 const rangeLabel=row=>date(row.oldestMa)+' – '+date(row.youngestMa);
 const hasPoint=row=>pointFor(row).every(Number.isFinite);
@@ -52,7 +57,8 @@ const renderer=makeReliefRenderer($('relief'));
 const overlay=$('points').getContext('2d');
 let manifest,gridIssue='',probe=null,queued=0,lastSize='',seekPosition,playStart,playOrigin;
 let clockStamp=0;
-let ready=false;
+let intervals=[],windowAges=[],windowKey='',fullTimer=0,selectedModel;
+const previewRasters=new Map(),fullRasters=new Map();
 
 function snap(value) {
  const {younger,older}=span[state.extent];
@@ -64,8 +70,9 @@ function setAge(value,{exact=false,refresh=true}={}){
  const {younger,older}=span[state.extent];
  if(!Number.isFinite(value))return;
  const age=exact?clamp(value,younger,older):snap(value);
- if(age===state.age&&ready)return;
+ if(age===state.age)return;
  state.age=age;
+ updateGridWindow();
  updateTimeline();
  if(refresh)refreshDiscoveries();
  scheduleDraw();
@@ -80,13 +87,31 @@ function updateTimeline(){
  if(document.activeElement!==$('time-number'))$('time-number').value=age;
  $('range-older').textContent=date(older);$('range-younger').textContent=date(younger);
  $('age-display').textContent=date(age,Math.max(precisionDigits(),Number.isInteger(age*100)?2:4));
- for(const [index,button] of [...$('stages').children].entries()){
-  const stage=stages[index];
-  button.setAttribute('aria-pressed',String(age<=stage.older&&age>stage.younger));
+ for(const button of $('stages').children){
+  const younger=Number(button.dataset.younger),older=Number(button.dataset.older);
+  button.setAttribute('aria-pressed',String(age<=older&&(age>younger||age===0&&younger===0)));
  }
  for(const button of $('source-slices').querySelectorAll('button'))button.setAttribute('aria-pressed',String(Number(button.value)===age));
- const m=manifest&&prepareTemporalModel(manifest.agesMa,age);
- $('generation').textContent=m?.isAnchor?'官方原始切片':m?`${m.olderMa} 与 ${m.youngerMa} Ma 之间的插值`:'等候原始切片';
+ const index=manifest?.agesMa.findIndex(anchor=>anchor>=age)??-1;
+ $('generation').textContent=index<0?t('awaiting'):manifest.agesMa[index]===age?t('anchor')
+  :t('interpolation',{older:date(manifest.agesMa[index]),younger:date(manifest.agesMa[index-1])});
+}
+
+function paintIntervals(){
+ const {younger,older}=span[state.extent];
+ const matches=intervals.filter(unit=>state.extent==='all'?unit.rank==='epoch':midMiocene.has(unit.id));
+ const buttons=matches.filter(unit=>unit.older>younger&&unit.younger<older).sort((a,b)=>b.older-a.older).map(unit=>{
+  const oldest=Math.min(older,unit.older),youngest=Math.max(younger,unit.younger);
+  const name=state.lang==='el'&&greekIntervals[unit.id]||geologicalName(unit,state.lang);
+  const button=text('button',name);button.type='button';
+  button.title=name+' · '+date(oldest)+' – '+date(youngest);
+  button.setAttribute('aria-label',button.title);
+  button.style.flexGrow=oldest-youngest;
+  button.dataset.older=oldest;button.dataset.younger=youngest;
+  button.addEventListener('click',()=>{stopPlayback();setAge((oldest+youngest)/2);persist();});
+  return button;
+ });
+ $('stages').replaceChildren(...buttons);
 }
 
 function updateExtent(value){
@@ -94,6 +119,8 @@ function updateExtent(value){
  $('extent').value=value;
  const bounds=span[value];
  state.age=clamp(state.age,bounds.younger,bounds.older);
+ paintIntervals();
+ updateGridWindow();
  updateTimeline();
  refreshDiscoveries();
  scheduleDraw();
@@ -101,6 +128,7 @@ function updateExtent(value){
 
 function persist(){
  const url=new URL(location.href);
+ url.searchParams.set('lang',state.lang);
  url.searchParams.set('age',state.age);
  if(state.taxon)url.searchParams.set('taxon',state.taxon);else url.searchParams.delete('taxon');
  history.replaceState(null,'',url);
@@ -133,8 +161,9 @@ function refreshDiscoveries(){
  const mapped=state.groups.filter(item=>item.mappable).length;
  const missing=state.groups.length-mapped;
  $('occurrence-count').textContent=state.groups.length
-  ? `${format(state.filtered.length,0)} 条化石记录 · ${format(state.groups.length,0)} 处发现地 · ${format(mapped,0)} 处可绘制${missing?' · '+format(missing,0)+' 处缺所选坐标':''}`
-  : '当前筛选无记录。可调整年代，或取消「仅显示所选年代相交的记录」。';
+  ? [t('occurrences',{count:format(state.filtered.length,0)}),t('sites',{count:format(state.groups.length,0)}),
+     t('plotted',{count:format(mapped,0)}),missing?t('missing',{count:format(missing,0)}):''].filter(Boolean).join(' · ')
+  : t('noMatches');
  paintList();
  renderSite();
  scheduleDraw();
@@ -150,12 +179,12 @@ function paintList(){
   button.type='button';
   button.dataset.site=item.id;
   button.setAttribute('aria-pressed',String(item.id===state.selected?.id));
-  button.append(text('small',[region(record),local(record.taxon),item.count>1?`${item.count} 条记录`:''].filter(Boolean).join(' · ')));
+  button.append(text('small',[region(record),local(record.taxon),item.count>1?t('count',{count:format(item.count,0)}):''].filter(Boolean).join(' · ')));
   button.addEventListener('click',()=>selectSite(item, true));
   return button;
  });
  list.replaceChildren(...buttons);
- if(state.groups.length>22)list.append(text('small','列表显示记录最多的 22 处。地图包含全部可绘制发现地，可按国家或物种缩小范围。'));
+ if(state.groups.length>22)list.append(text('small',t('listLimit')));
 }
 
 function renderSite(){
@@ -164,19 +193,20 @@ function renderSite(){
  if(!state.selected)return;
  const row=state.selected.record;
  const lines=[
-  ['发现洲、国家与地区',[continents[row.continent]||row.continent,region(row),row.region,row.county].filter(Boolean).join(' · ')],
-  ['发现地点',row.locality],
-  ['地层',row.formation],
-  ['记录年代',rangeLabel(row)],
-  ['现代坐标',Number.isFinite(row.latitude)?coordinate(row.latitude,row.longitude):'未提供'],
-  ['古坐标',Number.isFinite(row.paleoLatitude)?coordinate(row.paleoLatitude,row.paleoLongitude):'未提供适用的古坐标'],
-  ['古坐标模型',Number.isFinite(row.paleoLatitude)?[modelName(row.paleoModel),Number.isFinite(row.paleoAgeMa)?date(row.paleoAgeMa):''].filter(Boolean).join(' · '):''],
+  ['where',[mapContinent(row.continent,state.lang),region(row),row.region,row.county].filter(Boolean).join(' · ')],
+  ['locality',row.locality],
+  ['formation',row.formation],
+  ['recordAge',rangeLabel(row)],
+  ['modernCoords',Number.isFinite(row.latitude)?coordinate(row.latitude,row.longitude):t('unavailable')],
+  ['paleoCoords',Number.isFinite(row.paleoLatitude)?coordinate(row.paleoLatitude,row.paleoLongitude):t('noPaleo')],
+  ['coordinateModel',Number.isFinite(row.paleoLatitude)?[modelName(row.paleoModel),Number.isFinite(row.paleoAgeMa)?date(row.paleoAgeMa):''].filter(Boolean).join(' · '):''],
  ];
  const facts=text('dl','');
- for(const [label,value] of lines)if(value)facts.append(text('dt',label),text('dd',value));
+ for(const [label,value] of lines)if(value)facts.append(text('dt',t(label)),text('dd',value));
  const name=local(row.taxon);
- panel.replaceChildren(text('h3',name),text('p',name===row.taxon?localTaxonRank(row.taxonRank,'zh'):row.taxon+' · '+localTaxonRank(row.taxonRank,'zh')),
-  facts,sourceLink('查看化石源记录',row.sourceUrl));
+ const rank=mapRank(row.taxonRank,state.lang);
+ panel.replaceChildren(text('h3',name),text('p',[name!==row.taxon?row.taxon:'',rank].filter(Boolean).join(' · ')),
+  facts,sourceLink(t('openRecord'),row.sourceUrl));
 }
 
 function selectSite(item,center){
@@ -197,6 +227,18 @@ function resizeCanvas(canvas,w,h,ratio){
  canvas.height=Math.max(1,Math.round(h*ratio));
 }
 
+function modelForGrid(){
+ const grid=state.grid;
+ if(!grid||grid.key!==windowKey)return null;
+ const method=state.field==='difference'?'variational':state.method;
+ const blend=state.training?.defaultBlend??0;
+ const signature=[grid.key,state.age,method,blend].join(':');
+ if(selectedModel?.signature!==signature){
+  selectedModel={signature,model:prepareTemporalModel(grid.ages,state.age,{method,blend})};
+ }
+ return selectedModel.model;
+}
+
 function draw(){
  queued=0;
  const {width,height}=map.getBoundingClientRect();
@@ -209,10 +251,7 @@ function draw(){
   lastSize=size;
  }
  const camera=state.camera=mapCamera(width,height,state);
- const model=state.grid&&manifest?prepareTemporalModel(manifest.agesMa,state.age,{
-  method:state.field==='difference'?'variational':state.method,
-  blend:state.training?.defaultBlend??0,
- }):null;
+ const model=modelForGrid();
  const mode=state.mode==='modern'?'modern':state.field;
  renderer.draw(camera,{grid:state.grid,model,modern:state.modern,mode,graticule:state.graticule});
  paintPoints(camera);
@@ -261,10 +300,10 @@ function paintPoints(camera){
 function mapStatus(){
  const mode=state.mode==='modern';
  $('map-status').textContent=mode
-  ? state.modern?'现代陆地边界 · 发现地坐标':'正在读取现代陆地边界…'
-  : state.grid?(state.grid.spec.longitudeStep===.1?'0.1° 原始空间网格':'0.5° 预览网格 · '+(gridIssue||'正在载入 0.1° 网格'))
-   :gridIssue||'正在读取古地理网格…';
- $('scale-caption').textContent=mode?'现代陆地边界':state.field==='difference'?'两种插值的绝对差（米）':'高程与海深（米）';
+  ? state.modern?t('modernStatus'):t(state.modernError?'modernError':'loadingModern')
+  : state.grid?(state.grid.spec.longitudeStep===.1?t('fullGrid'):[t('previewGrid'),gridIssue?t(gridIssue):state.playing?'':t('loadingFull')].filter(Boolean).join(' · '))
+   :t(gridIssue||'loadingGrid');
+ $('scale-caption').textContent=t(mode?'modernLand':state.field==='difference'?'differenceMetres':'relief');
  $('scale-range').textContent=mode?'':state.field==='difference'?'0 · 32 · 511+':'−6000 · 0 · +4000';
  $('ramp').hidden=mode;
  $('ramp').classList.toggle('difference',state.field==='difference');
@@ -288,25 +327,73 @@ function setProjection(projection){
  scheduleDraw();
 }
 
-async function gridAt(spec,field){
- const values=await Promise.all(manifest.agesMa.map(async age=>{
-  const response=await fetch(sourcePath(manifest.slices[age][field]));
-  if(!response.ok||!response.body)throw Error('HTTP '+response.status);
+function loadRaster(age,preview){
+ const cache=preview?previewRasters:fullRasters;
+ if(cache.has(age)){
+  const promise=cache.get(age);
+  cache.delete(age);cache.set(age,promise);
+  return promise;
+ }
+ const spec=preview?manifest.previewGrid:manifest.grid;
+ const file=manifest.slices[age][preview?'previewFile':'file'];
+ const promise=fetch(sourcePath(file)).then(async response=>{
+  if(!response.ok||!response.body)throw Error('HTTP '+response.status+' · '+file);
   const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  if(bytes.byteLength!==spec.width*spec.height*2)throw Error('栅格字节数不符');
+  if(bytes.byteLength!==spec.width*spec.height*2)throw Error('Unexpected raster size · '+file);
   if(new Uint8Array(new Uint16Array([256]).buffer)[0]===0)return new Int16Array(bytes);
   const source=new DataView(bytes);
   return Int16Array.from({length:bytes.byteLength/2},(_,i)=>source.getInt16(i*2,true));
- }));
- return {spec,values};
+ }).catch(error=>{
+  if(cache.get(age)===promise)cache.delete(age);
+  throw error;
+ });
+ cache.set(age,promise);
+ if(!preview&&cache.size>7)cache.delete(cache.keys().next().value);
+ return promise;
+}
+
+async function showGrid(ages,key,preview){
+ try{
+  const values=await Promise.all(ages.map(age=>loadRaster(age,preview)));
+  if(key!==windowKey||(preview&&state.grid?.spec===manifest.grid))return;
+  state.grid={ages,key,values,spec:preview?manifest.previewGrid:manifest.grid};
+  gridIssue='';
+ }catch{
+  if(key!==windowKey)return;
+  gridIssue=state.grid?'fullError':'gridError';
+ }
+ mapStatus();
+ scheduleDraw();
+}
+
+function queueFullGrid(){
+ clearTimeout(fullTimer);
+ if(!manifest||state.playing||state.grid?.spec===manifest.grid)return;
+ const key=windowKey,ages=windowAges;
+ fullTimer=setTimeout(()=>void showGrid(ages,key,false),210);
+}
+
+function updateGridWindow(){
+ if(!manifest)return;
+ const ages=selectTemporalWindow(manifest.agesMa,state.age);
+ const key=ages.join(',');
+ if(key===windowKey)return;
+ windowAges=ages;windowKey=key;
+ state.grid=null;gridIssue='';
+ mapStatus();
+ void showGrid(ages,key,true);
+ queueFullGrid();
 }
 
 function renderValidation(){
  const result=state.training;
- if(!result)return;
+ if(!result){
+  if(state.trainingError)$('validation').replaceChildren(text('p',t('validationMissing')));
+  return;
+ }
  const table=text('table','');
  const head=text('tr','');
- for(const label of ['留出年代','线性误差','变分拟合误差','跨年代检验'])head.append(text('th',label));
+ for(const key of ['held','linearError','fitError','transfer'])head.append(text('th',t(key)));
  const header=text('thead','');header.append(head);table.append(header);
  const body=text('tbody','');
  for(const row of result.validation){
@@ -315,17 +402,65 @@ function renderValidation(){
   body.append(item);
  }
  table.append(body);
- $('validation').replaceChildren(table,text('p','表中为均方根误差。跨年代检验使用另一个留出切片拟合的系数，10 Ma 的误差略降，15 Ma 升高。两次拟合的沿岸海陆判别率均未提高。'));
+ if(result.summary){
+  const footer=text('tfoot',''),row=text('tr','');
+  row.append(text('th',t('aggregate')));
+  for(const metric of [result.summary.linear,result.summary.calibrated,result.summary.transfer]){
+   row.append(text('td',format(metric.rmseM,1)+' m'));
+  }
+  footer.append(row);table.append(footer);
+ }
+ $('validation').replaceChildren(table,text('p',t('validationSummary')));
+}
+
+function paintSourceSlices(){
+ if(!manifest)return;
+ const buttons=[...manifest.agesMa].reverse().map(age=>{
+  const button=text('button',date(age));button.type='button';button.value=age;
+  button.addEventListener('click',()=>{
+   stopPlayback();
+   if(age<span[state.extent].younger||age>span[state.extent].older)updateExtent('all');
+   setAge(age,{exact:true});
+   persist();
+  });
+  return button;
+ });
+ $('source-slices').replaceChildren(text('span',t('sourceMaps')),...buttons);
+}
+
+function paintDiscoveryFilters(){
+ if(!state.records.length)return;
+ const names=[...new Set(state.records.map(row=>row.taxon))].sort((a,b)=>local(a).localeCompare(local(b),state.lang));
+ $('taxa').replaceChildren(...names.map(name=>new Option(name,local(name))));
+ const codes=[...new Set(state.records.map(row=>row.countryCode).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),state.lang));
+ $('country').replaceChildren(new Option(t('allCountries'),''),...codes.map(code=>new Option(countryName(code),code)));
+ $('country').value=state.country;
+}
+
+function applyLanguage(){
+ namesByRegion=new Intl.DisplayNames([state.lang],{type:'region',fallback:'none'});
+ numbers=new Map();
+ localizeMapDocument(state.lang);
+ $('map-language').value=state.lang;
+ $('play').textContent=t(state.playing?'pause':'play');
+ for(const link of document.querySelectorAll('.masthead a[href*=".html"]')){
+  const url=new URL(link.href);
+  url.searchParams.set('lang',state.lang);
+  if(state.taxon)url.searchParams.set('taxon',state.taxon);
+  link.href=url;
+ }
+ paintSourceSlices();
+ paintIntervals();
+ updateTimeline();
+ mapStatus();
+ renderValidation();
+ paintDiscoveryFilters();
+ refreshDiscoveries();
+ if(state.occurrenceError)$('occurrence-count').textContent=t('occurrencesError');
 }
 
 function buildControls(){
- for(const stage of stages){
-  const button=text('button',stage.name);
-  button.type='button';button.style.flexGrow=stage.older-stage.younger;
-  button.title=date(stage.older)+' – '+date(stage.younger);
-  button.addEventListener('click',()=>{stopPlayback();setAge((stage.older+stage.younger)/2);persist();});
-  $('stages').append(button);
- }
+ $('map-language').addEventListener('change',event=>{state.lang=mapLanguage(event.target.value);applyLanguage();persist();});
  $('age').addEventListener('input',event=>{stopPlayback();setAge(Number(event.target.value));});
  $('age').addEventListener('change',persist);
  $('age').addEventListener('keydown',event=>{
@@ -358,7 +493,7 @@ function buildControls(){
 function playbackFrame(stamp){
  if(!state.playing)return;
  if(!playStart)playStart=stamp;
- const age=playOrigin-(stamp-playStart)*.00055;
+ const age=playOrigin-(stamp-playStart)*(state.extent==='all'?.0022:.00055);
  if(age<=span[state.extent].younger){setAge(span[state.extent].younger,{exact:true});stopPlayback();return;}
  if(stamp-clockStamp>(renderer.fallback?90:45)){setAge(age);clockStamp=stamp;}
  state.frame=requestAnimationFrame(playbackFrame);
@@ -366,13 +501,16 @@ function playbackFrame(stamp){
 function startPlayback(){
  const {older,younger}=span[state.extent];
  playStart=0;clockStamp=0;playOrigin=state.age<=younger+.00001?older:state.age;
- state.playing=true;$('play').textContent='暂停';$('play').setAttribute('aria-pressed','true');
+ state.playing=true;clearTimeout(fullTimer);
+ $('play').textContent=t('pause');$('play').setAttribute('aria-pressed','true');mapStatus();
+ if(manifest)for(const age of manifest.agesMa)void loadRaster(age,true).catch(()=>{});
  state.frame=requestAnimationFrame(playbackFrame);
 }
 function stopPlayback(){
  if(!state.playing)return;
  state.playing=false;cancelAnimationFrame(state.frame);
- $('play').textContent='播放';$('play').setAttribute('aria-pressed','false');
+ $('play').textContent=t('play');$('play').setAttribute('aria-pressed','false');
+ queueFullGrid();
  persist();
 }
 
@@ -414,9 +552,7 @@ map.addEventListener('pointermove',event=>{
  }else{
   probe=point;
   const p=state.camera&&locatePoint(point.x,point.y,state.camera);
-  const m=state.grid&&manifest&&prepareTemporalModel(manifest.agesMa,state.age,{
-   method:state.field==='difference'?'variational':state.method,blend:state.training?.defaultBlend??0,
-  });
+  const m=modelForGrid();
   $('probe').textContent=p?coordinate(p.latitude,p.longitude)+(m&&state.mode==='paleo'
    ?' · '+format(Math.round(state.field==='difference'?Math.abs(heightAt(p,state.grid,m)-heightAt(p,state.grid,m,true)):heightAt(p,state.grid,m)),0)+' m':''):'';
  }
@@ -442,56 +578,42 @@ map.addEventListener('keydown',event=>{
  else if(['=','+','-'].includes(event.key)){event.preventDefault();zoomBy(event.key==='-'?1/1.25:1.25);}
 });
 new ResizeObserver(scheduleDraw).observe(map);
-buildControls();updateExtent(state.extent);mapStatus();scheduleDraw();
+buildControls();applyLanguage();updateExtent(state.extent);setMode(state.mode);setProjection(state.projection);scheduleDraw();
 
-fetchJSON('manifest.json').then(async value=>{
+fetchJSON('manifest.json').then(value=>{
  manifest=value;
- $('source-slices').append(text('span','官方切片'));
- for(const age of [...manifest.agesMa].reverse()){
-  const button=text('button',date(age));button.type='button';button.value=age;
-  button.addEventListener('click',()=>{stopPlayback();updateExtent('all');setAge(age,{exact:true});persist();});
-  $('source-slices').append(button);
- }
+ paintSourceSlices();
  const downloads=text('div','');downloads.className='source-downloads';
  for(const age of [...manifest.agesMa].reverse()){
+  if(!manifest.slices[age].sourceFile)continue;
   const a=text('a',date(age)+' NetCDF');
   a.href=sourcePath(manifest.slices[age].sourceFile);a.download='';
   downloads.append(a);
  }
  $('method').querySelector('.source-links').append(downloads);
  updateTimeline();
- state.grid=await gridAt(manifest.previewGrid,'previewFile');
- ready=true;mapStatus();scheduleDraw();
- try {state.grid=await gridAt(manifest.grid,'file');}
- catch {gridIssue='完整网格未能载入';}
- mapStatus();scheduleDraw();
+ updateGridWindow();
 }).catch(()=>{
- gridIssue='古地理网格未能载入。可尝试刷新页面。';
+ gridIssue='gridError';
  mapStatus();
 });
 fetchJSON('model-validation.json').then(value=>{state.training=value;renderValidation();scheduleDraw();})
- .catch(()=>{$('validation').append(text('p','拟合系数暂不可用，地图使用线性插值。'));});
+ .catch(()=>{state.trainingError=true;renderValidation();});
 fetchJSON('occurrences.json').then(data=>{
  state.records=data.records.map(row=>({...row,search:key([row.taxon,local(row.taxon),...chineseTaxonAliases(row.taxon)].join(' '))}));
- const names=[...new Set(state.records.map(row=>row.taxon))].sort((a,b)=>local(a).localeCompare(local(b),'zh'));
- for(const name of names){
-  const option=text('option',name);
-  option.value=local(name);$('taxa').append(option);
- }
- const countryName=code=>modernNames.of(code)||code;
- const codes=[...new Set(state.records.map(row=>row.countryCode).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'zh'));
- for(const code of codes)$('country').add(new Option(countryName(code),code));
+ paintDiscoveryFilters();
  if(state.taxon&&!params.has('age')){
   const taxa=state.records.filter(row=>key(row.taxon)===key(state.taxon));
-  const earliest=taxa[0];
-  if(earliest){
-   const age=(earliest.youngestMa+earliest.oldestMa)/2;
-   if(age>=5&&age<=20){if(age<span.miocene.younger||age>span.miocene.older)updateExtent('all');setAge(age,{exact:true});}
-  }
+  const midpoints=taxa.map(row=>(row.youngestMa+row.oldestMa)/2).sort((a,b)=>a-b);
+  if(midpoints.length)setAge(midpoints[Math.floor(midpoints.length/2)],{exact:true});
  }
  refreshDiscoveries();
-}).catch(()=>{$('occurrence-count').textContent='化石记录未能载入。';});
+}).catch(()=>{state.occurrenceError=true;$('occurrence-count').textContent=t('occurrencesError');});
+fetch(new URL('./data/stratigraphy.json',import.meta.url)).then(response=>{
+ if(!response.ok)throw Error('HTTP '+response.status);
+ return response.json();
+}).then(data=>{intervals=data.units;paintIntervals();updateTimeline();}).catch(()=>{});
 const modern=new Image();
 modern.onload=()=>{state.modern=modern;mapStatus();scheduleDraw();};
-modern.onerror=()=>{if(state.mode==='modern')$('map-status').textContent='现代陆地边界未能载入。';};
+modern.onerror=()=>{state.modernError=true;mapStatus();};
 modern.src=sourcePath('modern-land.png');

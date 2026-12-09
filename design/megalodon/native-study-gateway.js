@@ -147,13 +147,14 @@ function checkViewer() {
   }
 }
 
-function openStudy() {
+function openStudy(automatic = false) {
+  if (dialog.open) return;
+  automaticEntry = automatic;
   const engine = window.__nativeSharedR15?.engine;
   if (!dialog.showModal || (engine?.ready && cacheComplete(engine.cacheReport))) {
     goToStudy();
     return;
   }
-  if (dialog.open) return;
   clearInterval(monitor);
   clearTimeout(pendingEntry);
   pendingEntry = undefined;
@@ -206,10 +207,9 @@ window.addEventListener('native-study-unavailable', event => {
 });
 
 const { hash } = location;
-const archivedEntry = archived && parameters.get('mesh') !== 'preview' && (!hash || studyAnchors.has(hash));
-if (hash === '#study' || archivedEntry) {
-  automaticEntry = true;
-  openStudy();
+const fullGalleryEntry = parameters.get('mesh') !== 'preview' && (!hash || studyAnchors.has(hash));
+if (hash === '#study' || fullGalleryEntry) {
+  openStudy(true);
 }
 
 // Keep the entry dialog responsive even while downloading the 3D module and its dependencies.
