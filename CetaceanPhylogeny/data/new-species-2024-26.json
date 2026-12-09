@@ -1,0 +1,412 @@
+{
+  "reviewedOn": "2026-12-09",
+  "dateBasis": "First version-of-record publication date where available, with year alone when day-level precision was not verified. The naming year can differ from a journal issue label or DOI suffix.",
+  "scope": "Source-verified species descriptions dated 1 January 2024 to 9 December 2026. Paleobiology Database named-species attributions and publication searches were screened, then checked against the relevant original descriptions. Treat the result as a dated literature coverage audit because publication and database indexing may lag.",
+  "sources": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/list.json?base_name=Cetacea&rel=all_children&rank=species&show=attr%2Capp&vocab=pbdb&limit=all",
+    "committee": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+  },
+  "extant": {
+    "newlyDescribed": 0,
+    "note": "No original species-rank descriptions of a living cetacean in the period were found in the consulted sources. The 2024 proposal to split North Pacific killer whales used the names Orcinus ater and Orcinus rectipinnus, both first published in 1869.",
+    "sourceURL": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"
+  },
+  "excluded": [
+    {
+      "latinName": "Nihoroa reimaea",
+      "reason": "Version of record first published 8 November 2023. Some catalogues use its 2024 issue year.",
+      "sourceURL": "https://rsnz.onlinelibrary.wiley.com/doi/abs/10.1080/03036758.2023.2267456"
+    },
+    {
+      "latinName": "Adicetus vandelli",
+      "reason": "2024 genus and recombination of a species named in 1871.",
+      "sourceURL": "https://doi.org/10.1371/journal.pone.0298658"
+    },
+    {
+      "latinName": "Amphidelphis bakersfieldensis",
+      "reason": "2025 genus and recombination of a species named in 1935.",
+      "sourceURL": "https://doi.org/10.5252/geodiversitas2025v47a9"
+    },
+    {
+      "latinName": "Bartoncetus wanklyni",
+      "reason": "2026 genus and recombination of a species named in 1876.",
+      "sourceURL": "https://doi.org/10.1016/j.pgeola.2026.101201"
+    },
+    {
+      "latinName": "Orcinus ater",
+      "reason": "The 2024 species-rank proposal reused an 1869 name for the resident killer whale.",
+      "sourceURL": "https://doi.org/10.1098/rsos.231368"
+    },
+    {
+      "latinName": "Orcinus rectipinnus",
+      "reason": "The 2024 species-rank proposal reused an 1869 name for Bigg’s killer whale.",
+      "sourceURL": "https://doi.org/10.1098/rsos.231368"
+    }
+  ],
+  "taxa": [
+    {
+      "latinName": "Aureia rerehua",
+      "year": 2024,
+      "publicationDate": "2024-02-21",
+      "group": "odontocetes",
+      "placement": "Early-branching platanistoid odontocete",
+      "age": "Late Oligocene",
+      "locality": "Otekaike Limestone, Waitaki Valley, North Otago, New Zealand",
+      "authors": "Meekin, Fordyce & Coste",
+      "doi": "10.1080/03036758.2024.2314505",
+      "sourceURL": "https://doi.org/10.1080/03036758.2024.2314505"
+    },
+    {
+      "latinName": "Echericetus novellus",
+      "year": 2024,
+      "publicationDate": "2024-01-03",
+      "group": "mysticetes",
+      "placement": "Eomysticetidae, a stem mysticete family",
+      "age": "Early Oligocene",
+      "locality": "El Cien Formation, Baja California Sur, Mexico",
+      "authors": "Hernández-Cisneros, Schwennicke, Rochín-Bañaga & Tsai",
+      "doi": "10.1017/jpa.2023.80",
+      "sourceURL": "https://doi.org/10.1017/jpa.2023.80",
+      "note": "The issue is dated 2023. Cambridge records version-of-record publication on 3 January 2024."
+    },
+    {
+      "latinName": "Eolipotes japonicus",
+      "year": 2024,
+      "publicationDate": "2024",
+      "group": "odontocetes",
+      "placement": "Lipotidae, the baiji lineage within Delphinida",
+      "age": "Late Miocene",
+      "locality": "Gunma and Tochigi prefectures, Japan",
+      "authors": "Kimura & Hasegawa",
+      "doi": "10.2517/PR220027",
+      "sourceURL": "https://www.palaeo-soc-japan.jp/pr/2024-4.html"
+    },
+    {
+      "latinName": "Fucaia humilis",
+      "year": 2024,
+      "publicationDate": "2024-03-28",
+      "group": "mysticetes",
+      "placement": "Aetiocetidae, an early toothed mysticete",
+      "age": "Latest Eocene, about 34.5 Ma",
+      "locality": "Lincoln Creek Formation, Washington, United States",
+      "authors": "Tsai, Goedert & Boessenecker",
+      "doi": "10.1016/j.cub.2024.03.011",
+      "sourceURL": "https://pubmed.ncbi.nlm.nih.gov/38552627/"
+    },
+    {
+      "latinName": "Glaucabalaena inopinata",
+      "year": 2024,
+      "publicationDate": "2024-09-05",
+      "group": "mysticetes",
+      "placement": "Eschrichtiidae, the gray-whale lineage",
+      "age": "Pliocene",
+      "locality": "Sabbie d’Asti Formation, Piedmont, Italy",
+      "authors": "Bisconti et al.",
+      "doi": "10.3390/d16090547",
+      "sourceURL": "https://doi.org/10.3390/d16090547",
+      "note": "The systematic description establishes Glaucabalaena. Glaucobalaena occurs as a variant in a figure caption.",
+      "aliases": [
+        "Glaucobalaena inopinata"
+      ]
+    },
+    {
+      "latinName": "Incakujira fordycei",
+      "year": 2024,
+      "publicationDate": "2024",
+      "group": "mysticetes",
+      "placement": "Balaenopteridae, the rorqual lineage",
+      "age": "Late Miocene",
+      "locality": "Pisco Formation, Sacaco, Peru",
+      "authors": "Kimura & Hasegawa",
+      "doi": null,
+      "sourceURL": "https://www.gmnh.pref.gunma.jp/wp-content/uploads/bulletin28_01.pdf"
+    },
+    {
+      "latinName": "Mamaziphius reyesi",
+      "year": 2024,
+      "publicationDate": "2024",
+      "group": "ziphiids",
+      "placement": "Ziphiidae. Early-branching beaked whale in the authors’ analysis",
+      "age": "Middle Tortonian, 9.1–9.0 Ma",
+      "locality": "Pisco Formation, Cerros la Mama y la Hija, Ica, Peru",
+      "authors": "Bianucci et al.",
+      "doi": "10.4435/BSPI.2024.10",
+      "sourceURL": "https://www.paleoitalia.it/wp-content/uploads/2024/05/02_Bianucci-et-al_2024_BSPI_631.pdf",
+      "ageRangeMa": [
+        9,
+        9.1
+      ]
+    },
+    {
+      "latinName": "Miodelphinus miensis",
+      "year": 2024,
+      "publicationDate": "2024",
+      "group": "odontocetes",
+      "placement": "Squalodelphinidae within Platanistoidea",
+      "age": "Early Miocene, about 18 Ma",
+      "locality": "Haze Formation, Tsu, Mie, Japan",
+      "authors": "Tanaka & Nakagawa",
+      "doi": "10.1080/14772019.2024.2378783",
+      "sourceURL": "https://www.tandfonline.com/doi/abs/10.1080/14772019.2024.2378783"
+    },
+    {
+      "latinName": "Pebanista yacuruna",
+      "year": 2024,
+      "publicationDate": "2024-03-20",
+      "group": "odontocetes",
+      "placement": "Platanistidae. Sister to Platanista in the published analysis",
+      "age": "Early to middle Miocene transition, about 16 Ma",
+      "locality": "Pebas Formation, proto-Amazonia, Peru",
+      "authors": "Benites-Palomino et al.",
+      "doi": "10.1126/sciadv.adk6320",
+      "sourceURL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11800881/"
+    },
+    {
+      "latinName": "Romaleodelphis pollerspoecki",
+      "year": 2024,
+      "publicationDate": "2024-11-05",
+      "group": "odontocetes",
+      "placement": "Archaic odontocete. Finer relationships depend on the analysis",
+      "age": "Early Miocene",
+      "locality": "Central Paratethys, Austria",
+      "authors": "Sanchez-Posada, Racicot, Ruf, Krings & Rössner",
+      "doi": "10.1080/02724634.2024.2401503",
+      "sourceURL": "https://doi.org/10.1080/02724634.2024.2401503"
+    },
+    {
+      "latinName": "Tohoraonepu nihokaiwaiu",
+      "year": 2024,
+      "publicationDate": "2024-01-31",
+      "group": "archaeocetes",
+      "placement": "Kekenodontidae, crownward of sampled basilosaurids and outside Neoceti in the published trees",
+      "age": "Late Oligocene, about 26 Ma",
+      "locality": "Kokoamu Greensand, Awamoko Valley, North Otago, New Zealand",
+      "authors": "Corrie & Fordyce",
+      "doi": "10.1080/03036758.2023.2297696",
+      "sourceURL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11459822/"
+    },
+    {
+      "latinName": "Albacetus salvifactus",
+      "year": 2025,
+      "publicationDate": "2025-10-10",
+      "group": "mysticetes",
+      "placement": "Cetotheriidae, a baleen-whale family",
+      "age": "Late Miocene, upper Tortonian",
+      "locality": "Sant’Agata Fossili Marls Formation, Piedmont, Italy",
+      "authors": "Bisconti et al.",
+      "doi": "10.1080/14772019.2025.2540310",
+      "sourceURL": "https://www.tandfonline.com/doi/abs/10.1080/14772019.2025.2540310"
+    },
+    {
+      "latinName": "Chilcacetus ullujayensis",
+      "year": 2025,
+      "publicationDate": "2025",
+      "group": "odontocetes",
+      "placement": "Archaic homodont odontocete assigned to Chilcacetus",
+      "age": "Early Miocene, Burdigalian",
+      "locality": "Chilcatay Formation, East Pisco Basin, Peru",
+      "authors": "Lambert, de Muizon, Bennion, Urbina & Bianucci",
+      "doi": "10.5252/geodiversitas2025v47a9",
+      "sourceURL": "https://arpi.unipi.it/retrieve/165ae21f-f724-4793-817f-50b1eaf49b68/geodiversitas2025v47a9.pdf"
+    },
+    {
+      "latinName": "Cochimicetus convexus",
+      "year": 2025,
+      "publicationDate": "2025",
+      "group": "mysticetes",
+      "placement": "Eomysticetidae, a stem mysticete family",
+      "age": "Late Oligocene",
+      "locality": "San Gregorio Formation, El Pilón, Baja California Sur, Mexico",
+      "authors": "Cedillo-Avila, González-Barba & Solis-Añorve",
+      "doi": "10.26879/1390",
+      "sourceURL": "https://palaeo-electronica.org/content/2025/5402-an-eomysticetidae-from-mexico"
+    },
+    {
+      "latinName": "Eophyseter damarcoi",
+      "year": 2025,
+      "publicationDate": "2025-02-13",
+      "group": "physeteroids",
+      "placement": "Physeteridae, the sperm-whale lineage",
+      "age": "Pliocene",
+      "locality": "Vigliano d’Asti, Sabbie d’Asti Formation, Piedmont, Italy",
+      "authors": "Bisconti, Daniello, Stecca & Carnevale",
+      "doi": "10.54103/2039-4942/22338",
+      "sourceURL": "https://doi.org/10.54103/2039-4942/22338"
+    },
+    {
+      "latinName": "Flandriacetus gijseni",
+      "year": 2025,
+      "publicationDate": "2025-12-18",
+      "group": "ziphiids",
+      "placement": "Longirostrine stem ziphiid from the North Sea Basin",
+      "age": "Late Miocene, Tortonian, 8.1–7.5 Ma",
+      "locality": "Westerschelde, North Sea Basin, Netherlands",
+      "authors": "Post, Bosselaers & Munsterman",
+      "doi": "10.5281/zenodo.17880020",
+      "sourceURL": "https://www.hetnatuurhistorisch.nl/fileadmin/user_upload/documents-nmr/Publicaties/Deinsea/Deinsea_23/Deinsea_2025_Post_et_al._DEF.pdf",
+      "ageRangeMa": [
+        7.5,
+        8.1
+      ]
+    },
+    {
+      "latinName": "Janjucetus dullardi",
+      "year": 2025,
+      "publicationDate": "2025-08-12",
+      "group": "mysticetes",
+      "placement": "Mammalodontidae, an early toothed mysticete",
+      "age": "Late Oligocene",
+      "locality": "Jan Juc Marl, Victoria, Australia",
+      "authors": "Duncan, Rule, Park, Evans, Adams & Fitzgerald",
+      "doi": "10.1093/zoolinnean/zlaf090",
+      "sourceURL": "https://academic.oup.com/zoolinnean/article/204/4/zlaf090/8231955"
+    },
+    {
+      "latinName": "Megabalaena sapporoensis",
+      "year": 2025,
+      "publicationDate": "2025-08-20",
+      "group": "mysticetes",
+      "placement": "Balaenidae, an early member of the right-whale lineage",
+      "age": "Late Miocene, 9.4–8.6 Ma",
+      "locality": "Toyama Formation, Sapporo, Hokkaido, Japan",
+      "authors": "Tanaka, Kimura, Shinmura, Ohira & Furusawa",
+      "doi": "10.26879/1549",
+      "sourceURL": "https://palaeo-electronica.org/content/2025/5581-archaic-balaenid-from-japan",
+      "ageRangeMa": [
+        8.6,
+        9.4
+      ]
+    },
+    {
+      "latinName": "Ankylorhiza serratidens",
+      "year": 2026,
+      "publicationDate": "2026-11-02",
+      "group": "odontocetes",
+      "placement": "Early-diverging odontocete assigned to Ankylorhiza",
+      "age": "Late Rupelian (early Oligocene), 28.75–28.43 Ma",
+      "locality": "Givhans Ferry Member of the Ashley Formation, Edisto River, South Carolina, United States",
+      "authors": "Boessenecker",
+      "doi": "10.4202/app.01149.2024",
+      "sourceURL": "https://www.app.pan.pl/archive/published/app71/app011492024.pdf",
+      "ageRangeMa": [
+        28.43,
+        28.75
+      ],
+      "note": "The numerical bracket is the strontium-isotope age of the Givhans Ferry Member cited for the holotype in the description."
+    },
+    {
+      "latinName": "Calafiacetus longipinna",
+      "year": 2026,
+      "publicationDate": "2026",
+      "group": "mysticetes",
+      "placement": "Chaeomysticeti, an early baleen-bearing mysticete",
+      "age": "Late Oligocene",
+      "locality": "El Cien Formation, Baja California Sur, Mexico",
+      "authors": "Solis-Añorve et al.",
+      "doi": "10.1080/14772019.2026.2693556",
+      "sourceURL": "https://doi.org/10.1080/14772019.2026.2693556"
+    },
+    {
+      "latinName": "Fordycetus taitonga",
+      "year": 2026,
+      "publicationDate": "2026",
+      "group": "odontocetes",
+      "placement": "Squalodelphinidae within Platanistoidea",
+      "age": "Early Miocene, formation bracket about 21.7–15.9 Ma",
+      "locality": "Mount Harris Formation, North Otago, New Zealand",
+      "authors": "Tanaka, Ortega & Fordyce",
+      "doi": "10.1080/02724634.2026.2641081",
+      "sourceURL": "https://doi.org/10.1080/02724634.2026.2641081",
+      "ageRangeMa": [
+        15.9,
+        21.7
+      ],
+      "note": "The numerical bracket is the formation age given in the description."
+    },
+    {
+      "latinName": "Kalakocetus aurorae",
+      "year": 2026,
+      "publicationDate": "2026",
+      "group": "archaeocetes",
+      "placement": "Very early stem cetacean. Earliest-diverging sampled cetacean in the authors’ topology",
+      "age": "Early Eocene",
+      "locality": "Subathu Formation, India",
+      "authors": "Waqas et al.",
+      "doi": "10.1038/s41559-026-03055-9",
+      "sourceURL": "https://www.nature.com/articles/s41559-026-03055-9"
+    },
+    {
+      "latinName": "Mesokentriodon protohumboldti",
+      "year": 2026,
+      "publicationDate": "2026",
+      "group": "odontocetes",
+      "placement": "Kentriodontidae, an early delphinidan odontocete",
+      "age": "Middle Miocene",
+      "locality": "Pisco Formation, Peru",
+      "authors": "Lambert, Oberlin, de Muizon, Collareta, Urbina & Bianucci",
+      "doi": "10.5252/geodiversitas2026v48a3",
+      "sourceURL": "https://doi.org/10.5252/geodiversitas2026v48a3"
+    },
+    {
+      "latinName": "Miminiacetus barrancai",
+      "year": 2026,
+      "publicationDate": "2026-08-03",
+      "group": "odontocetes",
+      "placement": "Delphinidan odontocete assigned to Miminiacetus",
+      "age": "Middle Miocene",
+      "locality": "Pisco Formation, Peru",
+      "authors": "Lambert, Laime, Godfrey, Varas-Malca, Urbina & Bianucci",
+      "doi": "10.1080/14772019.2026.2703036",
+      "sourceURL": "https://www.tandfonline.com/doi/full/10.1080/14772019.2026.2703036"
+    },
+    {
+      "latinName": "Miophyseter gunmaensis",
+      "year": 2026,
+      "publicationDate": "2026",
+      "group": "physeteroids",
+      "placement": "Physeteroidea, an early sperm-whale relative",
+      "age": "Miocene",
+      "locality": "Gunma Prefecture, Japan",
+      "authors": "Kimura & Hasegawa",
+      "doi": "10.1080/02724634.2026.2702084",
+      "sourceURL": "https://www.tandfonline.com/doi/full/10.1080/02724634.2026.2702084"
+    },
+    {
+      "latinName": "Pterocetus diamantinae",
+      "year": 2026,
+      "publicationDate": "2026-06-10",
+      "group": "ziphiids",
+      "placement": "Ziphiidae, congener of Pterocetus benguelae",
+      "age": "Exact specimen age unknown. Probably no older than Early Pliocene",
+      "locality": "Diamantina Zone seafloor, southeastern Indian Ocean",
+      "authors": "Bianucci & Collareta in Peng et al.",
+      "doi": "10.1038/s41586-026-10546-z",
+      "sourceURL": "https://www.nature.com/articles/s41586-026-10546-z",
+      "note": "The fossil assemblage spans about 5.3 million years. That interval does not date the individual holotype."
+    },
+    {
+      "latinName": "Quasibalaena portisantuerpiae",
+      "year": 2026,
+      "publicationDate": "2026-10-13",
+      "group": "mysticetes",
+      "placement": "Balaenidae, a bowhead-like fossil relative",
+      "age": "Early Pliocene",
+      "locality": "Kattendijk Formation, Antwerp, Belgium",
+      "authors": "Bisconti & Bosselaers",
+      "doi": "10.3390/geosciences16100417",
+      "sourceURL": "https://www.mdpi.com/2076-3263/16/10/417"
+    },
+    {
+      "latinName": "Scaphokogia huachafo",
+      "year": 2026,
+      "publicationDate": "2026-11-09",
+      "group": "physeteroids",
+      "placement": "Kogiidae, an extinct relative of pygmy sperm whales",
+      "age": "Late Miocene",
+      "locality": "Pisco Formation, Peru",
+      "authors": "Benites-Palomino et al.",
+      "doi": "10.1038/s42003-026-11074-2",
+      "sourceURL": "https://www.nature.com/articles/s42003-026-11074-2"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/sonification">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./sonification.css">
+<link rel="stylesheet" href="./geology-context.css">
 <script type="module" src="./sonification.mjs"></script>
 <link rel="stylesheet" href="./fossil-gallery.css">
 <script type="module" src="./fossil-gallery.mjs"></script>
@@ -30,22 +31,46 @@
      <label><span data-copy="displayMode">View</span><select id="score-view">
        <option value="both" data-copy="bothViews">Tree and soundtrack</option><option value="tree" data-copy="treeView">Tree focus</option><option value="sound" data-copy="soundView">Soundtrack focus</option></select></label>
      <label><span data-copy="character">Sound character</span><select id="sound-character">
-       <option value="ocean" data-copy="ocean">Ocean-inspired</option><option value="clear" data-copy="clear">Clear tones</option></select></label>
+       <option value="coda" data-copy="coda">Coda clicks · 4:7</option><option value="ocean" data-copy="ocean">Ocean-inspired</option><option value="clear" data-copy="clear">Clear tones</option></select></label>
      <label class="check"><input type="checkbox" id="sound" checked><span data-copy="sound">Sound</span></label>
    </div>
    <p id="audio-status" class="audio-status" role="status"></p>
    <p class="lede" data-copy="intro">Follow representative whale lineages from the Eocene to the present. Play the timeline or tap a branch, fossil-age bound or species name to hear its cue.</p>
   </div>
-  <dl class="intro-metrics"><div><dt data-copy="sourceTree">Published tree</dt><dd>719 <span data-copy="tips">tips</span></dd></div><div><dt data-copy="scoreTime">Deep time</dt><dd id="root-age">54.6 <span>Ma</span></dd></div></dl>
+  <dl class="intro-metrics"><div><dt data-copy="sourceTree">Published tree</dt><dd>719 <span data-copy="tips">tips</span></dd></div><div><dt data-copy="scoreTime">Deep time</dt><dd id="root-age">54.599363 Ma</dd></div><div><dt data-copy="crownAge">Modeled age of the crown</dt><dd id="crown-age">—</dd></div></dl>
  </section>
  <section class="console" id="score" aria-labelledby="score-heading">
   <div class="console-head">
    <div><h2 id="score-heading" data-copy="score">Phylogeny score</h2><p data-copy="instructions">The tree, fossil bounds and musical grid share the same time axis.</p></div>
   </div>
   <div class="controls">
-   <label><span data-copy="scale">Geological time per quarter note</span><select id="pulse"><option value="1">1 Ma · ♩</option><option value="2" selected>2 Ma · ♩</option><option value="4">4 Ma · ♩</option><option value="8">8 Ma · ♩</option></select></label>
+   <label><span data-copy="scale">Geological time per quarter note</span><select id="pulse"><option value="1">1 Ma · ♩</option><option value="2" selected>2 Ma · ♩</option><option value="4">4 Ma · ♩</option><option value="8">8 Ma · ♩</option><option value="12">12 Ma · ♩</option></select></label>
    <label><span data-copy="division">Beat division</span><select id="division"><option value="1" data-copy="quarter">Quarter notes</option><option value="2" data-copy="eighth" selected>Eighth notes</option><option value="4" data-copy="sixteenth">Sixteenth notes</option></select></label>
    <div class="readout"><strong id="play-age">54.60 Ma</strong><span id="beat-readout">90 BPM · 4/4</span><span id="grid-readout"></span></div>
+  </div>
+  <div class="score-scope" aria-label="Score taxa">
+   <label><span data-copy="scope">Taxa to play</span><select id="scope">
+    <option value="full" data-copy="fullTree">Full dated tree</option>
+    <option value="representative" data-copy="representativeTree">Representative taxa</option>
+    <option value="custom" data-copy="customTree">Selected lineages and species</option>
+   </select></label>
+   <label><span data-copy="displayLinks">Relationships shown</span><select id="relationship-view">
+    <option value="tree" data-copy="treeOnly">Evolutionary tree</option>
+    <option value="overlap" data-copy="coexistence">Tree with fossil coexistence</option>
+   </select></label>
+   <details id="choose-taxa">
+    <summary data-copy="chooseTaxa">Choose lineages and species</summary>
+    <div id="filter-groups" class="filter-groups"></div>
+    <form id="species-form">
+     <label for="species-pick" data-copy="speciesPick">Add a species</label>
+     <input id="species-pick" type="search" list="species-options" autocomplete="off">
+     <datalist id="species-options"></datalist>
+     <button type="submit" data-copy="addSpecies">Add and listen</button>
+    </form>
+    <div id="picked-species" class="taxon-chips"></div>
+    <p id="scope-message" role="status"></p>
+   </details>
+   <output id="scope-total" aria-live="polite"></output>
   </div>
   <div class="playhead-control">
    <label for="time-range" data-copy="timePosition">Time position</label><input type="range" id="time-range" min="0" max="54.6" value="0" step=".01" disabled>
@@ -59,6 +84,7 @@
    <figure><figcaption data-copy="waveform">Waveform</figcaption><canvas id="waveform" width="520" height="92" aria-hidden="true"></canvas></figure>
    <figure><figcaption data-copy="spectrum">Frequency spectrum · 0–2 kHz</figcaption><canvas id="spectrum" width="520" height="92" aria-hidden="true"></canvas></figure>
   </div>
+  <div class="time-context" id="score-strata"></div>
   <div class="chart-scroll" tabindex="0" aria-label="Scrollable phylogeny and fossil timeline" id="chart-viewport">
    <p id="loading" role="status" data-copy="loading">Loading the dated tree…</p>
    <svg id="chart" viewBox="0 0 1120 845" role="group" aria-labelledby="chart-title chart-description" hidden>
@@ -73,19 +99,25 @@
    <span><i class="sample early"></i><span data-copy="earlyKey">Older fossil bound</span></span>
    <span><i class="sample late"></i><span data-copy="lateKey">Younger fossil bound</span></span>
    <span><i class="sample living"></i><span data-copy="livingKey">Living tip</span></span>
+   <span><i class="sample stem"></i><span data-copy="stem">Cetacean stem</span></span>
+   <span><i class="sample transition"></i><span data-copy="transition">Edge entering crown</span></span>
+   <span><i class="sample crown"></i><span data-copy="crown">Cetacean crown</span></span>
   </div>
  </section>
  <section class="after" aria-label="Selected evidence and scoring method">
   <article class="detail" aria-live="polite" id="selection"><h2 data-copy="selection">Selected cue</h2><p data-copy="selectHint">Select a branch or fossil marker to read its age and sound.</p></article>
   <article class="method">
    <h2 data-copy="method">From age to musical time</h2>
-   <p data-copy="how">At 90 BPM, the chosen number of million years maps to one quarter note. The subdivision snaps cue onsets to the nearest grid position. Branch length and fossil intervals remain at their original ages.</p>
+   <p data-copy="ageExact">Sound begins at the source’s age. The beat grid is a reading guide.</p>
    <p data-copy="limits">Pitches identify display lineages. Rising and falling cues mark the older and younger fossil bounds. Fossil bounds measure the published record. The date a species appeared or became extinct can fall outside those bounds.</p>
    <p data-copy="sweepNote">Expanding arcs use moving pitches. Two simultaneous arcs signal overlapping fossil records from different displayed groups.</p>
    <p data-copy="soundtrackNote">An instrumental soundtrack plays across the timeline. Short branch and fossil cues are layered over it.</p>
    <p data-copy="recordings">All cues are synthesized tones. The atlas provides the full tree and evidence records.</p>
    <p data-copy="ghostMethod">Muted dashes show minimum gaps in the sampled fossil record inferred from sister lineages.</p>
    <p data-copy="gradientKey">Lineage colours vary along the tree with distance from the root, representation in this selection and distance to the youngest displayed descendant.</p>
+   <p data-copy="interpretation">The tree follows the study’s dated branches. The optional links show fossil intervals that overlap. A ladder-like reading can obscure coexisting and extinct lineages.</p>
+   <p data-copy="codaMethod">The clicks use independently varied rhythm, tempo, rubato and ornaments. The 4:7 interval is a musical setting.</p>
+   <p class="sources"><a href="https://doi.org/10.1038/s41467-024-47221-8">Sharma et al. (2024)</a><a href="https://doi.org/10.1098/rspb.2025.2994">Beguš et al. (2026)</a><a href="https://listen.projectceti.org/">Project CETI · Listen to the whales</a></p>
    <p class="sources"><a href="https://doi.org/10.1093/sysbio/syab002">Lloyd &amp; Slater (2021)</a><a href="https://doi.org/10.5061/dryad.vq83bk3qf" data-copy="dataset">Source tree data</a><a href="https://doi.org/10.1098/rspb.1997.0123" data-copy="ghostKey">Ghost lineage</a><a href="https://stratigraphy.org/chart/" data-copy="strata">ICS time scale</a><a href="./atlas.html" data-copy="atlas">Return to the phylogeny</a></p>
   </article>
  </section>

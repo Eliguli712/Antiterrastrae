@@ -72,6 +72,25 @@ input { accent-color:var(--mint) }
 #chart .range.time-active { stroke:#ffd291; opacity:1; stroke-width:7 }
 #chart .time-playhead { stroke:#ffd999; stroke-width:1.7; pointer-events:none }
 #chart .time-point { fill:#ffd999; pointer-events:none }
+.score-scope { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.65rem 1.2rem; padding:.85rem clamp(.9rem,2vw,1.9rem); border-block-start:1px solid var(--line) }
+.score-scope > label { display:grid; gap:.3rem; min-width:min(13rem,100%) }
+.score-scope details { flex:1 1 100%; padding:.55rem .75rem; border:1px solid var(--line); border-radius:.45rem }
+.score-scope summary { cursor:pointer; font-weight:650 }
+.filter-groups,.score-scope form,.score-strata-row { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem .8rem; margin-top:.6rem }
+.filter-groups label { display:inline-flex; align-items:center; gap:.35rem }
+.score-scope input[type=search] { min-width:min(15rem,100%); max-width:100%; border:1px solid var(--line); border-radius:.4rem; padding:.5rem; background:var(--panel-dark); color:inherit; font:inherit }
+#scope-message:empty { display:none }
+.time-context { padding:.25rem clamp(.9rem,2vw,1.9rem) .75rem }
+.score-strata-row { gap:.28rem; margin-top:.33rem }
+.score-strata-row button { padding:.32rem .5rem; font-size:.78rem }
+.chart-scroll { max-height:73vh; overscroll-behavior:contain }
+#chart .epochs g:hover rect,#chart .epochs g:focus-visible rect { fill-opacity:.65 }
+#chart .time-label[role=button]:hover,#chart .time-label[role=button]:focus-visible { fill:#ffe0a1 }
+#chart .overlap-link { fill:none; stroke:#e9c0ee; stroke-width:1.4; stroke-dasharray:3 4; opacity:.92; pointer-events:none }
+.sample.stem { background:#648888 }
+.sample.crown { background:#48bfe1 }
+.sample.transition { background:linear-gradient(90deg,#648888,#c6fff3) }
+.new-species { display:inline-block; padding:.16rem .4rem; border:1px solid #8cbbc8; border-radius:.3rem; color:#c7ecea; font-size:.8rem }
 .legend { display:flex; gap:.65rem 1.35rem; flex-wrap:wrap; color:var(--quiet); font-size:.85rem }
 .legend span { display:inline-flex; gap:.5rem; align-items:center }
 .sample { width:.7rem; height:.7rem; background:#eac58f; display:inline-block; border-radius:100% }
@@ -90,6 +109,7 @@ input { accent-color:var(--mint) }
  .sitehead { display:grid; grid-template-columns:1fr auto; gap:.6rem 1rem }
  .sitehead nav { grid-row:2; grid-column:1/-1; justify-content:start }
  .intro { flex-wrap:wrap; gap:1rem }
+ .intro-metrics { max-width:100%; flex-wrap:wrap; gap:.7rem 1rem }
  .intro-metrics dd { font-size:1.5rem }
  .after { grid-template-columns:1fr }
 }

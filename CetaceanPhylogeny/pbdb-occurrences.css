@@ -13,6 +13,7 @@
 .pbdb-records { max-height: 14rem; overflow: auto; padding-left: 1rem; }
 .pbdb-records li { margin-bottom: .35rem; }
 .pbdb-records small { display: block; }
+.pbdb-geology { font-size: .78rem; margin-block: .25rem; }
 .pbdb-count, .pbdb-note, .pbdb-records { font-size: .8rem; }
 .study-placement h3 { margin: 0; }
 .study-placement p { margin: .45rem 0; }

@@ -39,6 +39,14 @@ export function prepareTree(root,meta) {
   }
   function annotate(n){if(n.children?.length){n.children.forEach(annotate);const groups=new Set(n.children.map(c=>c.group));n.group=groups.size===1?[...groups][0]:'all';}return n;}
   annotate(root);
+  const livingMysticete=['Balaenoptera musculus','Eubalaena glacialis'].map(name=>byName.get(normalise(name))).find(Boolean);
+  const livingOdontocete=['Physeter macrocephalus','Tursiops truncatus'].map(name=>byName.get(normalise(name))).find(Boolean);
+  if(livingMysticete&&livingOdontocete){
+    tree.crownNode=mrca([livingMysticete,livingOdontocete]);
+    for(const node of nodes)node.crownRole='stem';
+    for(const node of allNodes(tree.crownNode))node.crownRole='crown';
+    if(tree.crownNode.parent)tree.crownNode.crownRole='transition';
+  }
   return tree;
 }
 

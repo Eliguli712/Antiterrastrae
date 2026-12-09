@@ -3,6 +3,8 @@ import {localTaxonName} from './taxon-labels.mjs';
 import { measureBranchPalette } from './branch-palette.mjs';
 import {createSoundtrack,noteFrequency,SCORE_BPM} from './soundtrack.mjs';
 import {branchPitch,playBranchMotif} from './branch-music.mjs';
+import {playCoda} from './coda-music.mjs';
+import {findGeologicalUnit,geologicalName,openGeologyContext} from './geology-context.mjs';
 import {measureGhostLineages,ghostSpansOnPath,ghostBranchColour,GHOST_DASH,GHOST_COPY} from './ghost-lineages.mjs';
 
 import {playLineageSweep,coexistingGroups,SWEEP_MS} from './lineage-sweep.mjs';
@@ -62,9 +64,12 @@ const DETAILS = {
  gradientKey:'分支渐变编码距根节点的距离、显示样本中的后代比例，以及距最晚采样末端的距离。'},
 };
 const CUE_KEYS = {branch:'branchKey',split:'splitKey',early:'earlyKey',late:'lateKey',living:'livingKey'};
-const EPOCHS = {
- Eocene:{el:'Ηώκαινο',zh:'始新世'},Oligocene:{el:'Ολιγόκαινο',zh:'渐新世'},Miocene:{el:'Μειόκαινο',zh:'中新世'},
- Pliocene:{el:'Πλειόκαινο',zh:'上新世'},Pleistocene:{el:'Πλειστόκαινο',zh:'更新世'},Holocene:{el:'Ολόκαινο',zh:'全新世'},
+const extraKeys=['coda','scope','fullTree','representativeTree','customTree','chooseTaxa','speciesPick','addSpecies','displayLinks','treeOnly','coexistence','stem','transition','crown','interpretation','codaMethod','selectedCount','notFound','unchecked','recentFossil','rootDistance','crownAge','ageExact','overlapLegend'];
+const extraCopy={
+ en:['Coda clicks · 4:7','Taxa to play','Full dated tree','Representative taxa','Selected lineages and species','Choose lineages and species','Add a species','Add and listen','Relationships shown','Evolutionary tree','Tree with fossil coexistence','Cetacean stem','Edge entering crown','Cetacean crown','The dated tree keeps the published ancestry and calibrated branch lengths. The optional links show overlapping fossil records. A ladder-like reading obscures coexisting and extinct lineages.','Synthetic clicks vary rhythm, tempo, rubato, ornamentation and one or two resonant bands. The 4:7 tuning sets the musical tension layer. The clicks are a sonification inspired by Project CETI.','Source tips shown','No matching species. Try a scientific name.','Choose a lineage or add a species to build a selection.','Recent taxon from a separate study. Listen to the published occurrence without assigning a node age.','Source distance from root','Modeled age of the crown','Sound begins at the source’s age. The beat grid is a reading guide.','Dashed arcs connect overlapping fossil intervals at the same time position.'],
+ zh:['咔嗒序列 · 4:7','播放范围','完整定年树','代表性物种','选定的支系与物种','选择支系与物种','添加物种','添加并试听','显示关系','演化树','演化树与化石共存连线','鲸类干群','进入冠群的分支','鲸类冠群','定年树保留论文的推定祖先关系和校准枝长。附加连线表示化石记录在时间上重叠。把演化读成一条直线，会掩盖并存支系和灭绝支系。','合成点击分别变化节律、速度、弹性时值、装饰点击及一组或两组共振频带。此处将“47 mid-ratio”解释为张力和声的 4:7 音程。声化参考 Project CETI。','显示的源树末端','找不到匹配的物种，请尝试学名。','请选择支系或添加物种。','该新种来自独立研究。试听使用已发表的产出资料，节点年龄另有待定。','距源树根节点','冠群节点的模型年龄','声音按来源年代起奏。节拍网格用于读图。','虚线弧把同一年代位置上有重叠化石记录的支系相连。'],
+ de:['Coda-Klicks · 4:7','Taxa zur Wiedergabe','Vollständiger datierter Baum','Repräsentative Taxa','Gewählte Linien und Arten','Linien und Arten wählen','Art hinzufügen','Hinzufügen und anhören','Beziehungen anzeigen','Stammbaum','Stammbaum mit fossiler Koexistenz','Stammgruppe der Wale','Ast zur Kronengruppe','Kronengruppe der Wale'],
+ el:['Κλικ coda · 4:7','Ταξινομικές μονάδες','Πλήρες χρονολογημένο δέντρο','Αντιπροσωπευτικά είδη','Επιλεγμένες γραμμές και είδη','Επιλογή γραμμών και ειδών','Προσθήκη είδους','Προσθήκη και ακρόαση','Προβολή σχέσεων','Εξελικτικό δέντρο','Δέντρο με χρονική συνύπαρξη','Ομάδα στελέχους','Κλάδος προς το στέμμα','Ομάδα στέμματος'],
 };
 const SVG='http://www.w3.org/2000/svg', BPM=SCORE_BPM, SECONDS_PER_BEAT=60/BPM;
 const $=id=>document.getElementById(id);
@@ -75,10 +80,14 @@ function language() {
  if(LANGS.includes(requested)) return requested;
  return 'en';
 }
-const state={lang:language(),age:null,root:null,nodes:[],tips:[],epochs:[],selected:null,playing:false,
- scale:2,division:2,repeat:0,events:[],frame:0,lastCue:null};
+const state={lang:language(),age:null,root:null,nodes:[],tips:[],units:[],selected:null,playing:false,
+ scope:'full',groups:new Set(),picked:new Map(),scale:2,division:2,repeat:0,events:[],frame:0,lastCue:null};
+let sourceTree;
+const taxaByName=new Map();
 const ghostText=()=>GHOST_COPY[state.lang]||GHOST_COPY.en;
 function text(key){
+ const extraIndex=extraKeys.indexOf(key);
+ if(extraIndex>=0)return extraCopy[state.lang][extraIndex]??extraCopy.en[extraIndex];
  const modeIndex=MODE_KEYS.indexOf(key);
  if(modeIndex>=0)return MODES[state.lang][modeIndex];
  if(key==='ghostKey')return ghostText().label;
@@ -99,17 +108,22 @@ function tag(name,attributes={},content='') {
  return element;
 }
 function html(name,content) {const element=document.createElement(name);if(content)element.textContent=content;return element;}
-function treeSubset(node,representatives,force=false) {
- const kids=(node.children||[]).map(child=>treeSubset(child,representatives)).filter(Boolean);
- if(!kids.length&&!representatives.has(node.id)) return null;
- if(kids.length===1&&!force) return kids[0];
+function treeSubset(node,permitted) {
+ const kids=(node.children||[]).map(child=>treeSubset(child,permitted)).filter(Boolean);
+ if(!kids.length&&(node.children?.length||!permitted.has(node.id))) return null;
  return {data:node,children:kids,y:0};
 }
 function buildTree(tree) {
- const representatives=new Set(TAXA.map(name=>tree.byName.get(normalise(name))?.id).filter(Boolean));
+ const custom=state.scope==='custom';
+ const names=new Set(TAXA.map(normalise));
+ const allowed=tree.leaves.filter(node=>state.scope==='full'||
+  (custom?state.groups.has(node.group)||state.picked.has(normalise(node.name)):names.has(normalise(node.name))));
+ if(!allowed.length)return false;
+ const permitted=new Set(allowed.map(node=>node.id));
  const fullGhostMap=measureGhostLineages(tree);
+ state.nodes=[];state.tips=[];
  let row=0;
- const root=treeSubset(tree.root,representatives,true);
+ const root=treeSubset(tree.root,permitted);
  function index(node,parent=null,sibling=0) {
   node.parent=parent;
   node.depth=parent?parent.depth+1:0;
@@ -123,14 +137,16 @@ function buildTree(tree) {
    node.children.forEach((child,indexInClade)=>index(child,node,indexInClade));
    node.y=(node.children[0].y+node.children.at(-1).y)/2;
   } else {
-   node.y=122+row++*34;
+   node.y=122+row++*rowHeight();
    state.tips.push(node);
   }
  }
  index(root);
  state.root=root;
  state.sampledGroups=state.tips.filter(node=>node.range).map(node=>({group:node.group,range:[node.range[1],node.range[0]],node}));
+ return true;
 }
+const rowHeight=()=>state.scope==='full'?24:34;
 function elapsed(age) {return state.root.age-age;}
 function beatAt(age,subdivision=state.division) {
  return Math.round(elapsed(age)/state.scale*subdivision)/subdivision;
@@ -146,7 +162,7 @@ function cueLabel(data) {
  return name+' · '+text(CUE_KEYS[data.kind])+suffix;
 }
 function createEvents() {
- const events=state.nodes.filter(n=>n.parent&&n.parent.age>n.age).map(n=>cue(n,'branch'));
+ const events=state.nodes.filter(n=>n.parent).map(n=>cue(n,'branch'));
  events.push(...state.nodes.filter(n=>n.children.length>1).map(n=>cue(n,'split')));
  for(const tip of state.tips) {
   if(!tip.range)continue;
@@ -156,10 +172,10 @@ function createEvents() {
    if(tip.range[0]!==tip.range[1])events.push(cue(tip,'late'));
   }
  }
- return events.map(event=>({...event,at:clamp(beatAt(event.start)*state.scale,0,state.root.age)}))
+ return events.map(event=>({...event,at:clamp(elapsed(event.start),0,state.root.age)}))
    .sort((a,b)=>a.at-b.at || b.start-a.start);
 }
-let chartMarks=[],treeMarks=[],splitMarks=[],branchElements=new Map(),cursor,cursorPoint,pixelAt,representativeKey='',sweepLayer,stopSweep;
+let chartMarks=[],treeMarks=[],splitMarks=[],branchElements=new Map(),cursor,cursorPoint,pixelAt,representativeKey='',sweepLayer,overlapLayer,overlapKey='',stopSweep;
 
 function setTransport() {
  $('play').setAttribute('aria-pressed',String(state.playing));
@@ -185,8 +201,35 @@ function marker(data,...parts) {
  branchElements.get(data.id).push(group);
  return group;
 }
+function bindGeology(element,unit,label) {
+ element.setAttribute('aria-label',label);
+ const activate=()=>openGeologyContext(unit,state.lang);
+ element.addEventListener('click',activate);
+ if(element.namespaceURI===SVG){
+  element.setAttribute('tabindex','0');element.setAttribute('role','button');
+  element.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}
+  });
+ }
+}
+const geologyName=unit=>geologicalName(unit,state.lang);
+
+function renderStrata() {
+ const strip=$('score-strata');
+ strip.replaceChildren();
+ for(const rank of ['period','epoch','age']) {
+  const row=html('div');row.className='score-strata-row';
+  for(const unit of state.units.filter(u=>u.rank===rank&&u.younger<state.root.age).sort((a,b)=>b.older-a.older)){
+   const label=geologyName(unit),button=html('button',label);
+   button.type='button';button.dataset.unit=unit.id;
+   button.title=label+' · '+ma(unit.older,3)+' → '+ma(unit.younger,3);
+   bindGeology(button,unit,button.title);row.append(button);
+  }
+  if(row.childElementCount)strip.append(row);
+ }
+}
 function renderChart() {
- const chart=$('chart'),age=state.root.age, left=35,right=870,height=148+state.tips.length*34;
+ const chart=$('chart'),age=state.root.age, left=35,right=870,height=148+state.tips.length*rowHeight();
  pixelAt=value=>left+(age-clamp(value,0,age))/age*(right-left);
  chart.setAttribute('viewBox','0 0 1120 '+height);
  chart.replaceChildren(tag('title',{id:'chart-title'},text('chartTitle')),tag('desc',{id:'chart-description'},text('chartDescription')));
@@ -195,13 +238,15 @@ function renderChart() {
  treeMarks=[];
  splitMarks=[];
  representativeKey='';
- const bands=tag('g',{class:'epochs','aria-hidden':'true'});
- for(const epoch of state.epochs) {
-  const x1=pixelAt(epoch.older),x2=pixelAt(epoch.younger),label=epoch.name[state.lang]||EPOCHS[epoch.id]?.[state.lang]||epoch.name.en;
-  const band=tag('rect',{x:x1,y:14,width:Math.max(0,x2-x1),height:26,fill:epoch.color,'fill-opacity':.26});
-  band.append(tag('title',{},label+' · '+ma(epoch.older)+' – '+ma(epoch.younger)));
+ const bands=tag('g',{class:'epochs'});
+ for(const epoch of state.units.filter(u=>u.rank==='epoch'&&u.younger<age)) {
+  const x1=pixelAt(epoch.older),x2=pixelAt(epoch.younger),label=geologyName(epoch);
+  const band=tag('g');
+  band.append(tag('title',{},label+' · '+ma(epoch.older)+' – '+ma(epoch.younger)),
+   tag('rect',{x:x1,y:14,width:Math.max(0,x2-x1),height:26,fill:epoch.color,'fill-opacity':.35}));
+  if(x2-x1>42)band.append(tag('text',{x:(x1+x2)/2,y:31,'text-anchor':'middle',class:'epoch-label'},label));
+  bindGeology(band,epoch,label);
   bands.append(band);
-  if(x2-x1>42)bands.append(tag('text',{x:(x1+x2)/2,y:31,'text-anchor':'middle',class:'epoch-label'},label));
  }
  chart.append(bands);
  const grid=tag('g',{'aria-hidden':'true'});
@@ -210,8 +255,15 @@ function renderChart() {
   grid.append(tag('line',{x1:x,x2:x,y1:44,y2:height-22,class:measure?'bar-grid':'vertical-grid'}));
   if(measure)grid.append(tag('text',{x:x+3,y:58,class:'time-label'},text('bar')+' '+number(i/(state.division*4)+1,0)));
  }
- for(let value=Math.floor(age/5)*5;value>=0;value-=5)grid.append(tag('text',{x:pixelAt(value),y:82,'text-anchor':'middle',class:'time-label'},ma(value,0)));
  chart.append(grid);
+ const datedTicks=tag('g');
+ for(let value=Math.floor(age/5)*5;value>=0;value-=5){
+  const label=ma(value,0),tick=tag('text',{x:pixelAt(value),y:82,'text-anchor':'middle',class:'time-label'},label);
+  const unit=findGeologicalUnit(state.units,value);
+  if(unit)bindGeology(tick,unit,label+' · '+geologyName(unit));
+  datedTicks.append(tick);
+ }
+ chart.append(datedTicks);
  const connections=tag('g',{'aria-hidden':'true'});
  for(const parent of state.nodes)if(parent.children.length>1) {
   const x=pixelAt(parent.age);
@@ -245,7 +297,10 @@ function renderChart() {
    parts.push(mark);cursor=end;
   }
   if(cursor<x2||!parts.length)parts.push(ordinary(cursor,x2));
-  const element=marker(data,tag('line',{...line,class:'hit'}),...parts);
+  const markerParts=x1===x2?[tag('circle',{cx:x1,cy:y,r:5,fill:stops[1],class:'pick'})]:parts;
+  const element=marker(data,tag('line',{...line,class:'hit'}),...markerParts);
+  element.classList.add('score-edge');
+  if(palette?.role)element.dataset.crownRole=palette.role;
   branchGroup.append(element);
   treeMarks.push({element,start:data.start,end:data.end});
  }
@@ -281,26 +336,26 @@ function renderChart() {
  cursor=tag('line',{x1:left,x2:left,y1:43,y2:height-19,class:'time-playhead'});
  cursorPoint=tag('circle',{cx:left,cy:43,r:4,class:'time-point'});
  chart.append(cursor,cursorPoint);
- sweepLayer=tag('g',{'aria-hidden':'true'});chart.append(sweepLayer);
+ overlapLayer=tag('g',{'aria-hidden':'true'});overlapKey='';
+ sweepLayer=tag('g',{'aria-hidden':'true'});chart.append(overlapLayer,sweepLayer);
  chart.removeAttribute('hidden');
  updatePosition(state.age);
 }
 function nearestCue(tip,age) {
  if(!tip.range)return null;
  if(tip.range[0]===0)return cue(tip,'living');
- return cue(tip,Math.abs(age-tip.range[1])<=Math.abs(age-tip.range[0])?'early':'late');
+ return cue(tip,Math.abs(age-tip.range[0])<=Math.abs(age-tip.range[1])?'early':'late');
 }
 
 function renderRepresentatives(active) {
  const label=$('live-taxa'),list=$('representatives');
- const nearest=state.tips.filter(tip=>tip.range).map(tip=>({
+ const shown=active.length?active.slice(0,8):state.tips.filter(tip=>tip.range).map(tip=>({
   tip,distance:Math.max(tip.range[1]-state.age,state.age-tip.range[0],0)
  })).sort((a,b)=>a.distance-b.distance||a.tip.y-b.tip.y).slice(0,3).map(row=>row.tip);
- const shown=active.length?active:nearest;
  const currentKey=[state.lang,Boolean(active.length),...shown.map(tip=>tip.data.id)].join('|');
  if(currentKey===representativeKey)return;
  representativeKey=currentKey;
- label.textContent=text(active.length?'atAge':shown.length?'near':'noActive');
+ label.textContent=text(active.length?'atAge':shown.length?'near':'noActive')+(active.length>8?' · '+number(active.length,0):'');
  const nodes=shown.map(tip=>{
   const button=html('button');
   button.type='button';
@@ -345,7 +400,29 @@ function updatePosition(age) {
   if(on)active.push(tip);
  }
  renderRepresentatives(active);
+ renderCoexistence(active,x);
  followTimeCursor(x);
+}
+function renderCoexistence(active,x) {
+ if(!overlapLayer)return;
+ if($('relationship-view').value!=='overlap'){
+  if(overlapLayer.firstChild)overlapLayer.replaceChildren();
+  overlapKey='';return;
+ }
+ const lineages=new Map();
+ for(const observed of active)if(observed.range[0]>0&&!lineages.has(observed.group))lineages.set(observed.group,observed);
+ const rows=[...lineages.values()];
+ const key=rows.map(row=>row.data.id).join('|')+'@'+Math.round(x/3);
+ if(key===overlapKey)return;
+ overlapKey=key;
+ const arcs=[];
+ for(let i=1;i<rows.length;i++){
+  const a=rows[i-1].y+9,b=rows[i].y+9;
+  const bow=x+(x>790?-1:1)*Math.min(82,24+Math.abs(b-a)*0.06);
+  const arc=tag('path',{d:`M${x} ${a} Q${bow} ${(a+b)/2} ${x} ${b}`,class:'overlap-link'});
+  arc.append(tag('title',{},text('overlapLegend')));arcs.push(arc);
+ }
+ overlapLayer.replaceChildren(...arcs);
 }
 function showSelection(data) {
  const panel=$('selection');panel.replaceChildren(html('h2',text('selection')));
@@ -366,11 +443,87 @@ function showSelection(data) {
  else if(data.kind==='living')panel.append(html('p',text('unknown')));
  else panel.append(html('p',text('age')+' · '+ma(data.start,3)),html('p',text('fossil')+' · '+ma(data.node.range[0],3)+' → '+ma(data.node.range[1],3)),html('p',text('duration')+' · '+ma(data.node.range[0]-data.node.range[1],3)));
  panel.append(html('p',text('pitch')+' · '+pitch(data.midi)+' · MIDI '+number(data.midi,0)+' · '+number(noteFrequency(data.midi),1)+' Hz'));
+ if(data.node.data?.depthLength!=null)panel.append(html('p',text('rootDistance')+' · '+ma(data.node.data.depthLength,6)));
+ const unit=findGeologicalUnit(state.units,data.start);
+ if(unit){
+  const stage=html('button',geologyName(unit)+' · '+ma(data.start,3));stage.type='button';
+  bindGeology(stage,unit,stage.textContent);panel.append(stage);
+ }
  if(!data.node.children.length){
   const link=html('a',text('openTaxon'));
   link.href='./atlas.html?lang='+state.lang+'&tree=cetacea-time&taxon='+encodeURIComponent(data.node.data.display);
   const paragraph=html('p');paragraph.append(link);panel.append(paragraph);
  }
+}
+
+function recentPreview(record,withAudio) {
+ const panel=$('selection');
+ const source=html('a',record.authors+' · '+record.year);source.href=record.sourceURL;
+ const badge=html('span','new-species');badge.className='new-species';
+ panel.replaceChildren(html('h2',record.latinName),badge,html('p',text('recentFossil')),
+  html('p',record.placement),html('p',[record.age,record.locality].filter(Boolean).join(' · ')),source);
+ if(withAudio){
+  const ticket=state.repeat;
+  void prepareAudio().then(()=>{
+   if(ticket===state.repeat)playCue({kind:'early',midi:midi(record.group),
+    node:{data:{id:record.latinName,display:record.latinName},y:0,group:record.group}}, {focused:true});
+  });
+ }
+}
+
+function renderScope() {
+ const groups=$('filter-groups');
+ groups.replaceChildren(...Object.keys(LEGEND).filter(key=>key!=='all').map(group=>{
+  const label=html('label');
+  const input=html('input');input.type='checkbox';input.dataset.group=group;input.checked=state.groups.has(group);
+  label.append(input,html('span',groupName(group)));
+  input.addEventListener('change',()=>{
+   if(input.checked)state.groups.add(group);else state.groups.delete(group);
+   applyScope('custom');
+  });
+  return label;
+ }));
+ $('picked-species').replaceChildren(...[...state.picked].map(([key,item])=>{
+  const button=html('button',item.label+' ×');button.type='button';button.setAttribute('aria-label',item.label+' ×');
+  button.addEventListener('click',()=>{state.picked.delete(key);applyScope('custom');});
+  return button;
+ }));
+ if(state.root)$('scope-total').textContent=text('selectedCount')+' · '+number(state.tips.length,0)+' / '+number(sourceTree.leaves.length,0);
+}
+
+function applyScope(scope){
+ if(!sourceTree)return;
+ const previous=state.scope;
+ state.repeat++;pause();state.scope=scope;
+ if(!buildTree(sourceTree)){
+  state.scope=previous;
+  $('scope-message').textContent=text('unchecked');
+  if(scope==='custom')$('choose-taxa').open=true;
+ }else{
+  $('scope-message').textContent='';
+  state.selected=null;
+  setCurrentCue(null);renderChart();showSelection(null);
+ }
+ $('scope').value=state.scope;
+ renderScope();
+}
+
+function chooseSpecies(value,withAudio=true){
+ const item=taxaByName.get(normalise(value));
+ if(!item){$('scope-message').textContent=text('notFound');return false;}
+ const key=normalise(item.label);
+ state.picked.set(key,item);
+ const requested=item.node?'custom':state.scope;
+ applyScope(requested);
+ if(item.node){
+  const tip=state.tips.find(row=>row.data.id===item.node.id);
+  if(tip){
+   const data=nearestCue(tip,state.age)||cue(tip,'branch');
+   select(data,withAudio);
+   branchElements.get(data.id)?.at(-1)?.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+ }else recentPreview(item.recent,withAudio);
+ return true;
 }
 function sweepFor(node,overlap){
  if(!sweepLayer)return;
@@ -386,7 +539,7 @@ function sweepFor(node,overlap){
  if(paired)arc.append(makePath(x,overlap.y,-1,COLORS[overlap.group]||COLORS.all));
  sweepLayer.replaceChildren(arc);
  setTimeout(()=>arc.remove(),SWEEP_MS+40);
- if($('sound').checked)stopSweep=playLineageSweep(audio,master,{
+ if($('sound').checked&&$('sound-character').value!=='coda')stopSweep=playLineageSweep(audio,master,{
   midi:midi(node.group),direction,paired,character:$('sound-character').value
  });
  wakeSoundtrack();
@@ -397,7 +550,12 @@ function select(data,withAudio) {
  state.selected=data;
  branchElements.get(data.id)?.forEach(element=>element.setAttribute('aria-pressed','true'));
  showSelection(data);
- if(withAudio){setCurrentCue(data);updatePosition(data.start);void prepareAudio().then(()=>playCue(data));}
+ if(withAudio){
+  const ticket=state.repeat;
+  setCurrentCue(data);updatePosition(data.start);
+  if(data.kind==='split')sweepFor(data.node);
+  void prepareAudio().then(()=>{if(ticket===state.repeat)playCue(data,{focused:true});});
+ }
 }
 let audio,master,analyser,waveData,frequencyData,meterFrame,soundtrack;
 const voices=new Set();
@@ -411,7 +569,7 @@ function renderToneLibrary(){
   button.append(html('span',groupName(key)),html('small',pitch(value)+' · MIDI '+number(value,0)));
   button.addEventListener('click',()=>{
    state.repeat++;pause();
-   void prepareAudio().then(()=>playCue({kind:'tone',midi:value}));
+   void prepareAudio().then(()=>playCue({kind:'tone',midi:value,node:{group:key,y:0,data:{id:key}}},{focused:true}));
   });
   return button;
  }));
@@ -475,11 +633,17 @@ async function prepareAudio() {
   return false;
  }
 }
-function playCue(data) {
+let codaVariation=0;
+function playCue(data,{focused=false}={}) {
  if(!audio||audio.state!=='running'||!$('sound').checked)return;
  const duration=data.kind==='branch'?(data.start-data.end)/state.scale*SECONDS_PER_BEAT:.31;
  const bottom=state.tips.at(-1)?.y||1;
- playBranchMotif(audio,master,{midi:data.midi,group:data.node.group,kind:data.kind,duration,pan:1.32*(data.node.y/bottom-.5)},voices);
+ const pan=1.32*(data.node.y/bottom-.5), character=$('sound-character').value;
+ if(character==='coda'){
+  const name=data.node.data.display||'',key=data.node.data.id||name;
+  playCoda(audio,master,{midi:data.midi,kind:data.kind,key,depth:data.node.depth||0,variation:codaVariation++,
+   physeter:normalise(name)==='physeter macrocephalus',pan,level:focused?1.25:.74},voices);
+ } else playBranchMotif(audio,master,{midi:data.midi,group:data.node.group,kind:data.kind,duration,pan},voices);
  wakeSoundtrack();
 }
 function pause() {
@@ -501,7 +665,7 @@ async function play() {
  let index=state.events.findIndex(event=>event.at>=offset-.015);
  if(index<0)index=state.events.length;
  state.playing=true;setTransport();
- if(soundReady&&$('sound').checked)soundtrack.start(offset/state.scale*SECONDS_PER_BEAT);
+ if(soundReady&&$('sound').checked&&$('sound-character').value!=='coda')soundtrack.start(offset/state.scale*SECONDS_PER_BEAT);
  wakeSoundtrack();
  function frame(now) {
   if(!state.playing)return;
@@ -538,10 +702,11 @@ function localise(lang) {
  $('atlas-link').href='./atlas.html?lang='+lang;
  $('score-library').href='./research-sources.html?lang='+lang;
  renderToneLibrary();
+ renderScope();
  if(state.lastCue)setCurrentCue(state.lastCue);
  const p=new URLSearchParams(location.search);p.set('lang',lang);history.replaceState(null,'',location.pathname+'?'+p+location.hash);
  setTransport();
- if(state.root){renderChart();showSelection(state.selected);}
+ if(state.root){renderStrata();renderChart();showSelection(state.selected);}
 }
 for(const button of document.querySelectorAll('[data-lang]'))button.addEventListener('click',()=>localise(button.dataset.lang));
 $('play').addEventListener('click',()=>state.playing?(state.repeat++,pause()):void play());
@@ -558,25 +723,49 @@ $('sound').addEventListener('change',async()=>{
   soundtrack?.stop();
   stopSweep?.();
   for(const voice of voices)try{voice.stop();}catch{}
- }else if(state.playing&&await prepareAudio()&&state.playing&&$('sound').checked){
+ }else if(state.playing&&await prepareAudio()&&state.playing&&$('sound').checked&&$('sound-character').value!=='coda'){
   soundtrack.start(elapsed(state.age)/state.scale*SECONDS_PER_BEAT);
  }
  wakeSoundtrack();
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){state.repeat++;pause();}});
 $('score-view').addEventListener('change',event=>$('score').dataset.view=event.target.value);
+$('scope').addEventListener('change',event=>{
+ if(event.target.value==='custom')$('choose-taxa').open=true;
+ applyScope(event.target.value);
+});
+$('relationship-view').addEventListener('change',()=>updatePosition(state.age));
+$('sound-character').addEventListener('change',()=>{if(state.playing){state.repeat++;pause();}});
+$('species-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ if(chooseSpecies($('species-pick').value))$('species-pick').value='';
+});
 localise(state.lang);
 wakeSoundtrack();
 try {
- const [raw,strata]=await Promise.all([read('./data/cetacea-time.json'),read('./data/stratigraphy.json')]);
- state.epochs=strata.units.filter(unit=>unit.rank==='epoch'&&unit.younger<raw.meta.rootAgeMa);
- buildTree(prepareTree(raw.root,raw.meta));
- $('root-age').textContent=ma(state.root.age,1);
+ const [raw,strata,recent]=await Promise.all([read('./data/cetacea-time.json'),read('./data/stratigraphy.json'),read('./data/new-species-2024-26.json')]);
+ state.units=strata.units;
+ sourceTree=prepareTree(raw.root,raw.meta);
+ for(const node of sourceTree.leaves)taxaByName.set(normalise(node.name),{node,label:node.display});
+ for(const row of recent.taxa){
+  const key=normalise(row.latinName);
+  if(!taxaByName.has(key))taxaByName.set(key,{recent:row,label:row.latinName});
+ }
+ const options=document.createDocumentFragment();
+ for(const item of [...taxaByName.values()].sort((a,b)=>a.label.localeCompare(b.label))){
+  const option=html('option');option.value=item.label;options.append(option);
+ }
+ $('species-options').append(options);
+ buildTree(sourceTree);
+ $('root-age').textContent=ma(state.root.age,6);
+ if(sourceTree.crownNode)$('crown-age').textContent=ma(sourceTree.crownNode.age,6);
  $('time-range').max=state.root.age;
  $('play').disabled=$('reset').disabled=$('time-range').disabled=false;
  $('loading').hidden=true;
  state.age=state.root.age;
- renderChart();
+ renderStrata();renderChart();renderScope();
+ const requested=new URLSearchParams(location.search).get('taxon');
+ if(requested)chooseSpecies(requested,false);
 } catch(error) {
  $('loading').textContent=text('failure');
  console.warn('Cetacean score',error);

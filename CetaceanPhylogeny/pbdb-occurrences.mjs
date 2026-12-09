@@ -1,4 +1,5 @@
 import {discoveryPlace,loadHabitatGrids,mountHabitatGlobe} from './habitat-globe.mjs';
+import {bindGeologyContext,geologyButtonAttributes} from './geology-context.mjs';
 
 const api = 'https://paleobiodb.org/data1.2/occs/';
 const navigatorURL = 'https://paleobiodb.org/navigator/';
@@ -56,6 +57,11 @@ export function occurrenceRows(json) {
       country: raw.cc,
       landAreas: [raw.state,raw.county].filter(Boolean),
       formation: raw.formation,
+      member: raw.member,
+      collection_no: raw.collection_no,
+      early_interval: raw.early_interval,
+      stratcomments: raw.stratcomments,
+      localbed: raw.localbed,
       environment: raw.environment,
       older: younger != null && older != null && older >= younger && younger >= 0 ? older : null,
       younger: younger != null && older != null && older >= younger && younger >= 0 ? younger : null,
@@ -135,6 +141,7 @@ export function createOccurrencePanel() {
       const ages=result.querySelector('[data-pbdb-age]');
       const system=result.querySelector('[data-pbdb-coordinates]');
       const updateHabitat=mountHabitatGlobe(result.querySelector('[data-habitat-globe]'),{lang,name});
+      bindGeologyContext(result,()=>lang);
       let regions;
       loadHabitatGrids().then(lookup=>{if(host===current){regions=lookup;paint();}}).catch(()=>{});
       function paint() {
@@ -152,10 +159,13 @@ export function createOccurrencePanel() {
           `${t('discovery')} · ${localities.slice(0,6).join(' · ')}${localities.length>6?' · +'+format(localities.length-6):''}`:'';
         result.querySelector('.pbdb-records').innerHTML=rows.map(row=>{
           const when=row.older==null ? row.interval : `${format(row.older)}–${format(row.younger)} Ma`;
-          const locality=[...discoveryPlace(row,regions,lang),row.formation].filter(Boolean).join(' / ');
+          const locality=discoveryPlace(row,regions,lang).join(' / ');
           const details=[row.name,locality||row.place||t('location'),when,row.environment,system.value==='paleo'?row.model:''].filter(Boolean).join(' · ');
+          const geology={...row,regional:true,name:row.formation||row.interval||when,region:row.landAreas.join(' / ')};
+          const formation=[row.formation,row.member].filter(Boolean).join(' · ')||row.interval||when;
+          const context=formation?`<button ${geologyButtonAttributes(geology,lang)} class="pbdb-geology">${escape(formation)}</button>`:'';
           return `<li><a href="${api}single.json?id=occ:${row.id}&amp;show=coords,loc,paleoloc,strat&amp;vocab=pbdb" target="_blank" rel="noopener">${escape(t('record'))} ${row.id}</a>
-            <small>${escape(details)}</small></li>`;
+            <small>${escape(details)}</small>${context}</li>`;
         }).join('');
         updateHabitat(rows,age);
       }

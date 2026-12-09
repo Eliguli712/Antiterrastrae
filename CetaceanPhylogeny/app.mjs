@@ -5,9 +5,11 @@ import {TEXT,GROUP_DESCRIPTIONS} from './locale.mjs';
 import {recordDescription,recordAgeLabel,recordGroup,sourceTranslation,sourceScope} from './catalogue-zh.mjs';
 import {localTaxonName} from './taxon-labels.mjs';
 import {chineseTaxon,chineseTaxonSources} from './taxon-zh.mjs';
-import {prepareTree,inducedView,layoutTree,normalise,displayName,descendants,nearestTaxa,viewToNewick,COLORS,genusOf} from './tree-engine.mjs';
+import {prepareTree,inducedView,layoutTree,normalise,displayName,descendants,nearestTaxa,viewToNewick,COLORS,genusOf,mrca,phyloDistance} from './tree-engine.mjs';
 import {TreeRenderer} from './renderer.mjs';
 import {createOccurrencePanel} from './pbdb-occurrences.mjs';
+import {mergeRecentSpecies,renderRecentTrack} from './recent-species.mjs';
+import {openGeologyContext,findGeologicalUnit} from './geology-context.mjs';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -20,7 +22,7 @@ const groups=['all','archaeocetes','basilosaurids','mysticetes','odontocetes','p
 const groupLatin={all:'Cetacea',archaeocetes:'Archaeoceti',basilosaurids:'Basilosauridae',mysticetes:'Mysticeti',odontocetes:'Odontoceti',physeteroids:'Physeteroidea',delphinoids:'Delphinoidea',ziphiids:'Ziphiidae'};
 if(!groups.includes(state.group))state.group='all';
 let evolutionUI,extras,profileData,timeData,mediaData,extensionData;
-let manifest,catalogue,recordMap,treeCache=new Map(),view,loadTicket=0;
+let manifest,catalogue,recentSpecies,recordMap,treeCache=new Map(),view,loadTicket=0;
 if(params.get('embedded')==='1')document.body.classList.add('embedded');
 const taxonLabel=name=>localTaxonName(name,state.lang);
 function renderedName(name){
@@ -30,6 +32,84 @@ function renderedName(name){
 const renderer=new TreeRenderer($('treeCanvas'),{onSelect:(n,held)=>{selectNode(n);if(held)extras?.neighborhood(n);},onHover:(n,p)=>showHover(n,p),onCamera:k=>$('zoomLevel').textContent=num(k*100,0)+'%',t});
 const occurrences=createOccurrencePanel();
 
+const atlasText=(english,chinese)=>state.lang==='zh'?chinese:english;
+const roleLabels=()=>({stem:atlasText('Cetacean stem','鲸类干群'),transition:atlasText('Incoming crown branch','进入冠群的分支'),crown:atlasText('Cetacean crown','鲸类冠群')});
+const ma=(value,digits=6)=>num(value,digits)+' Ma';
+
+function renderSourceMetrics(){
+ const target=$('source-metrics'), tree=state.tree;
+ if(!tree)return;
+ const modeNote=atlasText('Model ages are from the source tree. The angles and row order lay out its branching order. Geographic proximity and overlap are separate evidence.',
+  '模型年龄取自来源树。角度和行序呈现分叉关系，地理远近和记录共存是独立证据。');
+ const ageButton=(node,label)=>`<button class="text-button" data-node-age="${esc(node.age)}" title="${esc(modeNote)}">${esc(label)} · ${esc(ma(node.age))}</button>`;
+ const root=tree.meta.dated?ageButton(tree.root,atlasText('Source root','来源树根节点')):'';
+ const crown=tree.meta.dated&&tree.crownNode?ageButton(tree.crownNode,roleLabels().crown):'';
+ const legend=tree.crownNode?Object.entries(roleLabels()).map(([role,label])=>`<span data-role="${role}">${esc(label)}</span>`).join(''):'';
+ const title=atlasText('How to read the shape of the tree','如何理解树的形状');
+ const reading=atlasText('A ladder-like view can favour familiar living whales and obscure overlapping fossil lineages. Keep the dated tree for descent. The score’s coexistence layer links lineages sampled at the same age.',
+  '把鲸类演化看成通向现生鲸的一条阶梯，会放大熟悉的分支，并掩盖同时存在的化石支系。定年树表达祖先关系，演化声谱的共存连线表达化石记录的时间重叠。');
+ const rootSplits=tree.meta.dated?tree.root.children.map(child=>{
+  const samples=descendants(child).slice(0,3).map(tip=>tip.display).join(' · ');
+  return `<li>${esc(ma(tree.root.age-child.age))} · ${child.count} ${esc(t('tips'))} · ${esc(samples)}</li>`;
+ }).join(''):'';
+ target.innerHTML=`<div class="tree-evidence-legend">${root}${crown}${legend}</div><details><summary>${esc(title)}</summary><p>${esc(modeNote)} ${esc(reading)}</p>
+  ${rootSplits?`<p>${esc(atlasText('Source root branches. Parent-to-child duration, descendant count and example tips.','源树根部分叉。各列给出父子节点时长、后代末端数及部分例子。'))}</p><ul>${rootSplits}</ul>`:''}</details>`;
+ for(const button of target.querySelectorAll('[data-node-age]'))button.addEventListener('click',()=>{
+  const unit=findGeologicalUnit(timeData.units,Number(button.dataset.nodeAge));
+  if(unit)openGeologyContext(unit,state.lang);
+ });
+ renderRecentTrack($('recent-species-track'),{recent:recentSpecies,tree,lang:state.lang,groupLabel:t,
+  onSelect:name=>locateRecord(recordMap.get(normalise(name)))});
+}
+
+function updateScoreLink(name){
+ const query=new URLSearchParams({lang:state.lang});
+ if(name)query.set('taxon',name);
+ document.querySelector('.score-launch').href='./sonification.html?'+query;
+}
+
+function sourcePosition(node){
+ const tree=state.tree, labels=roleLabels();
+ const position=node.crownRole?labels[node.crownRole]:null;
+ const branch=node.parent&&tree.meta.dated?ma(node.depthLength-node.parent.depthLength):null;
+ const depth=tree.meta.dated?ma(node.depthLength):null;
+ const parts=[position,depth?atlasText('Distance from root','距源树根节点')+' '+depth:null,
+  branch?atlasText('Incoming branch','入边时长')+' '+branch:null].filter(Boolean);
+ if(!parts.length)return '';
+ return `<p class="source-position">${parts.map(esc).join(' · ')}</p>`;
+}
+
+function compareOccurrences(first,second){
+ const rows=node=>(profileData.profiles[normalise(node.name)]?.occurrences||[]).flatMap(row=>{
+  if([row.min_ma,row.max_ma,row.lng,row.lat].some(value=>value==null||value===''))return [];
+  const [younger,older,lng,lat]=[row.min_ma,row.max_ma,row.lng,row.lat].map(Number);
+  return [younger,older,lng,lat].every(Number.isFinite)?[{younger,older,lng,lat}]:[];
+ });
+ const left=rows(first),right=rows(second), radians=Math.PI/180;
+ let closest=Infinity;
+ for(const a of left)for(const b of right){
+  if(Math.max(a.younger,b.younger)>Math.min(a.older,b.older))continue;
+  const haversine=Math.sin((a.lat-b.lat)*radians/2)**2+Math.cos(a.lat*radians)*Math.cos(b.lat*radians)*Math.sin((a.lng-b.lng)*radians/2)**2;
+  closest=Math.min(closest,12742.0176*Math.asin(Math.sqrt(Math.min(1,haversine))));
+ }
+ return Number.isFinite(closest)?closest:null;
+}
+
+function relationshipDetails(node){
+ const tree=state.tree;
+ const options=nearestTaxa(tree,node,3);
+ if(!options.length)return '';
+ const records=options.map(peer=>{
+  const ancestor=mrca([node,peer]);
+  const distance=tree.meta.dated?ma(phyloDistance(node,peer)):num(phyloDistance(node,peer,false),0)+' '+atlasText('edges','条分支');
+  const rootAge=tree.meta.dated?`${atlasText('shared ancestor','共同祖先')} ${ma(ancestor.age)}`:'';
+  const geography=compareOccurrences(node,peer);
+  const places=geography==null?'':`${num(geography,0)} km · ${atlasText('nearest modern discovery sites with overlapping fossil ages','年代重叠样本的最近现代发现地')}`;
+  return `<li><i>${esc(peer.display)}</i> · ${[distance,rootAge,places].filter(Boolean).map(esc).join(' · ')}</li>`;
+ });
+ return `<details class="source-position"><summary>${esc(atlasText('Source-tree and discovery distances','源树距离与发现地距离'))}</summary><ul>${records.join('')}</ul></details>`;
+}
+
 async function readJSON(path){const r=await fetch(path);if(!r.ok)throw new Error(`${path}: HTTP ${r.status}`);return r.json();}
 function recordFor(node){return recordMap?.get(normalise(node?.name));}
 function ageText(range){if(!range)return t('ageRangeUnavailable');if(range[0]===0&&range[1]===0)return t('present');if(range[0]===range[1])return '≈ '+num(range[0])+' '+t('ma');return num(range[1])+'–'+num(range[0])+' '+t('ma');}
@@ -38,10 +118,10 @@ function persist(){const p=new URLSearchParams(location.search);p.set('lang',sta
 function setLocale(lang){if(!TEXT[lang])return;state.lang=lang;document.documentElement.lang=lang;for(const [selector,page] of [['.score-launch','sonification'],['[data-i18n="researchExplorer"]','research-explorer'],['[data-i18n="researchSources"]','research-sources'],['[data-i18n="matrixDownloads"]','data-downloads']]){document.querySelector(selector).href='./'+page+'.html?lang='+(page==='sonification'||lang==='zh'?lang:'en');}document.querySelector('.brand').href='./atlas.html?lang='+lang;const studyLink=$('study-placement-link');studyLink.href='./fossil-placements.html?lang='+lang;studyLink.textContent=({de:'Fossilpositionen und Matrizen',el:'Θέσεις απολιθωμάτων και πίνακες',zh:'化石系统位置与矩阵'})[lang]||'Fossil placements & matrices';document.title='CetaceanPhylogeny · '+t('headline');document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));$('taxonSearch').placeholder=t('searchPlaceholder');$('datasetSelect').setAttribute('aria-label',t('publishedTree'));$('treeCanvas').setAttribute('aria-label',t('publishedTree')+' · Cetacea');$('fullScreenButton').setAttribute('aria-label',t('fullScreen'));$('fullScreenButton').title=t('fullScreen');$('closeDialog').setAttribute('aria-label',t('close'));$('zoomIn').setAttribute('aria-label',t('zoomIn'));$('zoomOut').setAttribute('aria-label',t('zoomOut'));$('downloadNewick').title=t('newickHint');renderControls();evolutionUI?.localise();extras?.localise();if(state.tree){renderHeadings();renderDetail();renderer.schedule();}if($('libraryDialog').open)renderDialog();persist();}
 function renderControls(){if(!manifest)return;$('datasetSelect').innerHTML=manifest.datasets.map(d=>`<option value="${d.id}">${esc(t(d.titleKey))}</option>`).join('');$('datasetSelect').value=state.dataset;$('lineageFilters').innerHTML=groups.map(g=>`<button data-lineage="${g}" style="--clade-color:${COLORS[g]}" aria-pressed="${g===state.group}">${esc(t(g))}</button>`).join('');$('catalogueCount').textContent=num(catalogue.taxa.length,0)+' '+t('records');document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));}
 
-async function loadDataset(id,{taxon,keepRecord=false}={}){const ticket=++loadTicket;const meta=manifest.datasets.find(d=>d.id===id)||manifest.datasets[0];state.dataset=meta.id;state.branch=null;$('loading').hidden=false;showHover(null);try{let raw=treeCache.get(meta.id);if(!raw){raw=await readJSON('./data/'+meta.file);treeCache.set(meta.id,raw);}if(ticket!==loadTicket)return;state.tree=attachProfiles(prepareTree(structuredClone(raw.root),meta),profileData?.profiles||{});extras?.setTree(state.tree,catalogue);if(ticket===1&&params.get('branch')&&state.tree.byId.has(params.get('branch')))state.branch=params.get('branch');state.selected=null;if(!keepRecord)state.record=null;renderControls();rebuildView();const proposed=taxon||(ticket===1&&params.get('taxon'))||meta.defaultTaxon||(meta.source==='kimura'?'Miophyseter gunmaensis':'Cynthiacetus peruvianus');const found=state.tree.byName.get(normalise(proposed));if(found)selectNode(found,false);else{const record=recordMap.get(normalise(proposed));if(record)selectRecord(record);else selectNode(state.tree.root,false);}persist();$('loading').hidden=true;updateDebug();}catch(error){if(ticket!==loadTicket)return;$('loading').hidden=true;$('emptyState').hidden=false;toast(String(error.message));}}
+async function loadDataset(id,{taxon,keepRecord=false}={}){const ticket=++loadTicket;const meta=manifest.datasets.find(d=>d.id===id)||manifest.datasets[0];state.dataset=meta.id;state.branch=null;$('loading').hidden=false;showHover(null);try{let raw=treeCache.get(meta.id);if(!raw){raw=await readJSON('./data/'+meta.file);treeCache.set(meta.id,raw);}if(ticket!==loadTicket)return;state.tree=attachProfiles(prepareTree(structuredClone(raw.root),meta),profileData?.profiles||{});for(const tip of state.tree.leaves)tip.recentSpecies=Boolean(recordFor(tip)?.recentSpecies);extras?.setTree(state.tree,catalogue);if(ticket===1&&params.get('branch')&&state.tree.byId.has(params.get('branch')))state.branch=params.get('branch');state.selected=null;if(!keepRecord)state.record=null;renderControls();rebuildView();const proposed=taxon||(ticket===1&&params.get('taxon'))||meta.defaultTaxon||(meta.source==='kimura'?'Miophyseter gunmaensis':'Cynthiacetus peruvianus');const found=state.tree.byName.get(normalise(proposed));if(found)selectNode(found,false);else{const record=recordMap.get(normalise(proposed));if(record)selectRecord(record);else selectNode(state.tree.root,false);}persist();$('loading').hidden=true;updateDebug();}catch(error){if(ticket!==loadTicket)return;$('loading').hidden=true;$('emptyState').hidden=false;toast(String(error.message));}}
 
 function rebuildView(){if(!state.tree)return;view=inducedView(state.tree,state.group,state.branch,extras?.ids());const availableHeight=Math.max(260,renderer.h-165),availableWidth=Math.max(220,renderer.w-115);layoutTree(view,state.view,state.tree.meta.dated,{width:950,height:Math.max(380,Math.min(1900,availableHeight/availableWidth*1185-45)),radius:300});renderer.setView(view,state.tree.meta);renderer.select(state.selected?.id);evolutionUI?.setTree(state.tree,view);$('emptyState').hidden=!!view.root;$('showTime').disabled=!state.tree.meta.dated;renderer.showTime=$('showTime').checked;renderHeadings();renderControls();updateDebug();}
-function renderHeadings(){const meta=state.tree.meta,source=manifest.sources[meta.source];$('treeStatus').textContent=t(meta.dated?'timeTree':'topologyTree')+' · '+source.year;$('chartTitle').textContent=taxonLabel(state.group==='all'?(meta.cladeTitle||(meta.source==='kimura'?'Physeteroidea':meta.source==='marx'?'Basilosauridae':'Cetacea')):groupLatin[state.group]);$('chartSub').textContent=num(view.leaves.length,0)+' '+t('tips')+' · '+(state.group==='basilosaurids'?t('focusHint'):meta.dated?num(view.maxAge)+'–0 '+t('ma'):t('dateOnly'));$('sourceCitation').textContent=source.authors+' ('+source.year+') · '+source.doi;$('sourceCitation').title=source.title;$('resetBranch').hidden=!state.branch;}
+function renderHeadings(){const meta=state.tree.meta,source=manifest.sources[meta.source];$('treeStatus').textContent=t(meta.dated?'timeTree':'topologyTree')+' · '+source.year;$('chartTitle').textContent=taxonLabel(state.group==='all'?(meta.cladeTitle||(meta.source==='kimura'?'Physeteroidea':meta.source==='marx'?'Basilosauridae':'Cetacea')):groupLatin[state.group]);$('chartSub').textContent=num(view.leaves.length,0)+' '+t('tips')+' · '+(state.group==='basilosaurids'?t('focusHint'):meta.dated?num(view.maxAge)+'–0 '+t('ma'):t('dateOnly'));$('sourceCitation').textContent=source.authors+' ('+source.year+') · '+source.doi;$('sourceCitation').title=source.title;$('resetBranch').hidden=!state.branch;renderSourceMetrics();}
 function selectNode(node,move=false){state.selected=node;state.record=null;renderer.select(node.id);renderDetail();evolutionUI?.onSelection(node);persist();if(move&&!extras?.auto)renderer.panTo(node.id);updateDebug();}
 function selectRecord(record){state.record=record;state.selected=null;renderer.select(null);renderDetail();persist();updateDebug();}
 function nodeHeading(node){if(node.name)return taxonLabel(node.display);if(node===state.tree.root)return state.tree.meta.source==='marx'?taxonLabel('Archaeoceti')+' + '+taxonLabel('Neoceti'):taxonLabel(state.tree.meta.source==='kimura'?'Physeteroidea':'Cetacea');const children=descendants(node),genera=new Set(children.map(n=>genusOf(n.name)));if(genera.size===1)return taxonLabel([...genera][0]);return t('unnamed');}
@@ -51,6 +131,17 @@ function renderDetail(){
  extras?.detail(state.selected,state.record);
  const record=state.record||recordFor(state.selected);
  const detail=$('detailPanel');
+ if(state.selected){
+  detail.insertAdjacentHTML('beforeend',sourcePosition(state.selected));
+  if(state.selected.name)detail.insertAdjacentHTML('beforeend',relationshipDetails(state.selected));
+ }
+ if(record?.recentSpecies){
+  const fossil=record.recentSpecies;
+  detail.insertAdjacentHTML('beforeend',`<section class="study-placement source-position"><span class="new-species">new-species</span>
+   <h3>${esc(atlasText('Placement in the describing paper','描述论文给出的系统位置'))}</h3><p>${esc(fossil.placement)}</p>
+   <p>${[fossil.age,fossil.locality].filter(Boolean).map(esc).join(' · ')}</p>
+   <a href="${srcURL(fossil.sourceURL)}">${esc(fossil.authors+' · '+fossil.publicationDate)}</a></section>`);
+ }
  if(record?.placementNotes){
   const copy=record.placementNotes;
   const title={zh:'文献中的系统位置',de:'Veröffentlichte Platzierung',el:'Δημοσιευμένη τοποθέτηση',en:'Published placement'};
@@ -60,6 +151,7 @@ function renderDetail(){
    <a href="./fossil-placements.html?lang=${esc(state.lang)}#${esc(record.placementSlug)}">${esc(caption[state.lang])}</a></section>`);
  }
  const name=state.record?.latinName||(state.selected?.name?state.selected.display:null);
+ updateScoreLink(name);
  occurrences.mount(detail,{name,lang:state.lang,rank:state.record?.rank});
 }
 function renderDetailBase(){if(state.record)return renderRecordDetail(state.record);const n=state.selected;if(!n){$('detailPanel').innerHTML=`<p class="detail-kicker">${esc(t('branch'))}</p><h2>${esc(taxonLabel('Cetacea'))}</h2><p class="description">${esc(t('selectHint'))}</p>`;return;}
@@ -89,7 +181,7 @@ function namingSources(){
  return `<section class="naming-sources"><h3>中文名称依据</h3><p>现生物种优先使用作者《非滤食性海洋捕食者——功能极限能力分级表》第六版中的名称，化石条目优先采用《论利维坦鲸的本性》及其修订版。各来源树保留发表时的学名和分类。未核实中文名的条目沿用来源学名。</p><ul>${keys.map(key=>chineseTaxonSources[key]).filter(Boolean).map(source=>`<li>${source.url?`<a href="${srcURL(source.url)}" target="_blank" rel="noopener">${esc(source.label)}</a>`:esc(source.label)}</li>`).join('')}</ul></section>`;
 }
 function sourcesHTML(){return `<p class="method-copy">${esc(t('methodIntro'))}</p>${namingSources()}<div class="method-points">${[['methodTiming','methodTimingCopy'],['methodTopology','methodTopologyCopy'],['methodUpdates','methodUpdatesCopy'],['methodControls','methodControlsCopy']].map(([a,b])=>`<article><h3>${esc(t(a))}</h3><p>${esc(t(b))}</p></article>`).join('')}</div><div class="source-grid"><article class="source-card"><span class="source-year">LLOYD & SLATER · 2021</span><h3>${esc(t('supplement'))}</h3><p>${esc(t('sourceSnapshot'))}. ${esc(t('evidenceNote'))}</p><a href="./${manifest.sourcePDF.file}" target="_blank" rel="noopener">PDF · ${state.lang==='zh'?'24 页':'24 pp'}</a><a href="./downloads/Cetacea_Dangerous_median_paged.pdf" target="_blank" rel="noopener">${esc(t('treePdf'))}</a><a href="https://github.com/graemetlloyd/ProjectBlackFish" target="_blank" rel="noopener">${esc(t('rawData'))}</a></article>${Object.entries(manifest.sources).map(([id,s])=>{const scope=sourceScope(id,s,state.lang);const translatedTitle=state.lang==='zh'&&sourceTranslation(id);return `<article class="source-card"><span class="source-year">${esc(s.authors)} · ${s.year}</span><h3 lang="en">${esc(s.title)}</h3>${translatedTitle?`<p>${esc(translatedTitle)}</p>`:''}<a href="${srcURL(s.url)}" target="_blank" rel="noopener">${esc(t('sourcePaper'))}</a>${s.dataURL?`<a href="${srcURL(s.dataURL)}" target="_blank" rel="noopener">${esc(t('sourceDataset'))}</a>`:''}<p>${esc(s.doi)}</p>${scope?`<p>${esc(scope)}</p>`:''}</article>`;}).join('')}</div>`;}
-async function locateRecord(record){$('libraryDialog').close();if(extras)extras.scope='all';const available=record.treeDatasets||[];const id=available.includes(state.dataset)?state.dataset:available.find(d=>d.endsWith('2026'))||available.find(d=>d==='cetacea-time')||available[0];if(!id){selectRecord(record);return;}state.group='all';if(id!==state.dataset)await loadDataset(id,{taxon:record.latinName});const n=state.tree.byName.get(normalise(record.latinName));if(n){selectNode(n,true);}else selectRecord(record);}
+async function locateRecord(record){$('libraryDialog').close();if(extras)extras.scope='all';const available=record.treeDatasets||[];const id=available.includes(state.dataset)?state.dataset:available.find(d=>d.endsWith('2026'))||available.find(d=>d==='cetacea-time')||available[0];if(!id){const tip=state.tree.byName.get(normalise(record.latinName));if(tip){state.group='all';state.branch=null;rebuildView();selectNode(tip,true);}else selectRecord(record);return;}state.group='all';if(id!==state.dataset)await loadDataset(id,{taxon:record.latinName});const n=state.tree.byName.get(normalise(record.latinName));if(n){selectNode(n,true);}else selectRecord(record);}
 
 function searchTaxa(){const query=$('taxonSearch').value,box=$('searchResults');if(!query.trim()){box.hidden=true;$('taxonSearch').setAttribute('aria-expanded','false');return;}extras.search(query);box.hidden=false;$('taxonSearch').setAttribute('aria-expanded','true');}
 function closeSearch(){ $('searchResults').hidden=true;$('taxonSearch').setAttribute('aria-expanded','false');$('taxonSearch').value='';}
@@ -112,6 +204,6 @@ function bind(){
  $('shareButton').addEventListener('click',async()=>{persist();try{await navigator.clipboard.writeText(location.href);toast(t('shared'));}catch{prompt(t('shareFallback'),location.href);}});
 }
 
-async function init(){[manifest,catalogue,profileData,timeData,mediaData,extensionData]=await Promise.all([readJSON('./data/manifest.json'),readJSON('./data/catalogue.json'),readJSON('./data/taxon-profiles.json'),readJSON('./data/stratigraphy.json'),readJSON('./data/media.json'),readJSON('./data/taxonomy-extension.json')]);recordMap=new Map(catalogue.taxa.map(r=>[normalise(r.latinName),r]));evolutionUI=new EvolutionController(renderer,{getLang:()=>state.lang,getSelected:()=>state.selected,selectNode,locateRecord,findRecord:name=>recordMap.get(normalise(name))||extras?.findRecord(name),extraUpdate:(force,dt)=>extras?.update(force,dt),showWholeTree:()=>{if(state.branch||state.group!=='all'||extras?.scope!=='all'){state.branch=null;state.group='all';if(extras)extras.scope='all';rebuildView();}},toast,download},{profiles:profileData,times:timeData,media:mediaData});extras=new AtlasExtras({getLang:()=>state.lang,getTree:()=>state.tree,getView:()=>view,getSelected:()=>state.selected,renderer,evolution:evolutionUI,t,search:searchTaxa,rebuild:()=>{state.group='all';state.branch=null;rebuildView();renderDetail();persist();},selectNode,selectRecord,locateRecord,locateNode:n=>{state.group='all';state.branch=null;rebuildView();selectNode(n,true);},locateName:name=>{const n=state.tree.byName.get(normalise(name));if(n){extras.scope='all';state.group='all';state.branch=null;rebuildView();selectNode(n,true);}else{const r=extras.findRecord(name);if(r)locateRecord(r);}},focus:id=>{evolutionUI.pause();extras.scope='all';state.group='all';state.branch=id;rebuildView();persist();}},{extension:extensionData,profiles:profileData.profiles,times:timeData});if(extensionData.scopes.some(s=>s.id===params.get('scope')))extras.scope=params.get('scope');$('uniqueCount').textContent=num(manifest.uniqueSourceLabels,0);$('datasetCount').textContent=manifest.datasets.length;bind();setLocale(state.lang);await loadDataset(state.dataset,{taxon:params.get('taxon')});}
+async function init(){[manifest,catalogue,profileData,timeData,mediaData,extensionData,recentSpecies]=await Promise.all([readJSON('./data/manifest.json'),readJSON('./data/catalogue.json'),readJSON('./data/taxon-profiles.json'),readJSON('./data/stratigraphy.json'),readJSON('./data/media.json'),readJSON('./data/taxonomy-extension.json'),readJSON('./data/new-species-2024-26.json')]);catalogue=mergeRecentSpecies(catalogue,recentSpecies,groupLatin);recordMap=new Map(catalogue.taxa.map(r=>[normalise(r.latinName),r]));evolutionUI=new EvolutionController(renderer,{getLang:()=>state.lang,getSelected:()=>state.selected,selectNode,locateRecord,findRecord:name=>recordMap.get(normalise(name))||extras?.findRecord(name),extraUpdate:(force,dt)=>extras?.update(force,dt),showWholeTree:()=>{if(state.branch||state.group!=='all'||extras?.scope!=='all'){state.branch=null;state.group='all';if(extras)extras.scope='all';rebuildView();}},toast,download},{profiles:profileData,times:timeData,media:mediaData});extras=new AtlasExtras({getLang:()=>state.lang,getTree:()=>state.tree,getView:()=>view,getSelected:()=>state.selected,renderer,evolution:evolutionUI,t,search:searchTaxa,rebuild:()=>{state.group='all';state.branch=null;rebuildView();renderDetail();persist();},selectNode,selectRecord,locateRecord,locateNode:n=>{state.group='all';state.branch=null;rebuildView();selectNode(n,true);},locateName:name=>{const n=state.tree.byName.get(normalise(name));if(n){extras.scope='all';state.group='all';state.branch=null;rebuildView();selectNode(n,true);}else{const r=extras.findRecord(name);if(r)locateRecord(r);}},focus:id=>{evolutionUI.pause();extras.scope='all';state.group='all';state.branch=id;rebuildView();persist();}},{extension:extensionData,profiles:profileData.profiles,times:timeData});if(extensionData.scopes.some(s=>s.id===params.get('scope')))extras.scope=params.get('scope');$('uniqueCount').textContent=num(manifest.uniqueSourceLabels,0);$('datasetCount').textContent=manifest.datasets.length;bind();setLocale(state.lang);await loadDataset(state.dataset,{taxon:params.get('taxon')});}
 
 init().catch(error=>{$('loading').hidden=true;$('emptyState').hidden=false;$('chartSub').textContent=String(error.message);toast(String(error.message));});

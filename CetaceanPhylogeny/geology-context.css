@@ -1,0 +1,60 @@
+.geology-context {
+  background:#102d3b;
+  border:1px solid #638792;
+  border-radius:10px;
+  color:#dcefe9;
+  font:15px/1.64 system-ui,sans-serif;
+  max-height:calc(100vh - 2rem);
+  padding:clamp(1rem,4vw,1.8rem);
+  width:min(680px,calc(100% - 2rem));
+}
+.geology-context::backdrop { background:#03121cdb }
+.geology-context header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem }
+.geology-context h2 { color:#f1f9f4; font:clamp(1.45rem,4vw,2rem)/1.2 Georgia,serif; margin:.3rem 0 }
+.geology-context h3 { color:#dcf5ed; font-size:1rem; margin:0 0 .25rem }
+.geology-context p { margin:0 0 .6rem }
+.geology-context section { border-top:1px solid #426270; margin-top:1rem; padding-top:.75rem }
+.geology-context .geology-context-kicker,.geology-context-age { color:#b1d9d7; font-size:.85rem }
+.geology-context a { color:#9de7d8 }
+.geology-context ul { margin:.25rem 0 0; padding-inline-start:1.25rem }
+.geology-context button,.geology-browse button {
+  background:#1a4251;
+  border:1px solid #5e818b;
+  border-radius:5px;
+  color:#e7f5f1;
+  cursor:pointer;
+  font:inherit;
+  padding:.4rem .65rem;
+}
+.geology-context button:focus-visible,[data-geology]:focus-visible { outline:2px solid #f5d095; outline-offset:2px }
+.geology-browse { margin:.55rem 0 .8rem }
+.geology-browse summary { color:#a7e4d3; cursor:pointer; font:inherit; padding:.25rem 0 }
+.geology-browse>div { display:flex; flex-wrap:wrap; gap:.4rem; padding:.25rem 0 }
+.geology-browse button small { color:#b6d9dc }
+.evolution-panel button.strata-band {
+  color:#142833;
+  font:inherit;
+  border:0;
+  border-right:1px solid #102b3555;
+  border-radius:0;
+  padding:0;
+  min-height:0;
+  cursor:pointer;
+}
+.evolution-panel button.strata-band:hover { filter:brightness(1.09) }
+.evolution-panel button.strata-band:focus-visible { outline-offset:-2px; z-index:2 }
+.strata-playhead { pointer-events:none }
+.stage-chips button[data-geology] { border-left:4px solid var(--stage) }
+#geologicalEvent {
+  appearance:none;
+  border:0;
+  border-radius:2px;
+  background:none;
+  color:#e0f4e9;
+  font:18px Georgia,serif;
+  display:block;
+  overflow-wrap:anywhere;
+  padding:0;
+  text-align:left;
+}
+#geologicalEvent[data-geology] { cursor:pointer; text-decoration:underline; text-underline-offset:.17em }

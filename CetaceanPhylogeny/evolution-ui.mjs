@@ -1,6 +1,7 @@
 import {coexistingGroups,playLineageSweep,SWEEP_MS} from './lineage-sweep.mjs';
 import {createSoundtrack} from './soundtrack.mjs';
 import {boundedRotation} from './stable-camera.mjs';
+import {geologyBrowseHTML,geologyButtonAttributes,geologicalName} from './geology-context.mjs';
 import {EVENT_COLORS,clamp,attachProfiles,nodeProgress,branchState,timelineEvents,timelineStats,relationship,nearestRelations,rankPath,occurrence,shortestRotation} from './evolution.mjs';
 import {normalise,displayName,descendants,genusOf,COLORS} from './tree-engine.mjs';
 const escape=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -89,8 +90,40 @@ export class EvolutionController{
  }
  cladeName(node){const children=descendants(node);const families=new Set(children.map(n=>n.family).filter(Boolean));const genera=new Set(children.map(n=>genusOf(n.name)));if(genera.size===1)return [...genera][0];if(families.size===1&&children.every(n=>n.family))return [...families][0];return node.group&&node.group!=='all'?({basilosaurids:'Basilosauridae',physeteroids:'Physeteroidea',odontocetes:'Odontoceti',mysticetes:'Mysticeti',ziphiids:'Ziphiidae',delphinoids:'Delphinoidea'}[node.group]||'Cetacea'):'Cetacea';}
  renderRegions(){const countries=[...new Set(this.times.regions.map(r=>r.country))].sort();const names=new Intl.DisplayNames([this.lang],{type:'region'});this.$('evoRegion').innerHTML=`<option value="">${escape(this.t('allRegions'))}</option>`+countries.map(code=>`<option value="${escape(code)}">${escape(/^[A-Z]{2}$/.test(code)?names.of(code):code)}</option>`).join('');this.$('evoRegion').value=this.region;}
- bandHTML(items,max,{regional=false}={}){return `<div class="strata-track">${items.map(item=>{const left=clamp((max-item.older)/max)*100,right=clamp((max-item.younger)/max)*100;if(right<=left)return '';const name=regional?[item.country,item.region,item.formation,item.member].filter(Boolean).join(' · '):(item.name[this.lang]||item.name.en||item.id);return `<span class="strata-band" style="left:${left}%;width:${right-left}%;background:${item.color||'#7196b0'}" title="${escape(name+' · '+item.older+'–'+item.younger+' Ma'+(regional?' · '+item.reference:''))}"><span>${escape(name)}</span></span>`;}).join('')}<i class="strata-playhead" style="left:${100*this.progress}%"></i></div>`;}
- renderTimelines(){if(!this.tree)return;if(!this.tree.meta.dated){this.$('globalStrata').innerHTML=`<p class="evo-note">${this.t('topology')}</p>`;this.$('regionalStrata').innerHTML=this.t('none');return;}const max=this.tree.meta.rootAgeMa;this.$('globalStrata').innerHTML=['period','epoch','age'].map(rank=>this.bandHTML(this.times.units.filter(u=>u.rank===rank&&u.younger<max),max)).join('');let rows=[];const selected=this.api.getSelected();if(!this.region&&selected?.profile?.occurrences?.length){const forms=new Set(selected.profile.occurrences.map(o=>o.formation).filter(Boolean));rows=this.times.regions.filter(r=>forms.has(r.formation));}else rows=this.times.regions.filter(r=>(!this.region||r.country===this.region)&&r.younger<max).sort((a,b)=>b.collections-a.collections).slice(0,8);this.$('regionalStrata').innerHTML=rows.length?rows.slice(0,8).map(r=>this.bandHTML([r],max,{regional:true})).join(''):`<p class="evo-note">${this.t('none')}</p>`;}
+ bandHTML(items,max,{regional=false}={}){
+  const bands=items.map(item=>{
+   const left=clamp((max-item.older)/max)*100,right=clamp((max-item.younger)/max)*100;
+   if(!Number.isFinite(left+right)||right<=left)return '';
+   const unit=regional?{...item,regional:true}:item;
+   const name=geologicalName(unit,this.lang);
+   const style=`left:${left}%;width:${right-left}%;background:${item.color||'#7196b0'}`;
+   const content=`<span>${escape(name)}</span>`;
+   return regional||item.rank
+    ? `<button class="strata-band" style="${style}" ${geologyButtonAttributes(unit,this.lang)}>${content}</button>`
+    : `<span class="strata-band" style="${style}" title="${escape(name)}">${content}</span>`;
+  }).join('');
+  return `<div class="strata-track">${bands}<i class="strata-playhead" style="left:${100*this.progress}%"></i></div>`;
+ }
+ renderTimelines(){
+  if(!this.tree)return;
+  if(!this.tree.meta.dated){
+   this.$('globalStrata').innerHTML=`<p class="evo-note">${this.t('topology')}</p>`+geologyBrowseHTML(this.times.units,this.lang);
+   this.$('regionalStrata').innerHTML=this.t('none');
+   return;
+  }
+  const max=this.tree.meta.rootAgeMa;
+  const standards=[...this.times.units].sort((a,b)=>b.older-a.older);
+  const bands=['period','epoch','age'].map(rank=>this.bandHTML(standards.filter(unit=>unit.rank===rank&&unit.younger<max),max)).join('');
+  this.$('globalStrata').innerHTML=bands+geologyBrowseHTML(standards,this.lang);
+  const selected=this.api.getSelected();
+  const formations=new Set(selected?.profile?.occurrences?.map(occurrence=>occurrence.formation).filter(Boolean));
+  const local=this.times.regions.filter(row=>row.younger<max&&
+   (this.region?row.country===this.region:!formations.size||formations.has(row.formation)));
+  const regional=[...local].sort((a,b)=>b.collections-a.collections);
+  this.$('regionalStrata').innerHTML=regional.length
+   ? regional.slice(0,8).map(row=>this.bandHTML([row],max,{regional:true})).join('')+geologyBrowseHTML(regional,this.lang,{regional:true})
+   : `<p class="evo-note">${this.t('none')}</p>`;
+ }
  onSelection(node){if(node?.name){this.reference=node;this.$('relationA').value=localTaxonName(node.display,this.lang);this.renderRelations();}this.renderTimelines();this.update(true);}
  findNode(value){
   const key=normalise(value),direct=this.tree.byName.get(key);

@@ -9,3 +9,19 @@
 
 /* Readable interface labels; small type is reserved for plot metadata. */
 .eyebrow,.rail-title,.new-label,.select-field label,.source-chip,.detail-kicker,.detail-metadata span,.detail-section-title,.time-data dt,.detail-source,.record-meta,.source-card .source-year,.zoom-level,.gesture-hint,.rail-footer small{font-size:12px}.select-field select,.view-switch button span,.search-area input,.check,.workspace-footer button,.relative-list button,.focus-button,.text-button,.catalogue-launch strong,.rail-note p{font-size:14px}.workspace-footer>span,.below-explorer p,.source-card a,.source-card button,.record-actions{font-size:12px}.record-card p,.method-points p,.method-copy{font-size:14px}.languages button{font-size:14px}@media(max-width:730px){.masthead{padding:0 12px;gap:5px}.brand{font-size:19px;gap:6px}.brand svg{width:25px;height:25px}.languages{padding-left:0}.languages button{font-size:13px;min-width:28px}.intro .eyebrow{font-size:11px}.select-field label{font-size:11px}.select-field select{font-size:13px}.view-switch button span{font-size:12px}.lineage-filters button{font-size:13px}.chart-topline .source-chip{font-size:11px}.chart-topline p{font-size:12px;max-width:245px}.check{font-size:12px}.workspace-footer button{font-size:12px}.detail-panel .description,.relative-list button,.record-card p{font-size:14px}.detail-metadata span,.time-data dt,.detail-section-title,.detail-source,.below-explorer p{font-size:12px}.catalogue-note{font-size:14px}.search-area input{font-size:14px}}
+
+.source-metrics, .recent-species-track { padding: .75rem 1rem; border-top: 1px solid var(--line); }
+.source-metrics summary, .recent-species-track summary, .source-position summary { cursor: pointer; font-weight: 650; }
+.tree-evidence-legend { display: flex; flex-wrap: wrap; gap: .35rem .8rem; align-items: center; margin-bottom: .4rem; }
+.tree-evidence-legend span { font-size: .78rem; }
+.tree-evidence-legend span::before { content: ''; display: inline-block; width: .95rem; height: .34rem; margin-right: .3rem; vertical-align: middle; background: #648888; }
+.tree-evidence-legend [data-role=crown]::before { background: #3295b4; }
+.tree-evidence-legend [data-role=transition]::before { background: linear-gradient(90deg, #648888, #85e1c8); }
+.source-position { margin-top: .85rem; font-size: .86rem; }
+.source-position ul { padding-left: 1.1rem; }
+.new-species { display: inline-block; width: fit-content; margin: 0; padding: .1rem .35rem; border: 1px solid #7a9f9e; color: #236569; border-radius: .3rem; font-size: .73rem; }
+.new-species-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .6rem; margin-top: .65rem; }
+.new-species-grid article { min-width: 0; display: grid; align-content: start; gap: .35rem; border: 1px solid var(--line); border-radius: .45rem; padding: .7rem; }
+.new-species-grid article p { margin: 0; }
+.new-species-grid article button { justify-self: start; text-align: left; font-style: italic; }
+.new-species-grid article a { overflow-wrap: anywhere; }
