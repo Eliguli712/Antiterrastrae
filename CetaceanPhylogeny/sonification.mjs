@@ -1,5 +1,6 @@
 import {renderStrataShelf} from './strata-shelf.mjs';
-import { COLORS, normalise, prepareTree } from './tree-engine.mjs';
+import { COLORS, normalise } from './tree-engine.mjs';
+import {prepareAtlasTree} from './tree-supplements.mjs';
 import {chineseTaxonAliases,localTaxonName} from './taxon-labels.mjs';
 import { measureBranchPalette } from './branch-palette.mjs';
 import {createSoundtrack,noteFrequency} from './soundtrack.mjs';
@@ -438,7 +439,8 @@ function renderChart() {
   }
   const stroke=gradient(gradientId,stops),parts=[];
   const ghostStroke=node.ghosts.length?gradient(gradientId+'-ghost',stops.map(ghostBranchColour)):null;
-  const ordinary=(start,end)=>tag('line',{...line,x1:start,x2:end,class:'tree-line pick',stroke});
+  const ordinary=(start,end)=>tag('line',{...line,x1:start,x2:end,class:'tree-line pick',stroke,
+   ...(node.data.provisionalPlacement?{'stroke-dasharray':'4 4'}:{})});
   let cursor=x1;
   for(const gap of node.ghosts){
    const start=pixelAt(gap.olderMa),end=pixelAt(gap.youngerMa);
@@ -717,6 +719,13 @@ function showSelection(data) {
  if(!data){panel.append(html('p',text('selectHint')));return;}
  const heading=html('h3',cueLabel(data));panel.append(heading);
  const sourceName=data.node.data.display;
+ const placement=data.node.data.placementEvidence;
+ if(placement){
+  const paragraph=html('p',placement[state.lang]||placement.en),link=html('a',text('source'));
+  link.href=placement.source;link.target='_blank';link.rel='noopener';
+  paragraph.append(' ',link);panel.append(paragraph);
+ }
+
  if(!data.node.children.length&&localTaxonName(sourceName,state.lang)!==sourceName)panel.append(html('i',sourceName));
  if(data.kind==='branch'){
   const span=data.start-data.end;
@@ -1220,7 +1229,7 @@ try {
  const [raw,strata,recent,definitions]=await Promise.all([read('./data/cetacea-time.json'),read('./data/stratigraphy.json'),read('./data/new-species-2024-26.json'),read('./data/recent-placements.json')]);
  state.units=strata.units;
  state.climateEvents=strata.events??[];
- sourceTree=prepareTree(raw.root,raw.meta);
+ sourceTree=prepareAtlasTree(raw.root,raw.meta);
  recentPlacements=resolveRecentPlacements(sourceTree,recent,Object.fromEntries(Object.entries(definitions).map(([name,row])=>[normalise(name),row])));
  for(const node of sourceTree.leaves)taxaByName.set(normalise(node.name),{node,label:node.display});
  for(const row of recent.taxa){

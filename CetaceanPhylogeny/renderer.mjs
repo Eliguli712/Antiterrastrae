@@ -110,6 +110,10 @@ export class TreeRenderer{
   return gradient;
  }
  drawBranch(c,n,fraction,colour){
+  if(n.data.provisionalPlacement){
+   c.save();c.setLineDash([4,4]);c.strokeStyle='#f2ce96';
+   this.edge(c,n,fraction);c.stroke();c.restore();return;
+  }
   c.strokeStyle=colour;
   const spans=this.ghostEdges.get(n.data.id);
   if(!spans||spans[0].start>=fraction){this.edge(c,n,fraction);c.stroke();return;}

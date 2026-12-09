@@ -16,7 +16,7 @@ const sources = [
 ];
 const translations = {
  en: {
-  title:'Atmosphere and ocean scenario', wind:'Atmospheric tidal winds', current:'Surface currents and tides',
+  title:'Atmosphere and ocean scenario', wind:'Atmospheric tidal winds', current:'Flowing surface currents and tides',
   productivity:'Ocean productivity proxy', animate:'Animate circulation', phase:'Tide phase',
   proxy:'Relative potential', low:'Low', high:'High', land:'Ocean layers are limited to water on the selected reconstruction.',
   modern:'The modern shoreline layer uses a uniform wet depth for the flow scenario.',
@@ -24,7 +24,7 @@ const translations = {
   sources:'Physical background', citations:['Atmospheric thermal tides','Ocean tide constituents','Wind-driven circulation and upwelling','Upwelling and primary productivity'],
  },
  zh: {
-  title:'大气与海洋情景', wind:'大气潮汐风', current:'表层洋流与潮汐',
+  title:'大气与海洋情景', wind:'大气潮汐风', current:'流动的表层洋流与潮汐',
   productivity:'海洋生产力代理指标', animate:'播放环流动画', phase:'潮汐相位',
   proxy:'相对潜力', low:'低', high:'高', land:'海洋图层仅显示在所选重建图的水域内。',
   modern:'现代海岸线模式以统一水深驱动环流情景。',
@@ -71,7 +71,7 @@ function depthGradient(point, depth) {
  return {east:(east-west)/(2*delta),north:(north-south)/(2*delta)};
 }
 
-export function oceanFlow(point, depth, hours = 0) {
+export function oceanFlow(point, depth, hours = 0, age = 0) {
  const water = depth(point);
  if (!(water > 0)) return null;
  const latitude = point.latitude * rad;
@@ -81,7 +81,8 @@ export function oceanFlow(point, depth, hours = 0) {
  const shelfTide = .31 * Math.exp(-water/1100);
  const windEast = wind.east * Math.cos(turn) + wind.north * Math.sin(turn);
  const windNorth = wind.north * Math.cos(turn) - wind.east * Math.sin(turn);
- let east = .8 * windEast + .28 * Math.exp(-(((point.latitude+58)/12)**2)) + shelfTide * Math.sin(wave);
+ const circumpolarJet=.28*smooth((35-age)/8)*Math.exp(-(((point.latitude+58)/12)**2));
+ let east = .8 * windEast + circumpolarJet + shelfTide * Math.sin(wave);
  let north = .55 * windNorth + .16 * Math.sin(2*point.longitude*rad) * Math.sin(3*latitude) + shelfTide * Math.cos(wave) * Math.sin(latitude);
  const slope = depthGradient(point,depth);
  const steepness = Math.hypot(slope.east,slope.north);
@@ -206,11 +207,17 @@ function strokeFlow(ctx,camera,field,{seconds,animated,depth,colour}) {
   ctx.beginPath();ctx.moveTo(path[0].x,path[0].y);
   for(const p of path.slice(1))ctx.lineTo(p.x,p.y);
   ctx.stroke();
-  const position=(drift%1)*(path.length-1),part=Math.floor(position);
+  const progress=drift%1;
+  const position=progress*(path.length-1),part=Math.floor(position);
   const a=path[part],b=path[Math.min(part+1,path.length-1)],weight=position-part;
-  ctx.globalAlpha=water ? .96 : .88;
-  ctx.fillStyle=colour;
-  ctx.beginPath();ctx.arc(a.x+(b.x-a.x)*weight,a.y+(b.y-a.y)*weight,water ? 1.2 : 1.45,0,tau);ctx.fill();
+  const head={x:a.x+(b.x-a.x)*weight,y:a.y+(b.y-a.y)*weight};
+  const tail=path[Math.max(0,part-1)];
+  ctx.globalAlpha=(water ? .95 : .88)*smooth(progress*8)*smooth((1-progress)*7);
+  ctx.lineWidth=water?1.7:1.8;
+  ctx.beginPath();ctx.moveTo(tail.x,tail.y);
+  ctx.lineTo(a.x,a.y);ctx.lineTo(head.x,head.y);ctx.stroke();
+  ctx.lineWidth=water?1.1:1.35;
+  ctx.fillStyle=colour;ctx.beginPath();ctx.arc(head.x,head.y,1.2,0,tau);ctx.fill();
  }
  ctx.restore();
 }
@@ -231,12 +238,12 @@ function createScenarioPainter() {
    }
    ctx.drawImage(raster.canvas,0,0,camera.width,camera.height);
   }
-  if(current&&modeValid)strokeFlow(ctx,camera,point=>oceanFlow(point,depth,hour),{seconds,animated:animate,depth,colour:'#9cf4f2'});
+  if(current&&modeValid)strokeFlow(ctx,camera,point=>oceanFlow(point,depth,hour,age),{seconds,animated:animate,depth,colour:'#9cf4f2'});
   if(wind)strokeFlow(ctx,camera,point=>thermalWind(point,hour),{seconds,animated:animate,colour:'#ffd692'});
  };
 }
 
-export function createCirculationLayers(host,{requestDraw,language='en'}={}) {
+export function createCirculationLayers(host,{requestDraw,language='en',currentVisible=false}={}) {
  if (!host) return {paint(){},setLanguage(){},snapshot:()=>()=>{}};
  const shell = document.createElement('details');
  shell.className='circulation-scenarios';
@@ -251,6 +258,8 @@ export function createCirculationLayers(host,{requestDraw,language='en'}={}) {
   const caption=document.createElement('span');caption.dataset.circulation=name;
   label.append(input,caption);controls.append(label);fields[name]=input;
  }
+ fields.current.checked=currentVisible;
+ shell.open=currentVisible;
  fields.animate.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const phaseLabel=document.createElement('label');phaseLabel.className='circulation-phase';
  phaseLabel.innerHTML='<span data-circulation="phase"></span><input id="circulation-phase" type="range" min="0" max="24" step="0.25" value="0"><output for="circulation-phase">00:00</output>';

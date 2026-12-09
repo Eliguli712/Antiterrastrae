@@ -17,7 +17,7 @@ export function mapCamera(width, height, view) {
  const flatWidth = Math.min(width * .484, height * .934) * view.zoom;
  const flatHeight = flatWidth / 2;
  return {width,height,right,up,center,radius,flatWidth,flatHeight,zoom:view.zoom,
-  projection:view.projection,longitude:view.longitude,latitude:view.latitude};
+  projection:view.projection,longitude:view.longitude,latitude:view.latitude,detail:view.detail};
 }
 
 const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];

@@ -57,13 +57,27 @@ for m in M['datasets']:
   if n.get('name'):membership[norm(n['name'])].append(m['id'])
   for c in n.get('children',[]):walk(c)
  walk(read(D/m['file'])['root'])
+historical_species={'mesoplodon longirostris','mesoplodon tumidirostris','rhinostodes lovisatoi'}
+for name in ['mesoplodon eueu','mesoplodon blasiusi']:
+ if 'cetacea-time' not in membership[name]:membership[name].append('cetacea-time')
 for k,p in P.items():
  t=byname.get(k);canon=p.get('canonicalName')or(t or {}).get('accepted_name')or p['name'];rows=byocc.get(norm(canon),[])or byocc.get(k,[])
+ if k in historical_species:
+  # The historical binomial is a species terminal even where PBDB accepts only Ziphiidae.
+  # Family-wide collections cannot establish an occurrence for the binomial.
+  rows=[o for o in O if k in (norm(o.get('identified_name')),norm(o.get('accepted_name')))]
+  p['rank']='species'
+  p['aliases']=[]
+  path=[]
+  for item in p.get('classification',[]):
+   if item['rank'] not in ['genus','species'] and item not in path:path.append(item)
+  p['classification']=path+[{'rank':'genus','name':p['name'].split()[0]},{'rank':'species','name':p['name']}]
  rows=sorted(rows,key=lambda o:(not bool(o.get('collection_name')),not bool(o.get('member')or o.get('localbed')),o.get('collection_no','')))
  p['occurrences']=[{**{f:o[f]for f in fields if f in o},'standardAges':stages([o.get('min_ma'),o.get('max_ma')])}for o in rows];p['databaseOccurrenceCount']=len(rows);p['locationCount']=len({o['collection_no']for o in rows});p['locationsComplete']=True;p['treeDatasets']=membership.get(k,[])
  p['standardAges']=stages(p.get('sourceOccurrenceMa')or p.get('occurrenceMa'));p['standardEpochs']=stages(p.get('sourceOccurrenceMa')or p.get('occurrenceMa'),'epoch');p['standardCalibrationSource']=S['dataURL']
  p['stratigraphyCoverage']={'matchedCollections':len(rows),'namedLocalities':sum(bool(o.get('collection_name'))for o in rows),'formation':sum(bool(o.get('formation'))for o in rows),'memberOrBed':sum(bool(o.get('member')or o.get('localbed')or o.get('regionalbed'))for o in rows),'biozone':sum(bool(o.get('zone'))for o in rows)}
- p['aliases']=list(dict.fromkeys(p.get('aliases',[])+[x['taxon_name']for x in T if x.get('accepted_name')==canon and x['taxon_name']!=p['name']]))
+ if k not in historical_species:
+  p['aliases']=list(dict.fromkeys(p.get('aliases',[])+[x['taxon_name']for x in T if x.get('accepted_name')==canon and x['taxon_name']!=p['name']]))
  if not p.get('classification')and t:p['classification']=lineage(t)
  if not p.get('family'):p['family']=next((x['name']for x in p.get('classification',[])if x['rank']=='family'),None)
  if isinstance(p.get('importance'),str):p['importance']={lang:p['importance']for lang in ['en','de','el']}

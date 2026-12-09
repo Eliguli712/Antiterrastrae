@@ -2,7 +2,7 @@ import { makeReliefRenderer, mapCamera } from './paleomap-renderer.mjs';
 import { prepareTemporalModel } from './paleomap-model.mjs';
 import { mapGraticule, paintGraticule } from './paleomap-geography.mjs';
 import { playBreakcoreBar } from './breakcore-music.mjs';
-import { prepareTree } from './tree-engine.mjs';
+import { prepareAtlasTree } from './tree-supplements.mjs';
 
 const copy = {
  en:{title:'Export an animation',size:'Resolution',duration:'Duration',mp4:'MP4 with music',gif:'GIF (silent)',cancel:'Cancel',credit:'Music: Evolution in Sound, Coda breakcore. Orchestrated over the selected geological span.',render:'Rendering',prepare:'Preparing source layers and soundtrack…',done:'Export downloaded.',canceled:'Export cancelled.',error:'Export could not finish.',codec:'MP4 encoding is unavailable in this browser. Try current desktop Chrome or Safari, or export GIF.',age:'Ma'},
@@ -101,7 +101,7 @@ async function evolutionAudio(snapshot,duration,signal) {
  const response=await fetch(new URL('./data/cetacea-time.json',import.meta.url),{signal});
  if(!response.ok)throw Error('Evolution score not available');
  const treeData=await response.json();
- const tree=prepareTree(treeData.root,treeData.meta);
+ const tree=prepareAtlasTree(treeData.root,treeData.meta);
  const splits=tree.nodes.filter(node=>node.children?.length>1).map(node=>node.age);
  const sampleRate=48000;
  const context=new OfflineAudioContext(2,Math.ceil(duration*sampleRate),sampleRate);

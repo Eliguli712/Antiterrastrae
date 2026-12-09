@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {join,dirname} from 'node:path';
 import {prepareTree,inducedView,layoutTree,normalise,nearestTaxa,phyloDistance,viewToNewick,descendants} from '../tree-engine.mjs';
 import {TEXT} from '../locale.mjs';
+import {prepareAtlasTree} from '../tree-supplements.mjs';
 
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>JSON.parse(readFileSync(join(root,p),'utf8'));
@@ -14,6 +15,20 @@ const loaded=new Map(manifest.datasets.map(meta=>[meta.id,prepareTree(read('data
 
 test('all published datasets retain their declared terminal counts and original Newick hashes',()=>{
  for(const meta of manifest.datasets){const tree=loaded.get(meta.id);assert.equal(tree.leaves.length,meta.tipCount);assert.equal(tree.root.count,meta.tipCount);assert.equal(tree.byId.size,tree.nodes.length);assert.equal(tree.byName.size,meta.tipCount);assert.equal(createHash('sha256').update(readFileSync(join(root,meta.newick))).digest('hex'),meta.sha256);assert.ok(tree.leaves.every(n=>n.name!=='allzero'));}
+});
+test('the annotated dated view adds the molecular split and labels unresolved fossil age separately',()=>{
+ const meta=manifest.datasets.find(dataset=>dataset.id==='cetacea-time');
+ const raw=read('data/'+meta.file).root;
+ const tree=prepareAtlasTree(raw,meta);
+ const eueu=tree.byName.get('mesoplodon eueu'),mirus=tree.byName.get('mesoplodon mirus');
+ const fossil=tree.byName.get('mesoplodon blasiusi');
+ assert.equal(tree.leaves.length,meta.tipCount+2);
+ assert.equal(eueu.parent,mirus.parent);
+ assert.equal(eueu.parent.age,2);
+ assert.deepEqual(fossil.occurrenceMa,[11.63,13.82]);
+ assert.equal(fossil.provisionalPlacement,true);
+ assert.equal(fossil.parent.id,'cetacea-time:156');
+ assert.equal(prepareTree(raw,meta).leaves.length,meta.tipCount);
 });
 test('rectangular and radial views preserve identical topology membership',()=>{
  for(const tree of loaded.values())for(const group of ['all','basilosaurids','physeteroids','mysticetes','ziphiids']){
