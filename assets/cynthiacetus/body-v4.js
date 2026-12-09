@@ -17,7 +17,6 @@ const format = new Intl.NumberFormat(document.documentElement.lang);
 const localeOrder = ['en','de','el','zh'];
 const lang = Math.max(0,localeOrder.indexOf(document.documentElement.lang.split('-')[0]));
 const fieldCopy = {
-  heading:['Full-resolution skeleton','Skelett in voller Auflösung','Σκελετός πλήρους ανάλυσης','全分辨率骨架'],
   mesh:['Full mesh','Vollständiges Netz','Πλήρες πλέγμα','完整网格'],
   vertices:['All native vertices','Alle Originalknoten','Όλες οι αρχικές κορυφές','全部原始顶点'],
   'surface-10m':['10M surface points','10 Mio. Oberflächenpunkte','10 εκατ. σημεία επιφάνειας','1,000 万个表面点'],
@@ -93,20 +92,6 @@ void import('./native-assembly-controls.js?v=1').then(({createAssemblyControls})
   assemblyControls=driver;
   if (modelLoaded) driver.onLoad();
 }).catch(error=>console.warn('Cynthiacetus V4 assembly controls:',error));
-
-const rayPanel=viewer.querySelector('[data-ray-auto]');
-const heading=document.querySelector('#view-heading');
-if (rayPanel && heading) {
-  const rayPreview=document.createElement('details');
-  rayPreview.className='ray-preview';
-  const summary=document.createElement('summary');
-  summary.textContent=heading.textContent;
-  heading.textContent=local('heading');
-  const provenance=rayPanel.nextElementSibling;
-  rayPreview.append(summary,rayPanel);
-  if (provenance?.classList.contains('interaction')) rayPreview.append(provenance);
-  archive.after(rayPreview);
-}
 
 function report(phase, fraction, suffix = '') {
   const message = text[phase] + suffix;
@@ -401,7 +386,7 @@ document.querySelector('#model-fullscreen').addEventListener('click',()=>{
   else if (region.requestFullscreen) void region.requestFullscreen().catch(error=>console.info(error.message));
 });
 
-archive.open=true;
 const firstMode=pointModes.has(requestedView)?requestedView:'mesh';
+if (firstMode!=='mesh' || requestedView==='mesh') viewer.prepend(archive);
 for (const [key,button] of modeButtons) button.setAttribute('aria-pressed',String(firstMode===key));
 idle(()=>{ if (!modeToken) activate(firstMode,false); });
