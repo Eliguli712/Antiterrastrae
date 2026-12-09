@@ -1,17 +1,19 @@
+import {createNativeExhibitControls} from './native-exhibit-controls.js?v=1';
+import {createNativeExhibitMaterials} from './native-exhibit-materials.js?v=1';
+
 const viewer = document.querySelector('#v4-view');
 const model = document.querySelector('#body-model');
 const start = document.querySelector('#model-start');
 const open = document.querySelector('#model-open');
 const progress = document.querySelector('#model-progress');
 const meter = document.querySelector('#model-meter');
-const archive = document.querySelector('.ray-archive');
 const hint = document.querySelector('#model-hint');
 const controls = document.querySelector('#model-controls');
 const animation = document.querySelector('#model-animation');
 const region = document.querySelector('#model-body');
 const text = JSON.parse(document.querySelector('#body-v4-text').textContent);
 const manifestURL = new URL(viewer.dataset.manifest, document.baseURI);
-const initialOrbit = '0deg 80deg '+(matchMedia('(max-width:650px)').matches?'110%':'92%');
+const initialOrbit = '196deg 76deg 75%';
 model.setAttribute('camera-orbit',initialOrbit);
 const format = new Intl.NumberFormat(document.documentElement.lang);
 const localeOrder = ['en','de','el','zh'];
@@ -40,7 +42,7 @@ const local = key => fieldCopy[key][lang];
 
 let assembly, assemblyPromise, modelURL, modelLoaded=false, openingModel=false;
 let mode='mesh', modeToken=0, pointRenderer, pointData, fieldTask, warmField;
-let assemblyControls, activePartIds=null;
+let assemblyControls, exhibitMaterials, activePartIds=null;
 const modeButtons=new Map();
 const pointModes=new Set(['vertices','surface-10m']);
 const requestedView=new URL(location.href).searchParams.get('view');
@@ -64,6 +66,13 @@ for (const choice of ['mesh',...pointModes]) {
   modeButtons.set(choice,button);
 }
 region.before(modes);
+
+const exhibit = createNativeExhibitControls({
+  region, toolbar:modes, language:lang,
+  onMaterial:finish=>exhibitMaterials?.setMaterial(finish),
+  onSection:({side,height})=>exhibitMaterials?.setSection(side,height),
+});
+exhibit.setMeshActive(false);
 
 const canvas=document.createElement('canvas');
 canvas.id='native-field';
@@ -162,6 +171,8 @@ function showFailure(error, stage) {
     modelURL=undefined;
     modelLoaded=false;
     openingModel=false;
+    exhibitMaterials=undefined;
+    exhibit.setMeshActive(false);
     model.removeAttribute('src');
   }
   start.hidden=false;
@@ -317,6 +328,7 @@ function activate(choice, user = true) {
   canvas.hidden=true;
   start.hidden=false;
   model.hidden=choice!=='mesh';
+  exhibit.setMeshActive(choice==='mesh' && Boolean(exhibitMaterials));
   if (choice==='mesh') {
     pointRenderer?.dispose();
     pointRenderer=null;
@@ -356,6 +368,19 @@ model.addEventListener('load',()=>{
   if (!modelURL) return;
   modelLoaded=true;
   openingModel=false;
+  try {
+    const materials=createNativeExhibitMaterials(model);
+    if (materials.stats.triangles!==assembly.triangles || materials.stats.meshes!==assembly.parts) {
+      throw new Error('The live mesh does not match the verified V4 assembly.');
+    }
+    exhibitMaterials=materials;
+    exhibitMaterials.setMaterial(exhibit.material);
+    exhibitMaterials.setSection(exhibit.section.side,exhibit.section.height);
+    exhibit.setMeshActive(mode==='mesh');
+  } catch (error) {
+    exhibitMaterials=undefined;
+    console.warn('Cynthiacetus V4 exhibition materials:',error);
+  }
   const names=new Set(model.availableAnimations);
   for (const option of animation.options) option.disabled=Boolean(option.value && !names.has(option.value));
   try {
@@ -387,6 +412,5 @@ document.querySelector('#model-fullscreen').addEventListener('click',()=>{
 });
 
 const firstMode=pointModes.has(requestedView)?requestedView:'mesh';
-if (firstMode!=='mesh' || requestedView==='mesh') viewer.prepend(archive);
 for (const [key,button] of modeButtons) button.setAttribute('aria-pressed',String(firstMode===key));
 idle(()=>{ if (!modeToken) activate(firstMode,false); });

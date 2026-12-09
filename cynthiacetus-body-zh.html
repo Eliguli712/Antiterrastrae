@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="交互查看 Cynthiacetus peruvianus 的三维骨架。V4 以 1:10 比例呈现始新世古鲸标本 MNHN.F.PRU10 的装配，并按解剖区域着色。通过光线追踪和水平剖切查看颅骨、脊柱、肋骨与四肢。">
+<meta name="description" content="交互查看 Cynthiacetus peruvianus 的三维骨架。V4 以 1:10 比例呈现始新世古鲸标本 MNHN.F.PRU10 的装配，并按解剖区域着色。通过解剖配色和水平剖切查看颅骨、脊柱、肋骨与四肢。">
 <meta name="theme-color" content="#f5f2e9">
 <title>Cynthiacetus peruvianus 始新世古鲸三维骨架 | LiveOrca</title>
 <link rel="canonical" href="https://liveorca.com/cynthiacetus-body-zh">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="el" href="https://liveorca.com/cynthiacetus-body-el">
 <link rel="alternate" hreflang="zh" href="https://liveorca.com/cynthiacetus-body-zh">
 <link rel="alternate" hreflang="x-default" href="https://liveorca.com/cynthiacetus-body">
-<link rel="stylesheet" href="./assets/cynthiacetus/body-v4.css?v=4">
+<link rel="stylesheet" href="./assets/cynthiacetus/body-v4.css?v=5">
 <link rel="stylesheet" href="./assets/cynthiacetus/ray-panel.css?v=20261207">
 <meta property="og:site_name" content="LiveOrca">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cynthiacetus peruvianus 始新世古鲸三维骨架 | LiveOrca">
-<meta property="og:description" content="交互查看 Cynthiacetus peruvianus 的三维骨架。V4 以 1:10 比例呈现始新世古鲸标本 MNHN.F.PRU10 的装配，并按解剖区域着色。通过光线追踪和水平剖切查看颅骨、脊柱、肋骨与四肢。">
+<meta property="og:description" content="交互查看 Cynthiacetus peruvianus 的三维骨架。V4 以 1:10 比例呈现始新世古鲸标本 MNHN.F.PRU10 的装配，并按解剖区域着色。通过解剖配色和水平剖切查看颅骨、脊柱、肋骨与四肢。">
 <meta property="og:url" content="https://liveorca.com/cynthiacetus-body-zh">
 <meta property="og:image" content="https://liveorca.com/assets/cynthiacetus/v4-assembly-poster.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Cynthiacetus peruvianus 始新世古鲸三维骨架", "url": "https://liveorca.com/cynthiacetus-body-zh", "description": "交互查看 Cynthiacetus peruvianus 的三维骨架。V4 以 1:10 比例呈现始新世古鲸标本 MNHN.F.PRU10 的装配，并按解剖区域着色。通过光线追踪和水平剖切查看颅骨、脊柱、肋骨与四肢。", "isPartOf": {"@id": "https://liveorca.com/#website"}, "about": {"@type": "Thing", "name": "Cynthiacetus peruvianus · MNHN.F.PRU10"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Cynthiacetus peruvianus 始新世古鲸三维骨架", "url": "https://liveorca.com/cynthiacetus-body-zh", "description": "交互查看 Cynthiacetus peruvianus 的三维骨架。V4 以 1:10 比例呈现始新世古鲸标本 MNHN.F.PRU10 的装配，并按解剖区域着色。通过解剖配色和水平剖切查看颅骨、脊柱、肋骨与四肢。", "isPartOf": {"@id": "https://liveorca.com/#website"}, "about": {"@type": "Thing", "name": "Cynthiacetus peruvianus · MNHN.F.PRU10"}}</script>
 </head>
 <body>
 <header class="top"><div class="wrap top-inner"><nav class="versions">
@@ -30,16 +30,13 @@
 <section class="intro">
 <p class="eyebrow">全身骨架装配 V4 · 1:10</p>
 <h1><i>Cynthiacetus peruvianus</i><span>古鲸三维骨架 · V4 1:10 装配</span></h1>
-<p class="description">交互查看 Cynthiacetus peruvianus 的三维骨架。V4 以 1:10 比例呈现始新世古鲸标本 MNHN.F.PRU10 的装配，并按解剖区域着色。通过光线追踪和水平剖切查看颅骨、脊柱、肋骨与四肢。</p>
+<p class="description">交互查看 Cynthiacetus peruvianus 的三维骨架。V4 以 1:10 比例呈现始新世古鲸标本 MNHN.F.PRU10 的装配，并按解剖区域着色。通过解剖配色和水平剖切查看颅骨、脊柱、肋骨与四肢。</p>
 </section>
 <section class="viewer" id="v4-view" aria-labelledby="view-heading" data-manifest="https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/cynthiacetus-v4-data/assets/cynthiacetus-v4/assembly.parts.json">
-<h2 id="view-heading">光线追踪材质</h2>
-<p class="interaction"><a href="#full-assembly">查看完整 V4 装配</a></p>
-<div data-ray-auto data-ray-poster="./assets/cynthiacetus/v4-assembly-poster.webp"></div>
-<p class="interaction"><a href="./assets/cynthiacetus/ray-assembly.json">渲染网格来源</a></p>
+<h2 id="view-heading">完整分辨率 V4 骨架</h2>
 <details class="ray-archive" id="full-assembly" open><summary>完整 V4 三维装配与动作 · 401 个部件</summary>
 <div class="model-body" id="model-body">
-<model-viewer id="body-model" alt="秘鲁辛西娅鲸 V4 全身骨架交互模型" camera-controls touch-action="pan-y" interaction-prompt="none" exposure="1.08" shadow-intensity="0" tabindex="0" camera-orbit="0deg 80deg 120%" orientation="-90deg -90deg 0deg" loading="eager"></model-viewer>
+<model-viewer id="body-model" alt="秘鲁辛西娅鲸 V4 全身骨架交互模型" camera-controls touch-action="pan-y" interaction-prompt="none" exposure="1.08" shadow-intensity="0" tabindex="0" camera-orbit="196deg 76deg 75%" orientation="-90deg -90deg 0deg" loading="eager"></model-viewer>
 <div class="model-start" id="model-start"><img class="v4-poster" src="./assets/cynthiacetus/v4-assembly-poster.webp" width="2100" height="887" alt="">
 <button type="button" class="primary" id="model-open">打开完整精度 3D</button>
 <p id="model-hint">完整 V4 模型会自动加载。浏览器有可用空间时会保存经校验的本地副本。</p>
@@ -52,6 +49,10 @@
 </div>
 <p class="interaction">拖动旋转 · 滚轮或双指缩放 · 按 Shift 拖动平移</p>
 </details>
+<details class="ray-archive"><summary>光线追踪材质预览</summary>
+<div data-ray-auto data-ray-poster="./assets/cynthiacetus/v4-assembly-poster.webp"></div>
+<p class="interaction"><a href="./assets/cynthiacetus/ray-assembly.json">渲染网格来源</a></p>
+</details>
 </section>
 <section class="files" aria-labelledby="files-heading">
 <h2 id="files-heading">V4 模型与文档</h2>
@@ -60,7 +61,7 @@
 </section>
 </main>
 <script id="body-v4-text" type="application/json">{"fetch": "正在下载并校验 V4 装配…", "opening": "正在打开已校验的 GLB…", "ready": "原始 V4 装配已就绪。", "fail": "无法载入 V4 模型。请重试或使用下方下载链接。", "retry": "重试", "play": "播放", "pause": "暂停", "checking": "正在检查已预处理的 V4 模型…", "verify": "正在校验原始 GLB…", "saving": "正在保存已校验的 V4 装配，供下次访问…", "counts": "{triangles} 个三角形 · {parts} 个独立部件", "cached": "已从本地校验副本载入", "saved": "已保存校验装配，供下次访问", "session": "本次访问已载入校验装配"}</script>
-<script type="module" src="./assets/cynthiacetus/body-v4.js?v=4"></script>
+<script type="module" src="./assets/cynthiacetus/body-v4.js?v=5"></script>
 <script type="module" src="./assets/cynthiacetus/ray-panel.js?v=20261207"></script>
 </body>
 </html>
