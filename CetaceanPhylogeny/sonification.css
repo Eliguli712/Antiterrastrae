@@ -43,6 +43,7 @@ h2 { font-size:clamp(1.35rem,2.5vw,1.95rem); line-height:1.16 }
 input { accent-color:var(--mint) }
 .controls { border-block:1px solid var(--line); background:#0e2834; justify-content:flex-start }
 .controls label { display:grid; gap:.33rem; font-size:.82rem; color:var(--quiet) }
+.controls .check { display:inline-flex; margin:0 }
 .controls select { width:max-content; max-width:100%; padding:.43rem .55rem }
 .readout { display:grid; margin-left:auto; text-align:right; font-variant-numeric:tabular-nums }
 .readout strong { color:var(--ochre); font-size:1.35rem }
@@ -195,4 +196,5 @@ input { accent-color:var(--mint) }
 #chart .score-placement-age { stroke: #dbb784; stroke-width: 2.5; }
 #chart .score-placement-dot { fill: #4a382c; stroke: #e4bd86; stroke-width: 1; }
 #chart .score-recent text { fill: #ffe8c0; font: 7.5px system-ui,sans-serif; }
+#chart[data-hide-new-species] .score-recent { display:none }
 #chart .score-recent [role=button]:is(:hover,:focus-visible) circle { fill: #8e592d; }

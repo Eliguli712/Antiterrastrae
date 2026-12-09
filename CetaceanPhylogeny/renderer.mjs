@@ -57,7 +57,7 @@ export class TreeRenderer{
    if(activeEvolution&&state.fraction>0&&state.fraction<1){const p=this.frontier(n,state.fraction);c.globalAlpha=.9;c.fillStyle=EVENT_COLORS.birth;c.shadowColor=EVENT_COLORS.birth;c.shadowBlur=9;c.beginPath();c.arc(p.x,p.y,2.6,0,TAU);c.fill();c.shadowBlur=0;}
   }
   for(const n of this.view.leaves){const state=states.get(n.data.id);if(!state.visible||state.fraction<=0)continue;const p=state.fraction<1?this.frontier(n,state.fraction):this.point(n);if(p.x<0||p.y<100||p.x>this.w||p.y>this.h-43)continue;const active=n.data.id===this.selectionId;c.globalAlpha=state.alpha;c.strokeStyle=active?'#f4d4aa':activeEvolution&&state.alpha<.95?EVENT_COLORS[state.type]:COLORS[n.data.group]||COLORS.other;if(n.data.statusUncertain)c.strokeStyle=EVENT_COLORS.uncertain;c.fillStyle=c.strokeStyle;c.lineWidth=active?1.8:1;c.beginPath();c.arc(p.x,p.y,active?4:n.data.living?2.3:1.8,0,TAU);if(n.data.living||active)c.fill();else c.stroke();
-   if(n.data.recentSpecies){c.strokeStyle='#ffdeb1';c.beginPath();c.moveTo(p.x,p.y-5);c.lineTo(p.x+5,p.y);c.lineTo(p.x,p.y+5);c.lineTo(p.x-5,p.y);c.closePath();c.stroke();}
+   if(this.showNewSpecies!==false&&n.data.recentSpecies){c.strokeStyle='#ffdeb1';c.beginPath();c.moveTo(p.x,p.y-5);c.lineTo(p.x+5,p.y);c.lineTo(p.x,p.y+5);c.lineTo(p.x-5,p.y);c.closePath();c.stroke();}
    if(evo?.crown&&n.data.living&&!n.data.statusUncertain){const grad=c.createRadialGradient(p.x,p.y,0,p.x,p.y,13);grad.addColorStop(0,'#cefff5b8');grad.addColorStop(1,'#75e7dc00');c.fillStyle=grad;c.globalAlpha=.35+.4*(n.order%7)/6;c.beginPath();c.arc(p.x,p.y,13,0,TAU);c.fill();}
   }
   c.globalAlpha=1;

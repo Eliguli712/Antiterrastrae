@@ -11,7 +11,10 @@ const labels = {
 const notes = {
   en: 'Select a name to highlight its numbered marker on the source tree or in the whole-cetacean context.',
   zh: '点击名称可在来源树或全鲸类定位图中高亮对应编号。',
+  de: 'Wählen Sie einen Namen, um seine nummerierte Markierung im Baum hervorzuheben.',
+  el: 'Επιλέξτε ένα όνομα για να επισημάνετε την αριθμημένη θέση του στο δέντρο.',
 };
+const openRecord = {en:'Open species record',zh:'查看物种记录',de:'Artprofil öffnen',el:'Άνοιγμα καταχώρισης είδους'};
 const element=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 
 export function mergeRecentSpecies(catalogue,recent,oldGroups) {
@@ -29,7 +32,7 @@ export function mergeRecentSpecies(catalogue,recent,oldGroups) {
   return {...catalogue,taxa:[...records.values()]};
 }
 
-export function renderRecentTrack(host,{recent,placements,lang,groupLabel,onSelect}) {
+export function renderRecentTrack(host,{recent,placements,lang,groupLabel,showMarkers=true,onSelect}) {
   const words=labels[lang]||labels.en;
   const positions=placementCopy(lang);
   const previousFilter=host.querySelector('select')?.value||'';
@@ -37,7 +40,8 @@ export function renderRecentTrack(host,{recent,placements,lang,groupLabel,onSele
   const filter=element('select','');filter.setAttribute('aria-label',words[2]);
   for(const id of ['',...new Set(recent.taxa.map(row=>row.group))])filter.add(new Option(id?groupLabel(id):words[2],id));
   filter.value=previousFilter;
-  const status=element('p',`${words[6]} ${recent.reviewedOn} · ${notes[lang]||notes.en}`);
+  const summaryNote=showMarkers?notes[lang]||notes.en:openRecord[lang]||openRecord.en;
+  const status=element('p',`${words[6]} ${recent.reviewedOn} · ${summaryNote}`);
   const root=element('div','');root.className='new-species-grid';
   function paint(){
     const records=recent.taxa.filter(row=>!filter.value||row.group===filter.value);
@@ -46,8 +50,8 @@ export function renderRecentTrack(host,{recent,placements,lang,groupLabel,onSele
       const taxonomy=element('p','new-species');taxonomy.className='new-species';
       const marker=placements.get(normalise(row.latinName));
       const display=localTaxonName(row.latinName,lang);
-      const name=element('button',`${marker?.index??''} · ${display}`);name.type='button';name.className='text-button';
-      name.setAttribute('aria-label',`${positions.show} · ${display}`);
+      const name=element('button',showMarkers&&marker?`${marker.index} · ${display}`:display);name.type='button';name.className='text-button';
+      name.setAttribute('aria-label',`${showMarkers?positions.show:summaryNote} · ${display}`);
       name.addEventListener('click',()=>onSelect(row.latinName));
       const placement=element('p',`${groupLabel(row.group)} · ${row.placement}`);
       const age=element('small',[row.age,row.locality].filter(Boolean).join(' · '));

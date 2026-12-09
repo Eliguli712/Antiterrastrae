@@ -16,7 +16,7 @@ import {openGeologyContext,findGeologicalUnit} from './geology-context.mjs';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const params=new URLSearchParams(location.search);
-const state={lang:Object.hasOwn(TEXT,params.get('lang'))?params.get('lang'):'en',view:['radial','rectangular'].includes(params.get('view'))?params.get('view'):'radial',dataset:params.get('tree')||'cetacea-time',group:params.get('lineage')||'all',branch:null,selected:null,record:null,dialog:'sources',tree:null};
+const state={lang:Object.hasOwn(TEXT,params.get('lang'))?params.get('lang'):'en',view:['radial','rectangular'].includes(params.get('view'))?params.get('view'):'radial',dataset:params.get('tree')||'cetacea-time',group:params.get('lineage')||'all',showNewSpecies:params.get('newSpecies')!=='hide',branch:null,selected:null,record:null,dialog:'sources',tree:null};
 const t=key=>TEXT[state.lang][key]??TEXT.en[key]??key;
 const num=(n,d=2)=>new Intl.NumberFormat(state.lang,{maximumFractionDigits:d}).format(n);
 const srcURL=u=>/^https:\/\//.test(u||'')?u:'#';
@@ -53,16 +53,16 @@ function contextTree(){
 async function renderContext(rows,copy){
  const details=$('placement-context'), missing=rows.filter(row=>!row.anchorId);
  const previous=details.dataset.tree;
- details.hidden=missing.length===0;
- if(!missing.length)return;
+ details.hidden=!state.showNewSpecies||missing.length===0;
+ if(details.hidden)return;
  details.dataset.tree=state.dataset;
  if(previous!==state.dataset)details.open=true;
  $('placement-context-title').textContent=`${copy.closeups} · ${missing.length}`;
  $('placement-context-note').textContent=`${copy.contextTree} · Lloyd & Slater (2021) · ${copy.legend}`;
- const snapshot=state.tree;
+ const snapshot=state.tree,layout=state.view;
  try{
   const reference=await contextTree();
-  if(snapshot!==state.tree)return;
+  if(!state.showNewSpecies||snapshot!==state.tree||layout!==state.view||copy!==placementCopy(state.lang))return;
   const names=new Set(missing.map(row=>placementKey(row.record.latinName)));
   const context=resolveRecentPlacements(reference,recentSpecies,placementDefinitions).filter(row=>names.has(placementKey(row.record.latinName)));
   const contextView=layoutTree(inducedView(reference),state.view,true,{radius:300,width:950,height:560});
@@ -82,8 +82,11 @@ function applyPlacementOverlay(){
  const copy=placementCopy(state.lang);
  const rows=resolveRecentPlacements(state.tree,recentSpecies,placementDefinitions);
  placementsByName=new Map(rows.map(row=>[placementKey(row.record.latinName),row]));
- renderer.placementLayer.set(rows,view,copy);
+ renderer.showNewSpecies=state.showNewSpecies;
+ if(extras?.localRenderer)extras.localRenderer.showNewSpecies=state.showNewSpecies;
+ renderer.placementLayer.set(state.showNewSpecies?rows:[],view,copy);
  renderer.placementLayer.select(currentPlacementName());
+ renderer.schedule();
  $('recent-placement-layer').setAttribute('aria-label',copy.overlay);
  $('context-placement-layer').setAttribute('aria-label',copy.contextTree);
  $('uniqueCountLabel').textContent=copy.catalogue;
@@ -101,8 +104,8 @@ function selectPlacedSpecies(name,{fromRoster=false}={}){
  else selectRecord(record);
  if(row?.anchorId){
   renderer.select(row.anchorId);
-  if(fromRoster){renderer.fit();$('chartPane').scrollIntoView({block:'nearest'});}
- }else if(fromRoster){
+  if(fromRoster&&state.showNewSpecies){renderer.fit();$('chartPane').scrollIntoView({block:'nearest'});}
+ }else if(fromRoster&&state.showNewSpecies){
   $('placement-context').open=true;
   contextRenderer?.fit();$('placement-context').scrollIntoView({block:'nearest'});
  }
@@ -130,18 +133,20 @@ function renderSourceMetrics(){
  const countDetails=atlasText(`${manifest.uniqueSourceLabels} labels in published trees + ${manifest.additionalLabels} additional species names. One of the 28 already appears in a source tree.`,
   `已发表树含 ${manifest.uniqueSourceLabels} 个标签，另补 ${manifest.additionalLabels} 个种名。28 个新种中有 1 个已在来源树中。`);
  target.innerHTML=`<div class="tree-evidence-legend">${root}${crown}${legend}</div><p id="placement-count" data-source-tips="${tree.leaves.length}" data-mapped="${matched.length}" data-additional="${annotated}">${esc(sourceLabel)}</p>
-  <p class="placement-legend">${esc(key.legend)}</p><details><summary>${esc(title)}</summary><p>${esc(modeNote)} ${esc(reading)}</p><p>${esc(countDetails)}</p>
+  <p class="placement-legend"${state.showNewSpecies?'':' hidden'}>${esc(key.legend)}</p><details><summary>${esc(title)}</summary><p>${esc(modeNote)} ${esc(reading)}</p><p>${esc(countDetails)}</p>
   ${rootSplits?`<p>${esc(atlasText('Source root branches. Parent-to-child duration, descendant count and example tips.','源树根部分叉。各列给出父子节点时长、后代末端数及部分例子。'))}</p><ul>${rootSplits}</ul>`:''}</details>`;
  for(const button of target.querySelectorAll('[data-node-age]'))button.addEventListener('click',()=>{
   const unit=findGeologicalUnit(timeData.units,Number(button.dataset.nodeAge));
   if(unit)openGeologyContext(unit,state.lang);
  });
- renderRecentTrack($('recent-species-track'),{recent:recentSpecies,placements:placementsByName,lang:state.lang,groupLabel:t,
+ renderRecentTrack($('recent-species-track'),{recent:recentSpecies,placements:placementsByName,lang:state.lang,groupLabel:t,showMarkers:state.showNewSpecies,
   onSelect:name=>selectPlacedSpecies(name,{fromRoster:true})});
 }
 
 function updateScoreLink(name){
  const query=new URLSearchParams({lang:state.lang});
+ if(!state.showNewSpecies)query.set('newSpecies','hide');
+ $('evidence-score-link').href='./sonification.html?'+query;
  if(name)query.set('taxon',name);
  document.querySelector('.score-launch').href='./sonification.html?'+query;
 }
@@ -192,7 +197,7 @@ async function readJSON(path){const r=await fetch(path);if(!r.ok)throw new Error
 function recordFor(node){return recordMap?.get(normalise(node?.name));}
 function ageText(range){if(!range)return t('ageRangeUnavailable');if(range[0]===0&&range[1]===0)return t('present');if(range[0]===range[1])return '≈ '+num(range[0])+' '+t('ma');return num(range[1])+'–'+num(range[0])+' '+t('ma');}
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,3200);}
-function persist(){const p=new URLSearchParams(location.search);p.set('lang',state.lang);p.set('tree',state.dataset);p.set('view',state.view);if(state.group==='all')p.delete('lineage');else p.set('lineage',state.group);if(extras?.scope&&extras.scope!=='all')p.set('scope',extras.scope);else p.delete('scope');if(state.branch)p.set('branch',state.branch);else p.delete('branch');const taxon=state.record?.latinName||state.selected?.display;if(taxon)p.set('taxon',taxon);else p.delete('taxon');history.replaceState(null,'',location.pathname+'?'+p.toString());}
+function persist(){const p=new URLSearchParams(location.search);p.set('lang',state.lang);p.set('tree',state.dataset);p.set('view',state.view);if(state.showNewSpecies)p.delete('newSpecies');else p.set('newSpecies','hide');if(state.group==='all')p.delete('lineage');else p.set('lineage',state.group);if(extras?.scope&&extras.scope!=='all')p.set('scope',extras.scope);else p.delete('scope');if(state.branch)p.set('branch',state.branch);else p.delete('branch');const taxon=state.record?.latinName||state.selected?.display;if(taxon)p.set('taxon',taxon);else p.delete('taxon');history.replaceState(null,'',location.pathname+'?'+p.toString());}
 function setLocale(lang){if(!TEXT[lang])return;state.lang=lang;document.documentElement.lang=lang;for(const [selector,page] of [['.score-launch','sonification'],['#evidence-score-link','sonification'],['[data-i18n="researchExplorer"]','research-explorer'],['[data-i18n="researchSources"]','research-sources'],['[data-i18n="matrixDownloads"]','data-downloads']]){document.querySelector(selector).href='./'+page+'.html?lang='+(page==='sonification'||lang==='zh'?lang:'en');}document.querySelector('.brand').href='./atlas.html?lang='+lang;const studyLink=$('study-placement-link');studyLink.href='./fossil-placements.html?lang='+lang;studyLink.textContent=({de:'Fossilpositionen und Matrizen',el:'Θέσεις απολιθωμάτων και πίνακες',zh:'化石系统位置与矩阵'})[lang]||'Fossil placements & matrices';document.title=t('headline')+' | CetaceanPhylogeny';document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));$('taxonSearch').placeholder=t('searchPlaceholder');$('datasetSelect').setAttribute('aria-label',t('publishedTree'));$('treeCanvas').setAttribute('aria-label',t('publishedTree')+' · Cetacea');$('fullScreenButton').setAttribute('aria-label',t('fullScreen'));$('fullScreenButton').title=t('fullScreen');$('closeDialog').setAttribute('aria-label',t('close'));$('zoomIn').setAttribute('aria-label',t('zoomIn'));$('zoomOut').setAttribute('aria-label',t('zoomOut'));$('downloadNewick').title=t('newickHint');renderControls();evolutionUI?.localise();extras?.localise();if(state.tree){renderHeadings();renderDetail();renderer.schedule();}if($('libraryDialog').open)renderDialog();persist();}
 function renderControls(){if(!manifest)return;$('datasetSelect').innerHTML=manifest.datasets.map(d=>`<option value="${d.id}">${esc(t(d.titleKey))}</option>`).join('');$('datasetSelect').value=state.dataset;$('lineageFilters').innerHTML=groups.map(g=>`<button data-lineage="${g}" style="--clade-color:${COLORS[g]}" aria-pressed="${g===state.group}">${esc(t(g))}</button>`).join('');$('catalogueCount').textContent=num(catalogue.taxa.length,0)+' '+t('records');document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));}
 
@@ -296,6 +301,17 @@ function exportCsv(){const rows=[['source_tree','terminal_label','tree_age_Ma','
 function updateDebug(){if(!state.tree)return;document.body.dataset.tree=state.dataset;document.body.dataset.view=state.view;document.body.dataset.tips=String(view?.leaves.length||0);document.body.dataset.selected=state.record?.latinName||state.selected?.display||state.selected?.id||'';}
 
 function bind(){
+ const newSpeciesToggle=$('showNewSpecies');
+ newSpeciesToggle.checked=state.showNewSpecies;
+ newSpeciesToggle.addEventListener('change',()=>{
+  state.showNewSpecies=newSpeciesToggle.checked;
+  if(state.tree){
+   applyPlacementOverlay();
+   renderSourceMetrics();
+  }
+  updateScoreLink(state.record?.latinName||state.selected?.display);
+  persist();
+ });
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLocale(b.dataset.lang)));
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view;rebuildView();persist();}));
  $('lineageFilters').addEventListener('click',e=>{const b=e.target.closest('[data-lineage]');if(!b)return;state.group=b.dataset.lineage;state.branch=null;rebuildView();const candidates=view.leaves;const match=candidates.find(n=>n.data.name?.startsWith(state.group==='basilosaurids'?'Cynthiacetus_peruvianus':state.group==='physeteroids'?'Livyatan_melvillei':'Orcinus_orca'));if(match)selectNode(match.data);persist();});
