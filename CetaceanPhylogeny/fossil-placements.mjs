@@ -1,3 +1,5 @@
+import {chineseTaxonAliases,localTaxonName} from './taxon-labels.mjs';
+
 const $=id=>document.getElementById(id);
 const escape = value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const param=new URLSearchParams(location.search);
@@ -9,6 +11,8 @@ const speciesBox=$('species');
 const tr=(en,zh)=>ui==='zh'?zh:en;
 const safeLink=url=>typeof url==='string'&&url.startsWith('https://')?url:'';
 const norm=text=>String(text).toLocaleLowerCase(ui).trim();
+const label=name=>localTaxonName(name,ui);
+const splitLabel=split=>split.replaceAll('_',' ').split(/( \+ | \| )/u).map((value,index)=>index%2?value:label(value)).join('');
 const atlasLink=(record,related=false)=>{
   const options=new URLSearchParams({lang:atlasLanguage,taxon:related?record.relatedTree.label:record.latinName});
   if (related) options.set('tree',record.relatedTree.id);
@@ -16,9 +20,9 @@ const atlasLink=(record,related=false)=>{
 };
 function renderSpecies(){
   const query=norm($('filter').value);
-  const filtered=records.filter(r=>norm([r.latinName,r.group,r.placementTitle,r.locality,...(r.aliases||[])].join(' ')).includes(query));
+  const filtered=records.filter(r=>norm([r.latinName,r.group,r.placementTitle,r.locality,...(r.aliases||[]),...chineseTaxonAliases(r.latinName)].join(' ')).includes(query));
   speciesBox.innerHTML=filtered.map(r=>`<article class="card" id="${escape(r.placementSlug)}">
-    <h3><i>${escape(r.latinName)}</i></h3><p class="meta">${escape([r.group,r.ageText?.[ui]||r.ageText?.en,r.locality].filter(Boolean).join(' · '))}</p>
+    <h3><i>${escape(label(r.latinName))}</i></h3>${label(r.latinName)!==r.latinName?`<small><i>${escape(r.latinName)}</i></small>`:''}<p class="meta">${escape([r.group,r.ageText?.[ui]||r.ageText?.en,r.locality].filter(Boolean).join(' · '))}</p>
     <p>${escape(r.placementNotes[ui])}</p><div class="links">
     ${safeLink(r.sourceURL)?`<a href="${escape(r.sourceURL)}">${tr('Primary paper','原始论文')}</a>`:''}
     ${safeLink(r.placementSupplement)?`<a href="${escape(r.placementSupplement)}">${tr('Related study or data','相关研究或数据')}</a>`:''}
@@ -32,7 +36,7 @@ function renderScores(){
   const count=rows[0][4];
   scoreBox.innerHTML=`<p>${tr('Comparable characters','可比较性状')} · ${escape(count)}</p>
    <div class="table-wrap"><table><thead><tr><th scope="col">${tr('Unrooted split','无根划分')}</th><th scope="col">${tr('Minimum changes','最少变化')}</th></tr></thead>
-   <tbody>${rows.map(row=>`<tr${row[8]==='0'?' class="best"':''}><th scope="row">${escape(row[6].replaceAll('_',' '))}</th><td>${escape(row[7])}</td></tr>`).join('')}</tbody></table></div>`;
+   <tbody>${rows.map(row=>`<tr${row[8]==='0'?' class="best"':''}><th scope="row">${escape(splitLabel(row[6]))}</th><td>${escape(row[7])}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function renderCopy(){
   document.documentElement.lang=ui;

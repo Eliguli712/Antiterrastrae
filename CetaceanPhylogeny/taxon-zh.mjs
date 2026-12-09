@@ -1,5 +1,7 @@
+import {cetusPrefixes} from './cetus-prefix-zh.mjs';
+
 // Chinese display names and search aliases. Scientific tree identities stay intact.
-export const chineseTaxonSources = Object.freeze({"atlas-translation":{"label":"古鲸拟译名 · 依据学名及原始描述"},"modern-author": {"label": "作者用名《非滤食性海洋捕食者》第6版（2026-09-18）"}, "author": {"label": "《论利维坦鲸的本性》及修订版 De natura Livyatanis"}, "fisheries": {"label": "中国水产科学研究院黄海水产研究所鲸类识别与检索系统", "url": "https://www.ysfri.ac.cn/info/1108/60898.htm"}, "gazette": {"label": "《海洋保育类野生动物名录》", "url": "https://www.oca.gov.tw/ch/home.jsp?id=455&parentpath=0%2C296%2C354"}, "cites": {"label": "《濒危野生动植物种国际贸易公约》中文附录", "url": "https://www.forestry.gov.cn/u/cms/www/202603/07094239sawe.pdf"}, "smm-translation": {"label": "海洋哺乳动物学会英文俗名的中文译称", "url": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"}, "edna": {"label": "《利用环境DNA揭示南海鲸类与鱼类资源的关系》", "url": "https://doi.org/10.15886/j.cnki.hdxbzkb.2024041601"}, "ivpp": {"label": "《基干鲸类的多样性及其与中兽和偶蹄类的系统关系》", "url": "https://www.vertpala.ac.cn/EN/Y2015/V53/I2/153"}, "synonym": {"label": "图谱资料中的历史异名或其他属组合"}, "atlas": {"label": "图谱既有中文名称"}, "scientific": {"label": "数据源学名", "url": "https://www.iczn.org/outreach/faqs/"}});
+export const chineseTaxonSources = Object.freeze({"phonetic-genus":{"label":"按学名音译的图谱中文名"},"atlas-translation":{"label":"古鲸拟译名 · 依据学名及原始描述"},"modern-author": {"label": "作者用名《非滤食性海洋捕食者》第6版（2026-09-18）"}, "author": {"label": "《论利维坦鲸的本性》及修订版 De natura Livyatanis"}, "fisheries": {"label": "中国水产科学研究院黄海水产研究所鲸类识别与检索系统", "url": "https://www.ysfri.ac.cn/info/1108/60898.htm"}, "gazette": {"label": "《海洋保育类野生动物名录》", "url": "https://www.oca.gov.tw/ch/home.jsp?id=455&parentpath=0%2C296%2C354"}, "cites": {"label": "《濒危野生动植物种国际贸易公约》中文附录", "url": "https://www.forestry.gov.cn/u/cms/www/202603/07094239sawe.pdf"}, "smm-translation": {"label": "海洋哺乳动物学会英文俗名的中文译称", "url": "https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/"}, "edna": {"label": "《利用环境DNA揭示南海鲸类与鱼类资源的关系》", "url": "https://doi.org/10.15886/j.cnki.hdxbzkb.2024041601"}, "ivpp": {"label": "《基干鲸类的多样性及其与中兽和偶蹄类的系统关系》", "url": "https://www.vertpala.ac.cn/EN/Y2015/V53/I2/153"}, "synonym": {"label": "图谱资料中的历史异名或其他属组合"}, "atlas": {"label": "图谱既有中文名称"}, "scientific": {"label": "数据源学名", "url": "https://www.iczn.org/outreach/faqs/"}});
 
 const entries = new Map(Object.entries({
   "aegyptocetus tarfa": ["atlas-translation", "塔尔法埃及鲸"],
@@ -83,6 +85,7 @@ const entries = new Map(Object.entries({
   "cetartiodactyla": ["ivpp", "鲸偶蹄目"],
   "chordata": ["gazette", "脊索动物门"],
   "cynthiacetus": ["author", "辛西娅鲸属"],
+  "cynthiacetus maxwelli": ["phonetic-genus", "麦斯韦尔辛西娅鲸"],
   "cynthiacetus peruvianus": ["author", "秘鲁辛西娅鲸", "丰饶嫉世鲸"],
   "delphinapterus leucas": ["modern-author", "白鲸"],
   "delphinidae": ["fisheries", "海豚科"],
@@ -276,6 +279,15 @@ export function chineseTaxon(scientificName) {
   const scientific = String(scientificName ?? '').trim();
   const key = scientific.normalize('NFKC').replace(/[_\s]+/gu, ' ').toLowerCase();
   const entry = entries.get(key);
+  const cetus = key.match(/^(?:(cf\.?|aff\.?|\?) )?([a-z]+cetus)(?: (.+))?$/u);
+  if (cetus && Object.hasOwn(cetusPrefixes,cetus[2])) {
+    const [,qualifier,genus,remainder]=cetus, genusLabel=cetusPrefixes[genus]+'鲸';
+    const former=entries.get(genus)?.[1].replace(/属$/u,'');
+    const old=entry?.[1], aliases=[...new Set([old,...(entry?.slice(2)||[])].filter(Boolean))];
+    const existing=old?.endsWith(genusLabel)?old:old&&former&&old.endsWith(former)?old.slice(0,-former.length)+genusLabel:null;
+    const reconstructed=existing||[qualifier,genusLabel,remainder].filter(Boolean).join(' ');
+    return {label:reconstructed,scientific,source:reconstructed===old?entry[0]:'phonetic-genus',aliases:aliases.filter(alias=>alias!==reconstructed)};
+  }
   if (!entry) return { label: scientific, scientific, source: 'scientific', aliases: [] };
   const [source, label, ...aliases] = entry;
   return { label, scientific, source, aliases };

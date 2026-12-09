@@ -1,0 +1,711 @@
+{
+  "Aureia rerehua": {
+    "sourceURL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11459759/pdf/#page=11",
+    "anchors": [
+      {
+        "taxa": [
+          "Otekaikea_huata",
+          "Otekaikea_marplesi",
+          "Awamokoa_tokarahi"
+        ],
+        "relation": "clade",
+        "reason": "Meekin et al. recovered the Aureia and OU 22709 pair near Otekaikea and Awamokoa across weighting schemes."
+      },
+      {
+        "taxa": [
+          "Otekaikea_huata",
+          "Otekaikea_marplesi"
+        ],
+        "relation": "clade",
+        "reason": "The named Otekaikea pair is the nearest sampled counterpart to the Aureia and OU 22709 pair."
+      },
+      {
+        "taxa": [
+          "Waipatia_maerewhenua"
+        ],
+        "relation": "context",
+        "reason": "A broad waipatiid-like stem-odontocete comparison in a reduced source tree."
+      },
+      {
+        "taxa": [
+          "Otekaikea_huata"
+        ],
+        "relation": "context",
+        "reason": "Reference to one sampled representative of the published lineage. The source view can separate other reference terminals."
+      }
+    ],
+    "notes": "OU 22709 is the recovered sister and absent from the ten atlas datasets. The preferred unweighted result places Aureia outside Platanistoidea."
+  },
+  "Echericetus novellus": {
+    "sourceURL": "https://doi.org/10.1017/jpa.2023.80",
+    "anchors": [
+      {
+        "taxa": [
+          "Yamatocetus_canaliculatus",
+          "Eomysticetus_whitmorei",
+          "Tokarahia_kauaeroa"
+        ],
+        "relation": "clade",
+        "reason": "These are sampled eomysticetid reference branches."
+      },
+      {
+        "taxa": [
+          "Eomysticetus_whitmorei",
+          "Tokarahia_kauaeroa"
+        ],
+        "relation": "clade",
+        "reason": "A sampled subset of Eomysticetidae."
+      },
+      {
+        "taxa": [
+          "Eomysticetus_withmorei"
+        ],
+        "relation": "context",
+        "reason": "This source spells its eomysticetid comparator Eomysticetus withmorei."
+      }
+    ],
+    "notes": "Early-diverging eomysticetid in the authors’ analysis. The atlas highlight identifies a sampled family reference."
+  },
+  "Eolipotes japonicus": {
+    "sourceURL": "https://doi.org/10.2517/PR220027",
+    "anchors": [
+      {
+        "taxa": [
+          "Parapontoporia_sternbergi",
+          "Parapontoporia_wilsoni"
+        ],
+        "relation": "clade",
+        "reason": "The source topology allies Eolipotes more closely with Parapontoporia than with Lipotes."
+      },
+      {
+        "taxa": [
+          "Lipotes_vexillifer"
+        ],
+        "relation": "context",
+        "reason": "A living-lineage reference for Lipotidae when the fossil comparators are absent."
+      }
+    ]
+  },
+  "Fucaia humilis": {
+    "sourceURL": "https://doi.org/10.1016/j.cub.2024.03.011",
+    "anchors": [
+      {
+        "taxa": [
+          "Fucaia_buelli",
+          "Fucaia_goedertorum"
+        ],
+        "relation": "clade",
+        "reason": "Both published matrices place Fucaia humilis near the other two Fucaia species."
+      },
+      {
+        "taxa": [
+          "Chonecetus_goedertorum"
+        ],
+        "relation": "context",
+        "reason": "This source uses a historical binomial for Fucaia goedertorum, a congener."
+      },
+      {
+        "taxa": [
+          "Aetiocetus_weltoni",
+          "Aetiocetus_cotylalveus"
+        ],
+        "relation": "clade",
+        "reason": "A sampled aetiocetid family reference without a congener."
+      }
+    ]
+  },
+  "Glaucabalaena inopinata": {
+    "sourceURL": "https://doi.org/10.3390/d16090547",
+    "anchors": [
+      {
+        "taxa": [
+          "Gricetoides_aurorae"
+        ],
+        "relation": "sister",
+        "reason": "The published tree groups Glaucabalaena with Gricetoides aurorae."
+      },
+      {
+        "taxa": [
+          "Eschrichtioides_gastaldii",
+          "Eschrichtius_robustus"
+        ],
+        "relation": "clade",
+        "reason": "Sampled eschrichtiid relatives provide a family location."
+      }
+    ]
+  },
+  "Incakujira fordycei": {
+    "sourceURL": "https://www.gmnh.pref.gunma.jp/wp-content/uploads/bulletin28_01.pdf",
+    "anchors": [
+      {
+        "taxa": [
+          "Incakujira_anillodefuego"
+        ],
+        "relation": "context",
+        "reason": "Incakujira anillodefuego is the named congener and type species used as the principal comparison."
+      },
+      {
+        "taxa": [
+          "Balaenoptera_physalus",
+          "Megaptera_novaeangliae"
+        ],
+        "relation": "clade",
+        "reason": "Sampled rorqual family context."
+      }
+    ]
+  },
+  "Mamaziphius reyesi": {
+    "sourceURL": "https://www.boa.unimib.it/handle/10281/480847",
+    "anchors": [
+      {
+        "taxa": [
+          "Berardius_arnuxii",
+          "Berardius_bairdii"
+        ],
+        "relation": "sister",
+        "reason": "The primary analysis places Mamaziphius inside crown Ziphiidae as sister to Berardiinae, represented here by Berardius."
+      },
+      {
+        "taxa": [
+          "Berardius_bairdii"
+        ],
+        "relation": "context",
+        "reason": "A Berardiinae representative when the other sampled Berardius label is absent."
+      }
+    ]
+  },
+  "Miodelphinus miensis": {
+    "sourceURL": "https://doi.org/10.1080/14772019.2024.2378783",
+    "anchors": [
+      {
+        "taxa": [
+          "Squalodelphis_fabianii",
+          "Notocetus_vanbenedeni",
+          "Huaridelphis_raimondii"
+        ],
+        "relation": "clade",
+        "reason": "The description identifies a squalodelphinid; these are published members of the family."
+      },
+      {
+        "taxa": [
+          "Squalodelphis_fabianii",
+          "Notocetus_vanbenedeni"
+        ],
+        "relation": "clade",
+        "reason": "A sampled subset of Squalodelphinidae."
+      },
+      {
+        "taxa": [
+          "Platanista"
+        ],
+        "relation": "context",
+        "reason": "An extant platanistoid representative in the family-specific tree extract. Squalodelphinids fall outside that extract."
+      }
+    ]
+  },
+  "Pebanista yacuruna": {
+    "sourceURL": "https://doi.org/10.1126/sciadv.adk6320",
+    "anchors": [
+      {
+        "taxa": [
+          "Pebanista"
+        ],
+        "relation": "context",
+        "reason": "The published four-tip extract contains the matching source label at genus rank."
+      },
+      {
+        "taxa": [
+          "Platanista_gangetica"
+        ],
+        "relation": "sister",
+        "reason": "The original phylogeny recovers Pebanista as sister to Platanista. Platanista gangetica is the atlas’s platanistid representative."
+      },
+      {
+        "taxa": [
+          "Platanista"
+        ],
+        "relation": "sister",
+        "reason": "The original phylogeny recovers Pebanista and Platanista as sisters."
+      }
+    ],
+    "scope": [
+      "platanistidae"
+    ],
+    "contextLink": "./atlas.html?tree=platanistidae-2024-extract&taxon=Pebanista+yacuruna"
+  },
+  "Romaleodelphis pollerspoecki": {
+    "sourceURL": "https://doi.org/10.1080/02724634.2024.2401503",
+    "anchors": [
+      {
+        "taxa": [
+          "Chilcacetus_cavirhinus",
+          "Argyrocetus_bakersfieldensis"
+        ],
+        "relation": "context",
+        "reason": "The original polytomy includes Chilcacetus and Argyrocetus bakersfieldensis among other lineages, without a resolved sister."
+      },
+      {
+        "taxa": [
+          "Chilcacetus_cavirhinus"
+        ],
+        "relation": "context",
+        "reason": "An archaic odontocete neighbour in the original polytomy."
+      },
+      {
+        "taxa": [
+          "Squalodon_calvertensis"
+        ],
+        "relation": "context",
+        "reason": "A broad archaic odontocete reference in a dataset without closer labels."
+      }
+    ]
+  },
+  "Tohoraonepu nihokaiwaiu": {
+    "sourceURL": "https://doi.org/10.1080/03036758.2023.2297696",
+    "anchors": [
+      {
+        "taxa": [
+          "Kekenodon_onamata"
+        ],
+        "relation": "context",
+        "reason": "A named member of Kekenodontidae present in the atlas. OU 22023 is the recovered sister specimen."
+      },
+      {
+        "taxa": [],
+        "feature": "crown",
+        "incoming": true,
+        "relation": "stem",
+        "reason": "Corrie and Fordyce place Kekenodontidae crownward of the sampled basilosaurids and outside Neoceti. The indicated stem edge is a reference to that interval when this source tree omits Kekenodon."
+      }
+    ],
+    "notes": "The published Kekenodontidae is weakly supported and lies crownward of the sampled basilosaurids. Do not treat the basilosaurid context as a family assignment.",
+    "contextLink": "./kekenodontid-trees.html",
+    "fossilAgeMa": [
+      25.2,
+      27.3
+    ],
+    "fossilAgeBasis": "Duntroonian age range reported for the Kokoamu Greensand type locality"
+  },
+  "Albacetus salvifactus": {
+    "sourceURL": "https://iris.unito.it/handle/2318/2117816",
+    "anchors": [
+      {
+        "taxa": [
+          "Herentalia_nigra",
+          "Brandtocetus_chongulek",
+          "Ciuciulea_davidi",
+          "Tranatocetus_argillarius"
+        ],
+        "relation": "clade",
+        "reason": "The primary analyses identify a North Atlantic–Paratethyan cetotheriid group that contains Albacetus and these allied genera."
+      },
+      {
+        "taxa": [
+          "Ciuciulea_davidi",
+          "Tranatocetus_argillarius"
+        ],
+        "relation": "clade",
+        "reason": "Sampled close relatives from the published cetotheriid group."
+      },
+      {
+        "taxa": [
+          "Cetotherium_rathkii",
+          "Piscobalaena_nana"
+        ],
+        "relation": "clade",
+        "reason": "A broad cetotheriid reference if the more closely allied genera are absent."
+      },
+      {
+        "taxa": [
+          "Herentalia_nigra"
+        ],
+        "relation": "context",
+        "reason": "Reference to one sampled representative of the published lineage. The source view can separate other reference terminals."
+      }
+    ]
+  },
+  "Chilcacetus ullujayensis": {
+    "sourceURL": "https://doi.org/10.5252/geodiversitas2025v47a9",
+    "anchors": [
+      {
+        "taxa": [
+          "Chilcacetus_cavirhinus"
+        ],
+        "relation": "context",
+        "reason": "This is the type species and sampled congener. The paper distinguishes C. ullujayensis from it using the holotype and referred material."
+      },
+      {
+        "taxa": [
+          "Papahu_taitapu"
+        ],
+        "relation": "context",
+        "reason": "Broad context among archaic homodont odontocetes."
+      }
+    ]
+  },
+  "Cochimicetus convexus": {
+    "sourceURL": "https://palaeo-electronica.org/content/2025/5402-an-eomysticetidae-from-mexico",
+    "anchors": [
+      {
+        "taxa": [
+          "Yamatocetus_canaliculatus",
+          "Eomysticetus_whitmorei",
+          "Tokarahia_kauaeroa"
+        ],
+        "relation": "clade",
+        "reason": "These are sampled eomysticetid reference branches."
+      },
+      {
+        "taxa": [
+          "Eomysticetus_whitmorei",
+          "Tokarahia_kauaeroa"
+        ],
+        "relation": "clade",
+        "reason": "A sampled subset of the more crownward eomysticetids in the description."
+      },
+      {
+        "taxa": [
+          "Eomysticetus_withmorei"
+        ],
+        "relation": "context",
+        "reason": "This source spells its eomysticetid comparator Eomysticetus withmorei."
+      }
+    ],
+    "notes": "Cochimicetus positions near the base of Eomysticetidae and the precise ordering varies with weighting."
+  },
+  "Eophyseter damarcoi": {
+    "sourceURL": "https://doi.org/10.54103/2039-4942/22338",
+    "anchors": [
+      {
+        "taxa": [
+          "Idiophyseter_merriami",
+          "Aulophyseter_morricei",
+          "Physeter_macrocephalus"
+        ],
+        "relation": "clade",
+        "reason": "The source analysis groups these three comparators and Eophyseter within Physeteridae; Eophyseter remains basal or unresolved."
+      },
+      {
+        "taxa": [
+          "Aulophyseter_morricei",
+          "Physeter_macrocephalus"
+        ],
+        "relation": "clade",
+        "reason": "A sampled subset of the same physeterid lineage."
+      },
+      {
+        "taxa": [
+          "Physeter_macrocephalus"
+        ],
+        "relation": "context",
+        "reason": "The living physeterid reference."
+      },
+      {
+        "taxa": [
+          "Idiophyseter_merriami"
+        ],
+        "relation": "context",
+        "reason": "Reference to one sampled representative of the published lineage. The source view can separate other reference terminals."
+      }
+    ]
+  },
+  "Flandriacetus gijseni": {
+    "sourceURL": "https://doi.org/10.5281/zenodo.17880020",
+    "anchors": [
+      {
+        "taxa": [
+          "Messapicetus_gregarius",
+          "Messapicetus_longirostris"
+        ],
+        "relation": "clade",
+        "reason": "The source places Flandriacetus just stemward of the Messapicetus group within Messapicetiformes."
+      },
+      {
+        "taxa": [
+          "Ziphirostrum_marginatum",
+          "Dagonodum_mojnum"
+        ],
+        "relation": "clade",
+        "reason": "Other sampled Messapicetiformes in the same published analysis."
+      }
+    ]
+  },
+  "Janjucetus dullardi": {
+    "sourceURL": "https://doi.org/10.1093/zoolinnean/zlaf090",
+    "anchors": [
+      {
+        "taxa": [
+          "Janjucetus_hunderi"
+        ],
+        "relation": "sister",
+        "reason": "All analyses in the original description pair the two Janjucetus species."
+      },
+      {
+        "taxa": [
+          "Mammalodon_colliveri"
+        ],
+        "relation": "context",
+        "reason": "A mammalodontid family reference."
+      }
+    ]
+  },
+  "Megabalaena sapporoensis": {
+    "sourceURL": "https://doi.org/10.26879/1549",
+    "anchors": [
+      {
+        "taxa": [
+          "Eubalaena_ianitrix",
+          "Eubalaena_shinshuensis"
+        ],
+        "relation": "context",
+        "reason": "These are sampled members of the unresolved Balaenidae polytomy in the equal-weights analysis."
+      },
+      {
+        "taxa": [
+          "Eubalaena_ianitrix",
+          "Balaena_mysticetus"
+        ],
+        "relation": "clade",
+        "reason": "A sampled balaenid family reference."
+      },
+      {
+        "taxa": [
+          "Eubalaena_ianitrix"
+        ],
+        "relation": "context",
+        "reason": "An available member of the implied-weights group with Charadrobalaena and Antwerpibalaena."
+      }
+    ],
+    "notes": "The exact position is weighting-dependent. Equal weights leave Megabalaena unresolved in a balaenid polytomy."
+  },
+  "Ankylorhiza serratidens": {
+    "sourceURL": "https://app.pan.pl/article/item/app011492024.html",
+    "placement": "Ankylorhiza, a stem odontocete. The describing study diagnoses a separate species and does not establish an exclusive sister pairing.",
+    "fossilAgeMa": [
+      28.43,
+      28.75
+    ],
+    "anchors": [
+      {
+        "taxa": [
+          "Ankylorhiza tiedemani",
+          "Ankylorhiza sp CCNHM 1075"
+        ],
+        "relation": "clade",
+        "reason": "The new species and the two sampled labels are Ankylorhiza. CCNHM 1075 is a separate unnamed specimen. The new holotype is CCNHM 105."
+      },
+      {
+        "taxa": [
+          "Ankylorhiza tiedemani"
+        ],
+        "relation": "clade",
+        "reason": "This tree samples the named congener. The annotation represents the genus, with no proposed within-genus branching order."
+      },
+      {
+        "taxa": [
+          "Agorophius spp"
+        ],
+        "relation": "context",
+        "reason": "An early odontocete comparator in the restricted basilosaurid sample."
+      },
+      {
+        "taxa": [
+          "Agorophius"
+        ],
+        "relation": "context",
+        "reason": "An early odontocete outgroup comparator in the restricted physeteroid sample."
+      }
+    ]
+  },
+  "Calafiacetus longipinna": {
+    "sourceURL": "https://doi.org/10.1080/14772019.2026.2693556",
+    "placement": "An early member of Chaeomysticeti from El Cien. Paper authors provide a morphology matrix (MorphoBank X31367).",
+    "anchors": [
+      {
+        "taxa": [
+          "Eomysticetus whitmorei",
+          "Balaenoptera acutorostrata"
+        ],
+        "relation": "clade",
+        "reason": "These early and living baleen-bearing mysticetes bracket the relevant sampled chaeomysticete lineage. The published label is shown at clade scale without specifying a sister taxon."
+      },
+      {
+        "taxa": [
+          "Eomysticetus withmorei"
+        ],
+        "relation": "context",
+        "reason": "This restricted tree has an early chaeomysticete comparator. The original source spells its label Eomysticetus withmorei."
+      },
+      {
+        "taxa": [
+          "Eomysticetus whitmorei"
+        ],
+        "relation": "context",
+        "reason": "Early chaeomysticete reference when this source tree separates the documented early and crown representatives."
+      }
+    ]
+  },
+  "Fordycetus taitonga": {
+    "sourceURL": "https://doi.org/10.1080/02724634.2026.2641081",
+    "placement": "Squalodelphinidae, a fossil platanistoid family.",
+    "fossilAgeMa": [
+      15.9,
+      21.7
+    ],
+    "fossilAgeBasis": "Cited formation interval",
+    "anchors": [
+      {
+        "taxa": [
+          "Notocetus vanbenedeni",
+          "Huaridelphis raimondii",
+          "Phocageneus venustus"
+        ],
+        "relation": "clade",
+        "reason": "The original description assigns the fossil to Squalodelphinidae. These labels sample the family in the atlas; the family annotation leaves internal relationships unresolved."
+      },
+      {
+        "taxa": [
+          "Notocetus vanbenedeni",
+          "Huaridelphis raimondii"
+        ],
+        "relation": "clade",
+        "reason": "Both sampled labels belong to the published family."
+      },
+      {
+        "taxa": [
+          "Platanista"
+        ],
+        "relation": "context",
+        "reason": "The restricted extract samples Platanistidae. It provides a platanistoid comparison for Fordycetus, a squalodelphinid outside that extract."
+      }
+    ]
+  },
+  "Kalakocetus aurorae": {
+    "sourceURL": "https://www.nature.com/articles/s41559-026-03055-9",
+    "placement": "First diverging cetacean in the authors’ topology. Attach as stemward of the rest of the sampled whales.",
+    "anchors": [
+      {
+        "taxa": [],
+        "relation": "stem",
+        "reason": "The authors recover the first offshoot of Cetacea. A root label is appropriate in a tree of broad Cetacea only.",
+        "datasets": [
+          "cetacea-time",
+          "cetacea-strict",
+          "safe-time",
+          "risky-time",
+          "safe-strict",
+          "risky-strict"
+        ]
+      }
+    ]
+  },
+  "Mesokentriodon protohumboldti": {
+    "sourceURL": "https://doi.org/10.5252/geodiversitas2026v48a3",
+    "placement": "Kentriodontidae, an early delphinidan. Recovered in the clade of Kentriodon pernix under multiple parameter settings.",
+    "fossilAgeMa": [
+      12.6,
+      14.7
+    ],
+    "fossilAgeBasis": "P0 allomember for the three specimens",
+    "anchors": [
+      {
+        "taxa": [
+          "Kentriodon pernix"
+        ],
+        "relation": "clade",
+        "reason": "The describing analyses consistently recover the new taxon in the clade that includes the type species Kentriodon pernix. Membership changes among implied-weighting runs."
+      }
+    ]
+  },
+  "Miminiacetus barrancai": {
+    "sourceURL": "https://www.tandfonline.com/doi/full/10.1080/14772019.2026.2703036",
+    "placement": "Delphinida. Recovered as sister to Miminiacetus pappus.",
+    "anchors": [
+      {
+        "taxa": [
+          "Liolithax pappus"
+        ],
+        "relation": "sister",
+        "reason": "The paper finds Miminiacetus barrancai and Miminiacetus pappus to be sisters. Liolithax pappus is the older combination retained by this source tree."
+      }
+    ]
+  },
+  "Miophyseter gunmaensis": {
+    "sourceURL": "https://www.tandfonline.com/doi/full/10.1080/02724634.2026.2702084",
+    "placement": "New Miophyseter species with a native sampled terminal in the Kimura & Hasegawa 2026 tree.",
+    "anchors": [
+      {
+        "taxa": [
+          "Miophyseter chitaensis"
+        ],
+        "relation": "clade",
+        "reason": "Where the new terminal is already present, select it directly. Otherwise M. chitaensis represents its published genus."
+      },
+      {
+        "taxa": [
+          "Physeter macrocephalus",
+          "Kogia breviceps"
+        ],
+        "relation": "stem",
+        "reason": "This older tree omits both Miophyseter species. Project the lineage to the stem of crown Physeteroidea as a broad reference, consistent with published physeteroid placement."
+      }
+    ]
+  },
+  "Pterocetus diamantinae": {
+    "sourceURL": "https://www.nature.com/articles/s41586-026-10546-z",
+    "placement": "Ziphiidae. The analysis and diagnostic characters support a grouping with its congener Pterocetus benguelae. The 5.3 Ma assemblage range is not a date for the holotype.",
+    "anchors": [
+      {
+        "taxa": [
+          "Pterocetus benguelae"
+        ],
+        "relation": "sister",
+        "reason": "The authors’ phylogenetic analysis groups the two congeneric species. The deep and broad antorbital notch is the added shared derived state."
+      }
+    ]
+  },
+  "Quasibalaena portisantuerpiae": {
+    "sourceURL": "https://www.mdpi.com/2076-3263/16/10/417",
+    "placement": "Balaenidae, recovered as sister to Balaena mysticetus in the paper’s strict consensus. Bootstrap support for the relevant internal branches is below 50.",
+    "fossilAgeMa": [
+      4.4,
+      5
+    ],
+    "fossilAgeBasis": "Kattendijk Formation depositional estimate",
+    "anchors": [
+      {
+        "taxa": [
+          "Balaena mysticetus"
+        ],
+        "relation": "sister",
+        "reason": "Figure 18 gives the bowhead whale sister relationship. Its morphological bootstrap support is below 50."
+      }
+    ]
+  },
+  "Scaphokogia huachafo": {
+    "sourceURL": "https://www.nature.com/articles/s42003-026-11074-2",
+    "placement": "A derived Scaphokogia within Scaphokogiinae, Kogiidae.",
+    "fossilAgeMa": [
+      5.6,
+      6.3
+    ],
+    "fossilAgeBasis": "Fossil-bearing horizon at Aguada de Lomas",
+    "anchors": [
+      {
+        "taxa": [
+          "Scaphokogia totajpe",
+          "Scaphokogia cochlearis"
+        ],
+        "relation": "clade",
+        "reason": "Figure 2 nests the new species within Scaphokogia. The existing congeners mark the genus without asserting resolution of conflicting branches across source trees."
+      },
+      {
+        "taxa": [
+          "Scaphokogia totajpe"
+        ],
+        "relation": "clade",
+        "reason": "The older source retains one member of Scaphokogia. Mark the documented genus relationship without resolving a species-level sister relationship."
+      }
+    ]
+  }
+}

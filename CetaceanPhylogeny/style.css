@@ -25,3 +25,19 @@
 .new-species-grid article p { margin: 0; }
 .new-species-grid article button { justify-self: start; text-align: left; font-style: italic; }
 .new-species-grid article a { overflow-wrap: anywhere; }
+
+.recent-placement-layer { position: absolute; inset: 0; pointer-events: none; }
+.recent-placement-layer button { position: absolute; z-index: 2; display: grid; place-items: center; min-width: 28px; min-height: 28px; padding: 2px 4px; transform: translate(-50%, -50%); pointer-events: auto; border: 1px solid #d9ad74; border-radius: 50%; color: #ffe9c2; background: #16313cf0; font: 700 11px/1 var(--sans); }
+.recent-placement-layer button[hidden] { display: none; }
+.recent-placement-layer button[aria-pressed=true], .recent-placement-layer button:hover, .recent-placement-layer button:focus-visible { z-index: 4; color: #183340; background: #ffdc9e; border-color: #ffe9c5; }
+.placement-context { padding: .75rem 1rem; border-top: 1px solid var(--line); }
+.placement-context summary { cursor: pointer; font-weight: 650; }
+.placement-context p, .placement-legend { font-size: .83rem; line-height: 1.45; }
+.context-chart { height: 490px; min-height: 340px; margin-block: .5rem; border-radius: .4rem; }
+.placement-status { color: #31515d; }
+#placement-count { margin-block: .5rem .25rem; font-weight: 700; font-size: .86rem; }
+.placement-legend { margin-block: .25rem .6rem; }
+@media (max-width: 730px) {
+ .context-chart { height: 420px; }
+ .intro-stats { flex-wrap: wrap; }
+}

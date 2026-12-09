@@ -166,3 +166,22 @@ input { accent-color:var(--mint) }
 .score-sweep {pointer-events:none;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:300;animation:sweep-score 1180ms ease-out both}
 @keyframes sweep-score {from {stroke-dashoffset:300;opacity:.95} to {stroke-dashoffset:0;opacity:0}}
 @media(prefers-reduced-motion:reduce){.score-sweep{display:none}}
+
+.lineage-superposition { padding: .8rem clamp(.9rem,2vw,1.9rem); border-top: 1px solid var(--line); }
+.lineage-superposition h3, #convergence-notes h4 { margin: .45rem 0; }
+.lineage-superposition p { color: var(--quiet); font-size: .85rem; line-height: 1.5; }
+.lineage-lane { display: grid; grid-template-columns: minmax(6rem,10rem) minmax(0,1fr) 2.1rem; gap: .55rem; align-items: center; margin: .25rem 0; font-size: .77rem; }
+.lineage-lane output { text-align: right; font-variant-numeric: tabular-nums; color: var(--mint); }
+.lineage-track { position: relative; display: block; height: .7rem; overflow: hidden; background: #0a202b; border-radius: .24rem; }
+.lineage-track i { position: absolute; inset-block: 0; background: var(--voice-colour); opacity: .44; }
+.lineage-track.sounding i { opacity: .8; }
+.lineage-track::after { position: absolute; content: ''; left: var(--cursor,0%); width: 2px; height: 100%; background: #fff0c6; }
+#convergence-notes { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .6rem; }
+#convergence-notes article { min-width: 0; padding: .65rem; border: 1px solid var(--line); border-radius: .4rem; }
+#convergence-notes button { padding: .32rem .48rem; font-size: .79rem; }
+#chart .convergence-link { stroke: #d6b5ef; stroke-width: 1.8; stroke-dasharray: 4 3; fill: none; pointer-events: none; }
+#chart .score-placement-link { stroke: #e5b274; stroke-width: 1.2; stroke-dasharray: 3 2; }
+#chart .score-placement-age { stroke: #dbb784; stroke-width: 2.5; }
+#chart .score-placement-dot { fill: #4a382c; stroke: #e4bd86; stroke-width: 1; }
+#chart .score-recent text { fill: #ffe8c0; font: 7.5px system-ui,sans-serif; }
+#chart .score-recent [role=button]:is(:hover,:focus-visible) circle { fill: #8e592d; }

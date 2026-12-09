@@ -22,7 +22,7 @@
 <main>
  <section class="intro">
   <div><p class="eyebrow" data-i18n="eyebrow">EVOLUTIONARY ATLAS · FOSSIL & LIVING WHALES</p><h1 data-i18n="headline">An atlas of deep time.</h1><p class="intro-copy" data-i18n="intro">Trace the branches from early whales to living ocean giants. Every tree keeps its published history.</p><p><a class="text-button" href="./research-explorer.html" data-i18n="researchExplorer">Research explorer</a> <a class="text-button" href="./research-sources.html" data-i18n="researchSources">Papers and data sources</a> <a class="text-button" href="./data-downloads.html" data-i18n="matrixDownloads">Data and matrices · CSV</a></p></div>
-  <div class="intro-stats"><div><strong id="uniqueCount">799</strong><span data-i18n="sourceLabels">source labels</span></div><div><strong id="datasetCount">10</strong><span data-i18n="treeStudies">tree views</span></div><div><strong>4</strong><span data-i18n="languages">languages</span></div></div>
+  <div class="intro-stats"><div><strong id="uniqueCount">826</strong><span id="uniqueCountLabel">Total unique labels</span></div><div><strong id="datasetCount">10</strong><span data-i18n="treeStudies">tree views</span></div><div><strong id="recentCount">28</strong><span id="recentCountLabel">new species</span></div><div><strong>4</strong><span data-i18n="languages">languages</span></div></div>
  </section>
  <section id="explorer" class="explorer" aria-label="Phylogenetic explorer">
   <aside class="lineage-rail">
@@ -43,6 +43,7 @@
     <div class="chart-pane" id="chartPane">
      <div class="chart-topline"><div><span id="treeStatus" class="source-chip"></span><h2 id="chartTitle">Cetacea</h2><p id="chartSub"></p></div><button id="fullScreenButton" class="icon-button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
      <canvas id="treeCanvas" tabindex="0" role="img" aria-label="Interactive cetacean phylogeny"></canvas>
+     <div id="recent-placement-layer" class="recent-placement-layer" role="group" aria-label="New species on this tree"></div>
      <div id="loading" class="loading"><span class="loading-ring"></span><p data-i18n="loading">Reading the branches…</p></div>
      <div id="emptyState" class="empty-state" hidden><h3 data-i18n="emptyTitle">Choose another source tree</h3><p data-i18n="emptyCopy">This lineage has no terminal in the selected comparison.</p><button id="emptyReset" data-i18n="allCetacea">All Cetacea</button></div>
      <div id="hoverTooltip" class="hover-tooltip" hidden></div>
@@ -52,6 +53,15 @@
     <aside id="detailPanel" class="detail-panel" aria-live="polite"></aside>
    </div>
    <div id="source-metrics" class="source-metrics" aria-live="polite"></div>
+   <details id="placement-context" class="placement-context" hidden>
+    <summary id="placement-context-title">Whole-cetacean context</summary>
+    <p id="placement-context-note"></p>
+    <div class="chart-pane context-chart">
+     <canvas id="contextTreeCanvas" tabindex="0" role="img" aria-label="Whole-cetacean context"></canvas>
+     <div id="context-placement-layer" class="recent-placement-layer" role="group" aria-label="New species in the whole-cetacean context"></div>
+    </div>
+    <button type="button" class="text-button" id="context-fit">Fit</button>
+   </details>
    <details id="recent-species-track" class="recent-species-track"><summary>New species · 2024–2026</summary></details>
    <footer class="workspace-footer"><span id="sourceCitation"></span><div><button id="catalogueFooter" data-i18n="recent">Recent literature</button><button id="downloadNewick">Newick</button><button id="downloadSvg">SVG</button><button id="downloadCsv">CSV</button><button id="shareButton" data-i18n="share">Share view</button></div></footer>
   </div>

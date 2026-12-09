@@ -82,6 +82,7 @@ export class TreeRenderer{
    c.restore();
   }
   for(const h of this.provisional||[]){const n=this.view.nodes.find(n=>n.data.id===h.anchor);if(!n)continue;const p=this.point(n),sign=p.x>this.w/2?-1:1;c.save();c.setLineDash([4,4]);c.strokeStyle='#f1c67b';c.lineWidth=1.3;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+sign*70,p.y-35);c.stroke();c.font='14px system-ui';c.fillStyle='#f1d09b';c.textAlign=sign<0?'right':'left';c.fillText(h.name+' [hypothesis]',p.x+sign*76,p.y-37);c.restore();}
+  this.placementLayer?.draw(this);
   c.restore();
   if(this.view.kind==='radial'&&this.camera.k<1.4){const p=this.xy(0,0);if(p.x>60&&p.x<this.w-60&&p.y>145&&p.y<this.h-85){c.textAlign='center';c.font='italic 15px Georgia,serif';c.fillStyle='#b7d0d84d';c.fillText(treeLabel(this.view.leaves.length>100?'Cetacea':this.meta.source==='marx'?'Pelagiceti':'Physeteroidea'),p.x,p.y-3);c.font='12px system-ui,sans-serif';c.fillStyle='#6d94a46e';c.fillText(this.view.leaves.length+' '+this.t('tips'),p.x,p.y+15);}}
  }

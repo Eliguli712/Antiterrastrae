@@ -31,10 +31,15 @@
      <label><span data-copy="displayMode">View</span><select id="score-view">
        <option value="both" data-copy="bothViews">Tree and soundtrack</option><option value="tree" data-copy="treeView">Tree focus</option><option value="sound" data-copy="soundView">Soundtrack focus</option></select></label>
      <label><span data-copy="character">Sound character</span><select id="sound-character">
-       <option value="coda" data-copy="coda">Coda clicks · 4:7</option><option value="ocean" data-copy="ocean">Ocean-inspired</option><option value="clear" data-copy="clear">Clear tones</option></select></label>
+       <option value="coda" data-copy="coda">Coda clicks</option><option value="ocean" data-copy="ocean">Ocean-inspired</option><option value="clear" data-copy="clear">Clear tones</option></select></label>
+     <label><span data-copy="codaRhythm">Coda rhythm</span><select id="coda-rhythm">
+       <option value="varied" data-copy="variedCoda">Varied</option><option value="one-five">X–XXXXX</option></select></label>
+     <label><span data-copy="tuning">Tuning</span><select id="score-tuning">
+       <option value="original" data-copy="originalTuning">Original</option><option value="47-edo" data-copy="tuning47">47 equal divisions</option></select></label>
      <label class="check"><input type="checkbox" id="sound" checked><span data-copy="sound">Sound</span></label>
    </div>
    <p id="audio-status" class="audio-status" role="status"></p>
+   <p id="tuning-note" class="audio-status"></p>
    <p class="lede" data-copy="intro">Follow representative whale lineages from the Eocene to the present. Play the timeline or tap a branch, fossil-age bound or species name to hear its cue.</p>
   </div>
   <dl class="intro-metrics"><div><dt data-copy="sourceTree">Published tree</dt><dd>719 <span data-copy="tips">tips</span></dd></div><div><dt data-copy="scoreTime">Deep time</dt><dd id="root-age">54.599363 Ma</dd></div><div><dt data-copy="crownAge">Modeled age of the crown</dt><dd id="crown-age">—</dd></div></dl>
@@ -57,6 +62,7 @@
    <label><span data-copy="displayLinks">Relationships shown</span><select id="relationship-view">
     <option value="tree" data-copy="treeOnly">Evolutionary tree</option>
     <option value="overlap" data-copy="coexistence">Tree with fossil coexistence</option>
+    <option value="superposition" data-copy="superposition">Superposition of lineages</option>
    </select></label>
    <details id="choose-taxa">
     <summary data-copy="chooseTaxa">Choose lineages and species</summary>
@@ -73,7 +79,7 @@
    <output id="scope-total" aria-live="polite"></output>
   </div>
   <div class="playhead-control">
-   <label for="time-range" data-copy="timePosition">Time position</label><input type="range" id="time-range" min="0" max="54.6" value="0" step=".01" disabled>
+   <label for="time-range" data-copy="timePosition">Time position</label><input type="range" id="time-range" min="0" max="54.6" value="0" step="any" disabled>
    <div class="active-taxa">
     <p id="live-taxa"></p>
     <div class="taxon-chips" id="representatives"></div>
@@ -85,6 +91,13 @@
    <figure><figcaption data-copy="spectrum">Frequency spectrum · 0–2 kHz</figcaption><canvas id="spectrum" width="520" height="92" aria-hidden="true"></canvas></figure>
   </div>
   <div class="time-context" id="score-strata"></div>
+  <section id="lineage-superposition" class="lineage-superposition" hidden aria-labelledby="superposition-heading">
+   <h3 id="superposition-heading" data-copy="superposition">Superposition of lineages</h3>
+   <p data-copy="layerGuide">Each row uses the same time axis. The count shows branches active in the source model at the cursor.</p>
+   <div id="lineage-lanes"></div>
+   <h3 data-copy="convergence">Convergent evolution</h3>
+   <div id="convergence-notes"></div>
+  </section>
   <div class="chart-scroll" tabindex="0" aria-label="Scrollable phylogeny and fossil timeline" id="chart-viewport">
    <p id="loading" role="status" data-copy="loading">Loading the dated tree…</p>
    <svg id="chart" viewBox="0 0 1120 845" role="group" aria-labelledby="chart-title chart-description" hidden>

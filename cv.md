@@ -50,7 +50,7 @@ Calibrated CT geometry, regional stress quantiles, and same-domain P1/P2 verific
 
 2026 · Independent scientific visualization project
 
-- Built an English, German and Greek atlas with nine source-specific phylogenetic views, 795 original source labels and 26 curated cetacean profiles.
+- Built an atlas in English, German, Greek and Chinese with 10 source-specific phylogenetic views, 826 unique taxon labels and curated cetacean profiles. The labels comprise 799 published source labels and 27 additions. Mapped source-linked phylogenetic placements for all 28 newly described species.
 - Implemented radial and rectangular tree layouts, continuous zoom and touch inspection, model-age and fossil-occurrence displays, and source-tree proximity queries.
 - Preserved published polytomies and source-specific taxon membership; provided reproducible data checks plus Newick, SVG and CSV exports.
 

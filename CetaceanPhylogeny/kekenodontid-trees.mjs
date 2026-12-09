@@ -1,10 +1,12 @@
 import {figureTrees,terminals,sister,figureLineage} from './figure4-trees.mjs';
 import {createOccurrencePanel} from './pbdb-occurrences.mjs';
 import {branchPitch,playBranchMotif} from './branch-music.mjs';
+import {localTaxonName} from './taxon-labels.mjs';
 
 const $=id=>document.getElementById(id);
 const lang=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en';
 const text=(english,chinese)=>lang==='zh'?chinese:english;
+const label=name=>localTaxonName(name,lang);
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const focals=new Set(['Tohoraonepu nihokaiwaiu','Kekenodon onamata','OU 22023','OU 22294']);
 const publishedSites={
@@ -47,9 +49,9 @@ function detail(){
   'Both analyses place this juvenile holotype (OU 22394) with OU 22023. The surrounding clade lies crownward of sampled basilosaurids. The placement of Kekenodontidae as a whole is weakly supported internally.',
   '两种分析均将这个幼体正模（OU 22394）与 OU 22023 配对。所在分支位于取样龙王鲸类的冠侧，Kekenodontidae 的内部支持度较弱。']):'';
  const unnamed=/\d/.test(selected), container=$('inspector'), site=publishedSites[selected];
- container.innerHTML=`<h2>${escape(selected)}</h2>
+ container.innerHTML=`<h2>${escape(label(selected))}</h2>${label(selected)!==selected?`<p><i>${escape(selected)}</i></p>`:''}
   <p class="meta">${text('Closest terminals on this split','此分叉最近的末端')}</p>
-  <p>${related.map(escape).join(' · ')}</p>${special?`<p>${escape(special)}</p>`:''}
+  <p>${related.map(name=>escape(label(name))).join(' · ')}</p>${special?`<p>${escape(special)}</p>`:''}
   ${site?`<p class="meta">${text('Locality from the literature','文献所载产地')}</p><p>${escape(study(site))} <a href="${site[2]}">${text('Source','原始来源')}</a></p>`:''}
   ${unnamed?`<p>${text('Specimen-level geography is shown at published precision. This terminal has no mapped paleo-anchor here.','标本按已发表的地理精度展示，暂不绘制古坐标锚点。')}</p>`:
   `<a href="./atlas.html?${escape(atlasParams())}">${text('Search this species in the atlas','在图谱中查看此物种')}</a>`}`;
@@ -75,8 +77,8 @@ function draw(){
   if(typeof node==='string'){
    const y=15+row++*17;
    const focal=focals.has(node)?' focal-tip':'';
-   labels.push(`<g tabindex="0" role="button" aria-label="${escape(node)}" data-tip="${escape(node)}" class="tree-tip${focal}">
-     <rect x="266" y="${y-12}" width="292" height="17" rx="2"/><text x="273" y="${y+3}">${escape(node)}</text></g>`);
+   labels.push(`<g tabindex="0" role="button" aria-label="${escape(label(node))}" data-tip="${escape(node)}" class="tree-tip${focal}">
+     <title>${escape(node)}</title><rect x="266" y="${y-12}" width="292" height="17" rx="2"/><text x="273" y="${y+3}">${escape(label(node))}</text></g>`);
    edges.push(`M${x} ${y}H266`);
    play.push({node,depth,sibling});
    return {x,y,gc:null};

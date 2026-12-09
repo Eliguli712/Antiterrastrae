@@ -71,7 +71,8 @@ const tr=key=>copy()[key]||key;
 const choose=(zh,en)=>state.lang==='zh'?zh:en;
 const node=(tag,text='',cls='')=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 const format=(value,digits=3)=>new Intl.NumberFormat(state.lang,{maximumFractionDigits:digits}).format(value);
-const label=e=>state.lang==='zh'?(e.labelZh||localTaxonName(e.label,'zh')):e.label;
+const label=e=>state.lang==='zh'?
+  /^(?:cf\.? )?\w+cetus(?:\b|_)/iu.test(e.label)?localTaxonName(e.label,'zh'):(e.labelZh||localTaxonName(e.label,'zh')):e.label;
 function link(text,href){const a=node('a',text);a.href=href;return a;}
 const load=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path+': '+r.status);return r.json();};
 const getEntry=id=>state.entries.find(entry=>entry.id===id);
