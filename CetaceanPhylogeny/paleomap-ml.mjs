@@ -1,5 +1,7 @@
 // A learned residual from adjacent source profiles, bounded by the two bracketing elevations.
 // The parabolic envelope vanishes at each source snapshot.
+import {spatialCoastalGLSL} from './paleomap-ml-coast.mjs';
+
 export const featureCount=28;
 export const coastalFeatureCount=6;
 const clamp=(value,low,high)=>Math.max(low,Math.min(high,value));
@@ -41,7 +43,7 @@ export function coastalFeatures(before,younger,older,after,t){
  ];
 }
 
-export function learnedHeight(before,younger,older,after,t,interval,beforeGap,afterGap,weights,coastalWeights){
+export function learnedHeight(before,younger,older,after,t,interval,beforeGap,afterGap,weights,coastalWeights,spatialFeatures){
  const baseline=(1-t)*younger+t*older;
  if(!weights||t===0||t===1||younger===older)return baseline;
  const features=reliefFeatures(before,younger,older,after,interval,beforeGap,afterGap);
@@ -52,11 +54,12 @@ export function learnedHeight(before,younger,older,after,t,interval,beforeGap,af
  const estimate=clamp(baseline+taper*residual*featureSize,lower,upper);
  // The correction acts only where the source pair straddles sea level.
  if(!coastalWeights||lower>=0||upper<0)return estimate;
- const coast=coastalFeatures(beforeGap?before:younger,younger,older,afterGap?after:older,t);
+ const coast=spatialFeatures??coastalFeatures(beforeGap?before:younger,younger,older,afterGap?after:older,t);
  let score=0;
- for(let i=0;i<coastalFeatureCount;i++)score+=coastalWeights[i]*coast[i];
+ for(let i=0;i<coastalWeights.length;i++)score+=coastalWeights[i]*coast[i];
  const influence=taper*featureSize/(featureSize+Math.abs(estimate));
- return clamp(estimate+influence*(featureSize*Math.tanh(score)-estimate),lower,upper);
+ const amplitude=spatialFeatures?140:featureSize;
+ return clamp(estimate+influence*(amplitude*Math.tanh(score)-estimate),lower,upper);
 }
 
 export const learnedReliefGLSL=`
@@ -65,7 +68,8 @@ uniform vec4 u_learnedWeights[${featureCount/4}];
 uniform int u_coastal;
 uniform vec4 u_coastalA;
 uniform vec2 u_coastalB;
-float learnedHeight(vec4 v,float a,float b,float baseline) {
+${spatialCoastalGLSL}
+float learnedHeight(ivec2 p,vec4 v,float a,float b,float baseline) {
  if(a==b)return baseline;
  float mean=(a+b)*.5;
  float difference=b-a;
@@ -91,9 +95,9 @@ float learnedHeight(vec4 v,float a,float b,float baseline) {
  float lower=min(a,b),upper=max(a,b);
  float estimate=clamp(baseline+500.*taper*adjustment,lower,upper);
  if(u_coastal==0||lower>=0.||upper<0.)return estimate;
- float score=dot(u_coastalA,vec4(1.,clamp(baseline/200.,-4.,4.),
+ float score=u_coastal==2?coastSpatialScore(p,v,a,b,baseline,previous,following):dot(u_coastalA,vec4(1.,clamp(baseline/200.,-4.,4.),
   baseline/(abs(a)+abs(b)+1.),clamp((previous+following)/400.,-4.,4.)))
   +dot(u_coastalB,vec2(clamp(mix(a+previous,b+following,u_t)/200.,-4.,4.),sign(difference)));
  float influence=taper*500./(500.+abs(estimate));
- return clamp(mix(estimate,500.*tanh(score),influence),lower,upper);
+ return clamp(mix(estimate,(u_coastal==2?140.:500.)*tanh(score),influence),lower,upper);
 }`;

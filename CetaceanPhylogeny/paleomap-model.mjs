@@ -1,6 +1,7 @@
 // The natural spline minimizes integrated squared temporal curvature at the source ages.
 // Limiting its knot derivatives gives a monotone Hermite segment between each pair of maps.
-import {learnedHeight} from './paleomap-ml.mjs';
+import {coastalFeatures,learnedHeight} from './paleomap-ml.mjs';
+import {coastalNeighborhood,spatialCoastalFeatures} from './paleomap-ml-coast.mjs';
 import {learnedFit} from './paleomap-ml-fit.mjs';
 
 function naturalSecondDerivatives(ages, values) {
@@ -119,10 +120,20 @@ export function prepareTemporalModel(ages, ageMa, {method = 'variational', blend
   const learnedWeights=method==='learned'&&!missingShoulder?fit.weights:null;
   const appliedBlend = method === 'linear' || (method==='learned'&&!learnedWeights) ? 0 : blend;
   const coastalWeights=learnedWeights?fit.coastalWeights:null;
-  const learnedSample=(grids,index)=>learnedHeight(
-    grids[before<0?younger:before][index],grids[younger][index],grids[older][index],
-    grids[after<0?older:after][index],t,intervalMa,neighborGaps.before,neighborGaps.after,learnedWeights,coastalWeights);
+  const coastalSpatialWeights=learnedWeights?fit.coastalSpatialWeights:null;
+  const learnedSample=(grids,index,spec)=>{
+    const left=grids[before<0?younger:before],right=grids[after<0?older:after];
+    const a=grids[younger][index],b=grids[older][index],l=left[index],r=right[index];
+    let spatial;
+    if(coastalSpatialWeights&&spec&&(a<0)!==(b<0)){
+      const {indices,latitude}=coastalNeighborhood(spec,index);
+      spatial=spatialCoastalFeatures(coastalFeatures(l,a,b,r,t),[l,a,b,r],
+        [left,grids[younger],grids[older],right],indices,latitude,t);
+    }
+    return learnedHeight(l,a,b,r,t,intervalMa,neighborGaps.before,neighborGaps.after,
+      learnedWeights,spatial?coastalSpatialWeights:coastalWeights,spatial);
+  };
   return {isAnchor, youngerMa, olderMa, intervalMa, t, neighborIndices, neighborGaps, linearWeights,
-    weights, derivativeWeights, blend: appliedBlend,learnedWeights,coastalWeights,
+    weights, derivativeWeights, blend: appliedBlend,learnedWeights,coastalWeights,coastalSpatialWeights,
     sample: learnedWeights?learnedSample:appliedBlend===0?linearSample:variationalSample, linearSample};
 }

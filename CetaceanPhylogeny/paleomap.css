@@ -174,3 +174,18 @@ p:last-child { margin-bottom:0 }
 .aral-measured-area:not([hidden]) { display:block; color:var(--muted); margin:.35rem 0 .15rem }
 #aral-observations > .check { margin:.45rem 0 }
 #aral-observations [hidden] { display:none }
+
+.igneous-actions { display:flex; flex-wrap:wrap; gap:.3rem .55rem; align-items:center; margin:.2rem 0 .5rem }
+.igneous-actions button { padding:.28rem .48rem; min-height:32px; font-size:.8rem }
+#igneous-geology h3 { margin:.65rem 0 .45rem; font-size:.94rem }
+#igneous-geology [hidden], #coastal-ecology [hidden], #uplift-geology [hidden] { display:none }
+.coastal-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem .5rem }
+.coastal-controls label:first-child { grid-column:1/-1 }
+.coastal-gradient { height:.55rem; border-radius:.3rem; margin:.45rem 0 .15rem }
+.coastal-gradient[data-mode=risk] { background:linear-gradient(90deg,#19698d,#48c3c2 30%,#fdc755 62%,#ec583e) }
+.coastal-gradient[data-mode=habitat] { background:linear-gradient(90deg,#2b64be,#4499e6 35%,#31d5b2 65%,#f5ec7a) }
+#coastal-ecology button[aria-pressed=true] { outline:2px solid #a4eee2; outline-offset:2px }
+.igneous-legend { height:.55rem; border-radius:.3rem; margin:.25rem 0 }
+.igneous-metrics { display:grid; grid-template-columns:minmax(5rem,.85fr) 1fr; gap:.25rem .45rem; margin:.15rem 0 .45rem; font-size:.8rem }
+.igneous-metrics dt { color:var(--muted) }
+.igneous-metrics dd { margin:0; overflow-wrap:anywhere }

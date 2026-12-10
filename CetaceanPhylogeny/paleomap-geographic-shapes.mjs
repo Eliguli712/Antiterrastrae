@@ -1,4 +1,5 @@
 import {projectPoint, wrapLongitude} from './paleomap-renderer.mjs';
+import {waterwayDisplayLine} from './paleomap-waterway-detail.mjs';
 
 const tau = Math.PI * 2;
 
@@ -85,7 +86,7 @@ function addLine(path, coordinates, camera, closed=false) {
   }
 }
 
-export function geographicShape(geometry, camera) {
+export function geographicShape(geometry, camera, detail) {
   const path = new Path2D();
   const {type, coordinates} = geometry;
   if (type === 'Point') {
@@ -93,9 +94,10 @@ export function geographicShape(geometry, camera) {
     if (visible) path.arc(x, y, 4.5, 0, tau);
     return {path, filled:true, point:true};
   }
-  if (type === 'LineString') addLine(path, coordinates, camera);
-  if (type === 'MultiLineString') for (const line of coordinates) addLine(path, line, camera);
-  if (type === 'Polygon') for (const ring of coordinates) addLine(path, ring, camera, true);
-  if (type === 'MultiPolygon') for (const polygon of coordinates) for (const ring of polygon) addLine(path, ring, camera, true);
+  const trace = (line, closed=false) => addLine(path, detail ? waterwayDisplayLine(line, camera, detail, closed) : line, camera, closed);
+  if (type === 'LineString') trace(coordinates);
+  if (type === 'MultiLineString') for (const line of coordinates) trace(line);
+  if (type === 'Polygon') for (const ring of coordinates) trace(ring, true);
+  if (type === 'MultiPolygon') for (const polygon of coordinates) for (const ring of polygon) trace(ring, true);
   return {path, filled:type === 'Polygon' || type === 'MultiPolygon', point:false};
 }

@@ -80,7 +80,7 @@ function interpolateGrid(point,spec,sample) {
 }
 export function heightAt(point, grid, model, linear=false) {
  const sample=linear?model.linearSample:model.sample;
- return interpolateGrid(point,grid.spec,index=>sample(grid.values,index));
+ return interpolateGrid(point,grid.spec,index=>sample(grid.values,index,grid.spec));
 }
 
 const vertex = `#version 300 es
@@ -114,11 +114,12 @@ float limitSlope(float m,float s,float adjacent) {
  return sign(s)*min(abs(m),1.5*min(abs(s),abs(adjacent)));
 }
 ${learnedReliefGLSL}
-vec2 temporal(vec4 v) {
+vec2 temporal(ivec2 p) {
+ vec4 v=source(p);
  float a=v[u_indices.y],b=v[u_indices.z];
  float linear=mix(a,b,u_t);
  if(u_h==0. || a==b)return vec2(linear);
- if(u_learned==1)return vec2(learnedHeight(v,a,b,linear),linear);
+ if(u_learned==1)return vec2(learnedHeight(p,v,a,b,linear),linear);
  if(u_blend==0.)return vec2(linear);
  float s=(b-a)/u_h;
  float before=u_indices.x<0?s:(a-v[clamp(u_indices.x,0,3)])/u_gap.x;
@@ -133,8 +134,8 @@ vec2 relief(vec2 coordinate) {
  vec2 g=clamp((coordinate-u_grid.xy)/u_grid.zw,vec2(0.),vec2(u_cells-1));
  ivec2 p=min(ivec2(floor(g)),u_cells-2);
  vec2 f=g-vec2(p);
- return mix(mix(temporal(source(p)),temporal(source(p+ivec2(1,0))),f.x),
-            mix(temporal(source(p+ivec2(0,1))),temporal(source(p+ivec2(1,1))),f.x),f.y);
+ return mix(mix(temporal(p),temporal(p+ivec2(1,0)),f.x),
+            mix(temporal(p+ivec2(0,1)),temporal(p+ivec2(1,1)),f.x),f.y);
 }
 vec3 terrain(float h) {
  vec3 abyss=vec3(.056,.145,.267),ocean=vec3(.087,.302,.451),shelf=vec3(.35,.73,.71);
@@ -327,7 +328,7 @@ class WebGLMap {
   uniform('u_hasSatellite','1i',Number(Boolean(satellite&&mode==='modern')));
   uniform('u_hasOcean','1i',Number(Boolean(oceanMask)));
   uniform('u_learned','1i',Number(Boolean(model?.learnedWeights)));
-  uniform('u_coastal','1i',Number(Boolean(model?.coastalWeights)));
+  uniform('u_coastal','1i',model?.coastalSpatialWeights?2:Number(Boolean(model?.coastalWeights)));
   if(grid&&model){
    const s=grid.spec,{before,younger,older,after}=model.neighborIndices;
    uniform('u_grid','4f',s.longitudeStart,s.latitudeStart,s.longitudeStep,s.latitudeStep);
@@ -343,6 +344,10 @@ class WebGLMap {
    if(model.coastalWeights){
     uniform('u_coastalA','4fv',model.coastalWeights.slice(0,4));
     uniform('u_coastalB','2fv',model.coastalWeights.slice(4));
+   }
+   if(model.coastalSpatialWeights){
+    uniform('u_coastalSpatial[0]','4fv',model.coastalSpatialWeights.slice(0,28));
+    uniform('u_coastalSpatialTail','2fv',model.coastalSpatialWeights.slice(28));
    }
   }
   gl.drawArrays(gl.TRIANGLES,0,3);

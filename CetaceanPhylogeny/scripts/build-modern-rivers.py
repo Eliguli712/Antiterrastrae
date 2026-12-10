@@ -11,33 +11,34 @@ from zipfile import ZipFile
 import shapefile
 
 
-NAME = "ne_50m_rivers_lake_centerlines"
-SOURCE_URL = "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-rivers-lake-centerlines/"
-ARCHIVE_URL = f"https://naturalearth.s3.amazonaws.com/50m_physical/{NAME}.zip"
 LICENSE_URL = "https://www.naturalearthdata.com/about/terms-of-use/"
-OUTPUT = Path(__file__).resolve().parents[1] / "data" / "paleomap" / "modern-rivers.json"
+OUTPUT = Path(__file__).resolve().parents[1] / "data" / "paleomap"
 
 
-def main():
-    with urlopen(ARCHIVE_URL, timeout=30) as response:
+def build(scale, precision, expected_count, output):
+    name = f"ne_{scale}m_rivers_lake_centerlines"
+    archive_url = f"https://naturalearth.s3.amazonaws.com/{scale}m_physical/{name}.zip"
+    source_url = (f"https://www.naturalearthdata.com/downloads/{scale}m-physical-vectors/"
+                  f"{scale}m-rivers-lake-centerlines/")
+    with urlopen(archive_url, timeout=30) as response:
         archive = response.read()
     with ZipFile(BytesIO(archive)) as package:
-        version = package.read(NAME + ".VERSION.txt").decode().strip()
-        projection = package.read(NAME + ".prj").decode()
+        version = package.read(name + ".VERSION.txt").decode().strip()
+        projection = package.read(name + ".prj").decode()
         if version != "5.0.0" or "WGS_1984" not in projection:
             raise ValueError(f"Unexpected source version or coordinate system: {version}")
         reader = shapefile.Reader(
-            shp=BytesIO(package.read(NAME + ".shp")),
-            dbf=BytesIO(package.read(NAME + ".dbf")),
+            shp=BytesIO(package.read(name + ".shp")),
+            dbf=BytesIO(package.read(name + ".dbf")),
         )
         features = []
         missing_geometries = []
         for item in reader.iterShapeRecords():
             if item.record["featurecla"] != "River":
                 continue
-            name = item.record["name_en"] or item.record["name"]
+            river_name = item.record["name_en"] or item.record["name"]
             if item.shape.shapeType == shapefile.NULL:
-                missing_geometries.append(name)
+                missing_geometries.append(river_name)
                 continue
             geometry = item.shape.__geo_interface__
             paths = geometry["coordinates"]
@@ -45,30 +46,32 @@ def main():
                 paths = [paths]
             features.append({
                 "rank": item.record["scalerank"],
-                "name": name,
-                "paths": [[[round(lon, 3), round(lat, 3)] for lon, lat in path] for path in paths],
+                "name": river_name,
+                "paths": [[[round(lon, precision), round(lat, precision)] for lon, lat in path] for path in paths],
             })
     features.sort(key=lambda feature: feature["rank"])
-    if len(features) != 360:
+    if len(features) != expected_count:
         raise ValueError(f"Unexpected feature count: {len(features)}")
     dataset = {
-        "source": "Natural Earth 1:50m Rivers and Lake Centerlines",
+        "source": f"Natural Earth 1:{scale}m Rivers and Lake Centerlines",
         "version": version,
-        "sourceUrl": SOURCE_URL,
-        "archiveUrl": ARCHIVE_URL,
+        "sourceUrl": source_url,
+        "archiveUrl": archive_url,
         "archiveSha256": sha256(archive).hexdigest(),
         "license": "Public domain",
         "licenseUrl": LICENSE_URL,
         "coordinateReferenceSystem": "EPSG:4326",
-        "coordinatePrecisionDegrees": 0.001,
+        "coordinatePrecisionDegrees": 10 ** -precision,
         "ageMa": 0,
         "featureClass": "River",
         "sourceRecordsWithoutGeometry": missing_geometries,
         "features": features,
     }
-    OUTPUT.write_text(json.dumps(dataset, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"{len(features)} river features, {OUTPUT.stat().st_size} bytes")
+    destination = OUTPUT / output
+    destination.write_text(json.dumps(dataset, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"{len(features)} river features, {destination.stat().st_size} bytes")
 
 
 if __name__ == "__main__":
-    main()
+    build(50, 3, 360, "modern-rivers.json")
+    build(10, 5, 1201, "modern-rivers-10m.json")

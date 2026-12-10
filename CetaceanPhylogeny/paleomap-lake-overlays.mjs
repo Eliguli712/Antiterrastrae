@@ -19,10 +19,10 @@ const text = {
   layer:['Show lake and river layers','显示湖泊与河网图层','Seen und Flüsse anzeigen','Εμφάνιση λιμνών και ποταμών'],
   region:['Watershed','水系区域','Gewässerregion','Υδρογραφική περιοχή'],
   all:['All watersheds','全部水系','Alle Gewässerregionen','Όλες οι υδρογραφικές περιοχές'],
-  hint:['Click a visible feature or choose it below to inspect its dates and sources. Dashed lines indicate interpreted extent or routes.',
-    '点击图上的水域或线条，也可在下方选择，查看年代与来源。虚线表示推测或解释性重建的范围和路径。',
-    'Ein sichtbares Element anklicken oder unten wählen, um Zeitangaben und Quellen zu prüfen. Gestrichelte Linien zeigen interpretierte Ausdehnungen oder Verläufe.',
-    'Επιλέξτε ένα στοιχείο στον χάρτη ή παρακάτω για τις χρονολογίες και τις πηγές του. Οι διακεκομμένες γραμμές δείχνουν ερμηνευμένα όρια ή διαδρομές.'],
+  hint:['Click a feature for its dates and sources. Dashed lines show inferred extent or routes. At closer zooms, the Pebas curves show schematic detail.',
+    '点击图层要素查看年代与来源。虚线表示推测范围或路径。佩巴斯的曲线随缩放显示不同尺度的示意细节。',
+    'Zeitangaben und Quellen sind per Klick zugänglich. Gestrichelte Linien zeigen abgeleitete Ausdehnungen oder Verläufe. Die Pebas-Kurven zeigen beim Zoomen schematische Details.',
+    'Ἐπιλέξτε ἕνα στοιχεῖο γιὰ χρονολογίες καὶ πηγές. Οἱ διακεκομμένες γραμμὲς δείχνουν ἐκτιμώμενα ὅρια ἢ διαδρομές. Μὲ τὴ μεγέθυνση, οἱ καμπύλες Πέμπας δείχνουν σχηματικὲς λεπτομέρειες.'],
   noPhase:['No layer for this age in the selected watershed.','此年代在所选水系没有可显示的图层。','Für dieses Alter gibt es in der gewählten Region keine Ebene.','Δεν υπάρχει επίπεδο για αυτή την ηλικία στην επιλεγμένη περιοχή.'],
   evidence:['Source geometry or documented location','来源几何或有资料支持的位置','Quellgeometrie oder belegter Ort','Γεωμετρία πηγής ή τεκμηριωμένη θέση'],
   inferred:['Interpretive reconstruction','解释性重建','Interpretierende Rekonstruktion','Ερμηνευτική αναπαράσταση'],
@@ -49,13 +49,18 @@ function activeFeatures(age, selected) {
 
 function shapeCache() {
   let view, features, geometry = [];
-  return (camera, list) => {
-    const cameraKey = [camera.width,camera.height,camera.longitude,camera.latitude,camera.zoom,camera.projection].join(':');
+  return (camera, list, age) => {
+    const cameraKey = [camera.width,camera.height,camera.longitude,camera.latitude,camera.zoom,camera.projection,
+      camera.reliefScale,camera.reliefScale ? age : 0].join(':');
     const featureKey = list.map(({feature}) => feature.properties.id).join(':');
     if (cameraKey !== view || featureKey !== features) {
       view = cameraKey;
       features = featureKey;
-      geometry = list.map(item => ({...item,...geographicShape(item.feature.geometry, camera)}));
+      geometry = list.map(item => {
+        const {geometry,properties} = item.feature;
+        const detail = properties.certainty === 'inferred' && properties.detail ? {id:properties.id,kind:properties.detail} : undefined;
+        return {...item, ...geographicShape(geometry, camera, detail)};
+      });
       geometry.sort((a, b) => Number(a.point) - Number(b.point) || Number(b.filled) - Number(a.filled));
     }
     return geometry;
@@ -84,8 +89,14 @@ function renderShapes(ctx, camera, shapes, picked) {
       ctx.globalAlpha = point ? .98 : selected ? .35 : interpreted ? .19 : .30;
       ctx.fill(path, 'evenodd');
     }
+    if (channel && feature.properties.detail) {
+      ctx.globalAlpha = selected ? .26 : .15;
+      ctx.setLineDash([]);
+      ctx.lineWidth = Math.min(14,2.4 + Math.log2(Math.max(1,camera.zoom)) * 1.55);
+      ctx.stroke(path);
+    }
     ctx.globalAlpha = selected ? 1 : interpreted ? .86 : .94;
-    ctx.setLineDash(interpreted && !point ? [5, 4] : []);
+    ctx.setLineDash(interpreted && !point ? (channel ? [4, 2.5] : [5, 4]) : []);
     ctx.lineWidth = point ? 1.25 : selected ? 2.7 : channel ? 2.1 : 1.45;
     ctx.stroke(path);
   }
@@ -246,14 +257,14 @@ export function createLakeOverlays(host, {requestDraw, popup, language='en'} = {
     paint(ctx,camera,{age=viewAge}={}) {
       viewAge = age;
       refresh();
-      if (toggle.checked) renderShapes(ctx,camera,cached(camera,activeFeatures(age,region.value)),picked?.properties.id);
+      if (toggle.checked) renderShapes(ctx,camera,cached(camera,activeFeatures(age,region.value),age),picked?.properties.id);
     },
     hit(point,camera,{age=viewAge}={}) {
       if (!toggle.checked || !camera || !locatePoint(point.x,point.y,camera)) return null;
       hitContext ??= document.createElement('canvas').getContext('2d');
       hitContext.lineWidth = 10;
       hitContext.lineCap = 'round';
-      const layers = cached(camera,activeFeatures(age,region.value));
+      const layers = cached(camera,activeFeatures(age,region.value),age);
       for (let i=layers.length-1; i>=0; i--) {
         const {feature,path,filled} = layers[i];
         if ((filled && hitContext.isPointInPath(path,point.x,point.y,'evenodd')) ||
@@ -273,7 +284,7 @@ export function createLakeOverlays(host, {requestDraw, popup, language='en'} = {
       const getShapes = shapeCache();
       const currentAge = viewAge;
       return (ctx,camera,{age=currentAge}={}) =>
-        renderShapes(ctx,camera,getShapes(camera,activeFeatures(age,selected)),selectedFeature);
+        renderShapes(ctx,camera,getShapes(camera,activeFeatures(age,selected),age),selectedFeature);
     },
   };
 }

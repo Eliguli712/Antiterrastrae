@@ -1,6 +1,7 @@
 import {modernAmazonRivers} from './data/paleomap/amazon-rivers-ne10m.mjs';
+import {waterwayDetailSources} from './paleomap-waterway-detail.mjs';
 
-const wetland=['Wesselingh & Hoorn (2011) · Miocene megawetland stages','https://doi.org/10.1002/9781444306408.ch8'];
+const wetland=['Hoorn et al. (2009) · Miocene megawetland development','https://doi.org/10.1002/9781444306408.ch8'];
 const sediments=['Jaramillo et al. (2017) · Saltarín and 105-AM cores, Figs. 1–3','https://doi.org/10.1126/sciadv.1601693'];
 const molluscs=['Vonhof et al. (2003) · mollusc isotope transect and Fig. 1','https://doi.org/10.1130/B25058.1'];
 const pebas=['Carrillo-Briceño et al. (2021) · Pebas Formation field and fossil record','https://doi.org/10.1186/s13358-021-00239-7'];
@@ -10,8 +11,8 @@ const naturalEarth=['Natural Earth · 1:10m rivers and lake centerlines, public 
 
 const phases={
  early:[24,16],
- pebas:[16,11.3],
- acre:[11.3,7],
+ pebas:[16,10.5],
+ acre:[10.5,7],
  integrated:[7,.0001],
  modern:[0,0],
 };
@@ -20,17 +21,22 @@ function feature(id,stage,kind,certainty,type,coordinates,title,note,sources,age
  const [older,younger]=ageWindow;
  return {type:'Feature',geometry:{type,coordinates},properties:{id,stage,kind,certainty,older,younger,title,note,sources}};
 }
+function inferredHydrography(id,stage,kind,type,coordinates,title,note,sources){
+ const result=feature(id,stage,kind,'inferred',type,coordinates,title,note,[...sources,...waterwayDetailSources]);
+ result.properties.detail=kind==='basin'?'shore':'channel';
+ return result;
+}
 function basin(id,stage,ring,title,note,sources){
- return feature(id,stage,'basin','inferred','Polygon',[[...ring,ring[0]]],title,note,sources);
+ return inferredHydrography(id,stage,'basin','Polygon',[[...ring,ring[0]]],title,note,sources);
 }
 function network(id,stage,lines,title,note,sources){
- return feature(id,stage,'channel','inferred','MultiLineString',lines,title,note,sources);
+ return inferredHydrography(id,stage,'channel','MultiLineString',lines,title,note,sources);
 }
 const schematic=[
- 'Illustrative connectivity among sedimentary basins. Channel locations, branching and bank positions are schematic. The lines use the modern geographic frame as a reference.',
- '按沉积盆地之间的可能连通关系绘制。河道走向、分汊和河岸位置均为推测，以现代经纬度为参照。',
- 'Schematische Verbindungen zwischen Sedimentbecken. Verläufe, Verzweigungen und Ufer sind hypothetisch und in heutigen Koordinaten verortet.',
- 'Σχηματικές συνδέσεις μεταξύ ιζηματογενών λεκανών. Οι διαδρομές, οι διακλαδώσεις και οι όχθες είναι υποθετικές και χρησιμοποιούν σύγχρονες συντεταγμένες.',
+ 'Illustrative connectivity among sedimentary basins in modern coordinates. Curves at successive zoom levels retain the reference confluences. Bends, branches and widths are schematic.',
+ '用现代经纬度标示沉积盆地间可能的连通关系。逐级放大后的曲线保留原有汇流点。河道弯曲、分汊和宽度是示意。',
+ 'Schematische Verbindungen zwischen Sedimentbecken in heutigen Koordinaten. Kurven der Zoomstufen erhalten die Knoten. Mäander, Verzweigungen und Breiten sind hypothetisch.',
+ 'Σχηματικὲς συνδέσεις μεταξὺ ἱζηματογενῶν λεκανῶν σὲ σύγχρονες συντεταγμένες. Οἱ καμπύλες διατηροῦν τοὺς κόμβους. Οἱ μαίανδροι, οἱ διακλαδώσεις καὶ τὰ πλάτη εἶναι ὑποθετικά.',
 ];
 const coreEvidence=[
  'The 105-AM borehole records short local marine influence in western Amazonia during this interval. The station is measured. The spatial extent of the incursion is not established by this point alone.',
@@ -70,6 +76,18 @@ const features=[
  feature('pebas-105am-middle','pebas','anchor','evidence','Point',[-69.93,-4.25],
   ['105-AM · middle Miocene marine interlude','105-AM · 中中新世短期海水影响','105-AM · mittel-miozäner Meereseinfluss','105-AM · μέση μειοκαινική θαλάσσια επίδραση'],
   coreEvidence,[sediments],[14.1,13.7]),
+ feature('pebas-saltarin-early','early','anchor','evidence','Point',[-70.495,4.612],
+  ['Saltarín core · early marine interval','Saltarín 钻孔 · 早中新世海相层','Saltarín-Kern · frühes marines Intervall','Πυρὴν Saltarín · πρῶιμο θαλάσσιο διάστημα'],
+  ['The lower marine interval at Saltarín spans 645.6–617.6 m down the core. Its biostratigraphic correlation dates it to about 18.1–17.2 Ma.',
+   'Saltarín 钻孔的下段海相层位于孔深 645.6–617.6 米处，生物地层对比年龄约为 18.1–17.2 Ma。',
+   'Das untere marine Intervall liegt bei 645,6–617,6 m Kerntiefe. Die biostratigraphische Korrelation ergibt ca. 18,1–17,2 Ma.',
+   'Τὸ κατώτερο θαλάσσιο διάστημα βρίσκεται σὲ βάθος 645,6–617,6 m. Ἡ βιοστρωματογραφικὴ συσχέτιση δίνει περίπου 18,1–17,2 Ma.'],[sediments],[18.1,17.2]),
+ feature('pebas-itaya','pebas','anchor','evidence','Point',[-73-15/60-4/3600,-3-44/60-37/3600],
+  ['Itaya–Iquitos · Pebas Formation fossils','伊塔亚河—伊基托斯 · 佩巴斯组化石','Itaya–Iquitos · Fossilien der Pebas-Formation','Ἰτάγια–Ἰκίτος · ἀπολιθώματα τοῦ σχηματισμοῦ Πέμπας'],
+  ['Freshwater fishes, turtles and crocodilians occur in the historical Itaya collection. The published locality marks the Iquitos area. Mollusc zones MZ6 and MZ7 support a regional window of 15–12 Ma.',
+   '伊塔亚河历史馆藏包含淡水鱼类、龟类与鳄类。图点是论文标注的伊基托斯地区位置，软体动物带 MZ6 与 MZ7 给出约 15–12 Ma 的区域年代范围。',
+   'Die historische Itaya-Sammlung enthält Süßwasserfische, Schildkröten und Krokodile. Der publizierte Ort markiert das Gebiet um Iquitos. Die Molluskenzonen MZ6 und MZ7 ergeben ein regionales Zeitfenster von 15–12 Ma.',
+   'Ἡ ἱστορικὴ συλλογὴ Ἰτάγια περιέχει ἰχθῦς γλυκοῦ ὕδατος, χελώνες καὶ κροκοδείλους. Ἡ δημοσιευμένη θέση δείχνει τὴν περιοχή. Οἱ ζῶνες μαλακίων MZ6 καὶ MZ7 στηρίζουν περιφερειακὸ διάστημα 15–12 Ma.'],[pebas],[15,12]),
  feature('pebas-saltarin','pebas','anchor','evidence','Point',[-70.495,4.612],
   ['Saltarín core in the Llanos Basin','利亚诺斯盆地 Saltarín 钻孔','Saltarín-Kern im Llanos-Becken','Πυρήνας Saltarín στη λεκάνη Λιάνος'],
   ['The Colombian core records the longer middle Miocene marine interval. Correlation with the much shorter 105-AM interval does not locate a continuous seaway.',

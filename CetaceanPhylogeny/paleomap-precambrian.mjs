@@ -46,7 +46,7 @@ export function loadPrecambrianModel() {
   return loading;
 }
 
-function ageIndices(ages, age) {
+export function ageIndices(ages, age) {
   let left = 0, right = ages.length - 1;
   while (right - left > 1) {
     const middle = (left + right) >> 1;
@@ -56,7 +56,7 @@ function ageIndices(ages, age) {
   return {left, right, t:(age - ages[left]) / (ages[right] - ages[left])};
 }
 
-function rotationMatrix(quaternions, offset, {left,right,t}) {
+export function rotationMatrix(quaternions, offset, {left,right,t}) {
   const a = quaternions.subarray(offset + left * 4, offset + left * 4 + 4);
   const b = quaternions.subarray(offset + right * 4, offset + right * 4 + 4);
   let cosine = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
