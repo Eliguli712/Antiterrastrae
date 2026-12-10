@@ -133,7 +133,7 @@ function paintFrame(ctx,camera,frame,highlight){
  paintTeeth(ctx,camera,frame.subduction);
 }
 
-export function mountPlateModel(host,{language,requestDraw,temperature,showClimate,climateLimit=486.85}){
+export function mountPlateModel(host,{language,requestDraw,temperature,showClimate,popup,climateLimit=486.85}){
  const title=label('h2'), toggle=label('input'), toggleText=label('span'), check=label('label');
  toggle.type='checkbox';toggle.checked=true;check.className='check';check.append(toggle,toggleText);
  const picker=label('label'),pickerText=label('span'),choice=label('select');picker.append(pickerText,choice);
@@ -141,16 +141,18 @@ export function mountPlateModel(host,{language,requestDraw,temperature,showClima
   climateLink=label('button');
  climateLink.type='button';climateLink.addEventListener('click',showClimate);
  const publisher=Object.assign(label('a','Merdith et al. (2021)'),{href:model,target:'_blank',rel:'noopener'});
- const source=Object.assign(label('a','GPlates · Zenodo'),{href:dataset,target:'_blank',rel:'noopener'});
- links.append(publisher,' · ',source);for(const node of [note,details,links])node.className='fine';
- host.append(title,check,status,picker,details,climateLink,note,links);
+ const sourceLink=()=>Object.assign(label('a','GPlates · Zenodo'),{href:dataset,target:'_blank',rel:'noopener'});
+ links.append(publisher,' · ',sourceLink());for(const node of [note,details,links])node.className='fine';
+ host.append(title,check,status,picker,climateLink,note,links);
  let requested,frame,selected,selectedPoint,failed,selectedClimate;
  const copy=()=>language()==='el'?polytonicCopy:words[language()]??words.en;
  const titleFor=plate=>plate.name||copy()[3]+' '+plate.id;
- function show(plate,point){
+ function show(plate,point,{at,from}={}){
   selected=plate;selectedPoint=point;
   choice.value=plate?String(plate.index):'';
   refreshDetails();
+  if(selected)popup.present('plate',titleFor(selected),details,{at,from});
+  else popup.close('plate');
   requestDraw();
  }
  function refreshDetails(){
@@ -168,7 +170,10 @@ export function mountPlateModel(host,{language,requestDraw,temperature,showClima
    label('p',Number.isFinite(value)?text[9]+' · '+number.format(value)+' °C':text[frame.age<=climateLimit?10:11]));
   const adjacent=adjacentPlates(selected,frame);
   if(adjacent.length)details.append(label('p',neighbors+' · '+[...new Set(adjacent.map(titleFor))].join(' · ')));
-  details.append(label('p',source));
+  const attribution=label('p');
+  attribution.append(publisher.cloneNode(true),' · ',sourceLink());
+  details.append(label('p',source),attribution);
+  if(popup.isOpen('plate'))popup.update('plate',titleFor(selected),details);
  }
  function localize(){
   const text=copy();
@@ -189,6 +194,7 @@ export function mountPlateModel(host,{language,requestDraw,temperature,showClima
     choice.replaceChildren(new Option('—',''),...data.plates.map(plate=>new Option(titleFor(plate),plate.index)));
     selected=data.plates.find(plate=>plate.id===selectedId);
     choice.value=selected?String(selected.index):'';
+    if(!selected)popup.close('plate');
     requestDraw();
    }).catch(()=>{if(requested===target){failed=true;requestDraw();}});
   }
@@ -206,17 +212,15 @@ export function mountPlateModel(host,{language,requestDraw,temperature,showClima
   const point=locatePoint(pixel.x,pixel.y,camera);
   const plate=point&&containingPlate(frame.plates,point);
   if(!plate)return false;
-  show(plate,point);
-  details.setAttribute('tabindex','-1');
-  details.focus({preventScroll:true});details.scrollIntoView({block:'nearest'});
+  show(plate,point,{at:pixel});
   return true;
  }
  choice.addEventListener('change',()=>{
   const plate=choice.value!==''?frame?.plates[Number(choice.value)]:null;
   const [longitude,latitude]=plate?.rings[0][0]??[];
-  show(plate,plate?{longitude,latitude}:null);
+  show(plate,plate?{longitude,latitude}:null,{from:choice});
  });
- toggle.addEventListener('change',()=>{picker.hidden=status.hidden=details.hidden=!toggle.checked;requestDraw();});
+ toggle.addEventListener('change',()=>{picker.hidden=status.hidden=!toggle.checked;if(!toggle.checked)popup.close('plate');requestDraw();});
  localize();
  const snapshot=()=>toggle.checked?async(ctx,camera,age)=>paintFrame(ctx,camera,await loadFrame(atAge(age))):null;
  return {paint,activate,localize,snapshot};

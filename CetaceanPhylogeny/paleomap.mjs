@@ -1,5 +1,6 @@
 import {markStandardStrata,renderStandardStrata,renderStrataShelf} from './strata-shelf.mjs';
 import {mountTectonics} from './paleomap-tectonics.mjs';
+import {createMapRegionPopup} from './paleomap-region-popup.mjs';
 import {mountPlateModel} from './paleomap-plate-model.mjs';
 import {createDeepFossils} from './paleomap-deep-fossils.mjs';
 import {deepPeriods} from './paleomap-deep-geology.mjs';
@@ -99,6 +100,7 @@ const fetchJSON=async file=>{
 };
 
 const map=$('map-stage');
+const regionPopup=createMapRegionPopup(map,{language:()=>state.lang});
 const renderer=makeReliefRenderer($('relief'));
 const overlay=$('points').getContext('2d');
 const modernCredit=sourceLink('',MODERN_SATELLITE.href);modernCredit.className='modern-credit';modernCredit.hidden=true;
@@ -125,7 +127,7 @@ const circulation=createCirculationLayers($('circulation-layers'),{requestDraw:s
 const climate=createClimateLayers($('climate-layers'),{requestDraw:scheduleDraw,language:state.lang});
 const deepFossils=createDeepFossils($('deep-fossils'),{requestDraw:scheduleDraw,language:state.lang});
 const plates=mountPlateModel($('plate-model'),{
- language:()=>state.lang,requestDraw:scheduleDraw,temperature:point=>climate.sample(point),
+ language:()=>state.lang,requestDraw:scheduleDraw,popup:regionPopup,temperature:point=>climate.sample(point),
  showClimate:()=>{
   const controls=$('climate-layers').querySelector('details');
   if(!controls)return;
@@ -136,7 +138,7 @@ const plates=mountPlateModel($('plate-model'),{
  },
 });
 const habitat=createHabitatScenarios($('habitat-scenarios'),{requestDraw:scheduleDraw,onFocus:point=>centerRegion(point,8)});
-const lakeOverlays=createLakeOverlays($('lake-overlays'),{requestDraw:scheduleDraw,language:state.lang});
+const lakeOverlays=createLakeOverlays($('lake-overlays'),{requestDraw:scheduleDraw,popup:regionPopup,language:state.lang});
 const rivers=createRiverNetwork($('lake-overlays'),{requestDraw:scheduleDraw,language:state.lang});
 if(lakeViews[state.extent])lakeOverlays.show(state.extent);
 const regional=mountRegionalContext($('regional-context'),{onJump({age,longitude,latitude,layer}){
@@ -1407,8 +1409,7 @@ map.addEventListener('pointerup',event=>{
  else if(state.camera){
   const feature=!state.camera.detail&&lakeOverlays.hit({x,y},state.camera,{age:state.age});
   if(feature){
-   lakeOverlays.open(feature);
-   $('lake-overlays').scrollIntoView({block:'nearest'});
+   lakeOverlays.open(feature,{at:{x,y},from:map});
    return;
   }
   if(!state.camera.detail&&plates.activate({x,y},state.camera))return;

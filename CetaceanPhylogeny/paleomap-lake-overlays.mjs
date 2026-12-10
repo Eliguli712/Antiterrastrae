@@ -106,7 +106,7 @@ function ageLabel({older,younger}, t, locale) {
   return (older === younger ? oldAge : oldAge + '–' + format.format(younger * factor)) + unit;
 }
 
-export function createLakeOverlays(host, {requestDraw, language='en'} = {}) {
+export function createLakeOverlays(host, {requestDraw, popup, language='en'} = {}) {
   if (!host) return {setLanguage(){},show(){},paint(){},hit:()=>null,open(){},snapshot:()=>()=>{}};
   let picked;
   let viewAge = 55;
@@ -152,7 +152,7 @@ export function createLakeOverlays(host, {requestDraw, language='en'} = {}) {
 
   function writeDetail() {
     detail.hidden = !picked;
-    if (!picked) return;
+    if (!picked) {popup?.close('lake');return;}
     const t = localization(language);
     const props = picked.properties;
     detail.setAttribute('aria-label', t(props.title));
@@ -169,6 +169,7 @@ export function createLakeOverlays(host, {requestDraw, language='en'} = {}) {
       links.append(link);
     }
     detail.replaceChildren(title,age,note,links);
+    if(popup?.isOpen('lake'))popup.update('lake',t(props.title),popupContent());
   }
 
   function refresh() {
@@ -205,12 +206,19 @@ export function createLakeOverlays(host, {requestDraw, language='en'} = {}) {
     writeDetail();
   }
 
-  function open(feature) {
+  function popupContent() {
+    const copy=detail.cloneNode(true);
+    copy.firstElementChild.remove();
+    return copy;
+  }
+
+  function open(feature,{at,from=inspect}={}) {
     if (!feature) return;
     picked = feature;
     shell.open = true;
     inspect.value = picked.properties.id;
     writeDetail();
+    popup?.present('lake',localization(language)(picked.properties.title),popupContent(),{at,from});
     requestDraw?.();
   }
 
