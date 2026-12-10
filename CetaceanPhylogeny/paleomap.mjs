@@ -4,6 +4,7 @@ import {mountAralObservations} from './paleomap-aral-observations.mjs';
 import {createMapRegionPopup} from './paleomap-region-popup.mjs';
 import {mountIgneous} from './paleomap-igneous.mjs';
 import {createUpliftLayers} from './paleomap-uplift.mjs';
+import {messinianRefloodAge,messinianWindow,mountMessinian} from './paleomap-messinian.mjs';
 import {mountCoastalEcology} from './paleomap-coastal-ecology.mjs';
 import {mountPlateModel} from './paleomap-plate-model.mjs';
 import {createDeepFossils} from './paleomap-deep-fossils.mjs';
@@ -39,7 +40,7 @@ const root=new URL('./data/paleomap/',import.meta.url);
 const params=new URLSearchParams(location.search);
 const chronologyRanks=[['period','chronoPeriod'],['epoch','chronoEpoch'],['age','chronoStage']];
 const span={
- deep:{younger:0,older:690},miocene:{younger:7.246,older:15.98},all:{younger:0,older:55},
+ deep:{younger:0,older:690},miocene:{younger:7.246,older:15.98},all:{younger:0,older:55},messinian:messinianWindow,
  baikal:{younger:0,older:34},greatLakes:{younger:0,older:.022},pebas:{younger:0,older:24},
  blackSea:{younger:0,older:.020},caspianSea:{younger:0,older:.036},aralSea:{younger:0,older:.018},
 };
@@ -47,6 +48,7 @@ const lakeViews={
  baikal:{longitude:108,latitude:53.4,zoom:13,age:25},
  greatLakes:{longitude:-84,latitude:44.7,zoom:6,age:.0125},
  pebas:{longitude:-71,latitude:-4,zoom:5,age:14.9},
+ messinian:{longitude:15,latitude:38,zoom:4.4,age:5.55},
  blackSea:{longitude:30.85,latitude:45.55,zoom:14,age:.0089},
  caspianSea:{longitude:44.88,latitude:48.27,zoom:11,age:.016},
  aralSea:{longitude:60,latitude:45.12,zoom:13,age:0},
@@ -64,7 +66,7 @@ const requestedField=params.get('field');
 const defaultMethod='learned';
 const requestedMethod=params.get('method');
 const state={
- lang:mapLanguage(params.get('lang')),age:initialLake?.age??(initialExtent==='deep'?0:span[initialExtent].older),precision:span[initialExtent].older<.1?.0001:.1,extent:initialExtent,method:['linear','variational','learned'].includes(requestedMethod)?requestedMethod:defaultMethod,
+ lang:mapLanguage(params.get('lang')),age:initialLake?.age??(initialExtent==='deep'?0:span[initialExtent].older),precision:initialExtent==='messinian'?.001:span[initialExtent].older<.1?.0001:.1,extent:initialExtent,method:['linear','variational','learned'].includes(requestedMethod)?requestedMethod:defaultMethod,
  field:['terrain','difference','pressure','basin'].includes(requestedField)?requestedField:defaultField,mode:'paleo',
  projection:params.get('projection')==='flat'?'flat':params.get('projection')==='globe'||params.has('taxon')||initialLake||initialExtent==='deep'?'globe':'flat',...initialView,graticule:true,grid:null,modern:null,
  training:null,records:[],filtered:[],groups:[],markerZones:[],selected:null,taxon:params.get('taxon')||'',
@@ -89,7 +91,7 @@ const countryName=code=>namesByRegion.of(code)||code;
 const region=row=>row.countryCode?countryName(row.countryCode):row.marineRegion||t('noCountry');
 const local=name=>localTaxonName(name,state.lang);
 const modelName=name=>/^scotese/i.test(name||'')?'Scotese 2021':/^gplates/i.test(name||'')?'GPlates 2013':name||t('unavailable');
-const precisionDigits=()=>state.precision===.0001?4:state.precision===.01?2:1;
+const precisionDigits=()=>Math.round(-Math.log10(state.precision));
 const axes={zh:['北','南','东','西'],en:['N','S','E','W'],de:['N','S','O','W'],el:['Β','Ν','Α','Δ']};
 const coordinate=(latitude,longitude)=>{
  const cardinals=axes[state.lang];
@@ -127,7 +129,7 @@ const presentModel=prepareTemporalModel([0,1],0);
 let presentGrid,presentLoad;
 let manifest,deepManifest,precambrianModel,precambrianLoad,precambrianFrame,gridIssue='',probe=null,pinnedPoint=null,queued=0,lastSize='',seekPosition;
 let viewTimer=0,profiles,recentSpecies,profileRequest,bubbleOpen=false,bubbleSites=[],bubbleTrigger=null;
-let ageInteracted=false,playbackRequest=0,playbackRasters,playbackError=false,playAge,playStamp,clockStamp,playStarted;
+let ageInteracted=false,playbackRequest=0,playbackRasters,playbackError=false,playAge,playStamp,clockStamp,playStarted,playMarkerUntil=0;
 let intervals=[],windowAges=[],windowKey='',fullTimer=0,selectedModel;
 const previewRasters=new Map(),fullRasters=new Map(),deepRasters=new Map();
 const tectonics=mountTectonics($('tectonics-panel'),{getState:()=>state,scheduleDraw});
@@ -160,7 +162,23 @@ const igneous=mountIgneous($('igneous-geology'),{
  },
  focusPresent(){stopPlayback();setAge(0,{exact:true});setMode('modern');persist();},
 });
-const uplift=createUpliftLayers($('uplift-geology'),{requestDraw:scheduleDraw,popup:regionPopup,language:state.lang});
+const uplift=createUpliftLayers($('uplift-geology'),{
+ requestDraw:scheduleDraw,popup:regionPopup,language:state.lang,
+ onFocus({longitude,latitude,zoom}){stopPlayback();centerRegion({longitude,latitude},zoom);},
+});
+const messinian=mountMessinian($('messinian-crisis'),{
+ language:()=>state.lang,requestDraw:scheduleDraw,popup:regionPopup,
+ focus(age){
+  stopPlayback();
+  if(state.extent!=='messinian'){
+   updateExtent('messinian');
+   lakeOverlays.show('messinian');
+   setMode('paleo');setProjection('globe');
+   centerRegion(lakeViews.messinian,lakeViews.messinian.zoom);
+  }
+  setAge(age,{exact:true});persist();
+ },
+});
 const ecology=mountCoastalEcology($('coastal-ecology'),{
  language:()=>state.lang,requestDraw:scheduleDraw,popup:regionPopup,
  onFossilAge(age,point){
@@ -289,12 +307,15 @@ function jumpIntoInterval(unit,{midpoint}={}){
 }
 
 function updateExtent(value){
+ const previous=state.extent;
+ if(previous!==value&&value==='messinian')state.precision=.001;
+ else if(previous==='messinian'&&previous!==value&&state.precision===.001)state.precision=.1;
  state.extent=value;
  $('extent').value=value;
  const bounds=span[value];
  const precision=$('precision');
  for(const option of precision.options)option.disabled=Number(option.value)>=(bounds.older-bounds.younger)/5;
- if(precision.selectedOptions[0]?.disabled)state.precision=.0001;
+ if([...precision.options].some(option=>option.disabled&&Number(option.value)===state.precision))state.precision=.0001;
  precision.value=String(state.precision);
  state.age=clamp(state.age,bounds.younger,bounds.older);
  paintIntervals();
@@ -823,6 +844,7 @@ function paintPoints(camera,grid,scenario){
  overlay.clearRect(0,0,width,height);
  const ecologyScene={...scenario,taxon:state.taxon,records:state.scenarioMatches};
  if(scenario.age>540){
+  messinian.paint(overlay,camera,scenario);
   ecology.paint(overlay,camera,ecologyScene,state.playing);
   uplift.paint(overlay,camera,scenario);
   aralObservations.paint(overlay,camera,state);
@@ -845,6 +867,8 @@ function paintPoints(camera,grid,scenario){
  if(camera.detail){
   uplift.paint(overlay,camera,scenario);
   habitat.paint(overlay,camera,habitatScene);
+  messinian.paint(overlay,camera,scenario);
+  if(state.extent==='messinian')lakeOverlays.paint(overlay,camera,{age:state.age});
   rivers.paint(overlay,camera,{age:state.age});
   aralObservations.paint(overlay,camera,state);
   deepFossils.paint(overlay,camera,{age:state.age,playing:state.playing,mode:state.mode});
@@ -855,6 +879,7 @@ function paintPoints(camera,grid,scenario){
  }
  circulation.paint(overlay,camera,scenario);
  habitat.paint(overlay,camera,habitatScene);
+ messinian.paint(overlay,camera,scenario);
  lakeOverlays.paint(overlay,camera,{age:state.age});
  rivers.paint(overlay,camera,{age:state.age});
  aralObservations.paint(overlay,camera,state);
@@ -1079,6 +1104,101 @@ function updateGridWindow(refresh=false){
  queueFullGrid();
 }
 
+function coastalValidationTable(band){
+ const slices=[
+  [t('coastCenozoic'),learnedFit.summary['nearshore'+band]],
+  [t('coastOlder'),deepLearnedFit.summary['nearshore'+band]],
+ ];
+ if(slices.some(([,result])=>!result))return null;
+ const table=text('table',''),header=text('tr',''),body=text('tbody','');
+ table.className='coastal-validation';
+ table.dataset.band=String(band);
+ const agreementChange=({previousAgreement,agreement}={})=>[previousAgreement,agreement].every(Number.isFinite)?
+  format(100*previousAgreement,2)+'% → '+format(100*agreement,2)+'%':t('coastNotMeasurable');
+ for(const label of ['coastSliceGroup','coastPrimary','coastComplementary']){
+  header.append(Object.assign(text('th',t(label)),{scope:'col'}));
+ }
+ for(const [label,result] of slices){
+  const row=text('tr','');
+  row.append(Object.assign(text('th',label),{scope:'row'}));
+  for(const sample of [result,result.complementary]){
+   const cell=text('td','');
+   cell.append(text('strong',agreementChange(sample)),
+    text('small',t('coastSampleCount',{count:format(sample.sampleCount,0)})));
+   if(Number.isFinite(sample.zeroCount)){
+    cell.append(text('small',t('coastZeroCount',{count:format(sample.zeroCount,0)})));
+    if(sample.nonzero?.sampleCount){
+     cell.append(text('small',t('coastNonzero')+' · '+agreementChange(sample.nonzero)),
+      text('small',t('coastBalanced')+' · '+agreementChange(sample.balancedSign??undefined)));
+    }else cell.append(text('small',t('coastNotMeasurable')));
+   }
+   row.append(cell);
+  }
+  body.append(row);
+ }
+ const head=text('thead','');head.append(header);
+ table.append(text('caption',t('coastNarrowTitle',{band})),head,body);
+ return table;
+}
+
+function coastalValidationByStage(){
+ const details=text('details','');
+ details.id='coastal-validation-by-stage';
+ details.open=$('coastal-validation-by-stage')?.open??false;
+ details.append(text('summary',t('coastByStage')));
+ for(const [key,fit] of [['coastCenozoic',learnedFit],['coastOlder',deepLearnedFit]]){
+  const curriculum=fit.coastalCurriculum;
+  if(!curriculum)continue;
+  const table=text('table',''),head=text('thead',''),heading=text('tr',''),body=text('tbody','');
+  table.className='coastal-validation';
+  for(const label of [t('coastTrainingBand'),'±50 m',t('coastZeroAgreement')]){
+   heading.append(Object.assign(text('th',label),{scope:'col'}));
+  }
+  head.append(heading);
+  for(const stage of curriculum.stages){
+   const row=text('tr','');
+   row.append(Object.assign(text('th','±'+stage.bandMetres+' m'),{scope:'row'}));
+   for(const value of [stage.nearshore50.agreement,stage.narrow10.agreement]){
+    row.append(text('td',Number.isFinite(value)?format(value*100,2)+'%':'—'));
+   }
+   body.append(row);
+  }
+  table.append(text('caption',t(key)+' · '+t('coastPrimary')),head,body);
+  details.append(table,text('p',t(curriculum.selectedStageMetres?'coastStageUsed':'coastStageRetained')));
+ }
+ return details;
+}
+
+function coastalValidationByAge(){
+ const blocks=text('details','');
+ blocks.id='coastal-validation-by-age';
+ blocks.open=$('coastal-validation-by-age')?.open??false;
+ blocks.append(text('summary',t('coastByAge')));
+ for(const [key,fit] of [['coastCenozoic',learnedFit],['coastOlder',deepLearnedFit]]){
+  const table=text('table',''),head=text('thead',''),row=text('tr',''),body=text('tbody','');
+  const bands=[50,10].filter(band=>fit.summary['nearshore'+band]);
+  row.append(Object.assign(text('th',t('held')),{scope:'col'}),...bands.map(band=>
+   Object.assign(text('th','±'+band+' m'),{scope:'col'})));
+  head.append(row);
+  for(const fold of fit.validation){
+   const record=text('tr','');
+   record.append(Object.assign(text('th',date(fold.age)),{scope:'row'}));
+   for(const band of bands){
+    const before=fold['previousCoastal'+band+'Agreement'],after=fold['learnedCoastal'+band+'Agreement'];
+    const count=fold['coastal'+band+'Samples'];
+    const cell=text('td',Number.isFinite(after)?format(before*100,2)+'% → '+format(after*100,2)+'%':'—');
+    if(Number.isFinite(count))cell.append(text('small',t('coastSampleCount',{count:format(count,0)})));
+    record.append(cell);
+   }
+   body.append(record);
+  }
+  table.className='coastal-validation';
+  table.append(text('caption',t(key)),head,body);
+  blocks.append(table);
+ }
+ return blocks;
+}
+
 function renderValidation(){
  const table=text('table',''),head=text('tr',''),body=text('tbody','');
  for(const key of ['held','linearError','priorLearned','learnedError'])head.append(text('th',t(key)));
@@ -1092,7 +1212,16 @@ function renderValidation(){
  const {linearRMSE,legacyRMSE,learnedRMSE,legacyMSE,learnedMSE,legacyCoastalAgreement,learnedCoastalAgreement,bracketCoastalLimit}=learnedFit.summary;
  row.append(text('th',t('aggregate')),...[linearRMSE,legacyRMSE,learnedRMSE].map(value=>text('td',format(value,1)+' m')));
  footer.append(row);table.append(footer);
- $('validation').replaceChildren(table,text('p',t('holdoutMse',{
+ const coastTables=[coastalValidationTable(50),coastalValidationTable(10)].filter(Boolean);
+ const coastalNotes=coastTables.length?[text('p',t('coastNarrowNotes'))]:[];
+ if(coastTables.length===2){
+  coastalNotes.push(text('p',t('coastInnerNotes')));
+  if([learnedFit,deepLearnedFit].every(fit=>fit.summary.nearshore10.sampleCount===fit.summary.nearshore10.zeroCount)){
+   coastalNotes.push(text('p',t('coastQuantized')));
+  }
+  coastalNotes.push(text('p',t('coastBatchNotes')),coastalValidationByStage(),coastalValidationByAge());
+ }
+ $('validation').replaceChildren(...coastTables,...coastalNotes,table,text('p',t('holdoutMse',{
   prior:format(legacyMSE,0),current:format(learnedMSE,0),gain:format((1-learnedMSE/legacyMSE)*100,2),
   coastPrior:format(legacyCoastalAgreement*100,2),coast:format(learnedCoastalAgreement*100,2),
  })),text('p',t('learnedValidation')),
@@ -1127,6 +1256,7 @@ async function exportSnapshot(){
  const paintPlates=plates.snapshot();
  const paintIgneous=igneous.snapshot();
  const paintUplift=uplift.snapshot();
+ const paintMessinian=messinian.snapshot();
  const paintEcology=ecology.snapshot();
  const maskMarine=ecology.layerSelected();
  const tectonicPaint=await tectonics.snapshot(data.agesMa,lang);
@@ -1159,9 +1289,15 @@ async function exportSnapshot(){
    paintIgneous(ctx,camera,scenario);
    paintClimate?.(ctx,camera,scenario);
    paintEcology(ctx,camera,{...scenario,taxon,records});
-   if(camera.detail){paintUplift(ctx,camera,scenario);return;}
+   if(camera.detail){
+    paintUplift(ctx,camera,scenario);
+    paintMessinian(ctx,camera,scenario);
+    if(extent==='messinian')paintLakeOverlays(ctx,camera,{age});
+    return;
+   }
    paintCirculation(ctx,camera,scenario);
    paintHabitat(ctx,camera,{age,grid,model,ocean,mode:mode==='modern'?'modern':'paleo',taxon,records,maskMarine});
+   paintMessinian(ctx,camera,scenario);
    paintLakeOverlays(ctx,camera,{age});
    paintRivers?.(ctx,camera,{age});
    paintAral(ctx,camera,{age});
@@ -1214,7 +1350,7 @@ function applyLanguage(){
  climate.setLanguage(state.lang);circulation.setLanguage(state.lang);habitat.setLanguage(state.lang);movie.updateLanguage();tectonics.refresh(state.age,state.lang);
  lakeHistory.setLanguage(state.lang);
  lakeOverlays.setLanguage(state.lang);rivers.setLanguage(state.lang);aralObservations.localize();
- deepFossils.setLanguage(state.lang);plates.localize();igneous.localize();uplift.setLanguage(state.lang);ecology.localize();
+ deepFossils.setLanguage(state.lang);plates.localize();igneous.localize();uplift.setLanguage(state.lang);ecology.localize();messinian.localize();
  namesByRegion=new Intl.DisplayNames([state.lang],{type:'region',fallback:'none'});
  numbers=new Map();
  localizeMapDocument(state.lang);
@@ -1341,8 +1477,14 @@ function playbackFrame(stamp){
  const {older,younger}=span[state.extent];
  // A suspended or overloaded tab should resume from the displayed age.
  const speed=state.extent==='deep'?55/25000:(older-younger)/25000;
- if(playStamp!==undefined)playAge-=Math.min(200,stamp-playStamp)*speed;
+ const priorAge=playAge;
+ if(playStamp!==undefined&&stamp>=playMarkerUntil)playAge-=Math.min(200,stamp-playStamp)*speed;
  playStamp=stamp;
+ if(state.extent==='messinian'&&priorAge>messinianRefloodAge&&playAge<=messinianRefloodAge){
+  playAge=messinianRefloodAge;
+  playMarkerUntil=stamp+650;
+  setAge(playAge,{exact:true});
+ }
  if(playAge<=younger){setAge(younger,{exact:true});stopPlayback();return;}
  if(stamp-clockStamp>=(renderer.fallback?90:45)){setAge(playAge);clockStamp=stamp;}
  state.frame=requestAnimationFrame(playbackFrame);
@@ -1381,7 +1523,7 @@ async function startPlayback(){
  if(origin>55&&state.age<=55)state.selected=null;
  if(origin!==state.age)setAge(origin,{exact:true});
  else updateGridWindow(true);
- playAge=origin;playStamp=undefined;playStarted=undefined;clockStamp=0;
+ playAge=origin;playStamp=undefined;playStarted=undefined;clockStamp=0;playMarkerUntil=0;
  scheduleDraw();
  state.frame=requestAnimationFrame(playbackFrame);
 }
@@ -1470,7 +1612,7 @@ map.addEventListener('pointerup',event=>{
  const hit=state.markerZones.findLast(item=>Math.hypot(item.x-x,item.y-y)<=item.radius+6);
  if(hit)openFossil(hit.selected&&state.selected?state.selected:hit.item,hit.items);
  else if(state.camera){
-  const feature=!state.camera.detail&&lakeOverlays.hit({x,y},state.camera,{age:state.age});
+  const feature=(!state.camera.detail||state.extent==='messinian')&&lakeOverlays.hit({x,y},state.camera,{age:state.age});
   if(feature){
    lakeOverlays.open(feature,{at:{x,y},from:map});
    return;
@@ -1479,6 +1621,7 @@ map.addEventListener('pointerup',event=>{
   if(igneous.activate({x,y}))return;
   if(uplift.activate({x,y},state.camera,{age:state.mode==='modern'?0:state.age,mode:state.mode}))return;
   if(ecology.activate({x,y},state.camera))return;
+  if(messinian.activate({x,y},state.camera))return;
   if(!state.camera.detail&&plates.activate({x,y},state.camera))return;
   pinnedPoint=locatePoint(x,y,state.camera);updateCoordinateReadout();updateProbe(state.camera,modelForGrid(),{x,y});
  }

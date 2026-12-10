@@ -1,6 +1,7 @@
 import {baikalGeometry} from './paleomap-baikal-geometry.mjs';
 import {greatLakesGeometry} from './paleomap-great-lakes-geometry.mjs';
 import {pebasGeometry} from './paleomap-pebas-geometry.mjs';
+import {messinianRegion} from './paleomap-messinian-evidence.mjs';
 import {eurasianBasins} from './paleomap-eurasian-seas.mjs';
 import {geographicShape} from './paleomap-geographic-shapes.mjs';
 import {locatePoint, projectPoint} from './paleomap-renderer.mjs';
@@ -9,6 +10,7 @@ const tau = Math.PI * 2;
 const langIndex = {en:0, zh:1, de:2, el:3};
 const regions = {
   ...eurasianBasins,
+  messinian:messinianRegion,
   baikal:{name:['Lake Baikal','贝加尔湖','Baikalsee','Λίμνη Βαϊκάλη'], data:baikalGeometry},
   greatLakes:{name:['North American Great Lakes','北美五大湖','Große Seen Nordamerikas','Μεγάλες Λίμνες της Βόρειας Αμερικής'], data:greatLakesGeometry},
   pebas:{name:['Pebas wetlands and freshwater rivers','佩巴斯湿地与淡水水系','Pebas-Feuchtgebiet und Süßwasserflüsse','Υγρότοποι Pebas και ποτάμια γλυκού νερού'], data:pebasGeometry},

@@ -121,19 +121,22 @@ export function prepareTemporalModel(ages, ageMa, {method = 'variational', blend
   const appliedBlend = method === 'linear' || (method==='learned'&&!learnedWeights) ? 0 : blend;
   const coastalWeights=learnedWeights?fit.coastalWeights:null;
   const coastalSpatialWeights=learnedWeights?fit.coastalSpatialWeights:null;
+  const coastalSectionWeights=learnedWeights?fit.coastalSectionWeights:null;
+  const coastalSpatialAmplitude=fit.coastalSpatialAmplitude??140;
   const learnedSample=(grids,index,spec)=>{
     const left=grids[before<0?younger:before],right=grids[after<0?older:after];
     const a=grids[younger][index],b=grids[older][index],l=left[index],r=right[index];
-    let spatial;
+    let spatial,coefficients=coastalWeights;
     if(coastalSpatialWeights&&spec&&(a<0)!==(b<0)){
       const {indices,latitude}=coastalNeighborhood(spec,index);
       spatial=spatialCoastalFeatures(coastalFeatures(l,a,b,r,t),[l,a,b,r],
         [left,grids[younger],grids[older],right],indices,latitude,t);
+      coefficients=coastalSectionWeights&&(a===0||b===0)?coastalSectionWeights:coastalSpatialWeights;
     }
     return learnedHeight(l,a,b,r,t,intervalMa,neighborGaps.before,neighborGaps.after,
-      learnedWeights,spatial?coastalSpatialWeights:coastalWeights,spatial);
+      learnedWeights,coefficients,spatial,coastalSpatialAmplitude);
   };
   return {isAnchor, youngerMa, olderMa, intervalMa, t, neighborIndices, neighborGaps, linearWeights,
-    weights, derivativeWeights, blend: appliedBlend,learnedWeights,coastalWeights,coastalSpatialWeights,
+    weights, derivativeWeights, blend: appliedBlend,learnedWeights,coastalWeights,coastalSpatialWeights,coastalSectionWeights,coastalSpatialAmplitude,
     sample: learnedWeights?learnedSample:appliedBlend===0?linearSample:variationalSample, linearSample};
 }

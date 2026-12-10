@@ -43,7 +43,7 @@ export function coastalFeatures(before,younger,older,after,t){
  ];
 }
 
-export function learnedHeight(before,younger,older,after,t,interval,beforeGap,afterGap,weights,coastalWeights,spatialFeatures){
+export function learnedHeight(before,younger,older,after,t,interval,beforeGap,afterGap,weights,coastalWeights,spatialFeatures,coastalSpatialAmplitude=140){
  const baseline=(1-t)*younger+t*older;
  if(!weights||t===0||t===1||younger===older)return baseline;
  const features=reliefFeatures(before,younger,older,after,interval,beforeGap,afterGap);
@@ -58,7 +58,7 @@ export function learnedHeight(before,younger,older,after,t,interval,beforeGap,af
  let score=0;
  for(let i=0;i<coastalWeights.length;i++)score+=coastalWeights[i]*coast[i];
  const influence=taper*featureSize/(featureSize+Math.abs(estimate));
- const amplitude=spatialFeatures?140:featureSize;
+ const amplitude=spatialFeatures?coastalSpatialAmplitude:featureSize;
  return clamp(estimate+influence*(amplitude*Math.tanh(score)-estimate),lower,upper);
 }
 
@@ -68,6 +68,7 @@ uniform vec4 u_learnedWeights[${featureCount/4}];
 uniform int u_coastal;
 uniform vec4 u_coastalA;
 uniform vec2 u_coastalB;
+uniform float u_coastalSpatialAmplitude;
 ${spatialCoastalGLSL}
 float learnedHeight(ivec2 p,vec4 v,float a,float b,float baseline) {
  if(a==b)return baseline;
@@ -99,5 +100,5 @@ float learnedHeight(ivec2 p,vec4 v,float a,float b,float baseline) {
   baseline/(abs(a)+abs(b)+1.),clamp((previous+following)/400.,-4.,4.)))
   +dot(u_coastalB,vec2(clamp(mix(a+previous,b+following,u_t)/200.,-4.,4.),sign(difference)));
  float influence=taper*500./(500.+abs(estimate));
- return clamp(mix(estimate,(u_coastal==2?140.:500.)*tanh(score),influence),lower,upper);
+ return clamp(mix(estimate,(u_coastal==2?u_coastalSpatialAmplitude:500.)*tanh(score),influence),lower,upper);
 }`;

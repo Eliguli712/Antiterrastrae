@@ -1,5 +1,6 @@
 import {ageIndices,rotationMatrix} from './paleomap-precambrian.mjs';
 import {geographicShape} from './paleomap-geographic-shapes.mjs';
+import {mapCamera,projectPoint,wrapLongitude} from './paleomap-renderer.mjs';
 import {upliftSource} from './paleomap-uplift-source.mjs';
 
 const langIndex={en:0,zh:1,de:2,el:3};
@@ -9,20 +10,35 @@ const copy={
  date:['Evidence window','研究年代范围','Zeitfenster der Befunde','Χρονικὸ πλαίσιο τεκμηρίων'],
  current:['Present-day fault trace','现今断层线','Heutiger Störungsverlauf','Σύγχρονο ἴχνος ρήγματος'],
  inspect:['Inspect a feature','查看图层要素','Element untersuchen','Ἐξέταση στοιχείου'],
+ focus:['Focus study on map','在地图上定位研究区','Studiengebiet auf der Karte anzeigen','Ἐστίαση στὴν περιοχὴ μελέτης'],
  empty:['No dated feature at this age.','此年代无已标注的研究要素。','Keine datierten Elemente für dieses Alter.','Δὲν ὑπάρχει χρονολογημένο στοιχεῖο.'],
  notes:[
-  'Dashed outlines locate studies of elevation, incision or buoyancy. Their age ranges and boundaries are approximate. In the paleomap, the study areas move with the rigid Merdith plate rotations. Solid lines show the modern mapped fault trace.',
-  '虚线圈出古高程、河谷下切或岩石圈浮力的研究区域，范围与年代均为概略值。古地图按 Merdith 刚性板块模型移动研究区。实线为现今测绘断层。',
-  'Gestrichelte Umrisse zeigen Studiengebiete zu Höhe, Einschneidung oder Auftrieb mit ungefähren Grenzen und Altersfenstern. Auf der Paläokarte folgen sie den starren Merdith-Plattenrotationen. Durchgezogene Linien zeigen heutige kartierte Störungen.',
-  'Τὰ διακεκομμένα περιγράμματα δείχνουν περιοχὲς μελέτης ὑψομέτρου, ἐκβαθύνσεως ἢ ἄνωσης μὲ προσεγγιστικὰ ὅρια καὶ ἡλικίες. Στὸν παλαιοχάρτη κινοῦνται μὲ τὶς περιστροφὲς Merdith. Οἱ συνεχόμενες γραμμὲς δείχνουν σημερινὰ χαρτογραφημένα ρήγματα.',
+  'Dashed outlines locate studies of elevation, exhumation, incision or buoyancy. Their age ranges and boundaries are approximate. In the paleomap, the study areas move with the rigid Merdith plate rotations. Solid lines show the modern mapped fault trace.',
+  '虚线圈出古高程、岩石剥露、河谷下切或岩石圈浮力的研究区域，范围与年代均为概略值。古地图按 Merdith 刚性板块模型移动研究区。实线为现今测绘断层。',
+  'Gestrichelte Umrisse zeigen Studiengebiete zu Höhe, Exhumierung, Einschneidung oder Auftrieb mit ungefähren Grenzen und Altersfenstern. Auf der Paläokarte folgen sie den starren Merdith-Plattenrotationen. Durchgezogene Linien zeigen heutige kartierte Störungen.',
+  'Τὰ διακεκομμένα περιγράμματα δείχνουν περιοχὲς μελέτης ὑψομέτρου, ἐκταφῆς, ἐκβαθύνσεως ἢ ἄνωσης μὲ προσεγγιστικὰ ὅρια καὶ ἡλικίες. Στὸν παλαιοχάρτη κινοῦνται μὲ τὶς περιστροφὲς Merdith. Οἱ συνεχόμενες γραμμὲς δείχνουν σημερινὰ χαρτογραφημένα ρήγματα.',
  ],
  elevation:['Paleoelevation estimates','古高程推断','Paläohöhenabschätzungen','Ἐκτιμήσεις παλαιοϋψομέτρου'],
- incision:['Incision or buoyancy evidence','下切或浮力证据','Befunde zu Einschneidung oder Auftrieb','Τεκμήρια ἐκβαθύνσεως ἢ ἄνωσης'],
+ incision:['Exhumation, incision or buoyancy evidence','剥露、下切或浮力证据','Befunde zu Exhumierung, Einschneidung oder Auftrieb','Τεκμήρια ἐκταφῆς, ἐκβαθύνσεως ἢ ἄνωσης'],
  fault:['Mapped modern structural front','测绘的现今构造前缘','Kartierte heutige Strukturfront','Χαρτογραφημένο σύγχρονο τεκτονικὸ μέτωπο'],
+ sides:[
+  'Arrows mark the geographic sides of the study outline.',
+  '箭头仅标示研究范围的地理方位。',
+  'Pfeile markieren die geografischen Seiten der Studienfläche.',
+  'Τὰ βέλη δείχνουν τὶς γεωγραφικὲς πλευρὲς τῆς περιοχῆς.',
+ ],
  rotation:['Merdith et al. · Plate model','Merdith 等 · 板块重建','Merdith et al. · Plattenmodell','Merdith κ.ά. · Πρότυπο πλακῶν'],
 };
 
-const colors={elevation:'#ffb36f',incision:'#ddadff',fault:'#9effba'};
+const colors={elevation:'#164cde',incision:'#2448ad',fault:'#9effba'};
+const outlineHalo='#d5efff';
+const dashPatterns={elevation:[6,4],incision:[3,3],fault:[]};
+const directions=[
+ {labels:['N','北','N','Β'],east:0,north:1},
+ {labels:['E','东','O','Α'],east:1,north:0},
+ {labels:['S','南','S','Ν'],east:0,north:-1},
+ {labels:['W','西','W','Δ'],east:-1,north:0},
+];
 const radians=Math.PI/180;
 const rotations=Object.fromEntries(Object.entries(upliftSource.rotations).map(([plate,rows])=>[plate,Float64Array.from(rows)]));
 const polygon=ring=>({type:'Polygon',coordinates:[[...ring,ring[0]]]});
@@ -66,6 +82,20 @@ export const upliftStudies=[
    'Apatit-Helium-Thermochronologie ist mit Einschneidung vor 29–25 Ma vereinbar. Die Erosion begrenzt die Reliefentwicklung. Änderungen der mittleren Höhe bleiben modellabhängig.',
    'Ἡ θερμοχρονολόγηση ἡλίου ἀπατίτη συνάδει μὲ ἐκβάθυνση στὰ 29–25 Ma. Ἡ διάβρωση περιορίζει τὴν ἐξέλιξη τοῦ ἀναγλύφου, μὲ μοντελοεξαρτώμενη μεταβολὴ μέσου ὑψομέτρου.'],
   [['Pik et al. (2003)','https://doi.org/10.1016/S0012-821X(03)00457-6']]),
+ study('antioqueno','incision',55,48,201,[[-75.98,6.49],[-75.60,6.36],[-75.35,6.55],[-75.37,7.06],[-75.69,7.23],[-75.95,6.94]],
+  ['Antioqueño Plateau · early Eocene exhumation','安蒂奥基亚高原 · 早始新世剥露','Antioqueño-Plateau · früheozäne Exhumierung','Ὑψίπεδο Antioqueño · πρώιμη ἠωκαινικὴ ἐκταφή'],
+  ['Zircon helium thermochronology and thermal models support early Eocene cooling and erosional exhumation. The 55–48 Ma window highlights one modeled interval in the San Andrés River catchment between the plateau and Cauca canyon in Colombia.',
+   '锆石氦热年代学与热模型支持早始新世冷却与侵蚀剥露。55–48 Ma 表示哥伦比亚高原与考卡河峡谷之间、圣安德烈斯河流域的其中一个模型时间窗。',
+   'Zirkon-Helium-Thermochronologie und thermische Modelle stützen früheozäne Abkühlung und erosive Exhumierung. Das Fenster 55–48 Ma zeigt ein Modellintervall im San-Andrés-Einzugsgebiet in Kolumbien.',
+   'Ἡ θερμοχρονολόγηση ἡλίου ζιρκονίου καὶ θερμικὰ πρότυπα στηρίζουν πρώιμη ἠωκαινικὴ ψύξη καὶ διαβρωτικὴ ἐκταφή. Τὰ 55–48 Ma δείχνουν ἕνα μοντελοποιημένο διάστημα στὴ λεκάνη San Andrés τῆς Κολομβίας.'],
+  [['Noriega-Londoño et al. (2020)','https://doi.org/10.1016/j.geomorph.2019.106890']]),
+ study('wind-river','incision',65,50,101,[[-110.3,43.65],[-109.80,43.8],[-109.13,43.14],[-108.0,42.34],[-108.45,42.20],[-109.35,42.73]],
+  ['Wind River Range · Laramide exhumation','怀俄明州风河山脉 · 拉拉米期剥露','Wind River Range · laramische Exhumierung','Ὄρη Wind River · ἐκταφὴ Λαραμίδων'],
+  ['Apatite fission-track measurements and thermal models constrain episodic rock cooling and rapid exhumation around 65–50 Ma, including 51.8 Ma. The outline locates the Wyoming range. The measurements quantify cooling and inferred rock exhumation.',
+   '磷灰石裂变径迹测量与热演化模型约束约 65–50 Ma 的阶段性冷却与快速剥露，涵盖 51.8 Ma。轮廓标示怀俄明州山脉的概略范围。实测数据用于推断冷却与岩石剥露。',
+   'Apatit-Spaltspuren und thermische Modelle begrenzen Abkühlung und rasche Exhumierung auf etwa 65–50 Ma, einschließlich 51,8 Ma. Der Umriss verortet das Gebirge in Wyoming.',
+   'Ἴχνη σχάσεως ἀπατίτη καὶ θερμικὰ πρότυπα περιορίζουν τὴν ψύξη καὶ ταχεῖα ἐκταφὴ περὶ τὰ 65–50 Ma, μὲ τὰ 51,8 Ma ἐντός. Τὸ περίγραμμα δείχνει τὰ ὄρη στὸ Wyoming.'],
+  [['Stevens et al. (2016)','https://doi.org/10.1002/2016TC004126'],['Fan & Carrapa (2014)','https://doi.org/10.1002/2012TC003221']]),
  study('colorado','incision',80,60,101,[[-114.6,34.0],[-111.0,33.4],[-107.5,34.9],[-108.0,37.8],[-111.5,38.6],[-113.9,36.9]],
   ['Southwestern Colorado Plateau · relief and buoyancy','科罗拉多高原西南部 · 地形起伏与浮力','Südwestliches Colorado-Plateau · Relief und Auftrieb','Νοτιοδυτικὸ ὑψίπεδο Κολοράντο · ἀνάγλυφο καὶ ἄνωση'],
   ['Clumped isotopes and independent apatite thermochronology support acquisition of substantial lithospheric buoyancy around 80–60 Ma. This proxy window leaves uncertainty about the timing of surface elevation gain.',
@@ -107,36 +137,94 @@ export function upliftGeometry(study,age,mode='paleo'){
  return {type:'Polygon',coordinates};
 }
 
+function sideMarks(geometry,camera){
+ const ring=geometry.coordinates[0];
+ const unraised={...camera,reliefAt:null};
+ const origin=ring[0][0];
+ const marks=[];
+ for(const {labels,east,north} of directions){
+  const sideValue=([longitude,latitude])=>east*wrapLongitude(longitude-origin)+north*latitude;
+  const edge=ring.reduce((best,point)=>sideValue(point)>sideValue(best)?point:best);
+  const [longitude,latitude]=edge;
+  const shifted=[longitude+east*.025,latitude+north*.025];
+  const point=projectPoint(longitude,latitude,camera);
+  const start=projectPoint(...edge,unraised);
+  const aim=projectPoint(...shifted,unraised);
+  const length=Math.hypot(aim.x-start.x,aim.y-start.y);
+  if(!point.visible||!aim.front||length<1e-6)continue;
+  const dx=(aim.x-start.x)/length,dy=(aim.y-start.y)/length;
+  const x=point.x+dx*29,y=point.y+dy*29;
+  if(x<10||x>camera.width-10||y<10||y>camera.height-10)continue;
+  if(camera.projection==='globe'&&Math.hypot(x-camera.width/2,y-camera.height/2)>camera.radius-8)continue;
+  if(marks.some(mark=>Math.hypot(mark.x-x,mark.y-y)<21))continue;
+  marks.push({labels,x,y,point,dx,dy});
+ }
+ return marks;
+}
+
 function pathsFor(camera,age,mode){
  return upliftStudies.flatMap(study=>{
   const geometry=upliftGeometry(study,age,mode);
-  return geometry?[{study,...geographicShape(geometry,camera)}]:[];
+  if(!geometry)return [];
+  const shape=geographicShape(geometry,camera);
+  const sides=shape.filled&&camera.zoom>=2.5?sideMarks(geometry,camera):[];
+  return [{study,...shape,sides}];
  });
 }
 
-function draw(ctx,paths,picked){
+function drawSideMarks(ctx,sides,language,color){
+ ctx.setLineDash([]);
+ ctx.textBaseline='middle';
+ ctx.textAlign='center';
+ ctx.font='700 12px system-ui, sans-serif';
+ for(const {labels,x,y,point,dx,dy} of sides){
+  const tip=[point.x+dx*16,point.y+dy*16];
+  ctx.beginPath();
+  ctx.moveTo(point.x+dx*3,point.y+dy*3);
+  ctx.lineTo(...tip);
+  ctx.moveTo(tip[0]-dx*6-dy*3,tip[1]-dy*6+dx*3);
+  ctx.lineTo(...tip);
+  ctx.lineTo(tip[0]-dx*6+dy*3,tip[1]-dy*6-dx*3);
+  ctx.strokeStyle=outlineHalo;ctx.lineWidth=4.4;ctx.stroke();
+  ctx.strokeStyle=color;ctx.lineWidth=1.9;ctx.stroke();
+  ctx.strokeStyle=outlineHalo;ctx.lineWidth=3.3;
+  ctx.strokeText(labels[langIndex[language]??0],x,y);
+  ctx.fillStyle=color;
+  ctx.fillText(labels[langIndex[language]??0],x,y);
+ }
+}
+
+function draw(ctx,paths,picked,language){
  ctx.save();
  ctx.lineJoin=ctx.lineCap='round';
- for(const {study,path,filled} of paths){
+ for(const {study,path,filled,sides} of paths){
   const color=colors[study.kind],selected=study===picked;
-  ctx.fillStyle=ctx.strokeStyle=color;
+  const width=selected?2.9:2.35;
   if(filled){
-   ctx.globalAlpha=selected?.24:.13;
+   ctx.fillStyle=color;
+   ctx.globalAlpha=selected?.17:.085;
    ctx.fill(path,'evenodd');
+   ctx.globalAlpha=selected?.96:.85;
+   ctx.strokeStyle=outlineHalo;
+   ctx.setLineDash(dashPatterns[study.kind]);
+   ctx.lineWidth=width+2.5;
+   ctx.stroke(path);
   }
-  ctx.globalAlpha=selected?.98:.9;
-  ctx.setLineDash(filled?[5,3]:[]);
-  ctx.lineWidth=selected?2.6:1.75;
+  ctx.globalAlpha=.98;
+  ctx.strokeStyle=color;
+  ctx.setLineDash(dashPatterns[study.kind]);
+  ctx.lineWidth=filled?width:selected?2.6:1.75;
   ctx.stroke(path);
+  if(sides.length)drawSideMarks(ctx,sides,language,color);
  }
  ctx.restore();
 }
 
-export function createUpliftLayers(host,{requestDraw,popup,language='en'}={}){
+export function createUpliftLayers(host,{requestDraw,popup,onFocus,language='en'}={}){
  if(!host)return {setLanguage(){},paint(){},activate:()=>false,snapshot:()=>()=>{}};
- let age=0,mode='paleo',picked,activeKey;
+ let age=0,mode='paleo',picked,activeKey,lastCamera;
  const create=(tag,className='')=>Object.assign(document.createElement(tag),{className});
- const section=create('details','paleomap-tectonics');
+ const section=create('details','paleomap-tectonics paleomap-uplift');
  const heading=create('summary'),label=create('label','check'),toggle=create('input'),toggleText=create('span');
  toggle.type='checkbox';toggle.checked=true;
  toggle.id='show-uplift';
@@ -144,17 +232,38 @@ export function createUpliftLayers(host,{requestDraw,popup,language='en'}={}){
  const legend=create('ul','paleomap-tectonic-legend');
  const items=Object.entries(colors).map(([kind,color])=>{
   const entry=create('li'),symbol=create('i'),text=create('span');
-  symbol.style.background=color;
+  symbol.style.setProperty('--uplift-color',color);
+  symbol.dataset.kind=kind;
   entry.append(symbol,text);legend.append(entry);
   return [kind,text];
  });
- const notes=create('p','paleomap-tectonic-note'),selectLabel=create('label'),selectHeading=create('span'),select=create('select');
+ const notes=create('p','paleomap-tectonic-note'),sideNote=create('p','paleomap-tectonic-note'),selectLabel=create('label'),selectHeading=create('span'),select=create('select');
  selectLabel.append(selectHeading,select);
  const empty=create('p','paleomap-tectonic-note'),details=create('div','paleomap-tectonic-events');
- section.append(heading,label,legend,notes,selectLabel,empty,details);
+ section.append(heading,label,legend,notes,sideNote,selectLabel,empty,details);
  host.append(section);
 
  const t=values=>values[langIndex[language]??0];
+ function focusStudy(study){
+  const geometry=upliftGeometry(study,age,mode);
+  if(!geometry)return;
+  const vertices=geometry.coordinates.flat();
+  const origin=vertices[0][0];
+  const offsets=vertices.map(([longitude])=>wrapLongitude(longitude-origin));
+  const latitudes=vertices.map(([,latitude])=>latitude);
+  const longitude=wrapLongitude(origin+(Math.min(...offsets)+Math.max(...offsets))/2);
+  const latitude=(Math.min(...latitudes)+Math.max(...latitudes))/2;
+  const {width,height,projection}=lastCamera??{width:800,height:600,projection:'globe'};
+  const camera=mapCamera(width,height,{longitude,latitude,projection,zoom:1});
+  let zoom=36;
+  for(const vertex of vertices){
+   const {x,y}=projectPoint(...vertex,camera);
+   zoom=Math.min(zoom,width*.37/Math.max(1,Math.abs(x-width/2)),height*.37/Math.max(1,Math.abs(y-height/2)));
+  }
+  onFocus({longitude,latitude,zoom:Math.max(1,zoom),age,mode});
+  popup?.close('uplift',{restoreFocus:true});
+ }
+
  function content(study){
   const container=create('div');
   const chronology=create('p','muted fine'),note=create('p'),sources=create('div','lake-history-links');
@@ -167,7 +276,15 @@ export function createUpliftLayers(host,{requestDraw,popup,language='en'}={}){
    Object.assign(a,{href,textContent:name,target:'_blank',rel:'noopener'});
    sources.append(a);
   }
-  container.append(chronology,note,sources);
+  container.append(chronology,note);
+  if(onFocus){
+   const button=create('button');
+   button.type='button';
+   button.textContent=t(copy.focus);
+   button.addEventListener('click',()=>focusStudy(study));
+   container.append(button);
+  }
+  container.append(sources);
   return container;
  }
 
@@ -189,7 +306,7 @@ export function createUpliftLayers(host,{requestDraw,popup,language='en'}={}){
  function setLanguage(lang){
   language=lang;
   heading.textContent=t(copy.title);toggleText.textContent=t(copy.show);
-  notes.textContent=t(copy.notes);empty.textContent=t(copy.empty);selectHeading.textContent=t(copy.inspect);
+  notes.textContent=t(copy.notes);sideNote.textContent=t(copy.sides);empty.textContent=t(copy.empty);selectHeading.textContent=t(copy.inspect);
   for(const [kind,text] of items)text.textContent=t(copy[kind]);
   refresh();
   if(picked){
@@ -226,9 +343,9 @@ export function createUpliftLayers(host,{requestDraw,popup,language='en'}={}){
  return {
   setLanguage,
   paint(ctx,camera,scene){
-   age=scene.age;mode=scene.mode??mode;
+   age=scene.age;mode=scene.mode??mode;lastCamera=camera;
    refresh();
-   if(toggle.checked)draw(ctx,paths(camera,age,mode),picked);
+   if(toggle.checked)draw(ctx,paths(camera,age,mode),picked,language);
   },
   activate(point,camera,scene={}){
    if(!toggle.checked)return false;
@@ -244,9 +361,9 @@ export function createUpliftLayers(host,{requestDraw,popup,language='en'}={}){
    return false;
   },
   snapshot(){
-   const selected=picked;
+   const selected=picked,locale=language;
    if(!toggle.checked)return ()=>{};
-   return (ctx,camera,{age,mode='paleo'})=>draw(ctx,paths(camera,age,mode),selected);
+   return (ctx,camera,{age,mode='paleo'})=>draw(ctx,paths(camera,age,mode),selected,locale);
   },
  };
 }

@@ -80,10 +80,10 @@
     <div class="time-boundaries"><span id="range-older">55 Ma</span><span id="range-younger">0 Ma</span></div>
     <div class="timeline-controls">
      <button id="play" class="primary" type="button" aria-pressed="false" data-map-copy="play">Play</button>
-     <label><span data-map-copy="step">Sampling step</span><select id="precision"><option value="0.1" data-map-copy="step100k">100,000 years</option><option value="0.01" data-map-copy="step10k">10,000 years</option><option value="0.0001" data-map-copy="step100">100 years</option></select></label>
+     <label><span data-map-copy="step">Sampling step</span><select id="precision"><option value="0.1" data-map-copy="step100k">100,000 years</option><option value="0.01" data-map-copy="step10k">10,000 years</option><option value="0.001" data-map-copy="step1k">1,000 years</option><option value="0.0001" data-map-copy="step100">100 years</option></select></label>
      <label><span data-map-copy="ageMa">Age (Ma)</span><input id="time-number" type="number" step="any" min="0" max="55" value="55"></label>
      <label><span data-map-copy="internationalStage">International stage</span><select id="stage-select" disabled></select></label>
-     <label><span data-map-copy="extent">Time span</span><select id="extent"><option value="deep" data-map-copy="deepSpan">690 Ma to present</option><option value="all" selected data-map-copy="all">Cetacean range · 55 Ma to present</option><option value="miocene" data-map-copy="miocene">Langhian through Tortonian</option><option value="baikal" data-map-copy="baikalSpan">Baikal rift and lakes</option><option value="greatLakes" data-map-copy="greatLakesSpan">Great Lakes · last 22 ka</option><option value="pebas" data-map-copy="pebasSpan">Pebas wetlands · last 24 Ma</option><option value="blackSea" data-map-copy="blackSeaSpan">Black Sea shelf · 20 ka</option><option value="caspianSea" data-map-copy="caspianSeaSpan">Caspian and Manych · 36 ka</option><option value="aralSea" data-map-copy="aralSeaSpan">Aral Sea · 18 ka</option></select></label>
+     <label><span data-map-copy="extent">Time span</span><select id="extent"><option value="deep" data-map-copy="deepSpan">690 Ma to present</option><option value="all" selected data-map-copy="all">Cetacean range · 55 Ma to present</option><option value="miocene" data-map-copy="miocene">Langhian through Tortonian</option><option value="baikal" data-map-copy="baikalSpan">Baikal rift and lakes</option><option value="greatLakes" data-map-copy="greatLakesSpan">Great Lakes · last 22 ka</option><option value="messinian" data-map-copy="messinianSpan">Messinian salinity crisis</option><option value="pebas" data-map-copy="pebasSpan">Pebas wetlands · last 24 Ma</option><option value="blackSea" data-map-copy="blackSeaSpan">Black Sea shelf · 20 ka</option><option value="caspianSea" data-map-copy="caspianSeaSpan">Caspian and Manych · 36 ka</option><option value="aralSea" data-map-copy="aralSeaSpan">Aral Sea · 18 ka</option></select></label>
     </div>
     <div class="strata-shelf" id="all-map-strata"></div>
     <div class="source-slices" id="source-slices" aria-label="Original source maps" data-map-aria="sourceMaps"></div>
@@ -106,6 +106,7 @@
    <section class="controls-panel" id="plate-model"></section>
    <section class="controls-panel" id="igneous-geology"></section>
    <section class="controls-panel" id="uplift-geology"></section>
+   <section class="controls-panel" id="messinian-crisis" hidden></section>
    <section class="controls-panel" id="coastal-ecology"></section>
    <section class="controls-panel" id="tectonics-panel"></section>
    <div id="deep-fossils"></div>

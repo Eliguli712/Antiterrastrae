@@ -15,3 +15,9 @@
 .paleomap-tectonics .paleomap-tectonic-events small { display: block; margin: .12rem 0 0 1.05rem; color: var(--muted, #b5cad3); }
 .paleomap-tectonics .paleomap-tectonic-events p { margin: .4rem 0 .15rem; overflow-wrap: anywhere; font-size: .83rem; }
 .paleomap-tectonics [hidden] { display: none !important; }
+.paleomap-uplift .paleomap-tectonic-legend i {
+ width:1.35rem;height:0;border-top:3px dashed var(--uplift-color);
+ filter:drop-shadow(0 1px 0 #d5efff) drop-shadow(0 -1px 0 #d5efff);
+}
+.paleomap-uplift .paleomap-tectonic-legend i[data-kind="incision"] { border-top-style:dotted; }
+.paleomap-uplift .paleomap-tectonic-legend i[data-kind="fault"] { border-top-style:solid;filter:none; }

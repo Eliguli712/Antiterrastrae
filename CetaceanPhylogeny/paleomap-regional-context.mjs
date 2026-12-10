@@ -1,10 +1,12 @@
 import {polytonicLocale} from './greek-polytonic.mjs';
 
+import {messinianStudies} from './paleomap-messinian-evidence.mjs';
 import {eurasianSeaStudies} from './paleomap-eurasian-seas.mjs';
 import {bindGeologyContext, geologyBrowseHTML} from './geology-context.mjs';
 
 const studies=[
  ...eurasianSeaStudies,
+ ...messinianStudies,
  {title:['Pebas Formation and wetland system','佩巴斯组与古湿地','Pebas-Formation und Feuchtgebiet','Σχηματισμός και υγρότοπος Πέμπας'],
   older:18,younger:10,age:14.9,outcrop:[-72.15,-3.32],view:[-72.15,-3.32],layer:'pebas',
   summary:['Miocene western Amazonia held lakes, swamps and rivers. Sediment, vertebrates and geochemistry show local episodes of brackish or shallow-marine influence amid widespread freshwater settings. The Pebas Formation and the broader wetland system represent different stratigraphic and geographic scales.',

@@ -79,6 +79,9 @@ p:last-child { margin-bottom:0 }
 .method-grid p { color:var(--muted); font-size:.85rem; margin-bottom:.6rem }
 .source-links { display:grid; gap:.25rem; font-size:.85rem }
 #validation table { border-collapse:collapse; width:100%; font-size:.8rem; font-variant-numeric:tabular-nums }
+#validation .coastal-validation caption { color:var(--text); font-weight:700; text-align:start; margin:.65rem 0 .32rem }
+#validation .coastal-validation strong { color:#a7e7d2 }
+#validation .coastal-validation small { display:block; color:var(--muted) }
 #validation th,#validation td { padding:.3rem; text-align:left; border-bottom:1px solid var(--line) }
 @media(max-width:940px) { .workspace { grid-template-columns:minmax(0,1fr) minmax(235px,270px) } .map-stage { min-height:300px } }
 @media(max-width:760px) { .workspace,.method-grid { grid-template-columns:minmax(0,1fr) } .masthead { min-height:56px; padding:.45rem 12px; flex-wrap:wrap; font-size:.85rem } .masthead nav { gap:.4rem .8rem } .map-toolbar { padding:.6rem } .map-caption,.timeline { padding:.65rem } .intro { padding-top:1.5rem } .map-toolbar>button { margin-left:0 } .point-key { margin-left:0 } }
@@ -178,7 +181,8 @@ p:last-child { margin-bottom:0 }
 .igneous-actions { display:flex; flex-wrap:wrap; gap:.3rem .55rem; align-items:center; margin:.2rem 0 .5rem }
 .igneous-actions button { padding:.28rem .48rem; min-height:32px; font-size:.8rem }
 #igneous-geology h3 { margin:.65rem 0 .45rem; font-size:.94rem }
-#igneous-geology [hidden], #coastal-ecology [hidden], #uplift-geology [hidden] { display:none }
+#igneous-geology [hidden], #coastal-ecology [hidden], #uplift-geology [hidden], #messinian-crisis [hidden] { display:none }
+.messinian-stages button[aria-pressed=true] { background:#a7e7d2; color:#15362f }
 .coastal-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem .5rem }
 .coastal-controls label:first-child { grid-column:1/-1 }
 .coastal-gradient { height:.55rem; border-radius:.3rem; margin:.45rem 0 .15rem }

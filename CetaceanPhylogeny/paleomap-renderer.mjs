@@ -329,6 +329,7 @@ class WebGLMap {
   uniform('u_hasOcean','1i',Number(Boolean(oceanMask)));
   uniform('u_learned','1i',Number(Boolean(model?.learnedWeights)));
   uniform('u_coastal','1i',model?.coastalSpatialWeights?2:Number(Boolean(model?.coastalWeights)));
+  uniform('u_hasCoastalSection','1i',Number(Boolean(model?.coastalSectionWeights)));
   if(grid&&model){
    const s=grid.spec,{before,younger,older,after}=model.neighborIndices;
    uniform('u_grid','4f',s.longitudeStart,s.latitudeStart,s.longitudeStep,s.latitudeStep);
@@ -348,6 +349,11 @@ class WebGLMap {
    if(model.coastalSpatialWeights){
     uniform('u_coastalSpatial[0]','4fv',model.coastalSpatialWeights.slice(0,28));
     uniform('u_coastalSpatialTail','2fv',model.coastalSpatialWeights.slice(28));
+    uniform('u_coastalSpatialAmplitude','1f',model.coastalSpatialAmplitude);
+   }
+   if(model.coastalSectionWeights){
+    uniform('u_coastalSection[0]','4fv',model.coastalSectionWeights.slice(0,28));
+    uniform('u_coastalSectionTail','2fv',model.coastalSectionWeights.slice(28));
    }
   }
   gl.drawArrays(gl.TRIANGLES,0,3);
