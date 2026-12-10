@@ -157,4 +157,10 @@
   <url><loc>https://liveorca.com/CetaceanPhylogeny/nomenclature</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://liveorca.com/CetaceanPhylogeny/paleomap</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://liveorca.com/cynthiacetus-legacy-opal</loc></url>
+  <url>
+    <loc>https://liveorca.com/publications/source-to-sculpture?lang=zh</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liveorca.com/publications/source-to-sculpture?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://liveorca.com/publications/source-to-sculpture?lang=zh" />
+  </url>
 </urlset>

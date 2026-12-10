@@ -1,0 +1,162 @@
+{
+  "source_english_name": "Source_to_Sculpture_Astraeus_Krystallisia_EN.pdf",
+  "source_english_sha256": "0c190da0606568ed7878e5d4473c9228a07a02227b9bd3e163f2b423c68a56b0",
+  "chinese_pdf": "Source_to_Sculpture_Astraeus_Krystallisia_ZH.pdf",
+  "chinese_sha256": "376b5f9ebdb85812accad8898856a77bacd61c6853f05ad7634a948768977fe3",
+  "pages": 4,
+  "artist": "Astraeus Krystallisia",
+  "price_usd": 129,
+  "replica_cm": 10,
+  "source_images": {
+    "Megalodon_Front_Cosmic_BlueViolet.png": {
+      "sha256": "147de330417760ebde750e640950ecd35447fdbebef58796b8ec02dac3c6c1de",
+      "size": [
+        2582,
+        3444
+      ]
+    },
+    "original_specimen.jpeg": {
+      "sha256": "29b2375d4b6d9e75a20b0bfa5c945fcdc11f684c187b17f8d0b7de6601ef3052",
+      "size": [
+        1152,
+        1536
+      ]
+    },
+    "ct_buccolingual.jpeg": {
+      "sha256": "b815fb2b71e76a9bb7f69a1e34e2c96961a4b041cfe85039285e0ea0ba5d49dd",
+      "size": [
+        800,
+        1032
+      ]
+    },
+    "tooth_geometry.jpg": {
+      "sha256": "28f693651150cbe944ab7aca326912daf3d6d4636bcf3d8d6461edee1feee06c",
+      "size": [
+        560,
+        720
+      ]
+    },
+    "tooth_visualization.jpg": {
+      "sha256": "22dbcb899ea5e95ab9a1ad0ccd58961da918b359ef273d0ab499c8483a9598fe",
+      "size": [
+        560,
+        720
+      ]
+    },
+    "whale_01_cosmic_plate.png": {
+      "sha256": "f615dd689509f2c7190783c747cc997fed90c4f08328f178e56e7072fc5b4581",
+      "size": [
+        2580,
+        1662
+      ]
+    },
+    "whale_02_cosmic_plate.png": {
+      "sha256": "20e4be01ad2eabfb4e6462c1d6db399a8589548fc45bf151370d1de5bbb813d1",
+      "size": [
+        2800,
+        1504
+      ]
+    },
+    "Megalodon_Reverse_Cosmic_BlueViolet.png": {
+      "sha256": "c9b40a5605a021a694a2a865ae3e6d539c8c693f71f6a1a74966c61eed650cda",
+      "size": [
+        2808,
+        3744
+      ]
+    }
+  },
+  "image_placements": [
+    {
+      "page": 1,
+      "asset": "Megalodon_Front_Cosmic_BlueViolet.png",
+      "box": [
+        246.6141732283465,
+        121.88976377952757,
+        581.1023622047245,
+        568.0467439633563
+      ],
+      "keep_proportion": true
+    },
+    {
+      "page": 2,
+      "asset": "original_specimen.jpeg",
+      "box": [
+        354.33070866141736,
+        209.76377952755908,
+        447.8740157480315,
+        334.488188976378
+      ],
+      "keep_proportion": true
+    },
+    {
+      "page": 2,
+      "asset": "ct_buccolingual.jpeg",
+      "box": [
+        467.71653543307093,
+        209.76377952755908,
+        561.2598425196851,
+        330.43464566929134
+      ],
+      "keep_proportion": true
+    },
+    {
+      "page": 2,
+      "asset": "tooth_geometry.jpg",
+      "box": [
+        354.33070866141736,
+        428.0314960629922,
+        447.8740157480315,
+        548.3014623172105
+      ],
+      "keep_proportion": true
+    },
+    {
+      "page": 2,
+      "asset": "tooth_visualization.jpg",
+      "box": [
+        467.71653543307093,
+        428.0314960629922,
+        561.2598425196851,
+        548.3014623172105
+      ],
+      "keep_proportion": true
+    },
+    {
+      "page": 3,
+      "asset": "whale_01_cosmic_plate.png",
+      "box": [
+        51.0236220472441,
+        175.74803149606302,
+        560.976377952756,
+        439.3700787401575
+      ],
+      "keep_proportion": true
+    },
+    {
+      "page": 3,
+      "asset": "whale_02_cosmic_plate.png",
+      "box": [
+        51.0236220472441,
+        484.72440944881896,
+        560.976377952756,
+        722.8346456692914
+      ],
+      "keep_proportion": true
+    },
+    {
+      "page": 4,
+      "asset": "Megalodon_Reverse_Cosmic_BlueViolet.png",
+      "box": [
+        408.1889763779528,
+        215.43307086614175,
+        560.976377952756,
+        419.1496062992127
+      ],
+      "keep_proportion": true
+    }
+  ],
+  "source_images_geometrically_changed": false,
+  "pdf_image_dpi": 300,
+  "preview_dpi": 150,
+  "public_portfolio": "https://liveorca.com/"
+}
