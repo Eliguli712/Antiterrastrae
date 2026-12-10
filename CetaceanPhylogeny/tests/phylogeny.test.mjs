@@ -37,6 +37,16 @@ test('rectangular and radial views preserve identical topology membership',()=>{
   layoutTree(view,'radial',tree.meta.dated);assert.ok(view.nodes.every(n=>Number.isFinite(n.px)&&Number.isFinite(n.py)));assert.deepEqual(view.leaves.map(n=>n.data.id),ids);
  }
 });
+test('the basilosaurid filter includes only basilosaurids in each source tree',()=>{
+ for(const tree of loaded.values()){
+  const filtered=inducedView(tree,'basilosaurids').leaves.map(leaf=>leaf.data.id);
+  assert.deepEqual(filtered,tree.leaves.filter(leaf=>leaf.group==='basilosaurids').map(leaf=>leaf.id));
+ }
+ const tree=loaded.get('cetacea-time');
+ assert.equal(tree.byName.get('balaenoptera musculus').group,'mysticetes');
+ assert.equal(tree.byName.get('physeter macrocephalus').group,'physeteroids');
+ assert.equal(tree.byName.get('georgiacetus vogtlensis').group,'archaeocetes');
+});
 test('time trees keep source root-to-tip distances and living Physeter at the present',()=>{
  for(const tree of loaded.values())if(tree.meta.dated){assert.ok(Math.abs(tree.byName.get(normalise('Physeter macrocephalus')).age)<1e-6);for(const node of tree.nodes){assert.ok(node.age>=0);if(node.parent)assert.ok(node.parent.age+1e-6>=node.age);}}
 });

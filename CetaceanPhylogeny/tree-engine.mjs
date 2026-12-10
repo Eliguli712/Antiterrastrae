@@ -63,7 +63,6 @@ export function inducedView(tree,group='all',branchId=null,scopeIds=null) {
   let permitted=null;
   if(group!=='all'){
     permitted=new Set(tree.leaves.filter(n=>group==='archaeocetes'?['archaeocetes','basilosaurids'].includes(n.group):group==='odontocetes'?['odontocetes','physeteroids','delphinoids','ziphiids'].includes(n.group):n.group===group).map(n=>n.id));
-    if(group==='basilosaurids')for(const name of ['Georgiacetus vogtlensis','Physeter macrocephalus','Balaenoptera musculus']){const n=tree.byName.get(normalise(name));if(n)permitted.add(n.id);}
   }
   function keep(n){
     const children=(n.children||[]).map(keep).filter(Boolean);
