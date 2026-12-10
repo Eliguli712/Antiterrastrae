@@ -841,7 +841,7 @@ function paintPoints(camera,grid,scenario){
  igneous.paint(overlay,camera,state);
  climate.paint(overlay,camera,scenario);
  ecology.paint(overlay,camera,ecologyScene,state.playing);
- const habitatScene={...scenario,age:state.age,taxon:state.taxon,records:state.scenarioMatches??[]};
+ const habitatScene={...scenario,age:state.age,taxon:state.taxon,records:state.scenarioMatches??[],maskMarine:ecology.layerSelected()};
  if(camera.detail){
   uplift.paint(overlay,camera,scenario);
   habitat.paint(overlay,camera,habitatScene);
@@ -1128,6 +1128,7 @@ async function exportSnapshot(){
  const paintIgneous=igneous.snapshot();
  const paintUplift=uplift.snapshot();
  const paintEcology=ecology.snapshot();
+ const maskMarine=ecology.layerSelected();
  const tectonicPaint=await tectonics.snapshot(data.agesMa,lang);
  const deepData=older>55?deepManifest??await deepReady:null;
  const olderPlates=older>540&&mode!=='modern'?await loadPrecambrianModel():null;
@@ -1160,7 +1161,7 @@ async function exportSnapshot(){
    paintEcology(ctx,camera,{...scenario,taxon,records});
    if(camera.detail){paintUplift(ctx,camera,scenario);return;}
    paintCirculation(ctx,camera,scenario);
-   paintHabitat(ctx,camera,{age,grid,model,ocean,mode:mode==='modern'?'modern':'paleo',taxon,records});
+   paintHabitat(ctx,camera,{age,grid,model,ocean,mode:mode==='modern'?'modern':'paleo',taxon,records,maskMarine});
    paintLakeOverlays(ctx,camera,{age});
    paintRivers?.(ctx,camera,{age});
    paintAral(ctx,camera,{age});

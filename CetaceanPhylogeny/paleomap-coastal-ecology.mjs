@@ -143,7 +143,7 @@ function makeFieldPainter(){
     if(!result)continue;
     const index=y*width+x,value=result.score;
     if(values)values[index]=value;
-    const alpha=mode==='risk'?60+124*value:68+117*value;
+    const alpha=mode==='risk'?68+147*value:113+110*value;
     buffer.data.set([...gradientColor(mode==='risk'?coastalStops:habitatStops,value),alpha],4*index);
    }
    context.putImageData(buffer,0,0);
@@ -319,6 +319,7 @@ export function mountCoastalEcology(host,{language,requestDraw,popup,onFossilAge
    refresh();
   },
   armed:()=>input!=null,
+  layerSelected:()=>select.value!=='off',
   activate(at,camera){
    if(select.value==='off'||!scene?.grid)return false;
    const point=locatePoint(at.x,at.y,camera);

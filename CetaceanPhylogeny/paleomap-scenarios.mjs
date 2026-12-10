@@ -249,6 +249,7 @@ export function createHabitatScenarios(host,{requestDraw,onFocus}) {
  function paint(ctx,camera,scene){
   const labels=copy();
   const enabled=settings();
+  if(scene.maskMarine)enabled.marine=false;
   const climateAvailable=scene.age>=0&&scene.age<=55;
   climateAvailability.hidden=climateAvailable;
   difference.disabled=!climateAvailable;
@@ -267,7 +268,10 @@ export function createHabitatScenarios(host,{requestDraw,onFocus}) {
  }
  function snapshot(){
   const data=environment,enabled=settings(),draw=scenePainter(),sources=resolveSources();
-  return (ctx,camera,scene)=>{if(data&&scene.taxon)draw(ctx,camera,scene,sources(scene,data,enabled.climateTolerance),enabled);};
+  return (ctx,camera,scene)=>{
+   if(data&&scene.taxon)draw(ctx,camera,scene,sources(scene,data,enabled.climateTolerance),
+    scene.maskMarine?{...enabled,marine:false}:enabled);
+  };
  }
  return {paint,snapshot,setLanguage};
 }
