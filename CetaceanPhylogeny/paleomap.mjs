@@ -2,6 +2,8 @@ import {markStandardStrata,renderStandardStrata,renderStrataShelf} from './strat
 import {mountTectonics} from './paleomap-tectonics.mjs';
 import {createCirculationLayers} from './paleomap-circulation.mjs';
 import {createClimateLayers} from './paleomap-climate.mjs';
+import {bestFossil,findTaxa,livingRegionName,makeTaxonIndex,observationGrid,paintObservationGrid,taxonKey} from './paleomap-taxa.mjs';
+import {correctFossilLocalities} from './paleomap-locality-corrections.mjs';
 import {createHabitatScenarios} from './paleomap-scenarios.mjs';
 import {mountRegionalContext} from './paleomap-regional-context.mjs';
 import {mountPaleomapExport} from './paleomap-export.mjs';
@@ -32,7 +34,8 @@ const state={
  field:['terrain','difference','pressure'].includes(requestedField)?requestedField:defaultField,mode:'paleo',
  projection:params.get('projection')==='globe'?'globe':'flat',...readMapView(params),graticule:true,grid:null,modern:null,
  training:null,records:[],filtered:[],groups:[],markerZones:[],selected:null,taxon:params.get('taxon')||'',
- country:'',activeOnly:true,playing:false,frame:0,camera:null,
+ country:'',activeOnly:params.get('scope')!=='world',taxonView:params.get('taxonView')==='living'?'living':'fossils',
+ playing:false,frame:0,camera:null,
 };
 if(params.get('mode')==='modern')state.mode='modern';
 const initialize=Number(params.get('age'));
@@ -207,13 +210,16 @@ function persist(){
   if(state[name]===defaultValue)url.searchParams.delete(name);else url.searchParams.set(name,state[name]);
  }
  if(state.taxon)url.searchParams.set('taxon',state.taxon);else url.searchParams.delete('taxon');
+ if(state.taxon&&state.taxonView==='living')url.searchParams.set('taxonView','living');else url.searchParams.delete('taxonView');
+ if(!state.activeOnly)url.searchParams.set('scope','world');else url.searchParams.delete('scope');
  history.replaceState(null,'',url);
 }
 
 function matchingTaxa(records){
  const query=key(state.taxon);
- return records.filter(record=>(!state.country||record.countryCode===state.country)&&
-  (!query||taxonAliases(record).some(name=>name.includes(query))));
+ const taxon=taxonIndex.get(taxonKey(state.taxon));
+ const matched=taxon?.fossils??records.filter(record=>!query||taxonAliases(record).some(name=>name.includes(query)));
+ return state.taxonView==='living'?[]:matched.filter(record=>!state.country||record.countryCode===state.country);
 }
 
 function taxonAliases(row){
@@ -226,7 +232,7 @@ function discoveryHeading(row){
 
 function refreshDiscoveries(){
  if(!state.records.length)return;
- const criteria=state.taxon+'|'+state.country;
+ const criteria=[state.taxon,state.country,state.taxonView].join('|');
  if(state.scenarioCriteria!==criteria){state.scenarioCriteria=criteria;state.scenarioMatches=matchingTaxa(state.records);}
  const matches=state.scenarioMatches;
  state.filtered=state.activeOnly?matches.filter(record=>record.oldestMa>=state.age&&record.youngestMa<=state.age):matches;
@@ -245,7 +251,7 @@ function refreshDiscoveries(){
  $('occurrence-count').textContent=state.groups.length
   ? [t('occurrences',{count:format(state.filtered.length,0)}),t('sites',{count:format(state.groups.length,0)}),
      t('plotted',{count:format(mapped,0)}),missing?t('missing',{count:format(missing,0)}):''].filter(Boolean).join(' · ')
-  : t('noMatches');
+  : state.taxonView==='living'?t('taxonLiving'):t('noMatches');
  paintList();
  renderSite();
  scheduleDraw();
@@ -284,6 +290,7 @@ function siteContent(extended=false){
   ['where',[mapContinent(row.continent,state.lang),region(row),row.region,row.county].filter(Boolean).join(' · ')],
   ['locality',row.locality],
   ['formation',row.formation],
+  ['recordedAs',row.identifiedName!==row.taxon?row.identifiedName:''],
   ['recordAge',rangeLabel(row)],
   ['geologicalInterval',geologicalContext(row)],
   ['modernCoords',Number.isFinite(row.latitude)?coordinate(row.latitude,row.longitude):t('unavailable')],
@@ -296,6 +303,10 @@ function siteContent(extended=false){
  const rank=mapRank(row.taxonRank,state.lang);
  const content=[text('h3',name),text('p',[name!==row.taxon?row.taxon:'',rank].filter(Boolean).join(' · ')),
   facts,sourceLink(t('openRecord'),row.sourceUrl)];
+ if(row.locationNote){
+  content.push(text('p',row.locationNote[state.lang]||row.locationNote.en),sourceLink(t('localityReference'),row.locationSource));
+  if(row.coordinateSource)content.push(' · ',sourceLink(t('approximateCoordinates'),row.coordinateSource));
+ }
  if(extended){
   const close=text('button',t('closeFossil'));close.type='button';close.className='close-fossil';
   close.addEventListener('click',()=>{bubbleOpen=false;renderSite();$('selected-map-marker').focus();});
@@ -380,52 +391,187 @@ function centerRegion({longitude,latitude},zoom){
  scheduleDraw();persist();
 }
 
-let taxonSuggestions=[];
-function findTaxa(value){
- const query=key(value);
- if(!query||!state.records.length)return [];
- const candidates=state.records.flatMap(row=>{
-  if(!Number.isFinite(row.oldestMa)||!Number.isFinite(row.youngestMa))return [];
-  const names=taxonAliases(row);
-  const priority=names.includes(query)?0:names.some(name=>name.startsWith(query))?1:names.some(name=>name.includes(query))?2:3;
-  return priority<3?[{row,priority}]:[];
- });
- const overlaps=row=>Number(row.youngestMa<=state.age&&state.age<=row.oldestMa);
- candidates.sort(({row:a,priority:aRank},{row:b,priority:bRank})=>aRank-bRank||
-  Number(hasPoint(b))-Number(hasPoint(a))||overlaps(b)-overlaps(a)||
-  (a.oldestMa-a.youngestMa)-(b.oldestMa-b.youngestMa)||a.taxon.localeCompare(b.taxon)||String(a.occurrenceId).localeCompare(String(b.occurrenceId)));
- const seen=new Set();
- return candidates.map(candidate=>candidate.row).filter(row=>{
-  if(seen.has(row.taxon))return false;
-  seen.add(row.taxon);return true;
- });
+let taxonSuggestions=[],taxonIndex=new Map(),taxaReady=false;
+let observationState=null;
+
+const selectedTaxon=()=>taxonIndex.get(taxonKey(state.taxon));
+const taxonTitle=taxon=>{
+ const name=local(taxon.name);
+ return name===taxon.name?name:name+' · '+taxon.name;
+};
+function paintTaxonChoice(){
+ const select=$('taxon-choice');
+ const species=document.createElement('optgroup'),genera=document.createElement('optgroup');
+ species.label=t('speciesChoices');genera.label=t('genusChoices');
+ const sorted=[...taxonIndex.values()].sort((a,b)=>taxonTitle(a).localeCompare(taxonTitle(b),state.lang));
+ for(const taxon of sorted){
+  const group=taxon.rank==='genus'?genera:species;
+  group.append(new Option(taxonTitle(taxon),taxon.id));
+ }
+ select.replaceChildren(new Option(t('choosePlaceholder'),''),species,genera);
+ select.value=selectedTaxon()?.id||'';
+ select.disabled=!sorted.length;
 }
 
 function paintTaxonSearch(){
  const input=$('taxon'),results=$('taxon-results'),status=$('taxon-search-status');
  const query=input.value.trim();
- taxonSuggestions=findTaxa(query);
+ taxonSuggestions=findTaxa(taxonIndex,query);
  status.hidden=!query;
- if(query)status.textContent=state.occurrenceError?t('occurrencesError'):!state.records.length?t('loadingOccurrences'):
+ if(query)status.textContent=!taxaReady?t('loadingOccurrences'):state.occurrenceError&&!taxonIndex.size?t('occurrencesError'):
   taxonSuggestions.length?t('taxonFound',{count:format(taxonSuggestions.length,0)}):t('taxonNoMatches',{query});
  results.hidden=!taxonSuggestions.length;
- results.replaceChildren(...taxonSuggestions.slice(0,6).map(row=>{
-  const entry=text('li',''),button=text('button',''),name=local(row.taxon);
+ results.replaceChildren(...taxonSuggestions.slice(0,8).map(taxon=>{
+  const entry=text('li',''),button=text('button','');
+  const row=bestFossil(taxon.fossils,state.age,state.mode);
   button.type='button';
-  const caption=text('strong',name);
-  button.append(caption,text('small',[name!==row.taxon?row.taxon:'',rangeLabel(row),region(row)].filter(Boolean).join(' · ')));
-  button.addEventListener('click',()=>{input.focus({preventScroll:true});locateSuggestion(row);});
+  button.append(text('strong',taxonTitle(taxon)),text('small',[
+   mapRank(taxon.rank,state.lang),taxon.living.length?t('taxonLiving'):'',
+   row?[rangeLabel(row),region(row)].filter(Boolean).join(' · '):'',
+  ].filter(Boolean).join(' · ')));
+  button.addEventListener('click',()=>{input.focus({preventScroll:true});locateSuggestion(taxon);});
   entry.append(button);return entry;
  }));
 }
 
-function locateSuggestion(row){
- if(state.country&&row.countryCode!==state.country){state.country='';$('country').value='';}
- state.taxon=row.taxon;
- $('taxon').value=local(row.taxon);
- locateRecord(row);
+function setActiveOnly(value){
+ state.activeOnly=value;$('active-only').checked=value;
+}
+function clearSelectedTaxon(){
+ state.taxon='';state.taxonView='fossils';
+ state.selected=null;bubbleOpen=false;
+ $('taxon').value='';$('taxon-choice').value='';
+ paintTaxonSearch();
+ refreshDiscoveries();
+ renderDistribution();
+ persist();
+}
+function locateSuggestion(taxon,view=taxon.living.length?'living':'fossils'){
+ state.country='';$('country').value='';
+ state.selected=null;bubbleOpen=false;
+ state.taxon=taxon.name;
+ state.taxonView=view;
+ $('taxon-choice').value=taxon.id;
+ $('taxon').value=local(taxon.name);
  $('taxon-results').hidden=true;
- $('taxon-search-status').textContent=t('taxonLocated',{taxon:local(row.taxon),age:date(state.age,12)});
+ $('taxon-search-status').hidden=false;
+ if(view==='living'){
+  stopPlayback();
+  if(state.extent!=='all')updateExtent('all');
+  setAge(0,{exact:true});
+  setMode('modern');
+  setActiveOnly(true);
+  worldCamera();
+  void loadObservations(taxon);
+ }else{
+  setActiveOnly(true);
+  const row=bestFossil(taxon.fossils,state.age,'paleo');
+  if(row){
+   setMode('paleo');
+   locateRecord(row);
+  }
+ }
+ $('taxon-search-status').textContent=t('taxonLocated',{taxon:local(taxon.name),age:date(state.age,12)});
+ renderDistribution();
+ persist();
+}
+
+function worldCamera(){
+ setProjection('flat');
+ Object.assign(state,{longitude:0,latitude:0,zoom:1,detail:null});
+ pinnedPoint=null;probe=null;
+ scheduleDraw();
+}
+function showWorldFossils(){
+ stopPlayback();
+ setActiveOnly(false);
+ state.country='';$('country').value='';
+ setMode('modern');
+ worldCamera();
+ persist();
+}
+async function loadObservations(taxon){
+ if(observationState?.id===taxon.id&&['loading','ready'].includes(observationState.status))return;
+ const request={id:taxon.id,status:'loading',cells:[]};
+ observationState=request;
+ renderDistribution();
+ try{
+  request.cells=await observationGrid(taxon.living);
+  request.status='ready';
+ }catch{
+  request.status='failed';
+ }
+ if(observationState===request){renderDistribution();scheduleDraw();}
+}
+
+function renderDistribution(){
+ const host=$('taxon-distribution'),taxon=selectedTaxon();
+ host.hidden=!taxon;
+ if(!taxon){host.replaceChildren();return;}
+ const heading=text('h3',taxonTitle(taxon));
+ heading.id='taxon-distribution-title';
+ const actions=text('div','');actions.className='taxon-distribution-actions';
+ const links=text('div','');links.className='taxon-distribution-links';
+ const button=(label,action)=>{
+  const control=text('button',t(label));control.type='button';
+  control.addEventListener('click',action);
+  actions.append(control);
+ };
+ const children=[heading,actions];
+ if(state.taxonView==='living'){
+  button('globalLiving',()=>{setMode('modern');worldCamera();persist();void loadObservations(taxon);});
+  if(taxon.fossils.length)button('taxonFossils',()=>locateSuggestion(taxon,'fossils'));
+  const regions=[...new Set(taxon.living.flatMap(profile=>profile.regions||[]))].map(region=>livingRegionName(region,state.lang));
+  if(regions.length)children.push(text('p',t('livingRegions')+' · '+regions.join(' · ')));
+  const observations=observationState?.id===taxon.id?observationState:null;
+  const status=!observations||observations.status==='loading'?t('observationLoading'):
+   observations.status==='failed'?t('observationFailed'):
+   observations.cells.length?t('observationCount',{count:format(observations.cells.length,0)}):t('observationEmpty');
+  const readout=text('p',status);readout.setAttribute('role','status');
+  if(observations?.cells.length)readout.className='taxon-observation-key';
+  children.push(readout,text('p',t('observationEvidence')));
+  const profiles=taxon.living.filter(profile=>profile.aphiaID);
+  for(const profile of profiles){
+   const caption=t('openOBIS')+(profiles.length>1?' · '+profile.canonicalName:'');
+   links.append(sourceLink(caption,'https://obis.org/taxon/'+profile.aphiaID));
+  }
+  if(taxon.living.length===1&&taxon.living[0].sourceURL)links.append(sourceLink(t('speciesSource'),taxon.living[0].sourceURL));
+ }else{
+  button('focusFossil',()=>locateSuggestion(taxon,'fossils'));
+  button('globalFossils',showWorldFossils);
+  if(taxon.living.length)button('taxonLiving',()=>locateSuggestion(taxon,'living'));
+  const sites=new Map();
+  const regionalRecords=new Map();
+  let oldest=-Infinity,youngest=Infinity;
+  for(const row of taxon.fossils){
+   oldest=Math.max(oldest,row.oldestMa);youngest=Math.min(youngest,row.youngestMa);
+   const id=row.collectionId||row.occurrenceId;
+   sites.set(id,row);
+   const place=[mapContinent(row.continent,state.lang),region(row)].filter(Boolean).join(' / ');
+   if(!regionalRecords.has(place))regionalRecords.set(place,new Map());
+   regionalRecords.get(place).set(id,row);
+  }
+  if(sites.size){
+   children.push(text('p',[t('sites',{count:format(sites.size,0)}),t('fossilSpan')+' '+date(oldest)+'–'+date(youngest)].join(' · ')));
+   const details=text('details',''),list=text('ul','');list.className='taxon-distribution-regions';
+   for(const [place,values] of [...regionalRecords].sort(([a],[b])=>a.localeCompare(b,state.lang))){
+    const records=[...values.values()];
+    const row=bestFossil(records,state.age,'modern');
+    const entry=text('li',''),caption=place+' · '+format(records.length,0);
+    const regionalButton=text('button',caption);regionalButton.type='button';
+    regionalButton.addEventListener('click',()=>{setMode('modern');locateRecord(row);});
+    entry.append(regionalButton);list.append(entry);
+   }
+   details.append(text('summary',t('fossilDiscoveryRegions')),list);
+   children.push(details);
+  }
+  children.push(text('p',t('fossilRangeEvidence')));
+  const source=new URL('https://paleobiodb.org/data1.2/occs/list.json');
+  source.searchParams.set('base_name',taxon.name);
+  source.searchParams.set('show','coords,loc,paleoloc,strat');
+  links.append(Object.assign(text('a',t('candidateHabitat')),{href:'#habitat-scenarios'}),sourceLink('Paleobiology Database',source));
+ }
+ host.replaceChildren(...children,links);
 }
 
 function locateRecord(row){
@@ -524,6 +670,9 @@ function paintPoints(camera,grid,scenario){
  circulation.paint(overlay,camera,scenario);
  if(grid)paintGraticule(overlay,camera,grid);
  tectonics.paint(overlay,camera,scenario.age,state.lang);
+ if(state.mode==='modern'&&state.taxonView==='living'&&observationState&&observationState.id===selectedTaxon()?.id){
+  paintObservationGrid(overlay,camera,observationState.cells);
+ }
  const cells=new Map();
  const marker=$('selected-map-marker');
  marker.hidden=true;
@@ -697,6 +846,8 @@ async function exportSnapshot(){
  const {longitude,latitude,projection,zoom,detail,graticule,modern,lang,method}=state;
  const mode=state.mode==='modern'?'modern':state.field;
  const taxon=state.taxon,records=state.scenarioMatches??matchingTaxa(state.records);
+ const currentOnly=state.activeOnly;
+ const observations=state.taxonView==='living'&&observationState?.id===selectedTaxon()?.id?observationState?.cells:null;
  const extent=state.extent;
  const paintClimate=await climate.snapshot();
  const paintCirculation=circulation.snapshot();
@@ -723,10 +874,11 @@ async function exportSnapshot(){
    paintHabitat(ctx,camera,{age,grid,model,mode:mode==='modern'?'modern':'paleo',taxon,records});
    paintCirculation(ctx,camera,scenario);
    tectonicPaint?.(ctx,camera,mode==='modern'?0:age);
+   if(mode==='modern'&&observations)paintObservationGrid(ctx,camera,observations);
    const locations=new Set();
    ctx.beginPath();
    for(const row of records){
-    if(row.youngestMa>age||row.oldestMa<age)continue;
+    if(currentOnly&&(row.youngestMa>age||row.oldestMa<age))continue;
     const id=row.collectionId||row.occurrenceId;
     if(locations.has(id))continue;
     const [lat,lon]=mode==='modern'?[row.latitude,row.longitude]:[row.paleoLatitude,row.paleoLongitude];
@@ -785,7 +937,10 @@ function applyLanguage(){
  renderValidation();
  paintDiscoveryFilters();
  refreshDiscoveries();
+ paintTaxonChoice();
  paintTaxonSearch();
+ if(selectedTaxon())$('taxon-results').hidden=true;
+ renderDistribution();
  if(state.occurrenceError)$('occurrence-count').textContent=t('occurrencesError');
 }
 
@@ -813,13 +968,18 @@ function buildControls(){
  $('field').addEventListener('change',event=>{state.field=event.target.value;updateTimeline();mapStatus();scheduleDraw();persist();});
  $('graticule').addEventListener('change',event=>{state.graticule=event.target.checked;scheduleDraw();});
  $('taxon').value=state.taxon;
+ $('active-only').checked=state.activeOnly;
  $('taxon').addEventListener('input',paintTaxonSearch);
  $('taxon-search').addEventListener('submit',event=>{
   event.preventDefault();
   paintTaxonSearch();
   if(!$('taxon').value.trim()){
-   state.taxon='';refreshDiscoveries();persist();
+   clearSelectedTaxon();
   }else if(taxonSuggestions[0])locateSuggestion(taxonSuggestions[0]);
+ });
+ $('taxon-choice').addEventListener('change',event=>{
+  const taxon=taxonIndex.get(event.target.value);
+  if(taxon)locateSuggestion(taxon);else clearSelectedTaxon();
  });
  $('selected-map-marker').addEventListener('click',()=>{if(state.selected)openFossil(state.selected);});
  $('copy-coordinates').addEventListener('click',async()=>{
@@ -828,7 +988,7 @@ function buildControls(){
   catch{$('copy-status').textContent=t('copyUnavailable');}
  });
  $('country').addEventListener('change',event=>{state.country=event.target.value;refreshDiscoveries();});
- $('active-only').addEventListener('change',event=>{state.activeOnly=event.target.checked;refreshDiscoveries();});
+ $('active-only').addEventListener('change',event=>{setActiveOnly(event.target.checked);refreshDiscoveries();persist();});
  $('modern-mode').addEventListener('click',()=>setMode('modern'));
  $('paleo-mode').addEventListener('click',()=>setMode('paleo'));
  $('flat').addEventListener('click',()=>setProjection('flat'));
@@ -994,14 +1154,39 @@ const manifestReady=fetchJSON('manifest.json').then(value=>{
 });
 buildControls();applyLanguage();updateExtent(state.extent);setMode(state.mode);setProjection(state.projection);scheduleDraw();
 fetchJSON('model-validation.json').then(value=>{state.training=value;scheduleDraw();}).catch(()=>{});
-fetchJSON('occurrences.json').then(data=>{
- state.records=data.records;
+const fossilReady=fetchJSON('occurrences.json').then(data=>correctFossilLocalities(data.records)).catch(()=>{
+ state.occurrenceError=true;
+ return [];
+});
+const extantReady=fetch(new URL('./content/research/extant_ranges_2026.json',import.meta.url)).then(response=>{
+ if(!response.ok)throw Error('Living species distributions unavailable');
+ return response.json();
+}).then(data=>Object.values({...data.profiles,...data.additionalProfiles})).catch(()=>[]);
+Promise.all([fossilReady,extantReady]).then(([records,extant])=>{
+ state.records=records;
+ taxonIndex=makeTaxonIndex(records,extant);
+ taxaReady=true;
+ const sharedTaxon=findTaxa(taxonIndex,state.taxon).find(taxon=>taxon.terms.has(taxonKey(state.taxon)));
+ if(sharedTaxon)state.taxon=sharedTaxon.name;
+ if(state.occurrenceError)$('occurrence-count').textContent=t('occurrencesError');
  paintDiscoveryFilters();
  refreshDiscoveries();
+ paintTaxonChoice();
  paintTaxonSearch();
- const sharedTaxon=taxonSuggestions.find(row=>taxonAliases(row).includes(key(state.taxon)));
- if(sharedTaxon&&!params.has('age')&&!ageInteracted)locateSuggestion(sharedTaxon);
-}).catch(()=>{state.occurrenceError=true;$('occurrence-count').textContent=t('occurrencesError');paintTaxonSearch();});
+ if(sharedTaxon){
+  $('taxon-results').hidden=true;
+  if(!params.has('age')&&!ageInteracted)locateSuggestion(sharedTaxon);
+  else{
+   if(state.taxonView==='living'&&sharedTaxon.living.length)void loadObservations(sharedTaxon);
+   else if(state.groups.length){
+    const row=bestFossil(state.groups.map(item=>item.record),state.age,state.mode);
+    const item=state.groups.find(group=>group.record===row);
+    if(item)selectSite(item,false);
+   }
+   renderDistribution();
+  }
+ }
+});
 fetch(new URL('./data/stratigraphy.json',import.meta.url)).then(response=>{
  if(!response.ok)throw Error('HTTP '+response.status);
  return response.json();

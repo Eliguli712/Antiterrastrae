@@ -49,8 +49,10 @@
      <label for="taxon"><span data-map-copy="find">Find a species or genus</span><input id="taxon" type="search" placeholder="Scientific or Chinese name" data-map-placeholder="searchPlaceholder" aria-controls="taxon-results" autocomplete="off"></label>
      <button class="primary" type="submit" data-map-copy="findAndLocate">Locate</button>
     </form>
+    <label class="taxon-picker"><span data-map-copy="chooseTaxon">Choose a species or genus</span><select id="taxon-choice" disabled><option value="" data-map-copy="choosePlaceholder">Browse available taxa</option></select></label>
     <p class="fine" id="taxon-search-status" role="status" hidden></p>
     <ul class="taxon-results" id="taxon-results" hidden></ul>
+    <section class="taxon-distribution" id="taxon-distribution" hidden aria-labelledby="taxon-distribution-title"></section>
    </div>
    <div class="map-coordinates">
     <output id="coordinate-value"></output><button id="copy-coordinates" type="button" data-map-copy="copyCoordinates">Copy coordinates</button>

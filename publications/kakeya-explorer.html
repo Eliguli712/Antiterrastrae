@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare adjacent orders of Eliguli Han’s finite Kakeya-style fan construction and inspect the overlap of its circular sectors.">
+  <title>Kakeya Fan Explorer · LiveOrca</title>
+  <link rel="canonical" href="https://liveorca.com/publications/kakeya-explorer">
+  <link rel="icon" type="image/png" href="../assets/kayeka-order-4-icon.png">
+  <link rel="stylesheet" href="../assets/kakeya-explorer.css">
+  <script type="module" src="../assets/kakeya-explorer.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../cv.html#kayeka-order-4">LiveOrca</a>
+    <a href="papers/kakeya-conditional-reduction.html">Kakeya research note</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Kakeya fan explorer</h1>
+      <p>Compare adjacent orders at the same scale. Darker violet shows more overlapping circular sectors.</p>
+    </div>
+    <form class="controls" aria-label="Graph controls">
+      <label>First order <output id="order-value" for="order">4</output>
+        <input id="order" type="range" min="3" max="8" step="1" value="4">
+      </label>
+      <label>Rotation <output id="rotation-value" for="rotation">0°</output>
+        <input id="rotation" type="range" min="0" max="360" step="1" value="0">
+      </label>
+      <label>Opacity per sector <output id="opacity-value" for="opacity">0.34</output>
+        <input id="opacity" type="range" min="0" max="1" step="0.01" value="0.34">
+      </label>
+      <div class="actions">
+        <label class="toggle"><input id="boundaries" type="checkbox"> Sector boundaries</label>
+        <button type="reset">Reset</button>
+        <button id="download" type="button">Download PNG</button>
+      </div>
+    </form>
+    <div class="plots">
+      <figure>
+        <figcaption><h2 id="left-title">Order 4</h2><p id="left-count">27 sectors · 9 fan elements</p></figcaption>
+        <canvas id="left-plot" width="640" height="640" tabindex="0" aria-labelledby="left-title" aria-describedby="probe-help">Order 4 finite circular sectors.</canvas>
+      </figure>
+      <figure>
+        <figcaption><h2 id="right-title">Order 5</h2><p id="right-count">81 sectors · 27 fan elements</p></figcaption>
+        <canvas id="right-plot" width="640" height="640" tabindex="0" aria-labelledby="right-title" aria-describedby="probe-help">Order 5 finite circular sectors.</canvas>
+      </figure>
+    </div>
+    <noscript><p><a href="../assets/kayeka-order-4.png">Open the original order-4 diagram</a>. Enable JavaScript to compare orders and inspect overlap.</p></noscript>
+    <section class="probe" aria-labelledby="probe-title">
+      <div>
+        <h2 id="probe-title">Inspect overlap</h2>
+        <p id="probe-help">Click or tap either plot to sample the same point in both orders. On a focused plot, press Enter to sample the origin or use the arrow keys to move the point.</p>
+        <p id="probe-result" aria-live="polite">Select a point to see the sector counts.</p>
+      </div>
+      <div>
+        <h3>Overlapping sectors</h3>
+        <ul id="opacity-legend" class="legend" aria-label="Opacity legend">
+          <li data-count="1">1</li><li data-count="2">2</li><li data-count="3">3</li>
+          <li data-count="5">5</li><li data-count="10">10</li>
+        </ul>
+      </div>
+    </section>
+    <p class="scope">The explorer draws finite unions of circular sectors from <code>Simple_Kayeka_optimized.py</code>. The linked research note gives a conditional reduction. The construction’s limiting area remains unestablished.</p>
+  </main>
+</body>
+</html>
