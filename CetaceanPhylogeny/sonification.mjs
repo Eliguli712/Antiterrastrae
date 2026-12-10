@@ -1156,7 +1156,7 @@ const initialAccessibleNames=scoreGreekAccessible.map(([selector,name])=>{
  return {element,name,original:element.getAttribute('aria-label')};
 });
 function localise(lang) {
- state.lang=lang;document.documentElement.lang=lang;
+ state.lang=lang;document.documentElement.lang=lang==='el'?'el-polyton':lang;
  whaleFeedback.updateLanguage();
  for(const {element,name,original} of initialAccessibleNames)element.setAttribute('aria-label',lang==='el'?name:original);
  const terminology=$('greek-terminology');
