@@ -115,7 +115,7 @@ export const records = [
     estimated: ["Intact body length 15.1 m, derived from skeletal scaling.",
       "按骨骼比例模型推算，完整个体全长 15.1 m。"],
     sources: [
-      ["Bisconti et al. (2025) · p. 149, Table 3", "Bisconti 等（2025）· 第 149 页，表 3", "https://iris.unito.it/retrieve/012dcfac-225f-491d-a218-934ab1234167/Bisconti%20et%20al.%202025%20-%20Eophyseter.pdf#page=11"],
+      ["Bisconti et al. (2025) · p. 149, Table 3", "Bisconti 等（2025）· 第 149 页，表 3", "https://riviste.unimi.it/index.php/RIPS/article/download/22338/23689#page=11"],
       ["Bisconti et al. (2025) · article abstract", "Bisconti 等（2025）· 论文摘要", "https://riviste.unimi.it/index.php/RIPS/article/view/22338"],
     ],
   },

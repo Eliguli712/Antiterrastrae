@@ -1,0 +1,27 @@
+.native-chinese-poster {
+  margin: 1.5rem 0 2rem;
+  padding: clamp(.8rem, 2.5vw, 1.5rem);
+  border: 1px solid #314854;
+  background: #0c1a24;
+  scroll-margin-top: 1.5rem;
+}
+.native-chinese-poster header,
+.native-chinese-poster-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+}
+.native-chinese-poster header { justify-content: space-between; margin-bottom: 1rem; }
+.native-chinese-poster h3 { margin: 0; color: #e6f0f3; font-size: clamp(1.1rem, 2.4vw, 1.5rem); }
+.native-chinese-poster h3 span { color: #a7bec7; font-size: .8em; margin-inline-start: .4em; }
+.native-chinese-poster-links a { color: #b8dae6; text-decoration: underline; text-underline-offset: .2em; }
+.native-chinese-poster-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.5rem, 1.6vw, 1.2rem); }
+.native-chinese-poster-grid figure { margin: 0; }
+.native-chinese-poster-grid a { display: block; }
+.native-chinese-poster-grid img { display: block; width: 100%; height: auto; border: 1px solid #314854; }
+.native-chinese-poster-grid figcaption { margin-top: .35rem; color: #a7bec7; font-size: .9rem; }
+.native-chinese-poster a:focus-visible { outline: 2px solid #9ab9c3; outline-offset: 3px; }
+@media (max-width: 680px) {
+  .native-chinese-poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
