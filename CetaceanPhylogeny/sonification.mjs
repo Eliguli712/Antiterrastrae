@@ -1110,6 +1110,9 @@ function localise(lang) {
  document.querySelectorAll('[data-lang]').forEach(element=>element.setAttribute('aria-pressed',String(element.dataset.lang===lang)));
  updateAtlasLinks();
  $('score-library').href='./research-sources.html?lang='+lang;
+ const register=$('specimen-register');
+ register.href='./specimens?lang='+lang;
+ register.textContent=({zh:'化石标本登记',de:'Fossilregister',el:'Μητρώο απολιθωμάτων'})[lang]||'Fossil specimen register';
  renderToneLibrary();
  renderTuningNote();
  renderScope();

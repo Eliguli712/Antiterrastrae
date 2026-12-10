@@ -13,13 +13,14 @@
 <link rel="stylesheet" href="./geology-context.css">
 <link rel="stylesheet" href="./paleomap-tectonics.css">
 <link rel="stylesheet" href="./paleomap-circulation.css">
+<link rel="stylesheet" href="./paleomap-climate.css">
 <link rel="stylesheet" href="./paleomap-export.css">
 </head>
 <body>
 <a class="skip" href="#workspace" data-map-copy="skip">Skip to interactive map</a>
 <header class="masthead">
  <a class="brand" href="./atlas.html?lang=en"><span class="brand-mark" aria-hidden="true">◈</span> Cetacean<span>Phylogeny</span></a>
- <nav aria-label="Page navigation" data-map-aria="navigation"><a href="./atlas.html?lang=en" data-map-copy="atlas">Evolution atlas</a><a href="./sonification.html?lang=en" data-map-copy="score">Evolution in sound</a><a href="#method" data-map-copy="methods">Data and methods</a></nav>
+ <nav aria-label="Page navigation" data-map-aria="navigation"><a href="./atlas.html?lang=en" data-map-copy="atlas">Evolution atlas</a><a href="./sonification.html?lang=en" data-map-copy="score">Evolution in sound</a><a href="./specimens" id="specimen-register">Fossil specimen register</a><a href="#method" data-map-copy="methods">Data and methods</a></nav>
  <label class="language-control"><span class="sr-only" data-map-copy="language">Language</span><select id="map-language"><option value="en" selected>English</option><option value="zh">中文</option><option value="de">Deutsch</option><option value="el">Ελληνικά</option></select></label>
 </header>
 <main>
@@ -84,6 +85,7 @@
     <div id="circulation-layers"></div>
     <p class="muted fine" data-map-copy="cadence">Source maps are 5 million years apart. Finer steps sample the interpolation. The source evidence still governs geological uncertainty.</p>
    </section>
+   <section class="controls-panel" id="climate-layers"></section>
    <section class="controls-panel" id="tectonics-panel"></section>
    <section class="controls-panel" id="habitat-scenarios"></section>
    <section class="controls-panel" id="regional-context"></section>

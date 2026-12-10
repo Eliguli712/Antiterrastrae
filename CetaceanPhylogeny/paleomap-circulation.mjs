@@ -1,5 +1,8 @@
 import {marineAt} from './paleomap-modern-water.mjs';
 import {heightAt, locatePoint, projectPoint, wrapLongitude} from './paleomap-renderer.mjs';
+import {cycloneScenarios, monsoonWind, paintCyclones, tidalWind, westerlyWind} from './paleomap-atmosphere.mjs';
+
+export {monsoonWind};
 
 const rad = Math.PI / 180;
 const tau = 2 * Math.PI;
@@ -10,56 +13,66 @@ const smooth = value => {
 };
 const colours = [[30, 49, 98], [48, 91, 166], [25, 169, 172], [153, 211, 84], [250, 226, 111]];
 const sources = [
- 'https://doi.org/10.1175/MWR-D-14-00217.1',
+ 'https://staff.cgd.ucar.edu/cdeser/docs/dai.diurnalvariations_wind.jgr99.pdf',
  'https://tidesandcurrents.noaa.gov/publications/tidal_datums_and_their_applications.pdf#page=29',
  'https://www.aoml.noaa.gov/phod/docs/2019ENCYC.pdf',
  'https://doi.org/10.1029/2021JC017621',
- 'https://doi.org/10.1175/JCLI-D-19-0249.1',
+ 'https://doi.org/10.1016/j.dynatmoce.2007.05.002',
+ 'https://www.noaa.gov/jetstream/global/global-atmospheric-circulations',
+ 'https://www.noaa.gov/jetstream/tropical/tropical-cyclone-introduction',
 ];
 const translations = {
  en: {
   title:'Atmosphere and ocean scenario', wind:'Atmospheric tidal winds', current:'Surface currents and tides',
-  monsoon:'East Asian monsoon', season:'Northern Hemisphere season', summer:'Summer · southerly winds', winter:'Winter · northerly winds',
+  monsoon:'Global monsoons', westerlies:'Prevailing westerlies', cyclones:'Tropical cyclone scenarios',
+  season:'Northern Hemisphere season', spring:'Spring', summer:'Summer', autumn:'Autumn', winter:'Winter',
   flowKey:'Arrowheads show direction. Brighter, longer traces indicate stronger relative flow.',
   productivity:'Ocean productivity proxy', animate:'Animate circulation', phase:'Tide phase',
   proxy:'Relative potential', low:'Low', high:'High', land:'Ocean layers are limited to water on the selected reconstruction.',
   modern:'The modern shoreline fallback assigns a uniform depth to water for the flow scenario.',
   modernBathymetry:'Present-day water boundaries and shelf gradients use NOAA ETOPO bathymetry. Flow speeds remain qualitative.',
-  method:'Thermal tides (24 h and 12 h) and an ocean tide (12.42 h) drive the illustrative flows. The separate monsoon layer depicts an idealised seasonal reversal based on present-day East Asian circulation. The 0–1 productivity proxy combines light, shelf depth and wind-driven upwelling. These are qualitative scenarios over reconstructed geography, with uncalibrated flow speeds.',
-  sources:'Physical background', citations:['Atmospheric thermal tides','Ocean tide constituents','Wind-driven circulation and upwelling','Upwelling and primary productivity','Seasonal East Asian monsoon'],
+  method:'Atmospheric thermal tides (24 h and 12 h) and a semidiurnal ocean tide (12.42 h) contribute to the illustrative flows. The westerlies run eastward across the midlatitudes of both hemispheres. The monsoon layer shows idealised seasonal reversals in the Americas, Africa, South and East Asia, and northern Australia and the Maritime Continent. The 0–1 productivity proxy combines light, shelf depth and wind-driven upwelling. Flow speeds are qualitative.',
+  cycloneMethod:'Cyclone symbols use present-day basin and season analogues and appear over water on the selected reconstruction. They depict possible circulation geometry and hemispheric rotation without computing formation probability, intensity, or historical tracks.',
+  sources:'Physical background', citations:['Atmospheric thermal tides','Ocean tide constituents','Wind-driven circulation and upwelling','Upwelling and primary productivity','Global monsoons','Global atmospheric circulation','Tropical cyclone basins and formation'],
  },
  zh: {
   title:'大气与海洋情景', wind:'大气潮汐风', current:'表层洋流与潮汐',
-  monsoon:'东亚季风', season:'北半球季节', summer:'夏季 · 偏南风', winter:'冬季 · 偏北风',
+  monsoon:'全球季风', westerlies:'盛行西风带', cyclones:'热带气旋情景',
+  season:'北半球季节', spring:'春季', summer:'夏季', autumn:'秋季', winter:'冬季',
   flowKey:'箭头表示流向，越亮、越长的轨迹代表相对越强的流动。',
   productivity:'海洋生产力代理指标', animate:'播放环流动画', phase:'潮汐相位',
   proxy:'相对潜力', low:'低', high:'高', land:'海洋图层仅显示在所选重建图的水域内。',
   modern:'仅有现代海岸线时，环流情景对水域使用统一水深。',
   modernBathymetry:'现代水域边界和陆架梯度采用 NOAA ETOPO 水深数据，流速仍为定性示意。',
-  method:'示意风场和表层洋流包含 24 小时与 12 小时的大气热潮，以及 12.42 小时的海洋潮汐。东亚季风独立显示，依据现代东亚的季节性风向反转构造理想情景。0–1 生产力代理指标综合光照、陆架水深与风成上升流。这些图层以重建地理为背景，流速与风速未经实测校准。',
-  sources:'物理依据', citations:['大气热潮','海洋分潮','风成环流与上升流','上升流与初级生产力','东亚季风及季节转换'],
+  method:'示意风场和表层洋流包含 24 小时与 12 小时的大气热潮，以及 12.42 小时的半日海洋分潮。南北半球中纬度的盛行西风由西向东。季风层显示美洲、非洲、南亚、东亚及澳大利亚北部和海洋大陆的理想化季节性风向反转。0–1 生产力代理指标综合光照、陆架水深与风成上升流。图示流速为定性值。',
+  cycloneMethod:'气旋符号借用现代海盆与季节分布，在所选重建切片的水域显示。图示表现涡旋形态及南北半球的旋转方向。生成概率、强度和历史路径均无计算值。',
+  sources:'物理依据', citations:['大气热潮','海洋分潮','风成环流与上升流','上升流与初级生产力','全球季风','全球大气环流','热带气旋海盆与生成条件'],
  },
  de: {
   title:'Szenario für Atmosphäre und Ozean', wind:'Atmosphärische Gezeitenwinde', current:'Oberflächenströmungen und Gezeiten',
-  monsoon:'Ostasiatischer Monsun', season:'Jahreszeit auf der Nordhalbkugel', summer:'Sommer · Südwind', winter:'Winter · Nordwind',
+  monsoon:'Globale Monsune', westerlies:'Vorherrschende Westwinde', cyclones:'Szenarien tropischer Wirbelstürme',
+  season:'Jahreszeit auf der Nordhalbkugel', spring:'Frühling', summer:'Sommer', autumn:'Herbst', winter:'Winter',
   flowKey:'Pfeilspitzen zeigen die Richtung. Hellere und längere Spuren zeigen relativ stärkere Strömungen.',
   productivity:'Indikator für Meeresproduktivität', animate:'Strömungen animieren', phase:'Gezeitenphase',
   proxy:'Relatives Potenzial', low:'Niedrig', high:'Hoch', land:'Ozeanebenen bleiben auf die Wasserflächen der gewählten Rekonstruktion beschränkt.',
   modern:'Wenn nur die heutige Küstenlinie verfügbar ist, setzt das Szenario eine einheitliche Wassertiefe an.',
   modernBathymetry:'Heutige Wassergrenzen und Schelfgradienten nutzen die Bathymetrie von NOAA ETOPO. Die Strömungsgeschwindigkeiten sind qualitativ.',
-  method:'Thermische Luftgezeiten (24 und 12 Stunden) und eine ozeanische Gezeit (12,42 Stunden) überlagern die idealisierten Strömungen. Die eigene Monsunebene zeigt den vereinfachten saisonalen Windwechsel des heutigen Ostasiens. Der Produktivitätsindikator (0–1) kombiniert Licht, Schelftiefe und windgetriebenen Auftrieb. Die Geschwindigkeiten sind unkalibriert.',
-  sources:'Physikalische Grundlagen', citations:['Thermische Luftgezeiten','Gezeitenkonstituenten','Windgetriebene Zirkulation und Auftrieb','Auftrieb und Primärproduktivität','Jahreszeiten des ostasiatischen Monsuns'],
+  method:'Thermische Luftgezeiten (24 und 12 Stunden) und eine halbtägige Meeresgezeit (12,42 Stunden) tragen zu den Modellströmungen bei. Westwinde wehen in den mittleren Breiten beider Halbkugeln nach Osten. Die Monsunebene zeigt die idealisierte saisonale Windumkehr in Amerika, Afrika, Süd- und Ostasien sowie in Nordaustralien und im Maritimen Kontinent. Der Produktivitätsindikator (0–1) kombiniert Licht, Schelftiefe und windgetriebenen Auftrieb. Die Geschwindigkeiten sind qualitativ.',
+  cycloneMethod:'Die Wirbelsymbole orientieren sich an heutigen Meeresbecken und Jahreszeiten und erscheinen über Wasser in der gewählten Rekonstruktion. Sie zeigen die Wirbelform und den Drehsinn auf beiden Halbkugeln. Entstehungswahrscheinlichkeit, Intensität und historische Zugbahnen werden nicht berechnet.',
+  sources:'Physikalische Grundlagen', citations:['Thermische Luftgezeiten','Gezeitenkonstituenten','Windgetriebene Zirkulation und Auftrieb','Auftrieb und Primärproduktivität','Globale Monsune','Globale atmosphärische Zirkulation','Meeresbecken und Entstehung tropischer Wirbelstürme'],
  },
  el: {
   title:'Σενάριο ατμόσφαιρας και ωκεανού', wind:'Ατμοσφαιρικοί παλιρροϊκοί άνεμοι', current:'Επιφανειακά ρεύματα και παλίρροιες',
-  monsoon:'Μουσώνας Ανατολικής Ασίας', season:'Εποχή στο βόρειο ημισφαίριο', summer:'Καλοκαίρι · νότιοι άνεμοι', winter:'Χειμώνας · βόρειοι άνεμοι',
+  monsoon:'Παγκόσμιοι μουσώνες', westerlies:'Επικρατούντες δυτικοί άνεμοι', cyclones:'Σενάρια τροπικών κυκλώνων',
+  season:'Εποχή στο βόρειο ημισφαίριο', spring:'Άνοιξη', summer:'Καλοκαίρι', autumn:'Φθινόπωρο', winter:'Χειμώνας',
   flowKey:'Τα βέλη δείχνουν τη διεύθυνση. Ίχνη μεγαλύτερου μήκους και φωτεινότητας δείχνουν σχετικά ισχυρότερη ροή.',
   productivity:'Δείκτης ωκεάνιας παραγωγικότητας', animate:'Κίνηση ρευμάτων', phase:'Παλιρροϊκή φάση',
   proxy:'Σχετικό δυναμικό', low:'Χαμηλό', high:'Υψηλό', land:'Τα ωκεάνια επίπεδα εμφανίζονται μόνο πάνω από τα ύδατα της επιλεγμένης αναπαράστασης.',
   modern:'Όταν είναι διαθέσιμη μόνο η σημερινή ακτογραμμή, το σενάριο χρησιμοποιεί ομοιόμορφο βάθος νερού.',
   modernBathymetry:'Τα σημερινά όρια των υδάτων και οι κλίσεις της υφαλοκρηπίδας προέρχονται από τη βαθυμετρία NOAA ETOPO. Οι ταχύτητες είναι ποιοτικές.',
-  method:'Οι ενδεικτικές ροές περιλαμβάνουν ατμοσφαιρικές θερμικές παλίρροιες περιόδου 24 και 12 ωρών και ωκεάνια παλίρροια 12,42 ωρών. Ο μουσώνας απεικονίζει εξιδανικευμένη εποχική αντιστροφή με βάση τη σύγχρονη κυκλοφορία της Ανατολικής Ασίας. Ο δείκτης 0–1 συνδυάζει φως, βάθος και ανάβλυση. Οι ταχύτητες δεν είναι βαθμονομημένες.',
-  sources:'Φυσική τεκμηρίωση', citations:['Ατμοσφαιρικές θερμικές παλίρροιες','Συνιστώσες της ωκεάνιας παλίρροιας','Ανεμογενής κυκλοφορία και ανάβλυση','Ανάβλυση και πρωτογενής παραγωγικότητα','Εποχικότητα του μουσώνα Ανατολικής Ασίας'],
+  method:'Οι ενδεικτικές ροές περιλαμβάνουν ατμοσφαιρικές θερμικές παλίρροιες (24 και 12 ώρες) και ημιημερήσια ωκεάνια παλίρροια (12,42 ώρες). Στα μέσα πλάτη και των δύο ημισφαιρίων οι δυτικοί άνεμοι πνέουν προς ανατολάς. Οι μουσώνες απεικονίζουν την εξιδανικευμένη εποχική αντιστροφή στην Αμερική, την Αφρική, τη Νότια και Ανατολική Ασία, τη Βόρεια Αυστραλία και τη Θαλάσσια Ήπειρο. Ο δείκτης 0–1 συνδυάζει φως, βάθος υφαλοκρηπίδας και ανάβλυση. Οι ταχύτητες είναι ποιοτικές.',
+  cycloneMethod:'Τα σύμβολα κυκλώνων βασίζονται στις σημερινές λεκάνες και εποχές και εμφανίζονται πάνω από τα ύδατα της επιλεγμένης αναπαράστασης. Δείχνουν τη μορφή και τη φορά περιστροφής στα δύο ημισφαίρια. Η πιθανότητα σχηματισμού, η ένταση και οι ιστορικές τροχιές δεν υπολογίζονται.',
+  sources:'Φυσική τεκμηρίωση', citations:['Ατμοσφαιρικές θερμικές παλίρροιες','Συνιστώσες της ωκεάνιας παλίρροιας','Ανεμογενής κυκλοφορία και ανάβλυση','Ανάβλυση και πρωτογενής παραγωγικότητα','Παγκόσμιοι μουσώνες','Παγκόσμια ατμοσφαιρική κυκλοφορία','Λεκάνες και σχηματισμός τροπικών κυκλώνων'],
  },
 };
 
@@ -68,26 +81,14 @@ function step(point, east, north) {
   latitude:clamp(point.latitude + north,-89.95,89.95)};
 }
 
-// The solar harmonic migrates in local solar time. Speeds here set the visual scale.
+// Preserve the mean winds used by the ocean scenario and add the local solar tide.
 export function thermalWind(point, hours = 0) {
  const latitude = point.latitude * rad;
- const localTime = hours * tau / 24 + point.longitude * rad;
- const envelope = Math.cos(latitude) ** 2;
+ const tide=tidalWind(point,hours);
  return {
-  east:-.9 * Math.cos(3.6 * latitude) * Math.cos(latitude) + envelope * (.18 * Math.sin(localTime) + .34 * Math.sin(2 * localTime)),
-  north:-.26 * Math.sin(4.5 * latitude) + .27 * Math.sin(2 * latitude) * Math.cos(2 * localTime),
+  east:-.9 * Math.cos(3.6 * latitude) * Math.cos(latitude) + tide.east,
+  north:-.26 * Math.sin(4.5 * latitude) + tide.north,
  };
-}
-
-// A regional envelope gives the qualitative modern seasonal reversal separately
-// from the astronomical tide. Its values set only a relative visual strength.
-export function monsoonWind(point, season) {
- const fromEastAsia=wrapLongitude(point.longitude-121);
- const region=Math.exp(-((fromEastAsia/32)**2+((point.latitude-28)/19)**2));
- const tilt=.24*Math.tanh((point.longitude-132)*rad*2);
- return season==='winter'
-  ? {east:region*(.53+tilt),north:-1.08*region}
-  : {east:region*(.44+tilt),north:.95*region};
 }
 
 function depthGradient(point, depth, delta) {
@@ -197,7 +198,8 @@ function rasterProductivity(layer,camera,depth) {
 const flowStyle={
  current:{spacing:24,budget:1550,colors:['#87b8f1','#70e8e3','#d1fff3'],speed:.72,stroke:.94},
  monsoon:{spacing:35,budget:800,colors:['#ebaf63','#ffc978','#fff2c7'],speed:.88,stroke:1.04},
- wind:{spacing:46,budget:550,colors:['#a99ee8','#c9b5ff','#eee8ff'],speed:.98,stroke:.98}
+ wind:{spacing:41,budget:650,colors:['#a99ee8','#c9b5ff','#eee8ff'],speed:.98,stroke:.98},
+ westerlies:{spacing:34,budget:730,colors:['#a8d7a7','#bdf2b9','#efffd8'],speed:.82,stroke:1.04},
 };
 
 function flowGeometry(camera,field,style,depth) {
@@ -283,7 +285,7 @@ function createScenarioPainter() {
  const modernDepth=createModernDepth();
  let raster, rasterKey='', previousView='', sourceGrid, sourceModel, sourceModern, sourceOcean, rasterAt=0;
  const trailCache={};
- return (ctx,camera,{age=0,grid,model,mode,modern,ocean},{wind,current,monsoon,season,productivity,animate,hour,seconds,clock})=>{
+ return (ctx,camera,{age=0,grid,model,mode,modern,ocean},{wind,current,monsoon,westerlies,cyclones,season,productivity,animate,hour,seconds,clock})=>{
   const viewKey=[camera.width,camera.height,camera.projection,camera.longitude,camera.latitude,camera.zoom,mode].join(':');
   const hasBathymetry=Boolean(grid&&model);
   const modeValid=hasBathymetry||(mode==='modern'&&Boolean(modern?.width));
@@ -313,8 +315,10 @@ function createScenarioPainter() {
    strokeFlow(ctx,geometry,style,seconds,animate);
   }
   if(current&&modeValid)paint('current',age+':'+tidalHour,point=>oceanFlow(point,depth,tidalHour,age),depth);
-  if(wind)paint('wind',tidalHour,point=>thermalWind(point,tidalHour));
+  if(wind)paint('wind',tidalHour,point=>tidalWind(point,tidalHour));
+  if(westerlies)paint('westerlies',season,point=>westerlyWind(point,season));
   if(monsoon)paint('monsoon',season,point=>monsoonWind(point,season));
+  if(cyclones&&modeValid)paintCyclones(ctx,camera,cycloneScenarios(season,depth),seconds,animate);
  };
 }
 
@@ -322,13 +326,13 @@ export function createCirculationLayers(host,{requestDraw,language='en',currentV
  if (!host) return {paint(){},setLanguage(){},snapshot:()=>()=>{}};
  const shell = document.createElement('details');
  shell.className='circulation-scenarios';
- shell.innerHTML='<summary data-circulation="title"></summary><div class="circulation-options"></div><p class="muted fine" data-circulation="flowKey"></p><div class="circulation-proxy" hidden><span data-circulation="proxy"></span><span data-circulation="low"></span><span class="circulation-ramp" aria-hidden="true"></span><span data-circulation="high"></span></div><p class="muted fine" data-circulation="land"></p><p class="muted fine" data-circulation="modern" hidden></p><p class="muted fine" data-circulation="modernBathymetry" hidden></p><p class="muted fine" data-circulation="method"></p><div class="circulation-sources"><span data-circulation="sources"></span></div>';
+ shell.innerHTML='<summary data-circulation="title"></summary><div class="circulation-options"></div><p class="muted fine" data-circulation="flowKey"></p><div class="circulation-proxy" hidden><span data-circulation="proxy"></span><span data-circulation="low"></span><span class="circulation-ramp" aria-hidden="true"></span><span data-circulation="high"></span></div><p class="muted fine" data-circulation="land"></p><p class="muted fine" data-circulation="modern" hidden></p><p class="muted fine" data-circulation="modernBathymetry" hidden></p><p class="muted fine" data-circulation="method"></p><p class="muted fine" data-circulation="cycloneMethod" hidden></p><div class="circulation-sources"><span data-circulation="sources"></span></div>';
  host.append(shell);
  const controls=shell.querySelector('.circulation-options');
  const fields={};
- for (const name of ['current','monsoon','wind','productivity','animate']) {
+ for (const name of ['current','wind','westerlies','monsoon','cyclones','productivity','animate']) {
   const label=document.createElement('label');label.className='check';
-  if(flowStyle[name])label.dataset.flow=name;
+  if(flowStyle[name]||name==='cyclones')label.dataset.flow=name;
   const input=document.createElement('input');
   input.type='checkbox';input.id='circulation-'+name;
   const caption=document.createElement('span');caption.dataset.circulation=name;
@@ -340,8 +344,8 @@ export function createCirculationLayers(host,{requestDraw,language='en',currentV
  fields.animate.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const seasonLabel=document.createElement('label');
  seasonLabel.className='circulation-season';
- seasonLabel.innerHTML='<span data-circulation="season"></span><select id="circulation-season"><option value="summer" data-circulation="summer"></option><option value="winter" data-circulation="winter"></option></select>';
- fields.monsoon.parentElement.after(seasonLabel);
+ seasonLabel.innerHTML='<span data-circulation="season"></span><select id="circulation-season"><option value="spring" data-circulation="spring"></option><option value="summer" data-circulation="summer" selected></option><option value="autumn" data-circulation="autumn"></option><option value="winter" data-circulation="winter"></option></select>';
+ fields.cyclones.parentElement.after(seasonLabel);
  const season=seasonLabel.querySelector('select');
  const phaseLabel=document.createElement('label');phaseLabel.className='circulation-phase';
  phaseLabel.innerHTML='<span data-circulation="phase"></span><input id="circulation-phase" type="range" min="0" max="24" step="0.25" value="0"><output for="circulation-phase">00:00</output>';
@@ -353,6 +357,7 @@ export function createCirculationLayers(host,{requestDraw,language='en',currentV
  });
  const proxy=shell.querySelector('.circulation-proxy');
  const flowKey=shell.querySelector('[data-circulation="flowKey"]');
+ const cycloneNote=shell.querySelector('[data-circulation="cycloneMethod"]');
  const modernNote=shell.querySelector('[data-circulation="modern"]');
  const bathymetryNote=shell.querySelector('[data-circulation="modernBathymetry"]');
  const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('./paleomap-circulation.css',import.meta.url);document.head.append(style);
@@ -371,8 +376,9 @@ export function createCirculationLayers(host,{requestDraw,language='en',currentV
  }
  function notify() {
   proxy.hidden=!fields.productivity.checked;
-  flowKey.hidden=!(fields.current.checked||fields.monsoon.checked||fields.wind.checked);
-  season.disabled=!fields.monsoon.checked;
+  flowKey.hidden=!(fields.current.checked||fields.monsoon.checked||fields.wind.checked||fields.westerlies.checked);
+  cycloneNote.hidden=!fields.cyclones.checked;
+  season.disabled=!(fields.monsoon.checked||fields.westerlies.checked||fields.cyclones.checked);
   const animate=fields.animate.checked;
   if(animate)start=performance.now()-activeHour/2.4*1000;
   else {phase.value=String(activeHour%24);phaseReadout.value=clockText(activeHour);}
@@ -398,11 +404,12 @@ export function createCirculationLayers(host,{requestDraw,language='en',currentV
   },
   paint(ctx,camera,options) {
    const selected=selection();
-   const {wind,current,monsoon,productivity,animate}=selected;
+   const {wind,current,monsoon,westerlies,cyclones,productivity,animate}=selected;
+   const showsFlow=wind||current||monsoon||westerlies||cyclones;
    if(Number.isFinite(options.timeSeconds)) {
     // Explicit times are render-only. The export's frozen snapshot is preferred
     // when controls and cached fields must also be isolated from live changes.
-    if(!wind&&!current&&!monsoon&&!productivity)return;
+    if(!showsFlow&&!productivity)return;
     paintExplicit??=createScenarioPainter();
     const elapsed=options.timeSeconds;
     const hour=animate?elapsed*2.4:activeHour;
@@ -411,7 +418,7 @@ export function createCirculationLayers(host,{requestDraw,language='en',currentV
    }
    modernNote.hidden=options.mode!=='modern'||Boolean(options.grid&&options.model);
    bathymetryNote.hidden=options.mode!=='modern'||!options.grid||!options.model;
-   if(!wind&&!current&&!monsoon&&!productivity)return;
+   if(!showsFlow&&!productivity)return;
    const now=performance.now();
    if(animate) {
     activeHour=(now-start)*.0024;
@@ -419,7 +426,7 @@ export function createCirculationLayers(host,{requestDraw,language='en',currentV
     if(phaseReadout.value!==clock)phaseReadout.value=clock;
    }
    paintLive(ctx,camera,options,{...selected,hour:activeHour,seconds:activeHour/2.4,clock:now});
-   if(animate&&(wind||current||monsoon)&&!frame)frame=setTimeout(()=>{frame=0;requestDraw?.();},40);
+   if(animate&&showsFlow&&!frame)frame=setTimeout(()=>{frame=0;requestDraw?.();},40);
   },
  };
 }

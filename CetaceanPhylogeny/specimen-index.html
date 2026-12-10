@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Search museum accession labels in the published cetacean phylogenies and open the corresponding branch.">
+ <title>Numbered source-tree labels | CetaceanPhylogeny</title>
+ <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/specimen-index">
+ <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="./fossil-placements.css">
+</head>
+<body>
+<main>
+ <nav aria-label="CetaceanPhylogeny">
+  <a id="atlas" href="./atlas">CetaceanPhylogeny</a>
+  <a id="register" href="./specimens">Fossil specimen register</a>
+  <div class="languages"><a href="?lang=en" lang="en">English</a><a href="?lang=zh" lang="zh">中文</a></div>
+ </nav>
+ <header>
+  <h1 id="title">Numbered source-tree labels</h1>
+  <p id="scope">Browse labels that carry a catalogue number in the atlas source trees and the Kekenodontidae comparison. The same specimen can appear under different identifications, and one label can cite several specimens.</p>
+ </header>
+ <section class="card" aria-labelledby="title">
+  <label class="filter"><span id="search-label">Search by number or name</span><input id="search" type="search" disabled></label>
+  <p id="status" role="status">Loading source trees…</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th id="label-column" scope="col">Source label</th><th id="tree-column" scope="col">Tree and publication</th></tr></thead>
+    <tbody id="results"></tbody>
+   </table>
+  </div>
+ </section>
+</main>
+<script type="module" src="./specimen-index.mjs"></script>
+</body>
+</html>

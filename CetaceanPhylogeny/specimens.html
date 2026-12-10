@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="A source-linked register of fossil sperm whale specimens, Zygophyseter varolai and the Westerschelde teeth, with measurements and identification histories.">
+ <title>Fossil specimen register | CetaceanPhylogeny</title>
+ <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/specimens">
+ <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="./fossil-placements.css">
+ <link rel="stylesheet" href="./specimens.css">
+</head>
+<body>
+<main>
+ <nav aria-label="CetaceanPhylogeny">
+  <a data-local href="./atlas?tree=cetacea-time&amp;view=radial" data-zh="鲸类系统发育图谱">CetaceanPhylogeny atlas</a>
+  <a data-local href="./paleomap" data-zh="古地理地图">Paleogeographic map</a>
+  <a data-local href="./fossil-placements" data-zh="化石系统位置">Fossil placements</a>
+  <div class="languages">
+   <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button>
+   <button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button>
+  </div>
+ </nav>
+ <header>
+  <h1 data-zh="化石标本登记">Fossil specimen register</h1>
+  <p data-zh="从萨伦托到北海及南美洲，查阅大型捕食性抹香鲸类及其比较标本的编号、产地、鉴定历史和原始测量。">Trace macroraptorial sperm whales and comparative material from Salento to the North Sea and South America by specimen number, locality, identification history and published measurements.</p>
+ </header>
+ <section id="zygophyseter" aria-labelledby="dossier-title">
+  <h2 id="dossier-title"><i>Zygophyseter</i> <span data-zh="研究档案">dossier</span></h2>
+  <div class="dossier-grid">
+   <article class="card">
+    <h3 data-zh="模式种与北海候选标本">Type species and North Sea candidate</h3>
+    <p data-zh="瓦罗拉氏颧突抹香鲸（Zygophyseter varolai）以意大利奇斯泰尔纳采石场的关联骨架 MAUS 229 定名。Reumer 等在 2017 年提出，北海大牙可能代表一种体型更大、尚未描述的同属鲸类。2024 年的复核保留 10227 的暂定比较归属，并建议将 10228 退回未定抹香鲸超科。检验属级归属还需能区分齿位差异和个体变异的材料。">The associated skeleton MAUS 229 from Cisterna Quarry in Italy anchors the name Zygophyseter varolai. Reumer and colleagues proposed a larger undescribed species for the North Sea teeth in 2017. The 2024 review retained the tentative comparison for 10227 and recommended an indeterminate physeteroid assignment for 10228. Testing the genus-level referral requires material that can separate differences among tooth positions from individual variation.</p>
+    <div class="links">
+     <a href="#maus-229" data-zh="正模 MAUS 229">Holotype MAUS 229</a>
+     <a href="#nmr-10227" data-zh="候选标本 NMR 10227">Candidate NMR 10227</a>
+     <a href="https://doi.org/10.1017/njg.2024.5" data-zh="2024 年复核">2024 reassessment</a>
+    </div>
+   </article>
+   <article class="card">
+    <h3 data-zh="另一件意大利骨架与名称核对">The second Italian skeleton and name check</h3>
+    <p data-zh="MSNUP I-17076 位于正模上方约 25 cm。颅骨、下颌和齿列特征支持一种与尖吻抹香鲸属（Acrophyseter）相近的未命名类型。已核对的原始描述和复核资料均未建立 Zygophyseter ventriolis 或 Zeuglodon atriacharis 这两个拼写的分类身份，也未建立它们与模式种的同物异名关系。">MSNUP I-17076 lies about 25 cm above the type skeleton. Its cranial, jaw and dental features support an unnamed form with affinities to Acrophyseter. The checked descriptions and reassessments provide no published identity for the spellings Zygophyseter ventriolis or Zeuglodon atriacharis and establish no synonymy with the type species.</p>
+    <div class="links">
+     <a href="#msnup-i-17076" data-zh="比较 MSNUP I-17076">Compare MSNUP I-17076</a>
+     <a href="https://doi.org/10.1111/j.1096-3642.2006.00228.x" data-zh="模式种原始描述">Type species description</a>
+    </div>
+   </article>
+  </div>
+ </section>
+ <section aria-labelledby="records-title">
+  <h2 id="records-title" data-zh="标本与野外记录">Specimens and field records</h2>
+  <p><a data-local href="./specimen-index" data-zh="浏览系统树中的馆藏编号索引">Browse the numbered terminals in the source trees</a></p>
+  <form id="specimen-filters" class="specimen-filters" role="search">
+   <label><span data-zh="搜编号、物种、地点">Search number, taxon or locality</span><input type="search" id="specimen-query" name="q" autocomplete="off"></label>
+   <label><span data-zh="鉴定状态">Identification</span>
+    <select id="specimen-status" name="status">
+     <option value="" data-zh="全部状态">All records</option>
+     <option value="holotype" data-zh="正模">Holotype</option>
+     <option value="candidate" data-zh="暂定比较或未命名候选">Tentative or unnamed candidate</option>
+     <option value="indeterminate" data-zh="未定种或未定属">Indeterminate</option>
+     <option value="unresolved" data-zh="来源记录冲突">Conflicting source entries</option>
+     <option value="cast" data-zh="模型翻制件">Cast</option>
+    </select>
+   </label>
+   <button type="reset" data-zh="清除筛选">Clear filters</button>
+  </form>
+  <p id="specimen-count" class="meta" role="status"></p>
+  <div id="specimen-records" class="specimen-records"></div>
+  <noscript><p>The specimen register requires JavaScript. The dossier above links to the original research.</p></noscript>
+ </section>
+ <section aria-labelledby="comparison-title">
+  <h2 id="comparison-title" data-zh="怎样比较这些标本">Reading the comparisons</h2>
+  <article class="card">
+   <p data-zh="做脊柱比较时，优先使用 MGPT-PU 13864 和 IRSNB M.527 中列明位置、测量方向的椎体尺寸。寰椎全宽、其他椎骨的椎体宽与鲨鱼椎体直径属于不同指标。阿根廷的 MML 882 和 BAR-2601 及智利巴伊亚英格莱萨组的疑似利维坦鲸记录均为孤立牙齿。">For spinal comparisons, start with the centrum dimensions and positions documented for MGPT-PU 13864 and IRSNB M.527. Atlas breadth, the width of another vertebra’s centrum and shark centrum diameter describe different measurements. The Argentine records MML 882 and BAR-2601 and the possible Livyatan record from Chile’s Bahía Inglesa Formation all concern isolated teeth.</p>
+   <div class="links">
+    <a href="#mgpt-pu-13864" data-zh="查看 MGPT-PU 13864 测量">MGPT-PU 13864 measurements</a>
+    <a href="#irsnb-m-527" data-zh="查看 IRSNB M.527 测量">IRSNB M.527 measurements</a>
+    <a href="https://publicaciones.mnhn.gob.cl/668/w3-article-71120.html" data-zh="Gutstein 等（2015）· 智利鲸类化石记录">Gutstein et al. (2015) · Chilean fossil cetaceans</a>
+   </div>
+  </article>
+ </section>
+</main>
+<script type="module" src="./specimens.mjs"></script>
+</body>
+</html>

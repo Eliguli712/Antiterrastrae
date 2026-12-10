@@ -1,0 +1,112 @@
+.dossier-grid,
+.specimen-records {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 0.85rem;
+}
+
+.specimen-filters,
+.specimen-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.85rem;
+}
+
+.specimen-filters {
+  align-items: end;
+  margin-block: 1rem 0.6rem;
+}
+
+.specimen-filters label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.specimen-filters input,
+.specimen-filters select {
+  min-height: 2.5rem;
+  max-width: 100%;
+}
+
+.specimen-filters input {
+  width: min(23rem, 80vw);
+}
+
+.specimen-card {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  scroll-margin-top: 1rem;
+}
+
+.specimen-card:target {
+  border-color: var(--accent);
+  box-shadow: inset 0.2rem 0 var(--accent);
+}
+
+.specimen-card h3,
+.specimen-card p,
+.specimen-card ul {
+  margin: 0;
+}
+
+.specimen-number {
+  color: inherit;
+  text-decoration-thickness: 1px;
+}
+
+.specimen-status,
+.specimen-kind {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  color: var(--soft);
+  font-size: 0.8rem;
+}
+
+[data-status="candidate"] .specimen-status,
+[data-status="unresolved"] .specimen-status {
+  color: #ffcf98;
+  border-color: #846a4d;
+}
+
+[data-status="holotype"] .specimen-status {
+  color: var(--accent);
+}
+
+.scientific-name {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.measurement-label {
+  display: block;
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+
+.specimen-card .table-wrap {
+  border-block: 1px solid var(--line);
+}
+
+.specimen-card caption {
+  text-align: start;
+  padding: 0.3rem 0.45rem;
+}
+
+.specimen-sources {
+  margin-bottom: 0;
+  padding-inline-start: 1.25rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 30rem) {
+  .specimen-filters label {
+    width: 100%;
+  }
+
+  .specimen-filters input {
+    width: 100%;
+  }
+}

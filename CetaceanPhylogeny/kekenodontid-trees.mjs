@@ -26,7 +26,9 @@ const publishedSites={
 const pitchAnchors={archaeocetes:43,basilosaurids:49,kekenodontids:55,mysticetes:62,odontocetes:68};
 const panel=createOccurrencePanel();
 const active=new Set();
-let treeType='equal',selected='Tohoraonepu nihokaiwaiu',audio,gain,playTimer,playOrder=[];
+const requestedTaxon=new URLSearchParams(location.search).get('taxon');
+const initialTaxon=terminals(figureTrees.equal).includes(requestedTaxon)?requestedTaxon:'Tohoraonepu nihokaiwaiu';
+let treeType='equal',selected=initialTaxon,audio,gain,playTimer,playOrder=[];
 const atlasParams=()=>new URLSearchParams({lang,taxon:selected});
 
 document.documentElement.lang=lang;

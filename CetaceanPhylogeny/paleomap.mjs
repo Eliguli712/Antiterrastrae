@@ -1,6 +1,7 @@
 import {markStandardStrata,renderStandardStrata,renderStrataShelf} from './strata-shelf.mjs';
 import {mountTectonics} from './paleomap-tectonics.mjs';
 import {createCirculationLayers} from './paleomap-circulation.mjs';
+import {createClimateLayers} from './paleomap-climate.mjs';
 import {createHabitatScenarios} from './paleomap-scenarios.mjs';
 import {mountRegionalContext} from './paleomap-regional-context.mjs';
 import {mountPaleomapExport} from './paleomap-export.mjs';
@@ -93,6 +94,7 @@ let intervals=[],windowAges=[],windowKey='',fullTimer=0,selectedModel;
 const previewRasters=new Map(),fullRasters=new Map();
 const tectonics=mountTectonics($('tectonics-panel'),{getState:()=>state,scheduleDraw});
 const circulation=createCirculationLayers($('circulation-layers'),{requestDraw:scheduleDraw,currentVisible:true});
+const climate=createClimateLayers($('climate-layers'),{requestDraw:scheduleDraw,language:state.lang});
 const habitat=createHabitatScenarios($('habitat-scenarios'),{requestDraw:scheduleDraw,onFocus:point=>centerRegion(point,8)});
 const regional=mountRegionalContext($('regional-context'),{onJump({age,longitude,latitude}){
  stopPlayback();
@@ -480,7 +482,7 @@ function draw(){
  const graticule=mapGraticule(camera);
  const layerAge=mode==='modern'?0:state.age;
  tectonics.refresh(layerAge,state.lang);
- paintPoints(camera,state.graticule?graticule:null,{grid:mode==='modern'?presentGrid:state.grid,model:mode==='modern'?(presentGrid?presentModel:null):model,mode:state.mode,modern:state.modern,ocean:state.ocean,age:layerAge});
+ paintPoints(camera,state.graticule?graticule:null,{grid:mode==='modern'?presentGrid:state.grid,model:mode==='modern'?(presentGrid?presentModel:null):model,mode:state.mode,modern:state.modern,ocean:state.ocean,age:layerAge,extent:state.extent});
  const gridSpacing=value=>value<1e-6?value.toExponential(2):format(value,10);
  $('graticule-scale').textContent=t('coordinateGrid',{longitude:graticule.lonLabel??gridSpacing(graticule.lonStep),latitude:graticule.latLabel??gridSpacing(graticule.latStep)});
  $('map-stage').classList.toggle('coordinate-detail',Boolean(camera.detail));
@@ -500,6 +502,8 @@ function updateProbe(camera=state.camera,model=modelForGrid(),position=probe){
    values.push(format(Math.round(-height),0)+' m',format(pressureAtDepth(-height,point.latitude),2)+' MPa');
   }else values.push(format(Math.round(height),0)+' m');
  }
+ const temperature=climate.sample(point);
+ if(Number.isFinite(temperature))values.push(format(temperature,1)+' °C');
  $('probe').textContent=values.join(' · ');
 }
 
@@ -509,6 +513,7 @@ function paintPoints(camera,grid,scenario){
  const {width,height}=camera,scale=overlay.canvas.width/width;
  overlay.setTransform(scale,0,0,scale,0,0);
  overlay.clearRect(0,0,width,height);
+ climate.paint(overlay,camera,scenario);
  habitat.paint(overlay,camera,{...scenario,taxon:state.taxon,records:state.scenarioMatches??[]});
  if(camera.detail){
   if(grid)paintGraticule(overlay,camera,grid);
@@ -692,6 +697,8 @@ async function exportSnapshot(){
  const {longitude,latitude,projection,zoom,detail,graticule,modern,lang,method}=state;
  const mode=state.mode==='modern'?'modern':state.field;
  const taxon=state.taxon,records=state.scenarioMatches??matchingTaxa(state.records);
+ const extent=state.extent;
+ const paintClimate=await climate.snapshot();
  const paintCirculation=circulation.snapshot();
  const paintHabitat=habitat.snapshot();
  const tectonicPaint=await tectonics.snapshot(data.agesMa,lang);
@@ -710,9 +717,11 @@ async function exportSnapshot(){
    return currentGrid;
   },
   paintOverlay(ctx,{camera,age,grid,model,elapsed}){
+   const scenario={age:mode==='modern'?0:age,grid:mode==='modern'?present:grid,model:mode==='modern'?(present?presentModel:null):model,mode:mode==='modern'?'modern':'paleo',modern,ocean,extent,elapsed,timeSeconds:elapsed};
+   paintClimate?.(ctx,camera,scenario);
    if(camera.detail)return;
    paintHabitat(ctx,camera,{age,grid,model,mode:mode==='modern'?'modern':'paleo',taxon,records});
-   paintCirculation(ctx,camera,{age:mode==='modern'?0:age,grid:mode==='modern'?present:grid,model:mode==='modern'?(present?presentModel:null):model,mode:mode==='modern'?'modern':'paleo',modern,ocean,timeSeconds:elapsed});
+   paintCirculation(ctx,camera,scenario);
    tectonicPaint?.(ctx,camera,mode==='modern'?0:age);
    const locations=new Set();
    ctx.beginPath();
@@ -754,10 +763,13 @@ function paintDiscoveryFilters(){
 }
 
 function applyLanguage(){
- circulation.setLanguage(state.lang);habitat.setLanguage(state.lang);movie.updateLanguage();tectonics.refresh(state.age,state.lang);
+ climate.setLanguage(state.lang);circulation.setLanguage(state.lang);habitat.setLanguage(state.lang);movie.updateLanguage();tectonics.refresh(state.age,state.lang);
  namesByRegion=new Intl.DisplayNames([state.lang],{type:'region',fallback:'none'});
  numbers=new Map();
  localizeMapDocument(state.lang);
+ const register=$('specimen-register');
+ register.href='./specimens?lang='+state.lang;
+ register.textContent=({zh:'化石标本登记',de:'Fossilregister',el:'Μητρώο απολιθωμάτων'})[state.lang]||'Fossil specimen register';
  $('map-language').value=state.lang;
  $('play').textContent=t(state.playing?'pause':'play');
  for(const link of document.querySelectorAll('.masthead a[href*=".html"]')){

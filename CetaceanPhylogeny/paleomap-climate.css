@@ -1,0 +1,18 @@
+.climate-layers { margin:.8rem 0 0; padding-top:.65rem; border-top:1px solid var(--line); }
+.climate-layers > summary { cursor:pointer; color:var(--accent); font-weight:650; }
+.climate-options, .climate-month { display:grid; align-items:center; gap:.42rem; margin-top:.55rem; }
+.climate-options { grid-template-columns:repeat(auto-fit,minmax(7rem,1fr)); }
+.climate-options label { display:grid; gap:.18rem; min-width:0; align-self:start; }
+.climate-options select { max-width:100%; min-width:0; }
+.climate-options label, .climate-month, .climate-scale, .climate-layers > p { color:var(--muted); font-size:.8rem; }
+.climate-month { grid-template-columns:auto minmax(3.5rem,1fr) minmax(4rem,auto); }
+.climate-month > input { width:100%; min-width:0; }
+.climate-month > button { grid-column:1/-1; justify-self:start; }
+.climate-scale { margin:.7rem .4rem 1.55rem; }
+.climate-ramp { position:relative; margin-top:.28rem; height:.61rem; border:1px solid rgba(255,255,255,.26); border-radius:3px; }
+.climate-ramp span { position:absolute; top:100%; transform:translateX(-50%); padding-top:.13rem; font-size:.67rem; white-space:nowrap; }
+.climate-ramp span::before { content:''; position:absolute; top:0; left:50%; width:1px; height:.16rem; background:currentColor; }
+.climate-layers > p { margin:.58rem 0; }
+.climate-readout { font-variant-numeric:tabular-nums; }
+.climate-sources { display:flex; flex-wrap:wrap; gap:.3rem .62rem; margin-top:.5rem; font-size:.76rem; }
+.climate-layers [hidden] { display:none; }
