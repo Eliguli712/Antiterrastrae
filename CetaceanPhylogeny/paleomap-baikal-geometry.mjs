@@ -1,0 +1,117 @@
+// Paleolake polygons: broadly registered to the SW end at Kultuk, the north end,
+// and Olkhon in each Fig. 7 panel. Coordinates indicate schematic lake bodies in
+// the modern geographic frame. No source scan or digitized INTAS charts are bundled.
+const source={
+ figure:['Kashik & Mazilov (1994), Fig. 7, after Florensov et al. (1982)','https://www.africamuseum.be/publication_docs/Elf05-Kashik.pdf#page=8'],
+ tankhoy:['Kashik & Mazilov (1994), Figs. 4–5','https://www.africamuseum.be/publication_docs/Elf05-Kashik.pdf#page=6'],
+ basins:['Petit & Déverchère (2006), §3.2','https://doi.org/10.1029/2006GC001265'],
+ ridge:['Antipin et al. (2001), BDP-98 and Fig. 13','https://doi.org/10.1016/S1040-6182(01)00016-7'],
+ magnetic:['Kravchinsky (2017), core age model','https://doi.org/10.1016/j.gloplacha.2017.04.002'],
+ mats:['Mats et al. (2002), outlet succession','https://pubs.geoscienceworld.org/nsu/rgg/article-abstract/43/2/129/591131/PALEOHYDROLOGY-OF-LAKE-BAIKAL-IN-RELATION-TO'],
+ outflow:['Arzhannikov et al. (2018), field mapping and outflow hypotheses','https://doi.org/10.1016/j.earscirev.2017.11.011'],
+ reevaluation:['Kononov (2025), western Baikal palaeovalleys','https://doi.org/10.15372/GIPR20250306'],
+ zircon:['Ivanov et al. (2016), Palaeo-Manzurka zircon provenance','https://doi.org/10.1080/00206814.2015.1064329'],
+ terraces:['Arzhannikov et al. (2021), Bolshoi Ushkanii terraces, Table 1','https://doi.org/10.1111/bor.12464'],
+ earthLake:['Natural Earth 1:10m lakes, v5.0.0 · public domain','https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/'],
+ earthRiver:['Natural Earth 1:10m rivers, v5.0.0 · public domain','https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/'],
+ bathymetry:['INTAS / Russian Academy · modern Baikal bathymetric charts','https://www.lin.irk.ru/intas_eng/maps.htm'],
+ delta:['Dong et al. (2023), 2019 Selenga delta shoreline · CC BY 4.0','https://doi.org/10.5281/zenodo.7415691'],
+};
+
+const southernBasins=[[[[104.357,51.668],[104.411,51.569],[104.567,51.529],[104.843,51.513],[105.253,51.55],[105.513,51.569],[105.702,51.591],[105.826,51.657],[105.821,51.714],[105.719,51.789],[105.476,51.833],[105.189,51.829],[104.871,51.831],[104.557,51.81],[104.395,51.739],[104.357,51.668]]],[[[105.46,52.07],[105.438,51.996],[105.53,51.935],[105.757,51.893],[106.027,51.9],[106.249,51.949],[106.476,52.041],[106.6,52.142],[106.601,52.208],[106.482,52.286],[106.212,52.279],[105.974,52.233],[105.66,52.145],[105.46,52.07]]]];
+const plioceneBasins=[[[[103.729,51.694],[103.934,51.6],[104.33,51.566],[104.864,51.578],[105.376,51.698],[105.749,51.854],[105.992,52.067],[106.157,52.34],[106.302,52.431],[106.556,52.456],[106.812,52.575],[107.277,52.726],[107.74,52.901],[107.987,53.032],[108.195,53.298],[108.321,53.322],[108.568,53.453],[108.64,53.557],[108.584,53.601],[108.229,53.536],[107.851,53.427],[107.379,53.207],[106.958,53.048],[106.783,53.021],[106.565,52.884],[105.94,52.47],[105.412,52.144],[104.914,51.906],[104.585,51.858],[104.149,51.76],[103.872,51.75],[103.729,51.694]]],[[[109.128,55.48],[109.12,55.261],[109.2,55.085],[109.296,55.057],[109.401,55.131],[109.464,55.248],[109.588,55.505],[109.677,55.698],[109.636,55.798],[109.496,55.776],[109.293,55.696],[109.165,55.578],[109.128,55.48]]]];
+const pleistoceneBasins=[[[[103.698,51.665],[103.79,51.582],[104.049,51.497],[104.511,51.508],[104.9,51.54],[105.259,51.611],[105.602,51.719],[106.008,51.977],[106.353,52.279],[106.836,52.491],[107.373,52.741],[107.702,52.885],[107.986,53.105],[108.244,53.305],[108.508,53.391],[108.59,53.481],[108.546,53.591],[108.363,53.629],[107.969,53.586],[107.378,53.299],[107,53.094],[106.645,52.965],[106.43,52.781],[106.126,52.587],[105.631,52.354],[105.337,52.147],[105.09,51.934],[104.861,51.82],[104.513,51.77],[104.171,51.73],[103.846,51.722],[103.698,51.665]]],[[[108.873,55.309],[108.76,55.03],[108.729,54.875],[108.785,54.786],[109.099,54.967],[109.281,55.088],[109.299,55.188],[109.366,55.315],[109.554,55.48],[109.678,55.587],[109.723,55.706],[109.673,55.77],[109.511,55.783],[109.336,55.741],[109.133,55.612],[108.966,55.455],[108.873,55.309]]]];
+// Public-domain Natural Earth extracts. Shoreline simplified to about 0.8 km.
+const modernLake=[[[109.8733,55.7185],[109.8474,55.7603],[109.7965,55.7821],[109.6158,55.7904],[109.6158,55.783],[109.7232,55.7762],[109.8212,55.7427],[109.6961,55.7647],[109.5592,55.7665],[109.5195,55.7539],[109.4174,55.6744],[109.3744,55.6588],[109.3508,55.6246],[109.2013,55.5581],[109.1975,55.5092],[109.1701,55.4683],[109.1975,55.4621],[109.1883,55.4427],[109.2184,55.3865],[109.1942,55.3235],[109.1907,55.2196],[109.1669,55.1628],[109.1127,55.1157],[109.1027,55.0497],[109.0306,55.0312],[108.9646,54.9832],[108.9034,54.9611],[108.9579,54.9202],[108.937,54.9096],[108.9134,54.8625],[108.8566,54.8301],[108.8554,54.7769],[108.8275,54.7566],[108.8174,54.7083],[108.6909,54.5646],[108.5602,54.4684],[108.5054,54.3103],[108.4674,54.2938],[108.3756,54.1764],[108.3206,54.1631],[108.3,54.1325],[108.3067,54.091],[108.2899,54.0501],[108.2317,53.9953],[108.199,53.9179],[108.0739,53.8378],[107.9971,53.8166],[107.9729,53.794],[107.6526,53.6427],[107.5502,53.5164],[107.5534,53.4593],[107.5284,53.4322],[107.1331,53.2777],[107.1092,53.2541],[107.0318,53.2282],[106.955,53.1582],[106.8879,53.132],[106.8696,53.1008],[106.829,53.0872],[106.7445,53.0154],[106.8611,53.0428],[106.9003,53.0142],[106.9094,52.9892],[106.796,52.9244],[106.7445,52.8508],[106.5732,52.7752],[106.5803,52.7304],[106.4087,52.6318],[106.341,52.618],[105.9439,52.472],[105.8397,52.3613],[105.7234,52.268],[105.6074,52.1308],[105.4561,52.0405],[105.3074,51.9989],[105.2209,51.9177],[105.0867,51.9018],[104.9972,51.8703],[104.9371,51.8641],[104.8114,51.8771],[104.7502,51.8703],[104.7052,51.8238],[104.6331,51.7847],[104.2466,51.782],[103.9139,51.7337],[103.7906,51.7317],[103.7273,51.7193],[103.7088,51.6857],[103.7229,51.6725],[103.8536,51.6169],[103.9516,51.6013],[103.994,51.5748],[104.0788,51.563],[104.2574,51.5082],[104.5224,51.4806],[104.6281,51.487],[104.7879,51.4735],[104.9416,51.5383],[105.4352,51.6145],[105.7484,51.7043],[105.8738,51.7337],[105.9185,51.7299],[106.114,51.9068],[106.1932,51.943],[106.1908,51.9736],[106.1664,51.9969],[106.23,52.0649],[106.2368,52.0973],[106.2503,52.0899],[106.2638,52.099],[106.2921,52.1385],[106.2468,52.2615],[106.3362,52.3436],[106.3889,52.3466],[106.4864,52.3825],[106.5523,52.3869],[106.6209,52.3781],[106.7398,52.3213],[106.7854,52.3166],[106.8281,52.331],[106.8879,52.4325],[106.955,52.4885],[107.1299,52.5571],[107.3191,52.608],[107.4342,52.6722],[107.5305,52.701],[107.7224,52.7016],[107.7928,52.7137],[107.9685,52.7902],[108.0197,52.8526],[108.2072,52.9241],[108.2258,52.9536],[108.3147,53.0107],[108.3415,53.0466],[108.2994,53.0775],[108.2938,53.1111],[108.3977,53.1508],[108.6079,53.283],[108.6835,53.305],[108.7091,53.2762],[108.7871,53.283],[108.979,53.3648],[108.9982,53.3931],[108.9923,53.4787],[108.929,53.5735],[108.8966,53.5944],[108.8554,53.5982],[108.6773,53.5629],[108.5507,53.5046],[108.526,53.5164],[108.5649,53.5326],[108.6494,53.6044],[108.7115,53.6927],[108.8083,53.7899],[108.9187,53.8593],[108.9652,53.8576],[109.0194,53.872],[109.0409,53.8649],[109.0744,53.8172],[109.0671,53.7963],[109.0447,53.7955],[109.0188,53.7657],[109.0809,53.7416],[109.042,53.6792],[108.9849,53.6433],[109.1256,53.6182],[109.1669,53.6265],[109.2104,53.6712],[109.1842,53.7007],[109.2113,53.7492],[109.1842,53.7866],[109.1939,53.8072],[109.2605,53.8891],[109.4812,54.0339],[109.5201,54.1184],[109.5569,54.1437],[109.5525,54.184],[109.4768,54.2879],[109.5107,54.3474],[109.4827,54.3912],[109.5127,54.441],[109.4989,54.4787],[109.5272,54.5428],[109.5127,54.6055],[109.5272,54.6329],[109.6384,54.6994],[109.6499,54.7421],[109.6308,54.7957],[109.6393,54.8145],[109.6902,54.8413],[109.6634,54.8761],[109.7153,54.9105],[109.7182,54.9956],[109.7803,55.0544],[109.7317,55.1678],[109.8044,55.2378],[109.8018,55.2699],[109.7735,55.2938],[109.8212,55.3585],[109.8415,55.438],[109.9039,55.4683],[109.8533,55.4892],[109.876,55.5372],[109.828,55.5443],[109.961,55.6726],[109.8733,55.7185]],[[107.7654,53.3171],[107.773,53.283],[107.7524,53.245],[107.6262,53.2203],[107.3918,53.0775],[107.1078,53.0428],[106.9677,53.0107],[106.9362,53.0222],[106.9706,53.0501],[106.9294,53.0428],[106.9574,53.0701],[106.922,53.0701],[106.9909,53.1134],[107.053,53.1184],[107.1622,53.1617],[107.197,53.152],[107.2591,53.1867],[107.3297,53.1979],[107.4684,53.245],[107.5131,53.278],[107.6488,53.3098],[107.7215,53.3881],[107.7828,53.4104],[107.7654,53.3171]]];
+const modernAngara=[[104.8669,51.8702],[104.8298,51.9084],[104.8167,51.9163],[104.7439,51.9392],[104.729,51.9472],[104.5885,52.056],[104.5455,52.1009],[104.5415,52.1068],[104.5396,52.1072],[104.5374,52.1084],[104.5334,52.1109],[104.5305,52.1124],[104.5082,52.1199],[104.4893,52.123],[104.4849,52.1246],[104.4822,52.1262],[104.4797,52.1284],[104.4695,52.1411],[104.4525,52.157],[104.4395,52.175],[104.4102,52.2048],[104.4062,52.2076],[104.3609,52.2246],[104.3503,52.2265],[104.3325,52.2408],[104.2937,52.2634],[104.2804,52.2797],[104.2878,52.2998],[104.2963,52.3153],[104.2959,52.333],[104.2888,52.3502]];
+// Adjacent Landsat-derived cells from Dong et al., CC BY 4.0; transformed from UTM 48N.
+const selengaShoreline2019=[[[106.28378,52.12744],[106.29275,52.13463],[106.293,52.14326],[106.28569,52.14792],[106.28446,52.1509],[106.27245,52.16047],[106.2661,52.16836],[106.24709,52.17882],[106.24465,52.2015],[106.25406,52.20841],[106.25431,52.21731],[106.24873,52.22196],[106.24839,52.22547],[106.23807,52.23313],[106.24031,52.23472],[106.24248,52.2498],[106.24983,52.26106],[106.25207,52.27803],[106.26262,52.27791],[106.26529,52.27896],[106.27872,52.28718],[106.2842,52.29413],[106.29488,52.29833],[106.29929,52.29882],[106.30287,52.30094],[106.31783,52.30078],[106.32812,52.3066],[106.33416,52.31732],[106.33642,52.31918],[106.34128,52.31966],[106.35069,52.32522],[106.35168,52.32872],[106.35754,52.33323],[106.35918,52.34373],[106.37197,52.34413],[106.37318,52.34061],[106.38269,52.33483],[106.40205,52.3346],[106.41237,52.34041],[106.41303,52.34742],[106.42056,52.34868],[106.4236,52.34756],[106.43902,52.34764],[106.4525,52.35584],[106.45526,52.35931],[106.47201,52.35965],[106.48145,52.36519],[106.4821,52.37139],[106.48524,52.37297],[106.49443,52.37096],[106.49606,52.36717],[106.50469,52.36166],[106.51569,52.36125],[106.51958,52.35904],[106.53411,52.35886],[106.53904,52.36122],[106.55226,52.36132],[106.5626,52.36711],[106.56312,52.36953],[106.57557,52.3602],[106.59097,52.35972],[106.60177,52.36578],[106.61367,52.36589],[106.62447,52.37221],[106.62504,52.37571],[106.63486,52.37908],[106.64515,52.37112],[106.653,52.36912],[106.65311,52.36022],[106.663,52.35361],[106.66827,52.35326],[106.67344,52.35022],[106.69279,52.34941],[106.69914,52.34257],[106.70988,52.33567],[106.71427,52.33534],[106.7225,52.33171],[106.73608,52.3299],[106.74165,52.32604],[106.75211,52.32345],[106.75941,52.31876],[106.76821,52.31863],[106.77644,52.31527],[106.79095,52.31505],[106.79454,52.31661]]];
+const figureNote=[
+ 'The source figure sketches these lake bodies at regional scale. Three modern landmarks position each outline approximately. The age window identifies the illustrated geological interval.',
+ '依据原图中的古水域重绘，以三个现代地标作近似配准。年代窗口对应图示地质时期，轮廓为区域尺度的推断。',
+ 'Grobe Rekonstruktion der Gewässer aus der Originalabbildung, anhand dreier heutiger Landmarken näherungsweise verortet. Das Altersfenster bezeichnet den dargestellten geologischen Abschnitt.',
+ 'Σχηματική αποτύπωση των υδάτινων σωμάτων της αρχικής εικόνας, με προσεγγιστική αντιστοίχιση τριών σύγχρονων σημείων. Το χρονικό παράθυρο αντιστοιχεί στο εικονιζόμενο γεωλογικό διάστημα.',
+];
+
+function feature(id,stage,older,younger,kind,certainty,type,coordinates,title,note,sources){
+ return {type:'Feature',geometry:{type,coordinates},
+  properties:{id,stage,older,younger,kind,certainty,title,note,sources}};
+}
+
+export const baikalGeometry={type:'FeatureCollection',features:[
+ feature('baikal-eocene-selenga-evidence','pre-rift',55,33.9,'anchor','evidence','Point',[106.45,52.25],
+  ['Eocene strata near the Selenga delta','色楞格河三角洲附近的始新世地层','Eozäne Schichten am Selenga-Delta','Ηωκαινικά στρώματα κοντά στο δέλτα του Σελένγκα'],
+  ['Regional anchor at the modern delta. The deposits constrain local conditions. The extent of the Eocene lake remains unresolved.',
+   '以现代三角洲为区域定位点。文献记载的地层为这一区域提供证据，无法据此连成始新世湖岸。',
+   'Regionaler Bezugspunkt am heutigen Delta. Die Ablagerungen belegen lokale Bedingungen. Die Ausdehnung des eozänen Sees bleibt ungeklärt.',
+   'Περιφερειακό σημείο αναφοράς στο σύγχρονο δέλτα. Οι αποθέσεις τεκμηριώνουν τις τοπικές συνθήκες. Η έκταση της ηωκαινικής λίμνης παραμένει αβέβαιη.'],[source.basins,source.tankhoy]),
+ feature('baikal-tankhoy-facies','early-rift',30,15.98,'anchor','evidence','Point',[105.126,51.557],
+  ['Tankhoy coal field and lake sediments','坦霍伊煤田与湖相沉积','Kohlefeld von Tankhoi und Seeablagerungen','Ανθρακοφόρο πεδίο Τανχόι και λιμναία ιζήματα'],
+  ['Approximate site of the modern reference locality on Fig. 5. Boreholes and mines support alternating river, wetland and lake deposits along the southern basin.',
+   '位置是图 5 中坦霍伊地点的现代参考。钻孔与矿井记录证实南部盆地曾交替出现河流、湿地和湖相沉积。',
+   'Ungefähre Lage des heutigen Referenzorts aus Abb. 5. Bohrungen und Bergwerke belegen wechselnde Fluss-, Feuchtgebiets- und Seeablagerungen im Südbecken.',
+   'Προσεγγιστική θέση της σύγχρονης τοποθεσίας του Σχ. 5. Γεωτρήσεις και ορυχεία δείχνουν εναλλαγές ποτάμιων, ελωδών και λιμναίων αποθέσεων.'],[source.tankhoy,source.basins]),
+ feature('baikal-oligocene-miocene-basins','early-rift',27.3,15.98,'basin','inferred','MultiPolygon',southernBasins,
+  ['Late Oligocene–early Miocene lake basins','晚渐新世至早中新世湖盆','Seebecken vom späten Oligozän bis zum frühen Miozän','Λεκάνες ύστερου Ολιγοκαίνου–πρώιμου Μειοκαίνου'],
+  figureNote,[source.figure,source.tankhoy]),
+ feature('baikal-bdp98-water-history','ridge-deepening',10,6,'anchor','evidence','Point',[108.409444,53.746667],
+  ['BDP-98 core · Academician Ridge','科学院岭 BDP-98 钻芯','Bohrkern BDP-98 · Akademischer Rücken','Πυρήνας BDP-98 · Ράχη Ακαδημαϊκών'],
+  ['Measured drill site. Sediments document a delta-to-lake transition. The figure is a cross-section through the site, so only the core location is mapped here.',
+   '实测钻孔位置。沉积层记录从三角洲向湖相的过渡。原图是钻孔附近的地质剖面，此处显示取芯位置。',
+   'Vermessener Bohrpunkt. Sedimente belegen den Übergang von einem Delta zum See. Der Querschnitt am Standort legt nur den Bohrpunkt für die Karte fest.',
+   'Μετρημένη θέση γεώτρησης. Τα ιζήματα τεκμηριώνουν τη μετάβαση από δέλτα σε λίμνη. Η γεωλογική τομή προσδιορίζει μόνο τη θέση της γεώτρησης.'],[source.ridge,source.magnetic]),
+ feature('baikal-late-pliocene-basins','stronger-rifting',3.6,2.58,'basin','inferred','MultiPolygon',plioceneBasins,
+  ['Late Pliocene lake basins','晚上新世湖盆','Seebecken im späten Pliozän','Λεκάνες ύστερου Πλειοκαίνου'],figureNote,[source.figure,source.basins]),
+ feature('baikal-early-middle-pleistocene-basins','glacial-lake',2.58,.129,'basin','inferred','MultiPolygon',pleistoceneBasins,
+  ['Early–Middle Pleistocene lake basins','早至中更新世湖盆','Seebecken im frühen bis mittleren Pleistozän','Λεκάνες πρώιμου–μέσου Πλειστοκαίνου'],figureNote,[source.figure,source.basins]),
+ feature('baikal-manzurka-lena-corridor','glacial-lake',3.6,.5,'outlet','inferred','LineString',
+  [[105.408,52.045],[105.355,52.20],[105.42,52.45],[105.56,52.75],[105.75,53.08],[106.066,53.482],[105.928,53.879]],
+  ['Goloustnaya–Manzurka → Lena corridor','古戈洛乌斯特纳亚河—曼祖尔卡河—勒拿河通道','Korridor Goloustnaja–Manzurka → Lena','Διάδρομος Γκολούστναγια–Μανζούρκα → Λένα'],
+  ['Proposed route between Lake Baikal, the Manzurka valley and the Lena. Alluvium and zircon data constrain provenance. The line joins regional landmarks, and alternative dates for the outlet and its sediments remain debated.',
+   '贝加尔湖经曼祖尔卡河谷向勒拿河排水的推断路径。冲积物及锆石分析提供物源线索。线条连接区域地标，出流和沉积物年代存在多种解释。',
+   'Vermuteter Abfluss vom Baikalsee durch das Manzurka-Tal zur Lena. Alluvium und Zirkondaten belegen die Herkunft des Materials. Die Linie verbindet regionale Bezugspunkte. Altersmodelle für die Entwässerung und Ablagerung unterscheiden sich.',
+   'Προτεινόμενη πορεία από τη Βαϊκάλη μέσω της κοιλάδας Μανζούρκα προς τον Λένα. Οι προσχώσεις και τα ζιρκόνια τεκμηριώνουν την προέλευση του υλικού. Η γραμμή συνδέει περιφερειακά σημεία και οι χρονολογήσεις παραμένουν υπό συζήτηση.'],[source.mats,source.zircon,source.outflow,source.reevaluation]),
+ feature('baikal-irkut-yenisei-corridor','glacial-lake',.5,.06,'outlet','inferred','LineString',
+  [[103.723,51.727],[103.57,51.753],[103.46,51.756],[103.32,51.785],[103.41,51.891],[103.66,52.07],[103.95,52.17],[104.28,52.287]],
+  ['Kultuk–Tunka–Irkut outlet corridor','库尔图克—通卡—伊尔库特古出流通道','Abflusskorridor Kultuk–Tunka–Irkut','Διάδρομος εκροής Κουλτούκ–Τούνκα–Ιρκούτ'],
+  ['A schematic corridor through the southwestern basin toward the Irkut–Yenisei drainage system. Mats et al. place this route between roughly 500 and 60 ka. A separate field interpretation associates the connection with the MIS 6–5 transition. The plotted corridor spans the tributary region.',
+   '示意通道从湖盆西南部通向伊尔库特河—叶尼塞河流域。Mats 等提出约 50 万至 6 万年前的时段，另一项地貌研究将通道与 MIS 6 至 MIS 5 转换联系起来。线条表示流域走廊尺度。',
+   'Schematischer Korridor durch das südwestliche Becken zum Irkut–Jenissei-System. Mats et al. verorten ihn ungefähr zwischen 500 und 60 ka. Eine weitere Feldinterpretation verbindet ihn mit dem Übergang von MIS 6 zu MIS 5.',
+   'Σχηματικός διάδρομος μέσω της νοτιοδυτικής λεκάνης προς το σύστημα Ιρκούτ–Γενισέι. Οι Mats κ.ά. τον τοποθετούν περίπου μεταξύ 500 και 60 χιλιάδων ετών. Άλλη ερμηνεία συνδέει την εκροή με τη μετάβαση MIS 6–5.'],[source.mats,source.outflow]),
+ feature('baikal-angara-opening','glacial-lake',.13,.0117,'outlet','inferred','Point',[104.867,51.870],
+  ['Listvenichny Bay · proposed older Angara threshold','利斯特维尼奇湾 · 推断的安加拉河早期出口','Listwenitschny-Bucht · vermutete frühe Angara-Schwelle','Κόλπος Λιστβενίτσνι · προτεινόμενο παλαιό κατώφλι Ανγκάρα'],
+  ['The point locates the present outlet area. Published models place initial opening near MIS 5e or about 60 ka, with a proposed later lowering near 13.4–11.8 ka. These ages are hypotheses for the threshold history.',
+   '定位在现代出口附近。文献分别提出约 MIS 5e 或约 6 万年前开通，也有模型推定门槛在约 1.34 万至 1.18 万年前进一步降低。这些是出口演化的解释。',
+   'Der Punkt markiert die Umgebung des heutigen Ausflusses. Modelle setzen die erste Öffnung entweder um MIS 5e oder um 60 ka an. Eine spätere Absenkung um 13,4–11,8 ka wird diskutiert.',
+   'Το σημείο δείχνει την περιοχή της σημερινής εκροής. Δημοσιευμένα μοντέλα χρονολογούν το πρώτο άνοιγμα γύρω στο MIS 5e ή περίπου στα 60 χιλιάδες χρόνια. Έχει προταθεί ύστερη μείωση του κατωφλιού πριν από 13,4–11,8 χιλιάδες χρόνια.'],[source.mats,source.outflow]),
+ feature('baikal-ushkanii-terrace-v','glacial-lake',.05,.04402,'shoreline','evidence','Point',[108+37.734/60,53+51.195/60],
+  ['Bolshoi Ushkanii · shoreline terrace V','大乌什卡尼岛 · 古岸阶地 V','Bolschoi Uschkani · Uferterrasse V','Μπολσόι Ουσκάνι · αναβαθμίδα ακτής V'],
+  ['Field sample Poz-105788, dated 50,000–44,020 cal yr BP. Overlying beach deposits document a local highstand of at least about 120–122 m above the modern lake.',
+   '样本 Poz-105788 的校正年代为距今 5 万至 4.402 万年。上覆滩积物记录的当地高湖面至少比现代湖面高约 120–122 米。',
+   'Probe Poz-105788, 50.000–44.020 kalibrierte Jahre vor heute. Strandablagerungen belegen lokal einen Seestand mindestens etwa 120–122 m über dem heutigen.',
+   'Δείγμα Poz-105788, 50.000–44.020 βαθμονομημένα έτη πριν από σήμερα. Υπερκείμενες παράκτιες αποθέσεις τεκμηριώνουν τοπική στάθμη τουλάχιστον περίπου 120–122 μ. υψηλότερη από τη σημερινή.'],[source.terraces]),
+ feature('baikal-ushkanii-terrace-iv','glacial-lake',.0386,.03021,'shoreline','evidence','Point',[108+37.169/60,53+51.111/60],
+  ['Bolshoi Ushkanii · shoreline terrace IV','大乌什卡尼岛 · 古岸阶地 IV','Bolschoi Uschkani · Uferterrasse IV','Μπολσόι Ουσκάνι · αναβαθμίδα ακτής IV'],
+  ['Radiocarbon samples Poz-105629 and Poz-105789 constrained this shoreline terrace. The published ages are 38,600–30,210 and 31,350–30,420 cal yr BP. The marker shows the sampled point on the terrace.',
+   '放射性碳样本 Poz-105629 和 Poz-105789 分别给出距今 3.86 万至 3.021 万年及 3.135 万至 3.042 万年的校正范围。标记显示实际取样位置。',
+   'Die Radiokarbonproben Poz-105629 und Poz-105789 datieren die Uferterrasse auf 38.600–30.210 und 31.350–30.420 kalibrierte Jahre vor heute. Der Marker zeigt den Fundpunkt der Proben.',
+   'Τα δείγματα ραδιοάνθρακα Poz-105629 και Poz-105789 δίνουν ηλικίες 38.600–30.210 και 31.350–30.420 βαθμονομημένων ετών πριν από σήμερα. Ο δείκτης δείχνει τη θέση δειγματοληψίας.'],[source.terraces]),
+ feature('baikal-modern-shore','modern',0,0,'shoreline','evidence','Polygon',modernLake,
+  ['Modern Lake Baikal shoreline','现代贝加尔湖岸线','Heutiger Uferverlauf des Baikalsees','Σύγχρονη ακτογραμμή της Βαϊκάλης'],
+  ['Natural Earth geographic shoreline at 1:10 million scale, simplified for display and retaining Olkhon Island. See the INTAS charts for survey-grade modern bathymetry.',
+   '使用 Natural Earth 的 1∶1000 万海图式岸线，简化显示并保留奥利洪岛。实测湖底等深线可查 INTAS 图集。',
+   'Für die Anzeige vereinfachter Uferverlauf von Natural Earth im Maßstab 1:10 Mio., mit der Insel Olchon. Die INTAS-Karten zeigen die vermessene Bathymetrie.',
+   'Απλοποιημένη ακτογραμμή Natural Earth σε κλίμακα 1:10 εκατ., με τη νήσο Ολχόν. Οι χάρτες INTAS περιέχουν τη λεπτομερή βαθυμετρία.'],[source.earthLake,source.bathymetry]),
+ feature('baikal-selenga-shore-2019','modern',0,0,'shoreline','evidence','MultiLineString',selengaShoreline2019,
+  ['Selenga delta · measured 2019 shoreline section','色楞格河三角洲 · 2019 年观测岸段','Selenga-Delta · erfasster Uferabschnitt 2019','Δέλτα Σελένγκα · αποτυπωμένο τμήμα ακτής του 2019'],
+  ['Dong et al. shoreline observations for 23 August 2019. Adjacent 30 m source cells form the displayed segment, simplified to roughly 90 m. The section is shown with the modern map and records that survey date.',
+   'Dong 等发布的 2019 年 8 月 23 日岸线观测。依据相邻的 30 米源格构成岸段，再简化至约 90 米。岸段叠放于现代底图，代表该次观测的日期。',
+   'Uferbeobachtungen von Dong et al. vom 23. August 2019. Der Abschnitt verbindet benachbarte 30-m-Rasterzellen und ist auf etwa 90 m vereinfacht. Er zeigt den Zustand am Erhebungsdatum.',
+   'Παρατηρήσεις ακτογραμμής των Dong κ.ά. στις 23 Αυγούστου 2019. Διαδοχικά κελιά 30 μ. σχηματίζουν το τμήμα, που απλοποιήθηκε περίπου στα 90 μ. Η αποτύπωση αντιστοιχεί στην ημερομηνία της μέτρησης.'],[source.delta]),
+ feature('baikal-modern-angara','modern',0,0,'outlet','evidence','LineString',modernAngara,
+  ['Modern Angara outlet','现代安加拉河出口','Heutiger Angara-Ausfluss','Σύγχρονη εκροή του Ανγκάρα'],
+  ['Natural Earth mapped centerline from Listvenichny Bay downstream toward Irkutsk. This is the present outflow, shown at regional map scale.',
+   'Natural Earth 的现代河道中心线，自利斯特维尼奇湾沿安加拉河向下游伊尔库茨克方向延伸。',
+   'Flussmittellinie von Natural Earth, von der Listwenitschny-Bucht flussabwärts in Richtung Irkutsk. Gezeigt ist der heutige Abfluss im regionalen Kartenmaßstab.',
+   'Κεντρική γραμμή του ποταμού από το Natural Earth, από τον κόλπο Λιστβενίτσνι προς το Ιρκούτσκ. Δείχνει τη σημερινή εκροή σε περιφερειακή κλίμακα.'],[source.earthRiver,source.outflow]),
+]};

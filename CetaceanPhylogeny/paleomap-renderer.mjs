@@ -292,11 +292,7 @@ class WebGLMap {
    uniform('u_gap','2f',model.neighborGaps.before,model.neighborGaps.after);
    uniform('u_derivYoung','4fv',Array.from(model.derivativeWeights.younger));
    uniform('u_derivOld','4fv',Array.from(model.derivativeWeights.older));
-   if(model.learnedWeights){
-    uniform('u_learnedA','4fv',model.learnedWeights.slice(0,4));
-    uniform('u_learnedB','4fv',model.learnedWeights.slice(4,8));
-    uniform('u_learnedC','4fv',model.learnedWeights.slice(8,12));
-   }
+   if(model.learnedWeights)uniform('u_learnedWeights[0]','4fv',model.learnedWeights);
   }
   gl.drawArrays(gl.TRIANGLES,0,3);
  }

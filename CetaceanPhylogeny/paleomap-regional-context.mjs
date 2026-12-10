@@ -2,7 +2,7 @@ import {bindGeologyContext, geologyBrowseHTML} from './geology-context.mjs';
 
 const studies=[
  {title:['Pebas Formation and wetland system','佩巴斯组与古湿地','Pebas-Formation und Feuchtgebiet','Σχηματισμός και υγρότοπος Πέμπας'],
-  older:18,younger:10,age:14.9,outcrop:[-72.15,-3.32],
+  older:18,younger:10,age:14.9,outcrop:[-72.15,-3.32],view:[-72.15,-3.32],layer:'pebas',
   summary:['Miocene western Amazonia held lakes, swamps and rivers. Sediment, vertebrates and geochemistry show local episodes of brackish or shallow-marine influence amid widespread freshwater settings. The Pebas Formation and the broader wetland system represent different stratigraphic and geographic scales.',
    '中新世的亚马孙西部由湖泊、沼泽与河道构成。沉积、脊椎动物及地球化学记录显示，以淡水为主的环境中曾局部出现半咸水和短期海侵。佩巴斯组与广义佩巴斯湿地系统在地层和空间上尺度不同。'],
   sources:[['Carrillo-Briceño et al. 2021','https://doi.org/10.1186/s13358-021-00239-7'],['Jaramillo et al. 2017','https://doi.org/10.1126/sciadv.1601693']]},
@@ -51,7 +51,7 @@ export function mountRegionalContext(host,{onJump}) {
    const node=document.createElement('button');node.type='button';node.addEventListener('click',()=>onJump(fn()));
    nav.append(node);return node;
   };
-  const age=button(()=>({age:record.age,longitude:record.view?.[0],latitude:record.view?.[1]}));
+  const age=button(()=>({age:record.age,longitude:record.view?.[0],latitude:record.view?.[1],layer:record.layer}));
   const outcrop=record.outcrop&&button(()=>({longitude:record.outcrop[0],latitude:record.outcrop[1]}));
   for(const [label,href] of record.sources){
    const a=document.createElement('a');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener';nav.append(a);

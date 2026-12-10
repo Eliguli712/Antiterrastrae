@@ -1,9 +1,17 @@
 import {heightAt,locatePoint,projectPoint,wrapLongitude} from './paleomap-renderer.mjs';
+import {marineAt} from './paleomap-modern-water.mjs';
+import {createMarineRouteSolver} from './paleomap-marine-routes.mjs';
 
 const rad=Math.PI/180,earthRadius=6371;
 const caps={marine:[250,600,1200],freshwater:[50,150,350]};
 const palette={marine:[[82,235,232,205],[113,132,255,186],[250,128,195,164]],freshwater:[[236,242,139,211],[156,211,101,190],[66,184,145,174]]};
 const alignmentLimit=350;
+const depthCopy={
+ en:'Marine bands measure water-connected travel cost on a 0.25° routing grid (0.5° preview). Edges sample relief every 8 km or less. Rapid depth changes add up to 20% to the horizontal distance. Freshwater proximity and reconstructed river lines are separate layers.',
+ zh:'海相色带采用连通水域的成本距离，正式路径网格为 0.25°，预览为 0.5°。沿边每隔不超过 8 公里检查一次海底地形；水深变化大的边最多增加 20% 的水平距离成本。淡水邻域与重建河网是独立图层。',
+ de:'Marine Zonen zeigen zusammenhängende Wasserwege auf einem Raster von 0,25° (Vorschau 0,5°). Das Relief wird entlang der Kanten spätestens alle 8 km geprüft. Starke Tiefenänderungen erhöhen die horizontale Distanz um bis zu 20%. Süßwassernähe und rekonstruierte Flüsse sind getrennte Ebenen.',
+ el:'Οι θαλάσσιες ζώνες ακολουθούν συνδεδεμένο νερό σε πλέγμα 0,25° (προεπισκόπηση 0,5°), με έλεγχο αναγλύφου ανά 8 χλμ. ή λιγότερο. Οι απότομες μεταβολές βάθους αυξάνουν έως 20% το οριζόντιο κόστος. Η εγγύτητα γλυκού νερού και οι ανακατασκευασμένοι ποταμοί είναι χωριστά επίπεδα.',
+};
 const alignmentCopy={
  en:['Marine anchors may align to the nearest sampled water cell within 350 km. Rings measure from those anchors. Hollow cyan dots show shifted anchors.','Shifted to water','Outside the modeled environment','Zoom out to see the range bands.','Loading terrain for the selected age…'],
  zh:['海相点可与 350 公里内最近采样到的水域对齐，距离带以对齐点为起点。青色空心点标记移位后的锚点。','对齐到水域','超出模型环境','缩小地图可查看范围色带。','正在载入当前年代地形…'],
@@ -18,19 +26,7 @@ const words={
 };
 
 const vector=({longitude,latitude})=>{const lon=longitude*rad,lat=latitude*rad,cos=Math.cos(lat);return [cos*Math.cos(lon),cos*Math.sin(lon),Math.sin(lat)];};
-const vectorPoint=([x,y,z])=>({longitude:Math.atan2(y,x)/rad,latitude:Math.atan2(z,Math.hypot(x,y))/rad});
 const distance=(a,b)=>2*Math.asin(Math.min(1,Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])/2))*earthRadius;
-const wet=(point,grid,model)=>heightAt(point,grid,model)<0;
-function openRoute(site,target,kilometres,grid,model) {
- const count=Math.max(2,Math.ceil(kilometres/75));
- // Normalized chord interpolation follows the same shorter great-circle arc.
- for(let i=1;i<count;i++){
-  const weight=i/count;
-  const point=vectorPoint(target.map((value,k)=>site[k]*(1-weight)+value*weight));
-  if(!wet(point,grid,model))return false;
- }
- return true;
-}
 
 function sourcesFor(records,age,environment) {
  const groups={marine:[],freshwater:[]},seen=new Set();
@@ -55,47 +51,55 @@ function offsetPoint(point,kilometres,bearing){
  return {latitude:movedLat/rad,longitude:wrapLongitude(movedLon/rad)};
 }
 
-function marineAnchor(point,grid,model){
- if(wet(point,grid,model))return point;
+function marineAnchor(point,readDepth){
+ if(readDepth(point)>0)return point;
  for(let kilometres=25;kilometres<=alignmentLimit;kilometres+=25){
   for(let spoke=0;spoke<24;spoke++){
    const candidate=offsetPoint(point,kilometres,spoke*Math.PI/12);
-   if(wet(candidate,grid,model))return candidate;
+   if(readDepth(candidate)>0)return candidate;
   }
  }
  return null;
 }
 
 function resolveSources(){
- let previous,previousRecords,previousGrid,previousModel,previousEnvironment,previousAge;
+ let previous,previousRecords,previousGrid,previousModel,previousEnvironment,previousAge,previousOcean;
+ let solver,solverStep;
  return (scene,environment)=>{
   if(previous&&previousRecords===scene.records&&previousGrid===scene.grid&&previousModel===scene.model&&
-   previousEnvironment===environment&&previousAge===scene.age&&previous.mode===scene.mode)return previous;
+   previousEnvironment===environment&&previousAge===scene.age&&previous.mode===scene.mode&&previousOcean===scene.ocean)return previous;
   previousRecords=scene.records;previousGrid=scene.grid;previousModel=scene.model;
-  previousEnvironment=environment;previousAge=scene.age;
+  previousEnvironment=environment;previousAge=scene.age;previousOcean=scene.ocean;
   const raw=sourcesFor(scene.records,scene.age,environment);
   const groups={marine:[],freshwater:[]},shifted=[];
+  const readDepth=point=>scene.age===0&&scene.ocean&&!marineAt(scene.ocean,point)?0:-heightAt(point,scene.grid,scene.model);
   let excluded=0;
+  let marineDistance;
   if(scene.grid&&scene.model&&scene.mode!=='modern'){
    for(const source of raw.marine){
-    const anchor=marineAnchor(source,scene.grid,scene.model);
+    const anchor=marineAnchor(source,readDepth);
     if(!anchor){excluded++;continue;}
     if(anchor!==source)shifted.push(anchor);
-    groups.marine.push({...source,direction:vector(anchor)});
+    groups.marine.push(anchor);
    }
    for(const source of raw.freshwater){
-    if(wet(source,scene.grid,scene.model)){excluded++;continue;}
+    if(readDepth(source)>0){excluded++;continue;}
     groups.freshwater.push(source);
    }
+   if(groups.marine.length){
+    const step=scene.grid.spec.longitudeStep>.10001?.5:.25;
+    if(solverStep!==step){solver=createMarineRouteSolver(step);solverStep=step;}
+    marineDistance=solver(groups.marine,readDepth,caps.marine.at(-1));
+   }
   }
-  previous={raw,groups,shifted,excluded,mode:scene.mode};
+  previous={raw,groups,shifted,excluded,readDepth,marineDistance,mode:scene.mode};
   return previous;
  };
 }
 
 function scenePainter() {
  let canvas,signature,sourceGrid,sourceGroups;
- return (ctx,camera,scene,{groups,shifted},enabled)=>{
+ return (ctx,camera,scene,{groups,shifted,readDepth,marineDistance},enabled)=>{
   if(!scene.grid||!scene.model||scene.mode==='modern'||camera.detail)return;
   const selected=Object.keys(groups).filter(kind=>enabled[kind]&&groups[kind].length);
   if(!selected.length||!enabled.tiers.some(Boolean))return;
@@ -105,22 +109,23 @@ function scenePainter() {
   if(!canvas||key!==signature||sourceGrid!==scene.grid||sourceGroups!==groups) {
    signature=key;sourceGrid=scene.grid;sourceGroups=groups;
    canvas??=document.createElement('canvas');
-   const w=canvas.width=Math.min(320,Math.max(100,Math.round(width/4)));
-   const h=canvas.height=Math.min(210,Math.max(60,Math.round(w*height/width)));
+   const factor=scene.grid.spec.longitudeStep>.10001?3:2;
+   const w=canvas.width=Math.min(560,Math.max(160,Math.round(width/factor)));
+   const h=canvas.height=Math.min(360,Math.max(80,Math.round(w*height/width)));
    const pixels=canvas.getContext('2d');
    const image=pixels.createImageData(w,h);
    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const point=locatePoint((x+.5)*width/w,(y+.5)*height/h,camera);
     if(!point)continue;
-    const kind=wet(point,scene.grid,scene.model)?'marine':'freshwater';
+    const depth=readDepth(point);
+    const kind=depth>0?'marine':'freshwater';
     if(!selected.includes(kind))continue;
-    const target=vector(point),limit=caps[kind].at(-1);
-    let nearest=Infinity;
-    for(const source of groups[kind]){
-     const gap=distance(target,source.direction);
-     if(gap>=nearest||gap>limit)continue;
-     if(kind==='marine'&&!openRoute(source.direction,target,gap,scene.grid,scene.model))continue;
-     nearest=gap;
+    let nearest;
+    if(kind==='marine')nearest=marineDistance(point,depth);
+    else{
+     nearest=Infinity;
+     const target=vector(point);
+     for(const source of groups.freshwater)nearest=Math.min(nearest,distance(target,source.direction));
     }
     const tier=caps[kind].findIndex(cap=>nearest<=cap);
     if(tier>=0&&enabled.tiers[tier])image.data.set(palette[kind][tier],(y*w+x)*4);
@@ -162,7 +167,7 @@ export function createHabitatScenarios(host,{requestDraw,onFocus}) {
   const labels=copy();
   title.textContent=labels[0];
   inputs.forEach(({caption},i)=>{caption.textContent=labels[i+1];});
-  focus.textContent=labels[6];note.textContent=labels[14];
+  focus.textContent=labels[6];note.textContent=depthCopy[lang]??depthCopy.en;
   alignment.textContent=(alignmentCopy[lang]??alignmentCopy.en)[0];
   legend.replaceChildren(...Object.keys(caps).map((kind,i)=>{
    const label=make('p',labels[1+i]+' · ');

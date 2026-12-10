@@ -1,19 +1,33 @@
-// A linear learned residual over nonlinear, bounded local relief features.
-// The parabolic envelope vanishes at source snapshots.
-export const featureCount=12;
+// A learned residual from adjacent source profiles, bounded by the two bracketing elevations.
+// The parabolic envelope vanishes at each source snapshot.
+export const featureCount=28;
 const clamp=(value,low,high)=>Math.max(low,Math.min(high,value));
 const norm=value=>clamp(value,-6,6);
 const featureSize=500;
 
 export function reliefFeatures(before,younger,older,after,interval,beforeGap,afterGap){
  const mean=(younger+older)*.5;
- const change=norm((older-younger)/featureSize);
- const left=beforeGap?norm(((younger-before)*interval/beforeGap-(older-younger))/featureSize):0;
- const right=afterGap?norm(((after-older)*interval/afterGap-(older-younger))/featureSize):0;
+ const difference=older-younger;
+ const previous=beforeGap?before-younger:0;
+ const following=afterGap?after-older:0;
+ const change=norm(difference/featureSize);
+ const left=beforeGap?norm((-previous*interval/beforeGap-difference)/featureSize):0;
+ const right=afterGap?norm((following*interval/afterGap-difference)/featureSize):0;
  const shallow=1/(1+Math.abs(mean)/800);
  const wet=clamp(-mean/1600,-1,1);
- return [change,left,right,shallow*change,shallow*left,shallow*right,
-  wet*change,wet*left,wet*right,change*Math.abs(change)/6,left*Math.abs(left)/6,right*Math.abs(right)/6];
+ const rise=Math.abs(change),beforeBend=Math.abs(left),afterBend=Math.abs(right);
+ const shoulder=Math.max(beforeBend,afterBend);
+ const variation=Math.max(rise,shoulder);
+ return [
+  change,left,right,shallow*change,
+  shallow*left,shallow*right,wet*change,wet*left,
+  wet*right,rise,beforeBend,afterBend,
+  wet*rise,wet*beforeBend,wet*afterBend,shallow*variation,
+  wet*variation,wet*shoulder,variation*wet*wet,shallow*rise,
+  shallow*shoulder,Math.abs(left+right),Math.abs(left-right),beforeBend*afterBend/6,
+  norm(previous/featureSize),norm(following/featureSize),
+  norm((previous+following)/featureSize),clamp(mean/3000,-1,1)*variation,
+ ];
 }
 
 export function learnedHeight(before,younger,older,after,t,interval,beforeGap,afterGap,weights){
@@ -27,18 +41,28 @@ export function learnedHeight(before,younger,older,after,t,interval,beforeGap,af
 
 export const learnedReliefGLSL=`
 uniform int u_learned;
-uniform vec4 u_learnedA,u_learnedB,u_learnedC;
+uniform vec4 u_learnedWeights[${featureCount/4}];
 float learnedHeight(vec4 v,float a,float b,float baseline) {
  if(a==b)return baseline;
  float mean=(a+b)*.5;
  float difference=b-a;
+ float previous=u_indices.x<0?0.:v[clamp(u_indices.x,0,3)]-a;
+ float following=u_indices.w<0?0.:v[clamp(u_indices.w,0,3)]-b;
  float change=clamp(difference/500.,-6.,6.);
- float left=u_indices.x<0?0.:clamp(((a-v[clamp(u_indices.x,0,3)])*u_h/u_gap.x-difference)/500.,-6.,6.);
- float right=u_indices.w<0?0.:clamp(((v[clamp(u_indices.w,0,3)]-b)*u_h/u_gap.y-difference)/500.,-6.,6.);
+ float left=u_indices.x<0?0.:clamp((-previous*u_h/u_gap.x-difference)/500.,-6.,6.);
+ float right=u_indices.w<0?0.:clamp((following*u_h/u_gap.y-difference)/500.,-6.,6.);
  float shallow=1./(1.+abs(mean)/800.);
  float wet=clamp(-mean/1600.,-1.,1.);
- float adjustment=dot(u_learnedA,vec4(change,left,right,shallow*change))
-  +dot(u_learnedB,vec4(shallow*left,shallow*right,wet*change,wet*left))
-  +dot(u_learnedC,vec4(wet*right,change*abs(change)/6.,left*abs(left)/6.,right*abs(right)/6.));
+ float rise=abs(change),beforeBend=abs(left),afterBend=abs(right);
+ float shoulder=max(beforeBend,afterBend);
+ float variation=max(rise,shoulder);
+ float adjustment=dot(u_learnedWeights[0],vec4(change,left,right,shallow*change))
+  +dot(u_learnedWeights[1],vec4(shallow*left,shallow*right,wet*change,wet*left))
+  +dot(u_learnedWeights[2],vec4(wet*right,rise,beforeBend,afterBend))
+  +dot(u_learnedWeights[3],vec4(wet*rise,wet*beforeBend,wet*afterBend,shallow*variation))
+  +dot(u_learnedWeights[4],vec4(wet*variation,wet*shoulder,variation*wet*wet,shallow*rise))
+  +dot(u_learnedWeights[5],vec4(shallow*shoulder,abs(left+right),abs(left-right),beforeBend*afterBend/6.))
+  +dot(u_learnedWeights[6],vec4(clamp(previous/500.,-6.,6.),clamp(following/500.,-6.,6.),
+   clamp((previous+following)/500.,-6.,6.),clamp(mean/3000.,-1.,1.)*variation));
  return clamp(baseline+2000.*u_t*(1.-u_t)*adjustment,min(a,b),max(a,b));
 }`;

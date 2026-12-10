@@ -7,6 +7,7 @@ import {correctFossilLocalities} from './paleomap-locality-corrections.mjs';
 import {createHabitatScenarios} from './paleomap-scenarios.mjs';
 import {mountRegionalContext} from './paleomap-regional-context.mjs';
 import {createLakeHistory} from './paleomap-lake-history.mjs';
+import {createLakeOverlays} from './paleomap-lake-overlays.mjs';
 import {mountPaleomapExport} from './paleomap-export.mjs';
 import {prepareTemporalModel} from './paleomap-model.mjs';
 import {learnedFit} from './paleomap-ml-fit.mjs';
@@ -25,22 +26,37 @@ const $=id=>document.getElementById(id);
 const root=new URL('./data/paleomap/',import.meta.url);
 const params=new URLSearchParams(location.search);
 const chronologyRanks=[['period','chronoPeriod'],['epoch','chronoEpoch'],['age','chronoStage']];
-const span={miocene:{younger:7.246,older:15.98},all:{younger:0,older:55}};
+const span={
+ miocene:{younger:7.246,older:15.98},all:{younger:0,older:55},
+ baikal:{younger:0,older:34},greatLakes:{younger:0,older:.022},pebas:{younger:0,older:24},
+};
+const lakeViews={
+ baikal:{longitude:108,latitude:53.4,zoom:13,age:25},
+ greatLakes:{longitude:-84,latitude:44.7,zoom:6,age:.0125},
+ pebas:{longitude:-71,latitude:-4,zoom:5,age:14.9},
+};
+const requestedExtent=params.get('extent');
+const initialExtent=Object.hasOwn(span,requestedExtent)?requestedExtent:'all';
+const initialLake=lakeViews[initialExtent];
+const initialView=readMapView(params);
+if(initialLake&&!params.has('lon')&&!params.has('lat'))Object.assign(initialView,{
+ longitude:initialLake.longitude,latitude:initialLake.latitude,zoom:initialLake.zoom,
+});
 const defaultField='pressure';
 const requestedField=params.get('field');
 const defaultMethod='learned';
 const requestedMethod=params.get('method');
 const state={
- lang:mapLanguage(params.get('lang')),age:span.all.older,precision:.1,extent:'all',method:['linear','variational','learned'].includes(requestedMethod)?requestedMethod:defaultMethod,
+ lang:mapLanguage(params.get('lang')),age:initialLake?.age??span[initialExtent].older,precision:initialExtent==='greatLakes'?.0001:.1,extent:initialExtent,method:['linear','variational','learned'].includes(requestedMethod)?requestedMethod:defaultMethod,
  field:['terrain','difference','pressure'].includes(requestedField)?requestedField:defaultField,mode:'paleo',
- projection:params.get('projection')==='flat'?'flat':params.get('projection')==='globe'||params.has('taxon')?'globe':'flat',...readMapView(params),graticule:true,grid:null,modern:null,
+ projection:params.get('projection')==='flat'?'flat':params.get('projection')==='globe'||params.has('taxon')||initialLake?'globe':'flat',...initialView,graticule:true,grid:null,modern:null,
  training:null,records:[],filtered:[],groups:[],markerZones:[],selected:null,taxon:params.get('taxon')||'',
  country:'',activeOnly:params.get('scope')!=='world',taxonView:params.get('taxonView')==='living'?'living':'fossils',
  playing:false,frame:0,camera:null,
 };
 if(params.get('mode')==='modern')state.mode='modern';
 const initialize=Number(params.get('age'));
-if(params.has('age')&&Number.isFinite(initialize))state.age=Math.max(0,Math.min(55,initialize));
+if(params.has('age')&&Number.isFinite(initialize))state.age=Math.max(span[state.extent].younger,Math.min(span[state.extent].older,initialize));
 const t=(key,values)=>mapCopy(key,state.lang,values);
 let namesByRegion,numbers;
 const format=(value,max=2)=>{
@@ -100,8 +116,15 @@ const tectonics=mountTectonics($('tectonics-panel'),{getState:()=>state,schedule
 const circulation=createCirculationLayers($('circulation-layers'),{requestDraw:scheduleDraw,currentVisible:true});
 const climate=createClimateLayers($('climate-layers'),{requestDraw:scheduleDraw,language:state.lang});
 const habitat=createHabitatScenarios($('habitat-scenarios'),{requestDraw:scheduleDraw,onFocus:point=>centerRegion(point,8)});
-const regional=mountRegionalContext($('regional-context'),{onJump({age,longitude,latitude}){
+const lakeOverlays=createLakeOverlays($('lake-overlays'),{requestDraw:scheduleDraw,language:state.lang});
+if(lakeViews[state.extent])lakeOverlays.show(state.extent);
+const regional=mountRegionalContext($('regional-context'),{onJump({age,longitude,latitude,layer}){
  stopPlayback();
+ if(layer&&lakeViews[layer]){
+  updateExtent(layer);
+  lakeOverlays.show(layer);
+  setProjection('globe');
+ }
  if(age!==undefined){
   if(age<span[state.extent].younger||age>span[state.extent].older)updateExtent('all');
   setMode('paleo');setAge(age,{exact:true});
@@ -111,7 +134,10 @@ const regional=mountRegionalContext($('regional-context'),{onJump({age,longitude
 }});
 const lakeHistory=createLakeHistory($('lake-history'),{requestDraw:scheduleDraw,language:state.lang,focus({age,longitude,latitude,zoom}){
  stopPlayback();
+ const region=longitude>0?'baikal':'greatLakes';
+ if(age<=span[region].older)updateExtent(region);
  if(age<span[state.extent].younger||age>span[state.extent].older)updateExtent('all');
+ lakeOverlays.show(region);
  setAge(age,{exact:true});
  setMode(age===0?'modern':'paleo');
  setProjection('globe');
@@ -203,6 +229,10 @@ function updateExtent(value){
  state.extent=value;
  $('extent').value=value;
  const bounds=span[value];
+ const precision=$('precision');
+ for(const option of precision.options)option.disabled=Number(option.value)>=(bounds.older-bounds.younger)/5;
+ if(precision.selectedOptions[0]?.disabled)state.precision=.0001;
+ precision.value=String(state.precision);
  state.age=clamp(state.age,bounds.younger,bounds.older);
  paintIntervals();
  updateGridWindow();
@@ -216,12 +246,13 @@ function persist(){
  url.searchParams.set('lang',state.lang);
  url.searchParams.set('age',state.age);
  writeMapView(url.searchParams,state);
- for(const [name,defaultValue] of [['projection',state.taxon?'globe':'flat'],['mode','paleo'],['field',defaultField],['method',defaultMethod]]){
+ for(const [name,defaultValue] of [['projection',state.taxon||lakeViews[state.extent]?'globe':'flat'],['mode','paleo'],['field',defaultField],['method',defaultMethod]]){
   if(state[name]===defaultValue)url.searchParams.delete(name);else url.searchParams.set(name,state[name]);
  }
  if(state.taxon)url.searchParams.set('taxon',state.taxon);else url.searchParams.delete('taxon');
  if(state.taxon&&state.taxonView==='living')url.searchParams.set('taxonView','living');else url.searchParams.delete('taxonView');
  if(!state.activeOnly)url.searchParams.set('scope','world');else url.searchParams.delete('scope');
+ if(state.extent!=='all')url.searchParams.set('extent',state.extent);else url.searchParams.delete('extent');
  history.replaceState(null,'',url);
 }
 
@@ -732,6 +763,7 @@ function paintPoints(camera,grid,scenario){
  }
  circulation.paint(overlay,camera,scenario);
  habitat.paint(overlay,camera,habitatScene);
+ lakeOverlays.paint(overlay,camera,{age:state.age});
  if(grid)paintGraticule(overlay,camera,grid);
  tectonics.paint(overlay,camera,scenario.age,state.lang);
  lakeHistory.paint(overlay,camera,{age:state.age});
@@ -892,18 +924,21 @@ function updateGridWindow(refresh=false){
 
 function renderValidation(){
  const table=text('table',''),head=text('tr',''),body=text('tbody','');
- for(const key of ['held','linearError','learnedError'])head.append(text('th',t(key)));
+ for(const key of ['held','linearError','priorLearned','learnedError'])head.append(text('th',t(key)));
  table.append(head,body);
- for(const {age,linearRMSE,learnedRMSE} of learnedFit.validation){
+ for(const {age,linearRMSE,legacyRMSE,learnedRMSE} of learnedFit.validation){
   const row=text('tr','');
-  for(const value of [date(age),format(linearRMSE,1)+' m',format(learnedRMSE,1)+' m'])row.append(text('td',value));
+  for(const value of [date(age),...([linearRMSE,legacyRMSE,learnedRMSE].map(value=>format(value,1)+' m'))])row.append(text('td',value));
   body.append(row);
  }
  const footer=text('tfoot',''),row=text('tr','');
- const {linearRMSE,learnedRMSE}=learnedFit.summary;
- row.append(text('th',t('aggregate')),text('td',format(linearRMSE,1)+' m'),text('td',format(learnedRMSE,1)+' m'));
+ const {linearRMSE,legacyRMSE,learnedRMSE,legacyMSE,learnedMSE,legacyCoastalAgreement,learnedCoastalAgreement}=learnedFit.summary;
+ row.append(text('th',t('aggregate')),...[linearRMSE,legacyRMSE,learnedRMSE].map(value=>text('td',format(value,1)+' m')));
  footer.append(row);table.append(footer);
- $('validation').replaceChildren(table,text('p',t('learnedValidation')));
+ $('validation').replaceChildren(table,text('p',t('holdoutMse',{
+  prior:format(legacyMSE,0),current:format(learnedMSE,0),gain:format((1-learnedMSE/legacyMSE)*100,2),
+  coastPrior:format(legacyCoastalAgreement*100,2),coast:format(learnedCoastalAgreement*100,2),
+ })),text('p',t('learnedValidation')));
 }
 
 async function exportSnapshot(){
@@ -920,6 +955,7 @@ async function exportSnapshot(){
  const paintCirculation=circulation.snapshot();
  const paintHabitat=habitat.snapshot();
  const paintLakes=lakeHistory.snapshot();
+ const paintLakeOverlays=lakeOverlays.snapshot();
  const tectonicPaint=await tectonics.snapshot(data.agesMa,lang);
  const satellite=mode==='modern'?await loadModernSatellite():null;
  const ocean=await oceanReady;
@@ -941,6 +977,7 @@ async function exportSnapshot(){
    if(camera.detail)return;
    paintCirculation(ctx,camera,scenario);
    paintHabitat(ctx,camera,{age,grid,model,mode:mode==='modern'?'modern':'paleo',taxon,records});
+   paintLakeOverlays(ctx,camera,{age});
    tectonicPaint?.(ctx,camera,mode==='modern'?0:age);
    paintLakes?.(ctx,camera,{age});
    if(mode==='modern'&&observations)paintObservationGrid(ctx,camera,observations);
@@ -986,6 +1023,7 @@ function paintDiscoveryFilters(){
 function applyLanguage(){
  climate.setLanguage(state.lang);circulation.setLanguage(state.lang);habitat.setLanguage(state.lang);movie.updateLanguage();tectonics.refresh(state.age,state.lang);
  lakeHistory.setLanguage(state.lang);
+ lakeOverlays.setLanguage(state.lang);
  namesByRegion=new Intl.DisplayNames([state.lang],{type:'region',fallback:'none'});
  numbers=new Map();
  localizeMapDocument(state.lang);
@@ -1031,7 +1069,19 @@ function buildControls(){
   if(unit)jumpIntoInterval(unit);else updateTimeline();
  });
  $('precision').addEventListener('change',event=>{state.precision=Number(event.target.value);stopPlayback();updateTimeline();});
- $('extent').addEventListener('change',event=>{ageInteracted=true;stopPlayback();updateExtent(event.target.value);persist();});
+ $('extent').addEventListener('change',event=>{
+  ageInteracted=true;stopPlayback();
+  const extent=event.target.value,view=lakeViews[extent];
+  updateExtent(extent);
+  if(view){
+   lakeOverlays.show(extent);
+   setMode('paleo');
+   setAge(view.age,{exact:true});
+   setProjection('globe');
+   centerRegion(view,view.zoom);
+  }
+  persist();
+ });
  $('method-select').value=state.method;
  $('method-select').addEventListener('change',event=>{state.method=event.target.value;updateTimeline();scheduleDraw();persist();});
  $('field').value=state.field;
@@ -1078,9 +1128,9 @@ function buildControls(){
 
 function playbackFrame(stamp){
  if(!state.playing)return;
- const {younger}=span[state.extent];
+ const {older,younger}=span[state.extent];
  // A suspended or overloaded tab should resume from the displayed age.
- if(playStamp!==undefined)playAge-=Math.min(200,stamp-playStamp)*(state.extent==='all'?.0022:.00055);
+ if(playStamp!==undefined)playAge-=Math.min(200,stamp-playStamp)*(older-younger)/25000;
  playStamp=stamp;
  if(playAge<=younger){setAge(younger,{exact:true});stopPlayback();return;}
  if(stamp-clockStamp>=(renderer.fallback?90:45)){setAge(playAge);clockStamp=stamp;}
@@ -1093,6 +1143,7 @@ async function startPlayback(){
  const request=++playbackRequest;
  playbackError=false;
  state.playing=true;clearTimeout(fullTimer);
+ if(lakeViews[state.extent])setMode('paleo');
  $('play').textContent=t('pause');$('play').setAttribute('aria-pressed','true');mapStatus();
  try{
   const data=manifest??await manifestReady;
@@ -1194,6 +1245,12 @@ map.addEventListener('pointerup',event=>{
  const hit=state.markerZones.findLast(item=>Math.hypot(item.x-x,item.y-y)<=item.radius+6);
  if(hit)openFossil(hit.selected&&state.selected?state.selected:hit.item,hit.items);
  else if(state.camera){
+  const feature=!state.camera.detail&&lakeOverlays.hit({x,y},state.camera,{age:state.age});
+  if(feature){
+   lakeOverlays.open(feature);
+   $('lake-overlays').scrollIntoView({block:'nearest'});
+   return;
+  }
   pinnedPoint=locatePoint(x,y,state.camera);updateCoordinateReadout();updateProbe(state.camera,modelForGrid(),{x,y});
  }
 });

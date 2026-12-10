@@ -1,0 +1,10 @@
+.lake-overlays > summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+.lake-overlays .lake-overlay-toggle,
+.lake-overlays .lake-overlay-region { margin: .6rem 0 .45rem; }
+.lake-overlay-region select { width: 100%; }
+.lake-overlays :is(.lake-history-detail,.lake-overlay-region)[hidden] { display: none; }
+.lake-overlays .lake-history-detail > strong { color: var(--accent); }
+.lake-overlay-legend { display:grid; gap:.22rem; padding:0; list-style:none; font-size:.8rem }
+.lake-overlay-legend li { display:flex; align-items:center; gap:.45rem }
+.lake-overlay-legend li::before { content:""; width:1.2rem; flex:none; border-top:2px solid var(--evidence-color) }
+.lake-overlay-legend li[data-certainty="inferred"]::before { border-top-style:dashed }
