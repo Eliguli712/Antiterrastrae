@@ -24,7 +24,8 @@
   font-size: .8rem;
 }
 .lake-history-events button strong { color: var(--accent); font-size: .74rem; font-variant-numeric: tabular-nums; }
-.lake-history-events button[aria-current="time"] { border-color: var(--accent); }
+.lake-history-events button.lake-history-at-age { border-color: var(--accent); }
+.lake-history-events button[aria-current="time"] strong { color:#f1fcf8; }
 .lake-history-events button.lake-history-selected { box-shadow: inset .19rem 0 var(--accent); }
 .lake-history-detail { margin: .55rem 0; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: .35rem; font-size: .81rem; }
 .lake-history-detail p { margin: 0 0 .35rem; }

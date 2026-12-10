@@ -147,7 +147,10 @@ export function createLakeHistory(host, {focus, requestDraw, language='en'} = {}
   host.append(shell);
 
   function highlight() {
-    const current = selected && atAge(selected, age) ? selected : regions[activeRegion].events.find(event => atAge(event, age));
+    const matching=regions[activeRegion].events.filter(event=>atAge(event,age));
+    const nearest=matching.reduce((closest,event)=>
+      !closest||Math.abs(event.age-age)<Math.abs(closest.age-age)?event:closest,null);
+    const current=matching.includes(selected)?selected:nearest;
     for (const [event, button] of rows) {
       if (event === current) button.setAttribute('aria-current', 'time');
       else button.removeAttribute('aria-current');
