@@ -7,6 +7,25 @@ const genusOf=name=>name.match(/^[A-Z][a-z-]+(?= |$)/)?.[0];
 const point=(latitude,longitude)=>Number.isFinite(latitude)&&Number.isFinite(longitude);
 export const overlapsAge=(row,age)=>row.youngestMa<=age&&age<=row.oldestMa;
 
+export function distributionCenter(positions){
+ const radians=Math.PI/180;
+ const sum=[0,0,0],seen=new Set();
+ let first;
+ for(const [longitude,latitude] of positions){
+  if(!point(latitude,longitude))continue;
+  const key=longitude+':'+latitude;
+  if(seen.has(key))continue;
+  seen.add(key);
+  first??={longitude,latitude};
+  const lon=longitude*radians,lat=latitude*radians;
+  sum[0]+=Math.cos(lat)*Math.cos(lon);
+  sum[1]+=Math.cos(lat)*Math.sin(lon);
+  sum[2]+=Math.sin(lat);
+ }
+ if(Math.hypot(...sum)<.001)return first??{longitude:0,latitude:0};
+ return {longitude:Math.atan2(sum[1],sum[0])/radians,latitude:Math.atan2(sum[2],Math.hypot(sum[0],sum[1]))/radians};
+}
+
 const regionsZh={
  'Amazon Basin':'亚马孙河流域',Angola:'安哥拉','Arabian Sea':'阿拉伯海','Araguaia River':'阿拉瓜亚河',
  'Arctic Ocean':'北冰洋',Argentina:'阿根廷','Atlantic Florida':'佛罗里达大西洋沿岸','Atlantic Ocean':'大西洋',

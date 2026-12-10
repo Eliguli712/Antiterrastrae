@@ -1,0 +1,31 @@
+.lake-history > summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+.lake-history-region { display: grid; gap: .22rem; margin: .6rem 0 .45rem; }
+.lake-history-region select { width: 100%; }
+.lake-history-notes { font-size: .85rem; }
+.lake-history-toggle { display: flex; align-items: flex-start; gap: .38rem; margin: .55rem 0; font-size: .84rem; }
+.lake-history-events {
+  list-style: none;
+  display: grid;
+  gap: .35rem;
+  margin: .45rem 0;
+  padding: 0 .2rem 0 0;
+  max-height: min(50vh, 23rem);
+  overflow-y: auto;
+}
+.lake-history-events button {
+  display: grid;
+  grid-template-columns: minmax(5.2rem, auto) 1fr;
+  align-items: baseline;
+  gap: .55rem;
+  width: 100%;
+  padding: .45rem .48rem;
+  text-align: start;
+  line-height: 1.35;
+  font-size: .8rem;
+}
+.lake-history-events button strong { color: var(--accent); font-size: .74rem; font-variant-numeric: tabular-nums; }
+.lake-history-events button.lake-history-at-age { border-color: var(--accent); }
+.lake-history-events button.lake-history-selected { box-shadow: inset .19rem 0 var(--accent); }
+.lake-history-detail { margin: .55rem 0; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: .35rem; font-size: .81rem; }
+.lake-history-detail p { margin: 0 0 .35rem; }
+.lake-history-links { display: flex; flex-wrap: wrap; gap: .3rem .64rem; margin: .42rem 0; font-size: .76rem; }

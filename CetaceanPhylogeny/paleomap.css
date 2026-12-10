@@ -93,6 +93,7 @@ p:last-child { margin-bottom:0 }
 .map-coordinates > span:not(.sr-only) { flex:1 1 16rem }
 .selected-map-marker { position:absolute; z-index:2; inset:auto; transform:translate(-50%,-50%); min-height:28px; width:28px; padding:0; border:1px solid #aef5ce; border-radius:50%; background:#102f3422; box-shadow:0 0 0 2px #071822aa }
 .selected-map-marker:hover { background:#aef5ce30; border-color:#e7fff3 }
+.map-stage.globe-overview .selected-map-marker:not(:hover):not(:focus-visible) { background:transparent; border-color:transparent; box-shadow:none }
 .map-fossil-detail { position:relative; margin:.2rem .92rem .75rem; padding:.85rem 1rem; background:#0a2430; border:1px solid var(--line); border-radius:10px }
 .map-fossil-detail h3 { padding-right:5.5rem }
 .map-fossil-detail dl { display:grid; grid-template-columns:minmax(6rem,.35fr) minmax(0,1fr); gap:.25rem .7rem; margin:.65rem 0 }
@@ -125,6 +126,9 @@ p:last-child { margin-bottom:0 }
 .taxon-distribution-regions button { width:100%; text-align:start; font-size:.83rem }
 .taxon-distribution-regions li { font-size:.83rem }
 .taxon-observation-key::before { content:""; display:inline-block; width:.56em; height:.56em; border-radius:50%; background:#83eee1; margin-inline-end:.45em }
+.fossil-habitat { margin-top:.75rem; }
+.fossil-habitat[hidden] { display:none }
+.fossil-cluster { display:flex; flex-wrap:wrap; gap:.38rem; margin:.5rem 0 }
 .paleomap-chronology { display:flex; align-items:center; flex-wrap:wrap; gap:.38rem 1rem; padding:.38rem .95rem .65rem; color:var(--muted) }
 .paleomap-chronology output { color:var(--accent); font-size:1.3rem; font-weight:760; font-variant-numeric:tabular-nums }
 .paleomap-chronology dl { display:flex; flex-wrap:wrap; gap:.35rem .85rem; margin:0 }

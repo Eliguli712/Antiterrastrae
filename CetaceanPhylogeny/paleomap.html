@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./paleomap-tectonics.css">
 <link rel="stylesheet" href="./paleomap-circulation.css">
 <link rel="stylesheet" href="./paleomap-climate.css">
+<link rel="stylesheet" href="./paleomap-lake-history.css">
 <link rel="stylesheet" href="./paleomap-export.css">
 </head>
 <body>
@@ -34,6 +35,7 @@
    <div class="map-toolbar">
     <div class="switch" aria-label="Map coordinates" data-map-aria="coordinates"><button id="paleo-mode" type="button" aria-pressed="true" data-map-copy="paleo">Paleogeography</button><button id="modern-mode" type="button" aria-pressed="false" data-map-copy="modern">Modern localities</button></div>
     <div class="switch" aria-label="Map projection" data-map-aria="projection"><button id="flat" type="button" aria-pressed="true" data-map-copy="flat">Equal-area map</button><button id="globe" type="button" aria-pressed="false" data-map-copy="globe">Spherical globe</button></div>
+    <button id="opposite-hemisphere" type="button" data-map-copy="oppositeHemisphere" hidden>Opposite hemisphere</button>
     <button id="fit" type="button" data-map-copy="reset">Reset view</button>
    </div>
    <div class="paleomap-chronology"><output id="map-age-tag">55 Mya</output><dl id="map-chronostratigraphy"></dl></div>
@@ -53,6 +55,7 @@
     <p class="fine" id="taxon-search-status" role="status" hidden></p>
     <ul class="taxon-results" id="taxon-results" hidden></ul>
     <section class="taxon-distribution" id="taxon-distribution" hidden aria-labelledby="taxon-distribution-title"></section>
+    <section class="controls-panel fossil-habitat" id="habitat-scenarios" hidden></section>
    </div>
    <div class="map-coordinates">
     <output id="coordinate-value"></output><button id="copy-coordinates" type="button" data-map-copy="copyCoordinates">Copy coordinates</button>
@@ -89,8 +92,8 @@
    </section>
    <section class="controls-panel" id="climate-layers"></section>
    <section class="controls-panel" id="tectonics-panel"></section>
-   <section class="controls-panel" id="habitat-scenarios"></section>
    <section class="controls-panel" id="regional-context"></section>
+   <section class="controls-panel" id="lake-history"></section>
    <section class="controls-panel" id="paleomap-export"></section>
    <section class="controls-panel discoveries" aria-labelledby="discoveries-title">
     <h2 id="discoveries-title" data-map-copy="discoveries">Fossil discovery regions</h2>
