@@ -1,6 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {limitTemporalSlope, prepareTemporalModel} from '../paleomap-model.mjs';
+import {learnedFit} from '../paleomap-ml-fit.mjs';
+
+test('trained relief uses the NOAA model and converges to its present-day endpoint',()=>{
+ const ages=[0,5,10,15],frames=[[-5166],[-3450],[-4195],[-4010]];
+ assert.equal(learnedFit.presentAnchor,'etopo2022-modern.i16.gz');
+ assert.equal(learnedFit.validation.length,10);
+ assert.ok(learnedFit.weights.every(Number.isFinite));
+ assert.equal(prepareTemporalModel(ages,0,{method:'learned'}).sample(frames,0),-5166);
+ const almost=prepareTemporalModel(ages,.0001,{method:'learned'}).sample(frames,0);
+ assert.ok(almost>=-5166&&almost<-5165.75);
+ const middle=prepareTemporalModel(ages,2.5,{method:'learned'});
+ assert.notEqual(middle.sample(frames,0),middle.linearSample(frames,0));
+ assert.ok(middle.sample(frames,0)>=-5166&&middle.sample(frames,0)<=-3450);
+});
 
 const near = (actual, expected, epsilon = 1e-10) => {
   assert.ok(Math.abs(actual - expected) < epsilon, `${actual} differs from ${expected}`);

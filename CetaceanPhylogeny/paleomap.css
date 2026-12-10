@@ -52,11 +52,7 @@ p:last-child { margin-bottom:0 }
 .timeline-head h2 { margin-bottom:0 }
 .timeline-head p { font-size:.83rem; color:var(--muted); margin:0 }
 .big-age { display:block; white-space:nowrap; color:var(--accent); font-weight:800; font-size:clamp(1.3rem,3vw,2.1rem); font-variant-numeric:tabular-nums }
-.stages { display:flex; gap:2px; margin-bottom:.37rem }
-.stages button { min-width:0; min-height:30px; padding:.14rem .25rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.83rem; border-radius:4px; background:#2a5557; flex-basis:0 }
-.stages button:nth-child(2) { background:#3a6255 }
-.stages button:nth-child(3) { background:#58684e }
-.stages button[aria-pressed=true] { outline:2px solid var(--accent); color:#fff }
+.stages { margin-bottom:.55rem }
 #age { display:block; width:100%; margin:0; direction:rtl; background:transparent }
 .time-boundaries { display:flex; justify-content:space-between; color:var(--muted); font-size:.78rem }
 .timeline-controls,.source-slices { display:flex; flex-wrap:wrap; align-items:end; gap:.45rem .7rem; margin-top:.65rem }
@@ -106,11 +102,22 @@ p:last-child { margin-bottom:0 }
 .species-context { border-top:1px solid var(--line); margin-top:.7rem; padding-top:.65rem; overflow-wrap:anywhere }
 .species-context h4, .species-context p { margin:0 0 .45rem }
 .species-context a { display:inline-block; margin:0 .8rem .35rem 0 }
-.taxon-search { display:flex; align-items:end; gap:.45rem }
-.taxon-search label { min-width:0; flex:1 }
-.taxon-search input { min-width:0; width:100% }
-.paleomap-chronology { display:flex; align-items:center; flex-wrap:wrap; gap:.38rem 1rem; padding:.3rem .9rem .65rem; color:var(--muted) }
+.map-search-panel { padding:.75rem .95rem; border-bottom:1px solid var(--line); background:#10252e }
+.taxon-search { display:flex; align-items:end; gap:.5rem }
+.taxon-search label { display:grid; gap:.26rem; min-width:0; flex:1; font-weight:650; font-size:.88rem }
+.taxon-search input { min-width:0; width:100%; min-height:42px; font-weight:400 }
+.taxon-search button { min-height:42px; white-space:nowrap }
+#taxon-search-status { color:var(--muted); margin:.48rem 0 0 }
+.taxon-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:.35rem; list-style:none; padding:0; margin:.42rem 0 0 }
+.taxon-results[hidden] { display:none }
+.taxon-results button { display:grid; width:100%; gap:.16rem; padding:.37rem .6rem; text-align:start; overflow-wrap:anywhere }
+.taxon-results small { font-size:.78rem; color:var(--muted) }
+.paleomap-chronology { display:flex; align-items:center; flex-wrap:wrap; gap:.38rem 1rem; padding:.38rem .95rem .65rem; color:var(--muted) }
 .paleomap-chronology output { color:var(--accent); font-size:1.3rem; font-weight:760; font-variant-numeric:tabular-nums }
+.paleomap-chronology dl { display:flex; flex-wrap:wrap; gap:.35rem .85rem; margin:0 }
+.paleomap-chronology dl>div, .paleomap-chronology dd { display:flex; align-items:center; gap:.26rem; margin:0; font-size:.8rem }
+.paleomap-chronology dd button { min-height:28px; padding:.1rem .32rem; font-size:.81rem }
+.paleomap-chronology small { white-space:nowrap; font-variant-numeric:tabular-nums }
 
 #coordinate-value { min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .habitat-options { display:flex; flex-wrap:wrap; gap:.4rem .9rem; }
@@ -124,3 +131,13 @@ p:last-child { margin-bottom:0 }
 .paleomap-studies small[hidden] { display:none; }
 .paleomap-studies nav { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .8rem; }
 .habitat-distance { display:inline-block; margin:.15rem .25rem .15rem 0; padding:.05rem .4rem; border-radius:.25rem; font-variant-numeric:tabular-nums; }
+
+.pressure-scale:not([hidden]) { flex:1 1 18rem; display:flex; align-items:baseline; flex-wrap:wrap; column-gap:.6rem; min-width:0; }
+.pressure-bar { position:relative; flex:1 0 100%; height:.6rem; margin:.08rem 0 1.22rem; border-radius:4px; }
+.pressure-bar span { position:absolute; inset-inline-start:var(--position); top:100%; margin-top:.2rem; transform:translateX(-50%); color:#d7e8ef; font-size:.68rem; font-variant-numeric:tabular-nums; }
+.pressure-bar span:first-child { transform:none; }
+.pressure-bar span:last-child { transform:translateX(-100%); }
+.pressure-bar span::before { content:''; position:absolute; bottom:100%; inset-inline-start:50%; height:.2rem; border-inline-start:1px solid #d7e8ef; }
+.pressure-bar span:first-child::before { inset-inline-start:0; }
+.pressure-bar span:last-child::before { inset-inline-start:100%; }
+.pressure-note,.pressure-scale>a { font-size:.72rem; }

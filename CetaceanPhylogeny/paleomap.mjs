@@ -1,25 +1,34 @@
-import {renderStrataShelf} from './strata-shelf.mjs';
+import {markStandardStrata,renderStandardStrata,renderStrataShelf} from './strata-shelf.mjs';
 import {mountTectonics} from './paleomap-tectonics.mjs';
 import {createCirculationLayers} from './paleomap-circulation.mjs';
 import {createHabitatScenarios} from './paleomap-scenarios.mjs';
 import {mountRegionalContext} from './paleomap-regional-context.mjs';
 import {mountPaleomapExport} from './paleomap-export.mjs';
 import {prepareTemporalModel} from './paleomap-model.mjs';
+import {learnedFit} from './paleomap-ml-fit.mjs';
+import {loadModernSatellite,MODERN_SATELLITE} from './modern-satellite.mjs';
+import {marineAt} from './paleomap-modern-water.mjs';
 import {selectTemporalWindow} from './paleomap-window.mjs';
 import {makeReliefRenderer,mapCamera,projectPoint,locatePoint,heightAt} from './paleomap-renderer.mjs';
+import {pressureAtDepth,pressureGradient,pressureTicks} from './paleomap-pressure.mjs';
 import {arcgisHref,coordinateText,mapGraticule,moveMapView,paintGraticule,readMapView,writeMapView} from './paleomap-geography.mjs';
 import {detailPoint} from './paleomap-coordinate-detail.mjs';
 import {chineseTaxonAliases,localTaxonName} from './taxon-labels.mjs';
-import {geologicalName} from './geology-context.mjs';
+import {geologicalName,openGeologyContext} from './geology-context.mjs';
 import {mapLanguage,mapCopy,mapContinent,mapRank,greekIntervals,localizeMapDocument} from './paleomap-i18n.mjs';
 
 const $=id=>document.getElementById(id);
 const root=new URL('./data/paleomap/',import.meta.url);
 const params=new URLSearchParams(location.search);
-const midMiocene=new Set(['Langhian','Serravallian','Tortonian']);
+const chronologyRanks=[['period','chronoPeriod'],['epoch','chronoEpoch'],['age','chronoStage']];
 const span={miocene:{younger:7.246,older:15.98},all:{younger:0,older:55}};
+const defaultField='pressure';
+const requestedField=params.get('field');
+const defaultMethod='learned';
+const requestedMethod=params.get('method');
 const state={
- lang:mapLanguage(params.get('lang')),age:span.all.older,precision:.1,extent:'all',method:'variational',field:'terrain',mode:'paleo',
+ lang:mapLanguage(params.get('lang')),age:span.all.older,precision:.1,extent:'all',method:['linear','variational','learned'].includes(requestedMethod)?requestedMethod:defaultMethod,
+ field:['terrain','difference','pressure'].includes(requestedField)?requestedField:defaultField,mode:'paleo',
  projection:params.get('projection')==='globe'?'globe':'flat',...readMapView(params),graticule:true,grid:null,modern:null,
  training:null,records:[],filtered:[],groups:[],markerZones:[],selected:null,taxon:params.get('taxon')||'',
  country:'',activeOnly:true,playing:false,frame:0,camera:null,
@@ -63,6 +72,20 @@ const fetchJSON=async file=>{
 const map=$('map-stage');
 const renderer=makeReliefRenderer($('relief'));
 const overlay=$('points').getContext('2d');
+const modernCredit=sourceLink('',MODERN_SATELLITE.href);modernCredit.className='modern-credit';modernCredit.hidden=true;
+$('ramp').after(modernCredit);
+const pressureScale=text('div','');pressureScale.className='pressure-scale';
+const pressureBar=text('div','');pressureBar.className='pressure-bar';pressureBar.style.background=pressureGradient;
+const pressureMarks=pressureTicks.map(value=>{
+ const mark=text('span','');mark.style.setProperty('--position',100*value/pressureTicks.at(-1)+'%');
+ pressureBar.append(mark);return mark;
+});
+const pressureNote=text('small','');pressureNote.className='pressure-note';
+const pressureSource=sourceLink('','https://oceanservice.noaa.gov/facts/pressure.html');
+pressureScale.append(pressureBar,pressureNote,pressureSource);
+$('ramp').after(pressureScale);
+const presentModel={sample:(values,index)=>values[0][index]};
+let presentGrid,presentLoad;
 let manifest,gridIssue='',probe=null,pinnedPoint=null,queued=0,lastSize='',seekPosition;
 let viewTimer=0,profiles,recentSpecies,profileRequest,bubbleOpen=false;
 let ageInteracted=false,playbackRequest=0,playbackRasters,playbackError=false,playAge,playStamp,clockStamp;
@@ -106,43 +129,59 @@ function updateTimeline(){
  const {younger,older}=span[state.extent];
  const age=state.age;
  $('age').min=younger;$('age').max=older;$('age').value=age;
- $('age').setAttribute('aria-valuetext',date(age,4));
+ const currentUnits=chronologyAt(age);
+ const interval=currentUnits.map(localInterval).join(' · ');
+ $('age').setAttribute('aria-valuetext',[date(age,12),interval].filter(Boolean).join(' · '));
  $('time-number').min=younger;$('time-number').max=older;
  if(document.activeElement!==$('time-number'))$('time-number').value=age;
  $('range-older').textContent=date(older);$('range-younger').textContent=date(younger);
- const digits=Math.max(precisionDigits(),Number.isInteger(age*100)?2:4);
- $('age-display').textContent=date(age,digits);
- $('map-age-tag').textContent=format(age,digits)+' Mya';
- $('map-chronostratigraphy').textContent=intervalAt(age);
+ $('age-display').textContent=date(age,12);
+ $('map-age-tag').textContent=format(age,12)+' Mya';
+ showChronology(currentUnits);
+ $('stage-select').value=currentUnits.find(unit=>unit.rank==='age')?.id??'';
  regional.refresh(age,state.lang);
- for(const button of $('stages').children){
-  const younger=Number(button.dataset.younger),older=Number(button.dataset.older);
-  button.setAttribute('aria-pressed',String(age<=older&&(age>younger||age===0&&younger===0)));
- }
+ markStandardStrata($('stages'),age);
  for(const button of $('source-slices').querySelectorAll('button'))button.setAttribute('aria-pressed',String(Number(button.value)===age));
  const index=manifest?.agesMa.findIndex(anchor=>anchor>=age)??-1;
- $('generation').textContent=index<0?t('awaiting'):manifest.agesMa[index]===age?t('anchor')
-  :t('interpolation',{older:date(manifest.agesMa[index]),younger:date(manifest.agesMa[index-1])});
+ $('generation').textContent=index<0?t('awaiting'):manifest.agesMa[index]===age?t(age===0&&manifest.modernAnchor?'presentAnchor':'anchor')
+  :t(state.method==='learned'||state.field==='difference'?'learnedBetween':'interpolation',{older:date(manifest.agesMa[index]),younger:date(manifest.agesMa[index-1])});
+}
+
+function showChronology(units){
+ const group=$('map-chronostratigraphy');
+ const signature=[state.lang,...units.map(unit=>unit.id)].join(':');
+ if(group.dataset.units===signature)return;
+ group.dataset.units=signature;
+ group.replaceChildren(...units.map(unit=>{
+  const entry=text('div',''),label=chronologyRanks.find(([rank])=>rank===unit.rank)[1];
+  const value=text('dd',''),name=text('button',localInterval(unit));
+  name.type='button';name.setAttribute('aria-haspopup','dialog');name.title=intervalRange(unit);
+  name.addEventListener('click',()=>openGeologyContext(unit,state.lang));
+  value.append(name);
+  if(unit.rank==='age')value.append(text('small',intervalRange(unit)));
+  entry.append(text('dt',t(label)),value);
+  return entry;
+ }));
 }
 
 function paintIntervals(){
  const {younger,older}=span[state.extent];
  renderStrataShelf($('all-map-strata'),{units:intervals,language:state.lang,older,younger,onSelect:unit=>{
-  stopPlayback();setAge((Math.min(unit.older,older)+Math.max(unit.younger,younger))/2,{exact:true});persist();
+  jumpIntoInterval(unit);
  }});
- const matches=intervals.filter(unit=>state.extent==='all'?unit.rank==='epoch':midMiocene.has(unit.id));
- const buttons=matches.filter(unit=>unit.older>younger&&unit.younger<older).sort((a,b)=>b.older-a.older).map(unit=>{
-  const oldest=Math.min(older,unit.older),youngest=Math.max(younger,unit.younger);
-  const name=state.lang==='el'&&greekIntervals[unit.id]||geologicalName(unit,state.lang);
-  const button=text('button',name);button.type='button';
-  button.title=name+' · '+date(oldest)+' – '+date(youngest);
-  button.setAttribute('aria-label',button.title);
-  button.style.flexGrow=oldest-youngest;
-  button.dataset.older=oldest;button.dataset.younger=youngest;
-  button.addEventListener('click',()=>{stopPlayback();setAge((oldest+youngest)/2);persist();});
-  return button;
- });
- $('stages').replaceChildren(...buttons);
+ renderStandardStrata($('stages'),{units:intervals,language:state.lang,older,younger,onSelect:jumpIntoInterval});
+ const stageSelect=$('stage-select');
+ const stages=intervals.filter(unit=>unit.rank==='age'&&unit.younger<older&&unit.older>younger)
+  .sort((a,b)=>b.older-a.older);
+ stageSelect.disabled=!stages.length;
+ stageSelect.replaceChildren(new Option('—',''),...stages.map(unit=>new Option(localInterval(unit)+' · '+intervalRange(unit),unit.id)));
+}
+
+function jumpIntoInterval(unit,{midpoint}={}){
+ const {younger,older}=span[state.extent];
+ stopPlayback();
+ setAge(midpoint??(Math.min(unit.older,older)+Math.max(unit.younger,younger))/2,{exact:true});
+ persist();
 }
 
 function updateExtent(value){
@@ -162,7 +201,7 @@ function persist(){
  url.searchParams.set('lang',state.lang);
  url.searchParams.set('age',state.age);
  writeMapView(url.searchParams,state);
- for(const [name,defaultValue] of [['projection','flat'],['mode','paleo']]){
+ for(const [name,defaultValue] of [['projection','flat'],['mode','paleo'],['field',defaultField],['method',defaultMethod]]){
   if(state[name]===defaultValue)url.searchParams.delete(name);else url.searchParams.set(name,state[name]);
  }
  if(state.taxon)url.searchParams.set('taxon',state.taxon);else url.searchParams.delete('taxon');
@@ -289,10 +328,13 @@ function recordAge(row){
 
 function geologicalContext(row){return intervalAt(recordAge(row));}
 
-function intervalAt(age){
- return ['period','epoch','age'].map(rank=>intervals.find(unit=>unit.rank===rank&&age<=unit.older&&age>=unit.younger))
-  .filter(Boolean).map(unit=>state.lang==='el'&&greekIntervals[unit.id]||geologicalName(unit,state.lang)).join(' · ');
+const localInterval=unit=>state.lang==='el'&&greekIntervals[unit.id]||geologicalName(unit,state.lang);
+const intervalRange=unit=>format(unit.older,5)+'–'+format(unit.younger,5)+' Ma';
+function chronologyAt(age){
+ return chronologyRanks.map(([rank])=>intervals.find(unit=>unit.rank===rank&&age<=unit.older&&
+  (age>unit.younger||age===0&&unit.younger===0))).filter(Boolean);
 }
+function intervalAt(age){return chronologyAt(age).map(localInterval).join(' · ');}
 
 function openFossil(item){
  selectSite(item,false);
@@ -336,18 +378,52 @@ function centerRegion({longitude,latitude},zoom){
  scheduleDraw();persist();
 }
 
-function locateTaxon(exactOnly=false){
- const query=key(state.taxon);
- if(!query||!state.records.length)return;
- const eligible=state.records.filter(row=>(!state.country||row.countryCode===state.country)&&
-  Number.isFinite(row.oldestMa)&&Number.isFinite(row.youngestMa));
- const exact=eligible.filter(row=>taxonAliases(row).includes(query));
- const candidates=exact.length?exact:exactOnly?[]:eligible.filter(row=>taxonAliases(row).some(name=>name.includes(query)));
- if(!candidates.length)return;
- const row=candidates.sort((a,b)=>Number(hasPoint(b))-Number(hasPoint(a))||
-  Number(b.youngestMa<=state.age&&state.age<=b.oldestMa)-Number(a.youngestMa<=state.age&&state.age<=a.oldestMa)||
-  (a.oldestMa-a.youngestMa)-(b.oldestMa-b.youngestMa)||a.taxon.localeCompare(b.taxon)||String(a.occurrenceId).localeCompare(String(b.occurrenceId)))[0];
+let taxonSuggestions=[];
+function findTaxa(value){
+ const query=key(value);
+ if(!query||!state.records.length)return [];
+ const candidates=state.records.flatMap(row=>{
+  if(!Number.isFinite(row.oldestMa)||!Number.isFinite(row.youngestMa))return [];
+  const names=taxonAliases(row);
+  const priority=names.includes(query)?0:names.some(name=>name.startsWith(query))?1:names.some(name=>name.includes(query))?2:3;
+  return priority<3?[{row,priority}]:[];
+ });
+ const overlaps=row=>Number(row.youngestMa<=state.age&&state.age<=row.oldestMa);
+ candidates.sort(({row:a,priority:aRank},{row:b,priority:bRank})=>aRank-bRank||
+  Number(hasPoint(b))-Number(hasPoint(a))||overlaps(b)-overlaps(a)||
+  (a.oldestMa-a.youngestMa)-(b.oldestMa-b.youngestMa)||a.taxon.localeCompare(b.taxon)||String(a.occurrenceId).localeCompare(String(b.occurrenceId)));
+ const seen=new Set();
+ return candidates.map(candidate=>candidate.row).filter(row=>{
+  if(seen.has(row.taxon))return false;
+  seen.add(row.taxon);return true;
+ });
+}
+
+function paintTaxonSearch(){
+ const input=$('taxon'),results=$('taxon-results'),status=$('taxon-search-status');
+ const query=input.value.trim();
+ taxonSuggestions=findTaxa(query);
+ status.hidden=!query;
+ if(query)status.textContent=state.occurrenceError?t('occurrencesError'):!state.records.length?t('loadingOccurrences'):
+  taxonSuggestions.length?t('taxonFound',{count:format(taxonSuggestions.length,0)}):t('taxonNoMatches',{query});
+ results.hidden=!taxonSuggestions.length;
+ results.replaceChildren(...taxonSuggestions.slice(0,6).map(row=>{
+  const entry=text('li',''),button=text('button',''),name=local(row.taxon);
+  button.type='button';
+  const caption=text('strong',name);
+  button.append(caption,text('small',[name!==row.taxon?row.taxon:'',rangeLabel(row),region(row)].filter(Boolean).join(' · ')));
+  button.addEventListener('click',()=>{input.focus({preventScroll:true});locateSuggestion(row);});
+  entry.append(button);return entry;
+ }));
+}
+
+function locateSuggestion(row){
+ if(state.country&&row.countryCode!==state.country){state.country='';$('country').value='';}
+ state.taxon=row.taxon;
+ $('taxon').value=local(row.taxon);
  locateRecord(row);
+ $('taxon-results').hidden=true;
+ $('taxon-search-status').textContent=t('taxonLocated',{taxon:local(row.taxon),age:date(state.age,12)});
 }
 
 function locateRecord(row){
@@ -372,7 +448,7 @@ function resizeCanvas(canvas,w,h,ratio){
 function modelForGrid(){
  const grid=state.grid;
  if(!grid||grid.key!==windowKey)return null;
- const method=state.field==='difference'?'variational':state.method;
+ const method=state.field==='difference'?'learned':state.method;
  const blend=state.training?.defaultBlend??0;
  const signature=[grid.key,state.age,method,blend].join(':');
  if(selectedModel?.signature!==signature){
@@ -396,23 +472,35 @@ function draw(){
  const camera=state.camera=mapCamera(width,height,state);
  const model=modelForGrid();
  const mode=state.mode==='modern'?'modern':state.field;
- const reliefKey=[size,camera.projection,camera.longitude,camera.latitude,camera.zoom,mode].join('/');
- if(reliefFrame?.key!==reliefKey||reliefFrame.model!==model||reliefFrame.grid!==state.grid||reliefFrame.modern!==state.modern){
-  renderer.draw(camera,{grid:state.grid,model,modern:state.modern,mode,graticule:false});
-  reliefFrame={key:reliefKey,model,grid:state.grid,modern:state.modern};
+ const reliefKey=[size,camera.projection,camera.longitude,camera.latitude,camera.zoom,mode,state.age===0].join('/');
+ if(reliefFrame?.key!==reliefKey||reliefFrame.model!==model||reliefFrame.grid!==state.grid||reliefFrame.modern!==state.modern||reliefFrame.satellite!==state.satellite||reliefFrame.ocean!==state.ocean){
+  renderer.draw(camera,{grid:state.grid,model,modern:state.modern,satellite:state.satellite,ocean:state.ocean,present:state.age===0,mode,graticule:false});
+  reliefFrame={key:reliefKey,model,grid:state.grid,modern:state.modern,satellite:state.satellite,ocean:state.ocean};
  }
  const graticule=mapGraticule(camera);
- tectonics.refresh(state.age,state.lang);
- paintPoints(camera,state.graticule?graticule:null,{grid:state.grid,model,mode:state.mode,modern:state.modern,age:state.age});
+ const layerAge=mode==='modern'?0:state.age;
+ tectonics.refresh(layerAge,state.lang);
+ paintPoints(camera,state.graticule?graticule:null,{grid:mode==='modern'?presentGrid:state.grid,model:mode==='modern'?(presentGrid?presentModel:null):model,mode:state.mode,modern:state.modern,ocean:state.ocean,age:layerAge});
  const gridSpacing=value=>value<1e-6?value.toExponential(2):format(value,10);
  $('graticule-scale').textContent=t('coordinateGrid',{longitude:graticule.lonLabel??gridSpacing(graticule.lonStep),latitude:graticule.latLabel??gridSpacing(graticule.latStep)});
  $('map-stage').classList.toggle('coordinate-detail',Boolean(camera.detail));
  updateCoordinateReadout();
- if(probe){
-  const point=locatePoint(probe.x,probe.y,camera);
-  $('probe').textContent=!point?'':coordinate(point.latitude,point.longitude)+(state.mode==='paleo'&&model
-   ?' · '+format(Math.round(mode==='difference'?Math.abs(heightAt(point,state.grid,model)-heightAt(point,state.grid,model,true)):heightAt(point,state.grid,model)),0)+' m':'');
+ updateProbe(camera,model);
+}
+
+function updateProbe(camera=state.camera,model=modelForGrid(),position=probe){
+ if(!camera||!position)return;
+ const point=locatePoint(position.x,position.y,camera);
+ if(!point){$('probe').textContent='';return;}
+ const values=[coordinate(point.latitude,point.longitude)];
+ if(state.mode==='paleo'&&model){
+  const height=heightAt(point,state.grid,model);
+  if(state.field==='difference')values.push(format(Math.round(Math.abs(height-heightAt(point,state.grid,model,true))),0)+' m');
+  else if(state.field==='pressure'&&height<0&&(state.age!==0||marineAt(state.ocean,point))){
+   values.push(format(Math.round(-height),0)+' m',format(pressureAtDepth(-height,point.latitude),2)+' MPa');
+  }else values.push(format(Math.round(height),0)+' m');
  }
+ $('probe').textContent=values.join(' · ');
 }
 
 function scheduleDraw(){if(!queued)queued=requestAnimationFrame(draw);}
@@ -430,7 +518,7 @@ function paintPoints(camera,grid,scenario){
  }
  circulation.paint(overlay,camera,scenario);
  if(grid)paintGraticule(overlay,camera,grid);
- tectonics.paint(overlay,camera,state.age,state.lang);
+ tectonics.paint(overlay,camera,scenario.age,state.lang);
  const cells=new Map();
  const marker=$('selected-map-marker');
  marker.hidden=true;
@@ -468,13 +556,21 @@ function paintPoints(camera,grid,scenario){
 
 function mapStatus(){
  const mode=state.mode==='modern';
+ const pressure=!mode&&state.field==='pressure';
  $('map-status').textContent=playbackError?t('playbackError'):state.playing&&!playbackRasters?t('loadingPlayback'):mode
-  ? state.modern?t('modernStatus'):t(state.modernError?'modernError':'loadingModern')
-  : state.grid?(state.grid.spec.longitudeStep===.1?t('fullGrid'):[t('previewGrid'),gridIssue?t(gridIssue):state.playing?'':t('loadingFull')].filter(Boolean).join(' · '))
+  ? state.satellite?t('satelliteStatus'):state.modern?t('modernStatus'):t(state.modernError?'modernError':'loadingModern')
+  : state.grid?(state.grid.spec.longitudeStep===.1?t(state.age===0&&manifest?.modernAnchor?'modernGrid':'fullGrid'):[t('previewGrid'),gridIssue?t(gridIssue):state.playing?'':t('loadingFull')].filter(Boolean).join(' · '))
    :t(gridIssue||'loadingGrid');
- $('scale-caption').textContent=t(mode?'modernLand':state.field==='difference'?'differenceMetres':'relief');
- $('scale-range').textContent=mode?'':state.field==='difference'?'0 · 32 · 511+':'−6000 · 0 · +4000';
- $('ramp').hidden=mode;
+ modernCredit.hidden=!(mode&&state.satellite);
+ modernCredit.textContent=t('satelliteCredit');
+ $('scale-caption').textContent=t(mode?(state.satellite?'satelliteLayer':'modernLand'):pressure?'pressureLegend':state.field==='difference'?'differenceMetres':'relief');
+ $('scale-range').textContent=mode||pressure?'':state.field==='difference'?'0 · 32 · 511+':'−6000 · 0 · +4000';
+ $('ramp').hidden=mode||pressure;
+ pressureScale.hidden=!pressure;
+ if(pressure){
+  for(const [i,value] of pressureTicks.entries())pressureMarks[i].textContent=format(value,0)+(i===pressureTicks.length-1?'+':'');
+  pressureNote.textContent=t('pressureMethod');pressureSource.textContent=t('pressureSource');
+ }
  $('ramp').classList.toggle('difference',state.field==='difference');
  $('method-select').disabled=mode;
  $('field').disabled=mode;
@@ -482,6 +578,10 @@ function mapStatus(){
 
 function setMode(mode){
  state.mode=mode;
+ if(mode==='modern'){
+  if(!state.satellite)void loadModernSatellite().then(image=>{state.satellite=image;mapStatus();scheduleDraw();});
+  void loadPresentTerrain();
+ }
  $('paleo-mode').setAttribute('aria-pressed',String(mode==='paleo'));
  $('modern-mode').setAttribute('aria-pressed',String(mode==='modern'));
  mapStatus();
@@ -504,7 +604,8 @@ function loadRaster(age,preview){
   return promise;
  }
  const spec=preview?manifest.previewGrid:manifest.grid;
- const file=manifest.slices[age][preview?'previewFile':'file'];
+ const anchor=age===0&&manifest.modernAnchor?manifest.modernAnchor:manifest.slices[age];
+ const file=anchor[preview?'previewFile':'file'];
  const promise=fetch(sourcePath(file)).then(async response=>{
   if(!response.ok||!response.body)throw Error('HTTP '+response.status+' · '+file);
   const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -519,6 +620,17 @@ function loadRaster(age,preview){
  cache.set(age,promise);
  if(!preview&&cache.size>7)cache.delete(cache.keys().next().value);
  return promise;
+}
+
+function loadPresentTerrain(){
+ if(presentLoad)return presentLoad;
+ presentLoad=Promise.resolve(manifest??manifestReady).then(async data=>{
+  if(!data?.modernAnchor)return null;
+  presentGrid={spec:data.grid,values:[await loadRaster(0,false)]};
+  scheduleDraw();
+  return presentGrid;
+ }).catch(()=>{presentLoad=undefined;return null;});
+ return presentLoad;
 }
 
 async function showGrid(ages,key,preview){
@@ -558,31 +670,19 @@ function updateGridWindow(refresh=false){
 }
 
 function renderValidation(){
- const result=state.training;
- if(!result){
-  if(state.trainingError)$('validation').replaceChildren(text('p',t('validationMissing')));
-  return;
+ const table=text('table',''),head=text('tr',''),body=text('tbody','');
+ for(const key of ['held','linearError','learnedError'])head.append(text('th',t(key)));
+ table.append(head,body);
+ for(const {age,linearRMSE,learnedRMSE} of learnedFit.validation){
+  const row=text('tr','');
+  for(const value of [date(age),format(linearRMSE,1)+' m',format(learnedRMSE,1)+' m'])row.append(text('td',value));
+  body.append(row);
  }
- const table=text('table','');
- const head=text('tr','');
- for(const key of ['held','linearError','fitError','transfer'])head.append(text('th',t(key)));
- const header=text('thead','');header.append(head);table.append(header);
- const body=text('tbody','');
- for(const row of result.validation){
-  const item=text('tr','');
-  for(const label of [date(row.heldMa),...[row.linear,row.calibrated,row.transfer].map(metric=>format(metric.rmseM,1)+' m')])item.append(text('td',label));
-  body.append(item);
- }
- table.append(body);
- if(result.summary){
-  const footer=text('tfoot',''),row=text('tr','');
-  row.append(text('th',t('aggregate')));
-  for(const metric of [result.summary.linear,result.summary.calibrated,result.summary.transfer]){
-   row.append(text('td',format(metric.rmseM,1)+' m'));
-  }
-  footer.append(row);table.append(footer);
- }
- $('validation').replaceChildren(table,text('p',t('validationSummary')));
+ const footer=text('tfoot',''),row=text('tr','');
+ const {linearRMSE,learnedRMSE}=learnedFit.summary;
+ row.append(text('th',t('aggregate')),text('td',format(linearRMSE,1)+' m'),text('td',format(learnedRMSE,1)+' m'));
+ footer.append(row);table.append(footer);
+ $('validation').replaceChildren(table,text('p',t('learnedValidation')));
 }
 
 async function exportSnapshot(){
@@ -595,9 +695,12 @@ async function exportSnapshot(){
  const paintCirculation=circulation.snapshot();
  const paintHabitat=habitat.snapshot();
  const tectonicPaint=await tectonics.snapshot(data.agesMa,lang);
+ const satellite=mode==='modern'?await loadModernSatellite():null;
+ const ocean=await oceanReady;
+ const present=mode==='modern'?await loadPresentTerrain():null;
  let currentGrid;
- return {view:{longitude,latitude,projection,zoom,detail},mode,method,blend:state.training?.defaultBlend??0,
-  modern,older,younger,graticule,title:t('title'),
+ return {view:{longitude,latitude,projection,zoom,detail},mode,method,blend:state.training?.defaultBlend??0,pressureLabel:mode==='pressure'?t('pressureLegend'):null,
+  modern,satellite,ocean,older,younger,graticule,title:t('title'),
   async gridAt(age){
    const ages=selectTemporalWindow(data.agesMa,age);
    const key=ages.join(',');
@@ -609,8 +712,8 @@ async function exportSnapshot(){
   paintOverlay(ctx,{camera,age,grid,model,elapsed}){
    if(camera.detail)return;
    paintHabitat(ctx,camera,{age,grid,model,mode:mode==='modern'?'modern':'paleo',taxon,records});
-   paintCirculation(ctx,camera,{age,grid,model,mode:mode==='modern'?'modern':'paleo',modern,timeSeconds:elapsed});
-   tectonicPaint?.(ctx,camera,age);
+   paintCirculation(ctx,camera,{age:mode==='modern'?0:age,grid:mode==='modern'?present:grid,model:mode==='modern'?(present?presentModel:null):model,mode:mode==='modern'?'modern':'paleo',modern,ocean,timeSeconds:elapsed});
+   tectonicPaint?.(ctx,camera,mode==='modern'?0:age);
    const locations=new Set();
    ctx.beginPath();
    for(const row of records){
@@ -631,7 +734,7 @@ async function exportSnapshot(){
 function paintSourceSlices(){
  if(!manifest)return;
  const buttons=[...manifest.agesMa].reverse().map(age=>{
-  const button=text('button',date(age));button.type='button';button.value=age;
+  const button=text('button',date(age)+(age===0&&manifest.modernAnchor?' · ETOPO 2022':''));button.type='button';button.value=age;
   button.addEventListener('click',()=>{
    stopPlayback();
    if(age<span[state.extent].younger||age>span[state.extent].older)updateExtent('all');
@@ -645,8 +748,6 @@ function paintSourceSlices(){
 
 function paintDiscoveryFilters(){
  if(!state.records.length)return;
- const names=[...new Set(state.records.map(row=>row.taxon))].sort((a,b)=>local(a).localeCompare(local(b),state.lang));
- $('taxa').replaceChildren(...names.map(name=>new Option(name,local(name))));
  const codes=[...new Set(state.records.map(row=>row.countryCode).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),state.lang));
  $('country').replaceChildren(new Option(t('allCountries'),''),...codes.map(code=>new Option(countryName(code),code)));
  $('country').value=state.country;
@@ -672,6 +773,7 @@ function applyLanguage(){
  renderValidation();
  paintDiscoveryFilters();
  refreshDiscoveries();
+ paintTaxonSearch();
  if(state.occurrenceError)$('occurrence-count').textContent=t('occurrencesError');
 }
 
@@ -685,16 +787,28 @@ function buildControls(){
   event.preventDefault();stopPlayback();setAge(state.age+direction*state.precision);persist();
  });
  $('time-number').addEventListener('change',event=>{
-  stopPlayback();setAge(Number(event.target.value),{exact:true});event.target.value=state.age;persist();
+  stopPlayback();setAge(event.target.valueAsNumber,{exact:true});event.target.value=state.age;persist();
  });
- $('precision').addEventListener('change',event=>{state.precision=Number(event.target.value);stopPlayback();setAge(state.age);updateTimeline();});
+ $('stage-select').addEventListener('change',event=>{
+  const unit=intervals.find(item=>item.id===event.target.value);
+  if(unit)jumpIntoInterval(unit);else updateTimeline();
+ });
+ $('precision').addEventListener('change',event=>{state.precision=Number(event.target.value);stopPlayback();updateTimeline();});
  $('extent').addEventListener('change',event=>{ageInteracted=true;stopPlayback();updateExtent(event.target.value);persist();});
- $('method-select').addEventListener('change',event=>{state.method=event.target.value;scheduleDraw();});
- $('field').addEventListener('change',event=>{state.field=event.target.value;mapStatus();scheduleDraw();});
+ $('method-select').value=state.method;
+ $('method-select').addEventListener('change',event=>{state.method=event.target.value;updateTimeline();scheduleDraw();persist();});
+ $('field').value=state.field;
+ $('field').addEventListener('change',event=>{state.field=event.target.value;updateTimeline();mapStatus();scheduleDraw();persist();});
  $('graticule').addEventListener('change',event=>{state.graticule=event.target.checked;scheduleDraw();});
  $('taxon').value=state.taxon;
- $('taxon').addEventListener('input',event=>{state.taxon=event.target.value;refreshDiscoveries();locateTaxon(true);persist();});
- $('taxon-search').addEventListener('submit',event=>{event.preventDefault();locateTaxon();});
+ $('taxon').addEventListener('input',paintTaxonSearch);
+ $('taxon-search').addEventListener('submit',event=>{
+  event.preventDefault();
+  paintTaxonSearch();
+  if(!$('taxon').value.trim()){
+   state.taxon='';refreshDiscoveries();persist();
+  }else if(taxonSuggestions[0])locateSuggestion(taxonSuggestions[0]);
+ });
  $('selected-map-marker').addEventListener('click',()=>{if(state.selected)openFossil(state.selected);});
  $('copy-coordinates').addEventListener('click',async()=>{
   const point=coordinateText(currentPoint(),state.zoom);
@@ -819,10 +933,7 @@ map.addEventListener('pointermove',event=>{
   if(seekPosition&&Math.hypot(event.clientX-seekPosition.x,event.clientY-seekPosition.y)>5)seekPosition.tap=false;
  }else{
   probe=point;updateCoordinateReadout();
-  const p=state.camera&&locatePoint(point.x,point.y,state.camera);
-  const m=modelForGrid();
-  $('probe').textContent=p?coordinate(p.latitude,p.longitude)+(m&&state.mode==='paleo'
-   ?' · '+format(Math.round(state.field==='difference'?Math.abs(heightAt(p,state.grid,m)-heightAt(p,state.grid,m,true)):heightAt(p,state.grid,m)),0)+' m':''):'';
+  updateProbe();
  }
 });
 map.addEventListener('pointerleave',()=>{probe=null;$('probe').textContent='';updateCoordinateReadout();});
@@ -833,7 +944,9 @@ map.addEventListener('pointerup',event=>{
  const bounds=map.getBoundingClientRect(),x=event.clientX-bounds.left,y=event.clientY-bounds.top;
  const hit=state.markerZones.findLast(item=>Math.hypot(item.x-x,item.y-y)<=item.radius+6);
  if(hit)openFossil(hit.selected&&state.selected?state.selected:hit.item);
- else if(state.camera){pinnedPoint=locatePoint(x,y,state.camera);updateCoordinateReadout();}
+ else if(state.camera){
+  pinnedPoint=locatePoint(x,y,state.camera);updateCoordinateReadout();updateProbe(state.camera,modelForGrid(),{x,y});
+ }
 });
 map.addEventListener('pointercancel',event=>{pointers.delete(event.pointerId);seekPosition=null;});
 map.addEventListener('wheel',event=>{
@@ -848,8 +961,6 @@ map.addEventListener('keydown',event=>{
  else if(['=','+','-'].includes(event.key)){event.preventDefault();zoomBy(event.key==='-'?1/1.25:1.25);}
 });
 new ResizeObserver(scheduleDraw).observe(map);
-buildControls();applyLanguage();updateExtent(state.extent);setMode(state.mode);setProjection(state.projection);scheduleDraw();
-
 const manifestReady=fetchJSON('manifest.json').then(value=>{
  manifest=value;
  paintSourceSlices();
@@ -869,14 +980,16 @@ const manifestReady=fetchJSON('manifest.json').then(value=>{
  mapStatus();
  return null;
 });
-fetchJSON('model-validation.json').then(value=>{state.training=value;renderValidation();scheduleDraw();})
- .catch(()=>{state.trainingError=true;renderValidation();});
+buildControls();applyLanguage();updateExtent(state.extent);setMode(state.mode);setProjection(state.projection);scheduleDraw();
+fetchJSON('model-validation.json').then(value=>{state.training=value;scheduleDraw();}).catch(()=>{});
 fetchJSON('occurrences.json').then(data=>{
  state.records=data.records;
  paintDiscoveryFilters();
- if(state.taxon&&!params.has('age')&&!ageInteracted)locateTaxon();
  refreshDiscoveries();
-}).catch(()=>{state.occurrenceError=true;$('occurrence-count').textContent=t('occurrencesError');});
+ paintTaxonSearch();
+ const sharedTaxon=taxonSuggestions.find(row=>taxonAliases(row).includes(key(state.taxon)));
+ if(sharedTaxon&&!params.has('age')&&!ageInteracted)locateSuggestion(sharedTaxon);
+}).catch(()=>{state.occurrenceError=true;$('occurrence-count').textContent=t('occurrencesError');paintTaxonSearch();});
 fetch(new URL('./data/stratigraphy.json',import.meta.url)).then(response=>{
  if(!response.ok)throw Error('HTTP '+response.status);
  return response.json();
@@ -885,3 +998,10 @@ const modern=new Image();
 modern.onload=()=>{state.modern=modern;mapStatus();scheduleDraw();};
 modern.onerror=()=>{state.modernError=true;mapStatus();};
 modern.src=sourcePath('modern-land.png');
+
+const oceanReady=new Promise(resolve=>{
+ const ocean=new Image();
+ ocean.onload=()=>{state.ocean=ocean;scheduleDraw();resolve(ocean);};
+ ocean.onerror=()=>resolve(null);
+ ocean.src=sourcePath('modern-ocean.png');
+});

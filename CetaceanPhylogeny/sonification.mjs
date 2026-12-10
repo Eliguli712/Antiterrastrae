@@ -1,4 +1,4 @@
-import {renderStrataShelf} from './strata-shelf.mjs';
+import {renderStrataShelf,renderStandardStrata,markStandardStrata} from './strata-shelf.mjs';
 import { COLORS, normalise } from './tree-engine.mjs';
 import {prepareAtlasTree} from './tree-supplements.mjs';
 import {chineseTaxonAliases,localTaxonName} from './taxon-labels.mjs';
@@ -335,34 +335,30 @@ function renderTimeframePicker(){
 }
 
 function renderStrata() {
- const strip=$('score-strata');
- renderStrataShelf($('all-score-strata'),{units:state.units,language:state.lang,older:state.root.age,
+ const strip=$('score-strata'),older=state.root.age;
+ renderStandardStrata(strip,{units:state.units,language:state.lang,older,onSelect:(unit,{midpoint})=>{
+  state.repeat++;pause();setCurrentCue(null);updatePosition(midpoint);
+  openGeologyContext(unit,state.lang);
+ }});
+ markStandardStrata(strip,state.age);
+ renderStrataShelf($('all-score-strata'),{units:state.units,language:state.lang,older,
   onSelect:unit=>openGeologyContext(unit,state.lang)});
- strip.replaceChildren();
- const groups=['period','epoch','age'].map(rank=>state.units.filter(unit=>unit.rank===rank));
- groups.push(state.climateEvents);
- for(const units of groups) {
-  const visible=units.filter(unit=>unit.younger<state.root.age).sort((a,b)=>b.older-a.older);
-  if(!visible.length)continue;
-  const row=html('div');row.className='score-strata-row';
-  const climate=units===state.climateEvents;
-  if(climate){
-   const heading=html('span',text('climateEvents'));
-   heading.id='score-climate-label';
-   row.id='score-climate-events';
-   row.setAttribute('role','group');
-   row.setAttribute('aria-labelledby',heading.id);
-   row.append(heading);
-  }
-  for(const unit of visible){
-   const label=geologyName(unit),button=html('button',label);
-   button.type='button';
-   if(!climate)button.dataset.unit=unit.id;
-   button.title=label+' · '+ma(unit.older,3)+' → '+ma(unit.younger,3);
-   bindGeology(button,unit,button.title);row.append(button);
-  }
-  strip.append(row);
+ const climate=state.climateEvents.filter(unit=>unit.younger<older).sort((a,b)=>b.older-a.older);
+ if(!climate.length)return;
+ const row=html('div');row.className='score-strata-row';
+ const heading=html('span',text('climateEvents'));
+ heading.id='score-climate-label';
+ row.id='score-climate-events';
+ row.setAttribute('role','group');
+ row.setAttribute('aria-labelledby',heading.id);
+ row.append(heading);
+ for(const unit of climate){
+  const label=geologyName(unit),button=html('button',label);
+  button.type='button';
+  button.title=label+' · '+ma(unit.older,3)+' → '+ma(unit.younger,3);
+  bindGeology(button,unit,button.title);row.append(button);
  }
+ strip.append(row);
 }
 function renderChart() {
  const chart=$('chart'),age=state.root.age,left=35,barSpan=maPerBar(),barCount=Math.ceil(age/barSpan);
@@ -630,6 +626,7 @@ function updatePosition(age,{playheadOnly=false}={}) {
  const x=pixelAt(state.age);
  cursor?.setAttribute('x1',x);cursor?.setAttribute('x2',x);cursorPoint?.setAttribute('cx',x);
  if(playheadOnly)return;
+ markStandardStrata($('score-strata'),state.age);
  $('play-age').textContent=state.age<1e-7?text('present'):ma(state.age);
  const beat=Math.min(Math.ceil(state.root.age/state.scale)-1,Math.floor(elapsed(state.age)/state.scale+1e-9));
  const bar=Math.floor(beat/BEATS_PER_BAR)+1;

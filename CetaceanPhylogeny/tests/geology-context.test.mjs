@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {findGeologicalUnit,geologicalAge,geologicalName,geologyBrowseHTML} from '../geology-context.mjs';
 import {geologicalEvidence} from '../geology-evidence.mjs';
+import {standardBandGeometry} from '../strata-shelf.mjs';
 
 const {units,events}=JSON.parse(readFileSync(new URL('../data/stratigraphy.json',import.meta.url)));
 
@@ -33,6 +34,24 @@ test('geological ages use a single interval at shared boundaries and express Hol
  const holoceneAge=units.find(unit=>unit.id==='Meghalayan');
  assert.equal(geologicalAge(holoceneAge,'en'),'4.2–0 ka');
  assert.equal(geologicalName(chattian,'zh'),'夏特期');
+ assert.equal(geologicalAge(units.find(unit=>unit.id==='Pleistocene'),'en'),'2.58–0.0117 Ma');
+});
+
+test('international timing bands preserve shared boundaries and very short ages',()=>{
+ const from=54.599363442687995,to=0;
+ const at=id=>standardBandGeometry(units.find(unit=>unit.id===id),from,to);
+ const endings=['Paleogene','Oligocene','Chattian'].map(at);
+ const beginnings=['Neogene','Miocene','Aquitanian'].map(at);
+ assert.ok(endings.every(unit=>unit.end===23.04&&unit.right===endings[0].right));
+ assert.ok(beginnings.every(unit=>unit.start===23.04&&unit.left===beginnings[0].left));
+ assert.ok(Math.abs(endings[0].right+beginnings[0].left-100)<1e-10);
+ const recent=at('Meghalayan');
+ assert.ok(100-recent.left>0&&100-recent.left<.01);
+ for(const rank of ['period','epoch','age']){
+  const width=units.filter(unit=>unit.rank===rank).map(unit=>standardBandGeometry(unit,from,to))
+   .filter(Boolean).reduce((sum,unit)=>sum+100-unit.left-unit.right,0);
+  assert.ok(Math.abs(width-100)<1e-10,rank);
+ }
 });
 
 test('regional context recognizes a named formation independently of local age calibration',()=>{

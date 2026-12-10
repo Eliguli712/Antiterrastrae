@@ -1,5 +1,7 @@
 // The natural spline minimizes integrated squared temporal curvature at the source ages.
 // Limiting its knot derivatives gives a monotone Hermite segment between each pair of maps.
+import {learnedHeight} from './paleomap-ml.mjs';
+import {learnedFit} from './paleomap-ml-fit.mjs';
 
 function naturalSecondDerivatives(ages, values) {
   const last = ages.length - 1;
@@ -32,7 +34,7 @@ export function prepareTemporalModel(ages, ageMa, {method = 'variational', blend
   if (ages.length < 2 || [...ages].some(age => !Number.isFinite(age)) || new Set(ages).size !== ages.length) {
     throw new RangeError('At least two distinct, finite source ages are required.');
   }
-  if (!['linear', 'variational'].includes(method) || !Number.isFinite(blend) || blend < 0 || blend > 1) {
+  if (!['linear', 'variational', 'learned'].includes(method) || !Number.isFinite(blend) || blend < 0 || blend > 1) {
     throw new RangeError('Use a valid interpolation method and a blend from 0 to 1.');
   }
   const order = Array.from(ages, (_, index) => index).sort((a, b) => ages[a] - ages[b]);
@@ -114,7 +116,11 @@ export function prepareTemporalModel(ages, ageMa, {method = 'variational', blend
     return linear + blend * (curve - linear);
   };
   const appliedBlend = method === 'linear' ? 0 : blend;
+  const learnedWeights=method==='learned'?learnedFit.weights:null;
+  const learnedSample=(grids,index)=>learnedHeight(
+    grids[before<0?younger:before][index],grids[younger][index],grids[older][index],
+    grids[after<0?older:after][index],t,intervalMa,neighborGaps.before,neighborGaps.after,learnedWeights);
   return {isAnchor, youngerMa, olderMa, intervalMa, t, neighborIndices, neighborGaps, linearWeights,
-    weights, derivativeWeights, blend: appliedBlend,
-    sample: appliedBlend === 0 ? linearSample : variationalSample, linearSample};
+    weights, derivativeWeights, blend: appliedBlend,learnedWeights,
+    sample: learnedWeights?learnedSample:appliedBlend===0?linearSample:variationalSample, linearSample};
 }

@@ -197,5 +197,38 @@
     "archiveSha256": "ab360184d8260a815ef5ed6b8b4e0abdbf99ef5ee8aa87dfd070af323ceb42da",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "modernAnchor": {
+    "file": "etopo2022-modern.i16.gz",
+    "sha256": "365b2f95bdad36d949bb869be3c2430c4f03e283f68ec0d4e2311bb0ef55cec1",
+    "previewFile": "etopo2022-modern.preview.i16.gz",
+    "previewSha256": "8ec728dfdc31f0e5c70aed3d2f5f31d4111c429fc076368297ab8be21ec5f4ee",
+    "minimumMetres": -10558,
+    "maximumMetres": 7384,
+    "differentAntimeridianRows": 0,
+    "source": "NOAA NCEI ETOPO 2022 v1, 60 arc-second global ice-surface elevation",
+    "sourceURL": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+    "doi": "10.25921/fd45-gt74",
+    "sourceResolutionArcseconds": 60,
+    "verticalReference": "EGM2008 geoid",
+    "resampling": "Average the four neighbouring 60-arcsecond cells at 0.1° grid nodes. Use a circular mean of the nearest latitude ring at each pole. Round to integer metres. The 0.5° preview retains every fifth node.",
+    "subsets": [
+      {
+        "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.nc?z%5B0%3A6%3A10794%5D%5B0%3A6%3A21594%5D",
+        "elevationSha256": "641c56dd606d822830ed9e52862bfa545a3d3af0a15d084b378ed9ea45496fd7"
+      },
+      {
+        "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.nc?z%5B0%3A6%3A10794%5D%5B5%3A6%3A21599%5D",
+        "elevationSha256": "b62fe92600511c47160f62e35321b176cca760eee51be694dbbf50c2c31076f0"
+      },
+      {
+        "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.nc?z%5B5%3A6%3A10799%5D%5B0%3A6%3A21594%5D",
+        "elevationSha256": "6a2f3efeff994808f7a51264fcf51d3244a8a81733196ccec8703050309f43cd"
+      },
+      {
+        "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.nc?z%5B5%3A6%3A10799%5D%5B5%3A6%3A21599%5D",
+        "elevationSha256": "4092e64b80d4630a1df3d9ad4f3dc67b8c5f92285cc581ed14d3e41bc1693867"
+      }
+    ]
   }
 }

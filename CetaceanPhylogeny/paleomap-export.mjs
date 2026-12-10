@@ -3,6 +3,7 @@ import { prepareTemporalModel } from './paleomap-model.mjs';
 import { mapGraticule, paintGraticule } from './paleomap-geography.mjs';
 import { playBreakcoreBar } from './breakcore-music.mjs';
 import { prepareAtlasTree } from './tree-supplements.mjs';
+import { paintPressureScale } from './paleomap-pressure.mjs';
 
 const copy = {
  en:{title:'Export an animation',size:'Resolution',duration:'Duration',mp4:'MP4 with music',gif:'GIF (silent)',cancel:'Cancel',credit:'Music: Evolution in Sound, Coda breakcore. Orchestrated over the selected geological span.',render:'Rendering',prepare:'Preparing source layers and soundtrack…',done:'Export downloaded.',canceled:'Export cancelled.',error:'Export could not finish.',codec:'MP4 encoding is unavailable in this browser. Try current desktop Chrome or Safari, or export GIF.',age:'Ma'},
@@ -44,10 +45,10 @@ function makeFramePainter(snapshot,width,height,language,readback=false) {
    if(key!==gridKey){grid=next;gridKey=key;}
   }
   const model=grid?prepareTemporalModel(grid.ages,age,{
-   method:snapshot.mode==='difference'?'variational':snapshot.method,
+   method:snapshot.mode==='difference'?'learned':snapshot.method,
    blend:snapshot.blend,
   }):null;
-  relief.draw(camera,{grid,model,modern:snapshot.modern,mode:snapshot.mode,graticule:false});
+  relief.draw(camera,{grid,model,modern:snapshot.modern,satellite:snapshot.satellite,ocean:snapshot.ocean,present:age===0,mode:snapshot.mode,graticule:false});
   // The WebGL view can switch to a precision or context-loss canvas.
   const source = [...holder.querySelectorAll('canvas')].find(canvas=>!canvas.hidden)??relief.canvas;
   context.setTransform(1,0,0,1,0,0);
@@ -69,6 +70,9 @@ function makeFramePainter(snapshot,width,height,language,readback=false) {
   context.fillRect(margin,margin,textWidth+margin*1.35,68*scale);
   context.fillStyle='#e9f7f7';
   context.fillText(caption,margin*1.67,margin+12*scale);
+  if(snapshot.pressureLabel&&grid)paintPressureScale(context,{
+   x:margin*1.8,y:height-48*scale,width:Math.min(width*.48,400*scale),scale,label:snapshot.pressureLabel,language,
+  });
   if(snapshot.title){
    context.font=Math.round(20*scale)+'px system-ui, sans-serif';
    context.textAlign='right';

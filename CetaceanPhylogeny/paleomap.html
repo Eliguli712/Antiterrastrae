@@ -35,13 +35,21 @@
     <div class="switch" aria-label="Map projection" data-map-aria="projection"><button id="flat" type="button" aria-pressed="true" data-map-copy="flat">Equal-area map</button><button id="globe" type="button" aria-pressed="false" data-map-copy="globe">Spherical globe</button></div>
     <button id="fit" type="button" data-map-copy="reset">Reset view</button>
    </div>
-   <div class="paleomap-chronology"><output id="map-age-tag">55 Mya</output><span id="map-chronostratigraphy"></span></div>
+   <div class="paleomap-chronology"><output id="map-age-tag">55 Mya</output><dl id="map-chronostratigraphy"></dl></div>
    <div class="map-stage" id="map-stage" tabindex="0" role="group" aria-label="Interactive map. Use arrow keys to pan and plus or minus to zoom." data-map-aria="interactive">
     <canvas id="relief" aria-hidden="true"></canvas>
     <canvas id="points" aria-hidden="true"></canvas>
     <button id="selected-map-marker" class="selected-map-marker" type="button" hidden></button>
     <div class="map-readout"><output id="map-status" role="status" data-map-copy="loadingGrid">Loading paleogeographic grids…</output><output id="probe"></output></div>
     <div class="zoom" aria-label="Map zoom" data-map-aria="zoom"><button id="zoom-in" type="button" aria-label="Zoom in" data-map-aria="zoomIn">+</button><button id="zoom-out" type="button" aria-label="Zoom out" data-map-aria="zoomOut">−</button></div>
+   </div>
+   <div class="map-search-panel">
+    <form id="taxon-search" class="taxon-search" role="search" aria-label="Find a fossil species" data-map-aria="find">
+     <label for="taxon"><span data-map-copy="find">Find a species or genus</span><input id="taxon" type="search" placeholder="Scientific or Chinese name" data-map-placeholder="searchPlaceholder" aria-controls="taxon-results" autocomplete="off"></label>
+     <button class="primary" type="submit" data-map-copy="findAndLocate">Locate</button>
+    </form>
+    <p class="fine" id="taxon-search-status" role="status" hidden></p>
+    <ul class="taxon-results" id="taxon-results" hidden></ul>
    </div>
    <div class="map-coordinates">
     <output id="coordinate-value"></output><button id="copy-coordinates" type="button" data-map-copy="copyCoordinates">Copy coordinates</button>
@@ -60,6 +68,7 @@
      <button id="play" class="primary" type="button" aria-pressed="false" data-map-copy="play">Play</button>
      <label><span data-map-copy="step">Sampling step</span><select id="precision"><option value="0.1" data-map-copy="step100k">100,000 years</option><option value="0.01" data-map-copy="step10k">10,000 years</option><option value="0.0001" data-map-copy="step100">100 years</option></select></label>
      <label><span data-map-copy="ageMa">Age (Ma)</span><input id="time-number" type="number" step="any" min="0" max="55" value="55"></label>
+     <label><span data-map-copy="internationalStage">International stage</span><select id="stage-select" disabled></select></label>
      <label><span data-map-copy="extent">Time span</span><select id="extent"><option value="miocene" data-map-copy="miocene">Langhian through Tortonian</option><option value="all" selected data-map-copy="all">Full range · 55 Ma to present</option></select></label>
     </div>
     <div class="strata-shelf" id="all-map-strata"></div>
@@ -69,8 +78,8 @@
   <aside class="side-panel">
    <section class="controls-panel" aria-labelledby="layers-title">
     <h2 id="layers-title" data-map-copy="layers">Reconstruction layers</h2>
-    <label><span data-map-copy="method">Time interpolation</span><select id="method-select"><option value="variational" data-map-copy="variational">Constrained variational interpolation</option><option value="linear" data-map-copy="linear">Linear interpolation</option></select></label>
-    <label><span data-map-copy="terrainLayer">Terrain layer</span><select id="field"><option value="terrain" data-map-copy="terrain">Elevation and depth</option><option value="difference" data-map-copy="difference">Variational–linear difference</option></select></label>
+    <label><span data-map-copy="method">Time interpolation</span><select id="method-select"><option value="learned" data-map-copy="learned">Trained relief model</option><option value="variational" data-map-copy="variational">Constrained variational interpolation</option><option value="linear" data-map-copy="linear">Linear interpolation</option></select></label>
+    <label><span data-map-copy="terrainLayer">Terrain layer</span><select id="field"><option value="terrain" data-map-copy="terrain">Elevation and depth</option><option value="pressure" data-map-copy="seafloorPressure">Seafloor hydrostatic pressure</option><option value="difference" data-map-copy="difference">Variational–linear difference</option></select></label>
     <label class="check"><input type="checkbox" id="graticule" checked> <span data-map-copy="graticule">Show graticule</span></label>
     <div id="circulation-layers"></div>
     <p class="muted fine" data-map-copy="cadence">Source maps are 5 million years apart. Finer steps sample the interpolation. The source evidence still governs geological uncertainty.</p>
@@ -81,11 +90,6 @@
    <section class="controls-panel" id="paleomap-export"></section>
    <section class="controls-panel discoveries" aria-labelledby="discoveries-title">
     <h2 id="discoveries-title" data-map-copy="discoveries">Fossil discovery regions</h2>
-    <form id="taxon-search" class="taxon-search">
-     <label><span data-map-copy="find">Find a species or genus</span><input id="taxon" type="search" list="taxa" placeholder="Scientific or Chinese name" data-map-placeholder="searchPlaceholder" autocomplete="off"></label>
-     <button type="submit" data-map-copy="findAndLocate">Locate</button>
-    </form>
-    <datalist id="taxa"></datalist>
     <label><span data-map-copy="country">Discovery country or region</span><select id="country"><option value="" data-map-copy="allCountries">All countries and regions</option></select></label>
     <label class="check"><input type="checkbox" id="active-only" checked> <span data-map-copy="activeOnly">Only records overlapping the selected age</span></label>
     <p id="occurrence-count" class="muted fine" role="status" data-map-copy="loadingOccurrences">Loading fossil records…</p>
@@ -97,9 +101,9 @@
  <section id="method" class="method-panel" aria-labelledby="method-title">
   <h2 id="method-title" data-map-copy="methods">Data and methods</h2>
   <div class="method-grid">
-   <div><h3 data-map-copy="reliefMethod">Terrain and age</h3><p data-map-copy="terrainDescription">Scotese and Wright’s PALEOMAP PaleoDEM provides 0.1° grids every 5 Ma from 55 Ma to the present. Intermediate terrain is estimated on the same geographic grid. Source-age grid values are preserved.</p><div class="source-links"><a href="https://zenodo.org/records/5460860" data-map-copy="sourceCredit">PALEOMAP data, credit, and license</a><a href="https://zenodo.org/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip?download=1" data-map-copy="archive">Download the official NetCDF archive</a><a href="https://stratigraphy.org/chart/" data-map-copy="ics">International Chronostratigraphic Chart</a></div></div>
+   <div><h3 data-map-copy="reliefMethod">Terrain and age</h3><p data-map-copy="terrainDescription">Scotese and Wright’s PALEOMAP PaleoDEM provides 0.1° grids every 5 Ma from 55 Ma to the present. Intermediate terrain is estimated on the same geographic grid. Source-age grid values are preserved.</p><div class="source-links"><a href="https://zenodo.org/records/5460860" data-map-copy="sourceCredit">PALEOMAP data, credit, and license</a><a href="https://zenodo.org/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip?download=1" data-map-copy="archive">Download the official NetCDF archive</a><a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model" data-map-copy="modernDataset">NOAA ETOPO 2022 present-day relief</a><a href="https://stratigraphy.org/chart/" data-map-copy="ics">International Chronostratigraphic Chart</a></div></div>
    <div><h3 data-map-copy="fitTitle">Model fit and validation</h3><p data-map-copy="fitDescription">The variational model constrains temporal curvature and slopes between source maps. Omitted slices and a linear baseline measure model differences. The difference layer shows the absolute gap between the two methods.</p><div id="validation"></div></div>
-   <div><h3 data-map-copy="fossilCoords">Fossil coordinates</h3><p data-map-copy="fossilDescription">The Paleobiology Database provides discovery regions, formations, and paleocoordinates. Paleocoordinates use the midpoint of the fossil age range and a different plate model from the PALEOMAP terrain. Modern land outlines are from Natural Earth.</p><div class="source-links"><a href="https://paleobiodb.org/navigator/">PBDB Navigator</a><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/" data-map-copy="naturalEarth">Natural Earth modern outlines</a></div></div>
+   <div><h3 data-map-copy="fossilCoords">Fossil coordinates</h3><p data-map-copy="fossilDescription">The Paleobiology Database provides discovery regions, formations, and paleocoordinates. Paleocoordinates use the midpoint of the fossil age range and a different plate model from the PALEOMAP terrain. Modern land outlines are from Natural Earth.</p><div class="source-links"><a href="https://paleobiodb.org/navigator/">PBDB Navigator</a><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/" data-map-copy="naturalEarth">Natural Earth modern outlines</a><a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/">Natural Earth · 1:10m ocean</a></div></div>
   </div>
  </section>
 </main>

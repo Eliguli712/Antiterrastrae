@@ -1,3 +1,8 @@
+import {pressureAtDepth,pressureGLSL,pressureRGB} from './paleomap-pressure.mjs';
+import {learnedReliefGLSL} from './paleomap-ml.mjs';
+import {fitModernSatellite} from './modern-satellite.mjs';
+import {marineAt} from './paleomap-modern-water.mjs';
+
 const radians = Math.PI / 180;
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 export function wrapLongitude(longitude) {
@@ -77,9 +82,10 @@ precision highp int;
 precision highp isampler2DArray;
 uniform isampler2DArray u_raster;
 uniform sampler2D u_modern;
+uniform sampler2D u_satellite;
 uniform vec2 u_size, u_flat, u_gap;
 uniform float u_radius, u_longitude, u_latitude, u_t, u_h, u_blend;
-uniform int u_projection, u_mode, u_hasRaster;
+uniform int u_projection, u_mode, u_hasRaster, u_hasSatellite, u_hasOcean;
 uniform vec3 u_right, u_up, u_center;
 uniform vec4 u_grid, u_derivYoung, u_derivOld;
 uniform ivec4 u_indices;
@@ -95,10 +101,13 @@ float limitSlope(float m,float s,float adjacent) {
  if(m*s<=0. || adjacent*s<=0.)return 0.;
  return sign(s)*min(abs(m),1.5*min(abs(s),abs(adjacent)));
 }
+${learnedReliefGLSL}
 vec2 temporal(vec4 v) {
  float a=v[u_indices.y],b=v[u_indices.z];
  float linear=mix(a,b,u_t);
- if(u_blend==0. || u_h==0. || a==b)return vec2(linear);
+ if(u_h==0. || a==b)return vec2(linear);
+ if(u_learned==1)return vec2(learnedHeight(v,a,b,linear),linear);
+ if(u_blend==0.)return vec2(linear);
  float s=(b-a)/u_h;
  float before=u_indices.x<0?s:(a-v[clamp(u_indices.x,0,3)])/u_gap.x;
  float after=u_indices.w<0?s:(v[clamp(u_indices.w,0,3)]-b)/u_gap.y;
@@ -121,6 +130,7 @@ vec3 terrain(float h) {
  if(h<0.)return mix(mix(abyss,ocean,smoothstep(-7000.,-2100.,h)),shelf,smoothstep(-1150.,0.,h));
  return mix(mix(low,mid,smoothstep(0.,1450.,h)),high,smoothstep(1050.,4900.,h));
 }
+${pressureGLSL}
 void main(){
  vec2 pixel=gl_FragCoord.xy-u_size/2.;
  vec2 coord;
@@ -141,13 +151,25 @@ void main(){
  }
  vec3 result;
  if(u_mode==2){
-  float land=texture(u_modern,vec2((coord.x+180.)/360.,(90.-coord.y)/180.)).r;
-  result=mix(vec3(.077,.218,.352),vec3(.35,.54,.43),land);
+  vec2 uv=vec2((coord.x+180.)/360.,(90.-coord.y)/180.);
+  float land=texture(u_modern,uv).r;
+  result=u_hasSatellite==1?texture(u_satellite,uv).rgb:mix(vec3(.077,.218,.352),vec3(.35,.54,.43),land);
  } else if(u_hasRaster==1) {
   vec2 v=relief(coord);
   if(u_mode==1) {
    float d=clamp(log2(1.+abs(v.x-v.y))/9.,0.,1.);
    result=mix(mix(vec3(.071,.205,.33),vec3(.159,.523,.53),d*1.4),vec3(.992,.704,.297),smoothstep(.44,1.,d));
+  }else if(u_mode==3){
+   float p=seafloorPressure(max(0.,-v.x),coord.y);
+   float minor=isobar(p,2.), major=isobar(p,10.);
+   result=terrain(v.x);
+   vec2 uv=vec2((coord.x+180.)/360.,(90.-coord.y)/180.);
+   ivec2 size=textureSize(u_modern,0);
+   ivec2 cell=clamp(ivec2(uv*vec2(size)),ivec2(0),size-1);
+   if(p>.02&&(u_hasOcean==0||texelFetch(u_modern,cell,0).r>.5)){
+    result=pressureColour(p);
+    result=mix(result,vec3(.90,.98,1.),clamp(.20*minor+.30*major,0.,.5));
+   }
   }else{
    result=terrain(v.x);
    vec2 delta=clamp(vec2(dFdx(v.x),dFdy(v.x))*.0025,-.45,.45);
@@ -176,6 +198,7 @@ class WebGLMap {
   this.locations=new Map();
   this.dataTexture=gl.createTexture();
   this.modernTexture=gl.createTexture();
+  this.satelliteTexture=gl.createTexture();
   gl.useProgram(program);
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D_ARRAY,this.dataTexture);
@@ -191,6 +214,14 @@ class WebGLMap {
   gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,1,1,0,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array([0]));
   this.uniform('u_raster','1i',0);
   this.uniform('u_modern','1i',1);
+  gl.activeTexture(gl.TEXTURE2);
+  gl.bindTexture(gl.TEXTURE_2D,this.satelliteTexture);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  this.uniform('u_satellite','1i',2);
  }
  uniform(name,kind,...args) {
   if(!this.locations.has(name))this.locations.set(name,this.gl.getUniformLocation(this.program,name));
@@ -216,11 +247,21 @@ class WebGLMap {
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
   this.modern=image;
  }
+ setSatellite(image){
+  if(!image||image===this.satellite)return;
+  const {gl}=this;
+  gl.activeTexture(gl.TEXTURE2);
+  gl.bindTexture(gl.TEXTURE_2D,this.satelliteTexture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,fitModernSatellite(image,gl.getParameter(gl.MAX_TEXTURE_SIZE)));
+  this.satellite=image;
+ }
  draw(camera,options){
   const gl=this.gl,{canvas}=gl;
-  const {grid,model,modern,mode}=options;
+  const {grid,model,modern,satellite,ocean,present,mode}=options;
   if(grid)this.setGrid(grid);
-  this.setModern(modern);
+  const oceanMask=present&&mode==='pressure'?ocean:null;
+  this.setModern(oceanMask||modern);
+  if(mode==='modern')this.setSatellite(satellite);
   gl.viewport(0,0,canvas.width,canvas.height);
   gl.clearColor(.025,.071,.102,1);
   gl.clear(gl.COLOR_BUFFER_BIT);
@@ -235,8 +276,11 @@ class WebGLMap {
   uniform('u_right','3fv',camera.right);
   uniform('u_up','3fv',camera.up);
   uniform('u_center','3fv',camera.center);
-  uniform('u_mode','1i',mode==='modern'?2:mode==='difference'?1:0);
+  uniform('u_mode','1i',mode==='modern'?2:mode==='difference'?1:mode==='pressure'?3:0);
   uniform('u_hasRaster','1i',Number(Boolean(grid&&model)));
+  uniform('u_hasSatellite','1i',Number(Boolean(satellite&&mode==='modern')));
+  uniform('u_hasOcean','1i',Number(Boolean(oceanMask)));
+  uniform('u_learned','1i',Number(Boolean(model?.learnedWeights)));
   if(grid&&model){
    const s=grid.spec,{before,younger,older,after}=model.neighborIndices;
    uniform('u_grid','4f',s.longitudeStart,s.latitudeStart,s.longitudeStep,s.latitudeStep);
@@ -248,6 +292,11 @@ class WebGLMap {
    uniform('u_gap','2f',model.neighborGaps.before,model.neighborGaps.after);
    uniform('u_derivYoung','4fv',Array.from(model.derivativeWeights.younger));
    uniform('u_derivOld','4fv',Array.from(model.derivativeWeights.older));
+   if(model.learnedWeights){
+    uniform('u_learnedA','4fv',model.learnedWeights.slice(0,4));
+    uniform('u_learnedB','4fv',model.learnedWeights.slice(4,8));
+    uniform('u_learnedC','4fv',model.learnedWeights.slice(8,12));
+   }
   }
   gl.drawArrays(gl.TRIANGLES,0,3);
  }
@@ -264,7 +313,7 @@ function gradient(stops,value,output,index){
 
 class CanvasMap {
  constructor(canvas){this.ctx=canvas.getContext('2d',{alpha:false});}
- draw(camera,{grid,model,modern,mode}) {
+ draw(camera,{grid,model,modern,satellite,ocean,present,mode}) {
   const canvas=this.ctx.canvas,scale=canvas.width/camera.width;
   if(modern&&modern!==this.modern){
    const raster=document.createElement('canvas');
@@ -273,24 +322,48 @@ class CanvasMap {
    this.land=ctx.getImageData(0,0,raster.width,raster.height);
    this.modern=modern;
   }
+  if(mode==='modern'&&satellite&&satellite!==this.satellite){
+   const raster=document.createElement('canvas');
+   raster.width=satellite.width;raster.height=satellite.height;
+   const ctx=raster.getContext('2d');ctx.drawImage(satellite,0,0);
+   this.satellitePixels=ctx.getImageData(0,0,raster.width,raster.height);
+   this.satellite=satellite;
+  }
   const {width,height}=canvas;
   const image=this.ctx.createImageData(width,height);
   const data=image.data;
+  const pressures=mode==='pressure'?new Float32Array(width*height):null;
   const difference=[[0,15,47,76],[55,46,126,134],[300,243,177,76],[900,255,214,132]];
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
    const index=(y*width+x)*4,point=locatePoint((x+.5)/scale,(y+.5)/scale,camera);
    data[index]=7;data[index+1]=22;data[index+2]=32;data[index+3]=255;
    if(!point)continue;
-   if(mode==='modern'&&this.land){
-    const {width:w,height:h,data:mask}=this.land;
+   const image=mode==='modern'&&(satellite?this.satellitePixels:this.land);
+   if(image){
+    const {width:w,height:h,data:mask}=image;
     const px=clamp(Math.floor((point.longitude+180)*w/360),0,w-1),py=clamp(Math.floor((90-point.latitude)*h/180),0,h-1);
-    const land=mask[(py*w+px)*4]/255;
-    data[index]=20+68*land;data[index+1]=55+81*land;data[index+2]=90+21*land;
+    const texel=(py*w+px)*4;
+    if(satellite){data[index]=mask[texel];data[index+1]=mask[texel+1];data[index+2]=mask[texel+2];}
+    else{
+     const land=mask[texel]/255;
+     data[index]=20+68*land;data[index+1]=55+81*land;data[index+2]=90+21*land;
+    }
    }else if(grid&&model){
     const value=heightAt(point,grid,model);
-    if(mode==='difference')gradient(difference,Math.abs(value-heightAt(point,grid,model,true)),data,index);
+    if(pressures&&value<0&&(!present||marineAt(ocean,point))){
+     const pressure=pressureAtDepth(-value,point.latitude);
+     pressures[index/4]=pressure;
+     data.set(pressureRGB(pressure),index);
+    }else if(mode==='difference')gradient(difference,Math.abs(value-heightAt(point,grid,model,true)),data,index);
     else gradient(stops,value,data,index);
    }
+  }
+  if(pressures)for(let y=1;y<height;y++)for(let x=1;x<width;x++){
+   const i=y*width+x, p=pressures[i],left=pressures[i-1],above=pressures[i-width];
+   if(Math.min(p,left,above)<.02||Math.max(Math.abs(p-left),Math.abs(p-above))>.45)continue;
+   const crossed=interval=>[left,above].some(other=>Math.floor(p/interval)!==Math.floor(other/interval));
+   const alpha=crossed(10) ? .43 : crossed(2) ? .20 : 0;
+   if(alpha)for(let k=0;k<3;k++)data[4*i+k]=data[4*i+k]*(1-alpha)+245*alpha;
   }
   this.ctx.putImageData(image,0,0);
  }

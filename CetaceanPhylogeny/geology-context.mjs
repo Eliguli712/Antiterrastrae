@@ -56,6 +56,17 @@ const chineseNames = {
   Calabrian:'卡拉布里亚期', Chibanian:'千叶期', UpperPleistocene:'晚更新世', Greenlandian:'格陵兰期',
   Northgrippian:'诺斯格里皮安期', Meghalayan:'梅加拉亚期',
 };
+const greekNames = {
+  Paleogene:'Παλαιογενές', Neogene:'Νεογενές', Quaternary:'Τεταρτογενές',
+  Paleocene:'Παλαιόκαινο', Eocene:'Ηώκαινο', Oligocene:'Ολιγόκαινο', Miocene:'Μειόκαινο',
+  Pliocene:'Πλειόκαινο', Pleistocene:'Πλειστόκαινο', Holocene:'Ολόκαινο',
+  Danian:'Δάνιο', Selandian:'Σελλάνδιο', Thanetian:'Θανέτιο', Ypresian:'Υπρέσιο', Lutetian:'Λουτήτιο',
+  Bartonian:'Βαρτόνιο', Priabonian:'Πριαμπόνιο', Rupelian:'Ρουπέλιο', Chattian:'Χάττιο',
+  Aquitanian:'Ακουιτάνιο', Burdigalian:'Βουρδιγάλιο', Langhian:'Λάγγιο', Serravallian:'Σερραβάλλιο',
+  Tortonian:'Τορτόνιο', Messinian:'Μεσσήνιο', Zanclean:'Ζαγκλίο', Piacenzian:'Πιακένζιο',
+  Gelasian:'Γελάσιο', Calabrian:'Καλάβριο', Chibanian:'Τσιμπάνιο', UpperPleistocene:'Ανώτερο Πλειστόκαινο',
+  Greenlandian:'Γροιλανδικό', Northgrippian:'Νορθγκρίπιο', Meghalayan:'Μεγκαλάγιαν',
+};
 
 const localeCopy = lang => copy[lang] ?? copy.en;
 const localized = (value, lang) => typeof value === 'string' ? value : value?.[lang] || value?.en;
@@ -74,13 +85,18 @@ export function geologicalName(unit, lang) {
     const country = /^[A-Z]{2}$/.test(unit.country || '') ? new Intl.DisplayNames([lang], {type:'region'}).of(unit.country) : unit.country;
     return [unit.formation || name, unit.member, unit.region, country].filter(Boolean).join(' · ') || localeCopy(lang).regional;
   }
-  return (lang === 'zh' && (unit.name?.zh || chineseNames[unit.id] || chineseNames[name])) || name || unit.id || localeCopy(lang).event;
+  const id = unit.id || name;
+  const fallback = id === 'UpperPleistocene'
+    ? (lang === 'de' ? 'Oberpleistozän' : 'Upper Pleistocene') : name;
+  if (lang === 'zh') return unit.name?.zh || chineseNames[id] || fallback || id || localeCopy(lang).event;
+  if (lang === 'el') return unit.name?.el || greekNames[id] || fallback || id || localeCopy(lang).event;
+  return fallback || id || localeCopy(lang).event;
 }
 
 export function geologicalAge(unit, lang) {
   if (![unit.older, unit.younger].every(Number.isFinite)) return localeCopy(lang).invalidAge;
   const unitScale = unit.older > 0 && unit.older < 0.1 ? 1000 : 1;
-  const decimals = unitScale === 1000 ? 2 : 3;
+  const decimals = unitScale === 1000 ? 2 : 4;
   const format = value => new Intl.NumberFormat(lang, {maximumFractionDigits:decimals}).format(value * unitScale);
   const text = unit.older === unit.younger ? format(unit.older) : `${format(unit.older)}–${format(unit.younger)}`;
   return text + (unitScale === 1000 ? ' ka' : ' Ma');

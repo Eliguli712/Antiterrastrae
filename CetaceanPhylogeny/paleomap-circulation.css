@@ -1,6 +1,12 @@
 .circulation-scenarios { margin:.8rem 0 0; border-top:1px solid var(--line); padding-top:.65rem; }
 .circulation-scenarios > summary { cursor:pointer; font-weight:650; color:var(--accent); }
 .circulation-options { margin-top:.62rem; }
+.circulation-options [data-flow] > span::before { content:''; display:inline-block; margin-inline-end:.42rem; width:.64rem; height:.4rem; border-radius:.2rem; background:var(--flow-swatch); }
+.circulation-options [data-flow='current'] { --flow-swatch:#70e8e3; }
+.circulation-options [data-flow='monsoon'] { --flow-swatch:#ffc978; }
+.circulation-options [data-flow='wind'] { --flow-swatch:#c9b5ff; }
+.circulation-season { display:grid; grid-template-columns:1fr; gap:.22rem; margin:.34rem 0 .43rem .98rem; color:var(--muted); font-size:.79rem; }
+.circulation-season > select { width:100%; }
 .circulation-phase { display:grid; grid-template-columns:auto minmax(4rem,1fr) auto; gap:.45rem; align-items:center; color:var(--muted); font-size:.79rem; }
 .circulation-phase > input { min-width:3rem; }
 .circulation-phase > output { font-variant-numeric:tabular-nums; }

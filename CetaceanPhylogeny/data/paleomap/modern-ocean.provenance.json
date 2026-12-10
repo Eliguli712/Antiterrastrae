@@ -1,0 +1,16 @@
+{
+  "source": "Natural Earth 1:10m Ocean, version 5.1.1",
+  "sourceURL": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/",
+  "sourceArchive": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_ocean.zip",
+  "sourceArchiveSha256": "db626fcd5d50b096b156c78a2cc95011b39f32a61b4e47d147e3f7a77b8b2719",
+  "license": "Public domain",
+  "licenseURL": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "projection": "EPSG:4326, global equirectangular",
+  "registration": "Centers of 0.1\u00b0 cells, west-to-east columns, north-to-south rows",
+  "width": 3600,
+  "height": 1800,
+  "description": "255 for cell centers inside marine polygons, 0 otherwise",
+  "inlandCorrection": "Excluded 1 isolated Caspian component(s), including Garabogaz Aylagy, present in Natural Earth's ocean layer.",
+  "file": "modern-ocean.png",
+  "sha256": "7ae4066a198ebfc33d141be8a402887d6170364fdce3250aac7ba747e6f5b7a2"
+}
