@@ -1,8 +1,9 @@
-import {greekTaxonKey} from './taxon-labels.mjs';
+import {greekTaxonKey,greekTaxonSources,localTaxonAliases,localTaxonName} from './taxon-labels.mjs';
+import {scoreGreek,scoreGreekGroups,scoreGreekAccessible,scoreGreekConvergence} from './sonification-el.mjs';
+import {polytonicGreek,polytonicLocale} from './greek-polytonic.mjs';
 import {renderStrataShelf,renderStandardStrata,markStandardStrata} from './strata-shelf.mjs';
 import { COLORS, normalise } from './tree-engine.mjs';
 import {prepareAtlasTree} from './tree-supplements.mjs';
-import {localTaxonAliases,localTaxonName} from './taxon-labels.mjs';
 import { measureBranchPalette } from './branch-palette.mjs';
 import {createSoundtrack,noteFrequency} from './soundtrack.mjs';
 import {branchPitch,playBranchMotif} from './branch-music.mjs';
@@ -114,8 +115,14 @@ const state={lang:language(),age:null,root:null,nodes:[],tips:[],units:[],climat
  scope:'full',groups:new Set(FILTER_GROUPS),selectedTaxa:new Set(),recent:[],rowCount:0,scale:.25,division:2,repeat:0,events:[],frame:0,lastCue:null,timeframe:null};
 let sourceTree, recentPlacements=[];
 const taxaByName=new Map(), taxaByAlias=new Map();
-const ghostText=()=>GHOST_COPY[state.lang]||GHOST_COPY.en;
+const greekGhostCopy=polytonicLocale(GHOST_COPY.el);
+const ghostText=()=>state.lang==='el'?greekGhostCopy:GHOST_COPY[state.lang]||GHOST_COPY.en;
+const scoreOccurrenceLabel=id=>state.lang==='el'?polytonicGreek(pbdbOccurrenceLabel(id,'el')):pbdbOccurrenceLabel(id,state.lang);
 function text(key){
+ const label=copyForKey(key);
+ return state.lang==='el'?(scoreGreek[key]??polytonicGreek(label??key)):label;
+}
+function copyForKey(key){
  if(selectionCopy.en[key])return selectionCopy[state.lang][key];
  if(timeframeCopy.en[key])return timeframeCopy[state.lang][key];
  if(mixCopy.en[key])return mixCopy[state.lang][key]||mixCopy.en[key];
@@ -135,7 +142,7 @@ function number(value,digits=2){
 }
 const ma=(n,d)=>number(n,d)+' Ma';
 const older=(a,b)=>Math.max(a,b), younger=(a,b)=>Math.min(a,b);
-const groupName=group=>(LEGEND[group]||LEGEND.other)[LANGS.indexOf(state.lang)];
+const groupName=group=>state.lang==='el'?scoreGreekGroups[group]??scoreGreekGroups.other:(LEGEND[group]||LEGEND.other)[LANGS.indexOf(state.lang)];
 const midi=group=>(LEGEND[group]||LEGEND.other)[4];
 const pitch=m=>['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][m%12]+(Math.floor(m/12)-1);
 const boundSpan=r=>r&&[older(...r),younger(...r)];
@@ -560,8 +567,11 @@ function renderLayerPanel(){
   listen.addEventListener('click',()=>listenConvergence(item));
   const sources=html('p');sources.className='sources';
   for(const source of item.sources){const link=html('a',source.label);link.href=source.url;sources.append(link);}
-  card.append(html('h4',item.name[state.lang]||item.name.en),html('p',item.taxa.map(name=>localTaxonName(name,state.lang)).join(' · ')),
-   html('p',item.description[state.lang]||item.description.en),sources,listen);
+  const [heading,description]=(state.lang==='el'?scoreGreekConvergence[item.id]:null)??[
+   item.name[state.lang]||item.name.en,item.description[state.lang]||item.description.en,
+  ];
+  card.append(html('h4',heading),html('p',item.taxa.map(name=>localTaxonName(name,state.lang)).join(' · ')),
+   html('p',description),sources,listen);
   return card;
  }));
 }
@@ -694,7 +704,7 @@ function renderFossilLinks(){
   const age=tip.range?(tip.range[0]+tip.range[1])/2:tip.age;
   const occurrence=occurrenceNear(fossilLinks,tip.data.display,age);
   if(!occurrence)return [];
-  const label=pbdbOccurrenceLabel(occurrence.id,state.lang),x=chartWidth-52,y=tip.y+4;
+  const label=scoreOccurrenceLabel(occurrence.id),x=chartWidth-52,y=tip.y+4;
   const link=tag('a',{href:pbdbOccurrenceURL(occurrence.id),target:'_blank',rel:'noopener',
    'data-score-occurrence':occurrence.id,'aria-label':label+' · '+tip.data.display});
   link.append(tag('title',{},label),tag('rect',{x:x-2,y:y-14,width:43,height:20,rx:3}),tag('text',{x:x+5,y},'PBDB'));
@@ -707,7 +717,7 @@ function updateFossilContext(){
  panel.querySelector('.selection-fossil')?.remove();
  const record=occurrenceNear(fossilLinks,fossilContext?.taxon,fossilContext?.age);
  if(!record)return;
- const link=html('a',pbdbOccurrenceLabel(record.id,state.lang)),p=html('p');
+ const link=html('a',scoreOccurrenceLabel(record.id)),p=html('p');
  link.href=pbdbOccurrenceURL(record.id);link.target='_blank';link.rel='noopener';
  p.className='selection-fossil';p.append(link);panel.append(p);
 }
@@ -756,7 +766,7 @@ function showSelection(data) {
 function recentPreview(record,withAudio) {
  const panel=$('selection');
  const source=html('a',record.authors+' · '+record.year);source.href=record.sourceURL;
- const badge=html('span','new-species');badge.className='new-species';
+ const badge=html('span',state.lang==='el'?'Νεοπεριγραφὲν εἶδος':'new-species');badge.className='new-species';
  const display=localTaxonName(record.latinName,state.lang);
  panel.replaceChildren(html('h2',display),badge,html('p',text('recentFossil')),
   html('p',record.placement),html('p',[record.age,record.locality].filter(Boolean).join(' · ')),source);
@@ -1141,9 +1151,20 @@ function updateAtlasLinks() {
   link.href=atlasHref(destination.searchParams)+destination.hash;
  }
 }
+const initialAccessibleNames=scoreGreekAccessible.map(([selector,name])=>{
+ const element=document.querySelector(selector);
+ return {element,name,original:element.getAttribute('aria-label')};
+});
 function localise(lang) {
  state.lang=lang;document.documentElement.lang=lang;
  whaleFeedback.updateLanguage();
+ for(const {element,name,original} of initialAccessibleNames)element.setAttribute('aria-label',lang==='el'?name:original);
+ const terminology=$('greek-terminology');
+ terminology.hidden=lang!=='el';
+ if(lang==='el'){
+  const source=greekTaxonSources.map(([title,href])=>Object.assign(html('a',title),{href}));
+  terminology.replaceChildren(html('p',text('adaptedNames')),...source);
+ }
  for(const option of $('species-options').options){
   if(['zh','el'].includes(lang))option.label=localTaxonName(option.value,lang);
   else option.removeAttribute('label');
@@ -1155,7 +1176,7 @@ function localise(lang) {
  $('score-library').href='./research-sources.html?lang='+lang;
  const register=$('specimen-register');
  register.href='./specimens?lang='+lang;
- register.textContent=({zh:'化石标本登记',de:'Fossilregister',el:'Μητρώο απολιθωμάτων'})[lang]||'Fossil specimen register';
+ register.textContent=({zh:'化石标本登记',de:'Fossilregister',el:'Μητρῷον ἀπολιθωμάτων'})[lang]||'Fossil specimen register';
  renderToneLibrary();
  renderTuningNote();
  renderScope();

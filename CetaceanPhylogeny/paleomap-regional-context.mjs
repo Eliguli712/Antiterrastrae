@@ -1,3 +1,5 @@
+import {polytonicLocale} from './greek-polytonic.mjs';
+
 import {bindGeologyContext, geologyBrowseHTML} from './geology-context.mjs';
 
 const studies=[
@@ -69,7 +71,7 @@ export function mountRegionalContext(host,{onJump}) {
  function setData(data){catalogue=data;drawnLanguage=null;}
  function refresh(ageValue,language){
   lang=language;
-  const [title,international,local,studiesTitle,ageLabel,areaLabel,overlapLabel]=words[lang]??words.en;
+  const [title,international,local,studiesTitle,ageLabel,areaLabel,overlapLabel]=(lang==='el'?polytonicLocale(words.el):words[lang]??words.en);
   if(drawnLanguage!==lang){
    drawnLanguage=lang;
    heading.textContent=title;cardsHeader.textContent=studiesTitle;

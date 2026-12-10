@@ -1,3 +1,5 @@
+import {polytonicLocale} from './greek-polytonic.mjs';
+
 import {marineAt} from './paleomap-modern-water.mjs';
 import {heightAt, locatePoint, projectPoint, wrapLongitude} from './paleomap-renderer.mjs';
 import {cycloneScenarios, equatorialWesterlyBurst, monsoonWind, paintCyclones, tidalWind, westerlyWind} from './paleomap-atmosphere.mjs';
@@ -382,7 +384,7 @@ export function createCirculationLayers(host,{requestDraw,language='en',currentV
  const selection=()=>({...Object.fromEntries(Object.entries(fields).map(([name,input])=>[name,input.checked])),season:season.value});
  function setLanguage(lang) {
   language=lang;
-  const t=translations[language]??translations.en;
+  const t=language==='el'?polytonicLocale(translations.el):translations[language]??translations.en;
   for(const node of shell.querySelectorAll('[data-circulation]'))node.textContent=t[node.dataset.circulation];
   for(const [index,link] of links.entries())link.textContent=t.citations[index];
  }

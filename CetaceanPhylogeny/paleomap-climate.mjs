@@ -1,5 +1,11 @@
+import {polytonicLocale} from './greek-polytonic.mjs';
+
 import {locatePoint} from './paleomap-renderer.mjs';
 import {stageProfiles,temperatureCache} from './paleomap-climate-data.mjs';
+import {deepStageProfiles} from './paleomap-deep-climate-data.mjs';
+
+const profiles=[...stageProfiles,...deepStageProfiles];
+export const OLD_CLIMATE_LIMIT=profiles.at(-1)[2];
 
 const {ages,months,latitude,longitude,scale:quantisation}=temperatureCache;
 const gridSize=latitude*longitude;
@@ -7,6 +13,12 @@ const rasterURL=new URL('./data/paleomap-hadcm3l-temperature-offsets.bin',import
 const climatePaper='https://doi.org/10.1126/science.adk3705';
 const climateData='https://github.com/EJJudd/PhanDA/tree/9f06c0d9764f3da77cb0819e0ac87c01182ba341/5_Outputs';
 const monthlyData='https://danlunt1976.github.io/UM_Bristol/Accessing_scotese.html#climate-variables';
+const deepMessage={
+ zh:['古气候梯度为 PhanDA 的纬带年均近地面气温。55 Ma 以前不显示逐月区域气温。','PhanDA 年均气温梯度最早覆盖 486.85 Ma。'],
+ en:['Deep-time colors show the PhanDA zonal annual near-surface air temperature. Monthly regional temperatures are available from 55 Ma.','PhanDA annual temperatures extend back to 486.85 Ma.'],
+ de:['Die Farben zeigen zonale Jahresmittel der bodennahen PhanDA-Lufttemperatur. Regionale Monatswerte beginnen bei 55 Ma.','PhanDA-Jahrestemperaturen reichen bis 486,85 Ma zurück.'],
+ el:['Τὰ χρώματα δείχνουν ζωνικὰ ἐτήσια μέσα τῆς θερμοκρασίας ἀέρος PhanDA. Οἱ περιφερειακὲς μηνιαῖες τιμὲς ἀρχίζουν στὰ 55 Ma.','Οἱ ἐτήσιες θερμοκρασίες PhanDA φθάνουν ἕως τὰ 486,85 Ma.'],
+};
 const clamp=(value,low,high)=>Math.max(low,Math.min(value,high));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const monthDuration=0.72;
@@ -75,19 +87,19 @@ const strings={
 };
 
 export function temperatureWindow(age,windowMa=0,extent='all'){
- const center=clamp(age,0,55);
+ const center=clamp(age,0,OLD_CLIMATE_LIMIT);
  const miocene=extent==='miocene'&&center>=7.246&&center<=15.98;
- const youngerLimit=miocene?7.246:0,olderLimit=miocene?15.98:55;
+ const youngerLimit=miocene?7.246:0,olderLimit=miocene?15.98:center>55?OLD_CLIMATE_LIMIT:55;
  return {younger:Math.max(youngerLimit,center-windowMa/2),older:Math.min(olderLimit,center+windowMa/2)};
 }
 
 function stageWeights({younger,older}){
  if(younger===older){
-  const profile=stageProfiles.find(([,start,end])=>younger>=start&&younger<end);
+  const profile=profiles.find(([,start,end])=>younger>=start&&younger<end)??profiles.at(-1);
   return [[profile,1]];
  }
  const duration=older-younger;
- return stageProfiles.flatMap(profile=>{
+ return profiles.flatMap(profile=>{
   const [,start,end]=profile;
   const overlap=Math.min(end,older)-Math.max(start,younger);
   return overlap>0?[[profile,overlap/duration]]:[];
@@ -122,7 +134,7 @@ export function prepareTemperature(window,month,regional){
   globalMean+=median*weight;
   for(let i=0;i<data.length;i++)latitudeBands[i]+=data[i]*weight/10;
  }
- if(!regional)return {latitudeBands,globalMean,regional:null};
+ if(!regional||window.older>temperatureCache.ages.at(-1))return {latitudeBands,globalMean,regional:null};
  const offsets=new Float32Array(gridSize);
  ageWeights(window).forEach((weight,index)=>{
   if(!weight)return;
@@ -244,6 +256,7 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
  const report=el('p','climate-readout');
  const context=el('p','climate-readout');
  const indicator=el('p','climate-readout');
+ const deepNote=el('p','climate-readout');
  const method=el('p');
  const windowNote=el('p');
  const sources=el('div','climate-sources');
@@ -282,10 +295,11 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
  }
  legend.append(rampTitle,ramp);
  sources.append(article,phanda,model);
- panel.append(summary,options,month,legend,report,context,indicator,retry,method,windowNote,sources);
+ panel.append(summary,options,month,legend,report,context,indicator,retry,method,deepNote,windowNote,sources);
  host.replaceChildren(panel);
  let language,text,date,number,cache,pending,error,timer;
  let age=0,extent='all',lastReport;
+ let hasRegional=true;
  const painter=createTemperaturePainter();
  let lastRangeKey,lastField;
  const monthIndex=()=>Number(slider.value)-1;
@@ -305,16 +319,24 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
  }
 
  function refresh(){
-  const enabled=mode.value!=='off';
-  month.hidden=mode.value!=='monthly';
+  const supported=age<=OLD_CLIMATE_LIMIT;
+  const deep=age>55;
+  hasRegional=!deep;
+  modes[2].disabled=deep;
+  options.hidden=!supported;
+  if(!supported)lastField=null;
+  const enabled=supported&&mode.value!=='off';
+  deepNote.hidden=!deep;
+  deepNote.textContent=(deepMessage[language]??deepMessage.en)[Number(!supported)];
+  month.hidden=!enabled||deep||mode.value!=='monthly';
   legend.hidden=!enabled;
   timeWindow.disabled=!enabled;
-  indicator.hidden=!enabled||Boolean(cache);
+  indicator.hidden=!enabled||deep||Boolean(cache);
   indicator.textContent=error?text.unavailable:text.loading;
-  retry.hidden=!enabled||!error;
+  retry.hidden=!enabled||deep||!error;
   play.disabled=!cache;
   slider.disabled=!cache;
-  method.hidden=!enabled;
+  method.hidden=!enabled||deep;
   windowNote.hidden=!enabled||timeWindow.value==='0';
   play.textContent=timer?text.pause:text.play;
   monthText.textContent=date.format(dateFor(monthIndex()));
@@ -337,7 +359,7 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
 
  function setLanguage(value){
   language=Object.hasOwn(strings,value)?value:'en';
-  text=strings[language];
+  text=language==='el'?polytonicLocale(strings.el):strings[language];
   date=langDate(language);
   number=new Intl.NumberFormat(language,{maximumFractionDigits:2});
   summary.textContent=text.label;
@@ -362,7 +384,7 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
  }
  function change(){
   if(mode.value!=='monthly')stop();
-  if(mode.value!=='off')loadCache();
+  if(mode.value!=='off'&&hasRegional)loadCache();
   refresh();
   requestDraw();
  }
@@ -385,23 +407,24 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
  return {
   setLanguage,
   sample(point){
-   if(lastField&&mode.value!=='off'&&(mode.value!=='monthly'||cache))return temperatureAt(point,lastField);
+   if(lastField&&mode.value!=='off'&&(!hasRegional||mode.value!=='monthly'||cache))return temperatureAt(point,lastField);
   },
   paint(ctx,camera,options){
-   const selectedAge=clamp(options.age??0,0,55);
+   const selectedAge=Math.max(0,options.age??0);
    const selectedExtent=options.extent??'all';
    if(age!==selectedAge||extent!==selectedExtent){
     age=selectedAge;
     extent=selectedExtent;
-    if(mode.value!=='off')refresh();
+    refresh();
+    if(mode.value!=='off'&&hasRegional&&!cache&&!error)void loadCache();
    }
-   if(mode.value==='off'||mode.value==='monthly'&&!cache)return;
+   if(age>OLD_CLIMATE_LIMIT||mode.value==='off'||hasRegional&&mode.value==='monthly'&&!cache)return;
    const range=temperatureWindow(age,Number(timeWindow.value),extent);
-   const month=mode.value==='annual'?null:monthIndex();
+   const month=mode.value==='annual'||!hasRegional?null:monthIndex();
    const key=[range.younger,range.older,month,Boolean(cache)].join('/');
    if(key!==lastRangeKey){
     lastRangeKey=key;
-    lastField=prepareTemperature(range,month,cache);
+    lastField=prepareTemperature(range,month,hasRegional?cache:null);
    }
    painter(ctx,camera,lastField);
   },
@@ -415,8 +438,9 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
    if(chosenMode==='monthly'&&!fieldCache)throw Error(copy.unavailable);
    const draw=createTemperaturePainter();
    return (ctx,camera,{age,elapsed=0,extent})=>{
-    const activeMonth=chosenMode==='annual'?null:elapsedMonth(chosenMonth,animate?elapsed:0);
-    const field=prepareTemperature(temperatureWindow(age,chosenWindow,extent),activeMonth,fieldCache);
+    if(age>OLD_CLIMATE_LIMIT)return;
+    const activeMonth=chosenMode==='annual'||age>55?null:elapsedMonth(chosenMonth,animate?elapsed:0);
+    const field=prepareTemperature(temperatureWindow(age,chosenWindow,extent),activeMonth,age>55?null:fieldCache);
     draw(ctx,camera,field);
     const label=activeMonth===null?copy.annual:formatMonth.format(dateFor(activeMonth));
     drawScale(ctx,camera,label,selectedLanguage);

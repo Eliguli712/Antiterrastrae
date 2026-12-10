@@ -133,7 +133,7 @@ function paintFrame(ctx,camera,frame,highlight){
  paintTeeth(ctx,camera,frame.subduction);
 }
 
-export function mountPlateModel(host,{language,requestDraw,temperature,showClimate}){
+export function mountPlateModel(host,{language,requestDraw,temperature,showClimate,climateLimit=486.85}){
  const title=label('h2'), toggle=label('input'), toggleText=label('span'), check=label('label');
  toggle.type='checkbox';toggle.checked=true;check.className='check';check.append(toggle,toggleText);
  const picker=label('label'),pickerText=label('span'),choice=label('select');picker.append(pickerText,choice);
@@ -156,7 +156,7 @@ export function mountPlateModel(host,{language,requestDraw,temperature,showClima
  function refreshDetails(){
   const text=copy();
   let value;
-  if(selectedPoint&&frame?.age<=55)value=temperature(selectedPoint);
+  if(selectedPoint&&frame?.age<=climateLimit)value=temperature(selectedPoint);
   const signature=[selected?.index,selected?.id,selected?.name,value,frame?.age,language()].join('/');
   if(signature===selectedClimate)return;
   selectedClimate=signature;details.replaceChildren();
@@ -165,7 +165,7 @@ export function mountPlateModel(host,{language,requestDraw,temperature,showClima
   const number=new Intl.NumberFormat(language(),{maximumFractionDigits:1});
   details.append(label('strong',titleFor(selected)),label('p',text[3]+' '+selected.id+' · '+text[4]+' '+frame.age+' Ma'),
    label('p',surface+' · '+number.format(modelArea(selected)/1e6)+' × 10⁶ km²'),
-   label('p',Number.isFinite(value)?text[9]+' · '+number.format(value)+' °C':text[frame.age<=55?10:11]));
+   label('p',Number.isFinite(value)?text[9]+' · '+number.format(value)+' °C':text[frame.age<=climateLimit?10:11]));
   const adjacent=adjacentPlates(selected,frame);
   if(adjacent.length)details.append(label('p',neighbors+' · '+[...new Set(adjacent.map(titleFor))].join(' · ')));
   details.append(label('p',source));
@@ -178,7 +178,7 @@ export function mountPlateModel(host,{language,requestDraw,temperature,showClima
  function update(age){
   if(!toggle.checked)return;
   const target=atAge(age);
-  climateLink.hidden=age>55;
+  climateLink.hidden=age>climateLimit;
   if(requested!==target){
    requested=target;failed=false;
    const selectedId=selected?.id;

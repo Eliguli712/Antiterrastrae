@@ -1,3 +1,5 @@
+import {polytonicLocale} from './greek-polytonic.mjs';
+
 import {heightAt,locatePoint,projectPoint,wrapLongitude} from './paleomap-renderer.mjs';
 import {marineAt} from './paleomap-modern-water.mjs';
 import {createMarineRouteSolver} from './paleomap-marine-routes.mjs';
@@ -207,7 +209,7 @@ export function createHabitatScenarios(host,{requestDraw,onFocus}) {
  difference.addEventListener('change',requestDraw);
  const citation=make('a','Paleobiology Database');citation.href='https://paleobiodb.org/data1.2/';citation.target='_blank';citation.rel='noopener';
  host.append(title,choices,climateSettings,legend,status,focus,note,alignment,citation);
- const copy=()=>words[lang]??words.en;
+ const copy=()=>lang==='el'?polytonicLocale(words.el):words[lang]??words.en;
  const settings=()=>({marine:inputs[0].input.checked,freshwater:inputs[1].input.checked,
   tiers:inputs.slice(2).map(c=>c.input.checked),climateTolerance:climateFilter.checked?Number(difference.value):0});
  function setLanguage(language){
@@ -217,7 +219,7 @@ export function createHabitatScenarios(host,{requestDraw,onFocus}) {
   inputs.forEach(({caption},i)=>{caption.textContent=labels[i+1];});
   focus.textContent=labels[6];note.textContent=depthCopy[lang]??depthCopy.en;
   alignment.textContent=(alignmentCopy[lang]??alignmentCopy.en)[0];
-  const [filter,threshold,method,source,unavailable]=climateCopy[lang]??climateCopy.en;
+  const [filter,threshold,method,source,unavailable]=(lang==='el'?polytonicLocale(climateCopy.el):climateCopy[lang]??climateCopy.en);
   climateCaption.textContent=filter;differenceCaption.textContent=threshold+' ';
   climateNote.textContent=method;climateSource.textContent=source;climateAvailability.textContent=unavailable;
   legend.replaceChildren(...Object.keys(caps).map((kind,i)=>{
@@ -251,7 +253,7 @@ export function createHabitatScenarios(host,{requestDraw,onFocus}) {
   climateAvailability.hidden=climateAvailable;
   difference.disabled=!climateAvailable;
   const aligned=environment&&scene.taxon?resolve(scene,environment,enabled.climateTolerance):null;
-  const extra=alignmentCopy[lang]??alignmentCopy.en;
+  const extra=(lang==='el'?polytonicLocale(alignmentCopy.el):alignmentCopy[lang]??alignmentCopy.en);
   const message=!scene.taxon?labels[7]:failed?labels[9]:!aligned?labels[8]:
    !aligned.raw.marine.length&&!aligned.raw.freshwater.length?labels[11]:scene.mode==='modern'?labels[10]:
    camera.detail?extra[3]:!scene.model?extra[4]:

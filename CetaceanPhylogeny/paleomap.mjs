@@ -5,7 +5,7 @@ import {createDeepFossils} from './paleomap-deep-fossils.mjs';
 import {deepPeriods} from './paleomap-deep-geology.mjs';
 import {createRiverNetwork} from './paleomap-river-network.mjs';
 import {createCirculationLayers} from './paleomap-circulation.mjs';
-import {createClimateLayers} from './paleomap-climate.mjs';
+import {createClimateLayers,OLD_CLIMATE_LIMIT} from './paleomap-climate.mjs';
 import {bestFossil,distributionCenter,findTaxa,livingRegionName,makeTaxonIndex,observationGrid,overlapsAge,paintObservationGrid,taxonKey} from './paleomap-taxa.mjs';
 import {correctFossilLocalities} from './paleomap-locality-corrections.mjs';
 import {createHabitatScenarios} from './paleomap-scenarios.mjs';
@@ -769,7 +769,7 @@ function updateProbe(camera=state.camera,model=modelForGrid(),position=probe){
    values.push(format(Math.round(-height),0)+' m',format(pressureAtDepth(-height,point.latitude),2)+' MPa');
   }else values.push(format(Math.round(height),0)+' m');
  }
- const temperature=state.age<=55?climate.sample(point):null;
+ const temperature=state.mode==='modern'||state.age<=OLD_CLIMATE_LIMIT?climate.sample(point):null;
  if(Number.isFinite(temperature))values.push(format(temperature,1)+' °C');
  $('probe').textContent=values.join(' · ');
 }
@@ -792,7 +792,7 @@ function paintPoints(camera,grid,scenario){
   $('selected-map-marker').hidden=true;
   return;
  }
- if(scenario.age<=55)climate.paint(overlay,camera,scenario);
+ climate.paint(overlay,camera,scenario);
  const habitatScene={...scenario,age:state.age,taxon:state.taxon,records:state.scenarioMatches??[]};
  if(camera.detail){
   habitat.paint(overlay,camera,habitatScene);
@@ -877,7 +877,7 @@ function mapStatus(){
  $('globe-relief').disabled=plates||state.projection!=='globe';
  $('method-select').disabled=mode||plates;
  $('field').disabled=mode||plates;
- $('climate-layers').hidden=!mode&&state.age>55;
+ $('climate-layers').hidden=plates;
  $('tectonics-panel').hidden=!mode&&state.age>55;
  $('circulation-layers').hidden=plates;
  const sources=$('deep-sources');
@@ -1096,7 +1096,7 @@ async function exportSnapshot(){
     await paintPlates?.(ctx,camera,scenario.age);
     return;
    }
-   if(scenario.age<=55)paintClimate?.(ctx,camera,scenario);
+   paintClimate?.(ctx,camera,scenario);
    if(camera.detail)return;
    paintCirculation(ctx,camera,scenario);
    paintHabitat(ctx,camera,{age,grid,model,ocean,mode:mode==='modern'?'modern':'paleo',taxon,records});
