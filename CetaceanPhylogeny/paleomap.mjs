@@ -1,5 +1,6 @@
 import {markStandardStrata,renderStandardStrata,renderStrataShelf} from './strata-shelf.mjs';
 import {mountTectonics} from './paleomap-tectonics.mjs';
+import {mountAralObservations} from './paleomap-aral-observations.mjs';
 import {createMapRegionPopup} from './paleomap-region-popup.mjs';
 import {mountPlateModel} from './paleomap-plate-model.mjs';
 import {createDeepFossils} from './paleomap-deep-fossils.mjs';
@@ -37,11 +38,15 @@ const chronologyRanks=[['period','chronoPeriod'],['epoch','chronoEpoch'],['age',
 const span={
  deep:{younger:0,older:690},miocene:{younger:7.246,older:15.98},all:{younger:0,older:55},
  baikal:{younger:0,older:34},greatLakes:{younger:0,older:.022},pebas:{younger:0,older:24},
+ blackSea:{younger:0,older:.020},caspianSea:{younger:0,older:.036},aralSea:{younger:0,older:.018},
 };
 const lakeViews={
  baikal:{longitude:108,latitude:53.4,zoom:13,age:25},
  greatLakes:{longitude:-84,latitude:44.7,zoom:6,age:.0125},
  pebas:{longitude:-71,latitude:-4,zoom:5,age:14.9},
+ blackSea:{longitude:30.85,latitude:45.55,zoom:14,age:.0089},
+ caspianSea:{longitude:44.88,latitude:48.27,zoom:11,age:.016},
+ aralSea:{longitude:60,latitude:45.12,zoom:13,age:0},
 };
 const requestedExtent=params.get('extent');
 const initialExtent=Object.hasOwn(span,requestedExtent)?requestedExtent:
@@ -56,7 +61,7 @@ const requestedField=params.get('field');
 const defaultMethod='learned';
 const requestedMethod=params.get('method');
 const state={
- lang:mapLanguage(params.get('lang')),age:initialLake?.age??(initialExtent==='deep'?0:span[initialExtent].older),precision:initialExtent==='greatLakes'?.0001:.1,extent:initialExtent,method:['linear','variational','learned'].includes(requestedMethod)?requestedMethod:defaultMethod,
+ lang:mapLanguage(params.get('lang')),age:initialLake?.age??(initialExtent==='deep'?0:span[initialExtent].older),precision:span[initialExtent].older<.1?.0001:.1,extent:initialExtent,method:['linear','variational','learned'].includes(requestedMethod)?requestedMethod:defaultMethod,
  field:['terrain','difference','pressure','basin'].includes(requestedField)?requestedField:defaultField,mode:'paleo',
  projection:params.get('projection')==='flat'?'flat':params.get('projection')==='globe'||params.has('taxon')||initialLake||initialExtent==='deep'?'globe':'flat',...initialView,graticule:true,grid:null,modern:null,
  training:null,records:[],filtered:[],groups:[],markerZones:[],selected:null,taxon:params.get('taxon')||'',
@@ -139,9 +144,13 @@ const plates=mountPlateModel($('plate-model'),{
 });
 const habitat=createHabitatScenarios($('habitat-scenarios'),{requestDraw:scheduleDraw,onFocus:point=>centerRegion(point,8)});
 const lakeOverlays=createLakeOverlays($('lake-overlays'),{requestDraw:scheduleDraw,popup:regionPopup,language:state.lang});
+const aralObservations=mountAralObservations($('aral-observations'),{
+ language:()=>state.lang,requestDraw:scheduleDraw,popup:regionPopup,
+ revealPresent:()=>{stopPlayback();setAge(0,{exact:true});setMode('modern');persist();},
+});
 const rivers=createRiverNetwork($('lake-overlays'),{requestDraw:scheduleDraw,language:state.lang});
 if(lakeViews[state.extent])lakeOverlays.show(state.extent);
-const regional=mountRegionalContext($('regional-context'),{onJump({age,longitude,latitude,layer}){
+const regional=mountRegionalContext($('regional-context'),{onJump({age,longitude,latitude,layer,zoom,featureId,from}){
  stopPlayback();
  if(layer&&lakeViews[layer]){
   updateExtent(layer);
@@ -151,8 +160,9 @@ const regional=mountRegionalContext($('regional-context'),{onJump({age,longitude
  if(age!==undefined){
   if(age<span[state.extent].younger||age>span[state.extent].older)updateExtent(age>55?'deep':'all');
   setMode('paleo');setAge(age,{exact:true});
-  if(longitude!==undefined)centerRegion({longitude,latitude},2.35);
+  if(longitude!==undefined)centerRegion({longitude,latitude},zoom??2.35);
   else persist();
+  if(featureId)lakeOverlays.inspectFeature(featureId,state.age,from);
  }else{setMode('modern');centerRegion({longitude,latitude},7);}
 }});
 const lakeHistory=createLakeHistory($('lake-history'),{requestDraw:scheduleDraw,language:state.lang,focus({age,longitude,latitude,zoom}){
@@ -783,6 +793,7 @@ function paintPoints(camera,grid,scenario){
  overlay.setTransform(scale,0,0,scale,0,0);
  overlay.clearRect(0,0,width,height);
  if(scenario.age>540){
+  aralObservations.paint(overlay,camera,state);
   if(precambrianModel){
    if(precambrianFrame?.age!==scenario.age)precambrianFrame=reconstructPrecambrian(precambrianModel,scenario.age);
    paintPrecambrian(overlay,camera,precambrianFrame);
@@ -799,6 +810,7 @@ function paintPoints(camera,grid,scenario){
  if(camera.detail){
   habitat.paint(overlay,camera,habitatScene);
   rivers.paint(overlay,camera,{age:state.age});
+  aralObservations.paint(overlay,camera,state);
   deepFossils.paint(overlay,camera,{age:state.age,playing:state.playing,mode:state.mode});
   if(grid)paintGraticule(overlay,camera,grid);
   state.markerZones=[];
@@ -809,6 +821,7 @@ function paintPoints(camera,grid,scenario){
  habitat.paint(overlay,camera,habitatScene);
  lakeOverlays.paint(overlay,camera,{age:state.age});
  rivers.paint(overlay,camera,{age:state.age});
+ aralObservations.paint(overlay,camera,state);
  if(grid)paintGraticule(overlay,camera,grid);
  if(scenario.age<=55)tectonics.paint(overlay,camera,scenario.age,state.lang);
  plates.paint(overlay,camera,scenario.age);
@@ -1070,6 +1083,7 @@ async function exportSnapshot(){
  const paintLakes=lakeHistory.snapshot();
  const paintLakeOverlays=lakeOverlays.snapshot();
  const paintRivers=await rivers.snapshot();
+ const paintAral=aralObservations.snapshot();
  const paintPlates=plates.snapshot();
  const tectonicPaint=await tectonics.snapshot(data.agesMa,lang);
  const deepData=older>55?deepManifest??await deepReady:null;
@@ -1104,6 +1118,7 @@ async function exportSnapshot(){
    paintHabitat(ctx,camera,{age,grid,model,ocean,mode:mode==='modern'?'modern':'paleo',taxon,records});
    paintLakeOverlays(ctx,camera,{age});
    paintRivers?.(ctx,camera,{age});
+   paintAral(ctx,camera,{age});
    if(scenario.age<=55)tectonicPaint?.(ctx,camera,scenario.age);
    paintLakes?.(ctx,camera,{age});
    await paintPlates?.(ctx,camera,scenario.age);
@@ -1151,7 +1166,7 @@ function paintDiscoveryFilters(){
 function applyLanguage(){
  climate.setLanguage(state.lang);circulation.setLanguage(state.lang);habitat.setLanguage(state.lang);movie.updateLanguage();tectonics.refresh(state.age,state.lang);
  lakeHistory.setLanguage(state.lang);
- lakeOverlays.setLanguage(state.lang);rivers.setLanguage(state.lang);
+ lakeOverlays.setLanguage(state.lang);rivers.setLanguage(state.lang);aralObservations.localize();
  deepFossils.setLanguage(state.lang);plates.localize();
  namesByRegion=new Intl.DisplayNames([state.lang],{type:'region',fallback:'none'});
  numbers=new Map();
@@ -1412,6 +1427,7 @@ map.addEventListener('pointerup',event=>{
    lakeOverlays.open(feature,{at:{x,y},from:map});
    return;
   }
+  if(aralObservations.activate({x,y}))return;
   if(!state.camera.detail&&plates.activate({x,y},state.camera))return;
   pinnedPoint=locatePoint(x,y,state.camera);updateCoordinateReadout();updateProbe(state.camera,modelForGrid(),{x,y});
  }

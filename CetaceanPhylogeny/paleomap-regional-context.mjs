@@ -1,8 +1,10 @@
 import {polytonicLocale} from './greek-polytonic.mjs';
 
+import {eurasianSeaStudies} from './paleomap-eurasian-seas.mjs';
 import {bindGeologyContext, geologyBrowseHTML} from './geology-context.mjs';
 
 const studies=[
+ ...eurasianSeaStudies,
  {title:['Pebas Formation and wetland system','佩巴斯组与古湿地','Pebas-Formation und Feuchtgebiet','Σχηματισμός και υγρότοπος Πέμπας'],
   older:18,younger:10,age:14.9,outcrop:[-72.15,-3.32],view:[-72.15,-3.32],layer:'pebas',
   summary:['Miocene western Amazonia held lakes, swamps and rivers. Sediment, vertebrates and geochemistry show local episodes of brackish or shallow-marine influence amid widespread freshwater settings. The Pebas Formation and the broader wetland system represent different stratigraphic and geographic scales.',
@@ -50,10 +52,10 @@ export function mountRegionalContext(host,{onJump}) {
   const card=document.createElement('details'),summary=document.createElement('summary');
   const overlap=document.createElement('small'),body=document.createElement('p'),nav=document.createElement('nav');
   const button=(fn)=>{
-   const node=document.createElement('button');node.type='button';node.addEventListener('click',()=>onJump(fn()));
+   const node=document.createElement('button');node.type='button';node.addEventListener('click',()=>onJump({...fn(),from:node}));
    nav.append(node);return node;
   };
-  const age=button(()=>({age:record.age,longitude:record.view?.[0],latitude:record.view?.[1],layer:record.layer}));
+  const age=button(()=>({age:record.age,longitude:record.view?.[0],latitude:record.view?.[1],layer:record.layer,zoom:record.zoom,featureId:record.id}));
   const outcrop=record.outcrop&&button(()=>({longitude:record.outcrop[0],latitude:record.outcrop[1]}));
   for(const [label,href] of record.sources){
    const a=document.createElement('a');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener';nav.append(a);
@@ -83,8 +85,10 @@ export function mountRegionalContext(host,{onJump}) {
    for(const view of views){
     const {record}=view;
     view.summary.textContent=record.title[translated]??record.title[0];
-    view.body.textContent=record.summary[lang==='zh'?1:0];
-    view.age.textContent=ageLabel+' · '+record.age+' Ma';
+    view.body.textContent=record.summary[translated]??record.summary[0];
+    const isRecent=record.age>0&&record.age<1;
+    const age=new Intl.NumberFormat(lang,{maximumFractionDigits:3}).format(record.age*(isRecent?1000:1));
+    view.age.textContent=ageLabel+' · '+age+(isRecent?' ka':' Ma');
     if(view.outcrop)view.outcrop.textContent=areaLabel;
    }
   }

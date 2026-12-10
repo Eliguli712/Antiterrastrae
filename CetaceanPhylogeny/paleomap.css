@@ -170,3 +170,7 @@ p:last-child { margin-bottom:0 }
 .map-region-popup header button { flex:none; width:40px; height:40px; padding:0; font-size:1.45rem }
 .map-region-popup p { margin:.2rem 0 .36rem }
 .map-region-popup .lake-history-detail { margin:0; padding:0; border:0 }
+
+.aral-measured-area:not([hidden]) { display:block; color:var(--muted); margin:.35rem 0 .15rem }
+#aral-observations > .check { margin:.45rem 0 }
+#aral-observations [hidden] { display:none }
