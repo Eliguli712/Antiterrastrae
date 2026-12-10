@@ -1,7 +1,8 @@
+import {greekTaxonKey} from './taxon-labels.mjs';
 import {renderStrataShelf,renderStandardStrata,markStandardStrata} from './strata-shelf.mjs';
 import { COLORS, normalise } from './tree-engine.mjs';
 import {prepareAtlasTree} from './tree-supplements.mjs';
-import {chineseTaxonAliases,localTaxonName} from './taxon-labels.mjs';
+import {localTaxonAliases,localTaxonName} from './taxon-labels.mjs';
 import { measureBranchPalette } from './branch-palette.mjs';
 import {createSoundtrack,noteFrequency} from './soundtrack.mjs';
 import {branchPitch,playBranchMotif} from './branch-music.mjs';
@@ -12,6 +13,7 @@ import {getFossilRange,placementCopy,resolveRecentPlacements} from './recent-pla
 import {convergenceEvidence} from './convergence-evidence.mjs';
 import {tunedFrequency} from './tuning.mjs';
 import {playBreakcoreBar} from './breakcore-music.mjs';
+import {mountWhaleFeedback} from './whale-feedback.mjs';
 import {measureGhostLineages,ghostSpansOnPath,ghostBranchColour,GHOST_DASH,GHOST_COPY} from './ghost-lineages.mjs';
 
 import {playLineageSweep,coexistingGroups,SWEEP_MS} from './lineage-sweep.mjs';
@@ -819,7 +821,7 @@ function applyScope(scope){
 }
 
 function chooseSpecies(value,withAudio=true,{focusOnly=false}={}){
- const item=taxaByName.get(normalise(value))||taxaByAlias.get(normalise(value));
+ const item=taxaByName.get(normalise(value))||taxaByAlias.get(greekTaxonKey(value));
  if(!item){$('scope-message').textContent=text('notFound');return false;}
  if(!focusOnly){
   state.selectedTaxa.add(normalise(item.label));
@@ -851,7 +853,8 @@ function sweepFor(node,overlap){
  if(paired)arc.append(makePath(x,overlap.y,-1,COLORS[overlap.group]||COLORS.all));
  sweepLayer.replaceChildren(arc);
  setTimeout(()=>arc.remove(),SWEEP_MS+40);
- if($('sound').checked&&$('sound-character').value!=='coda'&&!equal47())stopSweep=playLineageSweep(audio,master,{
+ if(whaleFeedback.active())mappedCue(node,{kind:'split',midi:midi(node.group),pan:direction*.3});
+ else if($('sound').checked&&$('sound-character').value!=='coda'&&!equal47())stopSweep=playLineageSweep(audio,master,{
   midi:midi(node.group),direction,paired,character:$('sound-character').value
  });
  wakeSoundtrack();
@@ -874,11 +877,22 @@ function select(data,withAudio) {
 }
 let audio,master,analyser,waveData,frequencyData,meterFrame,soundtrack;
 const voices=new Set();
+const whaleFeedback=mountWhaleFeedback($('whale-feedback'),{
+ language:()=>state.lang,
+ externalAudio:()=>({context:audio,destination:master,voices}),
+ enabledAudio:()=>$('sound').checked,
+ onChange(){
+  const resume=state.playing;
+  state.repeat++;
+  pause();
+  if(resume)void play();
+ },
+});
 const equal47=()=>$('score-tuning').value==='47-edo';
 const frequencyFor=(note,offset=0)=>equal47()?tunedFrequency(note,47,offset):noteFrequency(note+offset);
 const pitchReadout=note=>equal47()?`${text('tuning47')} · ${number(frequencyFor(note),2)} Hz`:
  `${pitch(note)} · MIDI ${number(note,0)} · ${number(frequencyFor(note),1)} Hz`;
-const playBed=()=>!breakcore()&&$('sound-character').value!=='coda'&&!equal47()&&!superposed();
+const playBed=()=>!whaleFeedback.active()&&!breakcore()&&$('sound-character').value!=='coda'&&!equal47()&&!superposed();
 
 function fixedVoice(frequency, {level=.16,length=.35,delay=.01,pan=0,wave='sine'}={}){
  if(voices.size>54)return;
@@ -896,6 +910,11 @@ function fixedVoice(frequency, {level=.16,length=.35,delay=.01,pan=0,wave='sine'
 }
 
 function playLineageLayer(){
+ if(whaleFeedback.active()){
+  const key=[...activeLineages.keys()].join('/');
+  if(key)whaleFeedback.emit(key,{kind:'layer',midi:50,level:.6});
+  return;
+ }
  if(audio?.state!=='running'||!$('sound').checked)return;
  const all=Object.keys(LEGEND), amplitude=.15/Math.sqrt(Math.max(1,activeLineages.size));
  for(const [group,bound] of activeLineages){
@@ -909,7 +928,14 @@ function playLineageLayer(){
 async function listenConvergence(item){
  const ticket=++state.repeat;
  pause();
- if(!await prepareAudio()||ticket!==state.repeat)return;
+ const ready=await prepareAudio();
+ if(ticket!==state.repeat)return;
+ if(whaleFeedback.active()){
+  whaleFeedback.emit(item.taxa.join('/'),{kind:'split',focused:true});
+  wakeSoundtrack();
+  return;
+ }
+ if(!ready)return;
  const offsets=equal47()?[0,9,27]:[0,2,7];
  item.taxa.forEach((taxon,index)=>{
   const sample=sourceTree.byName.get(normalise(taxon));
@@ -996,11 +1022,22 @@ async function prepareAudio() {
  }
 }
 let codaVariation=0;
+function mappedCue(node,options){
+ whaleFeedback.emit(node.data.id||node.data.display||node.group,{
+  rhythm:$('coda-rhythm').value,tuning:equal47()?47:12,...options,
+ });
+}
 function playCue(data,{focused=false}={}) {
+ const bottom=state.tips.at(-1)?.y||1;
+ const pan=1.32*(data.node.y/bottom-.5);
+ if(whaleFeedback.active()){
+  mappedCue(data.node,{kind:data.kind,midi:data.midi,pan,focused,level:focused?1:.72});
+  wakeSoundtrack();
+  return;
+ }
  if(!audio||audio.state!=='running'||!$('sound').checked)return;
  const duration=data.kind==='branch'?scoreSeconds(data.start-data.end):.31;
- const bottom=state.tips.at(-1)?.y||1;
- const pan=1.32*(data.node.y/bottom-.5), character=$('sound-character').value;
+ const character=$('sound-character').value;
  if(character==='coda'){
   const name=data.node.data.display||'',key=data.node.data.id||name;
   playCoda(audio,master,{midi:data.midi,kind:data.kind,key,depth:data.node.depth||0,variation:codaVariation++,
@@ -1013,6 +1050,7 @@ function playCue(data,{focused=false}={}) {
 }
 function pause() {
  state.playing=false;cancelAnimationFrame(state.frame);
+ whaleFeedback.stop();
  soundtrack?.stop();
  stopSweep?.();
  setTransport();
@@ -1054,7 +1092,7 @@ async function play() {
   const elapsedMa=clamp(offset+(now-began)/1000/secondsPerMa,offset,stopAt);
   const musicNow=elapsedMa*secondsPerMa;
   soundtrack?.update(musicNow);
-  if(breakcore()&&audio?.state==='running'&&$('sound').checked&&elapsedMa<stopAt){
+  if(!whaleFeedback.active()&&breakcore()&&audio?.state==='running'&&$('sound').checked&&elapsedMa<stopAt){
    if(musicFrom<musicNow-.09)musicFrom=musicNow;
    while(musicFrom<Math.min(musicNow+.12,musicEnd)){
     const bar=Math.floor((musicFrom+1e-8)/BREAKCORE_BAR_SECONDS);
@@ -1073,6 +1111,7 @@ async function play() {
    }
    setCurrentCue(event);
   }
+  whaleFeedback.tick(musicNow);
   const fullFrame=now-lastVisual>=90||elapsedMa>=stopAt;
   updatePosition(state.root.age-elapsedMa,{playheadOnly:!fullFrame});
   if(fullFrame)lastVisual=now;
@@ -1086,8 +1125,7 @@ async function play() {
    overlapKey=key;
   }
   if(elapsedMa<stopAt)state.frame=requestAnimationFrame(frame);
-  else if(range)pause();
-  else {state.playing=false;soundtrack?.stop();setTransport();wakeSoundtrack();}
+  else pause();
  }
  state.frame=requestAnimationFrame(frame);
 }
@@ -1105,6 +1143,11 @@ function updateAtlasLinks() {
 }
 function localise(lang) {
  state.lang=lang;document.documentElement.lang=lang;
+ whaleFeedback.updateLanguage();
+ for(const option of $('species-options').options){
+  if(['zh','el'].includes(lang))option.label=localTaxonName(option.value,lang);
+  else option.removeAttribute('label');
+ }
  document.title=text('title')+' | CetaceanPhylogeny';
  document.querySelectorAll('[data-copy]').forEach(element=>element.textContent=text(element.dataset.copy));
  document.querySelectorAll('[data-lang]').forEach(element=>element.setAttribute('aria-pressed',String(element.dataset.lang===lang)));
@@ -1156,8 +1199,8 @@ $('sound').addEventListener('change',async()=>{
   soundtrack?.stop();
   stopSweep?.();
   for(const voice of voices)try{voice.stop();}catch{}
- }else if(state.playing&&await prepareAudio()&&state.playing&&$('sound').checked&&playBed()){
-  soundtrack.start(scoreSeconds(elapsed(state.age)));
+ }else if(state.playing&&await prepareAudio()&&state.playing&&$('sound').checked){
+  if(playBed())soundtrack.start(scoreSeconds(elapsed(state.age)));
  }
  wakeSoundtrack();
 });
@@ -1238,9 +1281,9 @@ try {
  }
  const options=document.createDocumentFragment();
  for(const item of [...taxaByName.values()].sort((a,b)=>a.label.localeCompare(b.label))){
-  for(const alias of chineseTaxonAliases(item.label))if(!taxaByAlias.has(normalise(alias)))taxaByAlias.set(normalise(alias),item);
+  for(const alias of localTaxonAliases(item.label))if(!taxaByAlias.has(greekTaxonKey(alias)))taxaByAlias.set(greekTaxonKey(alias),item);
   const option=html('option');option.value=item.label;
-  if(state.lang==='zh')option.label=localTaxonName(item.label,state.lang);
+  if(['zh','el'].includes(state.lang))option.label=localTaxonName(item.label,state.lang);
   options.append(option);
  }
  $('species-options').append(options);

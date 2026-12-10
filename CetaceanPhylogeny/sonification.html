@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/sonification">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./sonification.css">
+<link rel="stylesheet" href="./whale-feedback.css">
 <link rel="stylesheet" href="./geology-context.css">
 <script type="module" src="./sonification.mjs"></script>
 <link rel="stylesheet" href="./fossil-gallery.css">
@@ -41,6 +42,7 @@
        <option value="original" data-copy="originalArrangement">Original</option><option value="breakcore" data-copy="breakcoreArrangement" selected>Coda breakcore</option></select></label>
      <label class="check"><input type="checkbox" id="sound" checked><span data-copy="sound">Sound</span></label>
    </div>
+   <div id="whale-feedback"></div>
    <p id="audio-status" class="audio-status" role="status"></p>
    <p id="tuning-note" class="audio-status"></p>
    <p id="breakcore-note" class="audio-status" data-copy="breakcoreNote" hidden></p>

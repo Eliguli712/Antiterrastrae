@@ -22,6 +22,18 @@ export function westerlyWind({latitude,longitude},season) {
  return {east:strength,north:strength*.16*Math.sign(latitude)};
 }
 
+// Idealized western tropical Pacific surface-wind episode. The playback loop
+// compresses a transient event into seconds and uses relative wind strength.
+export function equatorialWesterlyBurst({longitude,latitude},seconds=0) {
+ const phase=((seconds%10)+10)%10;
+ const pulse=Math.max(0,Math.cos(phase*tau/10))**1.6;
+ if(!pulse)return null;
+ const center=154+6.5*Math.sin(phase*tau/10);
+ const distance=(wrapLongitude(longitude-center)/29)**2+(latitude/9)**2;
+ if(distance>=1)return null;
+ return {east:1.4*pulse*(1-distance)**2,north:0};
+}
+
 // Approximate modern regional envelopes and representative summer inflow.
 // Longitude, latitude, longitudinal/latitudinal spread, eastward/northward flow.
 const monsoonRegions=[

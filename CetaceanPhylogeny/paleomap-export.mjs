@@ -1,6 +1,7 @@
-import { makeReliefRenderer, mapCamera } from './paleomap-renderer.mjs';
+import { bindGlobeRelief, makeReliefRenderer, mapCamera } from './paleomap-renderer.mjs';
 import { prepareTemporalModel } from './paleomap-model.mjs';
 import { mapGraticule, paintGraticule } from './paleomap-geography.mjs';
+import { renderWhaleSoundtrack } from './whale-feedback.mjs';
 import { playBreakcoreBar } from './breakcore-music.mjs';
 import { prepareAtlasTree } from './tree-supplements.mjs';
 import { paintPressureScale } from './paleomap-pressure.mjs';
@@ -41,14 +42,18 @@ function makeFramePainter(snapshot,width,height,language,readback=false) {
   // Moving age windows only require a few simultaneously resident source rasters.
   if(snapshot.mode!=='modern'){
    const next=await snapshot.gridAt(age);
-   const key=next.ages.join(',')+'/'+next.spec.width+'/'+next.spec.height;
+   const key=next?next.ages.join(',')+'/'+next.spec.width+'/'+next.spec.height:null;
    if(key!==gridKey){grid=next;gridKey=key;}
   }
   const model=grid?prepareTemporalModel(grid.ages,age,{
    method:snapshot.mode==='difference'?'learned':snapshot.method,
    blend:snapshot.blend,
+   fit:grid.fit,
   }):null;
-  relief.draw(camera,{grid,model,modern:snapshot.modern,satellite:snapshot.satellite,ocean:snapshot.ocean,present:age===0,mode:snapshot.mode,graticule:false});
+  const drawGrid=snapshot.mode==='modern'?snapshot.presentTerrain:grid;
+  const drawModel=snapshot.mode==='modern'&&drawGrid?prepareTemporalModel([0,1],0):model;
+  bindGlobeRelief(camera,drawGrid,drawModel,snapshot.exaggeration);
+  relief.draw(camera,{grid:drawGrid,model:drawModel,modern:snapshot.modern,satellite:snapshot.satellite,ocean:snapshot.ocean,present:age===0,mode:snapshot.mode,graticule:false});
   // The WebGL view can switch to a precision or context-loss canvas.
   const source = [...holder.querySelectorAll('canvas')].find(canvas=>!canvas.hidden)??relief.canvas;
   context.setTransform(1,0,0,1,0,0);
@@ -57,7 +62,7 @@ function makeFramePainter(snapshot,width,height,language,readback=false) {
   context.drawImage(source,0,0,width,height);
   if(snapshot.graticule)paintGraticule(context,camera,mapGraticule(camera));
   context.save();
-  snapshot.paintOverlay?.(context,{camera,age,grid,model,elapsed});
+  await snapshot.paintOverlay?.(context,{camera,age,grid,model,elapsed});
   context.restore();
 
   const scale=height/1080;
@@ -102,6 +107,12 @@ function dateAt(snapshot,index,count) {
 }
 
 async function evolutionAudio(snapshot,duration,signal) {
+ if(snapshot.whaleMode==='orca'||snapshot.whaleMode==='physeter'){
+  const sampleRate=48000;
+  const context=new OfflineAudioContext(2,Math.ceil(duration*sampleRate),sampleRate);
+  const gain=context.createGain();gain.gain.value=.38;gain.connect(context.destination);
+  return renderWhaleSoundtrack(context,gain,snapshot.whaleMode,duration);
+ }
  const response=await fetch(new URL('./data/cetacea-time.json',import.meta.url),{signal});
  if(!response.ok)throw Error('Evolution score not available');
  const treeData=await response.json();

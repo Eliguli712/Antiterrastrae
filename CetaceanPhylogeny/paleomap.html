@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/paleomap">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./paleomap.css">
+<link rel="stylesheet" href="./whale-feedback.css">
 <link rel="stylesheet" href="./strata-shelf.css">
 <link rel="stylesheet" href="./geology-context.css">
 <link rel="stylesheet" href="./paleomap-tectonics.css">
@@ -39,7 +40,13 @@
     <button id="opposite-hemisphere" type="button" data-map-copy="oppositeHemisphere" hidden>Opposite hemisphere</button>
     <button id="fit" type="button" data-map-copy="reset">Reset view</button>
    </div>
-   <div class="paleomap-chronology"><output id="map-age-tag">55 Mya</output><dl id="map-chronostratigraphy"></dl></div>
+   <div class="paleomap-chronology">
+    <div class="map-playback">
+     <button id="map-play" class="primary map-play" type="button" aria-label="Play" aria-pressed="false" aria-controls="map-stage"><span aria-hidden="true">▶</span></button>
+     <output id="map-age-tag">55 Mya</output>
+    </div>
+    <dl id="map-chronostratigraphy"></dl>
+   </div>
    <div class="map-stage" id="map-stage" tabindex="0" role="group" aria-label="Interactive map. Use arrow keys to pan and plus or minus to zoom." data-map-aria="interactive">
     <canvas id="relief" aria-hidden="true"></canvas>
     <canvas id="points" aria-hidden="true"></canvas>
@@ -76,7 +83,7 @@
      <label><span data-map-copy="step">Sampling step</span><select id="precision"><option value="0.1" data-map-copy="step100k">100,000 years</option><option value="0.01" data-map-copy="step10k">10,000 years</option><option value="0.0001" data-map-copy="step100">100 years</option></select></label>
      <label><span data-map-copy="ageMa">Age (Ma)</span><input id="time-number" type="number" step="any" min="0" max="55" value="55"></label>
      <label><span data-map-copy="internationalStage">International stage</span><select id="stage-select" disabled></select></label>
-     <label><span data-map-copy="extent">Time span</span><select id="extent"><option value="all" selected data-map-copy="all">Full range · 55 Ma to present</option><option value="miocene" data-map-copy="miocene">Langhian through Tortonian</option><option value="baikal" data-map-copy="baikalSpan">Baikal rift and lakes</option><option value="greatLakes" data-map-copy="greatLakesSpan">Great Lakes · last 22 ka</option><option value="pebas" data-map-copy="pebasSpan">Pebas wetlands · last 24 Ma</option></select></label>
+     <label><span data-map-copy="extent">Time span</span><select id="extent"><option value="deep" data-map-copy="deepSpan">690 Ma to present</option><option value="all" selected data-map-copy="all">Cetacean range · 55 Ma to present</option><option value="miocene" data-map-copy="miocene">Langhian through Tortonian</option><option value="baikal" data-map-copy="baikalSpan">Baikal rift and lakes</option><option value="greatLakes" data-map-copy="greatLakesSpan">Great Lakes · last 22 ka</option><option value="pebas" data-map-copy="pebasSpan">Pebas wetlands · last 24 Ma</option></select></label>
     </div>
     <div class="strata-shelf" id="all-map-strata"></div>
     <div class="source-slices" id="source-slices" aria-label="Original source maps" data-map-aria="sourceMaps"></div>
@@ -86,13 +93,19 @@
    <section class="controls-panel" aria-labelledby="layers-title">
     <h2 id="layers-title" data-map-copy="layers">Reconstruction layers</h2>
     <label><span data-map-copy="method">Time interpolation</span><select id="method-select"><option value="learned" data-map-copy="learned">Trained relief model</option><option value="variational" data-map-copy="variational">Constrained variational interpolation</option><option value="linear" data-map-copy="linear">Linear interpolation</option></select></label>
-    <label><span data-map-copy="terrainLayer">Terrain layer</span><select id="field"><option value="terrain" data-map-copy="terrain">Elevation and depth</option><option value="pressure" data-map-copy="seafloorPressure">Seafloor hydrostatic pressure</option><option value="difference" data-map-copy="difference">Variational–linear difference</option></select></label>
+    <label><span data-map-copy="terrainLayer">Terrain layer</span><select id="field"><option value="terrain" data-map-copy="terrain">Elevation and depth</option><option value="basin" data-map-copy="basinLayer">Ocean basin depth</option><option value="pressure" data-map-copy="seafloorPressure">Seafloor hydrostatic pressure</option><option value="difference" data-map-copy="difference">Variational–linear difference</option></select></label>
+    <label><span data-map-copy="globeRelief">Globe vertical scale</span><select id="globe-relief"><option value="1" data-map-copy="trueScale">1× · true scale</option><option value="12" selected>12×</option><option value="30">30×</option></select></label>
+    <p class="fine muted" data-map-copy="fragmentDetail">Zoom adds fractal shading. Elevation, depth and fossil locations follow the source data.</p>
     <label class="check"><input type="checkbox" id="graticule" checked> <span data-map-copy="graticule">Show graticule</span></label>
     <div id="circulation-layers"></div>
+    <div id="map-whale-feedback"></div>
+    <p id="deep-sources" class="muted fine" hidden></p>
     <p class="muted fine" data-map-copy="cadence">Source maps are 5 million years apart. Finer steps sample the interpolation. The source evidence still governs geological uncertainty.</p>
    </section>
    <section class="controls-panel" id="climate-layers"></section>
+   <section class="controls-panel" id="plate-model"></section>
    <section class="controls-panel" id="tectonics-panel"></section>
+   <div id="deep-fossils"></div>
    <section class="controls-panel" id="regional-context"></section>
    <section class="controls-panel" id="lake-overlays"></section>
    <section class="controls-panel" id="lake-history"></section>

@@ -130,6 +130,9 @@ p:last-child { margin-bottom:0 }
 .fossil-habitat[hidden] { display:none }
 .fossil-cluster { display:flex; flex-wrap:wrap; gap:.38rem; margin:.5rem 0 }
 .paleomap-chronology { display:flex; align-items:center; flex-wrap:wrap; gap:.38rem 1rem; padding:.38rem .95rem .65rem; color:var(--muted) }
+.map-playback { display:flex; align-items:center; gap:.65rem }
+.map-playback .map-play { display:grid; place-items:center; width:44px; height:44px; padding:0; font-size:1.15rem }
+.map-play:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 .paleomap-chronology output { color:var(--accent); font-size:1.3rem; font-weight:760; font-variant-numeric:tabular-nums }
 .paleomap-chronology dl { display:flex; flex-wrap:wrap; gap:.35rem .85rem; margin:0 }
 .paleomap-chronology dl>div, .paleomap-chronology dd { display:flex; align-items:center; gap:.26rem; margin:0; font-size:.8rem }
@@ -158,3 +161,5 @@ p:last-child { margin-bottom:0 }
 .pressure-bar span:first-child::before { inset-inline-start:0; }
 .pressure-bar span:last-child::before { inset-inline-start:100%; }
 .pressure-note,.pressure-scale>a { font-size:.72rem; }
+
+.ramp.ocean-basin { background:linear-gradient(90deg,#80e3c2,#1287a3,#124591,#291252) }

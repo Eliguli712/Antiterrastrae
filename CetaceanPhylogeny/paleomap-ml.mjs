@@ -1,9 +1,11 @@
 // A learned residual from adjacent source profiles, bounded by the two bracketing elevations.
 // The parabolic envelope vanishes at each source snapshot.
 export const featureCount=28;
+export const coastalFeatureCount=6;
 const clamp=(value,low,high)=>Math.max(low,Math.min(high,value));
 const norm=value=>clamp(value,-6,6);
 const featureSize=500;
+const coastalScale=200;
 
 export function reliefFeatures(before,younger,older,after,interval,beforeGap,afterGap){
  const mean=(younger+older)*.5;
@@ -30,18 +32,39 @@ export function reliefFeatures(before,younger,older,after,interval,beforeGap,aft
  ];
 }
 
-export function learnedHeight(before,younger,older,after,t,interval,beforeGap,afterGap,weights){
+export function coastalFeatures(before,younger,older,after,t){
+ const baseline=(1-t)*younger+t*older;
+ return [
+  1,clamp(baseline/coastalScale,-4,4),baseline/(Math.abs(younger)+Math.abs(older)+1),
+  clamp((before+after-younger-older)/(2*coastalScale),-4,4),
+  clamp(((1-t)*before+t*after)/coastalScale,-4,4),Math.sign(older-younger),
+ ];
+}
+
+export function learnedHeight(before,younger,older,after,t,interval,beforeGap,afterGap,weights,coastalWeights){
  const baseline=(1-t)*younger+t*older;
  if(!weights||t===0||t===1||younger===older)return baseline;
  const features=reliefFeatures(before,younger,older,after,interval,beforeGap,afterGap);
  let residual=0;
  for(let i=0;i<featureCount;i++)residual+=weights[i]*features[i];
- return clamp(baseline+4*t*(1-t)*residual*featureSize,Math.min(younger,older),Math.max(younger,older));
+ const taper=4*t*(1-t);
+ const lower=Math.min(younger,older),upper=Math.max(younger,older);
+ const estimate=clamp(baseline+taper*residual*featureSize,lower,upper);
+ // The correction acts only where the source pair straddles sea level.
+ if(!coastalWeights||lower>=0||upper<0)return estimate;
+ const coast=coastalFeatures(beforeGap?before:younger,younger,older,afterGap?after:older,t);
+ let score=0;
+ for(let i=0;i<coastalFeatureCount;i++)score+=coastalWeights[i]*coast[i];
+ const influence=taper*featureSize/(featureSize+Math.abs(estimate));
+ return clamp(estimate+influence*(featureSize*Math.tanh(score)-estimate),lower,upper);
 }
 
 export const learnedReliefGLSL=`
 uniform int u_learned;
 uniform vec4 u_learnedWeights[${featureCount/4}];
+uniform int u_coastal;
+uniform vec4 u_coastalA;
+uniform vec2 u_coastalB;
 float learnedHeight(vec4 v,float a,float b,float baseline) {
  if(a==b)return baseline;
  float mean=(a+b)*.5;
@@ -64,5 +87,13 @@ float learnedHeight(vec4 v,float a,float b,float baseline) {
   +dot(u_learnedWeights[5],vec4(shallow*shoulder,abs(left+right),abs(left-right),beforeBend*afterBend/6.))
   +dot(u_learnedWeights[6],vec4(clamp(previous/500.,-6.,6.),clamp(following/500.,-6.,6.),
    clamp((previous+following)/500.,-6.,6.),clamp(mean/3000.,-1.,1.)*variation));
- return clamp(baseline+2000.*u_t*(1.-u_t)*adjustment,min(a,b),max(a,b));
+ float taper=4.*u_t*(1.-u_t);
+ float lower=min(a,b),upper=max(a,b);
+ float estimate=clamp(baseline+500.*taper*adjustment,lower,upper);
+ if(u_coastal==0||lower>=0.||upper<0.)return estimate;
+ float score=dot(u_coastalA,vec4(1.,clamp(baseline/200.,-4.,4.),
+  baseline/(abs(a)+abs(b)+1.),clamp((previous+following)/400.,-4.,4.)))
+  +dot(u_coastalB,vec2(clamp(mix(a+previous,b+following,u_t)/200.,-4.,4.),sign(difference)));
+ float influence=taper*500./(500.+abs(estimate));
+ return clamp(mix(estimate,500.*tanh(score),influence),lower,upper);
 }`;

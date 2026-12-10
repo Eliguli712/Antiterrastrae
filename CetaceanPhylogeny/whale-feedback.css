@@ -1,0 +1,6 @@
+.whale-feedback { margin:.55rem 0; padding:.5rem .65rem; border:1px solid var(--line); border-radius:.45rem; font-size:.86rem }
+.whale-feedback > summary { cursor:pointer; font-weight:700; color:var(--accent) }
+.whale-feedback-options,.whale-feedback-links { display:flex; flex-wrap:wrap; align-items:end; gap:.4rem .8rem; margin-top:.4rem }
+.whale-feedback-options label:has(select) { display:grid; gap:.2rem }
+.whale-feedback .fine { font-size:.78rem; margin:.42rem 0 }
+.whale-feedback [hidden] { display:none }

@@ -1,7 +1,8 @@
+import {greekTaxonKey} from './taxon-labels.mjs';
 import {projectPoint} from './paleomap-renderer.mjs';
-import {chineseTaxonAliases,localTaxonName} from './taxon-labels.mjs';
+import {localTaxonAliases} from './taxon-labels.mjs';
 
-export const taxonKey=value=>String(value??'').normalize('NFKC').trim().toLowerCase();
+export const taxonKey=value=>/\p{Script=Greek}/u.test(value)?greekTaxonKey(value):String(value??'').normalize('NFKC').trim().toLowerCase();
 const ranks=new Set(['genus','species','subspecies']);
 const genusOf=name=>name.match(/^[A-Z][a-z-]+(?= |$)/)?.[0];
 const point=(latitude,longitude)=>Number.isFinite(latitude)&&Number.isFinite(longitude);
@@ -61,7 +62,7 @@ export function makeTaxonIndex(records,extantProfiles){
   const id=taxonKey(name);
   if(!index.has(id))index.set(id,{id,name,rank,fossils:[],living:[],terms:new Set()});
   const result=index.get(id);
-  for(const term of [name,localTaxonName(name,'zh'),...chineseTaxonAliases(name)])result.terms.add(taxonKey(term));
+  for(const term of [name,...localTaxonAliases(name)])result.terms.add(taxonKey(term));
   return result;
  }
  function entries(name,rank){

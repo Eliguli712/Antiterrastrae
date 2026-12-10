@@ -1,4 +1,16 @@
-export {localTaxonName,chineseTaxonAliases} from './taxon-zh.mjs';
+import {localTaxonName as localChineseName,chineseTaxonAliases} from './taxon-zh.mjs';
+import {greekTaxon,greekTaxonAliases} from './taxon-el.mjs';
+
+export {chineseTaxonAliases,greekTaxonAliases};
+export {greekTaxon,greekTaxonKey,greekTaxonSources} from './taxon-el.mjs';
+
+export function localTaxonName(name,lang) {
+ return /^el(?:-|$)/iu.test(lang)?greekTaxon(name).label:localChineseName(name,lang);
+}
+
+export function localTaxonAliases(name){
+ return [...new Set([...chineseTaxonAliases(name),...greekTaxonAliases(name)])];
+}
 
 const chineseRanks = {
  kingdom:'界',phylum:'门',subphylum:'亚门',class:'纲',subclass:'亚纲',
@@ -9,6 +21,16 @@ const chineseRanks = {
  'taxonomic group':'分类群','regional group':'地理类群','taxonomic concept':'分类概念'
 };
 
+const greekRanks = {
+ kingdom:'βασίλειον',phylum:'φῦλον',subphylum:'ὑπόφυλον',class:'ὁμοταξία',subclass:'ὑφομοταξία',
+ order:'τάξις',suborder:'ὑπόταξις',infraorder:'κατωτέρα ὑπόταξις',superfamily:'ὑπεροἰκογένεια',
+ family:'οἰκογένεια',subfamily:'ὑποοἰκογένεια',tribe:'φυλή',genus:'γένος',subgenus:'ὑπογένος',
+ species:'εἶδος',subspecies:'ὑποεῖδος',clade:'κλάδος',ecotype:'οἰκότυπος',population:'πληθυσμός',
+ 'comparison scope':'πλαίσιον συγκρίσεως','source unit':'μονὰς πηγῆς','taxonomic group':'ταξινομικὴ ὁμάς',
+ 'regional group':'γεωγραφικὴ ὁμάς','taxonomic concept':'ταξινομικὴ ἔννοια'
+};
+
 export function localTaxonRank(rank,lang) {
+ if(/^el(?:-|$)/iu.test(lang))return greekRanks[rank]||rank;
  return /^zh(?:-|$)/iu.test(lang) ? chineseRanks[rank] || rank : rank;
 }

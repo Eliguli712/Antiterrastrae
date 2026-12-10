@@ -1,3 +1,4 @@
+import {polytonicGreek} from './greek-polytonic.mjs';
 import {geologicalEvidence} from './geology-evidence.mjs';
 
 const chart = 'https://stratigraphy.org/chart/';
@@ -68,7 +69,8 @@ const greekNames = {
   Greenlandian:'Γροιλανδικό', Northgrippian:'Νορθγκρίπιο', Meghalayan:'Μεγκαλάγιαν',
 };
 
-const localeCopy = lang => copy[lang] ?? copy.en;
+const greekCopy=Object.fromEntries(Object.entries(copy.el).map(([name,value])=>[name,typeof value==='string'?polytonicGreek(value):value]));
+const localeCopy = lang => lang==='el'?greekCopy:copy[lang]??copy.en;
 const localized = (value, lang) => typeof value === 'string' ? value : value?.[lang] || value?.en;
 const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const sourceLink = (url, text) => /^https:\/\//.test(url || '') ? `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(text)}</a>` : '';
@@ -89,7 +91,7 @@ export function geologicalName(unit, lang) {
   const fallback = id === 'UpperPleistocene'
     ? (lang === 'de' ? 'Oberpleistozän' : 'Upper Pleistocene') : name;
   if (lang === 'zh') return unit.name?.zh || chineseNames[id] || fallback || id || localeCopy(lang).event;
-  if (lang === 'el') return unit.name?.el || greekNames[id] || fallback || id || localeCopy(lang).event;
+  if (lang === 'el') return polytonicGreek(unit.name?.el || greekNames[id] || fallback || id || localeCopy(lang).event);
   return fallback || id || localeCopy(lang).event;
 }
 

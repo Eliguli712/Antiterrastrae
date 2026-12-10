@@ -6,6 +6,7 @@
 .circulation-options [data-flow='monsoon'] { --flow-swatch:#ffc978; }
 .circulation-options [data-flow='wind'] { --flow-swatch:#c9b5ff; }
 .circulation-options [data-flow='westerlies'] { --flow-swatch:#bdf2b9; }
+.circulation-options [data-flow='windBursts'] { --flow-swatch:#ffa76c; }
 .circulation-options [data-flow='cyclones'] { --flow-swatch:#ff89bc; }
 .circulation-season { display:grid; grid-template-columns:1fr; gap:.22rem; margin:.34rem 0 .43rem .98rem; color:var(--muted); font-size:.79rem; }
 .circulation-season > select { width:100%; }

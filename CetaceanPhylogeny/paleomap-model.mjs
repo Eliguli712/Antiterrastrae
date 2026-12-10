@@ -30,7 +30,7 @@ export function limitTemporalSlope(slope, secant, adjacent) {
 }
 
 /** Build a reusable raster sampler. Grids and coefficient vectors follow the original order of ages. */
-export function prepareTemporalModel(ages, ageMa, {method = 'variational', blend = 1} = {}) {
+export function prepareTemporalModel(ages, ageMa, {method = 'variational', blend = 1, fit = learnedFit} = {}) {
   if (ages.length < 2 || [...ages].some(age => !Number.isFinite(age)) || new Set(ages).size !== ages.length) {
     throw new RangeError('At least two distinct, finite source ages are required.');
   }
@@ -115,12 +115,14 @@ export function prepareTemporalModel(ages, ageMa, {method = 'variational', blend
     const linear = (1 - t) * low + t * high;
     return linear + blend * (curve - linear);
   };
-  const appliedBlend = method === 'linear' ? 0 : blend;
-  const learnedWeights=method==='learned'?learnedFit.weights:null;
+  const missingShoulder=fit.requiresBothShoulders&&(before<0||after<0);
+  const learnedWeights=method==='learned'&&!missingShoulder?fit.weights:null;
+  const appliedBlend = method === 'linear' || (method==='learned'&&!learnedWeights) ? 0 : blend;
+  const coastalWeights=learnedWeights?fit.coastalWeights:null;
   const learnedSample=(grids,index)=>learnedHeight(
     grids[before<0?younger:before][index],grids[younger][index],grids[older][index],
-    grids[after<0?older:after][index],t,intervalMa,neighborGaps.before,neighborGaps.after,learnedWeights);
+    grids[after<0?older:after][index],t,intervalMa,neighborGaps.before,neighborGaps.after,learnedWeights,coastalWeights);
   return {isAnchor, youngerMa, olderMa, intervalMa, t, neighborIndices, neighborGaps, linearWeights,
-    weights, derivativeWeights, blend: appliedBlend,learnedWeights,
+    weights, derivativeWeights, blend: appliedBlend,learnedWeights,coastalWeights,
     sample: learnedWeights?learnedSample:appliedBlend===0?linearSample:variationalSample, linearSample};
 }

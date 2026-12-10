@@ -1,3 +1,5 @@
+import {polytonicGreek} from './greek-polytonic.mjs';
+
 export const mapLocales = ['zh','en','de','el'];
 
 const copy = {
@@ -35,7 +37,7 @@ const copy = {
  lineageInAtlas:['在图谱中查看演化位置','View evolutionary placement in the atlas','Position im Evolutionsatlas anzeigen','Προβολή εξελικτικής θέσης στον άτλαντα'],
  readFossil:['查看 {taxon} 化石与演化资料','View fossil and evolutionary details for {taxon}','Fossil- und Evolutionsdetails zu {taxon} anzeigen','Στοιχεία απολιθώματος και εξέλιξης για {taxon}'],
  closeFossil:['关闭','Close','Schließen','Κλείσιμο'],
- title:['新生代古地理重建','Cenozoic paleogeography','Paläogeografie des Känozoikums','Παλαιογεωγραφία του Καινοζωικού'],
+ title:['古地理重建 · 690 Ma 至今','Paleogeography · 690 Ma to present','Paläogeografie · 690 Ma bis heute','Παλαιογεωγραφία · 690 Ma έως σήμερα'],
  skip:['跳到交互地图','Skip to interactive map','Zur interaktiven Karte','Μετάβαση στον διαδραστικό χάρτη'],
  navigation:['页面导航','Page navigation','Seitennavigation','Πλοήγηση στη σελίδα'],
  language:['语言','Language','Sprache','Γλώσσα'],
@@ -65,6 +67,19 @@ const copy = {
  ageAria:['距今年代，以百万年为单位','Age in millions of years before present','Alter in Millionen Jahren vor heute','Ηλικία σε εκατομμύρια χρόνια πριν από σήμερα'],
  play:['播放','Play','Abspielen','Αναπαραγωγή'],
  pause:['暂停','Pause','Pause','Παύση'],
+ basinLayer:['海盆水深','Ocean basin depth','Tiefe der Ozeanbecken','Βάθος ωκεάνιων λεκανών'],
+ basinLegend:['重建海盆水深（米）','Reconstructed basin depth (m)','Rekonstruierte Beckentiefe (m)','Ανακατασκευασμένο βάθος λεκανών (m)'],
+ globeRelief:['球面垂直比例','Globe vertical scale','Vertikalmaßstab des Globus','Κατακόρυφη κλίμακα υδρογείου'],
+ trueScale:['1× · 真实比例','1× · true scale','1× · maßstabsgetreu','1× · πραγματική κλίμακα'],
+ fragmentDetail:['放大后增加分形晕渲。高程、水深和化石坐标依照原始数据或重建模型。','Zoom adds fractal shading. Elevation, depth and fossil coordinates follow the source grids or reconstruction models.','Beim Zoomen wird eine fraktale Schummerung eingeblendet. Höhen, Tiefen und Fossilkoordinaten folgen den Quelldaten.','Η μεγέθυνση προσθέτει φρακταλική σκίαση. Τα υψόμετρα, τα βάθη και οι θέσεις απολιθωμάτων ακολουθούν τα δεδομένα πηγής.'],
+ deepSpan:['690 Ma 至今','690 Ma to present','690 Ma bis heute','690 Ma έως σήμερα'],
+ plateGeneration:['依据板块旋转重建大陆轮廓','Continental outlines reconstructed from plate rotations','Kontinentumrisse aus Plattenrotationen','Περιγράμματα ηπείρων από περιστροφές πλακών'],
+ plateStatus:['古大陆板块模型','Paleocontinental plate model','Modell der Paläokontinente','Μοντέλο παλαιοηπείρων'],
+ plateLegend:['旋转复原的大陆轮廓','Reconstructed continental outlines','Rekonstruierte Kontinentumrisse','Ανακατασκευασμένα περιγράμματα ηπείρων'],
+ plateNotes:['540 Ma 以前使用板块模型复原大陆轮廓。该图层没有测绘岸线、高程或水深。','Before 540 Ma the plate model restores continental outlines. This layer has no surveyed shorelines, elevations or depths.','Vor 540 Ma zeigt das Plattenmodell rekonstruierte Kontinentumrisse ohne vermessene Küsten, Höhen oder Tiefen.','Πριν από 540 Ma το μοντέλο πλακών δείχνει περιγράμματα ηπείρων χωρίς μετρημένες ακτές, υψόμετρα ή βάθη.'],
+ deepNotes:['55–540 Ma 使用 0.5° 的 PaleoDEM 子采样。原始切片相隔约 5 Ma，中间帧为训练模型推断。','55–540 Ma uses a 0.5° sample of the PaleoDEMs. Source snapshots are about 5 Ma apart and a trained model estimates intermediate frames.','55–540 Ma verwendet ein 0,5°-PaleoDEM-Raster. Ein trainiertes Modell schätzt Zwischenstände der etwa 5 Ma auseinanderliegenden Quellkarten.','Για 55–540 Ma χρησιμοποιείται δείγμα PaleoDEM 0,5°. Ένα εκπαιδευμένο μοντέλο εκτιμά ενδιάμεσα καρέ μεταξύ χαρτών ανά περίπου 5 Ma.'],
+ deepValidation:['深时切片留出验证，模型高程 RMSE {rmse} m，线性基线 {linear} m。±200 m 近岸水陆一致率 {coast}%。新生代同组验证中，仅限相邻切片间的判别上限约 {limit}%。','Deep-time holdout: model elevation RMSE {rmse} m, linear baseline {linear} m. Land–water agreement within ±200 m is {coast}%. The Cenozoic holdout ceiling for classifications constrained by the two brackets is about {limit}%.','Validierung älterer Karten: Höhen-RMSE {rmse} m gegenüber {linear} m bei linearer Interpolation. Land-Wasser-Übereinstimmung im Bereich ±200 m: {coast}%. Grenze bei Einstufung zwischen den Känozoikum-Stützstellen: etwa {limit}%.','Έλεγχος αρχαίων χαρτών: RMSE υψομέτρου {rmse} m έναντι {linear} m με γραμμική παρεμβολή. Συμφωνία ξηράς–νερού εντός ±200 m: {coast}%. Όριο ταξινόμησης ανάμεσα στους χάρτες Καινοζωικού: περίπου {limit}%.'],
+ deepGrid:['古地形源网格 · 0.5°','Paleorelief source grid · 0.5°','Paläoreliefraster · 0,5°','Πλέγμα παλαιοαναγλύφου · 0,5°'],
  loadingPlayback:['正在准备播放所需的切片…','Preparing map playback…','Wiedergabe wird vorbereitet…','Προετοιμασία αναπαραγωγής χάρτη…'],
  playbackError:['部分切片加载失败。请重新点击播放。','Some source maps could not load. Press Play to retry.','Einige Quellkarten konnten nicht geladen werden. Erneut auf Abspielen klicken.','Ορισμένοι χάρτες δεν φορτώθηκαν. Πατήστε Αναπαραγωγή για νέα προσπάθεια.'],
  step:['取样步长','Sampling step','Abtastschritt','Βήμα δειγματοληψίας'],
@@ -188,11 +203,12 @@ export function mapLanguage(requested) {
  return mapLocales.includes(requested)?requested:'en';
 }
 export function mapCopy(key,lang,values={}) {
- return (copy[key]?.[mapLocales.indexOf(lang)]||copy[key]?.[1]||key)
-  .replace(/\{(\w+)\}/g,(_,key)=>values[key]??'');
+ const label=copy[key]?.[mapLocales.indexOf(lang)]||copy[key]?.[1]||key;
+ return (lang==='el'?polytonicGreek(label):label).replace(/\{(\w+)\}/g,(_,key)=>values[key]??'');
 }
 export function mapContinent(name,lang) {
- return continentNames[name]?.[mapLocales.indexOf(lang)]||name;
+ const label=continentNames[name]?.[mapLocales.indexOf(lang)]||name;
+ return lang==='el'?polytonicGreek(label):label;
 }
 const ranks={
  species:['种','Species','Art','Είδος'],genus:['属','Genus','Gattung','Γένος'],family:['科','Family','Familie','Οικογένεια'],
@@ -204,7 +220,8 @@ const ranks={
  'unranked clade':['未定级支系','Unranked clade','Klade ohne Rang','Κλάδος χωρίς βαθμίδα'],
 };
 export function mapRank(rank,lang){
- return ranks[rank]?.[mapLocales.indexOf(lang)]||rank;
+ const label=ranks[rank]?.[mapLocales.indexOf(lang)]||rank;
+ return lang==='el'?polytonicGreek(label):label;
 }
 export const greekIntervals={
  Eocene:'Ηώκαινο',Oligocene:'Ολιγόκαινο',Miocene:'Μειόκαινο',Pliocene:'Πλειόκαινο',
@@ -219,7 +236,7 @@ export function localizeMapDocument(lang){
    else node.setAttribute(prop,value);
   }
  };
- document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+ document.documentElement.lang=lang==='zh'?'zh-CN':lang==='el'?'el-polyton':lang;
  document.title=mapCopy('title',lang)+' · CetaceanPhylogeny';
  apply('[data-map-copy]','textContent');
  apply('[data-map-aria]','aria-label');

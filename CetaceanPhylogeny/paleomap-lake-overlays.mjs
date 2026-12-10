@@ -1,7 +1,8 @@
 import {baikalGeometry} from './paleomap-baikal-geometry.mjs';
 import {greatLakesGeometry} from './paleomap-great-lakes-geometry.mjs';
 import {pebasGeometry} from './paleomap-pebas-geometry.mjs';
-import {locatePoint, projectPoint, wrapLongitude} from './paleomap-renderer.mjs';
+import {geographicShape} from './paleomap-geographic-shapes.mjs';
+import {locatePoint, projectPoint} from './paleomap-renderer.mjs';
 
 const tau = Math.PI * 2;
 const langIndex = {en:0, zh:1, de:2, el:3};
@@ -44,96 +45,6 @@ function activeFeatures(age, selected) {
       : []);
 }
 
-function boundary(a, b, camera) {
-  let lower = 0, upper = 1;
-  const longitude = wrapLongitude(b.coordinate[0] - a.coordinate[0]);
-  const latitude = b.coordinate[1] - a.coordinate[1];
-  let point;
-  for (let i = 0; i < 20; i++) {
-    const halfway = (lower + upper) / 2;
-    point = projectPoint(a.coordinate[0] + longitude * halfway, a.coordinate[1] + latitude * halfway, camera);
-    if (point.front === a.front) lower = halfway;
-    else upper = halfway;
-  }
-  return point;
-}
-
-function globeSegments(coordinates, camera, closed) {
-  let points = coordinates.map(coordinate => ({coordinate, ...projectPoint(...coordinate, camera)}));
-  if (points.every(p => p.front)) return [{points, clip:false}];
-  if (points.every(p => !p.front)) return [];
-  if (closed) {
-    const outside = points.findIndex(p => !p.front);
-    points = [...points.slice(outside), ...points.slice(0, outside + 1)];
-  }
-  let segment = points[0].front ? [points[0]] : [];
-  const segments = [];
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i-1], b = points[i];
-    if (!a.front && b.front) segment.push(boundary(a, b, camera));
-    if (b.front) segment.push(b);
-    if (a.front && !b.front) {
-      segment.push(boundary(a, b, camera));
-      segments.push({points:segment, clip:closed});
-      segment = [];
-    }
-  }
-  if (segment.length > 1) segments.push({points:segment, clip:false});
-  return segments;
-}
-
-function flatSegments(coordinates, camera) {
-  const worldWidth = camera.flatWidth * 2;
-  const points = [];
-  let previous;
-  for (const coordinate of coordinates) {
-    const {x, y} = projectPoint(...coordinate, camera);
-    let adjusted = x;
-    if (previous !== undefined) adjusted += worldWidth * Math.round((previous - x) / worldWidth);
-    points.push({x:adjusted, y});
-    previous = adjusted;
-  }
-  return [-worldWidth, 0, worldWidth].map(offset => ({
-    points:points.map(({x, y}) => ({x:x + offset, y})), clip:false,
-  }));
-}
-
-function addLine(path, coordinates, camera, closed=false) {
-  if (coordinates.length < 2) return;
-  const segments = camera.projection === 'flat' ? flatSegments(coordinates, camera) : globeSegments(coordinates, camera, closed);
-  for (const {points, clip} of segments) {
-    if (points.length < 2) continue;
-    const first = points[0];
-    path.moveTo(first.x, first.y);
-    for (const point of points.slice(1)) path.lineTo(point.x, point.y);
-    if (clip) {
-      const centerX = camera.width / 2;
-      const centerY = camera.height / 2;
-      const last = points.at(-1);
-      const start = Math.atan2(last.y - centerY, last.x - centerX);
-      const end = Math.atan2(first.y - centerY, first.x - centerX);
-      const arc = ((end - start + Math.PI + tau) % tau) - Math.PI;
-      path.arc(centerX, centerY, camera.radius, start, start + arc, arc < 0);
-    }
-    if (closed) path.closePath();
-  }
-}
-
-function makeShape(feature, camera) {
-  const path = new Path2D();
-  const {type, coordinates} = feature.geometry;
-  if (type === 'Point') {
-    const {visible, x, y} = projectPoint(...coordinates, camera);
-    if (visible) path.arc(x, y, 4.5, 0, tau);
-    return {path, filled:true, point:true};
-  }
-  if (type === 'LineString') addLine(path, coordinates, camera);
-  if (type === 'MultiLineString') for (const line of coordinates) addLine(path, line, camera);
-  if (type === 'Polygon') for (const ring of coordinates) addLine(path, ring, camera, true);
-  if (type === 'MultiPolygon') for (const polygon of coordinates) for (const ring of polygon) addLine(path, ring, camera, true);
-  return {path, filled:type === 'Polygon' || type === 'MultiPolygon', point:false};
-}
-
 function shapeCache() {
   let view, features, geometry = [];
   return (camera, list) => {
@@ -142,7 +53,7 @@ function shapeCache() {
     if (cameraKey !== view || featureKey !== features) {
       view = cameraKey;
       features = featureKey;
-      geometry = list.map(item => ({...item,...makeShape(item.feature, camera)}));
+      geometry = list.map(item => ({...item,...geographicShape(item.feature.geometry, camera)}));
       geometry.sort((a, b) => Number(a.point) - Number(b.point) || Number(b.filled) - Number(a.filled));
     }
     return geometry;

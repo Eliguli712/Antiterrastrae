@@ -1,3 +1,4 @@
+import {polytonicGreek} from './greek-polytonic.mjs';
 import {geologicalAge,geologicalName} from './geology-context.mjs';
 
 const words = {
@@ -6,6 +7,7 @@ const words = {
   de:['Alle stratigrafischen Bezeichnungen anzeigen','Perioden','Epochen','Stufen'],
   el:['Εμφάνιση όλων των στρωματογραφικών ονομάτων','Περίοδοι','Εποχές','Βαθμίδες'],
 };
+words.el=words.el.map(polytonicGreek);
 const ranks=['period','epoch','age'];
 
 export function renderStrataShelf(host,{units,language,older,younger=0,onSelect}) {
@@ -46,6 +48,9 @@ const standard = {
  el:{heading:'Διεθνής χρονοστρωματογραφία',ranks:['Σύστημα / Περίοδος','Σειρά / Εποχή','Βαθμίδα / Ηλικία'],
   overview:'Πλήρες διάστημα',time:'Γεωλογικός χρόνος',chart:'Διεθνής πίνακας ICS'},
 };
+standard.el=Object.fromEntries(Object.entries(standard.el).map(([key,value])=>[
+ key,Array.isArray(value)?value.map(polytonicGreek):polytonicGreek(value),
+]));
 const chartLink='https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf';
 const axes=new WeakMap();
 const element=(tag,text,className)=>{

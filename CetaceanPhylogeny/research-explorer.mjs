@@ -1,7 +1,8 @@
+import {greekTaxonKey} from './taxon-labels.mjs';
 import {prepareTree} from './tree-engine.mjs';
 import {entriesFor, matches, comparePath, nearestEntries} from './research-distance.mjs';
 
-import {chineseTaxonAliases,localTaxonName} from './taxon-labels.mjs';
+import {localTaxonAliases,localTaxonName} from './taxon-labels.mjs';
 
 const $=id=>document.getElementById(id);
 const locales=['zh','en'];
@@ -85,9 +86,9 @@ function chooseEntry(entry,target) {
  renderPair();renderNearest();renderSearch();
 }
 function searchPriority(entry,query) {
- const term=query.toLowerCase();
- if([entry.name,entry.labelZh,...chineseTaxonAliases(entry.name)].some(name=>name?.toLowerCase()===term))return 2;
- return Number(entry.type==='clade'&&entry.aliases[1]?.toLowerCase()===term);
+ const term=greekTaxonKey(query);
+ if([entry.name,entry.labelZh,...localTaxonAliases(entry.name)].some(name=>greekTaxonKey(name)===term))return 2;
+ return Number(entry.type==='clade'&&greekTaxonKey(entry.aliases[1])===term);
 }
 function renderSearch() {
  const q=$('keyword').value.trim();
@@ -196,7 +197,7 @@ setLocale(state.lang);
 try {
  const [raw,profiles]=await Promise.all([load('./data/cetacea-time.json'),load('./data/taxon-profiles.json')]);
  state.entries=entriesFor(prepareTree(raw.root,raw.meta),profiles.profiles)
-  .map(entry=>({...entry,aliases:[...new Set([...entry.aliases,...chineseTaxonAliases(entry.name)])]}));
+  .map(entry=>({...entry,aliases:[...new Set([...entry.aliases,...localTaxonAliases(entry.name)])]}));
  state.a=state.entries.find(e=>e.name==='Orcinus orca')||state.entries[0];
  state.b=state.entries.find(e=>e.name==='Tursiops truncatus')||state.entries[1];
  $('keyword').disabled=false;

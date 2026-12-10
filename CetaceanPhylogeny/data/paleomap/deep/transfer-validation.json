@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "test": "Fixed Cenozoic learned-relief model applied to Phanerozoic PALEOMAP held-out snapshots",
+  "targetAges": [
+    70,
+    120,
+    170,
+    220,
+    270,
+    320,
+    370,
+    420,
+    470,
+    520
+  ],
+  "description": "Ten 60–540 Ma reference slices were individually withheld. The current Cenozoic-trained weights were unchanged. Each slice was predicted using neighboring deep-earth source ages only. Sample spacing is 2° and errors are cosine-latitude weighted. Comparisons use modelled PALEOMAP maps as the reference.",
+  "coastalBandMetres": 200,
+  "sourceDoi": "10.5281/zenodo.5460860",
+  "weightsSha256": "04123c0d962ecabdcd66ab59be0bf650795ca577a6203e5aff7688e945ea6406",
+  "validation": [
+    {
+      "age": 70,
+      "sourceAges": [
+        60,
+        65,
+        75,
+        80
+      ],
+      "samples": 16200,
+      "weight": 10313.763929738747,
+      "linearRMSE": 681.7948716367018,
+      "learnedRMSE": 667.099841456445,
+      "coastalWeight": 1768.0110225099352,
+      "coastalLinearAgreement": 0.722682539017982,
+      "coastalLearnedAgreement": 0.7595587527899776
+    },
+    {
+      "age": 120,
+      "sourceAges": [
+        110,
+        115,
+        125,
+        130
+      ],
+      "samples": 16200,
+      "weight": 10313.763929738747,
+      "linearRMSE": 571.704492821139,
+      "learnedRMSE": 573.9720316466252,
+      "coastalWeight": 1722.907255228235,
+      "coastalLinearAgreement": 0.7738593555297911,
+      "coastalLearnedAgreement": 0.7763632651259216
+    },
+    {
+      "age": 170,
+      "sourceAges": [
+        160,
+        165,
+        175,
+        180
+      ],
+      "samples": 16200,
+      "weight": 10313.763929738747,
+      "linearRMSE": 307.421990561998,
+      "learnedRMSE": 301.1852798519285,
+      "coastalWeight": 1691.2898684787895,
+      "coastalLinearAgreement": 0.8674383095801419,
+      "coastalLearnedAgreement": 0.8654404704669816
+    },
+    {
+      "age": 220,
+      "sourceAges": [
+        210,
+        215,
+        225,
+        230
+      ],
+      "samples": 16200,
+      "weight": 10313.763929738747,
+      "linearRMSE": 524.9753496201039,
+      "learnedRMSE": 513.4851139181217,
+      "coastalWeight": 1963.687621376021,
+      "coastalLinearAgreement": 0.7195771773774696,
+      "coastalLearnedAgreement": 0.726062126442341
+    },
+    {
+      "age": 270,
+      "sourceAges": [
+        260,
+        265,
+        275,
+        280
+      ],
+      "samples": 16200,
+      "weight": 10313.763929738747,
+      "linearRMSE": 298.0847314088542,
+      "learnedRMSE": 292.8196792055616,
+      "coastalWeight": 1774.0266058682835,
+      "coastalLinearAgreement": 0.9106339679734798,
+      "coastalLearnedAgreement": 0.8784839373798871
+    },
+    {
+      "age": 320,
+      "sourceAges": [
+        310,
+        315,
+        325,
+        330
+      ],
+      "samples": 16200,
+      "weight": 10313.763929738747,
+      "linearRMSE": 297.7478230053025,
+      "learnedRMSE": 280.96170413725713,
+      "coastalWeight": 2147.833448498556,
+      "coastalLinearAgreement": 0.880085575870946,
+      "coastalLearnedAgreement": 0.8767205606209016
+    },
+    {
+      "age": 370,
+      "sourceAges": [
+        360,
+        365,
+        375,
+        380
+      ],
+      "samples": 16200,
+      "weight": 10313.763929738747,
+      "linearRMSE": 267.85342427449217,
+      "learnedRMSE": 251.7585087756227,
+      "coastalWeight": 1796.4732999237078,
+      "coastalLinearAgreement": 0.8786345294279703,
+      "coastalLearnedAgreement": 0.85347606000687
+    },
+    {
+      "age": 420,
+      "sourceAges": [
+        410,
+        415,
+        425,
+        430
+      ],
+      "samples": 16200,
+      "weight": 10313.763929738747,
+      "linearRMSE": 502.47612439268147,
+      "learnedRMSE": 499.4369419302331,
+      "coastalWeight": 2201.5002424535237,
+      "coastalLinearAgreement": 0.8619649611132338,
+      "coastalLearnedAgreement": 0.8289845324245998
+    },
+    {
+      "age": 470,
+      "sourceAges": [
+        460,
+        465,
+        475,
+        480
+      ],
+      "samples": 16200,
+      "weight": 10313.763929738747,
+      "linearRMSE": 407.0269425887192,
+      "learnedRMSE": 400.69246059203516,
+      "coastalWeight": 1727.0281192399982,
+      "coastalLinearAgreement": 0.881693009305101,
+      "coastalLearnedAgreement": 0.879953158905563
+    },
+    {
+      "age": 520,
+      "sourceAges": [
+        510,
+        515,
+        525,
+        530
+      ],
+      "samples": 16200,
+      "weight": 10313.763929738747,
+      "linearRMSE": 339.26871000386205,
+      "learnedRMSE": 332.1011800340352,
+      "coastalWeight": 1742.0131411401603,
+      "coastalLinearAgreement": 0.9024437535713032,
+      "coastalLearnedAgreement": 0.9084518388191437
+    }
+  ],
+  "summary": {
+    "samples": 162000,
+    "weight": 103137.63929738749,
+    "linearRMSE": 440.9430629181488,
+    "learnedRMSE": 433.2659365541405,
+    "coastalWeight": 18534.77062471721,
+    "coastalLinearAgreement": 0.83991954873045,
+    "coastalLearnedAgreement": 0.8347542836314414
+  }
+}
