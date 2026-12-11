@@ -1,8 +1,8 @@
 {
-  "source_commit": "a5668497d464dbc25fd373e0ffc2a678788ae196",
-  "verified_at": "2026-12-10T21:27:52.215034+00:00",
+  "source_commit": "f2c007c21220e3fbb6c08a97d2789d5d4090b773",
+  "verified_at": "2026-12-11T18:55:32.757162+00:00",
   "execution": "GitHub Actions",
-  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/48650651749",
+  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/48851599544",
   "sites": {
     "github_pages": {
       "url": "https://eliguli712.github.io/Antiterrastrae/",
@@ -13,7 +13,7 @@
     "vercel": {
       "url": "https://eliguli.vercel.app/",
       "http": "failed",
-      "error": "Published file differs: cv.html; expected SHA-256 8bcf7819d2f829790e0e7f934da51ed7de9ca72a21794b963826840894fa5fd0, observed 290d7ee634a13bb804c411d00870faa0026143553b849e856b38cf69da7cf2e2",
+      "error": "Published file differs: cv.html; expected SHA-256 7f28652487b278db76b5104d6d22eefeab4af1ed0c721c0790d6d63b5184a0e8, observed 290d7ee634a13bb804c411d00870faa0026143553b849e856b38cf69da7cf2e2",
       "attempts": 4
     }
   },
