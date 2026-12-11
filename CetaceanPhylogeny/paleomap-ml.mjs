@@ -1,6 +1,7 @@
 // A learned residual from adjacent source profiles, bounded by the two bracketing elevations.
 // The parabolic envelope vanishes at each source snapshot.
 import {spatialCoastalGLSL} from './paleomap-ml-coast.mjs';
+import {broadCoastalGLSL,broadCoastalHeight} from './paleomap-ml-broad.mjs';
 
 export const featureCount=28;
 export const coastalFeatureCount=6;
@@ -43,7 +44,7 @@ export function coastalFeatures(before,younger,older,after,t){
  ];
 }
 
-export function learnedHeight(before,younger,older,after,t,interval,beforeGap,afterGap,weights,coastalWeights,spatialFeatures,coastalSpatialAmplitude=140){
+export function learnedHeight(before,younger,older,after,t,interval,beforeGap,afterGap,weights,coastalWeights,spatialFeatures,coastalSpatialAmplitude=140,broadCoastalFit){
  const baseline=(1-t)*younger+t*older;
  if(!weights||t===0||t===1||younger===older)return baseline;
  const features=reliefFeatures(before,younger,older,after,interval,beforeGap,afterGap);
@@ -59,7 +60,9 @@ export function learnedHeight(before,younger,older,after,t,interval,beforeGap,af
  for(let i=0;i<coastalWeights.length;i++)score+=coastalWeights[i]*coast[i];
  const influence=taper*featureSize/(featureSize+Math.abs(estimate));
  const amplitude=spatialFeatures?coastalSpatialAmplitude:featureSize;
- return clamp(estimate+influence*(amplitude*Math.tanh(score)-estimate),lower,upper);
+ const released=clamp(estimate+influence*(amplitude*Math.tanh(score)-estimate),lower,upper);
+ return spatialFeatures&&broadCoastalFit?broadCoastalHeight(broadCoastalFit,spatialFeatures,before,younger,older,after,
+  baseline,estimate,influence,released):released;
 }
 
 export const learnedReliefGLSL=`
@@ -70,6 +73,7 @@ uniform vec4 u_coastalA;
 uniform vec2 u_coastalB;
 uniform float u_coastalSpatialAmplitude;
 ${spatialCoastalGLSL}
+${broadCoastalGLSL}
 float learnedHeight(ivec2 p,vec4 v,float a,float b,float baseline) {
  if(a==b)return baseline;
  float mean=(a+b)*.5;
@@ -96,9 +100,16 @@ float learnedHeight(ivec2 p,vec4 v,float a,float b,float baseline) {
  float lower=min(a,b),upper=max(a,b);
  float estimate=clamp(baseline+500.*taper*adjustment,lower,upper);
  if(u_coastal==0||lower>=0.||upper<0.)return estimate;
- float score=u_coastal==2?coastSpatialScore(p,v,a,b,baseline,previous,following):dot(u_coastalA,vec4(1.,clamp(baseline/200.,-4.,4.),
-  baseline/(abs(a)+abs(b)+1.),clamp((previous+following)/400.,-4.,4.)))
-  +dot(u_coastalB,vec2(clamp(mix(a+previous,b+following,u_t)/200.,-4.,4.),sign(difference)));
+ vec4 features[8];
+ float score;
+ if(u_coastal==2){
+  coastSpatialFeatures(p,v,a,b,baseline,previous,following,features);
+  score=coastSpatialScore(features,a,b);
+ }else{
+  score=dot(u_coastalA,vec4(1.,clamp(baseline/200.,-4.,4.),baseline/(abs(a)+abs(b)+1.),clamp((previous+following)/400.,-4.,4.)))
+   +dot(u_coastalB,vec2(clamp(mix(a+previous,b+following,u_t)/200.,-4.,4.),sign(difference)));
+ }
  float influence=taper*500./(500.+abs(estimate));
- return clamp(mix(estimate,(u_coastal==2?u_coastalSpatialAmplitude:500.)*tanh(score),influence),lower,upper);
+ float released=clamp(mix(estimate,(u_coastal==2?u_coastalSpatialAmplitude:500.)*tanh(score),influence),lower,upper);
+ return u_broadTreeCount>0&&u_coastal==2?broadCoastalHeight(features,v,a,b,baseline,estimate,influence,released):released;
 }`;

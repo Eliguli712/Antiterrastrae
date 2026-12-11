@@ -102,6 +102,7 @@
     <p id="deep-sources" class="muted fine" hidden></p>
     <p class="muted fine" data-map-copy="cadence">Source maps are 5 million years apart. Finer steps sample the interpolation. The source evidence still governs geological uncertainty.</p>
    </section>
+   <section class="controls-panel" id="modern-weather" hidden></section>
    <section class="controls-panel" id="climate-layers"></section>
    <section class="controls-panel" id="plate-model"></section>
    <section class="controls-panel" id="igneous-geology"></section>
@@ -129,7 +130,7 @@
   <h2 id="method-title" data-map-copy="methods">Data and methods</h2>
   <div class="method-grid">
    <div><h3 data-map-copy="reliefMethod">Terrain and age</h3><p data-map-copy="terrainDescription">Scotese and Wright’s PALEOMAP PaleoDEM provides 0.1° grids every 5 Ma from 55 Ma to the present. Intermediate terrain is estimated on the same geographic grid. Source-age grid values are preserved.</p><div class="source-links"><a href="https://zenodo.org/records/5460860" data-map-copy="sourceCredit">PALEOMAP data, credit, and license</a><a href="https://zenodo.org/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip?download=1" data-map-copy="archive">Download the official NetCDF archive</a><a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model" data-map-copy="modernDataset">NOAA ETOPO 2022 present-day relief</a><a href="https://stratigraphy.org/chart/" data-map-copy="ics">International Chronostratigraphic Chart</a></div></div>
-   <div><h3 data-map-copy="fitTitle">Model fit and validation</h3><p data-map-copy="fitDescription">The variational model constrains temporal curvature and slopes between source maps. Omitted slices and a linear baseline measure model differences. The difference layer shows the absolute gap between the two methods.</p><div id="validation"></div></div>
+   <div><h3 data-map-copy="fitTitle">Model fit and validation</h3><p data-map-copy="fitDescription">The variational model constrains temporal curvature and slopes between source maps. Omitted slices and a linear baseline measure model differences. The difference layer shows the absolute gap between the two methods.</p><div id="validation"></div><div id="holocene-validation"></div></div>
    <div><h3 data-map-copy="fossilCoords">Fossil coordinates</h3><p data-map-copy="fossilDescription">The Paleobiology Database provides discovery regions, formations, and paleocoordinates. Paleocoordinates use the midpoint of the fossil age range and a different plate model from the PALEOMAP terrain. Modern land outlines are from Natural Earth.</p><div class="source-links"><a href="https://paleobiodb.org/navigator/">PBDB Navigator</a><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/" data-map-copy="naturalEarth">Natural Earth modern outlines</a><a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-ocean/">Natural Earth · 1:10m ocean</a></div></div>
   </div>
  </section>

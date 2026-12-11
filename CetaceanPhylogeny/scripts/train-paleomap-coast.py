@@ -267,7 +267,7 @@ def mixed_section_weights(release, stages):
     return stages[1] + 0.5 * (stages[2] - release)
 
 
-def train(hold=None):
+def train(hold=None, *, include_broad=False):
     training_ages = [age for age in ages if age != hold]
     targets = training_ages[2:-2] if deep else training_ages[1:-1]
     normal_matrix = np.zeros((28, 28))
@@ -307,11 +307,14 @@ def train(hold=None):
         weights = area * np.exp(-abs(truth) / scale)
         return logistic(spatial, truth >= 0, weights, 0.003 * weights.sum())
 
-    release = (1 - CORE_WEIGHT) * fit_band(300) + CORE_WEIGHT * fit_band(
-        CORE_TRAINING_SCALE
-    )
+    broad = fit_band(300)
+    release = (1 - CORE_WEIGHT) * broad + CORE_WEIGHT * fit_band(CORE_TRAINING_SCALE)
     curriculum = fit_curriculum(spatial, truth, area, sections, release)
-    return base_fit, release, curriculum
+    return (
+        (base_fit, release, curriculum, broad)
+        if include_broad
+        else (base_fit, release, curriculum)
+    )
 
 
 def sample_record(mask, truth, area, predictions):
@@ -625,6 +628,10 @@ def main():
     model = json.loads(
         output.read_text().split("export const " + name + "=", 1)[1].strip().rstrip(";")
     )
+    # The deep boost consumes this base model's predictions. It is re-fitted by
+    # train-paleomap-broad.py after a new coastal curriculum build.
+    model.pop("broadCoastalFit", None)
+    model.pop("coastalBroadValidation", None)
     model["coastalCurriculum"] = curriculum
     model["validationDesign"] = (
         "Each held age is removed from all training features and reconstruction inputs. "

@@ -244,6 +244,7 @@ class WebGLMap {
   this.dataTexture=gl.createTexture();
   this.modernTexture=gl.createTexture();
   this.satelliteTexture=gl.createTexture();
+  this.coastalTexture=gl.createTexture();
   gl.useProgram(program);
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D_ARRAY,this.dataTexture);
@@ -267,6 +268,12 @@ class WebGLMap {
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
   this.uniform('u_satellite','1i',2);
+  gl.activeTexture(gl.TEXTURE3);
+  gl.bindTexture(gl.TEXTURE_2D,this.coastalTexture);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,1,1,0,gl.RGBA,gl.FLOAT,null);
+  this.uniform('u_broadNodes','1i',3);
  }
  uniform(name,kind,...args) {
   if(!this.locations.has(name))this.locations.set(name,this.gl.getUniformLocation(this.program,name));
@@ -300,6 +307,21 @@ class WebGLMap {
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,fitModernSatellite(image,gl.getParameter(gl.MAX_TEXTURE_SIZE)));
   this.satellite=image;
  }
+ setBroadCoast(fit){
+  this.uniform('u_broadTreeCount','1i',fit?.roots.length??0);
+  if(!fit||fit===this.broadCoastalFit)return;
+  const {gl}=this;
+  gl.activeTexture(gl.TEXTURE3);
+  gl.bindTexture(gl.TEXTURE_2D,this.coastalTexture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,fit.nodes.length/4,1,0,gl.RGBA,gl.FLOAT,Float32Array.from(fit.nodes));
+  if(gl.getError()!==gl.NO_ERROR)throw Error('Coastal calibration texture upload failed');
+  this.uniform('u_broadRoots[0]','1iv',fit.roots);
+  this.uniform('u_broadWeights[0]','4fv',fit.weights.slice(0,28));
+  this.uniform('u_broadTail','2fv',fit.weights.slice(28));
+  this.uniform('u_broadSettings','4f',fit.gateStart,fit.gateSpan,fit.amplitude,fit.shift);
+  this.uniform('u_broadQuality','4f',fit.intercept,fit.priorAmplitude,fit.retention,fit.productScale);
+  this.broadCoastalFit=fit;
+ }
  draw(camera,options){
   const gl=this.gl,{canvas}=gl;
   const {grid,model,modern,satellite,ocean,present,mode}=options;
@@ -307,6 +329,7 @@ class WebGLMap {
   const oceanMask=present&&(mode==='pressure'||mode==='basin')?ocean:null;
   this.setModern(oceanMask||modern);
   if(mode==='modern')this.setSatellite(satellite);
+  this.setBroadCoast(model?.broadCoastalFit);
   gl.viewport(0,0,canvas.width,canvas.height);
   gl.clearColor(.025,.071,.102,1);
   gl.clear(gl.COLOR_BUFFER_BIT);

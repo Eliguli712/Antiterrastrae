@@ -44,7 +44,7 @@ vec3 coastalNeighborFeatures(float value,vec4 nearby) {
  float land=dot(step(vec4(0.),nearby),vec4(.25));
  return vec3(clamp(value/(80.+slope),-4.,4.),land,clamp((dot(nearby,vec4(.25))-value)/200.,-4.,4.));
 }
-float coastSpatialScore(ivec2 p,vec4 v,float a,float b,float baseline,float previous,float following) {
+void coastSpatialFeatures(ivec2 p,vec4 v,float a,float b,float baseline,float previous,float following,out vec4 features[8]) {
  int dx=max(1,int(round(.5/u_grid.z))),dy=max(1,int(round(.5/abs(u_grid.w))));
  int period=u_cells.x-1,x=p.x%period;
  vec4 west=source(ivec2((x+period-dx)%period,p.y));
@@ -56,14 +56,20 @@ float coastSpatialScore(ivec2 p,vec4 v,float a,float b,float baseline,float prev
  vec3 c1=coastalNeighborFeatures(a,vec4(west[u_indices.y],east[u_indices.y],south[u_indices.y],north[u_indices.y]));
  vec3 c2=coastalNeighborFeatures(b,vec4(west[u_indices.z],east[u_indices.z],south[u_indices.z],north[u_indices.z]));
  vec3 c3=coastalNeighborFeatures(v[right],vec4(west[right],east[right],south[right],north[right]));
+ features[0]=vec4(1.,clamp(baseline/200.,-4.,4.),baseline/(abs(a)+abs(b)+1.),clamp((previous+following)/400.,-4.,4.));
+ features[1]=vec4(clamp(mix(a+previous,b+following,u_t)/200.,-4.,4.),sign(b-a),clamp(a/200.,-4.,4.),clamp(b/200.,-4.,4.));
+ features[2]=vec4(clamp(v[left]/200.,-4.,4.),clamp(v[right]/200.,-4.,4.),asinh(a/200.),asinh(b/200.));
+ features[3]=vec4(asinh(baseline/200.),clamp((a+b)/400.,-4.,4.),clamp((previous-following)/400.,-4.,4.),clamp(mix(following,previous,u_t)/200.,-4.,4.));
+ features[4]=vec4(c0,c1.x);
+ features[5]=vec4(c1.yz,c2.xy);
+ features[6]=vec4(c2.z,c3);
+ features[7]=vec4(clamp(4.*(mix(c1.y,c2.y,u_t)-.5),-4.,4.),cos((u_grid.y+float(p.y)*u_grid.w)*.0174532925199433),0.,0.);
+}
+float coastSpatialScore(vec4 features[8],float a,float b) {
  bool section=u_hasCoastalSection==1&&(a==0.||b==0.);
  vec2 tail=section?u_coastalSectionTail:u_coastalSpatialTail;
- return dot(coastalWeight(0,section),vec4(1.,clamp(baseline/200.,-4.,4.),baseline/(abs(a)+abs(b)+1.),clamp((previous+following)/400.,-4.,4.)))
-  +dot(coastalWeight(1,section),vec4(clamp(mix(a+previous,b+following,u_t)/200.,-4.,4.),sign(b-a),clamp(a/200.,-4.,4.),clamp(b/200.,-4.,4.)))
-  +dot(coastalWeight(2,section),vec4(clamp(v[left]/200.,-4.,4.),clamp(v[right]/200.,-4.,4.),asinh(a/200.),asinh(b/200.)))
-  +dot(coastalWeight(3,section),vec4(asinh(baseline/200.),clamp((a+b)/400.,-4.,4.),clamp((previous-following)/400.,-4.,4.),clamp(mix(following,previous,u_t)/200.,-4.,4.)))
-  +dot(coastalWeight(4,section),vec4(c0,c1.x))+dot(coastalWeight(5,section),vec4(c1.yz,c2.xy))
-  +dot(coastalWeight(6,section),vec4(c2.z,c3))
-  +dot(tail,vec2(clamp(4.*(mix(c1.y,c2.y,u_t)-.5),-4.,4.),cos((u_grid.y+float(p.y)*u_grid.w)*.0174532925199433)));
+ float score=0.;
+ for(int i=0;i<7;i++)score+=dot(coastalWeight(i,section),features[i]);
+ return score+dot(tail,features[7].xy);
 }
 `;

@@ -1,0 +1,1767 @@
+{
+  "source": {
+    "title": "HOLSEA-NL v2",
+    "url": "https://doi.org/10.5281/zenodo.14062425",
+    "paper": "https://doi.org/10.5194/essd-17-545-2025",
+    "license": "CC BY 4.0",
+    "sha256": "f05a0a541d1088c6e3fe9eebe3988c57dcdae582608e1b0ba9ffbc5fdec0f4ef"
+  },
+  "trainingIndexPoints": 81,
+  "referenceIndexPoints": 40,
+  "parameters": {
+    "blockKm": 5,
+    "radiusKm": 50,
+    "bufferKm": 2,
+    "datumAllowanceMPerKm": 0.025,
+    "bracketAgeYears": 1800,
+    "trainingAgeYears": [
+      2000,
+      2500
+    ]
+  },
+  "summary": {
+    "land": {
+      "reference": 35,
+      "scored": 34,
+      "correct": 34,
+      "baselineCorrect": 34
+    },
+    "water": {
+      "reference": 1,
+      "scored": 1,
+      "correct": 1,
+      "baselineCorrect": 1
+    }
+  },
+  "batches": [
+    {
+      "region": "Flevoland",
+      "ageCalBP": [
+        4000,
+        6000
+      ],
+      "counts": {
+        "land": {
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        },
+        "water": {
+          "reference": 1,
+          "scored": 1,
+          "correct": 1,
+          "baselineCorrect": 1
+        }
+      }
+    },
+    {
+      "region": "Flevoland",
+      "ageCalBP": [
+        6000,
+        8000
+      ],
+      "counts": {
+        "land": {
+          "reference": 4,
+          "scored": 4,
+          "correct": 4,
+          "baselineCorrect": 4
+        },
+        "water": {
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        }
+      }
+    },
+    {
+      "region": "Noord-Holland",
+      "ageCalBP": [
+        6000,
+        8000
+      ],
+      "counts": {
+        "land": {
+          "reference": 1,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        },
+        "water": {
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        }
+      }
+    },
+    {
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": [
+        4000,
+        6000
+      ],
+      "counts": {
+        "land": {
+          "reference": 3,
+          "scored": 3,
+          "correct": 3,
+          "baselineCorrect": 3
+        },
+        "water": {
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        }
+      }
+    },
+    {
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": [
+        6000,
+        8000
+      ],
+      "counts": {
+        "land": {
+          "reference": 26,
+          "scored": 26,
+          "correct": 26,
+          "baselineCorrect": 26
+        },
+        "water": {
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        }
+      }
+    },
+    {
+      "region": "Zuid-Holland",
+      "ageCalBP": [
+        6000,
+        8000
+      ],
+      "counts": {
+        "land": {
+          "reference": 1,
+          "scored": 1,
+          "correct": 1,
+          "baselineCorrect": 1
+        },
+        "water": {
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "Ua-44506",
+      "region": "Flevoland",
+      "ageCalBP": 7490,
+      "ageIntervalCalBP": [
+        7420,
+        7570
+      ],
+      "coordinates": [
+        5.135907118,
+        52.35560262
+      ],
+      "facies": "Local MHW and GW (Tidal ULD Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.405,
+        5.41
+      ],
+      "referenceIds": [
+        "GrN-08097",
+        "Ua-36466"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 3.933,
+      "trainingPoints": 14,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-19328",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7430,
+      "ageIntervalCalBP": [
+        7325,
+        7565
+      ],
+      "coordinates": [
+        5.004593888,
+        51.87097418
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Charcoal bed traced along dune flank",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.468,
+        6.268
+      ],
+      "referenceIds": [
+        "GrN-07856",
+        "GrA-12024"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 3.718,
+      "trainingPoints": 19,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-19678",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6155,
+      "ageIntervalCalBP": [
+        6000,
+        6295
+      ],
+      "coordinates": [
+        5.103787457,
+        51.91394989
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Charcoal bed traced along dune flank",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.218,
+        6.091
+      ],
+      "referenceIds": [
+        "UtC-09101",
+        "GrN-07840"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 4.041,
+      "trainingPoints": 14,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "Ua-36470",
+      "region": "Flevoland",
+      "ageCalBP": 7210,
+      "ageIntervalCalBP": [
+        7020,
+        7320
+      ],
+      "coordinates": [
+        5.635557128,
+        52.55047395
+      ],
+      "facies": "Local MHW and GW (Tidal ULD Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.601,
+        4.338
+      ],
+      "referenceIds": [
+        "Ua-36465",
+        "KIA-37982"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 2.79,
+      "trainingPoints": 12,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-01831",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7485,
+      "ageIntervalCalBP": [
+        7310,
+        7670
+      ],
+      "coordinates": [
+        5.091519315,
+        51.8345525
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Undifferentiated peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.544,
+        7.496
+      ],
+      "referenceIds": [
+        "GrN-07859",
+        "GrA-12024"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 4.018,
+      "trainingPoints": 7,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-00455",
+      "region": "Noord-Holland",
+      "ageCalBP": 7195,
+      "ageIntervalCalBP": [
+        6790,
+        7570
+      ],
+      "coordinates": [
+        4.748615747,
+        52.92007473
+      ],
+      "facies": "Local MHW and GW (Tidal ULD Z-GW) terrestrial indicator; Undifferentiated peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.955,
+        7.285
+      ],
+      "referenceIds": [
+        "GrN-08097",
+        "GrN-00824"
+      ]
+    },
+    {
+      "id": "GrN-08759",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7310,
+      "ageIntervalCalBP": [
+        7170,
+        7430
+      ],
+      "coordinates": [
+        4.920457532,
+        52.10796085
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.281,
+        5.463
+      ],
+      "referenceIds": [
+        "GrN-07853",
+        "GrA-12024"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 3.693,
+      "trainingPoints": 27,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrA-43068",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7530,
+      "ageIntervalCalBP": [
+        7430,
+        7610
+      ],
+      "coordinates": [
+        4.931362404,
+        52.09214844
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.44,
+        6.401
+      ],
+      "referenceIds": [
+        "GrN-07857",
+        "GrA-12024"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 4.877,
+      "trainingPoints": 25,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-11694",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7450,
+      "ageIntervalCalBP": [
+        7330,
+        7570
+      ],
+      "coordinates": [
+        5.100246716,
+        51.9107954
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat on dune",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.415,
+        7.428
+      ],
+      "referenceIds": [
+        "GrN-07856",
+        "GrA-12024"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 5.055,
+      "trainingPoints": 10,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-10014",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7040,
+      "ageIntervalCalBP": [
+        6880,
+        7170
+      ],
+      "coordinates": [
+        5.209886193,
+        51.91406785
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.083,
+        8.155
+      ],
+      "referenceIds": [
+        "GrN-07853",
+        "UtC-09102"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 4.405,
+      "trainingPoints": 9,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-08755",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7430,
+      "ageIntervalCalBP": [
+        7170,
+        7620
+      ],
+      "coordinates": [
+        4.9168193,
+        52.07221847
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Undifferentiated peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.922,
+        6.795
+      ],
+      "referenceIds": [
+        "GrN-07857",
+        "GrA-12024"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 4.709,
+      "trainingPoints": 25,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-10208",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7130,
+      "ageIntervalCalBP": [
+        6990,
+        7260
+      ],
+      "coordinates": [
+        5.202983108,
+        52.02034283
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        3.15,
+        9.445
+      ],
+      "referenceIds": [
+        "GrN-07853",
+        "UtC-09103"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 6.357,
+      "trainingPoints": 11,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-11693",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7580,
+      "ageIntervalCalBP": [
+        7430,
+        7690
+      ],
+      "coordinates": [
+        5.099627261,
+        51.90993999
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat on dune",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.745,
+        8.807
+      ],
+      "referenceIds": [
+        "GrN-07859",
+        "GrA-12024"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 6.011,
+      "trainingPoints": 10,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "Poz-00000b",
+      "region": "Zuid-Holland",
+      "ageCalBP": 6600,
+      "ageIntervalCalBP": [
+        6490,
+        6730
+      ],
+      "coordinates": [
+        4.406762041,
+        51.62352583
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.197,
+        4.377
+      ],
+      "referenceIds": [
+        "GrA-12024",
+        "GrN-07849"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 1.9,
+      "trainingPoints": 26,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-08737",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7020,
+      "ageIntervalCalBP": [
+        6880,
+        7160
+      ],
+      "coordinates": [
+        4.963099452,
+        52.07531526
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.258,
+        6.736
+      ],
+      "referenceIds": [
+        "GrN-07853",
+        "UtC-09102"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 3.657,
+      "trainingPoints": 27,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-11692",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7080,
+      "ageIntervalCalBP": [
+        6950,
+        7250
+      ],
+      "coordinates": [
+        5.099742545,
+        51.91009308
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat on dune",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.402,
+        8.026
+      ],
+      "referenceIds": [
+        "GrN-07853",
+        "UtC-09103"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 4.551,
+      "trainingPoints": 11,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "KIA-41246",
+      "region": "Flevoland",
+      "ageCalBP": 6700,
+      "ageIntervalCalBP": [
+        6630,
+        6750
+      ],
+      "coordinates": [
+        5.777450346,
+        52.52739907
+      ],
+      "facies": "Local MHW and GW (Tidal ULD Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.03,
+        6.219
+      ],
+      "referenceIds": [
+        "Ua-36466",
+        "UtC-09101"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 3.209,
+      "trainingPoints": 15,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-08738",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6770,
+      "ageIntervalCalBP": [
+        6660,
+        6890
+      ],
+      "coordinates": [
+        4.962715615,
+        52.07733621
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.333,
+        7.133
+      ],
+      "referenceIds": [
+        "GrN-07853",
+        "UtC-09101"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 3.259,
+      "trainingPoints": 28,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-10015",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 7070,
+      "ageIntervalCalBP": [
+        6940,
+        7250
+      ],
+      "coordinates": [
+        5.209799344,
+        51.91766303
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        2.399,
+        9.192
+      ],
+      "referenceIds": [
+        "GrN-07853",
+        "GrN-07850"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 5.565,
+      "trainingPoints": 9,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-10019",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6990,
+      "ageIntervalCalBP": [
+        6850,
+        7160
+      ],
+      "coordinates": [
+        5.209873615,
+        51.91725867
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        2.659,
+        9.675
+      ],
+      "referenceIds": [
+        "GrN-07853",
+        "UtC-09102"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 5.821,
+      "trainingPoints": 9,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-13511",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6650,
+      "ageIntervalCalBP": [
+        6440,
+        6850
+      ],
+      "coordinates": [
+        5.218215834,
+        51.92138757
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.645,
+        7.094
+      ],
+      "referenceIds": [
+        "GrA-12024",
+        "UtC-09100"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 5.016,
+      "trainingPoints": 10,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-08424",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6880,
+      "ageIntervalCalBP": [
+        6780,
+        6990
+      ],
+      "coordinates": [
+        5.051434063,
+        52.06391546
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.199,
+        8.068
+      ],
+      "referenceIds": [
+        "GrN-07853",
+        "UtC-09101"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 4.35,
+      "trainingPoints": 14,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-10018",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6670,
+      "ageIntervalCalBP": [
+        6500,
+        6800
+      ],
+      "coordinates": [
+        5.209873792,
+        51.91721372
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        2.626,
+        7.44
+      ],
+      "referenceIds": [
+        "GrA-12024",
+        "GrN-07849"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 5.427,
+      "trainingPoints": 10,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-10288",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6450,
+      "ageIntervalCalBP": [
+        6270,
+        6670
+      ],
+      "coordinates": [
+        5.201593258,
+        52.02175179
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.63,
+        6.847
+      ],
+      "referenceIds": [
+        "UtC-09103",
+        "GrN-07841"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 5.284,
+      "trainingPoints": 13,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-08425",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6740,
+      "ageIntervalCalBP": [
+        6660,
+        6850
+      ],
+      "coordinates": [
+        5.051647749,
+        52.06459018
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.621,
+        5.755
+      ],
+      "referenceIds": [
+        "GrA-12024",
+        "UtC-09101"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 4.341,
+      "trainingPoints": 15,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-15936",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6580,
+      "ageIntervalCalBP": [
+        6400,
+        6740
+      ],
+      "coordinates": [
+        5.167596795,
+        52.04693199
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Undifferentiated peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        2.784,
+        7.539
+      ],
+      "referenceIds": [
+        "GrA-12024",
+        "GrN-07849"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 5.583,
+      "trainingPoints": 13,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-10017",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6570,
+      "ageIntervalCalBP": [
+        6450,
+        6670
+      ],
+      "coordinates": [
+        5.209873969,
+        51.91716878
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        3.102,
+        7.372
+      ],
+      "referenceIds": [
+        "UtC-09103",
+        "GrN-07849"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 5.622,
+      "trainingPoints": 10,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "Poz-25153",
+      "region": "Flevoland",
+      "ageCalBP": 4710,
+      "ageIntervalCalBP": [
+        4570,
+        4840
+      ],
+      "coordinates": [
+        5.627474693,
+        52.54991541
+      ],
+      "facies": "Submergence (LLD) non-terrestrial indicator; Detritus gyttja",
+      "observed": "water",
+      "signedHeightBoundsM": [
+        -6.458,
+        -0.12
+      ],
+      "referenceIds": [
+        "UtC-09100",
+        "KIA-38640"
+      ],
+      "predicted": "water",
+      "baseline": "water",
+      "estimatedHeightM": -3.289,
+      "trainingPoints": 12,
+      "trainingWindowYears": 2500
+    },
+    {
+      "id": "GrN-08426",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6400,
+      "ageIntervalCalBP": [
+        6310,
+        6490
+      ],
+      "coordinates": [
+        5.052650073,
+        52.06706476
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.198,
+        5.076
+      ],
+      "referenceIds": [
+        "UtC-09102",
+        "GrN-07845"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 3.816,
+      "trainingPoints": 15,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-17232",
+      "region": "Flevoland",
+      "ageCalBP": 7070,
+      "ageIntervalCalBP": [
+        6940,
+        7230
+      ],
+      "coordinates": [
+        5.292738315,
+        52.25642771
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        3.619,
+        9.676
+      ],
+      "referenceIds": [
+        "Ua-36465",
+        "UtC-09102"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 6.421,
+      "trainingPoints": 13,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-11691",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6120,
+      "ageIntervalCalBP": [
+        5940,
+        6290
+      ],
+      "coordinates": [
+        5.099886264,
+        51.9103451
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat on dune",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.817,
+        5.416
+      ],
+      "referenceIds": [
+        "GrN-07849",
+        "GrN-07840"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 3.617,
+      "trainingPoints": 14,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-10020",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6210,
+      "ageIntervalCalBP": [
+        5990,
+        6400
+      ],
+      "coordinates": [
+        5.20987404,
+        51.91715081
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        1.894,
+        6.949
+      ],
+      "referenceIds": [
+        "UtC-09101",
+        "GrN-07840"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 5.115,
+      "trainingPoints": 12,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-08427",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 6110,
+      "ageIntervalCalBP": [
+        5990,
+        6280
+      ],
+      "coordinates": [
+        5.052649737,
+        52.0671097
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Undifferentiated peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.548,
+        4.992
+      ],
+      "referenceIds": [
+        "GrN-07849",
+        "GrN-07840"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 3.698,
+      "trainingPoints": 16,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-10016",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 5870,
+      "ageIntervalCalBP": [
+        5740,
+        6000
+      ],
+      "coordinates": [
+        5.209874146,
+        51.91712384
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen-wood peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        2.023,
+        6.587
+      ],
+      "referenceIds": [
+        "UtC-09100",
+        "GrN-07838"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 4.81,
+      "trainingPoints": 13,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "UtC-13813",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 5800,
+      "ageIntervalCalBP": [
+        5650,
+        5910
+      ],
+      "coordinates": [
+        4.870641819,
+        51.95837722
+      ],
+      "facies": "Local MHW and GW (Tidal ULD Z-GW) terrestrial indicator; Fen peat",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.04,
+        3.32
+      ],
+      "referenceIds": [
+        "GrN-07841",
+        "GrN-07835"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 2.521,
+      "trainingPoints": 28,
+      "trainingWindowYears": 2000
+    },
+    {
+      "id": "GrN-11690",
+      "region": "Rhine-Meuse delta inland",
+      "ageCalBP": 5560,
+      "ageIntervalCalBP": [
+        5330,
+        5720
+      ],
+      "coordinates": [
+        5.102196129,
+        51.91277756
+      ],
+      "facies": "River-gradient affected GW (ULD inland Z-GW) terrestrial indicator; Fen peat on dune",
+      "observed": "land",
+      "signedHeightBoundsM": [
+        0.506,
+        4.581
+      ],
+      "referenceIds": [
+        "GrN-07840",
+        "GrN-07834"
+      ],
+      "predicted": "land",
+      "baseline": "land",
+      "estimatedHeightM": 3.197,
+      "trainingPoints": 16,
+      "trainingWindowYears": 2000
+    }
+  ],
+  "lastInterglacialReferences": {
+    "source": "https://doi.org/10.5281/zenodo.4309796",
+    "license": "CC BY 4.0",
+    "sha256": "a92d146721439954bc1b95d3552ce93ecb8d4d875df05af4ad4b8bd8f1e8475b",
+    "recordCount": 31,
+    "coordinateCount": 7,
+    "records": [
+      {
+        "id": 273,
+        "sample": "CH91-003-001",
+        "site": "Great Inagua Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -73.7,
+          21.01296
+        ],
+        "ageKa": 124.2016746,
+        "ageUncertainty2SigmaKa": 1.510880578,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -5,
+          -0.2
+        ],
+        "taxon": "Diploria clivosa",
+        "interpretation": "Used paleo water depth interpretations for Devil's Point fossil reef from Skrivanek et al., 2017 (QSR)."
+      },
+      {
+        "id": 274,
+        "sample": "CH91-004-001",
+        "site": "Great Inagua Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -73.7,
+          21.01296
+        ],
+        "ageKa": 124.6798649,
+        "ageUncertainty2SigmaKa": 1.082054638,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -5,
+          -0.2
+        ],
+        "taxon": "Diploria strigosa",
+        "interpretation": "Used paleo water depth interpretations for Devil's Point fossil reef from Skrivanek et al., 2017 (QSR)."
+      },
+      {
+        "id": 276,
+        "sample": "CH91-006-001",
+        "site": "Great Inagua Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -73.7,
+          21.01296
+        ],
+        "ageKa": 122.9334887,
+        "ageUncertainty2SigmaKa": 1.338206522,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -5,
+          -0.2
+        ],
+        "taxon": "Montastrea annularis",
+        "interpretation": "Used paleo water depth interpretations for Devil's Point fossil reef from Skrivanek et al., 2017 (QSR)."
+      },
+      {
+        "id": 277,
+        "sample": "CH91-007-001",
+        "site": "Great Inagua Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -73.7,
+          21.01296
+        ],
+        "ageKa": 123.6922775,
+        "ageUncertainty2SigmaKa": 1.645542534,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -5,
+          -0.2
+        ],
+        "taxon": "Montastrea annularis",
+        "interpretation": "Used paleo water depth interpretations for Devil's Point fossil reef from Skrivanek et al., 2017 (QSR)."
+      },
+      {
+        "id": 298,
+        "sample": "CH91-021-001",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.535025,
+          24.052398
+        ],
+        "ageKa": 123.84,
+        "ageUncertainty2SigmaKa": 2.14,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Diploria clivosa",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Pseudodiploria clivosa (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 299,
+        "sample": "CH91-021-002",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.535025,
+          24.052398
+        ],
+        "ageKa": 124.14,
+        "ageUncertainty2SigmaKa": 1.29,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Diploria clivosa",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Pseudodiploria clivosa (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 304,
+        "sample": "CH91-024-001",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.53,
+          24.08
+        ],
+        "ageKa": 123.32,
+        "ageUncertainty2SigmaKa": 1.62,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Diploria strigosa",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Pseudodiploria clivosa (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 305,
+        "sample": "CH91-025-001",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.535025,
+          24.052398
+        ],
+        "ageKa": 124.55,
+        "ageUncertainty2SigmaKa": 1.24,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Diploria strigosa",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Pseudodiploria clivosa (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 308,
+        "sample": "CH91-027-001",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.535025,
+          24.052398
+        ],
+        "ageKa": 120.65,
+        "ageUncertainty2SigmaKa": 2.31,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Montastrea annularis",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Orbicella annularis (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 309,
+        "sample": "CH91-027-002",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.535025,
+          24.052398
+        ],
+        "ageKa": 122.86,
+        "ageUncertainty2SigmaKa": 1.46,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Montastrea annularis",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Orbicella annularis (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 310,
+        "sample": "CH91-028-001",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.535025,
+          24.052398
+        ],
+        "ageKa": 120.72,
+        "ageUncertainty2SigmaKa": 1.43,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Montastrea annularis",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Orbicella annularis (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 311,
+        "sample": "CH91-029-001",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.53,
+          24.08
+        ],
+        "ageKa": 123.05,
+        "ageUncertainty2SigmaKa": 1.46,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Montastrea annularis",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Orbicella annularis (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 312,
+        "sample": "CH91-030-001",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.535025,
+          24.052398
+        ],
+        "ageKa": 123.22,
+        "ageUncertainty2SigmaKa": 0.98,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Montastrea annularis",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Orbicella annularis (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 313,
+        "sample": "CH91-031-001",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.53,
+          24.08
+        ],
+        "ageKa": 123.83,
+        "ageUncertainty2SigmaKa": 1.93,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Montastrea annularis",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Orbicella annularis (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 314,
+        "sample": "CH91-032-001",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.535025,
+          24.052398
+        ],
+        "ageKa": 125.1,
+        "ageUncertainty2SigmaKa": 1.27,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Montastrea annularis",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Orbicella annularis (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 315,
+        "sample": "CH91-032-002",
+        "site": "San Salvador Island",
+        "region": "Bahamas",
+        "coordinates": [
+          -74.535025,
+          24.052398
+        ],
+        "ageKa": 125.67,
+        "ageUncertainty2SigmaKa": 2.14,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -3,
+          -0.2
+        ],
+        "taxon": "Montastrea annularis",
+        "interpretation": "Used paleo water depth interpretations for Cockburn Town fossil reef from facies that have inferred growth position Orbicella annularis (Skrivanek et al., 2017 [QSR])"
+      },
+      {
+        "id": 55,
+        "sample": "MU11-005-001",
+        "site": "Key Largo",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 119.2726807,
+        "ageUncertainty2SigmaKa": 0.609832108,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Montastraea annularis",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 59,
+        "sample": "MU11-007-001",
+        "site": "Key Largo",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 119.8879253,
+        "ageUncertainty2SigmaKa": 0.761970049,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Montastraea annularis",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 67,
+        "sample": "MU11-012-001",
+        "site": "Key Largo Hammock",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.366887,
+          25.176337
+        ],
+        "ageKa": 122.8005754,
+        "ageUncertainty2SigmaKa": 0.615353796,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Montastraea annularis",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 68,
+        "sample": "MU11-012-002",
+        "site": "Key Largo Hammock",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.366887,
+          25.176337
+        ],
+        "ageKa": 123.21,
+        "ageUncertainty2SigmaKa": 0.55,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Montastraea annularis",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 63,
+        "sample": "MU11-017-001",
+        "site": "Key Largo, north",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.363066,
+          25.182133
+        ],
+        "ageKa": 122.45,
+        "ageUncertainty2SigmaKa": 0.66,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Diploria strigosa",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 41,
+        "sample": "MU11-026-002",
+        "site": "Windley Key",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 115.2379097,
+        "ageUncertainty2SigmaKa": 0.56845174,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Diploria strigosa",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 40,
+        "sample": "MU11-028-001",
+        "site": "Windley Key",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 117.9892234,
+        "ageUncertainty2SigmaKa": 0.74800979,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Diploria strigosa",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 38,
+        "sample": "MU11-030-001",
+        "site": "Windley Key",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 119.8946488,
+        "ageUncertainty2SigmaKa": 0.632481844,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Diploria strigosa",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 37,
+        "sample": "MU11-031-001",
+        "site": "Windley Key",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 121.8117421,
+        "ageUncertainty2SigmaKa": 0.83812373,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Diploria strigosa",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 44,
+        "sample": "MU11-034-001",
+        "site": "Windley Key",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 113.2625004,
+        "ageUncertainty2SigmaKa": 0.593543772,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Montastraea annularis",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 43,
+        "sample": "MU11-034-002",
+        "site": "Windley Key",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 114.1466148,
+        "ageUncertainty2SigmaKa": 0.627504663,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Montastraea annularis",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 31,
+        "sample": "MU11-035-001",
+        "site": "Windley Key",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 117.9177609,
+        "ageUncertainty2SigmaKa": 0.674124506,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Montastraea annularis",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 30,
+        "sample": "MU11-036-001",
+        "site": "Windley Key",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 118.0474805,
+        "ageUncertainty2SigmaKa": 0.491080315,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Montastraea annularis",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 48,
+        "sample": "MU11-037-001",
+        "site": "Windley Key",
+        "region": "USA - Florida",
+        "coordinates": [
+          -80.59589444,
+          24.94998611
+        ],
+        "ageKa": 120.3633279,
+        "ageUncertainty2SigmaKa": 0.778246422,
+        "indicativeDepthM": -3,
+        "signedHeightBoundsM": [
+          -10,
+          -3
+        ],
+        "taxon": "Montastraea annularis",
+        "interpretation": "Estimate based on optimal growth depths for P. strigosa and C. Natans from Shinn et al. (1989) and modern depth distributions for O. annularis from Hibbert et al. (2016) "
+      },
+      {
+        "id": 1015,
+        "sample": "WA00-005-001",
+        "site": "Red Sea coast",
+        "region": "Eritrea",
+        "coordinates": [
+          39.857105,
+          15.170975
+        ],
+        "ageKa": 137.02,
+        "ageUncertainty2SigmaKa": 0.7,
+        "indicativeDepthM": -1.75,
+        "signedHeightBoundsM": [
+          -3,
+          -0.5
+        ],
+        "taxon": "Not Reported",
+        "interpretation": "Used midpoint of author paleo water depth estimate"
+      }
+    ]
+  }
+}

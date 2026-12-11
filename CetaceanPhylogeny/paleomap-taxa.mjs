@@ -108,13 +108,28 @@ export function bestFossil(rows,age,mode){
 
 const obis=new URL('https://api.obis.org/v3/occurrence/grid/2');
 const observationCache=new Map();
-export function observationGrid(taxa){
+export const observationPeriods=Object.freeze({
+ all:Object.freeze({}),
+ through1999:Object.freeze({enddate:'1999-12-31'}),
+ from2000:Object.freeze({startdate:'2000-01-01'}),
+});
+export const observationPeriod=value=>Object.hasOwn(observationPeriods,value)?value:'all';
+
+export function observationGridURL(taxa,period='all'){
  const ids=[...new Set(taxa.map(row=>row.aphiaID).filter(Number.isInteger))].sort((a,b)=>a-b).join(',');
- if(!ids)return Promise.resolve([]);
- if(!observationCache.has(ids)){
-  const url=new URL(obis);
-  url.searchParams.set('taxonid',ids);
-  url.searchParams.set('absence','false');
+ if(!ids)return null;
+ const url=new URL(obis);
+ url.searchParams.set('taxonid',ids);
+ url.searchParams.set('absence','false');
+ for(const [name,date] of Object.entries(observationPeriods[observationPeriod(period)]))url.searchParams.set(name,date);
+ return url;
+}
+
+export function observationGrid(taxa,period='all'){
+ const url=observationGridURL(taxa,period);
+ if(!url)return Promise.resolve([]);
+ const key=url.href;
+ if(!observationCache.has(key)){
   const task=fetch(url,{signal:AbortSignal.timeout(15000)}).then(response=>{
    if(!response.ok)throw Error('OBIS '+response.status);
    return response.json();
@@ -125,10 +140,10 @@ export function observationGrid(taxa){
    const x=ring.map(p=>p[0]),y=ring.map(p=>p[1]);
    if(!x.every(Number.isFinite)||!y.every(Number.isFinite))return [];
    return [{longitude:(Math.min(...x)+Math.max(...x))/2,latitude:(Math.min(...y)+Math.max(...y))/2,count}];
-  })).catch(error=>{observationCache.delete(ids);throw error;});
-  observationCache.set(ids,task);
+  })).catch(error=>{observationCache.delete(key);throw error;});
+  observationCache.set(key,task);
  }
- return observationCache.get(ids);
+ return observationCache.get(key);
 }
 
 export function paintObservationGrid(ctx,camera,cells){
