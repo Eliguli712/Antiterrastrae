@@ -101,6 +101,43 @@
   font-size: 0.9rem;
 }
 
+.tooth-comparison table {
+  min-width: 48rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooth-comparison caption {
+  text-align: start;
+  padding-block-end: .65rem;
+}
+
+.tooth-comparison :is(th, td) {
+  padding: .58rem .55rem;
+  vertical-align: top;
+}
+
+.tooth-comparison th:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 9rem;
+  background: var(--panel);
+  box-shadow: 1px 0 var(--line);
+}
+
+.tooth-comparison small {
+  display: block;
+  margin-top: .18rem;
+  color: var(--soft);
+}
+
+.tooth-comparison details {
+  margin-block: .7rem;
+}
+
+.tooth-comparison details li + li {
+  margin-top: .48rem;
+}
+
 @media (max-width: 30rem) {
   .specimen-filters label {
     width: 100%;

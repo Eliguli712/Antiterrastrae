@@ -1,0 +1,29 @@
+.great-white-jaw { --jaw-text:#e4ebe1; --jaw-muted:#b9c9c5; --jaw-line:#3e5659; --jaw-accent:#efc377; margin-block:clamp(2.2rem,5vw,5rem); scroll-margin-top:6rem }
+.great-white-jaw-heading { max-width:58rem }
+.great-white-jaw-heading > p,.great-white-jaw .caption { color:var(--jaw-muted) }
+.great-white-jaw-layout { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(15rem,1fr); border:1px solid var(--jaw-line); border-radius:.65rem; overflow:clip; margin-block:1.15rem }
+.great-white-jaw-viewport { position:relative; background:radial-gradient(ellipse at 48% 35%,#244047,#0a1921 76%) }
+.great-white-jaw-model { min-height:clamp(300px,35vw,540px); overflow:hidden }
+.great-white-jaw-model > canvas { display:block; width:100%; height:100%; position:absolute; inset:0; touch-action:none }
+.great-white-jaw-model:focus-visible { outline:2px solid var(--jaw-accent); outline-offset:-3px }
+.great-white-jaw-status { position:absolute; inset:auto 1rem 1rem; max-width:29ch; margin:0; color:var(--jaw-text); font-size:.85rem; pointer-events:none }
+.great-white-jaw-controls { display:grid; align-content:center; gap:1.12rem; min-width:0; padding:clamp(1rem,2.2vw,1.7rem); background:#11232b; color:var(--jaw-text) }
+.great-white-jaw-buttons { display:flex; flex-wrap:wrap; gap:.5rem }
+.great-white-jaw-controls button,.great-white-jaw-controls select { background:#20373c; border:1px solid #617474; border-radius:.35rem; color:var(--jaw-text); font:inherit; padding:.58rem .66rem }
+.great-white-jaw-controls button { min-height:42px; cursor:pointer }
+.great-white-jaw-controls button[data-jaw-play] { background:var(--jaw-accent); border-color:var(--jaw-accent); color:#222a2a; font-weight:700 }
+.great-white-jaw-controls button:disabled,.great-white-jaw-controls select:disabled { opacity:.55; cursor:auto }
+.great-white-jaw-controls button:focus-visible,.great-white-jaw-controls select:focus-visible { outline:2px solid var(--jaw-accent); outline-offset:3px }
+.great-white-jaw-controls label { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.35rem .5rem; font-size:.9rem }
+.great-white-jaw-controls label > :is(input,select) { display:block; flex:1 0 100%; margin:0; width:100%; min-width:0 }
+.great-white-jaw-controls input[type=range] { accent-color:var(--jaw-accent) }
+.great-white-jaw-controls output { font-variant-numeric:tabular-nums }
+.great-white-jaw-reference { display:grid; gap:.25rem; margin:0; padding-top:.8rem; border-top:1px solid var(--jaw-line) }
+.great-white-jaw-reference output { color:var(--jaw-accent); font-size:clamp(1.5rem,3vw,2.4rem); line-height:1.1 }
+.great-white-jaw-reference span { color:var(--jaw-muted); font-size:.83rem }
+@media (max-width:720px) { .great-white-jaw-layout { grid-template-columns:1fr } .great-white-jaw-model { min-height:clamp(280px,75vw,425px) } }
+
+.great-white-jaw-stress{padding:.65rem;border:1px solid #37515c;border-radius:.4rem}
+.great-white-jaw-stress p{margin:0 0 .5rem}
+.jaw-stress-colors{height:.62rem;border-radius:3px;background:linear-gradient(90deg,#201a49,#3869be,#16b6a5,#ffd454)}
+.great-white-jaw-stress[data-measure="s22"] .jaw-stress-colors{background:linear-gradient(90deg,#143875,#639bc4,#f1e9da,#f39a67,#9a251e)}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Cetacean lineages and published names | CetaceanPhylogeny</title>
+ <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/lineage-notes">
+ <link rel="stylesheet" href="./fossil-placements.css">
+ <link rel="stylesheet" href="./specimens.css">
+ <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+ <nav aria-label="CetaceanPhylogeny">
+  <a id="atlas" href="./atlas">Phylogeny atlas</a>
+  <a id="specimens" href="./specimens">Specimen register</a>
+  <a href="?lang=en" lang="en">English</a>
+  <a href="?lang=zh" lang="zh">中文</a>
+ </nav>
+ <header><h1 id="title">Cetacean lineages and published names</h1></header>
+ <section aria-labelledby="dolphin-title">
+  <h2 id="dolphin-title">Delphinida and other odontocete lineages</h2>
+  <div class="dossier-grid" id="families"></div>
+  <aside id="nickname"></aside>
+ </section>
+ <section aria-labelledby="basilosaur-title">
+  <h2 id="basilosaur-title">Basilosauridae and comparison labels</h2>
+  <p id="basilosaur-scope"></p>
+  <div id="basilosaur-table" class="table-wrap"></div>
+  <p id="basilosaur-sources"></p>
+ </section>
+ <section aria-labelledby="literature-title">
+  <h2 id="literature-title">2020–2023 literature register</h2>
+  <p id="literature-scope"></p>
+  <label><span id="filter-label">Find a taxon or family</span> <input type="search" id="search"></label>
+  <div id="literature" class="table-wrap" aria-live="polite"></div>
+ </section>
+</main>
+<script type="module" src="./lineage-notes.mjs"></script>
+</body>
+</html>

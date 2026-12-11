@@ -1,0 +1,299 @@
+[
+  {
+    "name": "Phiomicetus anubis",
+    "year": 2021,
+    "doi": "10.1098/rspb.2021.1368",
+    "author": "Gohar et al.",
+    "contextZh": "埃及 法尤姆洼地 · Midawara 组 · 中始新世 Lutetian，约 43 Ma",
+    "placement": [
+      "Early African protocetid in the original analysis.",
+      "原鲸科（并系）内，作为非洲最基部的原鲸：挂在其他非洲原鲸之外、原鲸科的干部"
+    ]
+  },
+  {
+    "name": "Coronodon planifrons",
+    "year": 2023,
+    "doi": "10.7717/peerj.14795",
+    "author": "Boessenecker, Beatty & Geisler",
+    "contextZh": "美国 南卡罗来纳 · Chandler Bridge 组 · 晚渐新世，约 24.7–23.5 Ma",
+    "placement": [
+      "Coronodon. Its position at the base of Mysticeti or outside Neoceti depends on character weighting.",
+      "冠齿鲸属。在原论文中，处于须鲸根部或新鲸类之外的结果取决于性状权重。"
+    ]
+  },
+  {
+    "name": "Coronodon newtonorum",
+    "year": 2023,
+    "doi": "10.7717/peerj.14795",
+    "author": "Boessenecker, Beatty & Geisler",
+    "contextZh": "美国 南卡罗来纳 · Chandler Bridge 组 · 晚渐新世，约 24.7–23.5 Ma",
+    "placement": [
+      "Coronodon. Its position at the base of Mysticeti or outside Neoceti depends on character weighting.",
+      "冠齿鲸属。在原论文中，处于须鲸根部或新鲸类之外的结果取决于性状权重。"
+    ]
+  },
+  {
+    "name": "Kaaucetus thesaurus",
+    "year": 2022,
+    "doi": "10.1080/14772019.2022.2100725",
+    "author": "Hernández-Cisneros",
+    "contextZh": "墨西哥 南下加利福尼亚 · El Cien 组 · 晚渐新世",
+    "placement": [
+      "Aetiocetidae.",
+      "埃蒂鲸科内（锚点：Aetiocetus / Fucaia 一带）；具体姐妹群需读原文"
+    ]
+  },
+  {
+    "name": "Jobancetus pacificus",
+    "year": 2022,
+    "doi": "10.2517/PR210009",
+    "author": "Kimura, Hasegawa & Suzuki",
+    "contextZh": "日本 福岛县磐城 · Minamishirado 组 · 早中新世末 Burdigalian",
+    "placement": [
+      "The potentially paraphyletic Isanacetus assemblage.",
+      "挂在 Isanacetus / Parietobalaena 一带的广义 cetothere 等级"
+    ]
+  },
+  {
+    "name": "Persufflatius renefraaijeni",
+    "year": 2022,
+    "doi": "10.5252/geodiversitas2022v44a30",
+    "author": "Bosselaers & Munsterman",
+    "contextZh": "荷兰 · Diessen 组 · 晚中新世 Tortonian",
+    "placement": [
+      "Early Balaenomorpha with archaic rorqual affinities.",
+      "Balaenomorpha 内；具体位置需读原文"
+    ]
+  },
+  {
+    "name": "Kennedycetus pericorum",
+    "year": 2021,
+    "doi": "10.1016/j.jsames.2021.103498",
+    "author": "Solis-Añorve et al.",
+    "contextZh": "墨西哥 南下加利福尼亚 · Trinidad 组 · 晚中新世",
+    "placement": [
+      "Stem balaenopteroid, close to Norrisanima miocaena in the original analysis.",
+      "与 Norrisanima miocaena 近缘，远离须鲸科冠群（锚点 Norrisanima）"
+    ]
+  },
+  {
+    "name": "Archaebalaenoptera eusebioi",
+    "year": 2021,
+    "doi": "10.1080/14772019.2021.2017363",
+    "author": "Bisconti et al.",
+    "contextZh": "秘鲁 · Pisco 组 · 晚中新世",
+    "placement": [
+      "Balaenopteridae, genus Archaebalaenoptera.",
+      "与树中 Archaebalaenoptera_liesselensis 同属"
+    ]
+  },
+  {
+    "name": "Marzanoptera tersillae",
+    "year": 2020,
+    "doi": "10.1093/zoolinnean/zlaa131",
+    "author": "Bisconti et al.",
+    "contextZh": "意大利西北 皮埃蒙特 · 上新世",
+    "placement": [
+      "Balaenopteridae. A precise sister node is unresolved in this register.",
+      "须鲸科内；与 “Balaenoptera” bertae 共有上枕骨形态等特征，可先挂在其附近"
+    ]
+  },
+  {
+    "name": "Charadrobalaena valentinae",
+    "year": 2023,
+    "doi": "10.4435/BSPI.2023.09",
+    "author": "Bisconti et al.",
+    "contextZh": "意大利 艾米利亚-罗马涅 · Castellarano 附近 · 早上新世晚期 Zanclean，3.8–3.6 Ma",
+    "placement": [
+      "Early balaenid outside the living crown group in the original analysis.",
+      "原始露脊鲸支系内，该支系是冠群露脊鲸的姐妹群"
+    ]
+  },
+  {
+    "name": "Olympicetus thalassodon",
+    "year": 2023,
+    "doi": "10.7717/peerj.15576",
+    "author": "Velez-Juarbe",
+    "contextZh": "美国 华盛顿州 · Pysht 组 · 渐新世，30.5–26.5 Ma",
+    "placement": [
+      "Simocetidae, genus Olympicetus.",
+      "与树中 Olympicetus_avitus 同属；Simocetidae = Simocetus rayi + Olympicetus 诸种 + 一未命名大型种，为北太平洋支系"
+    ]
+  },
+  {
+    "name": "Xenorophus simplicidens",
+    "year": 2023,
+    "doi": "10.3390/d15111154",
+    "author": "Boessenecker & Geisler",
+    "contextZh": "美国 南卡罗来纳 · Chandler Bridge 组 Bed 2 · 晚渐新世，约 24.7–23.5 Ma",
+    "placement": [
+      "Xenorophidae, within Xenorophus. The authors discuss a lineage relationship with X. sloanii.",
+      "嵌套在并系的 X. sloanii 之内（锚点 Xenorophus_sloanii）；作者解读为前进演化谱系"
+    ]
+  },
+  {
+    "name": "Nihoroa reimaea",
+    "year": 2023,
+    "doi": "10.1080/03036758.2023.2267456",
+    "author": "Coste, Fordyce & Loch",
+    "contextZh": "新西兰 北奥塔哥 Waitaki 谷 · Otekaike 灰岩 · 晚渐新世",
+    "placement": [
+      "Early longirostrine odontocete in the Waipatia comparison.",
+      "早期长吻齿鲸，可与 Waipatia 一支比较。属间拓扑需结合所用矩阵。"
+    ]
+  },
+  {
+    "name": "Squalodon murdochi",
+    "year": 2023,
+    "doi": "10.5479/si.23847438",
+    "author": "Godfrey & Lambert",
+    "contextZh": "美国 马里兰 · Calvert 组 · 中中新世 Langhian",
+    "placement": [
+      "Squalodontidae, genus Squalodon.",
+      "鲨齿鲸科，鲨齿鲸属。不同修订对早期命名的模式鉴定范围有所调整。"
+    ]
+  },
+  {
+    "name": "Ensidelphis riveroi",
+    "year": 2020,
+    "doi": "10.3390/life10030027",
+    "author": "Bianucci, de Muizon, Urbina & Lambert",
+    "contextZh": "秘鲁 · Chilcatay 组 · 早中新世，19–18 Ma",
+    "placement": [
+      "Early Platanidelphidi in the analysis by Bianucci and colleagues.",
+      "新支 Platanidelphidi 的基部：E. riveroi +（Squalodelphinidae + Platanistidae）；Platanidelphidi 是 Allodelphinidae 的姐妹群"
+    ]
+  },
+  {
+    "name": "Furcacetus flexirostrum",
+    "year": 2020,
+    "doi": "10.3390/life10030027",
+    "author": "Bianucci, de Muizon, Urbina & Lambert",
+    "contextZh": "秘鲁 · Chilcatay 组 · 早中新世，19–18 Ma",
+    "placement": [
+      "Squalodelphinidae in the analysis by Bianucci and colleagues.",
+      "Squalodelphinidae 内（锚点 Notocetus_vanbenedeni / Huaridelphis）"
+    ]
+  },
+  {
+    "name": "Pomatodelphis santamaria",
+    "year": 2023,
+    "doi": "10.5479/si.23847438",
+    "author": "Godfrey & Lambert",
+    "contextZh": "美国 马里兰 · St. Marys 组 · 晚中新世 Tortonian",
+    "placement": [
+      "Platanistidae, genus Pomatodelphis.",
+      "与树中 Pomatodelphis_inaequalis、P._bobengi 同属"
+    ]
+  },
+  {
+    "name": "Crisocetus lydekkeri",
+    "year": 2023,
+    "doi": "10.1080/02724634.2023.2232425",
+    "author": "Gaetán, Paolucci & Buono",
+    "contextZh": "阿根廷 丘布特 · Gaiman 组 · 早中新世 Burdigalian",
+    "placement": [
+      "Early crown odontocete with squaloziphiid-like morphology.",
+      "冠群齿鲸内，位于海豚类、喙鲸、抹香鲸类之外；与 Squaloziphius emlongi、Yaquinacetus meadi 共有形态"
+    ]
+  },
+  {
+    "name": "Caolodelphis milleri",
+    "year": 2023,
+    "doi": "10.5479/si.23847438",
+    "author": "Godfrey & Lambert",
+    "contextZh": "美国 马里兰 · Calvert 组 · 早中新世 Burdigalian",
+    "placement": [
+      "Odontoceti. Family-level position left open.",
+      "亲缘不明：建议先只进 catalogue，暂不挂树"
+    ]
+  },
+  {
+    "name": "Enigmatocetus posidoni",
+    "year": 2023,
+    "doi": "10.5479/si.23847438",
+    "author": "Godfrey & Lambert",
+    "contextZh": "美国 弗吉尼亚 · Calvert 组 · 中新世",
+    "placement": [
+      "Odontoceti. Family-level position left open.",
+      "亲缘不明：建议先只进 catalogue，暂不挂树"
+    ]
+  },
+  {
+    "name": "Berardius kobayashii",
+    "year": 2021,
+    "doi": "10.1098/rsos.201152",
+    "author": "Kawatani & Kohno",
+    "contextZh": "日本 新潟县佐渡岛 · Tsurushi 组 · 中—晚中新世之交，约 12.3–11.5 Ma",
+    "placement": [
+      "Ziphiidae, genus Berardius.",
+      "Berardius 属内，与 B. minimus 共有一独特特征（锚点 Berardius_minimus）"
+    ]
+  },
+  {
+    "name": "Ihlengesi changoensis",
+    "year": 2023,
+    "doi": "10.4202/app.01076.2023",
+    "author": "Bianucci, Sielfeld, Olguin & Guzmán",
+    "contextZh": "智利北部 Pisagua 港外约 1000 m 海底 · Iquique 盆地 · 上新世—更新世",
+    "placement": [
+      "Ziphiidae, genus Ihlengesi.",
+      "与树中 Ihlengesi_saldanhae 互为姐妹种"
+    ]
+  },
+  {
+    "name": "Isoninia borealis",
+    "year": 2021,
+    "doi": "10.5194/fr-24-275-2021",
+    "author": "Godfrey, Gutstein & Morgan",
+    "contextZh": "美国 北卡罗来纳 · 可能为 Eastover 组 · 可能为晚中新世 Messinian",
+    "placement": [
+      "Early inioid affinities. The comparison with Meherrinia is provisional.",
+      "亲近河豚总科（Inioidea），与 Meherrinia 的接近程度尚有不确定性。"
+    ]
+  },
+  {
+    "name": "Kentriodon sugawarai",
+    "year": 2021,
+    "doi": "10.7717/peerj.10945",
+    "author": "Guo & Kohno",
+    "contextZh": "日本 岩手县二户市 · Kadonosawa 组 · 早中新世末—中中新世初",
+    "placement": [
+      "Kentriodontidae, genus Kentriodon.",
+      "Kentriodon 属内（锚点 Kentriodon_pernix 等）；该文认为 kentriodontids 单系，并与冠群 Delphinoidea 互为姐妹群"
+    ]
+  },
+  {
+    "name": "Platysvercus ugonis",
+    "year": 2023,
+    "doi": "10.1371/journal.pone.0280218",
+    "author": "Guo & Kohno",
+    "contextZh": "日本 秋田县 · Sugota 组 · 早中新世晚期 Burdigalian",
+    "placement": [
+      "Lophocetidae within Kentriodontoidea in the original analysis.",
+      "Kentriodontoidea 内；该文把它分为 Kentriodontidae 与 Lophocetidae 两科"
+    ]
+  },
+  {
+    "name": "Pliodelphis doelensis",
+    "year": 2021,
+    "doi": "10.5194/fr-24-77-2021",
+    "author": "Belluzzo & Lambert",
+    "contextZh": "比利时 安特卫普港 · Kattendijk 组 · 早上新世 Zanclean，5–4.4 Ma",
+    "placement": [
+      "Delphinidae. A precise subfamily placement is unresolved in this register.",
+      "海豚科内；亚科位置需读原文"
+    ]
+  },
+  {
+    "name": "Rododelphis stamatiadisi",
+    "year": 2022,
+    "doi": "10.1016/j.cub.2022.02.041",
+    "author": "Bianucci, Geisler, Citron & Collareta",
+    "contextZh": "希腊 罗得岛 Pefkos 湾 · Lindos 组 · 早更新世，约 1.5–1.3 Ma",
+    "placement": [
+      "Delphinidae, close to Pseudorca in the original analysis.",
+      "海豚科。原分析支持与伪虎鲸近缘，化石尚不足以建立直接祖先身份。"
+    ]
+  }
+]

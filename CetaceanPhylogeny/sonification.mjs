@@ -7,6 +7,7 @@ import {prepareAtlasTree} from './tree-supplements.mjs';
 import { measureBranchPalette } from './branch-palette.mjs';
 import {createSoundtrack,noteFrequency} from './soundtrack.mjs';
 import {branchPitch,playBranchMotif} from './branch-music.mjs';
+import {playScoreInstrument} from './score-instruments.mjs';
 import {playCoda} from './coda-music.mjs';
 import {findGeologicalUnit,geologicalName,openGeologyContext} from './geology-context.mjs';
 import {loadPbdbLinks,occurrenceNear,pbdbOccurrenceLabel,pbdbOccurrenceURL} from './pbdb-direct.mjs';
@@ -26,6 +27,14 @@ const MODES={
  zh:['显示','演化树与声轨','演化树','专注聆听','音色','海洋音色','清晰音符','弧线扩展时播放滑音。两道弧线对应不同显示支系的化石记录在时间上重叠。']
 };
 const MODE_KEYS=['displayMode','bothViews','treeView','soundView','character','ocean','clear','sweepNote'];
+const INSTRUMENT_KEYS=['instrumentLayer','instrumentOff','instrumentOrgan','instrumentSteel','instrumentSymphonic'];
+const INSTRUMENT_NAMES={
+ en:['Instrument layer','Off','Pipe organ','Steel pipes','Symphonic'],
+ zh:['乐器叠加','关闭','管风琴','钢管乐器','交响织体'],
+ de:['Instrumentalschicht','Aus','Pfeifenorgel','Stahlröhren','Sinfonisch'],
+ el:['Ὀργανικὴ στρώση','Ἀπενεργοποιημένη','Ἐκκλησιαστικὸ ὄργανο','Χαλύβδινοι σωλῆνες','Συμφωνική'],
+};
+
 const LEGEND = {
  all:['Shared branch','Gemeinsamer Ast','Κοινός κλάδος','共同分支',45],
  archaeocetes:['Early whales','Frühe Wale','Πρώιμα κητώδη','早期鲸类',48],
@@ -130,6 +139,8 @@ function copyForKey(key){
  if(extraIndex>=0)return extraCopy[state.lang][extraIndex]??extraCopy.en[extraIndex];
  const modeIndex=MODE_KEYS.indexOf(key);
  if(modeIndex>=0)return MODES[state.lang][modeIndex];
+ const instrumentIndex=INSTRUMENT_KEYS.indexOf(key);
+ if(instrumentIndex>=0)return INSTRUMENT_NAMES[state.lang][instrumentIndex];
  if(key==='ghostKey')return ghostText().label;
  if(key==='ghostMethod')return ghostText().detail;
  return DETAILS[state.lang][key]??COPY[state.lang][key]??COPY.en[key]??key;
@@ -1048,6 +1059,10 @@ function playCue(data,{focused=false}={}) {
  if(!audio||audio.state!=='running'||!$('sound').checked)return;
  const duration=data.kind==='branch'?scoreSeconds(data.start-data.end):.31;
  const character=$('sound-character').value;
+ const style=$('instrument-layer').value;
+ if(style!=='off')playScoreInstrument(audio,master,voices,{
+  style,frequency:frequencyFor(data.midi),pan,length:clamp(duration,.26,.92),level:focused ? .19 : .095,
+ });
  if(character==='coda'){
   const name=data.node.data.display||'',key=data.node.data.id||name;
   playCoda(audio,master,{midi:data.midi,kind:data.kind,key,depth:data.node.depth||0,variation:codaVariation++,
@@ -1241,7 +1256,7 @@ $('relationship-view').addEventListener('change',()=>{
  state.repeat++;pause();renderLayerPanel();updatePosition(state.age);
  if(resume)void play();
 });
-for(const id of ['sound-character','coda-rhythm','score-tuning','arrangement'])$(id).addEventListener('change',()=>{
+for(const id of ['sound-character','coda-rhythm','score-tuning','arrangement','instrument-layer'])$(id).addEventListener('change',()=>{
  const resume=state.playing;
  state.repeat++;pause();
  if(id==='coda-rhythm')$('sound-character').value='coda';

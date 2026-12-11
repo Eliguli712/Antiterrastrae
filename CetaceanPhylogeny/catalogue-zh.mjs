@@ -57,7 +57,7 @@ const GROUPS_ZH = {
  Basilosauridae:'龙王鲸科', Pachycetinae:'宽椎鲸亚科', Physeteroidea:'抹香鲸总科',
  Physeteridae:'抹香鲸科', Kogiidae:'小抹香鲸科', Scaphokogiinae:'Scaphokogia 所属亚科',
  Mysticeti:'须鲸类', Balaenopteridae:'须鲸科', Odontoceti:'齿鲸类', Delphinidae:'海豚科',
- Kentriodontidae:'肯特海豚科', Platanistidae:'恒河豚科', Pontoporiidae:'小头鼠海豚科',
+ Kentriodontidae:'棘海豚科', Allodelphinidae:'异豚科', Eurhinodelphinidae:'真鼻海豚科', Squalodelphinidae:'鲨齿豚科', Delphinida:'泛海豚类', Platanistidae:'恒河豚科', Pontoporiidae:'小头鼠海豚科',
  Pakicetidae:'巴基鲸科', Ambulocetidae:'走鲸科',
 };
 

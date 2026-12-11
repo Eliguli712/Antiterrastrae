@@ -165,7 +165,7 @@ status.addEventListener("change", filtersChanged);
 form.addEventListener("reset", () => queueMicrotask(filtersChanged));
 
 document.querySelector("main").addEventListener("click", event => {
-  const link = event.target.closest("#zygophyseter a[href^='#'], #comparison-title + article a[href^='#']");
+  const link = event.target.closest("#zygophyseter a[href^='#'], #tooth-measurements a[href^='#'], #comparison-title + article a[href^='#']");
   if (!link || document.getElementById(link.hash.slice(1))) return;
   query.value = "";
   status.value = "";
