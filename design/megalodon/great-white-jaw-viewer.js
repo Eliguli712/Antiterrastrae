@@ -1,21 +1,27 @@
 import * as THREE from './vendor/three.module.js';
+import {subdivideJaw} from './great-white-jaw-detail.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 
 const DEG = Math.PI/180;
-// These coordinates use the preprint solver's meter frame. The hinge is an
-// illustrative articulation of the flattened museum surface. The tooth pose
-// and both root-seat centres come from the archive's registration.npz.
-const hinge = new THREE.Vector2(-.006,-.042);
-const seated = new THREE.Vector3(0,.2265245202,.0782662096);
-const extract = new THREE.Vector3(.11686213,-.99279994,.02629731).multiplyScalar(.058);
-const rootSeats = [
- new THREE.Vector3(-.0127963277,.2231827126,.0780849256),
- new THREE.Vector3(.0127963277,.2298663277,.0784474936),
-];
-const biteSite = {
- anterior:new THREE.Vector3(.043,.226,.095),
- posterior:new THREE.Vector3(.145,.045,.032),
+// Sampled cusp references in the archive's metre frame. The museum scan
+// contains both arches laid open. Fold the negative-y half upward so its
+// dental surface points toward the facing row, while preserving the raw scan
+// for the published stress visualisation.
+const hinge=new THREE.Vector2(-.006,-.042);
+const closeTurn=-128;
+const openingFraction=y=>1-THREE.MathUtils.smoothstep(y,-.065,.022);
+const cusp={
+ anterior:{fixed:new THREE.Vector3(.0477,.2268,.0936),moving:new THREE.Vector3(.0396,-.2349,.045)},
+ posterior:{fixed:new THREE.Vector3(.1512,.0558,-.0027),moving:new THREE.Vector3(.1161,-.0756,-.009)},
 };
+const axisZ=new THREE.Vector3(0,0,1);
+const axisX=new THREE.Vector3(1,0,0);
+
+function articulated(point,angle){
+ const y=point.y-hinge.x,z=point.z-hinge.y;
+ const rotation=angle*openingFraction(point.y),sin=Math.sin(rotation),cos=Math.cos(rotation);
+ return new THREE.Vector3(point.x,hinge.x+y*cos-z*sin,hinge.y+y*sin+z*cos);
+}
 
 function decodeGeometry(buffer) {
  const header = new DataView(buffer);
@@ -52,7 +58,7 @@ function makeJaw(geometry,gape) {
      return vec2(c*p.x-s*p.y,s*p.x+c*p.y);
     }
     float rotateAmount(vec3 p) {
-     return (1.0-smoothstep(-0.108,0.026,p.y))*jawAngle;
+     return (1.0-smoothstep(-0.065,0.022,p.y))*jawAngle;
     }`)
    .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
     objectNormal.yz=rotateJaw(objectNormal.yz,rotateAmount(position));`)
@@ -77,22 +83,47 @@ export default function createViewer(host,buffer) {
  controls.minDistance = .12;
  controls.maxDistance = 2.2;
  controls.enableDamping = false;
- const gape = {value:Math.PI};
+ const gape = {value:(closeTurn+20)*DEG};
  const jaw = makeJaw(jawGeometry,gape);
  scene.add(jaw);
+ toothGeometry.computeBoundingBox();
+ const originalSize=toothGeometry.boundingBox.getSize(new THREE.Vector3());
+ toothGeometry.center();
  const tooth = new THREE.Mesh(toothGeometry,new THREE.MeshStandardMaterial({
   color:0xefb245,roughness:.38,metalness:.13,emissive:0x241300,emissiveIntensity:.18,
  }));
- scene.add(tooth);
+ const testBody=new THREE.Group();
+ const rotationBody=new THREE.Group();
+ rotationBody.add(tooth);
+ testBody.add(rotationBody);
+ scene.add(testBody);
+ let uploaded,highGeometry;
+ function setDetail(value){
+  if(value==='high')highGeometry??=subdivideJaw(jawGeometry);
+  jaw.geometry=value==='high'?highGeometry:jawGeometry;
+  draw();
+ }
+ function setBody(object){
+  if(uploaded)rotationBody.remove(uploaded);
+  uploaded=object;
+  if(uploaded)rotationBody.add(uploaded);
+  tooth.visible=!uploaded;
+  draw();
+ }
  const seatMarkerMaterial = new THREE.MeshBasicMaterial({color:0x73e8dc});
  const markers=new THREE.Group();
  scene.add(markers);
  const seatMarkerGeometry = new THREE.SphereGeometry(.0026,14,10);
- for(const point of rootSeats){
-  const marker = new THREE.Mesh(seatMarkerGeometry,seatMarkerMaterial);
-  marker.position.copy(point);
-  markers.add(marker);
+ for(let i=0;i<2;i++)markers.add(new THREE.Mesh(seatMarkerGeometry,seatMarkerMaterial));
+ const patch=new THREE.Group();
+ const contactColors=[0xf18d66,0xf6be69,0xf7e396,0xffffd7];
+ for(const color of contactColors){
+  const geometry=new THREE.RingGeometry(.76,1,48);
+  const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.84,side:THREE.DoubleSide}));
+  patch.add(mesh);
  }
+ scene.add(patch);
+ patch.visible=false;
  const arrow = new THREE.ArrowHelper(
   new THREE.Vector3(0,0,-1),new THREE.Vector3(),.043,0xffd289,.012,.014,
  );
@@ -123,26 +154,52 @@ export default function createViewer(host,buffer) {
   camera.updateProjectionMatrix();
   draw();
  }
- function view(close){
+ let focus=new THREE.Vector3(0,.14,.045);
+ function view(close=false,layout='oblique'){
   if(close){
-   target.copy(seated);
-   camera.position.set(.11,.382,.199);
+   target.copy(focus);
+   camera.position.copy(target).add(new THREE.Vector3(.12,.19,.13));
   }else{
-   target.set(0,.088,-.047);
-   const portraitScale = Math.max(1,1.27/camera.aspect);
-   camera.position.set(.29,.65,.25).sub(target).multiplyScalar(portraitScale).add(target);
+   target.set(0,.080,.036);
+   const portraitScale = 1.2*Math.max(1,1.27/camera.aspect);
+   const preset=layout==='front'?[0,.62,.105]:layout==='side'?[.62,.13,.12]:[.33,.60,.20];
+   camera.position.set(...preset).sub(target).multiplyScalar(portraitScale).add(target);
   }
   controls.target.copy(target);
   controls.update();
   draw();
  }
- function pose(opening,progress,bite) {
-  gape.value = (168-opening)*DEG;
-  tooth.position.copy(seated).addScaledVector(extract,1-progress);
-  arrow.position.copy(biteSite[bite]);
-  arrow.position.z+=.053;
+ function contactGeometry(opening,position,layout,dimensions){
+  const angle=(closeTurn+opening)*DEG;
+  const stationary=cusp[position].fixed,moving=articulated(cusp[position].moving,angle);
+  const size=dimensions??originalSize.toArray();
+  return {stationary,moving,gap:stationary.distanceTo(moving),thickness:size[layout==='transverse'?0:2],angle};
+ }
+ function pose(opening,progress,position,layout,dimensions){
+  const {stationary,moving,angle}=contactGeometry(opening,position,layout,dimensions);
+  gape.value=angle;
+  const normal=moving.clone().sub(stationary).normalize();
+  focus=stationary.clone().lerp(moving,.5);
+  const away=position==='posterior'?new THREE.Vector3(.075,.021,0):new THREE.Vector3(0,.087,0);
+  testBody.position.copy(focus).addScaledVector(away,1-progress);
+  testBody.quaternion.setFromUnitVectors(axisZ,normal);
+  rotationBody.quaternion.identity();
+  if(layout==='transverse')rotationBody.quaternion.setFromUnitVectors(axisX,axisZ);
+  arrow.position.copy(moving).addScaledVector(normal,.04);
+  arrow.setDirection(normal.clone().negate());
+  markers.children[0].position.copy(stationary);
+  markers.children[1].position.copy(moving);
+  patch.position.copy(stationary).addScaledVector(normal,.0004);
+  patch.quaternion.setFromUnitVectors(axisZ,normal);
   draw();
  }
+ function showContact(model,enabled){
+  patch.visible=Boolean(enabled&&model?.force>0);
+  if(patch.visible)patch.children.forEach((ring,index)=>
+   ring.scale.setScalar(Math.max(.0001,model.contactRadius*(1-index*.23))));
+  draw();
+ }
+
  let stressMesh;
  const stressStyles={
   vonMises:{anchors:[0,.1,2,20],palette:[0x201a49,0x3869be,0x16b6a5,0xffd454]},
@@ -178,7 +235,8 @@ export default function createViewer(host,buffer) {
    attr.needsUpdate=true;
   }
   if(stressMesh)stressMesh.visible=stressMode;
-  jaw.visible=tooth.visible=markers.visible=arrow.visible=!stressMode;
+  jaw.visible=testBody.visible=markers.visible=arrow.visible=!stressMode;
+  if(stressMode)patch.visible=false;
   draw();
  }
  controls.addEventListener('change',draw);
@@ -197,5 +255,5 @@ export default function createViewer(host,buffer) {
  new ResizeObserver(resize).observe(host);
  resize();
  view(false);
- return {pose,view,showStress};
+ return {pose,contactGeometry,view,showStress,showContact,setBody,setDetail};
 }

@@ -3,7 +3,7 @@
 .great-white-jaw-heading > p,.great-white-jaw .caption { color:var(--jaw-muted) }
 .great-white-jaw-layout { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(15rem,1fr); border:1px solid var(--jaw-line); border-radius:.65rem; overflow:clip; margin-block:1.15rem }
 .great-white-jaw-viewport { position:relative; background:radial-gradient(ellipse at 48% 35%,#244047,#0a1921 76%) }
-.great-white-jaw-model { min-height:clamp(300px,35vw,540px); overflow:hidden }
+.great-white-jaw-model { position:sticky; top:0; height:clamp(350px,45vw,680px); overflow:hidden }
 .great-white-jaw-model > canvas { display:block; width:100%; height:100%; position:absolute; inset:0; touch-action:none }
 .great-white-jaw-model:focus-visible { outline:2px solid var(--jaw-accent); outline-offset:-3px }
 .great-white-jaw-status { position:absolute; inset:auto 1rem 1rem; max-width:29ch; margin:0; color:var(--jaw-text); font-size:.85rem; pointer-events:none }
@@ -21,9 +21,21 @@
 .great-white-jaw-reference { display:grid; gap:.25rem; margin:0; padding-top:.8rem; border-top:1px solid var(--jaw-line) }
 .great-white-jaw-reference output { color:var(--jaw-accent); font-size:clamp(1.5rem,3vw,2.4rem); line-height:1.1 }
 .great-white-jaw-reference span { color:var(--jaw-muted); font-size:.83rem }
-@media (max-width:720px) { .great-white-jaw-layout { grid-template-columns:1fr } .great-white-jaw-model { min-height:clamp(280px,75vw,425px) } }
+@media (max-width:720px) { .great-white-jaw-layout { grid-template-columns:1fr } .great-white-jaw-model { height:clamp(280px,75vw,425px) } }
 
 .great-white-jaw-stress{padding:.65rem;border:1px solid #37515c;border-radius:.4rem}
 .great-white-jaw-stress p{margin:0 0 .5rem}
 .jaw-stress-colors{height:.62rem;border-radius:3px;background:linear-gradient(90deg,#201a49,#3869be,#16b6a5,#ffd454)}
 .great-white-jaw-stress[data-measure="s22"] .jaw-stress-colors{background:linear-gradient(90deg,#143875,#639bc4,#f1e9da,#f39a67,#9a251e)}
+
+.jaw-control-grid,.jaw-contact-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem .9rem}
+.jaw-contact-results{align-items:baseline;margin:.65rem 0;font-variant-numeric:tabular-nums}
+.jaw-contact-results dd{margin:0;text-align:right}
+.jaw-test-settings{padding:.65rem .7rem;border:1px solid #39565e;border-radius:.45rem;margin-top:.45rem}
+.jaw-test-settings summary{cursor:pointer}
+.jaw-test-settings label,.jaw-test-settings input{min-width:0}
+.jaw-test-settings :is(input[type=number],input[type=file]){box-sizing:border-box;width:100%;padding:.42rem;color:inherit;background:#203a45;border:1px solid #637f83;border-radius:.35rem}
+.great-white-jaw[data-load-mode="archive"] .jaw-dynamic{display:none}
+.jaw-comparison{width:100%;margin:.5rem 0;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}
+.jaw-comparison :is(th,td){padding:.37rem .2rem;text-align:left;border-block-end:1px solid #39565e}
+.jaw-comparison .current{background:#25434a}
