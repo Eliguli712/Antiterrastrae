@@ -11,6 +11,7 @@ import {createUpliftLayers} from './paleomap-uplift.mjs';
 import {messinianRefloodAge,messinianWindow,mountMessinian} from './paleomap-messinian.mjs';
 import {mountCoastalEcology} from './paleomap-coastal-ecology.mjs';
 import {mountPlateModel} from './paleomap-plate-model.mjs';
+import {mountNeoproterozoicOceans} from './paleomap-neoproterozoic.mjs';
 import {createDeepOceans} from './paleomap-deep-oceans.mjs';
 import {createDeepFossils} from './paleomap-deep-fossils.mjs';
 import {deepPeriods} from './paleomap-deep-geology.mjs';
@@ -178,11 +179,14 @@ const previewRasters=new Map(),fullRasters=new Map(),deepRasters=new Map();
 const tectonics=mountTectonics($('tectonics-panel'),{getState:()=>state,scheduleDraw});
 const circulation=createCirculationLayers($('circulation-layers'),{requestDraw:scheduleDraw,currentVisible:true});
 const climate=createClimateLayers($('climate-layers'),{requestDraw:scheduleDraw,language:state.lang});
+const earlyOceans=mountNeoproterozoicOceans($('neoproterozoic-ocean-layers'),$('deep-ocean-layer-badge'),{
+ requestDraw:scheduleDraw,language:state.lang,popup:regionPopup,
+});
 const deepOceans=createDeepOceans($('deep-oceans'),{
  requestDraw:scheduleDraw,language:state.lang,popup:regionPopup,
  focusEvidence(record){
   const center=reconstructPrecambrianPoint(precambrianModel,state.age,record.plate,record.point);
-  if(center){stopPlayback();setProjection('globe');centerRegion(center,2.15);}
+  if(center){earlyOceans.showPlates();stopPlayback();setProjection('globe');centerRegion(center,2.15);}
  },
 });
 const deepFossils=createDeepFossils($('deep-fossils'),{requestDraw:scheduleDraw,language:state.lang});
@@ -917,7 +921,7 @@ function modelForGrid(){
  return selectedModel.model;
 }
 
-let reliefFrame;
+let reliefFrame,usingNativeOceanMap=false;
 function draw(){
  queued=0;
  const {width,height}=map.getBoundingClientRect();
@@ -943,6 +947,13 @@ function draw(){
  const layerAge=mode==='modern'?0:state.age;
  if(layerAge<=55)tectonics.refresh(layerAge,state.lang);
  paintPoints(camera,state.graticule?graticule:null,{grid:mode==='modern'?presentGrid:state.grid,model:mode==='modern'?(presentGrid?presentModel:null):model,mode:state.mode,modern:state.modern,ocean:state.ocean,age:layerAge,extent:state.extent});
+ if(earlyOceans.isNative()){
+  $('map-status').textContent=earlyOceans.frameLabel();
+  usingNativeOceanMap=true;
+ }else if(usingNativeOceanMap){
+  usingNativeOceanMap=false;
+  mapStatus();
+ }
  const gridSpacing=value=>value<1e-6?value.toExponential(2):format(value,10);
  $('graticule-scale').textContent=t('coordinateGrid',{longitude:graticule.lonLabel??gridSpacing(graticule.lonStep),latitude:graticule.latLabel??gridSpacing(graticule.latStep)});
  $('map-stage').classList.toggle('coordinate-detail',Boolean(camera.detail));
@@ -985,15 +996,19 @@ function paintPoints(camera,grid,scenario){
    if(precambrianFrame?.age!==scenario.age)precambrianFrame=reconstructPrecambrian(precambrianModel,scenario.age);
    paintPrecambrian(overlay,camera,precambrianFrame);
   }
-  igneous.paint(overlay,camera,state);
+  const nativeReference=earlyOceans.paint(overlay,camera,{...scenario,precambrian:precambrianFrame});
   if(grid)paintGraticule(overlay,camera,grid);
-  plates.paint(overlay,camera,scenario.age);
-  deepOceans.paint(overlay,camera,{...scenario,precambrian:precambrianFrame,plateModel:precambrianModel});
+  if(!nativeReference){
+   igneous.paint(overlay,camera,state);
+   plates.paint(overlay,camera,scenario.age);
+  }
+  deepOceans.paint(overlay,camera,{...scenario,precambrian:precambrianFrame,plateModel:precambrianModel,nativeReference});
   deepFossils.paint(overlay,camera,{age:state.age,playing:state.playing,mode:state.mode});
   state.markerZones=[];
   $('selected-map-marker').hidden=true;
   return;
  }
+ earlyOceans.paint(overlay,camera,scenario);
  igneous.paint(overlay,camera,state);
  climate.paint(overlay,camera,scenario);
  if(state.mode==='paleo'&&glacial.iceEnabled()&&hasIceMargins(state.age)){
@@ -1573,7 +1588,7 @@ function applyLanguage(){
  climate.setLanguage(state.lang);circulation.setLanguage(state.lang);habitat.setLanguage(state.lang);movie.updateLanguage();tectonics.refresh(state.age,state.lang);
  lakeHistory.setLanguage(state.lang);
  lakeOverlays.setLanguage(state.lang);rivers.setLanguage(state.lang);aralObservations.localize();
- deepFossils.setLanguage(state.lang);deepOceans.setLanguage(state.lang);plates.localize();igneous.localize();uplift.setLanguage(state.lang);ecology.localize();messinian.localize();
+ deepFossils.setLanguage(state.lang);deepOceans.setLanguage(state.lang);earlyOceans.setLanguage(state.lang);plates.localize();igneous.localize();uplift.setLanguage(state.lang);ecology.localize();messinian.localize();
  namesByRegion=new Intl.DisplayNames([state.lang],{type:'region',fallback:'none'});
  numbers=new Map();
  localizeMapDocument(state.lang);
@@ -1875,6 +1890,7 @@ map.addEventListener('pointerup',event=>{
   if(point){pinnedPoint=point;weather.sync({open:true});}
  }
  if(ecology.armed()&&state.camera&&ecology.activate({x,y},state.camera))return;
+ if(earlyOceans.activate({x,y})||earlyOceans.isNative())return;
  if(deepOceans.activate({x,y})||deepFossils.activate({x,y}))return;
  const hit=state.markerZones.findLast(item=>Math.hypot(item.x-x,item.y-y)<=item.radius+6);
  if(hit)openFossil(hit.selected&&state.selected?state.selected:hit.item,hit.items);

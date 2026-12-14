@@ -1,0 +1,131 @@
+{
+  "title": "Green et al. (2020), Figure 1 · displayed M₂ tidal amplitude",
+  "type": "figure-derived-colors",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "paper": "https://doi.org/10.1038/s41467-020-20008-3",
+  "figure": "https://www.nature.com/articles/s41467-020-20008-3/figures/1",
+  "citation": "J. A. M. Green, H. S. Davies, J. C. Duarte, J. R. Creveling and C. Scotese (2020), Nature Communications 11, 6227, Fig. 1",
+  "adaptation": "Mollweide panels fitted and reprojected to equirectangular textures using nearest-neighbor sampling. White land recolored. Neutral graticule, border and arrow ink is cleaned within two source pixels. Unclassified areas and the compressed polar caps beyond 82° have no data.",
+  "frame": "Native Green–Scotese display frame. The unnumbered source graticule is centered at 0° display longitude. The figure is not registered to Merdith.",
+  "field": "Lunar semidiurnal tide amplitude (M₂) shown in the colors published in Figure 1. Colors saturate at 1.5 m. No numerical lookup or harmonic phase.",
+  "displayRangeM": [
+    0,
+    1.5
+  ],
+  "colors": {
+    "land": [
+      163,
+      152,
+      117
+    ],
+    "noDataAlpha": 0,
+    "bar": [
+      "#19337c",
+      "#8f548c",
+      "#f4854b",
+      "#edff5d"
+    ]
+  },
+  "grid": {
+    "projection": "equirectangular",
+    "width": 720,
+    "height": 360,
+    "longitudeStart": -179.75,
+    "latitudeStart": 89.75,
+    "longitudeStep": 0.5,
+    "latitudeStep": -0.5
+  },
+  "slices": [
+    {
+      "ageMa": 600,
+      "path": "600ma.png",
+      "sourceEllipsePx": [
+        1083.1883,
+        573.9423,
+        200.1947,
+        100.2101
+      ],
+      "noDataTexels": 26660,
+      "noDataSphericalFraction": 0.023401,
+      "sha256": "30e37ac0d0a393d093efc7a3e68d6ec766ecc65e0c52c3a2a2ff57505a6a8346"
+    },
+    {
+      "ageMa": 630,
+      "path": "630ma.png",
+      "sourceEllipsePx": [
+        635.8017,
+        572.8727,
+        199.2388,
+        100.6606
+      ],
+      "noDataTexels": 26965,
+      "noDataSphericalFraction": 0.018949,
+      "sha256": "cc72e6d9d142fbef324d40706564ede77497ba0d2b0d8cbcf798614fd498ad9c"
+    },
+    {
+      "ageMa": 635,
+      "path": "635ma.png",
+      "sourceEllipsePx": [
+        202.9255,
+        572.817,
+        200.2305,
+        100.1686
+      ],
+      "noDataTexels": 27482,
+      "noDataSphericalFraction": 0.025292,
+      "sha256": "fb1100b8600a1197e09942e81a70d927a48d0ab3f2802ba449ae5c65c6030144"
+    },
+    {
+      "ageMa": 650,
+      "path": "650ma.png",
+      "sourceEllipsePx": [
+        1082.7578,
+        335.5673,
+        200.6192,
+        100.6567
+      ],
+      "noDataTexels": 28444,
+      "noDataSphericalFraction": 0.028058,
+      "sha256": "23595d5b7fcab6760fd86fdd81e04e4aedc536d078a3eb8c2feba13e977c5d6a"
+    },
+    {
+      "ageMa": 655,
+      "path": "655ma.png",
+      "sourceEllipsePx": [
+        635.4705,
+        335.6232,
+        199.8625,
+        100.7397
+      ],
+      "noDataTexels": 26929,
+      "noDataSphericalFraction": 0.021561,
+      "sha256": "c3fb4cb49117a9d173619a86cd68ba7491f2e9781ef5145eeff0feb1ca49c748"
+    },
+    {
+      "ageMa": 660,
+      "path": "660ma.png",
+      "sourceEllipsePx": [
+        201.0653,
+        336.086,
+        200.2866,
+        100.8403
+      ],
+      "noDataTexels": 28567,
+      "noDataSphericalFraction": 0.026798,
+      "sha256": "5d3bd896f4a0d44ae4c9db6a3b43ebb2bf838ed37e4b4c806b15bc054d26ca91"
+    },
+    {
+      "ageMa": 680,
+      "path": "680ma.png",
+      "sourceEllipsePx": [
+        1084.5744,
+        102.3252,
+        199.8835,
+        100.8318
+      ],
+      "noDataTexels": 29311,
+      "noDataSphericalFraction": 0.026582,
+      "sha256": "511a748e226f4d217e90bc48eb337105cd1086b0e92b80e83cd7f985f52ff20b"
+    }
+  ]
+}

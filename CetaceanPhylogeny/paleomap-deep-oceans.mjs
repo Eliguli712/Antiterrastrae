@@ -87,6 +87,7 @@ function labelPosition({positions},age){
 }
 
 function paintCurrents(ctx,camera,frame,isWater){
+ const markers=[];
  ctx.save();
  ctx.lineWidth=1.1;
  ctx.lineCap='round';
@@ -117,8 +118,10 @@ function paintCurrents(ctx,camera,frame,isWater){
   ctx.moveTo(endX,endY);
   ctx.lineTo(endX-head*Math.cos(angle+.57),endY-head*Math.sin(angle+.57));
   ctx.stroke();
+  markers.push({x:(start.x+endX)/2,y:(start.y+endY)/2,speed});
  }
  ctx.restore();
+ return markers;
 }
 
 export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvidence}){
@@ -141,7 +144,7 @@ export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvid
  });
  host.append(heading,check(labels,labelsText),check(currents,currentsText),names,status,sources,evidence);
  let data,loading,failed,displayKey;
- let scenario;
+ let scenario,visibleCurrents=[];
  const words=()=>fields[language]??fields.en;
  const localized=text=>language==='el'?polytonicGreek(text):text;
 
@@ -176,7 +179,7 @@ export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvid
  }
 
  function paint(ctx,camera,state){
-  scenario=state;
+  scenario=state;visibleCurrents=[];
   const {age,mode,grid,model,precambrian}=state;
   const active=mode==='paleo'&&age>=506.5&&age<=690;
   const anchors=age>635?cryogenianBasins:age>540?olderBasins:youngerBasins;
@@ -195,7 +198,8 @@ export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvid
    }).then(value=>{data=value;}).catch(()=>{failed=true;}).finally(requestDraw);
   }
   const isWater=point=>grid&&model&&heightAt(point,grid,model)<0;
-  if(frame&&currents.checked&&grid&&model)paintCurrents(ctx,camera,frame,isWater);
+  if(frame&&currents.checked&&grid&&model)visibleCurrents=paintCurrents(ctx,camera,frame,isWater);
+  if(state.nativeReference){archaeology.reset();return;}
   if(age>540)archaeology.paint(ctx,camera,age,state.plateModel);
   if(!labels.checked||age>540&&!precambrian||age<=540&&!model)return;
   const names=words().names;
@@ -217,8 +221,19 @@ export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvid
   }
   ctx.restore();
  }
+ function activate(at){
+  if(archaeology.activate(at))return true;
+  const match=visibleCurrents.find(mark=>Math.hypot(at.x-mark.x,at.y-mark.y)<8);
+  if(!match)return false;
+  const frame=oceanFrame(scenario.age);
+  const format=new Intl.NumberFormat(language,{maximumFractionDigits:3});
+  const paragraph=element('p',format.format(match.speed)+' m/s · '+frame.ageMa+' Ma · '+frame.depthM+' m');
+  const content=element('div');content.append(paragraph,link('Pohl et al. (2022)',study),' · ',link('FOAM · CC BY 4.0',dataset));
+  popup.present('deep-foam',localized(words().currents),content,{at});
+  return true;
+ }
  return {
-  paint,activate:archaeology.activate,
+  paint,activate,
   setLanguage(value){language=value;archaeology.setLanguage(value);displayKey=undefined;requestDraw();},
  };
 }

@@ -61,9 +61,11 @@
     <canvas id="relief" aria-hidden="true"></canvas>
     <canvas id="points" aria-hidden="true"></canvas>
     <button id="selected-map-marker" class="selected-map-marker" type="button" hidden></button>
+    <button id="deep-ocean-layer-badge" class="deep-ocean-layer-badge" type="button" hidden></button>
     <div class="map-readout"><output id="map-status" role="status" data-map-copy="loadingGrid">Loading paleogeographic grids…</output><output id="probe"></output></div>
     <div class="zoom" aria-label="Map zoom" data-map-aria="zoom"><button id="zoom-in" type="button" aria-label="Zoom in" data-map-aria="zoomIn">+</button><button id="zoom-out" type="button" aria-label="Zoom out" data-map-aria="zoomOut">−</button></div>
    </div>
+   <section id="neoproterozoic-ocean-layers" class="neoproterozoic-ocean-layers" hidden></section>
    <div class="map-search-panel">
     <form id="taxon-search" class="taxon-search" role="search" aria-label="Find a fossil species" data-map-aria="find">
      <label for="taxon"><span data-map-copy="find">Find a species or genus</span><input id="taxon" type="search" placeholder="Scientific or Chinese name" data-map-placeholder="searchPlaceholder" aria-controls="taxon-results" autocomplete="off"></label>

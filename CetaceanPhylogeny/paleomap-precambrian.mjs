@@ -130,8 +130,7 @@ export async function loadPrecambrian(age) {
 
 const projectionCache = new WeakMap();
 
-export function paintPrecambrian(ctx, camera, reconstruction) {
-  if (!reconstruction) return;
+function projectContinents(camera,reconstruction) {
   const frameKey = [camera.width,camera.height,camera.longitude,camera.latitude,camera.zoom,camera.projection].join(':');
   let prepared = projectionCache.get(reconstruction);
   if (prepared?.key !== frameKey) {
@@ -139,6 +138,21 @@ export function paintPrecambrian(ctx, camera, reconstruction) {
     prepared = {key:frameKey, paths};
     projectionCache.set(reconstruction, prepared);
   }
+  return prepared.paths;
+}
+
+export function maskPrecambrianLand(ctx,camera,reconstruction) {
+  if (!reconstruction) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = '#000';
+  for (const path of projectContinents(camera,reconstruction)) ctx.fill(path, 'evenodd');
+  ctx.restore();
+}
+
+export function paintPrecambrian(ctx, camera, reconstruction) {
+  if (!reconstruction) return;
+  const paths = projectContinents(camera,reconstruction);
   const shape = new Path2D();
   if (camera.projection === 'flat') {
     const top = projectPoint(camera.longitude, 90, camera).y;
@@ -152,7 +166,7 @@ export function paintPrecambrian(ctx, camera, reconstruction) {
   ctx.clip(shape);
   ctx.lineJoin = 'round';
   ctx.lineWidth = .4;
-  for (const path of prepared.paths) {
+  for (const path of paths) {
     ctx.fillStyle = '#9b9671';
     ctx.fill(path, 'evenodd');
     ctx.strokeStyle = '#c3be87';
