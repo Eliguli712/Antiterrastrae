@@ -22,6 +22,8 @@ const mass=pick('mass'),density=pick('density'),modulus=pick('modulus'),radius=p
 const capacity=pick('capacity'),gap=pick('gap'),pressure=pick('pressure'),weight=pick('weight');
 const shear=pick('shear'),axial=pick('axial'),slide=pick('slide'),friction=pick('friction'),autoTest=pick('auto-test');
 const tensile=pick('tensile'),preset=pick('preset'),registration=pick('registration'),geometryNote=pick('geometry-note');
+const seatSamples=pick('seat-samples');
+const visualLimit=pick('view-limit');
 const cases=['anterior','posterior'];
 const comparison=Object.fromEntries(cases.map(site=>[site,{
  row:pick(site+'-row'),
@@ -42,12 +44,13 @@ const copy = {
   noContact:'The body does not contact both opposing surfaces at this gape and insertion.',
   shearSlip:'The contact reaches the friction limit at the selected displacement.',
   invalidContact:'Enter valid contact properties to calculate the response.',
+  visualClearance:angle=>`Displayed gape ${angle}° keeps the opposing row outside the fossil crown. The bite calculation uses the selected test angle.`,
   detailedTooth:'CT-derived exterior',triangles:'triangles',
   meshFallback:'The archival tooth mesh is displayed. The high-resolution exterior could not load.',
   meshReading:'Reading local mesh…',meshUnavailable:'A closed single-shell volume is needed for a mass estimate.',
   fileLimit:'Local preview · up to 40 MiB and 500,000 triangles. Volume check up to 120,000 triangles.',
   stressLoading:'Loading archived finite-element stresses…' ,stressError:'The archived stress field could not load.',
-  play:'Play insertion',pause:'Pause insertion',loading:'Loading the museum jaw surface and registered tooth…',
+  play:'Play seating',pause:'Pause seating',loading:'Loading the museum jaw surface and registered tooth…',
   unavailable:'Interactive 3D could not load. The bite-force references and registration paper remain available below.',
  },
  zh:{
@@ -55,18 +58,19 @@ const copy = {
   stressScope:'预印本图 1(f) 的存档解，显示在未变形的颌骨表面。颜色取自 10 kPa 面力工况下的边界单元。',
   stressLoading:'正在加载存档有限元应力…',stressError:'有限元应力场加载失败。',
   jump:'查看大白鲨颌骨三维演示',title:'大白鲨颌骨与化石牙齿就位',
-  intro:'使用复位后的上下颌选择前部或后部咬合位置。可调整张口角、放置模型和接触参数。',
+  intro:'化石牙齿沿论文图 8 的比例和方向就位于两处前部牙根支撑面。前后牙区的力学演示可调整张角、试样及接触参数。',
   camera:'相机',oblique:'斜视',front:'正视',side:'侧视',detail:'显示网格',native:'存档网格 · 281,280',high:'插值网格 · 1,125,120',
   settings:'模型与接触设置',import:'导入本地 OBJ、3MF 或 STL',units:'导入单位',automatic:'自动',
-  alignment:'试样方向',vertical:'竖轴沿咬合方向',transverse:'宽轴沿咬合方向',longitudinal:'长轴沿咬合方向',sharkMass:'鲨鱼体重（kg）',bodyDensity:'试样密度（g/cm³）',
+  alignment:'接触测试轴',vertical:'竖轴沿咬合方向',transverse:'宽轴沿咬合方向',longitudinal:'长轴沿咬合方向',sharkMass:'鲨鱼体重（kg）',bodyDensity:'试样密度（g/cm³）',
   contactModulus:'等效接触模量（MPa）',contactRadius:'等效接触半径（mm）',muscleCurve:'张口角力曲线',
-  lengthCurve:'力–长度响应',constantCurve:'恒定肌力',clear:'使用参考牙齿',contactForce:'局部法向咬合力',capacity:'闭颌力上限',
+  lengthCurve:'力–长度响应',constantCurve:'恒定肌力',clear:'移除导入试样',contactForce:'局部法向咬合力',capacity:'闭颌力上限',
   gap:'两侧牙尖间距',contactPressure:'峰值接触压力',bodyWeight:'导入模型质量',
   contactApproximation:'结果由局部弹性接触模型根据所选参数计算。',
   contactOutside:'接触斑半径与曲率半径之比超过 0.25。该工况无法给出局部应力和侧拉力。',
   noContact:'在当前张口角和插入进度下，模型尚未接触两侧。',
   shearSlip:'当前剪切位移下，接触切向力达到摩擦上限。',
   invalidContact:'请填写有效的接触参数以计算响应。',
+  visualClearance:angle=>`三维颌骨保留 ${angle}° 张角，避免对侧牙列穿入化石牙冠。局部咬合计算使用所选测试张角。`,
   detailedTooth:'CT 重建牙齿外表面',triangles:'个三角面',
   meshFallback:'高精度外表面加载失败，当前显示存档牙齿网格。',
   auto:'自动选位',autoTest:'就位并测试前后牙区',autoPosition:'自动选用',compare:'同一工况下的前部与后部',
@@ -78,28 +82,33 @@ const copy = {
   fileLimit:'本地预览支持 40 MiB 与 50 万三角面以内的文件。体积核验上限为 12 万三角面。',
   gapePaper:'张口角测算 · Ferrara 等（2011）',
   dispPaper:'切向加载 · Eriten 等（2010）',edgePaper:'接触边缘应力 · Hamilton 与 Goodman（1966）',
-  opening:'示意张颌角',insertion:'化石牙齿插入',bite:'咬合位置',anterior:'前部',posterior:'后部',
+  opening:'示意张颌角',insertion:'就位进度',bite:'咬合测试位置',anterior:'前部',posterior:'后部',
   reference:'35° 张口时的参考值 · 2.5 米、240 千克大白鲨',
-  scope:'演示将馆藏扫描中的两排牙齿复位为相向。张角工况使用示意性的前后牙尖，图 8 牙根配准可单独查看。Wroe 等提供 35° 前后闭颌力基准，Ferrara 等的 5–55° 相对曲线用于两处，体重按等比例缩放的 2/3 次方换算。存档应力场使用原有限元求解几何。',
+  scope:'馆藏扫描中的原有牙列仍连接于扫描表面。化石标本使用图 8 的前部配准位置。前后牙区工况通过局部牙尖测试点计算，测试位置可独立切换。Wroe 等提供 35° 前后闭颌力基准，Ferrara 等的 5–55° 相对曲线用于两处，体重按等比例缩放的 2/3 次方换算。存档应力场使用原有限元求解几何。',
+  seatModel:'两片拟合支撑层填补牙根和颌面之间的实测间距。两处支撑之间可见的凹口是双叶牙根的形态。支撑层为模型结果，牙齿和颌骨使用原始扫描几何。',
+  fitSamples:'显示配准采样点',geometryPaper:'大白鲨牙列位置 · Powlik',tissuePaper:'牙根与结缔组织 · Jambura 等',
   source:'奥克兰博物馆大白鲨颌骨（2016）',preprint:'牙齿配准 · 图 8',paper:'咬合力原论文 · Wroe 等（2008）',
-  play:'播放插入',pause:'暂停插入',reset:'重置视图',seat:'聚焦当前咬合位置',registration:'图 8 牙根配准',
-  registrationNote:'图 8 的牙根支撑配准以 222 个对应点核验，均方根残差为 0.87 毫米。再按一次图 8 按钮返回咬合测试。',
+  play:'播放就位',pause:'暂停就位',reset:'重置视图',seat:'聚焦当前咬合位置',registration:'图 8 牙根配准',
+  registrationNote:'图 8 的两处牙根支撑间距为 26.453 毫米。支撑层拟合前的 222 个对应点均方根间距为 0.874 毫米，最大间距为 2.402 毫米。再次按图 8 按钮可返回咬合测试。',
   nativeMeshLink:'高精度牙齿网格数据与误差',
   loading:'正在加载博物馆颌骨表面与已配准牙齿…',
   unavailable:'三维演示加载失败。下方仍可查看参考咬合力和牙齿配准论文。',
  },
  de:{
+  visualClearance:angle=>`Die Darstellung hält den Kiefer bei ${angle}° offen, damit die gegenüberliegende Zahnreihe die Fossilkrone nicht durchdringt. Die Bissberechnung nutzt den gewählten Prüfwinkel.`,
   display:'Darstellung',motion:'Zahn einsetzen',vonMises:'10 kPa · von-Mises-Spannung',s22:'10 kPa · S22 mit Vorzeichen',
   stressScope:'Archivlösung aus Abb. 1(f) am unverformten Kiefer, mit Randspannungen bei 10 kPa Flächenlast.',
   stressLoading:'Archivierte Spannungen werden geladen…',stressError:'Das Spannungsfeld konnte nicht geladen werden.',
   jump:'Weißen Hai in 3D ansehen',title:'Kiefer eines Weißen Hais und Sitz des fossilen Zahns',
-  intro:'Öffnen Sie den Kiefer des jungen Weißen Hais und führen Sie den fossilen Zahn entlang der im Preprint registrierten Bahn zu seinen beiden Wurzelauflagen.',
+  intro:'Der fossile Zahn sitzt in der Größe und Ausrichtung aus Abb. 8 an zwei vorderen Wurzelauflagen. Öffnungswinkel, Prüfkörper und Kontakteigenschaften sind einstellbar.',
   opening:'Schematische Kieferöffnung',insertion:'Einsetzen des Fossilzahns',bite:'Publizierter Bisspunkt',anterior:'Vorne',posterior:'Hinten',
   reference:'Referenz bei 35° Kieferöffnung · 2,5 m, 240 kg',
   modelPreset:'Lastfall wählen',presetAnterior:'Vorderer Biss · 5°',presetPosterior:'Hinterer Seitenzug · 15°',presetReference:'Publizierte Öffnung · 35°',presetCustom:'Eigene Einstellungen',
   normalForce:'Normalkraft',contactForce:'Lokale normale Bisskraft',shearForce:'Seitenzugkraft',lateralTensile:'Zugspannung am hinteren Kontaktrand',lateralTensileShort:'Zugspannung',
   longitudinal:'Längsachse in Bissrichtung',registration:'Zahnregistrierung in Abb. 8',
-  registrationNote:'Wurzelauflagen aus Abb. 8. Drücken Sie die Taste erneut, um zur Bissprüfung zurückzukehren.',
+  registrationNote:'Der Abstand der Auflagen in Abb. 8 beträgt 26,453 mm. Vor der Modellierung der Auflagen betrug der RMS-Abstand der 222 Punkte 0,874 mm, der größte Abstand 2,402 mm. Drücken Sie die Taste erneut, um zur Bissprüfung zurückzukehren.',
+  fitSamples:'Registrierungspunkte anzeigen',
+  seatModel:'Zwei modellierte Auflagen überbrücken die gemessenen Abstände zwischen Zahnwurzel und Kiefer. Die gescannte Zahn- und Kiefergeometrie bleibt erhalten.',
   detailedTooth:'Mikro-CT-Oberfläche',triangles:'Dreiecke',nativeMeshLink:'Herkunft und Genauigkeit des hochauflösenden Zahnnetzes',
   dispPaper:'Tangentiallast · Eriten et al. (2010)',edgePaper:'Kontaktrandspannung · Hamilton und Goodman (1966)',
   scope:'Öffnung und Einsetzen sind Bewegungsdemonstrationen auf der neu vernetzten Oberfläche des Auckland Museum. Der Zahnsitz folgt der Registrierung im Preprint. Wroe et al. berechneten die Referenzkraft bei 35° an einem anderen Exemplar. Der Pfeil markiert den gewählten Bissbereich.',
@@ -109,17 +118,20 @@ const copy = {
   unavailable:'Die 3D-Ansicht konnte nicht geladen werden. Die Quellen sind unten verfügbar.',
  },
  it:{
+  visualClearance:angle=>`La vista mantiene un’apertura di ${angle}° per evitare l’intersezione con la corona fossile. Il calcolo usa l’angolo di prova selezionato.`,
   display:'Vista',motion:'Inserimento del dente',vonMises:'10 kPa · tensione di von Mises',s22:'10 kPa · S22 con segno',
   stressScope:'Soluzione archiviata della fig. 1(f) sulla mascella indeformata, con tensioni al bordo per una trazione di 10 kPa.',
   stressLoading:'Caricamento delle tensioni archiviate…',stressError:'Impossibile caricare il campo di tensione.',
   jump:'Esplora la mascella dello squalo bianco in 3D',title:'Mascella dello squalo bianco e inserimento del dente fossile',
-  intro:'Apri la mascella dello squalo bianco giovane e sposta il dente fossile lungo la traiettoria del preprint verso le due sedi radicolari.',
+  intro:'Il dente fossile usa la scala e l’orientamento della fig. 8 e poggia su due sedi anteriori. Puoi cambiare apertura, provino e proprietà del contatto.',
   opening:'Apertura illustrativa',insertion:'Inserimento del dente fossile',bite:'Posizione del morso pubblicata',anterior:'Anteriore',posterior:'Posteriore',
   reference:'Riferimento a 35° di apertura · 2,5 m, 240 kg',
   modelPreset:'Configurazione di carico',presetAnterior:'Morso anteriore · 5°',presetPosterior:'Trazione laterale posteriore · 15°',presetReference:'Apertura di riferimento · 35°',presetCustom:'Configurazione personalizzata',
   normalForce:'Forza normale',contactForce:'Forza normale locale del morso',shearForce:'Forza laterale',lateralTensile:'Tensione al bordo posteriore del contatto',lateralTensileShort:'Tensione di trazione',
   longitudinal:'Lunghezza lungo il morso',registration:'Registrazione del dente nella fig. 8',
-  registrationNote:'Appoggi della radice della fig. 8. Premi di nuovo il pulsante per tornare alla prova di morso.',
+  registrationNote:'Le sedi radicolari della fig. 8 distano 26,453 mm. Prima di modellare gli appoggi, la distanza RMS su 222 punti era 0,874 mm e la distanza massima era 2,402 mm. Premi di nuovo per tornare alla prova di morso.',
+  fitSamples:'Mostra i punti di registrazione',
+  seatModel:'Due appoggi modellati colmano le distanze misurate tra la radice e la mascella. La geometria delle superfici acquisite resta intatta.',
   detailedTooth:'Superficie da micro-CT',triangles:'triangoli',nativeMeshLink:'Provenienza e precisione della mesh del dente',
   dispPaper:'Carico tangenziale · Eriten et al. (2010)',edgePaper:'Tensione al bordo · Hamilton e Goodman (1966)',
   scope:'I movimenti sono dimostrativi sulla superficie rimagliata dell’Auckland Museum. La posizione del dente riprende la registrazione del preprint. Wroe et al. calcolarono la forza di riferimento a 35° su un altro esemplare. La freccia indica la zona di morso selezionata.',
@@ -129,10 +141,13 @@ const copy = {
   unavailable:'La vista 3D non è disponibile. Le fonti rimangono accessibili qui sotto.',
  },
  el:{
+  visualClearance:angle=>`Ἡ προβολὴ διατηρεῖ ἄνοιγμα ${angle}° γιὰ νὰ μὴ διαπερνᾷ ἡ ἀπέναντι ὀδοντοστοιχία τὴ μύλη τοῦ ἀπολιθώματος. Ὁ ὑπολογισμὸς χρησιμοποιεῖ τὴν ἐπιλεγμένη γωνία.`,
   modelPreset:'Προκαθορισμένη φόρτιση',presetAnterior:'Πρόσθιο δάγκωμα · 5°',presetPosterior:'Οπίσθια πλευρική έλξη · 15°',presetReference:'Δημοσιευμένη γωνία αναφοράς · 35°',presetCustom:'Προσαρμοσμένες ρυθμίσεις',
   normalForce:'Κάθετη δύναμη',contactForce:'Τοπική κάθετη δύναμη δήξης',shearForce:'Πλευρική δύναμη',lateralTensile:'Εφελκυστική τάση στο πίσω άκρο επαφής',lateralTensileShort:'Εφελκυστική τάση',
   longitudinal:'Διαμήκης άξονας κατά τη δήξη',registration:'Ευθυγράμμιση οδόντος στο Σχ. 8',
-  registrationNote:'Έδραση της ρίζας σύμφωνα με το Σχ. 8. Πατήστε ξανά το πλήκτρο για επιστροφή στη δοκιμή δήξης.',
+  registrationNote:'Οἱ δύο ἕδρες τοῦ Σχ. 8 ἀπέχουν 26,453 mm. Πρὶν ἀπὸ τὴ μοντελοποίηση, ἡ RMS ἀπόσταση τῶν 222 σημείων ἦταν 0,874 mm καὶ ἡ μέγιστη 2,402 mm. Πατήστε ξανά για επιστροφή στη δοκιμή δήξης.',
+  fitSamples:'Προβολὴ σημείων εὐθυγράμμισης',
+  seatModel:'Δύο μοντελοποιημένες ἕδρες καλύπτουν τὰ μετρημένα κενὰ μεταξὺ ρίζας καὶ γνάθου. Οἱ σαρωμένες ἐπιφάνειες διατηροῦνται.',
   detailedTooth:'Επιφάνεια από μικροτομογραφία',triangles:'τρίγωνα',nativeMeshLink:'Προέλευση και ακρίβεια του πλέγματος',
   dispPaper:'Εφαπτομενική φόρτιση · Eriten κ.ά. (2010)',edgePaper:'Τάση στο άκρο επαφής · Hamilton και Goodman (1966)',
  },
@@ -201,7 +216,9 @@ async function initialize() {
    (front.normal?.force>back.normal?.force?front:back);
   const chosen=load.value==='auto'?preferred:modelCases.find(test=>test.position===load.value);
   const {position,gap:spacing,normal:estimate,response}=chosen;
-  viewer.pose(degrees,percent/100,position,alignment.value,imported?.dimensionsM);
+  const appliedGape=viewer.pose(degrees,percent/100,position,alignment.value,imported?.dimensionsM);
+  visualLimit.hidden=appliedGape<=degrees;
+  visualLimit.textContent=visualLimit.hidden?'':(locale.visualClearance??en.visualClearance)(number(appliedGape,1));
   forceOutput.value=estimate?number(estimate.force,0)+' N':'—';
   capacity.value=estimate?number(estimate.capacity,0)+' N':'—';
   gap.value=number(spacing*1000)+' mm';
@@ -310,6 +327,7 @@ async function initialize() {
   if(active)viewer.showRegistration();
   else{update();viewer.view(false,camera.value);}
  });
+ seatSamples.addEventListener('change',()=>viewer.showSeatSamples(seatSamples.checked));
  autoTest.addEventListener('click',()=>{
   stop();
   load.value='auto';

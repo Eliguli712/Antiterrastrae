@@ -1129,6 +1129,7 @@ function setMode(mode){
 
 function setProjection(projection){
  state.projection=projection;
+ $('workspace').dataset.projection=projection;
  $('flat').setAttribute('aria-pressed',String(projection==='flat'));
  $('globe').setAttribute('aria-pressed',String(projection==='globe'));
  $('opposite-hemisphere').hidden=projection!=='globe';

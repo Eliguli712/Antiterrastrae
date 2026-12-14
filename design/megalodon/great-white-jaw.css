@@ -38,6 +38,9 @@
 .great-white-jaw:is([data-load-mode="archive"],[data-load-mode="registration"]) .jaw-dynamic{display:none}
 .jaw-registration-note{display:none}
 .great-white-jaw[data-load-mode="registration"] .jaw-registration-note{display:block}
+.great-white-jaw-controls .jaw-seat-samples{display:none}
+.great-white-jaw[data-load-mode="registration"] .jaw-seat-samples{display:flex;justify-content:flex-start;align-items:center;gap:.5rem;font-size:.85rem}
+.great-white-jaw-controls .jaw-seat-samples input{flex:none;width:auto;accent-color:var(--jaw-accent)}
 .great-white-jaw-controls [data-jaw-registration][aria-pressed="true"]{border-color:var(--jaw-accent)}
 .jaw-geometry-note{margin:0;font-variant-numeric:tabular-nums}
 .jaw-comparison{width:100%;margin:.5rem 0;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}

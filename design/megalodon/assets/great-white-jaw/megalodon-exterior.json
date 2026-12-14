@@ -16,6 +16,7 @@
     "areaWeightedRmsGapMm": 0.8742817278966996,
     "largestGapMm": 2.4020046640145813
   },
-  "frame": "Figure 8 rigid rotation applied to scanner coordinates relative to the root-centre datum",
+  "frame": "Figure 8 axes and calibrated scanner scale. The packed CT crop uses a separate origin; the viewer applies the independently fitted translation before registration.",
+  "datumCalibration": "../../great-white-jaw-seats.js",
   "source": "CT-derived closed exterior from two measured thin-axis heights. The 18 \u00b5m scan and the 36 \u00b5m generating grid are unchanged."
 }

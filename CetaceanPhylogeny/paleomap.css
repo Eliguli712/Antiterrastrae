@@ -42,11 +42,14 @@ p:last-child { margin-bottom:0 }
 @media(max-width:760px) { .map-preset-options { grid-template-columns:repeat(2,minmax(0,1fr)) } }
 @media(max-width:395px) { .map-preset-options button { font-size:.86rem } }
 .workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(265px,320px); gap:1rem; align-items:start }
+.workspace[data-projection="globe"] { grid-template-columns:minmax(0,1fr) }
+.workspace[data-projection="globe"] .side-panel { grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); align-items:start }
 .map-panel,.controls-panel,.method-panel { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--panel) }
 .map-toolbar { display:flex; gap:.5rem; padding:.75rem; flex-wrap:wrap }
 .map-toolbar > button { margin-left:auto }
 .switch { display:flex; flex-wrap:wrap; gap:3px }
 .map-stage { min-height:320px; aspect-ratio:1.8; position:relative; overflow:hidden; background:#071821; isolation:isolate; touch-action:none; cursor:grab; border-block:1px solid #38515d }
+.workspace[data-projection="globe"] .map-stage { aspect-ratio:auto; height:clamp(250px, min(78vw, 72svh), 760px); min-height:0 }
 .map-stage:active { cursor:grabbing }
 .map-stage canvas { display:block; position:absolute; width:100%; height:100%; inset:0; pointer-events:none }
 .map-readout { position:absolute; bottom:10px; left:10px; display:grid; gap:4px; max-width:calc(100% - 65px); pointer-events:none }

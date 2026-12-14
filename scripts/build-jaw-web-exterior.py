@@ -1,4 +1,4 @@
-"""Pack the audited 51 mm exterior in the paper's original jaw frame."""
+"""Pack the audited exterior axes for the Figure 8 viewer's datum calibration."""
 
 import argparse
 import gzip
@@ -55,7 +55,8 @@ def build(package_path, registration_path, output):
     scanner_mm = (points / audit["uniform_scale"] - affine["T"]) @ np.linalg.inv(affine["R"]).T
     local_m = (scanner_mm / 1000 - data["tooth_root_centre_m"]) @ data["reference_rotation"].T
     minimum, maximum = local_m.min(0), local_m.max(0)
-    # The tooth is stored relative to the Figure 8 registration origin.
+    # The pack aligns the axes only. The viewer reconciles the crop datum to
+    # the published FE scanner frame before placing the tooth at Figure 8.
     step = (maximum - minimum) / 65535
     encoded = np.rint((local_m - minimum) / step).astype("<u2")
     browser_points = (minimum + encoded * step).astype(np.float32)
@@ -105,7 +106,8 @@ def build(package_path, registration_path, output):
             ))),
             "largestGapMm": float(1000 * data["bridge_distances_m"].max()),
         },
-        "frame": "Figure 8 rigid rotation applied to scanner coordinates relative to the root-centre datum",
+        "frame": "Figure 8 axes and calibrated scanner scale. The packed CT crop uses a separate origin; the viewer applies the independently fitted translation before registration.",
+        "datumCalibration": "../../great-white-jaw-seats.js",
         "source": "CT-derived closed exterior from two measured thin-axis heights. The 18 µm scan and the 36 µm generating grid are unchanged.",
     }, indent=2) + "\n")
     print(binary, binary.stat().st_size, bytes_decoded, float(error.max() * 1000), flush=True)

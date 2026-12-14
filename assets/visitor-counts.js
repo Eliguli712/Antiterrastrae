@@ -68,10 +68,16 @@
 
   const translations = {
     zh: {title:'访问统计', labels:['全站在线','本页在线','全站累计','本页累计'],
-      definition:'在线按最近两分半内发送信号的可见标签页估计。累计记录自功能上线开始。',
+      definition:'在线按最近两分半内发送信号的可见标签页估计。',
+      resumed:(date,baseline,pageHasBaseline)=>baseline
+        ? `计数于 ${date} 恢复。全站累计包含 ${baseline} 的已核实记录，停用期间的访问无法补计。${pageHasBaseline ? '本页累计也包含同日的已核实记录。' : '本页从恢复时起计。'}`
+        : `全站和本页均从 ${date} 起计。`,
       stale:'暂时无法刷新', snapshot:'最近可用记录', online:'在线', visits:'次访问', byDevice:'按设备分类的独立会话数据'},
     en: {title:'Visitor activity', labels:['Site online','Page online','Site visits','Page visits'],
-      definition:'Online estimates visible tabs active within 2½ minutes. Visits are counted from launch.',
+      definition:'Online estimates visible tabs active within 2½ minutes.',
+      resumed:(date,baseline,pageHasBaseline)=>baseline
+        ? `Counting resumed on ${date}. The site total includes a verified snapshot from ${baseline} and omits unrecorded activity during the outage. ${pageHasBaseline ? 'The page total includes its snapshot from the same date.' : 'This page is counted from the restart.'}`
+        : `Site and page visits are counted from ${date}.`,
       stale:'Update unavailable', snapshot:'Last available reading', online:'online', visits:'visits', byDevice:'Distinct visits by device · data'}
   };
   const details = document.createElement('details');
@@ -116,11 +122,18 @@
   const anchor = document.querySelector('footer');
   if (anchor) anchor.before(details);
   else document.body.append(details);
-  // Last verified public service response before the storage quota suspension.
-  const published = {at:Date.parse('2026-12-01T08:42:47Z'), siteVisits:14, path:'/orca/gallery', pageVisits:6};
+  // Exact legacy counters from the December 1 public aggregate report.
+  const published = {at:Date.parse('2026-12-01T14:08:38.489Z'), siteVisits:160};
+  const publishedPages = {'/':47, '/orca/gallery':6};
   const cacheKey = 'liveorca_last_counts:' + path;
   const siteCacheKey = 'liveorca_last_site_visits';
   const validCount = n => Number.isSafeInteger(n) && n >= 0;
+  function cleanCoverage(value) {
+    const resumedAt=typeof value?.resumedAt==='string' ? Date.parse(value.resumedAt) : NaN;
+    const baselineAt=typeof value?.baselineAt==='string' ? Date.parse(value.baselineAt) : null;
+    if (!Number.isFinite(resumedAt) || baselineAt!==null && (!Number.isFinite(baselineAt) || baselineAt>resumedAt)) return null;
+    return {resumedAt:value.resumedAt,baselineAt:value.baselineAt??null,pageHasBaseline:value.pageHasBaseline===true};
+  }
   function cachedRecord(key) {
     try {
       const record = JSON.parse(localStorage.getItem(key));
@@ -135,11 +148,13 @@
       .filter(record => validCount(record?.siteVisits)).sort((a,b) => b.at - a.at)[0];
     return {
       at:site.at,
-      metrics:[null, null, site.siteVisits, pageMetrics[3] ?? (path===published.path ? published.pageVisits : null)]
+      metrics:[null, null, site.siteVisits, pageMetrics[3] ?? publishedPages[path] ?? null],
+      coverage:cleanCoverage(page?.coverage)
     };
   }
   const initial = savedCounts();
-  let counted = false, timer, busy = false, metrics = initial.metrics, updatedAt = initial.at, stale = true, missed = 0;
+  let counted = false, timer, busy = false, metrics = initial.metrics, updatedAt = initial.at;
+  let stale = true, missed = 0, coverage = initial.coverage;
   function render() {
     const zh = document.documentElement.lang.startsWith('zh');
     const copy = translations[zh ? 'zh' : 'en'];
@@ -149,8 +164,12 @@
       aggregateLink.textContent = copy.byDevice;
       aggregateLink.parentElement.hidden = stale;
     }
-    const timestamp = new Intl.DateTimeFormat(zh?'zh-CN':'en-US',{dateStyle:'medium',timeStyle:'short'}).format(updatedAt);
-    note.textContent = stale ? `${copy.definition} ${copy.snapshot} · ${timestamp}. ${copy.stale}.` : copy.definition;
+    const locale=zh?'zh-CN':'en-US';
+    const timestamp = new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(updatedAt);
+    const day = new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'America/New_York'});
+    const scope = coverage ? copy.resumed(day.format(Date.parse(coverage.resumedAt)),
+      coverage.baselineAt ? day.format(Date.parse(coverage.baselineAt)) : null,coverage.pageHasBaseline) : '';
+    note.textContent = [copy.definition,scope,stale ? `${copy.snapshot} · ${timestamp}. ${copy.stale}.` : ''].filter(Boolean).join(' ');
     cells.forEach(({term,value},index) => {
       term.textContent = copy.labels[index];
       value.textContent = (!stale || index >= 2) && validCount(metrics[index]) ? number.format(metrics[index]) : '—';
@@ -173,13 +192,14 @@
         signal:AbortSignal.timeout(8500), credentials:'omit'
       });
       if (!response.ok) throw new Error('Visitor activity unavailable');
-      const {siteOnline,pageOnline,siteVisits,pageVisits,registered} = await response.json();
+      const {siteOnline,pageOnline,siteVisits,pageVisits,registered,coverage:nextCoverage} = await response.json();
       const next = [siteOnline,pageOnline,siteVisits,pageVisits];
       if (!next.every(validCount)) throw new Error('Invalid visitor counts');
       metrics = next;
+      coverage = cleanCoverage(nextCoverage);
       updatedAt = Date.now();
       try {
-        localStorage.setItem(cacheKey, JSON.stringify({metrics,at:updatedAt}));
+        localStorage.setItem(cacheKey, JSON.stringify({metrics,at:updatedAt,coverage}));
         localStorage.setItem(siteCacheKey, JSON.stringify({siteVisits,at:updatedAt}));
       }
       catch { /* The current page can still retain its last reading. */ }
@@ -193,6 +213,7 @@
       if (saved.at > updatedAt) {
         metrics = saved.metrics;
         updatedAt = saved.at;
+        coverage = saved.coverage;
       }
     } finally {
       busy = false;
