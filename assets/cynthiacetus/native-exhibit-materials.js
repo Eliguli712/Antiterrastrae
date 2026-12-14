@@ -2,6 +2,11 @@ import {anatomyRegion,boneRamps,fittingColours} from './ray-anatomy-palette.js';
 
 const rampSize=256;
 const doubleSide=2;
+const studioFinishes={
+  metal:{color:0xc9d5df,metalness:1,roughness:.15},
+  opal:{color:0xb5d1d7,metalness:.33,roughness:.18,ior:1.52,iridescence:1,
+    iridescenceIOR:1.31,iridescenceThicknessRange:[145,420]},
+};
 
 function makeRamp(colour,stops) {
   const colours=stops.map(hex=>colour.clone().set(hex));
@@ -83,9 +88,9 @@ export function createNativeExhibitMaterials(model) {
   const ramps=Object.fromEntries(Object.entries(boneRamps).map(([region,stops])=>[region,makeRamp(colour,stops)]));
   const spine=regionRanges.get('spine');
   const midline=spine?(spine.min.x+spine.max.x)*.5:0;
-  const clippedSources=new Map(), anatomyFinishes=new Map();
+  const clippedSources=new Map(), anatomyFinishes=new Map(), studioMaterials=new Map();
   const uniforms={nativeSectionHeight:{value:0},nativeSectionSide:{value:0}};
-  let finish='source', section='full';
+  let finish='source', section='full', request=0;
 
   function addSection(material) {
     // Evaluate the section after all node, morph and skin transformations.
@@ -128,6 +133,7 @@ export function createNativeExhibitMaterials(model) {
   }
 
   function applyMaterials(updateColours) {
+    const studio=studioMaterials.get(finish);
     for (const entry of entries) {
       const {mesh,bone,original,originalColour,region}=entry;
       if (finish==='anatomy') {
@@ -142,17 +148,31 @@ export function createNativeExhibitMaterials(model) {
           if (originalColour) mesh.geometry.setAttribute('color',originalColour);
           else mesh.geometry.deleteAttribute('color');
         }
-        if (section==='full') mesh.material=original;
+        if (studio) mesh.material=Array.isArray(original)?original.map(()=>studio):studio;
+        else if (section==='full') mesh.material=original;
         else mesh.material=Array.isArray(original)?original.map(clippedSource):clippedSource(original);
       }
     }
   }
 
   function setMaterial(value) {
-    if (value===finish) return;
-    finish=value;
-    applyMaterials(true);
-    scene.queueRender();
+    const current=++request;
+    function apply() {
+      if (request!==current || value===finish) return;
+      finish=value;
+      applyMaterials(true);
+      scene.queueRender();
+    }
+    if (Object.hasOwn(studioFinishes,value) && !studioMaterials.has(value)) {
+      return import('./ray-engine.js?v=20261214').then(({MeshPhysicalMaterial})=>{
+        if (request!==current) return;
+        studioMaterials.set(value, addSection(new MeshPhysicalMaterial({
+          ...studioFinishes[value], side:doubleSide,
+        })));
+        apply();
+      });
+    }
+    apply();
   }
 
   function setSection(mode,level) {

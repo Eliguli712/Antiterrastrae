@@ -1,5 +1,5 @@
-import {createNativeExhibitControls} from './native-exhibit-controls.js?v=1';
-import {createNativeExhibitMaterials} from './native-exhibit-materials.js?v=1';
+import {createNativeExhibitControls} from './native-exhibit-controls.js?v=2';
+import {createNativeExhibitMaterials} from './native-exhibit-materials.js?v=2';
 
 const viewer = document.querySelector('#v4-view');
 const model = document.querySelector('#body-model');
@@ -73,6 +73,17 @@ const exhibit = createNativeExhibitControls({
   onSection:({side,height})=>exhibitMaterials?.setSection(side,height),
 });
 exhibit.setMeshActive(false);
+
+const rayHost=document.querySelector('[data-ray-v4]');
+if (rayHost) void import('./ray-panel.js?v=20261214').then(({mountRayPanel})=>mountRayPanel(rayHost,{
+  defaultMaterial:'metal',
+  poster:rayHost.dataset.rayPoster,
+  nativeAsset:async()=>{
+    const {blob,triangles,parts}=await getAssembly();
+    return {blob,orientation:[-90,0,90],anatomyPalette:true,fullResolution:true,
+      expectedTriangles:triangles,expectedParts:parts};
+  },
+})).catch(error=>console.warn('Cynthiacetus V4 ray panel:',error));
 
 const canvas=document.createElement('canvas');
 canvas.id='native-field';

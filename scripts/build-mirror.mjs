@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
-const required = ['cv.html', 'index.html', 'assets', 'publications', 'cv.pdf', 'cv.docx', 'cv.md', 'fea_research', 'downloads', 'neuroscience.html', 'cynthiacetus.html', 'cynthiacetus-body.html', 'cynthiacetus-body-de.html', 'cynthiacetus-body-el.html', 'cynthiacetus-body-zh.html', 'cynthiacetus-legacy-opal.html', 'design/megalodon', 'special-projects', 'CetaceanPhylogeny', 'robots.txt', 'sitemap.xml', 'indexnow-verification.txt'];
+const required = ['cv.html', 'index.html', 'cv-de.html', 'cv-el.html', 'cv-zh.html', 'cv-zh-hant.html', 'assets', 'publications', 'cv.pdf', 'cv.docx', 'cv.md', 'fea_research', 'downloads', 'neuroscience.html', 'cynthiacetus.html', 'cynthiacetus-body.html', 'cynthiacetus-body-de.html', 'cynthiacetus-body-el.html', 'cynthiacetus-body-zh.html', 'cynthiacetus-legacy-opal.html', 'design/megalodon', 'special-projects', 'CetaceanPhylogeny', 'robots.txt', 'sitemap.xml', 'indexnow-verification.txt'];
 for (const name of required) {
   if (!existsSync(join(root, name))) throw new Error('Missing source: ' + name);
 }

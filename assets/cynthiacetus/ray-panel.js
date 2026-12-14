@@ -3,8 +3,11 @@ import {boneRamps, fittingColours} from './ray-anatomy-palette.js';
 const labels = {
   en: {
     section: 'Horizontal section', full: 'Whole model', above: 'Show above plane', below: 'Show below plane',
-    height: 'Plane height', material: 'Surface', bone: 'Bone / source colours', metal: 'Polished sheet metal',
-    clear: 'Optical acrylic', opal: 'Iridescent gemstone', render: 'Ray-traced view', reset: 'Reset camera',
+    height: 'Plane height', material: 'Surface', bone: 'Bone / source colours', metal: 'Polished stainless steel',
+    clear: 'Optical acrylic', opal: 'Iridescent opal', render: 'Ray-traced view', reset: 'Reset camera',
+    geometry: 'Tracing geometry', native: 'Full native assembly', reduced: 'Reduced compatibility mesh',
+    nativeOptics: 'Full native tracing uses every original triangle in the resting pose. A high-memory GPU is recommended.',
+    nativeFailed: 'Full native tracing could not start. Try the reduced compatibility mesh or use the full mesh above.',
     loading: 'Loading geometry…', compiling: 'Preparing ray intersections…', tracing: 'Tracing light paths',
     ready: 'Image passes complete', idle: 'Preparing studio…', retry: 'Retry ray tracing',
     failed: 'This device could not start the ray-traced view. Use the source viewer below or retry.',
@@ -14,8 +17,11 @@ const labels = {
   },
   de: {
     section: 'Waagerechter Schnitt', full: 'Gesamtes Modell', above: 'Oberhalb der Ebene', below: 'Unterhalb der Ebene',
-    height: 'Ebenenhöhe', material: 'Oberfläche', bone: 'Knochen / Originalfarben', metal: 'Poliertes Metallblech',
-    clear: 'Glasklares Acryl', opal: 'Schillernder Edelstein', render: 'Strahlenverfolgung', reset: 'Kamera zurücksetzen',
+    height: 'Ebenenhöhe', material: 'Oberfläche', bone: 'Knochen / Originalfarben', metal: 'Polierter Edelstahl',
+    clear: 'Glasklares Acryl', opal: 'Irisierender Opal', render: 'Strahlenverfolgung', reset: 'Kamera zurücksetzen',
+    geometry: 'Geometrie der Strahlenverfolgung', native: 'Vollständige Originalmontage', reduced: 'Reduziertes Kompatibilitätsnetz',
+    nativeOptics: 'Die vollständige Strahlenverfolgung verwendet alle Originaldreiecke in Ruhepose. Empfohlen wird eine GPU mit großem Speicher.',
+    nativeFailed: 'Die vollständige Strahlenverfolgung konnte nicht starten. Wählen Sie das reduzierte Netz oder das vollständige Modell oben.',
     loading: 'Geometrie wird geladen…', compiling: 'Strahlenschnittpunkte werden vorbereitet…', tracing: 'Lichtwege werden berechnet',
     ready: 'Bildberechnung abgeschlossen', idle: 'Studio wird vorbereitet…', retry: 'Strahlenverfolgung erneut starten',
     failed: 'Die Strahlenverfolgung konnte auf diesem Gerät nicht starten. Die Quellansicht bleibt verfügbar.',
@@ -25,8 +31,11 @@ const labels = {
   },
   el: {
     section: 'Οριζόντια τομή', full: 'Ολόκληρο το μοντέλο', above: 'Πάνω από το επίπεδο', below: 'Κάτω από το επίπεδο',
-    height: 'Ύψος επιπέδου', material: 'Επιφάνεια', bone: 'Οστό / αρχικά χρώματα', metal: 'Γυαλισμένη λαμαρίνα',
-    clear: 'Διαφανές ακρυλικό', opal: 'Ιριδίζων πολύτιμος λίθος', render: 'Ανίχνευση ακτίνων', reset: 'Επαναφορά κάμερας',
+    height: 'Ύψος επιπέδου', material: 'Επιφάνεια', bone: 'Οστό / αρχικά χρώματα', metal: 'Γυαλισμένος ανοξείδωτος χάλυβας',
+    clear: 'Διαφανές ακρυλικό', opal: 'Ιριδίζων οπάλιος', render: 'Ανίχνευση ακτίνων', reset: 'Επαναφορά κάμερας',
+    geometry: 'Γεωμετρία ακτίνων', native: 'Πλήρης αρχική συναρμολόγηση', reduced: 'Μειωμένο πλέγμα συμβατότητας',
+    nativeOptics: 'Η πλήρης ανίχνευση χρησιμοποιεί όλα τα αρχικά τρίγωνα σε στάση ηρεμίας. Συνιστάται GPU με μεγάλη μνήμη.',
+    nativeFailed: 'Η πλήρης ανίχνευση δεν ξεκίνησε. Επιλέξτε το μειωμένο πλέγμα ή το πλήρες μοντέλο παραπάνω.',
     loading: 'Φόρτωση γεωμετρίας…', compiling: 'Προετοιμασία τομών ακτίνων…', tracing: 'Υπολογισμός διαδρομών φωτός',
     ready: 'Οι υπολογισμοί ολοκληρώθηκαν', idle: 'Προετοιμασία στούντιο…', retry: 'Δοκιμάστε ξανά',
     failed: 'Η ανίχνευση ακτίνων δεν ξεκίνησε σε αυτή τη συσκευή. Η προβολή πηγής παραμένει διαθέσιμη.',
@@ -36,8 +45,11 @@ const labels = {
   },
   zh: {
     section: '水平剖切', full: '完整模型', above: '保留平面上方', below: '保留平面下方',
-    height: '截面高度', material: '表面材质', bone: '骨骼 / 原始配色', metal: '抛光金属板',
-    clear: '光学透明亚克力', opal: '虹彩宝石', render: '光线追踪', reset: '重置视角',
+    height: '截面高度', material: '表面材质', bone: '骨骼 / 原始配色', metal: '抛光不锈钢',
+    clear: '光学透明亚克力', opal: '虹彩欧珀', render: '光线追踪', reset: '重置视角',
+    geometry: '光追几何', native: '完整原始装配', reduced: '兼容性简化网格',
+    nativeOptics: '全模型光追在静态姿态下使用所有原始三角面，建议使用显存充足的 GPU。',
+    nativeFailed: '无法启动全模型光追。可改用兼容性简化网格，或继续使用上方的完整模型。',
     loading: '正在加载几何…', compiling: '正在准备求交计算…', tracing: '正在计算光路',
     ready: '图像计算完成', idle: '正在准备渲染…', retry: '重试光线追踪',
     failed: '此设备无法启动光线追踪。可继续使用原始模型查看器。',
@@ -88,6 +100,7 @@ export function mountRayPanel(host, options = {}) {
   host.innerHTML = `
     <div class="ray-settings">
       <label>${t.material}<select data-ray-material>${hasAnatomy ? `<option value="anatomy">${anatomy.mode}</option>` : ''}${['bone','metal','clear','opal'].map(n => `<option value="${n}">${t[n]}</option>`).join('')}</select></label>
+      ${options.nativeAsset ? `<label>${t.geometry}<select data-ray-geometry><option value="native">${t.native}</option><option value="reduced">${t.reduced}</option></select></label>` : ''}
       <label>${t.section}<select data-ray-clip><option value="full">${t.full}</option><option value="above">${t.above}</option><option value="below">${t.below}</option></select></label>
       <label class="ray-height">${t.height}<span><input data-ray-height type="range" min="0" max="100" step="0.25" value="50" disabled><output data-ray-height-value>50%</output></span></label>
       <button type="button" data-ray-reset>${t.reset}</button>
@@ -106,6 +119,7 @@ export function mountRayPanel(host, options = {}) {
     ${hasAnatomy ? `<label class="ray-water-control"><input type="checkbox" data-ray-water checked> ${t.water}</label>` : ''}
     ${legend}
     <p class="ray-help">${t.orbit}</p>
+    ${options.nativeAsset ? `<p class="ray-note">${t.nativeOptics}</p>` : ''}
     <p class="ray-note">${t.optics}</p>`;
   const stage = host.querySelector('.ray-canvas');
   const placeholder = host.querySelector('.ray-placeholder');
@@ -129,6 +143,8 @@ export function mountRayPanel(host, options = {}) {
   const status = host.querySelector('[data-ray-status]');
   const samples = host.querySelector('[data-ray-samples]');
   const material = host.querySelector('[data-ray-material]');
+  const geometry = host.querySelector('[data-ray-geometry]');
+  const disclosure = options.nativeAsset && host.closest('details');
   const mode = host.querySelector('[data-ray-clip]');
   const height = host.querySelector('[data-ray-height]');
   const heightValue = host.querySelector('[data-ray-height-value]');
@@ -166,7 +182,7 @@ export function mountRayPanel(host, options = {}) {
       host.dataset.samples = String(count);
       samples.textContent = `${countLabel}${targetSamples ? ' / '+number.format(targetSamples) : ''} ${t.samples}${triangles ? ' · '+number.format(triangles)+' '+t.triangles : ''}`;
     }
-    if (phase === 'error') status.textContent = t.failed;
+    if (phase === 'error') status.textContent = geometry?.value === 'native' ? t.nativeFailed : t.failed;
     hasFrame ||= count > 0 || phase === 'ready' || phase === 'moving';
     placeholder.hidden = hasFrame && phase !== 'error';
   }
@@ -187,16 +203,20 @@ export function mountRayPanel(host, options = {}) {
     hasFrame = false;
     onStatus({phase: 'loading', samples: 0});
     try {
-      const {mountRayViewer} = await import('./ray-viewer.js?v=20261207');
+      const native = geometry?.value === 'native';
+      const [{mountRayViewer}, asset] = await Promise.all([
+        import('./ray-viewer.js?v=20261214'),
+        native ? options.nativeAsset() : options.asset,
+      ]);
       if (disposed || current !== run) return;
       const target = Number(passes.value);
       const next = await mountRayViewer(stage, {
-        asset: options.asset,
+        asset,
         material: material.value,
         section: mode.value === 'full' ? null : Number(height.value) / 100,
         sectionSide: mode.value,
         targetSamples: target,
-        interactivePreview: hasAnatomy,
+        interactivePreview: hasAnatomy && !native,
         onStatus(report) {
           if (!disposed && current === run) onStatus(report);
         },
@@ -217,6 +237,19 @@ export function mountRayPanel(host, options = {}) {
     }
   }
 
+  function releaseClosedView() {
+    if (disclosure.open) {
+      void start();
+      return;
+    }
+    ++run;
+    viewer?.dispose();
+    viewer = undefined;
+    stage.replaceChildren();
+    hasFrame = false;
+    onStatus({phase:'idle', samples:0});
+  }
+
   material.addEventListener('change', () => {
     updateLegend();
     viewer?.setMaterial(material.value);
@@ -225,8 +258,12 @@ export function mountRayPanel(host, options = {}) {
   mode.addEventListener('change', changeSection);
   height.addEventListener('input', changeSection);
   retry.addEventListener('click', start);
+  geometry?.addEventListener('change', start);
   host.querySelector('[data-ray-reset]').addEventListener('click', () => viewer?.resetCamera());
-  if (options.defer && 'IntersectionObserver' in window) {
+  if (disclosure) {
+    disclosure.addEventListener('toggle',releaseClosedView);
+    if (disclosure.open) void start();
+  } else if (options.defer && 'IntersectionObserver' in window) {
     observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) void start();
     }, {rootMargin: '100px'});
@@ -240,6 +277,7 @@ export function mountRayPanel(host, options = {}) {
       disposed = true;
       ++run;
       observer?.disconnect();
+      disclosure?.removeEventListener('toggle',releaseClosedView);
       waterObserver?.disconnect();
       viewer?.dispose();
       host.replaceChildren();

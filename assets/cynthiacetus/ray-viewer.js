@@ -1,8 +1,8 @@
 import {
   ACESFilmicToneMapping, Box3, Color, DoubleSide, Float32BufferAttribute, Group, MathUtils, MeshPhysicalMaterial,
   OrbitControls, PerspectiveCamera, Plane, ProceduralEquirectTexture, Scene, Vector3, WebGLPathTracer,
-  WebGLRenderer, GLTFLoader
-} from './ray-engine.js';
+  WebGLRenderer, GLTFLoader, GenerateMeshBVHWorker
+} from './ray-engine.js?v=20261214';
 import {installRayDenoiser} from './ray-display.js';
 import {anatomyRegion, boneRamps, fittingColours} from './ray-anatomy-palette.js';
 
@@ -210,7 +210,7 @@ function setFinish(entry, name) {
 function readAsset(asset) {
   if (!asset) return defaultAsset;
   if (typeof asset === 'string') return {url: new URL(asset, document.baseURI).href};
-  return {...asset, url: new URL(asset.url, document.baseURI).href};
+  return asset.blob ? asset : {...asset, url: new URL(asset.url, document.baseURI).href};
 }
 
 export function mountRayViewer(host, options = {}) {
@@ -222,7 +222,7 @@ export function mountRayViewer(host, options = {}) {
   let sectionFraction = options.section ?? null;
   let sectionSide = options.sectionSide === 'above' ? 'above' : 'below';
   let targetSamples = options.targetSamples ?? 24;
-  let renderer, tracer, controls, camera, observer, visibility, section, contextLost, resizeFrame;
+  let renderer, tracer, controls, camera, observer, visibility, section, contextLost, resizeFrame, buildWorker;
   let environment, backdrop, renderId, world, container, heightMin, heightMax, bounds, initialDirection;
   let killed = false, compiled = false, onScreen = true, userMoved = false;
   let pixelBudget = hybrid ? 780000 : 480000;
@@ -230,9 +230,10 @@ export function mountRayViewer(host, options = {}) {
   let settleTimer, interacting = false, cooling = false;
   let updateDenoiser;
   let viewport = {width: 0, height: 0, ratio: 0};
-  let triangles = 0;
+  let triangles = 0, parts = 0;
   let lastReported = -1;
   let lastPhase;
+  let checkedNativeUpload=false;
   const ownedGeometries = new Set();
   const ownedTextures = new Set();
   const sourceMaterials = new Set();
@@ -256,6 +257,15 @@ export function mountRayViewer(host, options = {}) {
     tracer.pausePathTracing = hybrid && tracer.samples >= targetSamples;
     updateDenoiser?.(tracer.samples);
     tracer.renderSample();
+    if (asset.fullResolution && !checkedNativeUpload) {
+      checkedNativeUpload=true;
+      const gl=renderer.getContext();
+      if (gl.getError()!==gl.NO_ERROR) {
+        status('error', 'The GPU could not allocate the full native ray scene.');
+        dispose();
+        return;
+      }
+    }
     const pass = Math.floor(tracer.samples);
     const complete = pass >= targetSamples && (!hybrid || tracer._quad.material.opacity >= 1);
     const phase = complete ? 'ready' : 'tracing';
@@ -389,6 +399,8 @@ export function mountRayViewer(host, options = {}) {
     if (killed) return;
     killed = true;
     abort.abort();
+    buildWorker?.dispose();
+    buildWorker=undefined;
     clearTimeout(settleTimer);
     if (renderId) cancelAnimationFrame(renderId);
     if (resizeFrame) cancelAnimationFrame(resizeFrame);
@@ -421,7 +433,16 @@ export function mountRayViewer(host, options = {}) {
     }
     const info = context.getExtension('WEBGL_debug_renderer_info');
     const gpu = info ? String(context.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
-    if (/swiftshader|llvmpipe|software rasterizer|softpipe/i.test(gpu)) {
+    const software = /swiftshader|llvmpipe|software rasterizer|softpipe/i.test(gpu);
+    if (asset.fullResolution && (software || context.getParameter(context.MAX_TEXTURE_SIZE)<8192
+      || (navigator.deviceMemory && navigator.deviceMemory<8))) {
+      context.getExtension('WEBGL_lose_context')?.loseContext();
+      throw new Error('The GPU limits are below the full native ray-scene requirements.');
+    }
+    if (asset.fullResolution) {
+      pixelBudget=280000;
+      displayBudget=960000;
+    } else if (software) {
       pixelBudget = hybrid ? 48000 : 39000;
       displayBudget = 240000;
     } else if ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4) {
@@ -456,10 +477,12 @@ export function mountRayViewer(host, options = {}) {
     canvas.addEventListener('webglcontextlost', contextLost);
     host.append(canvas);
 
-    const response = await fetch(asset.url, {signal: abort.signal});
-    if (!response.ok) throw new Error(`Ray geometry could not be loaded (HTTP ${response.status}).`);
-    const gltfBase = asset.url.startsWith('blob:') ? document.baseURI : new URL('.', asset.url).href;
-    const gltf = await rayGLBLoader.parseAsync(await response.arrayBuffer(), gltfBase);
+    const response = asset.blob ?? await fetch(asset.url, {signal: abort.signal});
+    if (!asset.blob && !response.ok) throw new Error(`Ray geometry could not be loaded (HTTP ${response.status}).`);
+    const gltfBase = asset.blob || asset.url.startsWith('blob:') ? document.baseURI : new URL('.', asset.url).href;
+    const geometryBuffer = await response.arrayBuffer();
+    abort.signal.throwIfAborted();
+    const gltf = await rayGLBLoader.parseAsync(geometryBuffer, gltfBase);
     if (killed) {
       gltf.scene.traverse(mesh => {
         if (!mesh.isMesh) return;
@@ -471,6 +494,14 @@ export function mountRayViewer(host, options = {}) {
       });
       return;
     }
+    gltf.scene.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      ownedGeometries.add(mesh.geometry);
+      for (const material of [mesh.material].flat()) {
+        sourceMaterials.add(material);
+        for (const value of Object.values(material)) if (value?.isTexture) ownedTextures.add(value);
+      }
+    });
     status('compiling');
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     if (killed) return;
@@ -502,6 +533,7 @@ export function mountRayViewer(host, options = {}) {
     const anatomicalParts = asset.anatomyPalette && colourAnatomy(container);
     container.traverse(mesh => {
       if (!mesh.isMesh) return;
+      parts++;
       ownedGeometries.add(mesh.geometry);
       triangles += (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3;
       const match = original => {
@@ -522,6 +554,9 @@ export function mountRayViewer(host, options = {}) {
       mesh.material = Array.isArray(mesh.material) ? mesh.material.map(match) : match(mesh.material);
     });
     if (!triangles) throw new Error('No triangles were present in the ray geometry.');
+    if (asset.fullResolution && (triangles!==asset.expectedTriangles || parts!==asset.expectedParts)) {
+      throw new Error('The ray geometry does not match the verified native assembly.');
+    }
 
     camera = new PerspectiveCamera(35, 1, 0.025, 100);
     const angle = degrees(asset.azimuth ?? 16);
@@ -554,13 +589,35 @@ export function mountRayViewer(host, options = {}) {
     tracer.dynamicLowRes = false;
     tracer.rasterizeScene = hybrid;
     tracer.stableNoise = hybrid;
-    tracer.tiles.set(1, 1);
+    tracer.tiles.set(asset.fullResolution ? 2 : 1, asset.fullResolution ? 2 : 1);
     if (hybrid) updateDenoiser = installRayDenoiser(tracer._quad.material);
     tracer.filterGlossyFactor = 0.07;
     resize();
     section = tracedSection(tracer, hybrid);
     applySection();
-    tracer.setScene(world, camera);
+    if (asset.fullResolution) {
+      const worker=new GenerateMeshBVHWorker();
+      buildWorker=worker;
+      tracer._generator.bvhOptions.maxLeafTris=8;
+      tracer.setBVHWorker({generate:(geometry,options)=>worker.runTask(worker.worker,geometry,options)});
+      let cancel;
+      const cancelled=new Promise((_,reject)=>{
+        cancel=()=>reject(abort.signal.reason);
+        abort.signal.addEventListener('abort',cancel,{once:true});
+      });
+      try {
+        await Promise.race([tracer.setSceneAsync(world,camera),cancelled]);
+      } finally {
+        abort.signal.removeEventListener('abort',cancel);
+        if (buildWorker===worker) {
+          worker.dispose();
+          buildWorker=undefined;
+        }
+      }
+      if (killed) return;
+    } else {
+      tracer.setScene(world, camera);
+    }
     if (hybrid) tracer._pathTracer.material.backgroundMap = backdrop;
     compiled = true;
     lastReported = -1;
