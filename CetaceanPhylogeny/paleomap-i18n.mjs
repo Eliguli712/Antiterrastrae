@@ -85,7 +85,7 @@ const copy = {
  basinLegend:['重建海盆水深（米）','Reconstructed basin depth (m)','Rekonstruierte Beckentiefe (m)','Ανακατασκευασμένο βάθος λεκανών (m)'],
  globeRelief:['球面垂直比例','Globe vertical scale','Vertikalmaßstab des Globus','Κατακόρυφη κλίμακα υδρογείου'],
  trueScale:['1× · 真实比例','1× · true scale','1× · maßstabsgetreu','1× · πραγματική κλίμακα'],
- fragmentDetail:['放大后增加分形晕渲。高程、水深和化石坐标依照原始数据或重建模型。','Zoom adds fractal shading. Elevation, depth and fossil coordinates follow the source grids or reconstruction models.','Beim Zoomen wird eine fraktale Schummerung eingeblendet. Höhen, Tiefen und Fossilkoordinaten folgen den Quelldaten.','Η μεγέθυνση προσθέτει φρακταλική σκίαση. Τα υψόμετρα, τα βάθη και οι θέσεις απολιθωμάτων ακολουθούν τα δεδομένα πηγής.'],
+ fragmentDetail:['球面和平面都对岸线做抗锯齿处理。高程、水深和化石坐标依据原始网格或重建模型。','Coastlines are antialiased in both projections. Elevation, depth and fossil locations follow the source grids or reconstruction models.','Küstenlinien werden in beiden Projektionen kantengeglättet. Höhen, Tiefen und Fossilkoordinaten folgen den Quellrastern oder Rekonstruktionsmodellen.','Οἱ ἀκτογραμμὲς ἐξομαλύνονται καὶ στὶς δύο προβολές. Τὰ ὑψόμετρα, τὰ βάθη καὶ οἱ θέσεις ἀπολιθωμάτων προκύπτουν ἀπὸ τὰ ἀρχικὰ πλέγματα ἢ τὰ μοντέλα ἀνακατασκευῆς.'],
  deglacialSpan:['末次冰消期 · 最近 4 万年','Last deglaciation · 40 ka','Letzte Enteisung · 40 ka','Τελευταία ἀποπαγοποίησις · 40 ka'],
  glacialSpan:['冰期旋回 · 最近 532 万年','Glacial cycles · last 5.32 Ma','Eiszeitzyklen · letzte 5,32 Ma','Παγετώδεις κύκλοι · τελευταῖα 5,32 Ma'],
  deepSpan:['690 Ma 至今','690 Ma to present','690 Ma bis heute','690 Ma έως σήμερα'],

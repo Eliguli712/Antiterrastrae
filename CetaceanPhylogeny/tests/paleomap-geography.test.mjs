@@ -3,6 +3,16 @@ import assert from 'node:assert/strict';
 import {coordinateText,mapGraticule,maximumMapZoom,moveMapView,readMapView,writeMapView} from '../paleomap-geography.mjs';
 import {mapCamera} from '../paleomap-renderer.mjs';
 import {pressureAtDepth,pressureRGB} from '../paleomap-pressure.mjs';
+import {dryPixelCoverage} from '../paleomap-relief-detail.mjs';
+
+test('shoreline antialiasing only shades a mixed wet/dry pixel footprint',()=>{
+ assert.equal(dryPixelCoverage(0,12,0,15),1);
+ assert.equal(dryPixelCoverage(-.01,12,-15,-.001),0);
+ assert.equal(dryPixelCoverage(0,12,-12,12),.5);
+ assert.equal(dryPixelCoverage(-6,12,-12,12),0);
+ assert.equal(dryPixelCoverage(6,12,-12,12),1);
+ assert.equal(dryPixelCoverage(1,.00001,-12,12),1);
+});
 
 test('seafloor gauge pressure scales with reconstructed depth and uses a single fixed palette',()=>{
  assert.equal(pressureAtDepth(0,45),0);
