@@ -1,4 +1,6 @@
 import {markStandardStrata,renderStandardStrata,renderStrataShelf} from './strata-shelf.mjs';
+import {createGlacialIceOverlay,iceMarginRange} from './paleomap-glacial-ice.mjs';
+import {deglacialWindow,glacialWindow,mountGlacialCycles} from './paleomap-glacial.mjs';
 import {mountHoloceneValidation} from './paleomap-holocene-validation.mjs';
 import {mountModernWeather} from './paleomap-weather.mjs';
 import {mountTectonics} from './paleomap-tectonics.mjs';
@@ -42,7 +44,7 @@ const root=new URL('./data/paleomap/',import.meta.url);
 const params=new URLSearchParams(location.search);
 const chronologyRanks=[['period','chronoPeriod'],['epoch','chronoEpoch'],['age','chronoStage']];
 const span={
- deep:{younger:0,older:690},miocene:{younger:7.246,older:15.98},all:{younger:0,older:55},messinian:messinianWindow,
+ ice:deglacialWindow,glacial:glacialWindow,deep:{younger:0,older:690},miocene:{younger:7.246,older:15.98},all:{younger:0,older:55},messinian:messinianWindow,
  baikal:{younger:0,older:34},greatLakes:{younger:0,older:.022},pebas:{younger:0,older:24},
  blackSea:{younger:0,older:.020},caspianSea:{younger:0,older:.036},aralSea:{younger:0,older:.018},
 };
@@ -55,22 +57,36 @@ const lakeViews={
  caspianSea:{longitude:44.88,latitude:48.27,zoom:11,age:.016},
  aralSea:{longitude:60,latitude:45.12,zoom:13,age:0},
 };
+const scenes={
+ cryogenian:{extent:'deep',age:690,longitude:52,latitude:-14,zoom:1.18,key:'presetCryogenian',plates:true},
+ messinian:{extent:'messinian',...lakeViews.messinian,longitude:4,key:'presetMessinian'},
+ glacial:{extent:'ice',age:.021,longitude:-42,latitude:60,zoom:1.52,key:'presetGlacial'},
+ present:{extent:'all',age:0,longitude:-143,latitude:38,zoom:1.26,key:'presetPresent'},
+};
+const requestedScene=params.get('preset');
+const preset=Object.hasOwn(scenes,requestedScene)?scenes[requestedScene]:null;
 const requestedExtent=params.get('extent');
-const initialExtent=Object.hasOwn(span,requestedExtent)?requestedExtent:
- Number(params.get('age'))>55||!params.has('age')&&!params.has('taxon')?'deep':'all';
+const initialExtent=Object.hasOwn(span,requestedExtent)?requestedExtent:preset?.extent??(
+ Number(params.get('age'))>55||!params.has('age')&&!params.has('taxon')?'deep':'all');
+const requestedAge=params.get('age');
+const initialPreset=preset?.extent===initialExtent&&(requestedAge===null||Number(requestedAge)===preset.age)?preset:null;
 const initialLake=lakeViews[initialExtent];
+const iceExtent=value=>value==='ice'||value==='glacial';
+const defaultProjection=(extent,taxon)=>taxon||lakeViews[extent]||extent==='deep'||iceExtent(extent)?'globe':'flat';
 const initialView=readMapView(params);
-if(initialLake&&!params.has('lon')&&!params.has('lat'))Object.assign(initialView,{
- longitude:initialLake.longitude,latitude:initialLake.latitude,zoom:initialLake.zoom,
+const initialCamera=initialPreset??initialLake;
+if(initialCamera&&!params.has('lon')&&!params.has('lat'))Object.assign(initialView,{
+ longitude:initialCamera.longitude,latitude:initialCamera.latitude,zoom:initialCamera.zoom,
 });
 const defaultField='pressure';
 const requestedField=params.get('field');
 const defaultMethod='learned';
 const requestedMethod=params.get('method');
 const state={
- lang:mapLanguage(params.get('lang')),age:initialLake?.age??(initialExtent==='deep'?0:span[initialExtent].older),precision:initialExtent==='messinian'?.001:span[initialExtent].older<.1?.0001:.1,extent:initialExtent,method:['linear','variational','learned'].includes(requestedMethod)?requestedMethod:defaultMethod,
- field:['terrain','difference','pressure','basin'].includes(requestedField)?requestedField:defaultField,mode:'paleo',
- projection:params.get('projection')==='flat'?'flat':params.get('projection')==='globe'||params.has('taxon')||initialLake||initialExtent==='deep'?'globe':'flat',...initialView,graticule:true,grid:null,modern:null,
+ lang:mapLanguage(params.get('lang')),age:initialPreset?.age??initialLake?.age??(initialExtent==='deep'?0:initialExtent==='ice'?.021:span[initialExtent].older),precision:['glacial','messinian'].includes(initialExtent)?.001:span[initialExtent].older<.1?.0001:.1,extent:initialExtent,method:['linear','variational','learned'].includes(requestedMethod)?requestedMethod:defaultMethod,
+ field:['terrain','difference','pressure','basin'].includes(requestedField)?requestedField:initialPreset?'terrain':defaultField,mode:'paleo',
+ projection:params.get('projection')==='flat'?'flat':params.get('projection')==='globe'||initialPreset?'globe':defaultProjection(initialExtent,params.has('taxon')),...initialView,graticule:true,grid:null,modern:null,
+ scene:initialPreset?requestedScene:null,
  training:null,records:[],filtered:[],groups:[],markerZones:[],selected:null,taxon:params.get('taxon')||'',
  country:'',activeOnly:params.get('scope')!=='world',taxonView:params.get('taxonView')==='living'?'living':'fossils',
  playing:false,frame:0,camera:null,reliefScale:[1,12,30].includes(Number(params.get('relief')))?Number(params.get('relief')):12,
@@ -116,6 +132,24 @@ const weather=mountModernWeather($('modern-weather'),{
  getPoint:()=>pinnedPoint??state,
  getLanguage:()=>state.lang,
  isModern:()=>state.mode==='modern'||state.age===0,
+});
+const glacialIce=createGlacialIceOverlay({onChange(){glacial.refresh();scheduleDraw();}});
+const glacial=mountGlacialCycles($('glacial-cycles'),{
+ iceInfo:age=>state.mode==='paleo'?glacialIce.info(age):[],
+ onIceChange(){scheduleDraw();},
+ onWindow(limit){
+  stopPlayback();
+  const desired=limit===40?'ice':'glacial';
+  if(state.extent!==desired)updateExtent(desired);
+  persist();
+ },
+ onPick(age){
+  stopPlayback();
+  if(!iceExtent(state.extent)||state.extent==='ice'&&age>.04)updateExtent(age<=.04?'ice':'glacial');
+  setMode('paleo');
+  setAge(age,{exact:true});
+  persist();
+ },
 });
 const paintHoloceneValidation=mountHoloceneValidation($('holocene-validation'),()=>state.lang);
 const regionPopup=createMapRegionPopup(map,{language:()=>state.lang});
@@ -254,8 +288,14 @@ function setAge(value,{exact=false,refresh=true}={}){
 
 function updateTimeline(){
  weather.sync();
+ syncLayerAvailability();
  const {younger,older}=span[state.extent];
+ $('map-kicker').textContent=t(state.extent==='deep'?'deepKicker':'kicker');
+ $('map-intro').textContent=t(state.extent==='deep'?'deepIntro':'intro');
+ const activeScene=selectedScene();
+ for(const button of $('map-presets').querySelectorAll('button'))button.setAttribute('aria-pressed',String(activeScene===button.dataset.preset));
  const age=state.age;
+ glacial.update(age,state.lang,{windowActive:iceExtent(state.extent),short:state.extent==='ice'});
  $('age').min=younger;$('age').max=older;$('age').value=age;
  const currentUnits=chronologyAt(age);
  const interval=currentUnits.map(localInterval).join(' · ');
@@ -317,8 +357,15 @@ function jumpIntoInterval(unit,{midpoint}={}){
 
 function updateExtent(value){
  const previous=state.extent;
- if(previous!==value&&value==='messinian')state.precision=.001;
- else if(previous==='messinian'&&previous!==value&&state.precision===.001)state.precision=.1;
+ const returning=previous==='deep'&&value!=='deep';
+ if(previous!==value&&value==='ice')state.precision=.0001;
+ else if(previous!==value&&['glacial','messinian'].includes(value))state.precision=.001;
+ else if(previous!==value&&['ice','glacial','messinian'].includes(previous)&&span[value].older>=1)state.precision=.1;
+ if(returning){
+  state.field='terrain';
+  $('field').value=state.field;
+ }
+ if(previous!==value)state.scene=null;
  state.extent=value;
  $('extent').value=value;
  const bounds=span[value];
@@ -327,6 +374,7 @@ function updateExtent(value){
  if([...precision.options].some(option=>option.disabled&&Number(option.value)===state.precision))state.precision=.0001;
  precision.value=String(state.precision);
  state.age=clamp(state.age,bounds.younger,bounds.older);
+ if(returning&&state.mode==='modern')setMode('paleo');
  paintIntervals();
  paintSourceSlices();
  updateGridWindow();
@@ -341,7 +389,7 @@ function persist(){
  url.searchParams.set('lang',state.lang);
  url.searchParams.set('age',state.age);
  writeMapView(url.searchParams,state);
- for(const [name,defaultValue] of [['projection',state.taxon||lakeViews[state.extent]||state.extent==='deep'?'globe':'flat'],['mode','paleo'],['field',defaultField],['method',defaultMethod]]){
+ for(const [name,defaultValue] of [['projection',defaultProjection(state.extent,state.taxon)],['mode','paleo'],['field',defaultField],['method',defaultMethod]]){
   if(state[name]===defaultValue)url.searchParams.delete(name);else url.searchParams.set(name,state[name]);
  }
  if(state.taxon)url.searchParams.set('taxon',state.taxon);else url.searchParams.delete('taxon');
@@ -350,6 +398,8 @@ function persist(){
  else url.searchParams.delete('observationPeriod');
  if(!state.activeOnly)url.searchParams.set('scope','world');else url.searchParams.delete('scope');
  url.searchParams.set('extent',state.extent);
+ const scene=selectedScene();
+ if(scene)url.searchParams.set('preset',scene);else url.searchParams.delete('preset');
  if(state.reliefScale===12)url.searchParams.delete('relief');else url.searchParams.set('relief',state.reliefScale);
  history.replaceState(null,'',url);
 }
@@ -937,6 +987,10 @@ function paintPoints(camera,grid,scenario){
  }
  igneous.paint(overlay,camera,state);
  climate.paint(overlay,camera,scenario);
+ if(state.mode==='paleo'&&glacial.iceEnabled()&&hasIceMargins(state.age)){
+  if(glacialIce.isReady())glacialIce.draw(overlay,camera,state.age);
+  else void glacialIce.load();
+ }
  ecology.paint(overlay,camera,ecologyScene,state.playing);
  const habitatScene={...scenario,age:state.age,taxon:state.taxon,records:state.scenarioMatches??[],maskMarine:ecology.layerSelected()};
  if(camera.detail){
@@ -1004,6 +1058,26 @@ function paintPoints(camera,grid,scenario){
  }
 }
 
+const hasIceMargins=age=>age>=iceMarginRange.younger&&age<=iceMarginRange.older;
+
+function syncLayerAvailability(){
+ const modern=state.mode==='modern';
+ const age=modern?0:state.age;
+ const plateOnly=age>540;
+ const unavailable=$('base-layer-availability');
+ unavailable.hidden=!modern&&!plateOnly;
+ if(!unavailable.hidden){
+  const reason=t(modern?'reliefUnavailableModern':'reliefUnavailablePlates');
+  if(unavailable.textContent!==reason)unavailable.textContent=reason;
+ }
+ $('method-select').disabled=modern||plateOnly;
+ $('field').disabled=modern||plateOnly;
+ circulation.setAvailable(!plateOnly,t('circulationUnavailable'));
+ tectonics.setAvailable(age<=55,t('tectonicsUnavailable'));
+ climate.setFrame(age,state.extent);
+ glacial.setIceAvailable(!modern&&hasIceMargins(age),t('iceUnavailable'));
+}
+
 function mapStatus(){
  const mode=state.mode==='modern';
  const plates=!mode&&state.age>540;
@@ -1028,11 +1102,7 @@ function mapStatus(){
  $('ramp').classList.toggle('difference',state.field==='difference');
  $('ramp').classList.toggle('ocean-basin',basin);
  $('globe-relief').disabled=plates||state.projection!=='globe';
- $('method-select').disabled=mode||plates;
- $('field').disabled=mode||plates;
- $('climate-layers').hidden=plates;
- $('tectonics-panel').hidden=!mode&&state.age>55;
- $('circulation-layers').hidden=plates;
+ syncLayerAvailability();
  const sources=$('deep-sources');
  sources.hidden=mode||state.age<=55;
  if(!sources.hidden&&sources.dataset.key!==state.lang+':'+plates){
@@ -1290,7 +1360,9 @@ function olderCoastalCalibration(){
  const pct=value=>format(value*100,3)+'%';
  for(const [key,label] of [
   ['primary',t('coastPrimary')],['complementary',t('coastComplementary')],
-  ['blindLongitude2',t('coastFrozenLongitude',{number:2})],['blindLongitude3',t('coastFrozenLongitude',{number:3})],
+  ['blindLongitude2',t('coastLongitude',{number:2})],['blindLongitude3',t('coastLongitude',{number:3})],
+  ['tuningLongitude4',t('coastLongitude',{number:4})],['tuningLongitude5',t('coastLongitude',{number:5})],
+  ['confirmationLongitude6',t('coastFrozenLongitude',{number:6})],
  ]){
   const sample=report[key];
   if(!sample)continue;
@@ -1302,6 +1374,33 @@ function olderCoastalCalibration(){
  }
  table.append(head,body);
  details.append(text('summary',t('coastOlderCalibration')),text('p',t('coastSplitNotes')),table);
+ return details;
+}
+
+function cenoTransferCalibration(){
+ const report=learnedFit.coastalTransferValidation;
+ if(!report?.accepted)return null;
+ const details=text('details','');
+ details.id='ceno-transfer-calibration';
+ details.open=$('ceno-transfer-calibration')?.open??false;
+ const table=text('table',''),head=text('thead',''),row=text('tr',''),body=text('tbody','');
+ table.className='coastal-validation';
+ const pct=value=>format(value*100,3)+'%';
+ row.append(...['coastSplit','coastTransferResult','coastNoTransfer'].map(key=>Object.assign(text('th',t(key)),{scope:'col'})));
+ head.append(row);
+ for(const [key,label] of [
+  ['primary',t('coastPrimary')],['complementary',t('coastComplementary')],
+  ['extraLongitudeA',t('coastFrozenLongitude',{number:2})],['extraLongitudeB',t('coastFrozenLongitude',{number:3})],
+ ]){
+  const group=report.phases[key],near=group.nearshore50,tr=text('tr','');
+  tr.append(Object.assign(text('th',label),{scope:'row'}),
+   text('td',pct(near.previousAgreement)+' → '+pct(near.agreement)),text('td',pct(group.cenoOnly50.agreement)));
+  body.append(tr);
+ }
+ table.append(head,body);
+ details.append(text('summary',t('coastTransferTitle')),text('p',t('coastTransferNotes',{
+  count:report.archiveFrameCount,ages:report.archiveAgeRangeMa.join('–'),
+ })),table,text('p',t('coastTransferAblation')));
  return details;
 }
 
@@ -1322,6 +1421,8 @@ function renderValidation(){
  const coastalNotes=coastTables.length?[text('p',t('coastNarrowNotes'))]:[];
  const olderCalibration=olderCoastalCalibration();
  if(olderCalibration)coastalNotes.push(olderCalibration);
+ const transferCalibration=cenoTransferCalibration();
+ if(transferCalibration)coastalNotes.push(transferCalibration);
  if(coastTables.length===2){
   coastalNotes.push(text('p',t('coastInnerNotes')));
   if([learnedFit,deepLearnedFit].every(fit=>fit.summary.nearshore10.sampleCount===fit.summary.nearshore10.zeroCount)){
@@ -1354,6 +1455,8 @@ async function exportSnapshot(){
  const currentOnly=state.activeOnly;
  const observations=state.taxonView==='living'?currentObservations(selectedTaxon())?.cells:null;
  const extent=state.extent;
+ const withIce=mode!=='modern'&&younger<.04&&glacial.iceEnabled();
+ if(withIce)await glacialIce.load();
  const paintClimate=await climate.snapshot();
  const paintCirculation=circulation.snapshot();
  const paintHabitat=habitat.snapshot();
@@ -1396,6 +1499,7 @@ async function exportSnapshot(){
    }
    paintIgneous(ctx,camera,scenario);
    paintClimate?.(ctx,camera,scenario);
+   if(withIce)glacialIce.draw(ctx,camera,age);
    paintEcology(ctx,camera,{...scenario,taxon,records});
    if(camera.detail){
     paintUplift(ctx,camera,scenario);
@@ -1489,7 +1593,44 @@ function applyLanguage(){
  if(state.occurrenceError)$('occurrence-count').textContent=t('occurrencesError');
 }
 
+function selectedScene(){
+ const scene=scenes[state.scene];
+ return scene?.extent===state.extent&&scene.age===state.age?state.scene:null;
+}
+
+function configureSceneLayers(id,preview=false){
+ plates.setVisible(Boolean(scenes[id].plates));
+ circulation.setLayers({});
+ climate.setMode('off');
+ igneous.setAsthenosphere(id==='present'?'depth':'off');
+ feedback.setMode(id==='present'?'orca':'default',{preview:id==='present'&&preview});
+ if(id==='messinian'){
+  messinian.showContours();
+  lakeOverlays.show('messinian');
+ }
+ if(id==='glacial')glacial.setIceVisible(true);
+}
+
+function selectScene(id){
+ const scene=scenes[id];
+ stopPlayback();
+ updateExtent(scene.extent);
+ state.scene=id;
+ state.field='terrain';
+ $('field').value=state.field;
+ setMode('paleo');
+ setProjection('globe');
+ setAge(scene.age,{exact:true});
+ configureSceneLayers(id,true);
+ updateTimeline();
+ centerRegion(scene,scene.zoom);
+ $('map-preset-status').textContent=t('presetSelected',{scene:t(scene.key)});
+}
+
 function buildControls(){
+ for(const button of $('map-presets').querySelectorAll('button')){
+  button.addEventListener('click',()=>selectScene(button.dataset.preset));
+ }
  $('map-language').addEventListener('change',event=>{state.lang=mapLanguage(event.target.value);applyLanguage();persist();});
  $('age').addEventListener('input',event=>{stopPlayback();setAge(Number(event.target.value));});
  $('age').addEventListener('change',persist);
@@ -1510,6 +1651,8 @@ function buildControls(){
   ageInteracted=true;stopPlayback();
   const extent=event.target.value,view=lakeViews[extent];
   updateExtent(extent);
+  if(extent==='glacial'&&state.age===span[extent].older)setAge(.0265,{exact:true});
+  if(extent==='ice')setMode('paleo');
   if(view){
    lakeOverlays.show(extent);
    setMode('paleo');
@@ -1554,8 +1697,8 @@ function buildControls(){
  });
  $('country').addEventListener('change',event=>{state.country=event.target.value;refreshDiscoveries();});
  $('active-only').addEventListener('change',event=>{setActiveOnly(event.target.checked);refreshDiscoveries();persist();});
- $('modern-mode').addEventListener('click',()=>setMode('modern'));
- $('paleo-mode').addEventListener('click',()=>setMode('paleo'));
+ $('modern-mode').addEventListener('click',()=>{setMode('modern');persist();});
+ $('paleo-mode').addEventListener('click',()=>{setMode('paleo');persist();});
  $('flat').addEventListener('click',()=>{setProjection('flat');persist();});
  $('globe').addEventListener('click',()=>{setProjection('globe');persist();});
  $('opposite-hemisphere').addEventListener('click',()=>{
@@ -1781,7 +1924,9 @@ const deepReady=fetchJSON('deep/manifest.json').then(value=>{
  if(state.age>55&&state.age<=540){gridIssue='gridError';mapStatus();}
  return null;
 });
-buildControls();applyLanguage();updateExtent(state.extent);setMode(state.mode);setProjection(state.projection);scheduleDraw();
+buildControls();applyLanguage();updateExtent(state.extent);setMode(state.mode);setProjection(state.projection);
+if(initialPreset)configureSceneLayers(requestedScene);
+scheduleDraw();
 fetchJSON('model-validation.json').then(value=>{state.training=value;scheduleDraw();}).catch(()=>{});
 const fossilReady=fetchJSON('occurrences.json').then(data=>correctFossilLocalities(data.records)).catch(()=>{
  state.occurrenceError=true;

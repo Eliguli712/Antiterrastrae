@@ -1,0 +1,121 @@
+{
+  "source": {
+    "title": "Engelhart & Horton (2012)",
+    "paper": "https://doi.org/10.1016/j.quascirev.2011.09.013",
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0277379111002927-mmc1.xls",
+    "sha256": "aff3e2edb81b15b272a03b3723039832bbc3c7716df7a24cabfbc10d5ee758df"
+  },
+  "title": {
+    "en": "U.S. Atlantic coast",
+    "zh": "美国大西洋沿岸",
+    "de": "US-Atlantikküste",
+    "el": "Ἀτλαντικὴ ἀκτὴ τῶν ΗΠΑ"
+  },
+  "summary": {
+    "land": {
+      "reference": 2,
+      "scored": 0,
+      "correct": 0,
+      "baselineCorrect": 0
+    },
+    "water": {
+      "reference": 6,
+      "scored": 3,
+      "correct": 3,
+      "baselineCorrect": 3
+    }
+  },
+  "referencesDigest": "64643d538e323a0bbd4b4b4a37c84521803ab11f7ee7af3d812da115414dcc87",
+  "auditedSourceRows": 637,
+  "availableIndexPoints": 358,
+  "batches": [
+    {
+      "region": "Inner Delaware",
+      "regionZh": "特拉华湾内侧",
+      "ageCalBP": [
+        2000,
+        4000
+      ],
+      "counts": {
+        "land": {
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        },
+        "water": {
+          "reference": 1,
+          "scored": 1,
+          "correct": 1,
+          "baselineCorrect": 1
+        }
+      }
+    },
+    {
+      "region": "Northern Massachusetts",
+      "regionZh": "马萨诸塞州北部",
+      "ageCalBP": [
+        2000,
+        4000
+      ],
+      "counts": {
+        "land": {
+          "reference": 2,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        },
+        "water": {
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        }
+      }
+    },
+    {
+      "region": "Northern North Carolina",
+      "regionZh": "北卡罗来纳州北部",
+      "ageCalBP": [
+        0,
+        2000
+      ],
+      "counts": {
+        "land": {
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        },
+        "water": {
+          "reference": 2,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        }
+      }
+    },
+    {
+      "region": "Outer Delaware",
+      "regionZh": "特拉华湾外侧",
+      "ageCalBP": [
+        2000,
+        4000
+      ],
+      "counts": {
+        "land": {
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0
+        },
+        "water": {
+          "reference": 3,
+          "scored": 2,
+          "correct": 2,
+          "baselineCorrect": 2
+        }
+      }
+    }
+  ]
+}

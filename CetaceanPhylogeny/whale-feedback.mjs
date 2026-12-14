@@ -220,5 +220,13 @@ export function mountWhaleFeedback(host,{language=()=> 'en',externalAudio,enable
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
  updateLanguage();
- return {active,arm,emit,tick,stop,updateLanguage,selectedMode:()=>mode.value};
+ function setMode(value,{preview=false}={}){
+  if(![...mode.options].some(option=>option.value===value))return;
+  stop();
+  mode.value=value;
+  if(value!=='default')details.open=true;
+  onChange?.();
+  if(preview)void arm().then(()=>emit('map-scene-'+value,{focused:true}));
+ }
+ return {active,arm,emit,tick,stop,updateLanguage,setMode,selectedMode:()=>mode.value};
 }

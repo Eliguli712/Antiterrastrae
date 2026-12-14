@@ -30,6 +30,17 @@ h3 { font-size:1rem; margin-bottom:.3rem }
 p:last-child { margin-bottom:0 }
 .intro-copy,.muted { color:var(--muted) }
 .intro-copy { margin-bottom:0 }
+.map-presets { margin:0 0 1rem }
+.map-presets h2 { font-size:.9rem; color:var(--muted); margin-bottom:.45rem }
+.map-preset-options { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem }
+.map-preset-options button { display:flex; gap:.2rem .5rem; flex-wrap:wrap; align-items:baseline; justify-content:space-between; text-align:start; padding:.52rem .68rem }
+.map-preset-options button:hover { background:#1a3a47 }
+.map-preset-options button small { color:var(--accent); white-space:nowrap; font-variant-numeric:tabular-nums }
+.layer-control-group { margin:0; padding:0; border:0; min-width:0 }
+.layer-control-group:disabled label,.check:has(input:disabled) { color:var(--muted) }
+.layer-availability { margin:.25rem 0 .6rem }
+@media(max-width:760px) { .map-preset-options { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:395px) { .map-preset-options button { font-size:.86rem } }
 .workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(265px,320px); gap:1rem; align-items:start }
 .map-panel,.controls-panel,.method-panel { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--panel) }
 .map-toolbar { display:flex; gap:.5rem; padding:.75rem; flex-wrap:wrap }
@@ -196,3 +207,10 @@ p:last-child { margin-bottom:0 }
 
 .weather-fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35em 1em;margin:.5em 0 .9em}
 .weather-fields dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+
+.glacial-chart{display:block;width:100%;height:112px;cursor:crosshair;margin:.6em 0}
+.glacial-chart[hidden]{display:none}
+.glacial-readout span{display:block;margin:.18em 0;font-variant-numeric:tabular-nums}
+.glacial-milestones,.glacial-quick,.glacial-links{display:flex;flex-wrap:wrap;gap:.5em;margin:.65em 0}
+.glacial-milestones div{display:flex;flex-wrap:wrap;align-items:center;gap:.5em}
+#glacial-cycles .fine a+a{margin-inline-start:.7em}

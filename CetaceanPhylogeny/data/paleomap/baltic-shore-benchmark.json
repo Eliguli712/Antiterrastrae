@@ -1,0 +1,846 @@
+{
+  "source": {
+    "title": "Baltic Holocene relative sea-level database",
+    "url": "https://doi.org/10.5880/GFZ.1.3.2020.003",
+    "paper": "https://doi.org/10.1016/j.quascirev.2021.107071",
+    "countryNotes": "https://datapub.gfz.de/download/10.5880.GFZ.1.3.2020.003vEGWF/2020-003_Rosentau-et-al_Supplement_2_country-wise_data_description.pdf",
+    "license": "CC BY 4.0",
+    "sha256": "b106c36f25c89987a2d6b5529dbb9fc86ad3e2c6927dcae7f94f2b5e3eeced2b"
+  },
+  "scope": "Regional retrospective model of relative water level, independent of the global terrain grid. Signed reference intervals are conditional on the study's indicative bounds, local monotonic trend and stated spatial mismatch allowance.",
+  "censoredFit": "Exploratory alternate fit adds one-sided penalties for non-test land and marine limit records with stratigraphic facies. Limits use their conservative vertical uncertainty endpoints. The same exclusion zones and age blocks apply.",
+  "parameters": {
+    "referenceRadiusKm": 25,
+    "trainingRadiusKm": 55,
+    "localityHoldoutRadiusKm": 5,
+    "referenceWindowYears": 1800,
+    "fitWindowYears": 2500,
+    "ageHoldoutYears": 500
+  },
+  "summary": {
+    "land": {
+      "eligible": 47,
+      "reference": 3,
+      "scored": 3,
+      "correct": 3,
+      "baselineCorrect": 3,
+      "predictedLand": 3,
+      "predictedWater": 0,
+      "modelAbstained": 0,
+      "censoredPredictedLand": 3,
+      "censoredPredictedWater": 0,
+      "censoredAbstained": 0,
+      "referenceAbstained": {
+        "no_independent_bracket": 44
+      },
+      "sampleSites": 2
+    },
+    "water": {
+      "eligible": 15,
+      "reference": 4,
+      "scored": 4,
+      "correct": 0,
+      "baselineCorrect": 0,
+      "predictedLand": 4,
+      "predictedWater": 0,
+      "modelAbstained": 0,
+      "censoredPredictedLand": 4,
+      "censoredPredictedWater": 0,
+      "censoredAbstained": 0,
+      "referenceAbstained": {
+        "no_independent_bracket": 9,
+        "signed_band_unresolved": 2
+      },
+      "sampleSites": 2
+    }
+  },
+  "batches": [
+    {
+      "region": "Mecklenburg–Western Pomerania",
+      "ageCalBP": [
+        6000,
+        8000
+      ],
+      "waterTrend": "rise",
+      "datumAllowanceMPerKm": 0.05,
+      "counts": {
+        "land": {
+          "eligible": 21,
+          "reference": 3,
+          "scored": 3,
+          "correct": 3,
+          "baselineCorrect": 3,
+          "predictedLand": 3,
+          "predictedWater": 0,
+          "modelAbstained": 0,
+          "censoredPredictedLand": 3,
+          "censoredPredictedWater": 0,
+          "censoredAbstained": 0,
+          "referenceAbstained": {
+            "no_independent_bracket": 18
+          },
+          "sampleSites": 2
+        },
+        "water": {
+          "eligible": 5,
+          "reference": 4,
+          "scored": 4,
+          "correct": 0,
+          "baselineCorrect": 0,
+          "predictedLand": 4,
+          "predictedWater": 0,
+          "modelAbstained": 0,
+          "censoredPredictedLand": 4,
+          "censoredPredictedWater": 0,
+          "censoredAbstained": 0,
+          "referenceAbstained": {
+            "no_independent_bracket": 1
+          },
+          "sampleSites": 2
+        }
+      }
+    },
+    {
+      "region": "Hiiumaa",
+      "ageCalBP": [
+        0,
+        7400
+      ],
+      "waterTrend": "fall",
+      "datumAllowanceMPerKm": 0.15,
+      "counts": {
+        "land": {
+          "eligible": 22,
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0,
+          "predictedLand": 0,
+          "predictedWater": 0,
+          "modelAbstained": 0,
+          "censoredPredictedLand": 0,
+          "censoredPredictedWater": 0,
+          "censoredAbstained": 0,
+          "referenceAbstained": {
+            "no_independent_bracket": 22
+          },
+          "sampleSites": 0
+        },
+        "water": {
+          "eligible": 6,
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0,
+          "predictedLand": 0,
+          "predictedWater": 0,
+          "modelAbstained": 0,
+          "censoredPredictedLand": 0,
+          "censoredPredictedWater": 0,
+          "censoredAbstained": 0,
+          "referenceAbstained": {
+            "no_independent_bracket": 4,
+            "signed_band_unresolved": 2
+          },
+          "sampleSites": 0
+        }
+      }
+    },
+    {
+      "region": "Pärnu",
+      "ageCalBP": [
+        2700,
+        7000
+      ],
+      "waterTrend": "fall",
+      "datumAllowanceMPerKm": 0.15,
+      "counts": {
+        "land": {
+          "eligible": 4,
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0,
+          "predictedLand": 0,
+          "predictedWater": 0,
+          "modelAbstained": 0,
+          "censoredPredictedLand": 0,
+          "censoredPredictedWater": 0,
+          "censoredAbstained": 0,
+          "referenceAbstained": {
+            "no_independent_bracket": 4
+          },
+          "sampleSites": 0
+        },
+        "water": {
+          "eligible": 2,
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0,
+          "predictedLand": 0,
+          "predictedWater": 0,
+          "modelAbstained": 0,
+          "censoredPredictedLand": 0,
+          "censoredPredictedWater": 0,
+          "censoredAbstained": 0,
+          "referenceAbstained": {
+            "no_independent_bracket": 2
+          },
+          "sampleSites": 0
+        }
+      }
+    },
+    {
+      "region": "Blekinge",
+      "ageCalBP": [
+        7000,
+        8500
+      ],
+      "waterTrend": "rise",
+      "datumAllowanceMPerKm": 0.15,
+      "counts": {
+        "land": {
+          "eligible": 0,
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0,
+          "predictedLand": 0,
+          "predictedWater": 0,
+          "modelAbstained": 0,
+          "censoredPredictedLand": 0,
+          "censoredPredictedWater": 0,
+          "censoredAbstained": 0,
+          "referenceAbstained": {},
+          "sampleSites": 0
+        },
+        "water": {
+          "eligible": 2,
+          "reference": 0,
+          "scored": 0,
+          "correct": 0,
+          "baselineCorrect": 0,
+          "predictedLand": 0,
+          "predictedWater": 0,
+          "modelAbstained": 0,
+          "censoredPredictedLand": 0,
+          "censoredPredictedWater": 0,
+          "censoredAbstained": 0,
+          "referenceAbstained": {
+            "no_independent_bracket": 2
+          },
+          "sampleSites": 0
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "306; 21",
+      "region": "Mecklenburg–Western Pomerania",
+      "site": "Germany M-V; Rügen_Hiddensee; Bergen Fpl. 24. Breetzer Ort *",
+      "reference": "Lampe et al. 2010",
+      "coordinates": [
+        13.2927,
+        54.5488
+      ],
+      "datum": "NHN (EVRS)",
+      "facies": "marine",
+      "indicativeMeaning": "at least below -0.5 m MSL",
+      "ageCalBP": 6485,
+      "ageIntervalCalBP": [
+        6410,
+        6605
+      ],
+      "measuredHeightM": -1.1,
+      "observed": "water",
+      "coevalWaterLevelBoundsM": [
+        -3.134,
+        -0.766
+      ],
+      "signedHeightBoundsM": [
+        -0.534,
+        -0.5
+      ],
+      "referenceIds": [
+        "319; 33",
+        "317; 31"
+      ],
+      "referenceSites": [
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a",
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a"
+      ],
+      "predicted": "land",
+      "estimatedHeightM": 2.255,
+      "baseline": "land",
+      "trainingPoints": 32,
+      "trainingSites": 27,
+      "trainingRmseM": 1.429,
+      "holdoutAgeCalBP": [
+        6000,
+        6500
+      ],
+      "trainingIds": [
+        "374; 83",
+        "375; 84",
+        "376; 85",
+        "377; 86",
+        "379; 88",
+        "380; 89",
+        "322; 36",
+        "323; 37",
+        "329; 42",
+        "330; 43",
+        "335; 48",
+        "336; 49",
+        "340; 52",
+        "341; 53",
+        "343; 55",
+        "344; 56",
+        "378; 87",
+        "236; 111",
+        "237; 112",
+        "238; 113",
+        "240; 115",
+        "241; 116",
+        "243; 118",
+        "222; 1",
+        "223; 10",
+        "267; 14",
+        "300; 17",
+        "304; 2",
+        "315; 3",
+        "326; 4",
+        "348; 6",
+        "370; 8"
+      ],
+      "censoredPredicted": "land",
+      "censoredEstimatedHeightM": 2.516,
+      "censoredLimitTrainingIds": [
+        "390; 98",
+        "389; 97",
+        "250; 124"
+      ]
+    },
+    {
+      "id": "307; 22",
+      "region": "Mecklenburg–Western Pomerania",
+      "site": "Germany M-V; Rügen_Hiddensee; Bergen Fpl. 24. Breetzer Ort *",
+      "reference": "Lampe et al. 2010",
+      "coordinates": [
+        13.2927,
+        54.5488
+      ],
+      "datum": "NHN (EVRS)",
+      "facies": "marine",
+      "indicativeMeaning": "at least below -0.5 m MSL",
+      "ageCalBP": 6605,
+      "ageIntervalCalBP": [
+        6505,
+        6670
+      ],
+      "measuredHeightM": -1.1,
+      "observed": "water",
+      "coevalWaterLevelBoundsM": [
+        -3.134,
+        -0.766
+      ],
+      "signedHeightBoundsM": [
+        -0.534,
+        -0.5
+      ],
+      "referenceIds": [
+        "319; 33",
+        "317; 31"
+      ],
+      "referenceSites": [
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a",
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a"
+      ],
+      "predicted": "land",
+      "estimatedHeightM": 2.448,
+      "baseline": "land",
+      "trainingPoints": 31,
+      "trainingSites": 27,
+      "trainingRmseM": 1.489,
+      "holdoutAgeCalBP": [
+        6500,
+        7000
+      ],
+      "trainingIds": [
+        "374; 83",
+        "375; 84",
+        "376; 85",
+        "377; 86",
+        "379; 88",
+        "380; 89",
+        "322; 36",
+        "323; 37",
+        "329; 42",
+        "330; 43",
+        "335; 48",
+        "336; 49",
+        "340; 52",
+        "341; 53",
+        "343; 55",
+        "344; 56",
+        "378; 87",
+        "238; 113",
+        "240; 115",
+        "241; 116",
+        "243; 118",
+        "244; 119",
+        "222; 1",
+        "223; 10",
+        "267; 14",
+        "300; 17",
+        "304; 2",
+        "315; 3",
+        "326; 4",
+        "348; 6",
+        "370; 8"
+      ],
+      "censoredPredicted": "land",
+      "censoredEstimatedHeightM": 2.727,
+      "censoredLimitTrainingIds": [
+        "390; 98",
+        "389; 97",
+        "250; 124",
+        "251; 125",
+        "252; 126",
+        "253; 127"
+      ]
+    },
+    {
+      "id": "308; 23",
+      "region": "Mecklenburg–Western Pomerania",
+      "site": "Germany M-V; Rügen_Hiddensee; Bergen Fpl. 24. Breetzer Ort *",
+      "reference": "Lampe et al. 2010",
+      "coordinates": [
+        13.2927,
+        54.5488
+      ],
+      "datum": "NHN (EVRS)",
+      "facies": "marine",
+      "indicativeMeaning": "at least below -0.5 m MSL",
+      "ageCalBP": 6700,
+      "ageIntervalCalBP": [
+        6635,
+        6785
+      ],
+      "measuredHeightM": -1.4,
+      "observed": "water",
+      "coevalWaterLevelBoundsM": [
+        -3.134,
+        -0.766
+      ],
+      "signedHeightBoundsM": [
+        -0.834,
+        -0.5
+      ],
+      "referenceIds": [
+        "319; 33",
+        "317; 31"
+      ],
+      "referenceSites": [
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a",
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a"
+      ],
+      "predicted": "land",
+      "estimatedHeightM": 2.313,
+      "baseline": "land",
+      "trainingPoints": 31,
+      "trainingSites": 27,
+      "trainingRmseM": 1.56,
+      "holdoutAgeCalBP": [
+        6500,
+        7000
+      ],
+      "trainingIds": [
+        "374; 83",
+        "375; 84",
+        "376; 85",
+        "377; 86",
+        "379; 88",
+        "380; 89",
+        "322; 36",
+        "323; 37",
+        "329; 42",
+        "330; 43",
+        "335; 48",
+        "336; 49",
+        "340; 52",
+        "341; 53",
+        "343; 55",
+        "344; 56",
+        "378; 87",
+        "238; 113",
+        "240; 115",
+        "241; 116",
+        "243; 118",
+        "244; 119",
+        "222; 1",
+        "223; 10",
+        "267; 14",
+        "300; 17",
+        "304; 2",
+        "315; 3",
+        "326; 4",
+        "348; 6",
+        "370; 8"
+      ],
+      "censoredPredicted": "land",
+      "censoredEstimatedHeightM": 2.607,
+      "censoredLimitTrainingIds": [
+        "390; 98",
+        "389; 97",
+        "250; 124",
+        "251; 125",
+        "252; 126",
+        "253; 127"
+      ]
+    },
+    {
+      "id": "309; 24",
+      "region": "Mecklenburg–Western Pomerania",
+      "site": "Germany M-V; Rügen_Hiddensee; Wittow Fpl. 100 *",
+      "reference": "Lampe et al. 2010",
+      "coordinates": [
+        13.3373,
+        54.5802
+      ],
+      "datum": "NHN (EVRS)",
+      "facies": "marine",
+      "indicativeMeaning": "at least below -0.5 m MSL",
+      "ageCalBP": 6845,
+      "ageIntervalCalBP": [
+        6755,
+        6930
+      ],
+      "measuredHeightM": -1.8,
+      "observed": "water",
+      "coevalWaterLevelBoundsM": [
+        -3.135,
+        -0.965
+      ],
+      "signedHeightBoundsM": [
+        -1.035,
+        -0.5
+      ],
+      "referenceIds": [
+        "319; 33",
+        "318; 32"
+      ],
+      "referenceSites": [
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a",
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a"
+      ],
+      "predicted": "land",
+      "estimatedHeightM": 2.155,
+      "baseline": "land",
+      "trainingPoints": 29,
+      "trainingSites": 27,
+      "trainingRmseM": 1.673,
+      "holdoutAgeCalBP": [
+        6500,
+        7000
+      ],
+      "trainingIds": [
+        "374; 83",
+        "375; 84",
+        "376; 85",
+        "377; 86",
+        "379; 88",
+        "380; 89",
+        "323; 37",
+        "329; 42",
+        "330; 43",
+        "335; 48",
+        "336; 49",
+        "340; 52",
+        "341; 53",
+        "343; 55",
+        "344; 56",
+        "378; 87",
+        "240; 115",
+        "241; 116",
+        "243; 118",
+        "244; 119",
+        "222; 1",
+        "223; 10",
+        "267; 14",
+        "300; 17",
+        "304; 2",
+        "315; 3",
+        "326; 4",
+        "348; 6",
+        "370; 8"
+      ],
+      "censoredPredicted": "land",
+      "censoredEstimatedHeightM": 2.48,
+      "censoredLimitTrainingIds": [
+        "390; 98",
+        "389; 97",
+        "250; 124",
+        "251; 125",
+        "252; 126",
+        "253; 127"
+      ]
+    },
+    {
+      "id": "331; 44",
+      "region": "Mecklenburg–Western Pomerania",
+      "site": "Germany M-V; Rügen_Hiddensee; Bergen Fpl. 24. Breetzer Ort *",
+      "reference": "Lampe et al. 2010",
+      "coordinates": [
+        13.2927,
+        54.5488
+      ],
+      "datum": "NHN (EVRS)",
+      "facies": "terrestrial",
+      "indicativeMeaning": "at least above 0.5 m MSL",
+      "ageCalBP": 7080,
+      "ageIntervalCalBP": [
+        6960,
+        7175
+      ],
+      "measuredHeightM": -1.1,
+      "observed": "land",
+      "coevalWaterLevelBoundsM": [
+        -4.234,
+        -1.364
+      ],
+      "signedHeightBoundsM": [
+        0.5,
+        3.334
+      ],
+      "referenceIds": [
+        "321; 35",
+        "311; 26"
+      ],
+      "referenceSites": [
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a",
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH5b"
+      ],
+      "predicted": "land",
+      "estimatedHeightM": 3.072,
+      "baseline": "land",
+      "trainingPoints": 30,
+      "trainingSites": 26,
+      "trainingRmseM": 1.657,
+      "holdoutAgeCalBP": [
+        7000,
+        7500
+      ],
+      "trainingIds": [
+        "374; 83",
+        "375; 84",
+        "376; 85",
+        "377; 86",
+        "380; 89",
+        "323; 37",
+        "329; 42",
+        "330; 43",
+        "334; 47",
+        "335; 48",
+        "336; 49",
+        "340; 52",
+        "341; 53",
+        "343; 55",
+        "344; 56",
+        "378; 87",
+        "240; 115",
+        "241; 116",
+        "243; 118",
+        "244; 119",
+        "246; 120",
+        "247; 121",
+        "222; 1",
+        "223; 10",
+        "234; 11",
+        "300; 17",
+        "304; 2",
+        "315; 3",
+        "326; 4",
+        "370; 8"
+      ],
+      "censoredPredicted": "land",
+      "censoredEstimatedHeightM": 3.396,
+      "censoredLimitTrainingIds": [
+        "390; 98",
+        "389; 97",
+        "250; 124",
+        "251; 125",
+        "252; 126",
+        "253; 127"
+      ]
+    },
+    {
+      "id": "332; 45",
+      "region": "Mecklenburg–Western Pomerania",
+      "site": "Germany M-V; Rügen_Hiddensee; Bergen Fpl. 24. Breetzer Ort *",
+      "reference": "Lampe et al. 2010",
+      "coordinates": [
+        13.2927,
+        54.5488
+      ],
+      "datum": "NHN (EVRS)",
+      "facies": "terrestrial",
+      "indicativeMeaning": "at least above 0.5 m MSL",
+      "ageCalBP": 7470,
+      "ageIntervalCalBP": [
+        7425,
+        7560
+      ],
+      "measuredHeightM": -1.1,
+      "observed": "land",
+      "coevalWaterLevelBoundsM": [
+        -4.234,
+        -1.466
+      ],
+      "signedHeightBoundsM": [
+        0.5,
+        3.334
+      ],
+      "referenceIds": [
+        "321; 35",
+        "320; 34"
+      ],
+      "referenceSites": [
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a",
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a"
+      ],
+      "predicted": "land",
+      "estimatedHeightM": 3.596,
+      "baseline": "land",
+      "trainingPoints": 26,
+      "trainingSites": 23,
+      "trainingRmseM": 1.722,
+      "holdoutAgeCalBP": [
+        7000,
+        7500
+      ],
+      "trainingIds": [
+        "374; 83",
+        "375; 84",
+        "376; 85",
+        "377; 86",
+        "334; 47",
+        "335; 48",
+        "336; 49",
+        "340; 52",
+        "341; 53",
+        "343; 55",
+        "344; 56",
+        "378; 87",
+        "240; 115",
+        "241; 116",
+        "243; 118",
+        "244; 119",
+        "246; 120",
+        "247; 121",
+        "222; 1",
+        "223; 10",
+        "234; 11",
+        "300; 17",
+        "304; 2",
+        "315; 3",
+        "326; 4",
+        "370; 8"
+      ],
+      "censoredPredicted": "land",
+      "censoredEstimatedHeightM": 4.051,
+      "censoredLimitTrainingIds": [
+        "390; 98",
+        "389; 97",
+        "251; 125",
+        "252; 126",
+        "253; 127"
+      ]
+    },
+    {
+      "id": "333; 46",
+      "region": "Mecklenburg–Western Pomerania",
+      "site": "Germany M-V; Rügen_Hiddensee; Wittow Fpl. 100. Kamminer Ort *",
+      "reference": "Lampe et al. 2010",
+      "coordinates": [
+        13.3373,
+        54.5802
+      ],
+      "datum": "NHN (EVRS)",
+      "facies": "terrestrial",
+      "indicativeMeaning": "at least above 0.5 m MSL",
+      "ageCalBP": 7475,
+      "ageIntervalCalBP": [
+        7430,
+        7565
+      ],
+      "measuredHeightM": -1.7,
+      "observed": "land",
+      "coevalWaterLevelBoundsM": [
+        -4.235,
+        -1.465
+      ],
+      "signedHeightBoundsM": [
+        0.5,
+        2.735
+      ],
+      "referenceIds": [
+        "321; 35",
+        "320; 34"
+      ],
+      "referenceSites": [
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a",
+        "Germany M-V; Rügen_Hiddensee; Augustenhof AH9a"
+      ],
+      "predicted": "land",
+      "estimatedHeightM": 2.985,
+      "baseline": "land",
+      "trainingPoints": 26,
+      "trainingSites": 23,
+      "trainingRmseM": 1.749,
+      "holdoutAgeCalBP": [
+        7000,
+        7500
+      ],
+      "trainingIds": [
+        "374; 83",
+        "375; 84",
+        "376; 85",
+        "377; 86",
+        "334; 47",
+        "335; 48",
+        "336; 49",
+        "340; 52",
+        "341; 53",
+        "343; 55",
+        "344; 56",
+        "378; 87",
+        "240; 115",
+        "241; 116",
+        "243; 118",
+        "244; 119",
+        "246; 120",
+        "247; 121",
+        "222; 1",
+        "223; 10",
+        "234; 11",
+        "300; 17",
+        "304; 2",
+        "315; 3",
+        "326; 4",
+        "370; 8"
+      ],
+      "censoredPredicted": "land",
+      "censoredEstimatedHeightM": 3.46,
+      "censoredLimitTrainingIds": [
+        "390; 98",
+        "389; 97",
+        "251; 125",
+        "252; 126",
+        "253; 127"
+      ]
+    }
+  ]
+}

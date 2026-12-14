@@ -126,7 +126,7 @@ export function mountMessinian(host,{language,requestDraw,popup,focus}){
  const label=nodes('label'),labelText=nodes('span'),heading=nodes('h2'),steps=nodes('div'),status=nodes('p'),notes=nodes('p'),links=nodes('div');
  label.className='check';label.append(toggle,labelText);
  steps.className='igneous-actions messinian-stages';links.className='igneous-actions fine';
- notes.className='muted fine';status.className='fine';status.setAttribute('role','status');
+ notes.className='muted fine';notes.id='messinian-layer-note';status.className='fine';status.setAttribute('role','status');
  host.append(heading,steps,label,status,notes,links);
  const langIndex={en:0,zh:1,de:2,el:3};
  const messages=()=>copy[language()]??copy.en;
@@ -142,12 +142,19 @@ export function mountMessinian(host,{language,requestDraw,popup,focus}){
  const paint=shorelinePainter();
  function notesAt(phase){
   const labels=messages();
-  label.hidden=!Number.isFinite(phase?.level);
+  toggle.disabled=!Number.isFinite(phase?.level);
+  toggle.setAttribute('aria-describedby','messinian-layer-note');
   const texts=phase?[name(phase)+' · '+format(phase.older)+'–'+format(phase.younger)+' Ma']:[];
   if(phase?.level&&toggle.checked)texts.push(labels[5]+' '+format(phase.level)+' m');
   const description=texts.join(' · ');
   if(status.textContent!==description)status.textContent=description;
-  const note=phase?.level&&toggle.checked?labels[3]+' '+labels[4]:labels[4];
+  const inactive={
+   zh:'古岸线情景随墨西拿盐度危机的研究阶段提供。点击上方年代跳转。',
+   en:'Choose a crisis phase above to enable its reconstructed shorelines.',
+   de:'Wählen Sie oben eine Krisenphase für die rekonstruierten Küstenlinien.',
+   el:'Ἐπιλέξτε ἀνωτέρω φάση τῆς κρίσεως γιὰ τὶς ἀνασυσταθεῖσες ἀκτογραμμές.',
+  };
+  const note=toggle.disabled?inactive[language()]??inactive.en:toggle.checked?labels[3]+' '+labels[4]:labels[4];
   if(notes.textContent!==note)notes.textContent=note;
  }
  function localize(){
@@ -165,14 +172,17 @@ export function mountMessinian(host,{language,requestDraw,popup,focus}){
  localize();
  return {
   localize,
+  showContours(){
+   if(toggle.checked)return;
+   toggle.checked=true;
+   toggle.dispatchEvent(new Event('change'));
+  },
   paint(ctx,camera,scene){
    const phase=scene.mode==='paleo'?phaseAt(scene.age):null;
-   host.hidden=!phase;
    if(age!==(phase?scene.age:undefined)){age=phase?scene.age:undefined;popup.close('messinian-shore');}
-   if(!phase){paths=[];return;}
    for(const [i,button] of buttons.entries())button.setAttribute('aria-pressed',String(phases[i]===phase));
    notesAt(phase);
-   paths=toggle.checked?paint(ctx,camera,scene):[];
+   paths=phase&&toggle.checked?paint(ctx,camera,scene):[];
   },
   activate(point,camera){
    if(!paths.length||!camera)return false;

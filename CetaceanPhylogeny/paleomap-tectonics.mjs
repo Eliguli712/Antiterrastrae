@@ -175,7 +175,10 @@ function paintLayers(ctx,camera,age,lang,options,topology){
 }
 
 export function mountTectonics(host,{getState,scheduleDraw}){
- const title=element('h2',''), toggles=element('div','');
+ const title=element('h2',''), toggles=element('fieldset','');
+ toggles.className='layer-control-group';
+ const unavailable=element('p','');unavailable.className='muted fine layer-availability';unavailable.hidden=true;
+ unavailable.id='tectonics-availability';toggles.setAttribute('aria-describedby',unavailable.id);
  const boundary=check(toggles),names=check(toggles),context=check(toggles);
  const categoryLabel=element('label',''),categoryText=element('span',''),category=element('select','');
  const categories=new Map(['all','continental','oceanic'].map(value=>{
@@ -191,10 +194,10 @@ export function mountTectonics(host,{getState,scheduleDraw}){
  citations.append(modelLink,' · ',serviceLink,' · ',licenseLink);
  const eventList=element('div','');eventList.className='paleomap-tectonic-events';
  host.classList.add('paleomap-tectonics');
- host.append(title,toggles,status,legend,description,citations,mechanism,markerNote,eventList);
+ host.append(title,unavailable,toggles,status,legend,description,citations,mechanism,markerNote,eventList);
  let currentTopology,sourceAge,lastLang,lastActive,lastRequested,failed=false;
- const selected=()=>boundary.input.checked||names.input.checked;
- const showContext=()=>context.input.checked;
+ const selected=()=>!toggles.disabled&&(boundary.input.checked||names.input.checked);
+ const showContext=()=>!toggles.disabled&&context.input.checked;
  const visibleLayers=()=>({boundary:boundary.input.checked,names:names.input.checked,
   context:showContext(),category:category.value});
  const copyFor=lang=>copy[lang]||copy.en;
@@ -232,7 +235,7 @@ export function mountTectonics(host,{getState,scheduleDraw}){
   if(lastLang!==lang){lastLang=lang;localize(lang);}
   categoryLabel.hidden=!names.input.checked;
   status.hidden=!selected();
-  legend.hidden=!boundary.input.checked;
+  legend.hidden=toggles.disabled||!boundary.input.checked;
   description.hidden=citations.hidden=!selected();
   eventList.hidden=mechanism.hidden=markerNote.hidden=!showContext();
   if(showContext()){
@@ -279,5 +282,12 @@ export function mountTectonics(host,{getState,scheduleDraw}){
   });
  }
  const {age,lang}=getState();refresh(age,lang);
- return {paint,refresh,snapshot};
+ function setAvailable(available,reason){
+  const changed=toggles.disabled===available;
+  toggles.disabled=!available;
+  unavailable.hidden=available;
+  if(!available&&unavailable.textContent!==reason)unavailable.textContent=reason;
+  if(changed){const {age,lang,mode}=getState();refresh(mode==='modern'?0:age,lang);}
+ }
+ return {paint,refresh,setAvailable,snapshot};
 }

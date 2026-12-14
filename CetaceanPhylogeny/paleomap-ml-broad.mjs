@@ -4,7 +4,8 @@ const within=(value,low,high)=>Math.max(low,Math.min(high,value));
 
 export function broadCoastalHeight(fit,spatial,before,younger,older,after,baseline,estimate,influence,released){
  const distance=Math.abs(younger-older);
- if(distance<=fit.gateStart)return released;
+ const settings=fit.shallow&&Math.min(Math.abs(younger),Math.abs(older))<=fit.shallow.limit?fit.shallow:fit;
+ if(distance<=settings.gateStart)return released;
  const lower=Math.min(younger,older),upper=Math.max(younger,older);
  let score=0;
  for(let i=0;i<spatial.length;i++)score+=spatial[i]*fit.weights[i];
@@ -20,8 +21,8 @@ export function broadCoastalHeight(fit,spatial,before,younger,older,after,baseli
    node=fit.nodes[node+(features[feature]<=threshold?2:3)]*4;
   }
  }
- const calibrated=within(estimate+influence*(fit.amplitude*Math.tanh(logit+fit.shift)-estimate),lower,upper);
- const height=released+smooth((distance-fit.gateStart)/fit.gateSpan)*(calibrated-released);
+ const calibrated=within(estimate+influence*(settings.amplitude*Math.tanh(logit+settings.shift)-estimate),lower,upper);
+ const height=released+smooth((distance-settings.gateStart)/settings.gateSpan)*(calibrated-released);
  // Smoothly retain most of the released magnitude when the signs agree.
  const retention=fit.retention*smooth(released*height/fit.productScale);
  return height+retention*(released-height);
@@ -34,11 +35,14 @@ uniform int u_broadRoots[72];
 uniform vec4 u_broadWeights[7];
 uniform vec2 u_broadTail;
 uniform vec4 u_broadSettings;
+uniform vec4 u_broadShallowSettings;
+uniform float u_broadShallowLimit;
 uniform vec4 u_broadQuality;
 
 float broadCoastalHeight(vec4 spatial[8],vec4 v,float a,float b,float baseline,float estimate,float influence,float released) {
  float distance=abs(a-b);
- if(distance<=u_broadSettings.x)return released;
+ vec4 settings=min(abs(a),abs(b))<=u_broadShallowLimit?u_broadShallowSettings:u_broadSettings;
+ if(distance<=settings.x)return released;
  float lower=min(a,b),upper=max(a,b);
  float prior=dot(u_broadTail,spatial[7].xy);
  for(int i=0;i<7;i++)prior+=dot(u_broadWeights[i],spatial[i]);
@@ -60,8 +64,8 @@ float broadCoastalHeight(vec4 spatial[8],vec4 v,float a,float b,float baseline,f
    node=int(features[index/4][index%4]<=branch.y?branch.z:branch.w);
   }
  }
- float corrected=clamp(mix(estimate,u_broadSettings.z*tanh(logit+u_broadSettings.w),influence),lower,upper);
- float height=mix(released,corrected,smoothstep(0.,1.,(distance-u_broadSettings.x)/u_broadSettings.y));
+ float corrected=clamp(mix(estimate,settings.z*tanh(logit+settings.w),influence),lower,upper);
+ float height=mix(released,corrected,smoothstep(0.,1.,(distance-settings.x)/settings.y));
  return mix(height,released,u_broadQuality.z*smoothstep(0.,1.,released*height/u_broadQuality.w));
 }
 `;

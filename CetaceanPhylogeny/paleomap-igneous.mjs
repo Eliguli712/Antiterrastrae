@@ -36,6 +36,10 @@ export function mountIgneous(host,{language,requestDraw,popup,getState,focusMode
  const asthenosphere=node('select'),asthenosphereText=node('span'),explain=node('p'),present=node('button');
  const depthTitle=node('h3'),references=node('p');
  asthenosphere.id='asthenosphere-field';
+ present.id='asthenosphere-present';
+ present.className='asthenosphere-present';
+ asthenosphere.setAttribute('aria-describedby','asthenosphere-note');
+ explain.id='asthenosphere-note';
  for(const name of ['off','depth','speed'])asthenosphere.add(new Option('',name));
  references.className='igneous-actions fine';legend.className='igneous-legend';
  for(const element of [status,description,explain])element.className='fine muted';
@@ -92,7 +96,8 @@ export function mountIgneous(host,{language,requestDraw,popup,getState,focusMode
   modern.disabled=!row||!published(row).length&&!row.centre&&!row.localities?.length;
   historical.disabled=!row;
   download.disabled=!data;
-  present.hidden=field==='off'||age===0;
+  asthenosphere.disabled=age!==0;
+  present.hidden=age===0;
   legend.hidden=legendLabel.hidden=field==='off'||age!==0;
   if(!legend.hidden){
    const settings=asthenosphereLegend(field);
@@ -169,7 +174,11 @@ export function mountIgneous(host,{language,requestDraw,popup,getState,focusMode
   focusAge(row.anchorMa,mapBoundsCentre(geometryBounds(mapped)));
   show(row,null,{from:historical});
  });
- present.addEventListener('click',()=>focusPresent());
+ present.addEventListener('click',()=>{
+  if(asthenosphere.value==='off')asthenosphere.value='depth';
+  focusPresent();
+  load();
+ });
  download.addEventListener('click',()=>{
   if(!data)return;
   const features=[];
@@ -256,6 +265,11 @@ export function mountIgneous(host,{language,requestDraw,popup,getState,focusMode
    refresh();
   },
   activate,localize,
+  setAsthenosphere(value){
+   asthenosphere.value=value;
+   if(value==='off'){refresh();requestDraw();}
+   else load();
+  },
   sample(point,state){
    const field=asthenosphere.value;
    if(!litho||frameAge(state)!==0||field==='off')return null;

@@ -319,6 +319,9 @@ class WebGLMap {
   this.uniform('u_broadWeights[0]','4fv',fit.weights.slice(0,28));
   this.uniform('u_broadTail','2fv',fit.weights.slice(28));
   this.uniform('u_broadSettings','4f',fit.gateStart,fit.gateSpan,fit.amplitude,fit.shift);
+  const shallow=fit.shallow??fit;
+  this.uniform('u_broadShallowSettings','4f',shallow.gateStart,shallow.gateSpan,shallow.amplitude,shallow.shift);
+  this.uniform('u_broadShallowLimit','1f',fit.shallow?.limit??-1);
   this.uniform('u_broadQuality','4f',fit.intercept,fit.priorAmplitude,fit.retention,fit.productScale);
   this.broadCoastalFit=fit;
  }

@@ -223,5 +223,10 @@ export function mountPlateModel(host,{language,requestDraw,temperature,showClima
  toggle.addEventListener('change',()=>{picker.hidden=status.hidden=!toggle.checked;if(!toggle.checked)popup.close('plate');requestDraw();});
  localize();
  const snapshot=()=>toggle.checked?async(ctx,camera,age)=>paintFrame(ctx,camera,await loadFrame(atAge(age))):null;
- return {paint,activate,localize,snapshot};
+ function setVisible(visible){
+  if(toggle.checked===visible)return;
+  toggle.checked=visible;
+  toggle.dispatchEvent(new Event('change'));
+ }
+ return {paint,activate,localize,setVisible,snapshot};
 }

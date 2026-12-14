@@ -343,9 +343,12 @@ export function createCirculationLayers(host,{requestDraw,language='en',currentV
  if (!host) return {paint(){},setLanguage(){},snapshot:()=>()=>{}};
  const shell = document.createElement('details');
  shell.className='circulation-scenarios';
- shell.innerHTML='<summary data-circulation="title"></summary><div class="circulation-options"></div><p class="muted fine" data-circulation="flowKey"></p><div class="circulation-proxy" hidden><span data-circulation="proxy"></span><span data-circulation="low"></span><span class="circulation-ramp" aria-hidden="true"></span><span data-circulation="high"></span></div><p class="muted fine" data-circulation="land"></p><p class="muted fine" data-circulation="modern" hidden></p><p class="muted fine" data-circulation="modernBathymetry" hidden></p><p class="muted fine" data-circulation="method"></p><p class="muted fine" data-circulation="burstMethod" hidden></p><p class="muted fine" data-circulation="cycloneMethod" hidden></p><div class="circulation-sources"><span data-circulation="sources"></span></div>';
+ shell.innerHTML='<summary data-circulation="title"></summary><p class="muted fine layer-availability" hidden></p><fieldset class="circulation-options layer-control-group"></fieldset><p class="muted fine" data-circulation="flowKey"></p><div class="circulation-proxy" hidden><span data-circulation="proxy"></span><span data-circulation="low"></span><span class="circulation-ramp" aria-hidden="true"></span><span data-circulation="high"></span></div><p class="muted fine" data-circulation="land"></p><p class="muted fine" data-circulation="modern" hidden></p><p class="muted fine" data-circulation="modernBathymetry" hidden></p><p class="muted fine" data-circulation="method"></p><p class="muted fine" data-circulation="burstMethod" hidden></p><p class="muted fine" data-circulation="cycloneMethod" hidden></p><div class="circulation-sources"><span data-circulation="sources"></span></div>';
  host.append(shell);
  const controls=shell.querySelector('.circulation-options');
+ const unavailable=shell.querySelector('.layer-availability');
+ unavailable.id='circulation-availability';
+ controls.setAttribute('aria-describedby',unavailable.id);
  const fields={};
  for (const name of ['current','wind','westerlies','windBursts','monsoon','cyclones','productivity','animate']) {
   const label=document.createElement('label');label.className='check';
@@ -412,6 +415,18 @@ export function createCirculationLayers(host,{requestDraw,language='en',currentV
  setLanguage(language);notify();
  return {
   setLanguage,
+  setAvailable(available,reason){
+   controls.disabled=!available;
+   unavailable.hidden=available;
+   if(!available&&unavailable.textContent!==reason)unavailable.textContent=reason;
+   if(!available&&frame){clearTimeout(frame);frame=0;}
+  },
+  setLayers({current=false,monsoon=false}){
+   fields.current.checked=current;
+   fields.monsoon.checked=monsoon;
+   for(const name of ['wind','westerlies','windBursts','cyclones','productivity'])fields[name].checked=false;
+   notify();
+  },
   snapshot() {
    const selected=selection();
    const startHour=selected.animate?(performance.now()-start)*.0024:activeHour;

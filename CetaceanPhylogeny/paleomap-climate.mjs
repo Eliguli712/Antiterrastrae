@@ -270,6 +270,8 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
  const monthText=el('output');
  const month=el('div','climate-month');
  const mode=el('select');
+ mode.setAttribute('aria-describedby','paleomap-climate-availability');
+ deepNote.id='paleomap-climate-availability';
  const timeWindow=el('select');
  const selectLabel=(control)=>{
   const label=el('label');
@@ -323,7 +325,7 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
   const deep=age>55;
   hasRegional=!deep;
   modes[2].disabled=deep;
-  options.hidden=!supported;
+  mode.disabled=!supported;
   if(!supported)lastField=null;
   const enabled=supported&&mode.value!=='off';
   deepNote.hidden=!deep;
@@ -382,6 +384,14 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
   clearInterval(timer);
   timer=null;
  }
+ function setFrame(selectedAge,selectedExtent){
+  if(age===selectedAge&&extent===selectedExtent)return;
+  age=selectedAge;
+  extent=selectedExtent;
+  if(age>55)stop();
+  refresh();
+  if(mode.value!=='off'&&hasRegional&&!cache&&!error)void loadCache();
+ }
  function change(){
   if(mode.value!=='monthly')stop();
   if(mode.value!=='off'&&hasRegional)loadCache();
@@ -405,19 +415,18 @@ export function createClimateLayers(host,{requestDraw=()=>{},language:initialLan
  setLanguage(initialLanguage);
 
  return {
-  setLanguage,
+  setLanguage,setFrame,
+  setMode(value){
+   mode.value=value;
+   change();
+  },
   sample(point){
    if(lastField&&mode.value!=='off'&&(!hasRegional||mode.value!=='monthly'||cache))return temperatureAt(point,lastField);
   },
   paint(ctx,camera,options){
    const selectedAge=Math.max(0,options.age??0);
    const selectedExtent=options.extent??'all';
-   if(age!==selectedAge||extent!==selectedExtent){
-    age=selectedAge;
-    extent=selectedExtent;
-    refresh();
-    if(mode.value!=='off'&&hasRegional&&!cache&&!error)void loadCache();
-   }
+   setFrame(selectedAge,selectedExtent);
    if(age>OLD_CLIMATE_LIMIT||mode.value==='off'||hasRegional&&mode.value==='monthly'&&!cache)return;
    const range=temperatureWindow(age,Number(timeWindow.value),extent);
    const month=mode.value==='annual'||!hasRegional?null:monthIndex();
