@@ -69,15 +69,19 @@
   const translations = {
     zh: {title:'访问统计', labels:['全站在线','本页在线','全站累计','本页累计'],
       definition:'在线按最近两分半内发送信号的可见标签页估计。',
-      resumed:(date,baseline,pageHasBaseline)=>baseline
-        ? `计数于 ${date} 恢复。全站累计包含 ${baseline} 的已核实记录，停用期间的访问无法补计。${pageHasBaseline ? '本页累计也包含同日的已核实记录。' : '本页从恢复时起计。'}`
-        : `全站和本页均从 ${date} 起计。`,
+      resumed:(date,baseline,pageHasBaseline,source)=>source==='blob'
+        ? `计数于 ${date} 迁移。全站累计接续原存储。${pageHasBaseline ? '本页累计也接续原记录。' : '本页从迁移时起计。'}`
+        : baseline
+          ? `计数于 ${date} 恢复。全站累计包含 ${baseline} 的已核实记录，停用期间的访问无法补计。${pageHasBaseline ? '本页累计也包含同日的已核实记录。' : '本页从恢复时起计。'}`
+          : `全站和本页均从 ${date} 起计。`,
       stale:'暂时无法刷新', snapshot:'最近可用记录', online:'在线', visits:'次访问', byDevice:'按设备分类的独立会话数据'},
     en: {title:'Visitor activity', labels:['Site online','Page online','Site visits','Page visits'],
       definition:'Online estimates visible tabs active within 2½ minutes.',
-      resumed:(date,baseline,pageHasBaseline)=>baseline
-        ? `Counting resumed on ${date}. The site total includes a verified snapshot from ${baseline} and omits unrecorded activity during the outage. ${pageHasBaseline ? 'The page total includes its snapshot from the same date.' : 'This page is counted from the restart.'}`
-        : `Site and page visits are counted from ${date}.`,
+      resumed:(date,baseline,pageHasBaseline,source)=>source==='blob'
+        ? `Counting moved to the new database on ${date}. The site total carries forward the original count. ${pageHasBaseline ? 'The page total also carries forward its original count.' : 'This page is counted from the migration.'}`
+        : baseline
+          ? `Counting resumed on ${date}. The site total includes a verified snapshot from ${baseline} and omits unrecorded activity during the outage. ${pageHasBaseline ? 'The page total includes its snapshot from the same date.' : 'This page is counted from the restart.'}`
+          : `Site and page visits are counted from ${date}.`,
       stale:'Update unavailable', snapshot:'Last available reading', online:'online', visits:'visits', byDevice:'Distinct visits by device · data'}
   };
   const details = document.createElement('details');
@@ -122,9 +126,9 @@
   const anchor = document.querySelector('footer');
   if (anchor) anchor.before(details);
   else document.body.append(details);
-  // Exact legacy counters from the December 1 public aggregate report.
-  const published = {at:Date.parse('2026-12-01T14:08:38.489Z'), siteVisits:160};
-  const publishedPages = {'/':47, '/orca/gallery':6};
+  // Precise counts from the last verified public aggregate before cutover.
+  const published = {at:Date.parse('2026-12-14T20:49:21.235Z'), siteVisits:634};
+  const publishedPages = {'/':221, '/orca/gallery':6};
   const cacheKey = 'liveorca_last_counts:' + path;
   const siteCacheKey = 'liveorca_last_site_visits';
   const validCount = n => Number.isSafeInteger(n) && n >= 0;
@@ -132,7 +136,7 @@
     const resumedAt=typeof value?.resumedAt==='string' ? Date.parse(value.resumedAt) : NaN;
     const baselineAt=typeof value?.baselineAt==='string' ? Date.parse(value.baselineAt) : null;
     if (!Number.isFinite(resumedAt) || baselineAt!==null && (!Number.isFinite(baselineAt) || baselineAt>resumedAt)) return null;
-    return {resumedAt:value.resumedAt,baselineAt:value.baselineAt??null,pageHasBaseline:value.pageHasBaseline===true};
+    return {resumedAt:value.resumedAt,baselineAt:value.baselineAt??null,pageHasBaseline:value.pageHasBaseline===true,source:value.source==='blob'?'blob':'snapshot'};
   }
   function cachedRecord(key) {
     try {
@@ -168,7 +172,7 @@
     const timestamp = new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short'}).format(updatedAt);
     const day = new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'America/New_York'});
     const scope = coverage ? copy.resumed(day.format(Date.parse(coverage.resumedAt)),
-      coverage.baselineAt ? day.format(Date.parse(coverage.baselineAt)) : null,coverage.pageHasBaseline) : '';
+      coverage.baselineAt ? day.format(Date.parse(coverage.baselineAt)) : null,coverage.pageHasBaseline,coverage.source) : '';
     note.textContent = [copy.definition,scope,stale ? `${copy.snapshot} · ${timestamp}. ${copy.stale}.` : ''].filter(Boolean).join(' ');
     cells.forEach(({term,value},index) => {
       term.textContent = copy.labels[index];
