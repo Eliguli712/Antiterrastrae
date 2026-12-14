@@ -4,6 +4,7 @@ const gapeCases=[5,15,25,35,45,55];
 const forceLength=[495,960,1209,1320,1281,1093];
 const constantMuscle=[1053,1220,1285,1320,1329,1324];
 const reference={anterior:1602,posterior:3131};
+const poisson=.30;
 
 export function closingCapacity(gape,position,mass,curve='length'){
  if(!Object.hasOwn(reference,position)||!Number.isFinite(gape)||gape<5||gape>55||
@@ -33,12 +34,21 @@ export function contactEstimate({gape,position,mass,curve,gap,thickness,alignmen
 
 export function fixedContactResponse(normal,modulusMPa,slideMm,friction){
  if(!normal?.withinHertz || ![modulusMPa,slideMm,friction].every(Number.isFinite) ||
-    slideMm<0 || friction<0)return null;
- const poisson=.30;
+    modulusMPa<=0 || slideMm<0 || friction<0 || friction>1)return null;
+ if(normal.force===0)return {shearForce:0,axialEquivalent:0,lateralTensile:0,slip:false};
  const effectiveShear=modulusMPa*1e6*(1-poisson)/(2*(2-poisson));
- // Two identical elastic interfaces in series, capped by Coulomb slip.
- const stickForce=4*effectiveShear*normal.contactRadius*slideMm/1000;
- const shearForce=Math.min(stickForce,friction*normal.force);
+ // Cattaneo–Mindlin monotonic tangential displacement at constant normal load.
+ // For two identical interfaces in series, double 3μP/(16G*a).
+ const frictionLimit=friction*normal.force;
+ const fullSlipMm=1000*3*frictionLimit/(8*effectiveShear*normal.contactRadius);
+ const mobilized=fullSlipMm>0?Math.min(1,slideMm/fullSlipMm):0;
+ const shearForce=frictionLimit*(mobilized===1?1:-Math.expm1(1.5*Math.log1p(-mobilized)));
+ // Hamilton–Goodman surface stress from the outer traction minus the
+ // corrective stick disk (c²/a²=1-mobilized), evaluated at the trailing edge.
+ const edge=1+poisson/4;
+ const tangentialEdge=edge*Math.asin(Math.sqrt(mobilized))+
+  Math.sqrt(mobilized*(1-mobilized))*(1-poisson/4+poisson*mobilized/2);
+ const lateralTensile=normal.pressure*((1-2*poisson)/3+friction*tangentialEdge);
  let axialEquivalent=0;
  for(let index=0;index<=120;index++){
   const z=index/40;
@@ -46,5 +56,5 @@ export function fixedContactResponse(normal,modulusMPa,slideMm,friction){
   const radial=(1+poisson)*(1-z*Math.atan2(1,z))-.5*inverse;
   axialEquivalent=Math.max(axialEquivalent,normal.pressure*Math.abs(inverse-radial));
  }
- return {shearForce,axialEquivalent,slip:stickForce>friction*normal.force};
+ return {shearForce,axialEquivalent,lateralTensile,slip:slideMm>0&&slideMm>=fullSlipMm};
 }

@@ -1,0 +1,21 @@
+{
+  "url": "./megalodon-exterior.mtx.gz",
+  "sha256": "36ea57a238c50ac9e19b5d4d76d22f7ae5d3bcd921738d5257b4044374a2c0b8",
+  "bytes": 24368417,
+  "decodedBytes": 50098152,
+  "vertices": 1669938,
+  "triangles": 3339872,
+  "codecMaxErrorMm": 0.0004814258366367406,
+  "codecP99ErrorMm": 0.0004477961017326797,
+  "sourceTransferP95Mm": 0.022045407685046536,
+  "sourceTransferMaxMm": 0.33938473742936626,
+  "sourceSha256": "75df97cfec314c89013ecabd038090bdec9950f9e73fc44d99c9b42cd1de1830",
+  "registrationSha256": "2f8eac2883d479400022c130ab90abc1f6b27060aaa5d8b009c3f3b96838976d",
+  "registrationFit": {
+    "projectedFootprintSamples": 222,
+    "areaWeightedRmsGapMm": 0.8742817278966996,
+    "largestGapMm": 2.4020046640145813
+  },
+  "frame": "Figure 8 rigid rotation applied to scanner coordinates relative to the root-centre datum",
+  "source": "CT-derived closed exterior from two measured thin-axis heights. The 18 \u00b5m scan and the 36 \u00b5m generating grid are unchanged."
+}

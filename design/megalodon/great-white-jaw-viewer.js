@@ -1,5 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import {subdivideJaw} from './great-white-jaw-detail.js';
+import {figure8Placement} from './great-white-jaw-registration.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 
 const DEG = Math.PI/180;
@@ -16,6 +17,11 @@ const cusp={
 };
 const axisZ=new THREE.Vector3(0,0,1);
 const axisX=new THREE.Vector3(1,0,0);
+const crownAxis=new THREE.Vector3(0,-1,0);
+const protectedJawPoints=[
+ ...Object.values(cusp).flatMap(({fixed,moving})=>[fixed,moving]),
+ ...figure8Placement.seatCenters.map(p=>new THREE.Vector3(...p)),
+];
 
 function articulated(point,angle){
  const y=point.y-hinge.x,z=point.z-hinge.y;
@@ -88,6 +94,7 @@ export default function createViewer(host,buffer) {
  scene.add(jaw);
  toothGeometry.computeBoundingBox();
  const originalSize=toothGeometry.boundingBox.getSize(new THREE.Vector3());
+ const specimenCenter=toothGeometry.boundingBox.getCenter(new THREE.Vector3());
  toothGeometry.center();
  const tooth = new THREE.Mesh(toothGeometry,new THREE.MeshStandardMaterial({
   color:0xefb245,roughness:.38,metalness:.13,emissive:0x241300,emissiveIntensity:.18,
@@ -97,17 +104,34 @@ export default function createViewer(host,buffer) {
  rotationBody.add(tooth);
  testBody.add(rotationBody);
  scene.add(testBody);
- let uploaded,highGeometry;
+ let uploaded,highGeometry,detailMode='native',registrationMode=false;
  function setDetail(value){
-  if(value==='high')highGeometry??=subdivideJaw(jawGeometry);
-  jaw.geometry=value==='high'?highGeometry:jawGeometry;
+  detailMode=value;
+  if(value==='high')highGeometry??=subdivideJaw(jawGeometry,protectedJawPoints);
+  jaw.geometry=registrationMode||value!=='high'?jawGeometry:highGeometry;
   draw();
  }
  function setBody(object){
   if(uploaded)rotationBody.remove(uploaded);
   uploaded=object;
   if(uploaded)rotationBody.add(uploaded);
-  tooth.visible=!uploaded;
+  if(uploaded)uploaded.visible=!registrationMode;
+  tooth.visible=registrationMode||!uploaded;
+  draw();
+ }
+ function setSpecimen({positions,indices,mesh}){
+  const detail=new THREE.BufferGeometry();
+  detail.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  detail.setIndex(new THREE.BufferAttribute(indices,1));
+  detail.computeBoundingBox();
+  detail.boundingBox.getCenter(specimenCenter);
+  detail.computeVertexNormals();
+  tooth.geometry.dispose();
+  tooth.geometry=detail;
+  tooth.position.copy(specimenCenter).negate();
+  host.dataset.specimenTriangles=String(mesh.triangles);
+  host.dataset.specimenBytes=String(mesh.bytes);
+  if(registrationMode)positionRegisteredSpecimen();
   draw();
  }
  const seatMarkerMaterial = new THREE.MeshBasicMaterial({color:0x73e8dc});
@@ -115,6 +139,19 @@ export default function createViewer(host,buffer) {
  scene.add(markers);
  const seatMarkerGeometry = new THREE.SphereGeometry(.0026,14,10);
  for(let i=0;i<2;i++)markers.add(new THREE.Mesh(seatMarkerGeometry,seatMarkerMaterial));
+ const seats=new THREE.Group();
+ const seatPositions=new Float32Array(figure8Placement.seatSamples);
+ for(const [start,end,col] of [
+  [0,figure8Placement.leftSeatSamples*3,0xff9bd1],
+  [figure8Placement.leftSeatSamples*3,seatPositions.length,0x9ef4ec],
+ ]){
+  const dots=new THREE.BufferGeometry();
+  dots.setAttribute('position',new THREE.BufferAttribute(seatPositions.subarray(start,end),3));
+  const dotMaterial=new THREE.PointsMaterial({color:col,size:4,sizeAttenuation:false,depthTest:false});
+  seats.add(new THREE.Points(dots,dotMaterial));
+ }
+ seats.visible=false;
+ scene.add(seats);
  const patch=new THREE.Group();
  const contactColors=[0xf18d66,0xf6be69,0xf7e396,0xffffd7];
  for(const color of contactColors){
@@ -173,9 +210,19 @@ export default function createViewer(host,buffer) {
   const angle=(closeTurn+opening)*DEG;
   const stationary=cusp[position].fixed,moving=articulated(cusp[position].moving,angle);
   const size=dimensions??originalSize.toArray();
-  return {stationary,moving,gap:stationary.distanceTo(moving),thickness:size[layout==='transverse'?0:2],angle};
+  const axis=layout==='transverse'?0:layout==='longitudinal'?1:2;
+  return {stationary,moving,gap:stationary.distanceTo(moving),thickness:size[axis],angle};
  }
  function pose(opening,progress,position,layout,dimensions){
+  if(registrationMode){
+   registrationMode=false;
+   host.dataset.jawPlacement='bite';
+   if(uploaded)uploaded.visible=true;
+   tooth.visible=!uploaded;
+   jaw.geometry=detailMode==='high'?highGeometry:jawGeometry;
+  }
+  seats.visible=false;
+  markers.visible=arrow.visible=true;
   const {stationary,moving,angle}=contactGeometry(opening,position,layout,dimensions);
   gape.value=angle;
   const normal=moving.clone().sub(stationary).normalize();
@@ -185,6 +232,7 @@ export default function createViewer(host,buffer) {
   testBody.quaternion.setFromUnitVectors(axisZ,normal);
   rotationBody.quaternion.identity();
   if(layout==='transverse')rotationBody.quaternion.setFromUnitVectors(axisX,axisZ);
+  if(layout==='longitudinal')rotationBody.quaternion.setFromUnitVectors(crownAxis,axisZ);
   arrow.position.copy(moving).addScaledVector(normal,.04);
   arrow.setDirection(normal.clone().negate());
   markers.children[0].position.copy(stationary);
@@ -193,8 +241,26 @@ export default function createViewer(host,buffer) {
   patch.quaternion.setFromUnitVectors(axisZ,normal);
   draw();
  }
+ function positionRegisteredSpecimen(){
+  testBody.position.set(...figure8Placement.location).add(specimenCenter);
+  testBody.quaternion.identity();
+  rotationBody.quaternion.identity();
+ }
+ function showRegistration(){
+  registrationMode=true;
+  host.dataset.jawPlacement='figure8';
+  gape.value=0;
+  jaw.geometry=jawGeometry;
+  positionRegisteredSpecimen();
+  focus.set(...figure8Placement.location);
+  if(uploaded)uploaded.visible=false;
+  tooth.visible=true;
+  seats.visible=true;
+  markers.visible=arrow.visible=patch.visible=false;
+  view(true);
+ }
  function showContact(model,enabled){
-  patch.visible=Boolean(enabled&&model?.force>0);
+  patch.visible=Boolean(!registrationMode&&enabled&&model?.force>0);
   if(patch.visible)patch.children.forEach((ring,index)=>
    ring.scale.setScalar(Math.max(.0001,model.contactRadius*(1-index*.23))));
   draw();
@@ -236,7 +302,8 @@ export default function createViewer(host,buffer) {
   }
   if(stressMesh)stressMesh.visible=stressMode;
   jaw.visible=testBody.visible=markers.visible=arrow.visible=!stressMode;
-  if(stressMode)patch.visible=false;
+  seats.visible=!stressMode&&registrationMode;
+  if(stressMode||registrationMode)patch.visible=markers.visible=arrow.visible=false;
   draw();
  }
  controls.addEventListener('change',draw);
@@ -252,8 +319,10 @@ export default function createViewer(host,buffer) {
   draw();
  });
  host.append(renderer.domElement);
+ host.dataset.specimenTriangles=String(toothGeometry.index.count/3);
+ host.dataset.jawPlacement='bite';
  new ResizeObserver(resize).observe(host);
  resize();
  view(false);
- return {pose,contactGeometry,view,showStress,showContact,setBody,setDetail};
+ return {pose,contactGeometry,view,showStress,showContact,showRegistration,setBody,setDetail,setSpecimen};
 }

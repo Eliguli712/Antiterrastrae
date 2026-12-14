@@ -1,4 +1,5 @@
 import {contactEstimate,fixedContactResponse} from './great-white-jaw-contact.js';
+import {preloadJawReference,preloadJawTooth} from './great-white-jaw-assets.js';
 
 const section = document.querySelector('#great-white-jaw');
 const model = section.querySelector('[data-jaw-model]');
@@ -20,14 +21,29 @@ const camera=pick('camera'),detail=pick('detail'),input=pick('import'),unit=pick
 const mass=pick('mass'),density=pick('density'),modulus=pick('modulus'),radius=pick('radius'),curve=pick('curve'),clear=pick('clear');
 const capacity=pick('capacity'),gap=pick('gap'),pressure=pick('pressure'),weight=pick('weight');
 const shear=pick('shear'),axial=pick('axial'),slide=pick('slide'),friction=pick('friction'),autoTest=pick('auto-test');
+const tensile=pick('tensile'),preset=pick('preset'),registration=pick('registration'),geometryNote=pick('geometry-note');
 const cases=['anterior','posterior'];
+const comparison=Object.fromEntries(cases.map(site=>[site,{
+ row:pick(site+'-row'),
+ normal:pick(site+'-normal'),
+ shear:pick(site+'-shear'),
+ tensile:pick(site+'-tensile'),
+}]));
+const presets={
+ anterior:{gape:5,site:'anterior',sideDisplacement:0},
+ posterior:{gape:15,site:'posterior',sideDisplacement:.3},
+ reference:{gape:35,site:'auto',sideDisplacement:.1},
+};
 const rangeNote=pick('range-note'),importNote=pick('import-note');
 const copy = {
  en:{
-  contactApproximation:'Elastic contact estimate. Reported pressures use an equivalent contact radius and the supplied modulus.',
-  contactOutside:'The contact patch exceeds the small-contact regime. Peak pressure is outside the Hertz model’s stated range.',
+  contactApproximation:'Results use a local elastic model and the selected contact properties.',
+  contactOutside:'The ratio of patch radius to curvature radius exceeds 0.25. The local elastic stress and side force are unavailable.',
   noContact:'The body does not contact both opposing surfaces at this gape and insertion.',
-  shearSlip:'Shear reaches the friction limit at the selected displacement.',
+  shearSlip:'The contact reaches the friction limit at the selected displacement.',
+  invalidContact:'Enter valid contact properties to calculate the response.',
+  detailedTooth:'CT-derived exterior',triangles:'triangles',
+  meshFallback:'The archival tooth mesh is displayed. The high-resolution exterior could not load.',
   meshReading:'Reading local mesh…',meshUnavailable:'A closed single-shell volume is needed for a mass estimate.',
   fileLimit:'Local preview · up to 40 MiB and 500,000 triangles. Volume check up to 120,000 triangles.',
   stressLoading:'Loading archived finite-element stresses…' ,stressError:'The archived stress field could not load.',
@@ -42,25 +58,33 @@ const copy = {
   intro:'使用复位后的上下颌选择前部或后部咬合位置。可调整张口角、放置模型和接触参数。',
   camera:'相机',oblique:'斜视',front:'正视',side:'侧视',detail:'显示网格',native:'存档网格 · 281,280',high:'插值网格 · 1,125,120',
   settings:'模型与接触设置',import:'导入本地 OBJ、3MF 或 STL',units:'导入单位',automatic:'自动',
-  alignment:'试样方向',vertical:'竖轴沿咬合方向',transverse:'宽轴沿咬合方向',sharkMass:'鲨鱼体重（kg）',bodyDensity:'试样密度（g/cm³）',
+  alignment:'试样方向',vertical:'竖轴沿咬合方向',transverse:'宽轴沿咬合方向',longitudinal:'长轴沿咬合方向',sharkMass:'鲨鱼体重（kg）',bodyDensity:'试样密度（g/cm³）',
   contactModulus:'等效接触模量（MPa）',contactRadius:'等效接触半径（mm）',muscleCurve:'张口角力曲线',
-  lengthCurve:'力–长度响应',constantCurve:'恒定肌力',clear:'使用参考牙齿',contactForce:'就位后的估计接触反力',capacity:'闭颌力上限',
+  lengthCurve:'力–长度响应',constantCurve:'恒定肌力',clear:'使用参考牙齿',contactForce:'局部法向咬合力',capacity:'闭颌力上限',
   gap:'两侧牙尖间距',contactPressure:'峰值接触压力',bodyWeight:'导入模型质量',
-  contactApproximation:'弹性接触估计。压力采用等效接触半径和给定模量。',
-  contactOutside:'接触斑超出小接触假设，峰值压力超出赫兹模型的适用范围。',
+  contactApproximation:'结果由局部弹性接触模型根据所选参数计算。',
+  contactOutside:'接触斑半径与曲率半径之比超过 0.25。该工况无法给出局部应力和侧拉力。',
   noContact:'在当前张口角和插入进度下，模型尚未接触两侧。',
   shearSlip:'当前剪切位移下，接触切向力达到摩擦上限。',
+  invalidContact:'请填写有效的接触参数以计算响应。',
+  detailedTooth:'CT 重建牙齿外表面',triangles:'个三角面',
+  meshFallback:'高精度外表面加载失败，当前显示存档牙齿网格。',
   auto:'自动选位',autoTest:'就位并测试前后牙区',autoPosition:'自动选用',compare:'同一工况下的前部与后部',
-  normalForce:'法向力',shearForce:'剪切力',axial:'轴线峰值等效应力',slide:'固定边界剪切位移（mm）',friction:'摩擦系数',
-  contactModel:'固定牙尖的对称接触。切向位移、摩擦及法向压力为简化弹性模型，等效应力取接触轴线的法向应力解。',
+  normalForce:'法向力',shearForce:'侧拉力',lateralTensile:'接触斑后缘侧向拉应力',lateralTensileShort:'侧向拉应力',
+  axial:'轴线峰值等效应力',slide:'固定边界剪切位移（mm）',friction:'摩擦系数',
+  modelPreset:'模型工况预设',presetAnterior:'前部咬合 · 5°',presetPosterior:'后部侧拉 · 15°',presetReference:'文献张角对照 · 35°',presetCustom:'自定义工况',
+  contactModel:'模型采用两处相同的圆形接触，牙尖固定，泊松比取 0.30。先施加法向载荷，再单向增加侧移。侧向拉应力取接触斑后缘、沿侧移方向的应力，轴线等效应力取法向载荷解。各接触界面按弹性半空间处理。预设的模量、曲率半径和摩擦系数为示例参数。',
   meshReading:'正在读取本地模型…',meshUnavailable:'质量估计需要可核验的封闭单壳体积。',
   fileLimit:'本地预览支持 40 MiB 与 50 万三角面以内的文件。体积核验上限为 12 万三角面。',
   gapePaper:'张口角测算 · Ferrara 等（2011）',
+  dispPaper:'切向加载 · Eriten 等（2010）',edgePaper:'接触边缘应力 · Hamilton 与 Goodman（1966）',
   opening:'示意张颌角',insertion:'化石牙齿插入',bite:'咬合位置',anterior:'前部',posterior:'后部',
   reference:'35° 张口时的参考值 · 2.5 米、240 千克大白鲨',
-  scope:'演示将馆藏扫描中的两排牙齿复位为相向。Wroe 等提供 35° 前后闭颌力基准，Ferrara 等的 5–55° 相对曲线用于两处，体重按等比例缩放的 2/3 次方换算。存档应力场使用原有限元求解几何。',
+  scope:'演示将馆藏扫描中的两排牙齿复位为相向。张角工况使用示意性的前后牙尖，图 8 牙根配准可单独查看。Wroe 等提供 35° 前后闭颌力基准，Ferrara 等的 5–55° 相对曲线用于两处，体重按等比例缩放的 2/3 次方换算。存档应力场使用原有限元求解几何。',
   source:'奥克兰博物馆大白鲨颌骨（2016）',preprint:'牙齿配准 · 图 8',paper:'咬合力原论文 · Wroe 等（2008）',
-  play:'播放插入',pause:'暂停插入',reset:'重置视图',seat:'查看牙根支撑区',
+  play:'播放插入',pause:'暂停插入',reset:'重置视图',seat:'聚焦当前咬合位置',registration:'图 8 牙根配准',
+  registrationNote:'图 8 的牙根支撑配准以 222 个对应点核验，均方根残差为 0.87 毫米。再按一次图 8 按钮返回咬合测试。',
+  nativeMeshLink:'高精度牙齿网格数据与误差',
   loading:'正在加载博物馆颌骨表面与已配准牙齿…',
   unavailable:'三维演示加载失败。下方仍可查看参考咬合力和牙齿配准论文。',
  },
@@ -72,6 +96,12 @@ const copy = {
   intro:'Öffnen Sie den Kiefer des jungen Weißen Hais und führen Sie den fossilen Zahn entlang der im Preprint registrierten Bahn zu seinen beiden Wurzelauflagen.',
   opening:'Schematische Kieferöffnung',insertion:'Einsetzen des Fossilzahns',bite:'Publizierter Bisspunkt',anterior:'Vorne',posterior:'Hinten',
   reference:'Referenz bei 35° Kieferöffnung · 2,5 m, 240 kg',
+  modelPreset:'Lastfall wählen',presetAnterior:'Vorderer Biss · 5°',presetPosterior:'Hinterer Seitenzug · 15°',presetReference:'Publizierte Öffnung · 35°',presetCustom:'Eigene Einstellungen',
+  normalForce:'Normalkraft',contactForce:'Lokale normale Bisskraft',shearForce:'Seitenzugkraft',lateralTensile:'Zugspannung am hinteren Kontaktrand',lateralTensileShort:'Zugspannung',
+  longitudinal:'Längsachse in Bissrichtung',registration:'Zahnregistrierung in Abb. 8',
+  registrationNote:'Wurzelauflagen aus Abb. 8. Drücken Sie die Taste erneut, um zur Bissprüfung zurückzukehren.',
+  detailedTooth:'Mikro-CT-Oberfläche',triangles:'Dreiecke',nativeMeshLink:'Herkunft und Genauigkeit des hochauflösenden Zahnnetzes',
+  dispPaper:'Tangentiallast · Eriten et al. (2010)',edgePaper:'Kontaktrandspannung · Hamilton und Goodman (1966)',
   scope:'Öffnung und Einsetzen sind Bewegungsdemonstrationen auf der neu vernetzten Oberfläche des Auckland Museum. Der Zahnsitz folgt der Registrierung im Preprint. Wroe et al. berechneten die Referenzkraft bei 35° an einem anderen Exemplar. Der Pfeil markiert den gewählten Bissbereich.',
   source:'Kiefer des Weißen Hais · Auckland Museum (2016)',preprint:'Zahnregistrierung · Abb. 8',paper:'Publizierte Bisskraft · Wroe et al. (2008)',
   play:'Einsetzen abspielen',pause:'Einsetzen pausieren',reset:'Ansicht zurücksetzen',seat:'Wurzelauflagen ansehen',
@@ -86,11 +116,25 @@ const copy = {
   intro:'Apri la mascella dello squalo bianco giovane e sposta il dente fossile lungo la traiettoria del preprint verso le due sedi radicolari.',
   opening:'Apertura illustrativa',insertion:'Inserimento del dente fossile',bite:'Posizione del morso pubblicata',anterior:'Anteriore',posterior:'Posteriore',
   reference:'Riferimento a 35° di apertura · 2,5 m, 240 kg',
+  modelPreset:'Configurazione di carico',presetAnterior:'Morso anteriore · 5°',presetPosterior:'Trazione laterale posteriore · 15°',presetReference:'Apertura di riferimento · 35°',presetCustom:'Configurazione personalizzata',
+  normalForce:'Forza normale',contactForce:'Forza normale locale del morso',shearForce:'Forza laterale',lateralTensile:'Tensione al bordo posteriore del contatto',lateralTensileShort:'Tensione di trazione',
+  longitudinal:'Lunghezza lungo il morso',registration:'Registrazione del dente nella fig. 8',
+  registrationNote:'Appoggi della radice della fig. 8. Premi di nuovo il pulsante per tornare alla prova di morso.',
+  detailedTooth:'Superficie da micro-CT',triangles:'triangoli',nativeMeshLink:'Provenienza e precisione della mesh del dente',
+  dispPaper:'Carico tangenziale · Eriten et al. (2010)',edgePaper:'Tensione al bordo · Hamilton e Goodman (1966)',
   scope:'I movimenti sono dimostrativi sulla superficie rimagliata dell’Auckland Museum. La posizione del dente riprende la registrazione del preprint. Wroe et al. calcolarono la forza di riferimento a 35° su un altro esemplare. La freccia indica la zona di morso selezionata.',
   source:'Mascella di squalo bianco · Auckland Museum (2016)',preprint:'Registrazione del dente · fig. 8',paper:'Forza del morso pubblicata · Wroe et al. (2008)',
   play:'Riproduci inserimento',pause:'Pausa inserimento',reset:'Ripristina vista',seat:'Osserva le sedi radicolari',
   loading:'Caricamento della superficie museale e del dente registrato…',
   unavailable:'La vista 3D non è disponibile. Le fonti rimangono accessibili qui sotto.',
+ },
+ el:{
+  modelPreset:'Προκαθορισμένη φόρτιση',presetAnterior:'Πρόσθιο δάγκωμα · 5°',presetPosterior:'Οπίσθια πλευρική έλξη · 15°',presetReference:'Δημοσιευμένη γωνία αναφοράς · 35°',presetCustom:'Προσαρμοσμένες ρυθμίσεις',
+  normalForce:'Κάθετη δύναμη',contactForce:'Τοπική κάθετη δύναμη δήξης',shearForce:'Πλευρική δύναμη',lateralTensile:'Εφελκυστική τάση στο πίσω άκρο επαφής',lateralTensileShort:'Εφελκυστική τάση',
+  longitudinal:'Διαμήκης άξονας κατά τη δήξη',registration:'Ευθυγράμμιση οδόντος στο Σχ. 8',
+  registrationNote:'Έδραση της ρίζας σύμφωνα με το Σχ. 8. Πατήστε ξανά το πλήκτρο για επιστροφή στη δοκιμή δήξης.',
+  detailedTooth:'Επιφάνεια από μικροτομογραφία',triangles:'τρίγωνα',nativeMeshLink:'Προέλευση και ακρίβεια του πλέγματος',
+  dispPaper:'Εφαπτομενική φόρτιση · Eriten κ.ά. (2010)',edgePaper:'Τάση στο άκρο επαφής · Hamilton και Goodman (1966)',
  },
 };
 for (const element of document.querySelectorAll('[data-jaw-copy]')) {
@@ -109,28 +153,39 @@ function syncLabels() {
  for (const element of document.querySelectorAll('[data-jaw-copy]')) {
   element.textContent = strings[element.dataset.jawCopy] ?? element.dataset.jawEnglish;
  }
- play.textContent = strings[playing ? 'pause' : 'play'];
- status.textContent = strings[loadState] ?? '';
+ play.textContent = strings[playing ? 'pause' : 'play'] ?? copy.en[playing ? 'pause' : 'play'];
+ status.textContent = strings[loadState] ?? copy.en[loadState] ?? '';
  syncOutputs?.();
 }
 syncLabels();
 new MutationObserver(syncLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
 async function initialize() {
- const [{ default:createViewer },response] = await Promise.all([
-  import('./great-white-jaw-viewer.js'),fetch(new URL('./great-white-jaw.bin',import.meta.url)),
+ const [{ default:createViewer },referenceBuffer] = await Promise.all([
+  import('./great-white-jaw-viewer.js'),preloadJawReference(),
  ]);
- if(!response.ok)throw new Error('Jaw geometry could not load');
- const viewer = createViewer(model,await response.arrayBuffer());
+ const viewer = createViewer(model,referenceBuffer);
  let startFrame=0,startProgress=0,animationFrame;
- let imported,importRequest,importState='';
+ let imported,importRequest,importState='',specimenFailed=false;
+ const numberFormats=new Map();
  function number(value,maximumFractionDigits=1){
-  return new Intl.NumberFormat(language(),{maximumFractionDigits}).format(value);
+  const locale=language(),key=locale+':'+maximumFractionDigits;
+  if(!numberFormats.has(key))numberFormats.set(key,new Intl.NumberFormat(locale,{maximumFractionDigits}));
+  return numberFormats.get(key).format(value);
  }
  function update(){
   const degrees=Number(opening.value),percent=Number(insertion.value);
   gapeOutput.value=degrees+'°';insertionOutput.value=percent+'%';
-  if(display.value!=='motion')return;
+  const locale=copy[language()],en=copy.en;
+  if(model.dataset.specimenBytes){
+   geometryNote.hidden=false;
+   geometryNote.textContent=(locale.detailedTooth??en.detailedTooth)+' · '+number(Number(model.dataset.specimenTriangles),0)+
+    ' '+(locale.triangles??en.triangles)+' · '+number(Number(model.dataset.specimenBytes)/1e6,2)+' MB';
+  }else if(specimenFailed){
+   geometryNote.hidden=false;
+   geometryNote.textContent=locale.meshFallback??en.meshFallback;
+  }
+  if(display.value!=='motion'||section.dataset.loadMode==='registration')return;
   const modelCases=cases.map(position=>{
    const {gap,thickness}=viewer.contactGeometry(degrees,position,alignment.value,imported?.dimensionsM);
    const normal=contactEstimate({
@@ -152,16 +207,21 @@ async function initialize() {
   gap.value=number(spacing*1000)+' mm';
   pressure.value=estimate&&(estimate.withinHertz||estimate.force===0)?number(estimate.pressure,2)+' MPa':'—';
   shear.value=response?number(response.shearForce,2)+' N':'—';
+  tensile.value=response?number(response.lateralTensile,2)+' MPa':'—';
   axial.value=response?number(response.axialEquivalent,2)+' MPa':'—';
   for(const test of modelCases){
-   pick(test.position+'-normal').value=test.normal?number(test.normal.force,1)+' N':'—';
-   pick(test.position+'-shear').value=test.response?number(test.response.shearForce,2)+' N':'—';
-   pick(test.position+'-row').classList.toggle('current',test===chosen);
+   const outputs=comparison[test.position];
+   outputs.normal.value=test.normal?number(test.normal.force,1)+' N':'—';
+   outputs.shear.value=test.response?number(test.response.shearForce,2)+' N':'—';
+   outputs.tensile.value=test.response?number(test.response.lateralTensile,2)+' MPa':'—';
+   outputs.row.classList.toggle('current',test===chosen);
   }
-  const locale=copy[language()],en=copy.en;
-  const message=estimate?.force===0?'noContact':response?.slip?'shearSlip':estimate?.withinHertz?'contactApproximation':estimate?'contactOutside':null;
+  let message='invalidContact';
+  if(estimate?.force===0)message='noContact';
+  else if(estimate&&!estimate.withinHertz)message='contactOutside';
+  else if(response)message=response.slip?'shearSlip':'contactApproximation';
   const selected=load.value==='auto'?' · '+(locale.autoPosition??'Auto-selected')+' '+(locale[position]??position):'';
-  rangeNote.textContent=(message?(locale[message]??en[message]):'')+selected;
+  rangeNote.textContent=(locale[message]??en[message])+selected;
   viewer.showContact(estimate,estimate?.withinHertz);
   const modelMass=imported?.volumeM3!=null&&density.valueAsNumber>0?imported.volumeM3*density.valueAsNumber*1000:null;
   weight.value=modelMass!=null?number(modelMass*1000,2)+' g':'—';
@@ -180,6 +240,27 @@ async function initialize() {
   cancelAnimationFrame(animationFrame);
   syncLabels();
  }
+ function usePreset(){
+  const modelCase=presets[preset.value];
+  if(!modelCase)return;
+  stop();
+  opening.value=modelCase.gape;
+  load.value=modelCase.site;
+  insertion.value=100;
+  alignment.value='longitudinal';
+  mass.value=240;
+  density.value=1.8;
+  modulus.value=80;
+  radius.value=50;
+  slide.value=modelCase.sideDisplacement;
+  friction.value=.25;
+  curve.value='length';
+  update();
+ }
+ function updateCustom(){
+  preset.value='custom';
+  update();
+ }
  function animate(timestamp){
   startFrame ||= timestamp;
   const percent = Math.min(100,startProgress+(timestamp-startFrame)/24);
@@ -188,10 +269,11 @@ async function initialize() {
   if(percent<100)animationFrame=requestAnimationFrame(animate);
   else stop();
  }
- opening.addEventListener('input',update);
- load.addEventListener('change',()=>{update();viewer.view(true,camera.value);});
- for(const control of [mass,density,modulus,radius,slide,friction])control.addEventListener('input',update);
- for(const control of [alignment,curve])control.addEventListener('change',update);
+ preset.addEventListener('change',usePreset);
+ opening.addEventListener('input',updateCustom);
+ load.addEventListener('change',()=>{updateCustom();viewer.view(true,camera.value);});
+ for(const control of [mass,density,modulus,radius,slide,friction])control.addEventListener('input',updateCustom);
+ for(const control of [alignment,curve])control.addEventListener('change',updateCustom);
  camera.addEventListener('change',()=>viewer.view(false,camera.value));
  detail.addEventListener('change',()=>viewer.setDetail(detail.value));
  async function importMesh(){
@@ -217,29 +299,39 @@ async function initialize() {
   importRequest?.abort();importRequest=null;imported?.dispose();imported=null;
   input.value='';importState='';viewer.setBody(null);update();
  });
- insertion.addEventListener('input',()=>{stop();update();});
+ insertion.addEventListener('input',()=>{stop();updateCustom();});
  reset.addEventListener('click',()=>viewer.view(false,camera.value));
  seat.addEventListener('click',()=>viewer.view(true,camera.value));
+ registration.addEventListener('click',()=>{
+  stop();
+  const active=section.dataset.loadMode!=='registration';
+  section.dataset.loadMode=active?'registration':'motion';
+  registration.setAttribute('aria-pressed',String(active));
+  if(active)viewer.showRegistration();
+  else{update();viewer.view(false,camera.value);}
+ });
  autoTest.addEventListener('click',()=>{
   stop();
   load.value='auto';
   insertion.value='100';
-  update();
+  updateCustom();
   viewer.view(true,camera.value);
  });
  play.addEventListener('click',()=>{
   if(playing){stop();return;}
+  preset.value='custom';
   startProgress = Number(insertion.value)%100;
   startFrame = 0;
   playing = true;
   syncLabels();
   animationFrame=requestAnimationFrame(animate);
  });
- const motionControls=[opening,insertion,load,play,seat,autoTest,detail,input,unit,alignment,mass,density,modulus,radius,curve,slide,friction,clear];
+ const motionControls=[preset,opening,insertion,load,play,seat,registration,autoTest,detail,input,unit,alignment,mass,density,modulus,radius,curve,slide,friction,clear];
  let request,viewVersion=0;
  display.addEventListener('change',async()=>{
   const version=++viewVersion,metric=display.value,stressMode=metric!=='motion';
   section.dataset.loadMode=stressMode?'archive':'motion';
+  registration.setAttribute('aria-pressed','false');
   stop();
   for(const control of motionControls)control.disabled=stressMode;
   field.hidden=true;
@@ -269,10 +361,20 @@ async function initialize() {
   }
  });
  for(const control of [...motionControls,camera,reset,display])control.disabled=false;
- update();
+ usePreset();
  requestAnimationFrame(()=>viewer.setDetail(detail.value));
  loadState='ready';
  status.hidden=true;
+ void preloadJawTooth().then(specimen=>{
+  if(!specimen)return;
+  viewer.setSpecimen(specimen);
+  if(section.dataset.loadMode==='registration')viewer.showRegistration();
+  update();
+ }).catch(error=>{
+  specimenFailed=true;
+  update();
+  console.warn('High-resolution reference tooth',error);
+ });
 }
 const observer = new IntersectionObserver(entries=>{
  if(!entries.some(entry=>entry.isIntersecting))return;

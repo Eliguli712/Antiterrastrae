@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 
-function smoothDisplaySurface(original,indices){
+function smoothDisplaySurface(original,indices,anchors){
  let current=original.slice(),next=new Float32Array(original.length);
  const sum=new Float32Array(original.length),degree=new Uint16Array(original.length/3);
  for(const index of indices)degree[index]+=2;
@@ -22,10 +22,12 @@ function smoothDisplaySurface(original,indices){
   }
   [current,next]=[next,current];
  }
- // Remove fine voxel stair steps without displacing the display beyond 0.75 mm.
+ // Hold sampled cusp neighbourhoods in the original scan coordinates.
+ // The rest of the visible jaw may move by at most half a 0.9 mm source voxel.
  for(let i=0;i<current.length;i+=3){
   const x=current[i]-original[i],y=current[i+1]-original[i+1],z=current[i+2]-original[i+2];
-  const ratio=Math.min(1,.00075/Math.hypot(x,y,z));
+  const protectedPoint=anchors.some(a=>Math.hypot(original[i]-a.x,original[i+1]-a.y,original[i+2]-a.z)<.00135);
+  const ratio=protectedPoint?0:Math.min(1,.00045/Math.hypot(x,y,z));
   current[i]=original[i]+ratio*x;
   current[i+1]=original[i+1]+ratio*y;
   current[i+2]=original[i+2]+ratio*z;
@@ -34,11 +36,11 @@ function smoothDisplaySurface(original,indices){
 }
 
 // This display mesh is separate from the original contact reference and FEA.
-export function subdivideJaw(geometry){
+export function subdivideJaw(geometry,anchors=[]){
  const input=geometry.getAttribute('position');
  const source=geometry.index.array;
  const points=new Float32Array((input.count+source.length)*3);
- points.set(smoothDisplaySurface(input.array,source));
+ points.set(smoothDisplaySurface(input.array,source,anchors));
  const faces=new Uint32Array(source.length*4);
  const edges=new Map();
  let count=input.count;

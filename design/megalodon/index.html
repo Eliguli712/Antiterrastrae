@@ -69,6 +69,7 @@
    <p class="great-white-jaw-status" data-jaw-status role="status">Loading the museum jaw surface and registered tooth…</p>
   </div>
   <div class="great-white-jaw-controls">
+   <p class="caption jaw-geometry-note" data-jaw-geometry-note role="status" hidden></p>
    <div class="jaw-control-grid">
     <label><span data-jaw-copy="camera">Camera</span><select data-jaw-camera disabled><option value="oblique" data-jaw-copy="oblique">Oblique</option><option value="front" data-jaw-copy="front">Front</option><option value="side" data-jaw-copy="side">Side</option></select></label>
     <label><span data-jaw-copy="detail">Display mesh</span><select data-jaw-detail disabled><option value="native" data-jaw-copy="native">Archive · 281,280</option><option value="high" data-jaw-copy="high" selected>Interpolated · 1,125,120</option></select></label>
@@ -83,20 +84,29 @@
     <div class="jaw-stress-colors"></div><output data-jaw-scale></output>
    </div>
    <div class="great-white-jaw-buttons">
-    <button type="button" data-jaw-play disabled>Play insertion</button>
+    <button class="jaw-dynamic" type="button" data-jaw-play disabled>Play insertion</button>
     <button type="button" data-jaw-reset disabled data-jaw-copy="reset">Reset view</button>
-    <button type="button" data-jaw-seat disabled data-jaw-copy="seat">Focus root seats</button>
-    <button type="button" data-jaw-auto-test disabled data-jaw-copy="autoTest">Seat and test both sites</button>
+    <button class="jaw-dynamic" type="button" data-jaw-seat disabled data-jaw-copy="seat">Focus bite position</button>
+    <button type="button" data-jaw-registration aria-pressed="false" disabled data-jaw-copy="registration">Figure 8 root-seat registration</button>
+    <button class="jaw-dynamic" type="button" data-jaw-auto-test disabled data-jaw-copy="autoTest">Seat and test both sites</button>
    </div>
-   <label><span data-jaw-copy="opening">Illustrative jaw opening</span><output for="great-white-gape" data-jaw-gape-output>20°</output><input type="range" id="great-white-gape" min="5" max="55" step="1" value="20" disabled></label>
-   <label><span data-jaw-copy="insertion">Fossil tooth insertion</span><output for="great-white-insertion" data-jaw-insertion-output>0%</output><input type="range" id="great-white-insertion" min="0" max="100" step="1" value="0" disabled></label>
-   <label><span data-jaw-copy="bite">Bite position</span><select id="great-white-bite" data-jaw-load disabled><option value="anterior" data-jaw-copy="anterior">Anterior</option><option value="posterior" data-jaw-copy="posterior">Posterior</option><option value="auto" data-jaw-copy="auto">Auto-select</option></select></label>
-   <p class="great-white-jaw-reference jaw-dynamic"><output data-jaw-force for="great-white-bite">0 N</output><span data-jaw-copy="contactForce">Estimated seated contact reaction</span></p>
+   <p class="caption jaw-registration-note" data-jaw-copy="registrationNote">The Figure 8 root-seat registration was checked against 222 matched points, with a 0.87 mm RMS residual. Press the Figure 8 button again to return to bite testing.</p>
+   <label class="jaw-dynamic jaw-preset"><span data-jaw-copy="modelPreset">Model preset</span><select data-jaw-preset disabled>
+    <option value="anterior" data-jaw-copy="presetAnterior" selected>Anterior bite · 5°</option>
+    <option value="posterior" data-jaw-copy="presetPosterior">Posterior side pull · 15°</option>
+    <option value="reference" data-jaw-copy="presetReference">Published gape comparison · 35°</option>
+    <option value="custom" data-jaw-copy="presetCustom">Custom settings</option>
+   </select></label>
+   <label class="jaw-dynamic"><span data-jaw-copy="opening">Illustrative jaw opening</span><output for="great-white-gape" data-jaw-gape-output>20°</output><input type="range" id="great-white-gape" min="5" max="55" step="1" value="20" disabled></label>
+   <label class="jaw-dynamic"><span data-jaw-copy="insertion">Fossil tooth insertion</span><output for="great-white-insertion" data-jaw-insertion-output>0%</output><input type="range" id="great-white-insertion" min="0" max="100" step="1" value="0" disabled></label>
+   <label class="jaw-dynamic"><span data-jaw-copy="bite">Bite position</span><select id="great-white-bite" data-jaw-load disabled><option value="anterior" data-jaw-copy="anterior">Anterior</option><option value="posterior" data-jaw-copy="posterior">Posterior</option><option value="auto" data-jaw-copy="auto">Auto-select</option></select></label>
+   <p class="great-white-jaw-reference jaw-dynamic"><output data-jaw-force for="great-white-bite">—</output><span data-jaw-copy="contactForce">Local normal bite force</span></p>
    <dl class="jaw-contact-results jaw-dynamic">
     <dt data-jaw-copy="capacity">Closing-force capacity</dt><dd><output data-jaw-capacity>—</output></dd>
     <dt data-jaw-copy="gap">Cusp separation</dt><dd><output data-jaw-gap>—</output></dd>
     <dt data-jaw-copy="contactPressure">Peak contact pressure</dt><dd><output data-jaw-pressure>—</output></dd>
-    <dt data-jaw-copy="shearForce">Shear force</dt><dd><output data-jaw-shear>—</output></dd>
+    <dt data-jaw-copy="shearForce">Side-pull force</dt><dd><output data-jaw-shear>—</output></dd>
+    <dt data-jaw-copy="lateralTensile">Trailing-edge tensile stress</dt><dd><output data-jaw-tensile>—</output></dd>
     <dt data-jaw-copy="axial">Peak axial equivalent stress</dt><dd><output data-jaw-axial>—</output></dd>
     <dt data-jaw-copy="bodyWeight">Imported model mass</dt><dd><output data-jaw-weight>—</output></dd>
    </dl>
@@ -104,20 +114,20 @@
    <details class="jaw-test-settings jaw-dynamic">
     <summary data-jaw-copy="compare">Compare anterior and posterior</summary>
     <table class="jaw-comparison">
-     <thead><tr><th scope="col" data-jaw-copy="bite">Bite position</th><th scope="col" data-jaw-copy="normalForce">Normal force</th><th scope="col" data-jaw-copy="shearForce">Shear force</th></tr></thead>
+     <thead><tr><th scope="col" data-jaw-copy="bite">Bite position</th><th scope="col" data-jaw-copy="normalForce">Normal force</th><th scope="col" data-jaw-copy="shearForce">Side-pull force</th><th scope="col" data-jaw-copy="lateralTensileShort">Tensile stress</th></tr></thead>
      <tbody>
-      <tr data-jaw-anterior-row><th scope="row" data-jaw-copy="anterior">Anterior</th><td><output data-jaw-anterior-normal>—</output></td><td><output data-jaw-anterior-shear>—</output></td></tr>
-      <tr data-jaw-posterior-row><th scope="row" data-jaw-copy="posterior">Posterior</th><td><output data-jaw-posterior-normal>—</output></td><td><output data-jaw-posterior-shear>—</output></td></tr>
+      <tr data-jaw-anterior-row><th scope="row" data-jaw-copy="anterior">Anterior</th><td><output data-jaw-anterior-normal>—</output></td><td><output data-jaw-anterior-shear>—</output></td><td><output data-jaw-anterior-tensile>—</output></td></tr>
+      <tr data-jaw-posterior-row><th scope="row" data-jaw-copy="posterior">Posterior</th><td><output data-jaw-posterior-normal>—</output></td><td><output data-jaw-posterior-shear>—</output></td><td><output data-jaw-posterior-tensile>—</output></td></tr>
      </tbody>
     </table>
-    <p class="caption" data-jaw-copy="contactModel">Symmetric contacts with fixed cusp locations. The shear displacement, friction and pressure use a reduced elastic model. The axial equivalent stress uses the normal-load solution.</p>
+    <p class="caption" data-jaw-copy="contactModel">Two identical circular contacts with fixed cusp locations and a Poisson ratio of 0.30. Each case seats under normal load before applying a monotonic side displacement. The tensile stress is calculated at the trailing edge in the pull direction, and the axial equivalent stress is from the normal-load solution. The analysis treats each interface as an elastic half-space. Contact modulus, curvature and friction in presets are illustrative.</p>
    </details>
    <details class="jaw-test-settings jaw-dynamic">
     <summary data-jaw-copy="settings">Model and contact settings</summary>
     <label><span data-jaw-copy="import">Load a local OBJ, 3MF or STL</span><input type="file" data-jaw-import accept=".obj,.3mf,.stl" disabled></label>
     <div class="jaw-control-grid">
      <label><span data-jaw-copy="units">Import file unit</span><select data-jaw-unit disabled><option value="auto" data-jaw-copy="automatic">Automatic</option><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option></select></label>
-     <label><span data-jaw-copy="alignment">Test body orientation</span><select data-jaw-alignment disabled><option value="vertical" data-jaw-copy="vertical">Vertical axis along bite</option><option value="transverse" data-jaw-copy="transverse">Width along bite</option></select></label>
+     <label><span data-jaw-copy="alignment">Test body orientation</span><select data-jaw-alignment disabled><option value="vertical" data-jaw-copy="vertical">Vertical axis along bite</option><option value="transverse" data-jaw-copy="transverse">Width along bite</option><option value="longitudinal" data-jaw-copy="longitudinal">Length along bite</option></select></label>
      <label><span data-jaw-copy="sharkMass">Shark mass (kg)</span><input data-jaw-mass type="number" min="1" max="12000" value="240" disabled></label>
      <label><span data-jaw-copy="bodyDensity">Test body density (g/cm³)</span><input data-jaw-density type="number" min=".01" max="30" step=".05" value="1.8" disabled></label>
      <label><span data-jaw-copy="contactModulus">Effective contact modulus (MPa)</span><input data-jaw-modulus type="number" min=".01" max="100000" step="1" value="80" disabled></label>
@@ -131,8 +141,9 @@
    </details>
   </div>
  </div>
- <p class="caption" data-jaw-copy="scope">The opposing arches are re-articulated from the museum preparation. Wroe et al. supply the anterior and posterior capacity references at 35°. The same relative 5–55° gape curve from Ferrara et al. is applied at both sites. Isometric scaling uses mass to the two-thirds power. The archived stress displays retain the solved specimen geometry.</p>
- <p class="batch-downloads"><a href="https://sketchfab.com/3d-models/white-shark-jaw-a74fb3f4ea3c494db02617dab5fbd3ef" rel="noopener" target="_blank" data-jaw-copy="source">White Shark Jaw · Auckland Museum (2016)</a> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a> <a href="../../publications/megalodon-current-preprint.pdf#page=10" data-jaw-copy="preprint">Tooth registration · Figure 8</a> <a href="https://doi.org/10.1111/j.1469-7998.2008.00494.x" rel="noopener" target="_blank" data-jaw-copy="paper">Published bite force · Wroe et al. (2008)</a> <a href="https://doi.org/10.1016/j.jbiomech.2010.09.028" rel="noopener" target="_blank" data-jaw-copy="gapePaper">Gape response · Ferrara et al. (2011)</a></p>
+ <p class="caption" data-jaw-copy="scope">The opposing arches are re-articulated from the museum preparation. Gape tests use illustrative anterior and posterior cusp locations. The Figure 8 control opens the separate registered root seat. Wroe et al. supply the anterior and posterior capacity references at 35°. The same relative 5–55° gape curve from Ferrara et al. is applied at both sites. Isometric scaling uses mass to the two-thirds power. The archived stress displays retain the solved specimen geometry.</p>
+ <p><a data-jaw-copy="nativeMeshLink" href="./assets/great-white-jaw/megalodon-exterior.json">High-resolution tooth mesh provenance and error</a></p>
+ <p class="batch-downloads"><a href="https://sketchfab.com/3d-models/white-shark-jaw-a74fb3f4ea3c494db02617dab5fbd3ef" rel="noopener" target="_blank" data-jaw-copy="source">White Shark Jaw · Auckland Museum (2016)</a> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a> <a href="../../publications/megalodon-current-preprint.pdf#page=10" data-jaw-copy="preprint">Tooth registration · Figure 8</a> <a href="https://doi.org/10.1111/j.1469-7998.2008.00494.x" rel="noopener" target="_blank" data-jaw-copy="paper">Published bite force · Wroe et al. (2008)</a> <a href="https://doi.org/10.1016/j.jbiomech.2010.09.028" rel="noopener" target="_blank" data-jaw-copy="gapePaper">Gape response · Ferrara et al. (2011)</a> <a href="https://doi.org/10.1016/j.ijsolstr.2010.05.017" rel="noopener" target="_blank" data-jaw-copy="dispPaper">Tangential loading · Eriten et al. (2010)</a> <a href="https://doi.org/10.1115/1.3625051" rel="noopener" target="_blank" data-jaw-copy="edgePaper">Contact-edge stress · Hamilton and Goodman (1966)</a></p>
  <script type="module" src="great-white-jaw.js"></script>
 </section>
 <nav aria-label="Support edition" class="edition-switch"><a aria-current="page" href="./">Current native explorer</a><a href="archive-r14.html">Earlier pressure / support study</a><a href="legacy.html">Legacy</a></nav>
