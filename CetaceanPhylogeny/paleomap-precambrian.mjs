@@ -95,6 +95,16 @@ function reconstructedRing([offset, count], xyz, matrix) {
   return ring;
 }
 
+export function reconstructPrecambrianPoint(model,age,plate,[longitude,latitude]) {
+  if (!model?.plateOffsets || age<precambrianSource.younger || age>precambrianSource.older || !model.plateOffsets.has(plate)) return null;
+  const frame=ageIndices(model.manifest.agesMa,age);
+  const matrix=rotationMatrix(model.floats,model.plateOffsets.get(plate),frame);
+  const lon=longitude/degrees,lat=latitude/degrees;
+  const xyz=Float64Array.of(Math.cos(lat)*Math.cos(lon),Math.cos(lat)*Math.sin(lon),Math.sin(lat));
+  const [[rotatedLongitude,rotatedLatitude]]=reconstructedRing([0,1],xyz,matrix);
+  return {longitude:rotatedLongitude,latitude:rotatedLatitude};
+}
+
 export function reconstructPrecambrian(model, age) {
   if (!model || !Number.isFinite(age) || age < precambrianSource.younger || age > precambrianSource.older) return null;
   const {manifest, floats, plateOffsets} = model;

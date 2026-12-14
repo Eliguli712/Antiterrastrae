@@ -28,7 +28,7 @@ import {mountWhaleFeedback} from './whale-feedback.mjs';
 import {prepareTemporalModel} from './paleomap-model.mjs';
 import {learnedFit} from './paleomap-ml-fit.mjs';
 import {deepLearnedFit} from './paleomap-ml-deep-fit.mjs';
-import {loadPrecambrianModel,reconstructPrecambrian,paintPrecambrian,precambrianSource} from './paleomap-precambrian.mjs';
+import {loadPrecambrianModel,reconstructPrecambrian,reconstructPrecambrianPoint,paintPrecambrian,precambrianSource} from './paleomap-precambrian.mjs';
 import {loadModernSatellite,MODERN_SATELLITE} from './modern-satellite.mjs';
 import {marineAt} from './paleomap-modern-water.mjs';
 import {selectTemporalWindow} from './paleomap-window.mjs';
@@ -178,7 +178,13 @@ const previewRasters=new Map(),fullRasters=new Map(),deepRasters=new Map();
 const tectonics=mountTectonics($('tectonics-panel'),{getState:()=>state,scheduleDraw});
 const circulation=createCirculationLayers($('circulation-layers'),{requestDraw:scheduleDraw,currentVisible:true});
 const climate=createClimateLayers($('climate-layers'),{requestDraw:scheduleDraw,language:state.lang});
-const deepOceans=createDeepOceans($('deep-oceans'),{requestDraw:scheduleDraw,language:state.lang});
+const deepOceans=createDeepOceans($('deep-oceans'),{
+ requestDraw:scheduleDraw,language:state.lang,popup:regionPopup,
+ focusEvidence(record){
+  const center=reconstructPrecambrianPoint(precambrianModel,state.age,record.plate,record.point);
+  if(center){stopPlayback();setProjection('globe');centerRegion(center,2.15);}
+ },
+});
 const deepFossils=createDeepFossils($('deep-fossils'),{requestDraw:scheduleDraw,language:state.lang});
 const plates=mountPlateModel($('plate-model'),{
  language:()=>state.lang,requestDraw:scheduleDraw,popup:regionPopup,temperature:point=>climate.sample(point),
@@ -982,7 +988,7 @@ function paintPoints(camera,grid,scenario){
   igneous.paint(overlay,camera,state);
   if(grid)paintGraticule(overlay,camera,grid);
   plates.paint(overlay,camera,scenario.age);
-  deepOceans.paint(overlay,camera,{...scenario,precambrian:precambrianFrame});
+  deepOceans.paint(overlay,camera,{...scenario,precambrian:precambrianFrame,plateModel:precambrianModel});
   deepFossils.paint(overlay,camera,{age:state.age,playing:state.playing,mode:state.mode});
   state.markerZones=[];
   $('selected-map-marker').hidden=true;
@@ -1869,7 +1875,7 @@ map.addEventListener('pointerup',event=>{
   if(point){pinnedPoint=point;weather.sync({open:true});}
  }
  if(ecology.armed()&&state.camera&&ecology.activate({x,y},state.camera))return;
- if(deepFossils.activate({x,y}))return;
+ if(deepOceans.activate({x,y})||deepFossils.activate({x,y}))return;
  const hit=state.markerZones.findLast(item=>Math.hypot(item.x-x,item.y-y)<=item.radius+6);
  if(hit)openFossil(hit.selected&&state.selected?state.selected:hit.item,hit.items);
  else if(state.camera){

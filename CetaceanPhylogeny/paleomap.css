@@ -219,3 +219,10 @@ p:last-child { margin-bottom:0 }
 #glacial-cycles .fine a+a{margin-inline-start:.7em}
 
 .deep-ocean-list { margin:.4rem 0 .65rem; padding-inline-start:1.25rem; color:var(--accent) }
+.deep-ocean-section { margin:.6rem 0; padding:.45rem; background:#0b2029; border-radius:7px }
+.deep-ocean-section canvas { display:block; width:100%; height:auto }
+.deep-ocean-section figcaption { margin:.35rem 0 0 }
+.precambrian-ocean-evidence h3 { font-size:.96rem; margin:.7rem 0 .35rem }
+.precambrian-ocean-evidence details { margin:.48rem 0 }
+.precambrian-ocean-evidence details p { margin:.3rem 0 }
+.precambrian-ocean-evidence details button { margin-top:.35rem }
