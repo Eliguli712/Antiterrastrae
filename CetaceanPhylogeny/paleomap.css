@@ -217,3 +217,5 @@ p:last-child { margin-bottom:0 }
 .glacial-milestones,.glacial-quick,.glacial-links{display:flex;flex-wrap:wrap;gap:.5em;margin:.65em 0}
 .glacial-milestones div{display:flex;flex-wrap:wrap;align-items:center;gap:.5em}
 #glacial-cycles .fine a+a{margin-inline-start:.7em}
+
+.deep-ocean-list { margin:.4rem 0 .65rem; padding-inline-start:1.25rem; color:var(--accent) }

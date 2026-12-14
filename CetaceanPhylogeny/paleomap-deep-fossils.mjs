@@ -1,5 +1,6 @@
 import {polytonicGreek} from './greek-polytonic.mjs';
 import {projectPoint} from './paleomap-renderer.mjs';
+import {curatedDeepCollections} from './paleomap-deep-fossil-examples.mjs';
 
 const limit=250;
 const api='https://paleobiodb.org/data1.2/colls/';
@@ -30,6 +31,12 @@ const translations={
   'Επιλογή θέσης','Ηλικία','Σχηματισμός','Πηγή','Άνοιγμα εγγραφής PBDB','Σύγχρονες συντεταγμένες θέσης'],
 };
 
+const exampleNames={
+ en:'Selected Ediacaran and early Cambrian records',
+ zh:'埃迪卡拉纪与早寒武纪代表性记录',
+ de:'Ausgewählte Funde aus dem Ediacarium und frühen Kambrium',
+ el:'Ἐπιλεγμένες θέσεις τοῦ Ἠδιακαρίου καὶ τοῦ πρώιμου Καμβρίου',
+};
 const polytonicCopy=translations.el.map(polytonicGreek);
 const textElement=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text??''});
 const link=(title,href)=>Object.assign(textElement('a',title),{href,target:'_blank',rel:'noopener'});
@@ -59,7 +66,7 @@ export function createDeepFossils(host,{requestDraw,language='en'}){
  const cache=new Map();
  let query,key,activeAge,activeMode,isPlaying,markers=[],shown=[],selectedId,epoch=0,result;
  const words=()=>language==='el'?polytonicCopy:translations[language]??translations.en;
- const readable=row=>row.collection_name||'PBDB '+row.collection_no;
+ const readable=row=>row.names?.[language]||row.collection_name||'PBDB '+row.collection_no;
  const supportsMap=()=>activeMode==='modern'||activeAge<=540;
  const position=row=>activeMode==='modern'?[row.lng,row.lat]:row.paleomodel==='scotese'?[row.paleolng,row.paleolat]:[];
  const points=row=>{
@@ -77,7 +84,11 @@ export function createDeepFossils(host,{requestDraw,language='en'}){
   recordDetail.replaceChildren(textElement('strong',readable(row)),
    textElement('p',[age+' Ma',stage,region].filter(Boolean).join(' · ')));
   if(row.formation)recordDetail.append(textElement('p',labels[14]+' · '+row.formation));
-  if(row.primary_reference)recordDetail.append(textElement('p',labels[15]+' · '+row.primary_reference));
+  if(row.primary_reference){
+   const source=textElement('p',labels[15]+' · ');
+   source.append(row.referenceURL?link(row.primary_reference,row.referenceURL):row.primary_reference);
+   recordDetail.append(source);
+  }
   recordDetail.append(link(labels[16],api+'single.json?'+new URLSearchParams({
    id:'col:'+row.collection_no,show:'loc,strat,paleoloc,ref',vocab:'pbdb',pgm:'scotese',
   })));
@@ -90,16 +101,30 @@ export function createDeepFossils(host,{requestDraw,language='en'}){
   queryLink.href=query??'https://paleobiodb.org/navigator/';
   if(!host.hidden){
    const format=language==='en'?resultFor:new Intl.NumberFormat(language);
-   shown=isPlaying?[]:(result?.records??[]).filter(row=>row.max_ma>=activeAge&&row.min_ma<=activeAge);
+   const overlaps=row=>row.max_ma>=activeAge&&row.min_ma<=activeAge;
+   const examples=isPlaying?[]:curatedDeepCollections.filter(overlaps);
+   const featuredIds=new Set(examples.map(row=>String(row.collection_no)));
+   const returned=isPlaying?[]:(result?.records??[]).filter(row=>overlaps(row)&&!featuredIds.has(String(row.collection_no)));
+   shown=[...examples,...returned];
    const projected=supportsMap()?shown.filter(points).length:0;
    const count=result?.records_found??0;
    const queryCount=(result?.records?.length??0);
-   status.textContent=isPlaying?labels[4]:result?.error?labels[5]:!result?labels[3]:
-    [shown.length?format.format(shown.length)+' '+labels[7]:labels[6],
-     labels[8]+' '+format.format(queryCount)+' / '+format.format(count),labels[9]+' '+format.format(projected)].join(' · ');
+   const queryStatus=result?.error?labels[5]:!result?labels[3]:
+    labels[8]+' '+format.format(queryCount)+' / '+format.format(count);
+   status.textContent=isPlaying?labels[4]:[
+    shown.length?format.format(shown.length)+' '+labels[7]:result&&!result.error?labels[6]:'',
+    queryStatus,labels[9]+' '+format.format(projected),
+   ].filter(Boolean).join(' · ');
    frame.textContent=activeMode==='modern'?labels[17]:supportsMap()?labels[10]:labels[11];
    listLabel.hidden=!shown.length;
-   list.replaceChildren(new Option('—',''),...shown.map(row=>new Option(readable(row),row.collection_no)));
+   list.replaceChildren(new Option('—',''));
+   if(examples.length){
+    const group=document.createElement('optgroup');
+    group.label=exampleNames[language]??exampleNames.en;
+    group.append(...examples.map(row=>new Option(readable(row),row.collection_no)));
+    list.append(group);
+   }
+   list.append(...returned.map(row=>new Option(readable(row),row.collection_no)));
    const previous=shown.find(row=>String(row.collection_no)===selectedId);
    list.value=previous?.collection_no??'';
    renderDetails(previous);

@@ -11,6 +11,7 @@ import {createUpliftLayers} from './paleomap-uplift.mjs';
 import {messinianRefloodAge,messinianWindow,mountMessinian} from './paleomap-messinian.mjs';
 import {mountCoastalEcology} from './paleomap-coastal-ecology.mjs';
 import {mountPlateModel} from './paleomap-plate-model.mjs';
+import {createDeepOceans} from './paleomap-deep-oceans.mjs';
 import {createDeepFossils} from './paleomap-deep-fossils.mjs';
 import {deepPeriods} from './paleomap-deep-geology.mjs';
 import {createRiverNetwork} from './paleomap-river-network.mjs';
@@ -177,6 +178,7 @@ const previewRasters=new Map(),fullRasters=new Map(),deepRasters=new Map();
 const tectonics=mountTectonics($('tectonics-panel'),{getState:()=>state,scheduleDraw});
 const circulation=createCirculationLayers($('circulation-layers'),{requestDraw:scheduleDraw,currentVisible:true});
 const climate=createClimateLayers($('climate-layers'),{requestDraw:scheduleDraw,language:state.lang});
+const deepOceans=createDeepOceans($('deep-oceans'),{requestDraw:scheduleDraw,language:state.lang});
 const deepFossils=createDeepFossils($('deep-fossils'),{requestDraw:scheduleDraw,language:state.lang});
 const plates=mountPlateModel($('plate-model'),{
  language:()=>state.lang,requestDraw:scheduleDraw,popup:regionPopup,temperature:point=>climate.sample(point),
@@ -980,6 +982,7 @@ function paintPoints(camera,grid,scenario){
   igneous.paint(overlay,camera,state);
   if(grid)paintGraticule(overlay,camera,grid);
   plates.paint(overlay,camera,scenario.age);
+  deepOceans.paint(overlay,camera,{...scenario,precambrian:precambrianFrame});
   deepFossils.paint(overlay,camera,{age:state.age,playing:state.playing,mode:state.mode});
   state.markerZones=[];
   $('selected-map-marker').hidden=true;
@@ -992,6 +995,7 @@ function paintPoints(camera,grid,scenario){
   else void glacialIce.load();
  }
  ecology.paint(overlay,camera,ecologyScene,state.playing);
+ deepOceans.paint(overlay,camera,scenario);
  const habitatScene={...scenario,age:state.age,taxon:state.taxon,records:state.scenarioMatches??[],maskMarine:ecology.layerSelected()};
  if(camera.detail){
   uplift.paint(overlay,camera,scenario);
@@ -1563,7 +1567,7 @@ function applyLanguage(){
  climate.setLanguage(state.lang);circulation.setLanguage(state.lang);habitat.setLanguage(state.lang);movie.updateLanguage();tectonics.refresh(state.age,state.lang);
  lakeHistory.setLanguage(state.lang);
  lakeOverlays.setLanguage(state.lang);rivers.setLanguage(state.lang);aralObservations.localize();
- deepFossils.setLanguage(state.lang);plates.localize();igneous.localize();uplift.setLanguage(state.lang);ecology.localize();messinian.localize();
+ deepFossils.setLanguage(state.lang);deepOceans.setLanguage(state.lang);plates.localize();igneous.localize();uplift.setLanguage(state.lang);ecology.localize();messinian.localize();
  namesByRegion=new Intl.DisplayNames([state.lang],{type:'region',fallback:'none'});
  numbers=new Map();
  localizeMapDocument(state.lang);
