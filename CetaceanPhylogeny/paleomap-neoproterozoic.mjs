@@ -10,6 +10,7 @@ const iceArchive='https://doi.org/10.5281/zenodo.14828797';
 const snowStudy='https://doi.org/10.1175/JPO-D-13-086.1';
 const deglacialStudy='https://doi.org/10.5194/cp-18-759-2022';
 const ekmanStudy='https://www.nature.com/articles/srep28842';
+const ccBy='https://creativecommons.org/licenses/by/4.0/';
 
 const tideAges=[680,660,655,650,635,630,600];
 const iceAges=[580,575,570,565,560];
@@ -287,6 +288,7 @@ export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language
   }
   content.append(citation(t('source'),source.paper));
   if(source.data)content.append(' · ',citation(t(source.assetTitle),source.data));
+  if(frame)content.append(' · ',citation('CC BY 4.0',ccBy));
   if(source.method)content.append(' · ',citation(t('method'),source.method));
   return content;
  }
@@ -473,6 +475,7 @@ export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language
  }
  return {
   paint,activate,isNative:()=>Boolean(visibleNative),
+  coordinateLabel:()=>t('modelCoordinates'),
   frameLabel:()=>visibleNative?t(nativeSource(visibleNative.type).name)+' · '+num(visibleNative.frame.age)+' Ma':'',
   showPlates(){chosen.value='off';requestDraw();},
   setLanguage(value){language=value;localize();requestDraw();},

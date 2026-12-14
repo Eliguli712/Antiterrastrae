@@ -966,6 +966,10 @@ function updateProbe(camera=state.camera,model=modelForGrid(),position=probe){
  const point=locatePoint(position.x,position.y,camera);
  if(!point){$('probe').textContent='';return;}
  const values=[coordinate(point.latitude,point.longitude)];
+ if(earlyOceans.isNative()){
+  $('probe').textContent=earlyOceans.coordinateLabel()+' · '+values[0];
+  return;
+ }
  if(state.mode==='paleo'&&model){
   const height=heightAt(point,state.grid,model);
   if(state.field==='difference')values.push(format(Math.round(Math.abs(height-heightAt(point,state.grid,model,true))),0)+' m');
@@ -1717,6 +1721,7 @@ function buildControls(){
   if(state.selected)openFossil(state.selected,sites,event.currentTarget);
  });
  $('copy-coordinates').addEventListener('click',async()=>{
+  if(earlyOceans.isNative())return;
   const point=coordinateText(currentPoint(),state.zoom);
   try{await navigator.clipboard.writeText(point.longitude+', '+point.latitude);$('copy-status').textContent=t('coordinatesCopied');}
   catch{$('copy-status').textContent=t('copyUnavailable');}
@@ -1826,8 +1831,11 @@ function currentPoint(){
 function updateCoordinateReadout(){
  const point=currentPoint();
  const {longitude,latitude}=coordinateText(point,state.zoom);
- $('coordinate-value').textContent=t(state.mode==='modern'?'coordinateModern':'coordinatePaleo',{longitude,latitude});
+ const native=earlyOceans.isNative();
+ $('coordinate-value').textContent=native?earlyOceans.coordinateLabel()+' · '+longitude+', '+latitude:
+  t(state.mode==='modern'?'coordinateModern':'coordinatePaleo',{longitude,latitude});
  $('coordinate-value').title=longitude+', '+latitude;
+ $('copy-coordinates').hidden=$('arcgis-coordinates').hidden=$('map-zoom-limit').hidden=native;
  $('arcgis-coordinates').href=arcgisHref(point,state.zoom);
 }
 
