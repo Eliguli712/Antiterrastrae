@@ -6,7 +6,10 @@
   document.documentElement.dataset.studioDisplay = studioWorkbench ? 'workbench' : 'art';
   if (studioParams.get('embed') === '1' && !studioWorkbench) document.documentElement.dataset.studioEmbed = '1';
 </script>
-<style>html[data-home-nav-embedded] #studioStandDownload{display:none}</style>
+<style>
+  html[data-home-nav-embedded] #studioStandDownload,
+  html[data-home-nav-embedded] .studio-stand-part-download{display:none}
+</style>
 <link rel="stylesheet" href="inline-video-controls-r17.css?v=3"><link rel="stylesheet" href="../../assets/study-home-navigation.css?v=1"/></head><body class="gallery" data-palette="field"><nav class="subpage-home-links" aria-label="Parent pages"><a href="./#object" target="_top">Gallery home</a><a href="../../cv.html" target="_top">CV home</a></nav>
 <header class="top gallery-top"><a class="wordmark" href="#object" aria-label="Vrontiki Synaisthesma"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M19 3 34 12 34 27 19 36 4 27 4 12Z M4 12 19 21 34 12 M19 21V36 M10 7 29 7 36 24 22 35 5 24Z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>VRONTIKI SYNAISTHESMA<small>ELIGULI HAN</small></span></a><nav class="language-switch" data-i18n-aria="language" aria-label="Language"><button data-language="en" aria-pressed="true" lang="en" aria-label="English">EN</button><button data-language="de" aria-pressed="false" lang="de" aria-label="Deutsch">DE</button><button data-language="el" aria-pressed="false" lang="el" aria-label="Ελληνικά">ΕΛ</button></nav></header>
 <main class="gallery-main"><div class="gallery-title-row" id="object"><div><p class="eyebrow" data-i18n="galleryKicker">A STUDY IN FORM &amp; FORCE</p><h1><i>Otodus megalodon</i></h1><p class="gallery-subtitle" data-i18n="gallerySubtitle">Native anatomy. Numerical colour. Clear resin.</p></div><nav class="gallery-tabs" data-i18n-aria="sectionNav" aria-label="Sections"><button data-panel="object" aria-pressed="true" class="active" data-i18n="tabObject">Object</button><button data-panel="study" aria-pressed="false" data-i18n="tabStudy">Study</button><button data-panel="files" aria-pressed="false" data-i18n="tabFiles">Files</button></nav></div>
@@ -16,6 +19,8 @@
     <div class="studio-feature-actions">
       <label for="studioRulerToggle"><input id="studioRulerToggle" type="checkbox" aria-controls="studioRuler"> <span data-i18n="studioExactRuler">Show 50 mm ruler</span></label>
       <a id="studioStandDownload" href="https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/d2b106f38bf0938fb0c5a08fc4356aac20c5d40c/assets/print-height-r12/Support_R12_100mm_assembly_Minimum_Height.stl" download>Download 10 cm tooth stand · STL</a>
+      <a class="studio-stand-part-download" href="https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/d2b106f38bf0938fb0c5a08fc4356aac20c5d40c/assets/print-height-r12/Support_R12_100mm_main_Minimum_Height.stl" download>Download main frame · STL</a>
+      <a class="studio-stand-part-download" href="https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/d2b106f38bf0938fb0c5a08fc4356aac20c5d40c/assets/print-height-r12/Support_R12_100mm_cap_Minimum_Height.stl" download>Download detachable cap · STL</a>
       <a href="./assets/studio-art-r13/artist-reference.png" download data-i18n="studioExactDownload">Download original artwork</a>
       <a href="../../publications/source-to-sculpture.html?lang=zh">Source to Sculpture · 中文海报</a>
       <a class="studio-pop-out" href="./studio.html?lang=en&amp;appearance=art#studioArtDisplay" target="_blank" rel="noopener" data-i18n="studioExactPop">Open art station</a>
