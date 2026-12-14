@@ -135,7 +135,8 @@ def main():
         "frame": "Native Green–Scotese display frame. The unnumbered source graticule is centered at 0° display longitude. The figure is not registered to Merdith.",
         "field": "Lunar semidiurnal tide amplitude (M₂) shown in the colors published in Figure 1. Colors saturate at 1.5 m. No numerical lookup or harmonic phase.",
         "displayRangeM": [0, 1.5],
-        "colors": {"land": LAND, "noDataAlpha": 0, "bar": ["#19337c", "#8f548c", "#f4854b", "#edff5d"]},
+        "colors": {"land": LAND, "noDataAlpha": 0, "aboveDisplayRange": "#747d2d",
+                   "bar": ["#19337c", "#8f548c", "#f4854b", "#edff5d"]},
         "grid": {"projection": "equirectangular", "width": WIDTH, "height": HEIGHT, "longitudeStart": -179.75, "latitudeStart": 89.75, "longitudeStep": 0.5, "latitudeStep": -0.5},
         "slices": slices,
     }

@@ -239,6 +239,7 @@ p:last-child { margin-bottom:0 }
 .neoproterozoic-ramp { width:4.4rem; height:.53rem; margin-inline-end:.38rem; border-radius:.35rem; display:inline-block; background:linear-gradient(90deg,#0d2f45,#cdf5fb) }
 .neoproterozoic-ramp.tide { background:linear-gradient(90deg,#19337c,#8f548c,#f4854b,#edff5d) }
 .neoproterozoic-swatch { width:.65rem; height:.65rem; margin-inline-end:.32rem; border:1px solid #587985; border-radius:.15rem; display:inline-block; background:#16303d }
+.neoproterozoic-swatch.overflow { border-color:#929953; background:#747d2d }
 .neoproterozoic-scenario-key::before { content:''; display:inline-block; width:1.3rem; margin-inline-end:.32rem; border-block-start:2px dashed #ffd899; vertical-align:middle }
 .neoproterozoic-scenario-key.ice::before { border-block-start:0; height:.5rem; background:#99daef; border-radius:.2rem }
 .neoproterozoic-scenario-key button { display:inline; padding:0; min-height:auto; border:0; background:none; font:inherit; color:inherit; text-decoration:underline; text-underline-offset:.15em }

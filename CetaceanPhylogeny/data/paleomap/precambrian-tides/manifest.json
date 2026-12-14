@@ -19,6 +19,7 @@
       117
     ],
     "noDataAlpha": 0,
+    "aboveDisplayRange": "#747d2d",
     "bar": [
       "#19337c",
       "#8f548c",
