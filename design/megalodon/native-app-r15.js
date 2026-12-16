@@ -3,7 +3,7 @@ import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedCon
 import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=26';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
-import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=6';
+import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=7';
 import{decodedBytes}from'./native-store-r15.js?v=2';
 import{layoutCadScale}from'./cad-palaeo-ruler-r14.js?v=2';
 async function get(url){
@@ -26,7 +26,8 @@ const state={size:null,part:'whole',root:51.3,gap:6,transition:10,curvature:8,po
 const stressMode=0, fossilMode=9, archiveMode=12;
 const parameters=new URLSearchParams(location.search);
 const historicalField=parameters.get('fea')==='archived';
-const previewOnly=parameters.get('mesh')==='preview'||location.hash==='#compact-obj-downloads';
+const printAnchor = hash => ['#compact-obj-downloads', '#r12-assembly'].includes(hash);
+const previewOnly=parameters.get('mesh')==='preview'||printAnchor(location.hash);
 state.paper2x=parameters.get('fea')==='paper2x';
 const defaultSize=historicalField?'native':state.paper2x?'paper100':'50';
 const fieldKey=()=>state.size===100&&!state.paper2x?100:50;
@@ -1118,10 +1119,10 @@ try{
  foldSections(engine);
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=33',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=34',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
- if(location.hash==='#compact-obj-downloads')q('#compact-obj-downloads')?.scrollIntoView({block:'start'});
+ if(printAnchor(location.hash))q(location.hash)?.scrollIntoView({block:'start'});
  if(location.hash==='#native-full-axial-scan')void openFullAxial();
 }catch(error){
  const message='The shared 3D viewer could not start. '+error.message;

@@ -130,3 +130,66 @@ Object.assign(words, {
     "Ένα στερεό · 0 ανοιχτές ακμές · 0 μη πολλαπλές ακμές · 500 κλειστές τομές ανά 0,20 mm"
   ]
 });
+
+Object.assign(words, {
+  "r12Jump": [
+    "Watch the R12 assembly",
+    "Aufbau des R12 ansehen",
+    "Συναρμολόγηση R12"
+  ],
+  "r12Title": [
+    "Fitting the tooth to the R12 stand",
+    "Den Zahn in den R12-Ständer einsetzen",
+    "Τοποθέτηση τοῦ δοντιοῦ στὴ βάση R12"
+  ],
+  "r12Intro": [
+    "Watch the two-piece stand open and close around the 100 mm tooth. Choose a step to play from that point.",
+    "So öffnet und schließt sich der zweiteilige Ständer um den 100 mm hohen Zahn. Wählen Sie einen Schritt für die Wiedergabe.",
+    "Δεῖτε πῶς ἀνοίγει καὶ κλείνει ἡ διμερὴς βάση γύρω ἀπὸ τὸ δόντι τῶν 100 mm. Ἐπιλέξτε ἕνα βῆμα γιὰ νὰ ξεκινήσει ἡ προβολή."
+  ],
+  "r12Remove": [
+    "Pull off the front cap",
+    "Frontkappe abziehen",
+    "Ἀφαιρέστε τὸ πρόσθιο κάλυμμα"
+  ],
+  "r12Lift": [
+    "Slide the tooth out",
+    "Zahn herausziehen",
+    "Βγάλτε τὸ δόντι"
+  ],
+  "r12Seat": [
+    "Centre the root in the seat",
+    "Wurzel mittig einsetzen",
+    "Κεντράρετε τὴ ρίζα στὴν ὑποδοχή"
+  ],
+  "r12Close": [
+    "Slide the cap back on",
+    "Frontkappe aufschieben",
+    "Τοποθετήστε ξανὰ τὸ κάλυμμα"
+  ],
+  "r12Fit": [
+    "Keep the tip up. Align both root lobes with the rear seat and close the cap gently. If it binds, stop and check the fit.",
+    "Die Spitze zeigt nach oben. Beide Wurzellappen an der hinteren Aufnahme ausrichten und die Kappe vorsichtig schließen. Bei Widerstand den Sitz prüfen.",
+    "Κρατήστε τὴν κορυφὴ πρὸς τὰ πάνω. Εὐθυγραμμίστε τοὺς δύο λοβοὺς τῆς ρίζας μὲ τὴν πίσω ὑποδοχὴ καὶ κλείστε ἀπαλά. Ἂν ὑπάρχει ἀντίσταση, ἐλέγξτε τὴν ἐφαρμογή."
+  ],
+  "r12Guide": [
+    "Fitting guide (English)",
+    "Montageanleitung (Englisch)",
+    "Ὁδηγὸς συναρμολόγησης (ἀγγλικά)"
+  ],
+  "r12Download": [
+    "Download video",
+    "Video herunterladen",
+    "Λήψη βίντεο"
+  ],
+  "r12Note": [
+    "Digital fit check only. The heat map reproduces the original 50 mm pattern at twice its size.",
+    "Passung nur digital geprüft. Die Farbkarte zeigt das ursprüngliche 50-mm-Muster in doppelter Größe.",
+    "Ἡ ἐφαρμογὴ ἐλέγχθηκε μόνο ψηφιακά. Ὁ χρωματικὸς χάρτης ἀναπαράγει τὸ ἀρχικὸ πρότυπο τῶν 50 mm σὲ διπλάσιο μέγεθος."
+  ],
+  "r12Problem": [
+    "Playback unavailable. Use the video download below.",
+    "Wiedergabe nicht verfügbar. Laden Sie das Video unten herunter.",
+    "Ἡ ἀναπαραγωγὴ δὲν εἶναι διαθέσιμη. Κατεβάστε τὸ βίντεο παρακάτω."
+  ]
+});

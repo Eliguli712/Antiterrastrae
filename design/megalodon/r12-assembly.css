@@ -1,0 +1,30 @@
+#r12-assembly {
+  --r12-line: #37555d;
+  margin: clamp(2rem, 5vw, 4rem) 0 2.5rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--r12-line);
+  scroll-margin-top: 5rem;
+  color: #e1efea;
+  line-height: 1.5;
+}
+#r12-title { margin: .35rem 0 1.25rem; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.15; }
+.r12-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(18rem, 1fr); align-items: center; gap: clamp(1rem, 2.5vw, 2.3rem); }
+#r12-film { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: 8px; background: #09191f; }
+#r12-assembly .r12-instructions p, #r12-assembly .r12-note { margin: 0; color: #c1d5d2; }
+.r12-steps { margin: 1rem 0; border-top: 1px solid var(--r12-line); }
+#r12-assembly .r12-steps button {
+  width: 100%; display: flex; align-items: center; min-height: 44px; padding: .5rem .45rem;
+  background: transparent; border: 0; border-radius: 0; border-bottom: 1px solid var(--r12-line);
+  font: inherit; color: #e1efea; text-align: left; gap: .95rem; cursor: pointer;
+}
+.r12-steps time { font: .88rem/1.4 ui-monospace, monospace; flex-shrink: 0; color: #edc880; }
+#r12-assembly .r12-steps button:hover, #r12-assembly [aria-current="step"] { background: #173741; color: #fff4d3; }
+#r12-assembly [aria-current="step"] { box-shadow: inset 2px 0 #edc880; }
+.r12-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.5rem; margin: 1rem 0 .4rem; }
+#r12-assembly .r12-links a { display: inline-block; padding: .65rem 0; color: #b9ece3; text-underline-offset: .22em; }
+#r12-assembly .r12-note { font-size: .92rem; }
+#r12-assembly :focus-visible { outline: 3px solid #ffcf85; outline-offset: 3px; }
+@media(max-width: 920px) {
+  .r12-layout { grid-template-columns: minmax(0, 1fr); }
+  #r12-assembly { scroll-margin-top: 4rem; }
+}
