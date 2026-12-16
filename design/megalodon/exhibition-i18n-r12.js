@@ -42,3 +42,76 @@ Object.assign(words,{
  toolingNote:['Both split sockets are fitted to all 74,293,846 native source faces. Digitally verified clearance is at least 0.35 mm for 5 cm and 0.45 mm for 10 cm; original CT voids are retained. Physical print fit and retention are untested.','Beide geteilten Aufnahmen werden an alle 74.293.846 Originalflächen angepasst. Digital geprüftes Spiel: mindestens 0,35 mm bei 5 cm und 0,45 mm bei 10 cm. Originalhohlräume bleiben erhalten; reale Passung und Haltekraft sind ungeprüft.','Οι δύο υποδοχές προσαρμόζονται σε όλες τις 74.293.846 αρχικές έδρες. Ελεγμένο ψηφιακό διάκενο τουλάχιστον 0,35 mm στα 5 cm και 0,45 mm στα 10 cm. Οι αρχικές κοιλότητες διατηρούνται· η φυσική εφαρμογή και συγκράτηση δεν έχουν δοκιμαστεί.'],
  sphereWallFem:['Spherical-node FEM','Kugelknoten-FEM','FEM σφαιρικών κόμβων']
 });
+
+Object.assign(words, {
+  "compactTitle": [
+    "Two finishes for one tooth",
+    "Zwei Oberflächen für einen Zahn",
+    "Δύο όψεις του ίδιου δοντιού"
+  ],
+  "compactLead": [
+    "Each OBJ has 2,799,999 triangles. Unzip one set and import it in millimetres at 100% scale. Keep the OBJ, MTL and PNG together.",
+    "Jede OBJ-Datei enthält 2.799.999 Dreiecke. Ein Paket entpacken und bei 100 % in Millimetern importieren. OBJ, MTL und PNG im selben Ordner lassen.",
+    "Κάθε OBJ έχει 2.799.999 τρίγωνα. Αποσυμπιέστε ένα πακέτο και εισαγάγετε το μοντέλο σε χιλιοστά, σε κλίμακα 100%. Κρατήστε τα OBJ, MTL και PNG μαζί."
+  ],
+  "compactFossil": [
+    "Matte fossil",
+    "Fossil in Mattoptik",
+    "Ματ απολίθωμα"
+  ],
+  "compactFossilInfo": [
+    "The photograph guides the front colours. The reverse is reconstructed with a matte finish.",
+    "Die Vorderseite folgt dem Foto. Die Rückseite ist mit matter Oberfläche rekonstruiert.",
+    "Η εμπρός όψη βασίζεται στη φωτογραφία. Η πίσω όψη έχει ανακατασκευαστεί με ματ υφή."
+  ],
+  "compactHeat": [
+    "Original heat map ×2",
+    "Originale Farbkarte ×2",
+    "Αρχικός θερμικός χάρτης ×2"
+  ],
+  "compactHeatInfo": [
+    "The original 50 mm paper colours cover the 100 mm tooth. The independent MR5 calculation remains separate.",
+    "Die Originalfarben der 50-mm-Studie auf dem 100-mm-Zahn. Die eigenständige MR5-Berechnung bleibt separat verfügbar.",
+    "Τα αρχικά χρώματα της μελέτης των 50 mm στο δόντι των 100 mm. Ο ανεξάρτητος υπολογισμός MR5 διατίθεται ξεχωριστά."
+  ],
+  "compactZip": [
+    "Download set",
+    "Paket herunterladen",
+    "Λήψη πακέτου"
+  ],
+  "compactViews": [
+    "Front and back",
+    "Vorder- und Rückseite",
+    "Εμπρός και πίσω όψη"
+  ],
+  "compactModel": [
+    "Model",
+    "Modell",
+    "Μοντέλο"
+  ],
+  "compactTexture": [
+    "UV textures",
+    "UV-Texturen",
+    "Υφές UV"
+  ],
+  "compactFiles": [
+    "File details and checksums",
+    "Dateidetails und Prüfsummen",
+    "Στοιχεία αρχείων και αθροίσματα ελέγχου"
+  ],
+  "compact3D": [
+    "View the enlarged map in 3D",
+    "Vergrößerte Farbkarte in 3D ansehen",
+    "Προβολή του μεγεθυμένου χάρτη σε 3D"
+  ],
+  "compactInViewer": [
+    "10 cm · original heat map ×2",
+    "10 cm · originale Farbkarte ×2",
+    "10 cm · αρχικός θερμικός χάρτης ×2"
+  ],
+  "formatObj": [
+    "The compact OBJ uses a matching MTL and PNG. For JPEG, rename the supplied JPEG material to the default MTL name.",
+    "Zum kompakten OBJ gehören MTL und PNG. Für JPEG die mitgelieferte JPEG-Materialdatei wie die Standard-MTL benennen.",
+    "Το συμπτυγμένο OBJ χρησιμοποιεί τα αντίστοιχα MTL και PNG. Για JPEG μετονομάστε το αρχείο υλικού JPEG στο όνομα του αρχικού MTL."
+  ]
+});

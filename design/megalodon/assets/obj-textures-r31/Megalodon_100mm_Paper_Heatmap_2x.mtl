@@ -1,0 +1,10 @@
+newmtl tooth
+Ka 0.18 0.18 0.18
+Kd 1 1 1
+Ks 0 0 0
+Ns 0
+Pm 0
+Pr 1
+d 1
+illum 1
+map_Kd Megalodon_100mm_Paper_Heatmap_2x.png

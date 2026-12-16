@@ -210,11 +210,10 @@ void main(){
    if(!gl_FrontFacing)normal=-normal;
    vec3 key=normalize(vec3(-.26,.4,1.));
    float lambert=max(0.,dot(normal,key));
-   vec3 halfway=normalize(key+normalize(-vView));
-   float gloss=pow(max(0.,dot(normal,halfway)),mix(88.,12.,coat.a))*(.025+.085*(1.-coat.a));
+   // Matte fossil continuation: diffuse relief only, with no moving specular hotspot.
    // The budget preview has larger facets. Keep its lighting gentle until native faces are resident.
    float relief=uGrid==1?1.:.18;
-   vec3 archival=clamp(toLinear(coat.rgb)*mix(.94,.77+.23*lambert,relief)+gloss*relief,0.,1.);
+   vec3 archival=clamp(toLinear(coat.rgb)*mix(.94,.84+.16*lambert,relief),0.,1.);
    appearance=toSRGB(mix(archival,toLinear(sourcePhoto),photoWeight));
   }
   result=uPlane==1?vec4(boundaryTint(appearance,boundaryWeight,boundaryLine),coverage):vec4(mix(appearance,vec3(.048),ink*.94),1.);
@@ -508,11 +507,12 @@ export class NativeEngine{
   for(const event of ['pointerup','pointercancel','lostpointercapture'])hit.addEventListener(event,end,true);
  }
  setPart(part,level=this.rootLevel,gap=this.gap,transition=this.transition,curvature=this.curvature){this.part=part;this.rootLevel=level;this.gap=gap;this.transition=transition;this.curvature=curvature;this.views.forEach(v=>this.fit(v));this.dirty=true;}
- setSize(size){
-  if(size===this.size)return;
+ setSize(size, usePaperColours=false){
+  const palette100=size===100&&!usePaperColours?1:0;
+  if(size===this.size&&this.uniforms.uPalette100.value===palette100)return;
   this.size=size;
   this.uniforms.uSize.value=size/100;
-  this.uniforms.uPalette100.value=size===100?1:0;
+  this.uniforms.uPalette100.value=palette100;
   this.views.forEach(view=>this.fit(view));
   this.dirty=true;
   if(this.ready)this.hooks.colourComplete?.();

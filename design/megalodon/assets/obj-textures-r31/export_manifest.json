@@ -1,0 +1,114 @@
+{
+  "nominal_height_mm": 100,
+  "source_vertices": 37951699,
+  "source_triangles": 74293846,
+  "export_vertices": 1049844,
+  "export_triangles": 2799999,
+  "source_surface": "Existing unfilled native-surface derivative; no new hole filling",
+  "surface_reduction": true,
+  "uncompressed_payload_bytes": 337070210,
+  "target_budget_bytes": [
+    300000000,
+    400000000
+  ],
+  "corner_color_transfer": "Nearest original native vertex, then rounded triangle-mean RGB in the OBJ atlas",
+  "png": "Lossless exported facet colors; default MTL binding",
+  "jpeg": "Alternative lossy texture, quality 98, 4:4:4",
+  "natural_material": "Diffuse matte; zero specular term, full roughness",
+  "natural_color_scope": "Existing photograph-reference projection, including its documented unseen-face continuation",
+  "compact_vertex_to_native_vertex_distance_mm": {
+    "median": 0.01004120167056796,
+    "p95": 0.021679840758194274,
+    "max": 0.05562836218287227
+  },
+  "nominal_height_normalization": 1.000257775930166,
+  "files": [
+    {
+      "name": "Megalodon_100mm_Fossil_Matte.jpeg",
+      "bytes": 19328,
+      "sha256": "f256872778346806a0289a24511a062c8f563e1851082b34ce1ea6ea116ab285"
+    },
+    {
+      "name": "Megalodon_100mm_Fossil_Matte.mtl",
+      "bytes": 116,
+      "sha256": "36fc7d1eeeefa66202fb83d134bf80c846c793c5aa84ad0704f03a59e4e14baa"
+    },
+    {
+      "name": "Megalodon_100mm_Fossil_Matte.obj",
+      "bytes": 169125313,
+      "sha256": "82f37e09059b136c4f4cdcf09a37309423c788fa09382c92e0b7456c47532ebf"
+    },
+    {
+      "name": "Megalodon_100mm_Fossil_Matte.png",
+      "bytes": 12475,
+      "sha256": "8a39b4022b6c47d6dbb08cdbbbdb64e4f978342f4b682ed39a9e84cf3629868e"
+    },
+    {
+      "name": "Megalodon_100mm_Fossil_Matte_JPEG.mtl",
+      "bytes": 117,
+      "sha256": "c58b1fc33bda7e3a9f0b46c155b3fa04e8bd114bc1eddfdb773f0671fe6ce712"
+    },
+    {
+      "name": "Megalodon_100mm_Paper_Heatmap_2x.jpeg",
+      "bytes": 22161,
+      "sha256": "0049dce0a83daada44c9901d6f8d2532a8321b8778294182e44cc148e4f1f37c"
+    },
+    {
+      "name": "Megalodon_100mm_Paper_Heatmap_2x.mtl",
+      "bytes": 120,
+      "sha256": "85b20d4d2fac78893f23177e8fc62d53c7062bedafca70d84546bab2b66fb4e6"
+    },
+    {
+      "name": "Megalodon_100mm_Paper_Heatmap_2x.obj",
+      "bytes": 167868483,
+      "sha256": "c1c267454b0907c25e1926d9d927e45d634fdb894809829bd57f01386cdb52ff"
+    },
+    {
+      "name": "Megalodon_100mm_Paper_Heatmap_2x.png",
+      "bytes": 21976,
+      "sha256": "07608be06579a2d049a7d6a57574b107a4c3191249969d177172cd0daa42dfbc"
+    },
+    {
+      "name": "Megalodon_100mm_Paper_Heatmap_2x_JPEG.mtl",
+      "bytes": 121,
+      "sha256": "1702ead65f1b4806c71afa458645cd2da11cebf32b8b33e6105d24d18e762373"
+    }
+  ],
+  "heatmap": {
+    "reference": "Megalodon_50mm_Native74_Paper_Reference.3mf",
+    "reference_sha256": "3c5dc305b4938b2841a823d523fffa346b77a4e3758806e4e70b3b88e3dc614d",
+    "reference_height_mm": 50,
+    "scale": 2,
+    "max_position_error_vs_twice_compact_50mm_mm": 2.1316282072803006e-14,
+    "colour_transform": "Original paper RGB. No normalization or stress rescaling. Appearance only.",
+    "source_vertex_colours_checked": 37951699,
+    "triangle_colours": 8588
+  },
+  "previews": [
+    {
+      "name": "Previews/Megalodon_100mm_Fossil_Matte_Both_Sides.jpeg",
+      "bytes": 1128094,
+      "sha256": "258df087218ead4d5dcf7234a4542d88713c827c5866d39acfae296582610181"
+    },
+    {
+      "name": "Previews/Megalodon_100mm_Fossil_Matte_Both_Sides.png",
+      "bytes": 3657365,
+      "sha256": "1c4815beab28d78e2f0efc447d4d5a77109b21c833a3f1fcfe57c3d5d8316cc1"
+    },
+    {
+      "name": "Previews/Megalodon_100mm_Paper_Heatmap_2x_Both_Sides.jpeg",
+      "bytes": 1217366,
+      "sha256": "9c93986991d47b2f85e19d92938946efe5c729fc57bc8fad9e07ce03d9c1ea63"
+    },
+    {
+      "name": "Previews/Megalodon_100mm_Paper_Heatmap_2x_Both_Sides.png",
+      "bytes": 3372654,
+      "sha256": "6dc56edeff4e4eadfb990f5ef904edd5d01d92a96549e1fc16925e2278fc9240"
+    }
+  ],
+  "preview_scale": {
+    "px_per_mm": 20,
+    "tooth_height_mm": 100,
+    "ppi": 508
+  }
+}
