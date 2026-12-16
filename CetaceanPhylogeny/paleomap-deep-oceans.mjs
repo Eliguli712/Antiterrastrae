@@ -1,7 +1,7 @@
 import {polytonicGreek} from './greek-polytonic.mjs';
 import {cryogenianBasins} from './paleomap-cryogenian-basins.mjs';
 import {mountPrecambrianOceanography} from './paleomap-precambrian-oceanography.mjs';
-import {heightAt,projectPoint} from './paleomap-renderer.mjs';
+import {projectPoint} from './paleomap-renderer.mjs';
 
 const study='https://doi.org/10.1038/s41586-022-05018-z';
 const dataset='https://doi.org/10.5281/zenodo.5780097';
@@ -10,7 +10,6 @@ const iapetusStudy='https://doi.org/10.1016/j.earscirev.2021.103791';
 const scoteseAtlas='https://studio.m-anage.com/gsa/2018AM/webprogram/Handout/Paper320136/2017%20Scotese%20Atlas%20of%20Ancient%20Oceans%20%26%20Continentsv7r.pdf#page=34';
 const melroseStudy='https://www.cambridge.org/core/journals/paleobiology/article/frond-orientations-with-independent-current-indicators-demonstrate-the-reclining-rheotropic-mode-of-life-of-several-ediacaran-rangeomorph-taxa/E671AB583D4A1AA5C371FFDA3FDC3543';
 const asset=new URL('./data/paleomap/foam-cambrian-currents.json',import.meta.url);
-const radians=Math.PI/180;
 const fields={
  en:{
   title:'Ediacaran and early Cambrian oceans', cryogenian:'Cryogenian oceanography',
@@ -18,7 +17,7 @@ const fields={
   ediacaran:'Basin labels are approximate placements in the plate model. The published FOAM series starts at 540 Ma.',
   melrose:'Newfoundland · Fermeuse Formation. Climbing ripples at Melrose indicate a local ancient flow azimuth of 102° in the source’s frame. The bedding surface has no direct numerical age.',
   melroseLink:'Melrose field study, Fig. 3',
-  foam:'{age} Ma FOAM slice · annual mean at {depth} m. Each arrow follows the modelled surface flow. Longer arrows indicate faster flow. The study holds CO₂, sunlight and orbital parameters fixed. PBDB collections are fossil evidence.',
+  foam:'{age} Ma FOAM slice · annual mean at {depth} m. Particles follow published model velocities. Animation speed is scaled for display. The study holds CO₂, sunlight and orbital parameters fixed. PBDB collections are fossil evidence.',
   loading:'Loading the published current vectors…', failed:'The published current vectors could not be loaded.',
   plate:'Merdith plate reconstruction', iapetus:'Iapetus opening evidence', atlas:'Scotese atlas',
   names:['Proto-Pacific Ocean','Iapetus Ocean','Mirovoi Ocean','Mozambique Ocean','Adamastor Ocean','Panthalassic Ocean','Mawson Sea'],
@@ -29,7 +28,7 @@ const fields={
   ediacaran:'海域名称标在板块重建的近似位置。公开的 FOAM 序列始于 540 Ma。',
   melrose:'纽芬兰费尔默斯组梅尔罗斯剖面。攀升波痕显示原论文坐标系中的局部古水流方位为 102°。该层面缺少直接数值测年。',
   melroseLink:'梅尔罗斯地层研究，图 3',
-  foam:'{age} Ma FOAM 切片 · 水深 {depth} 米处年平均流场。箭头指向模拟流向，较长箭头表示较快流速。研究固定了二氧化碳浓度、太阳辐照度与轨道参数。PBDB 采集地提供化石证据。',
+  foam:'{age} Ma FOAM 切片 · 水深 {depth} 米处年平均流场。粒子沿公开模拟流速矢量移动，动画速度按显示比例调整。研究固定了二氧化碳浓度、太阳辐照度与轨道参数。PBDB 采集地提供化石证据。',
   loading:'正在载入公开的洋流矢量…', failed:'暂时无法载入公开的洋流矢量。',
   plate:'Merdith 板块重建', iapetus:'伊阿珀托斯洋张开证据', atlas:'Scotese 古地理图集',
   names:['原始太平洋','伊阿珀托斯洋','米罗沃伊洋','莫桑比克洋','阿达马斯托尔洋','泛大洋','莫森海'],
@@ -40,7 +39,7 @@ const fields={
   ediacaran:'Die Beckenbeschriftungen zeigen ungefähre Positionen im Plattenmodell. Die veröffentlichte FOAM-Reihe beginnt bei 540 Ma.',
   melrose:'Neufundland · Fermeuse-Formation. Steigende Rippeln bei Melrose zeigen einen lokalen Paläoströmungsazimut von 102° im Bezugssystem der Studie. Die Schichtfläche ist nicht direkt datiert.',
   melroseLink:'Geländestudie zu Melrose, Abb. 3',
-  foam:'FOAM-Zeitschnitt {age} Ma · Jahresmittel in {depth} m Tiefe. Die Pfeile folgen der modellierten Oberflächenströmung. Längere Pfeile zeigen schnellere Strömung. CO₂, Sonneneinstrahlung und Bahndaten sind fest vorgegeben. PBDB dokumentiert Fossilfunde.',
+  foam:'FOAM-Zeitschnitt {age} Ma · Jahresmittel in {depth} m Tiefe. Partikel folgen den publizierten Strömungsvektoren. Die Animation hat eine eigene Geschwindigkeitsskala. CO₂, Sonneneinstrahlung und Bahndaten sind fest vorgegeben. PBDB dokumentiert Fossilfunde.',
   loading:'Veröffentlichte Strömungsvektoren werden geladen…', failed:'Die veröffentlichten Strömungsvektoren konnten nicht geladen werden.',
   plate:'Plattenrekonstruktion von Merdith', iapetus:'Belege zur Öffnung des Iapetus', atlas:'Scotese-Atlas',
   names:['Proto-Pazifik','Iapetus-Ozean','Mirovoi-Ozean','Mosambik-Ozean','Adamastor-Ozean','Panthalassa','Mawson-Meer'],
@@ -51,7 +50,7 @@ const fields={
   ediacaran:'Οἱ ἐτικέτες δείχνουν κατά προσέγγιση θέσεις στὸ μοντέλο τῶν πλακῶν. Ἡ δημοσιευμένη σειρὰ FOAM ἀρχίζει στὰ 540 Ma.',
   melrose:'Νέα Γῆ · Σχηματισμὸς Φερμέζ. Οἱ ῥυτιδώσεις στὸ Μέλροουζ δείχνουν τοπικὴ παλαιοῥοὴ μὲ ἀζιμούθιο 102° στὸ σύστημα τῆς μελέτης. Ἡ ἐπιφάνεια δὲν ἔχει χρονολογηθεῖ ἄμεσα.',
   melroseLink:'Μελέτη πεδίου Μέλροουζ, εἰκ. 3',
-  foam:'Τομὴ FOAM {age} Ma · ἐτήσιος μέσος ὅρος σὲ βάθος {depth} m. Τὰ βέλη δείχνουν τὴν προσομοιωμένη ἐπιφανειακὴ ῥοή. Τὰ μακρύτερα βέλη δηλώνουν ταχύτερη ῥοή. Τὸ CO₂, ἡ ἡλιακὴ ἀκτινοβολία καὶ οἱ τροχιακὲς παράμετροι παραμένουν σταθερά. Ἡ PBDB καταγράφει ἀπολιθώματα.',
+  foam:'Τομὴ FOAM {age} Ma · ἐτήσιος μέσος ὅρος σὲ βάθος {depth} m. Τὰ σωματίδια ἀκολουθοῦν τὰ δημοσιευμένα διανύσματα. Ἡ κλίμακα ταχύτητας προσαρμόζεται στὴν προβολή. Τὸ CO₂, ἡ ἡλιακὴ ἀκτινοβολία καὶ οἱ τροχιακὲς παράμετροι παραμένουν σταθερά. Ἡ PBDB καταγράφει ἀπολιθώματα.',
   loading:'Φόρτωση δημοσιευμένων διανυσμάτων ῥοῆς…', failed:'Ἡ φόρτωση τῶν δημοσιευμένων διανυσμάτων ἀπέτυχε.',
   plate:'Ἀνακατασκευὴ πλακῶν Merdith', iapetus:'Τεκμήρια διάνοιξης τοῦ Ἰαπετοῦ', atlas:'Ἄτλας Scotese',
   names:['Πρωτοειρηνικὸς Ὠκεανός','Ἰαπετὸς Ὠκεανός','Ὠκεανὸς Μιροβόι','Ὠκεανὸς Μοζαμβίκης','Ὠκεανὸς Ἀδαμάστορ','Πανθάλασσα','Θάλασσα Μόουσον'],
@@ -86,45 +85,34 @@ function labelPosition({positions},age){
  return [wrap(leftX+wrap(rightX-leftX)*t),leftY+(rightY-leftY)*t];
 }
 
-function paintCurrents(ctx,camera,frame,isWater){
- const markers=[];
- ctx.save();
- ctx.lineWidth=1.1;
- ctx.lineCap='round';
- const used=new Set();
- for(const [longitude,latitude,east,north] of frame.vectors){
-  const speed=Math.hypot(east,north);
-  if(speed<.009||Math.abs(latitude)>82)continue;
-  const start=projectPoint(longitude,latitude,camera);
-  if(!start.visible)continue;
-  const cell=Math.floor(start.x/15)+':'+Math.floor(start.y/15);
-  if(used.has(cell)||!isWater({longitude,latitude}))continue;
-  const dx=.85*east/(speed*Math.cos(latitude*radians)),dy=.85*north/speed;
-  const next={longitude:wrap(longitude+dx),latitude:latitude+dy};
-  if(!isWater(next))continue;
-  const direction=projectPoint(next.longitude,next.latitude,camera);
-  const x=direction.x-start.x,y=direction.y-start.y;
-  const length=Math.hypot(x,y);
-  if(!direction.visible||length<.1||length>camera.width/3)continue;
-  used.add(cell);
-  const scale=Math.min(length*4,5+Math.sqrt(speed)*17)/length;
-  const endX=start.x+x*scale,endY=start.y+y*scale;
-  const angle=Math.atan2(y,x);
-  const head=3.1;
-  ctx.strokeStyle='rgba(103,233,228,'+Math.min(.89,.42+speed*1.8)+')';
-  ctx.beginPath();
-  ctx.moveTo(start.x,start.y);ctx.lineTo(endX,endY);
-  ctx.lineTo(endX-head*Math.cos(angle-.57),endY-head*Math.sin(angle-.57));
-  ctx.moveTo(endX,endY);
-  ctx.lineTo(endX-head*Math.cos(angle+.57),endY-head*Math.sin(angle+.57));
-  ctx.stroke();
-  markers.push({x:(start.x+endX)/2,y:(start.y+endY)/2,speed});
+const foamFields=new WeakMap();
+const foamSpacing=5.625;
+const foamWest=-175.78125;
+const foamSouth=-86.484375;
+function foamField(frame){
+ let nodes=foamFields.get(frame);
+ const count=64;
+ if(!nodes){
+  nodes=new Map();
+  for(const [longitude,latitude,east,north] of frame.vectors){
+   const x=Math.round((longitude-foamWest)/foamSpacing);
+   const y=Math.round((latitude-foamSouth)/foamSpacing);
+   nodes.set(y*count+x,[east,north]);
+  }
+  foamFields.set(frame,nodes);
  }
- ctx.restore();
- return markers;
+ return {
+  key:'foam:'+frame.ageMa, colour:[115,244,241], speedScale:110,
+  sample(longitude,latitude){
+   const x=(Math.round((longitude-foamWest)/foamSpacing)+count)%count;
+   const y=Math.round((latitude-foamSouth)/foamSpacing);
+   if(y<0||y>=32)return null;
+   return nodes.get(y*count+x);
+  },
+ };
 }
 
-export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvidence}){
+export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvidence,pickCurrent=()=>null}){
  const heading=element('h2');
  const labels=element('input'),currents=element('input');
  const labelsText=element('span'),currentsText=element('span');
@@ -144,7 +132,7 @@ export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvid
  });
  host.append(heading,check(labels,labelsText),check(currents,currentsText),names,status,sources,evidence);
  let data,loading,failed,displayKey;
- let scenario,visibleCurrents=[];
+ let scenario,particleField;
  const words=()=>fields[language]??fields.en;
  const localized=text=>language==='el'?polytonicGreek(text):text;
 
@@ -179,9 +167,9 @@ export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvid
  }
 
  function paint(ctx,camera,state){
-  scenario=state;visibleCurrents=[];
-  const {age,mode,grid,model,precambrian}=state;
-  const active=mode==='paleo'&&age>=506.5&&age<=690;
+  scenario=state;particleField=null;
+  const {age,mode,model,precambrian}=state;
+  const active=mode==='paleo'&&age>=506.5&&age<=720;
   const anchors=age>635?cryogenianBasins:age>540?olderBasins:youngerBasins;
   const basins=active?anchors
    .filter(record=>age>=record.younger&&age<=record.older):[];
@@ -197,8 +185,7 @@ export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvid
     return response.json();
    }).then(value=>{data=value;}).catch(()=>{failed=true;}).finally(requestDraw);
   }
-  const isWater=point=>grid&&model&&heightAt(point,grid,model)<0;
-  if(frame&&currents.checked&&grid&&model)visibleCurrents=paintCurrents(ctx,camera,frame,isWater);
+  if(frame&&currents.checked)particleField=foamField(frame);
   if(state.nativeReference){archaeology.reset();return;}
   if(age>540)archaeology.paint(ctx,camera,age,state.plateModel);
   if(!labels.checked||age>540&&!precambrian||age<=540&&!model)return;
@@ -223,17 +210,17 @@ export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvid
  }
  function activate(at){
   if(archaeology.activate(at))return true;
-  const match=visibleCurrents.find(mark=>Math.hypot(at.x-mark.x,at.y-mark.y)<8);
+  const match=particleField&&pickCurrent(at.x,at.y);
   if(!match)return false;
   const frame=oceanFrame(scenario.age);
   const format=new Intl.NumberFormat(language,{maximumFractionDigits:3});
-  const paragraph=element('p',format.format(match.speed)+' m/s · '+frame.ageMa+' Ma · '+frame.depthM+' m');
+  const paragraph=element('p',format.format(Math.hypot(match.east,match.north))+' m/s · '+frame.ageMa+' Ma · '+frame.depthM+' m');
   const content=element('div');content.append(paragraph,link('Pohl et al. (2022)',study),' · ',link('FOAM · CC BY 4.0',dataset));
   popup.present('deep-foam',localized(words().currents),content,{at});
   return true;
  }
  return {
-  paint,activate,
+  paint,activate,particleField:()=>particleField,
   setLanguage(value){language=value;archaeology.setLanguage(value);displayKey=undefined;requestDraw();},
  };
 }

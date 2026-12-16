@@ -1,7 +1,8 @@
 import {polytonicGreek} from './greek-polytonic.mjs';
 import {maskPrecambrianLand} from './paleomap-precambrian.mjs';
-import {locatePoint,projectPoint} from './paleomap-renderer.mjs';
-import {earlyOceanCopy} from './paleomap-neoproterozoic-copy.mjs';
+import {locatePoint} from './paleomap-renderer.mjs';
+import {neoproterozoicGlacialContext} from './paleomap-neoproterozoic-glaciations.mjs';
+import {earlyLayerCopy,earlyOceanCopy} from './paleomap-neoproterozoic-copy.mjs';
 
 const tideStudy='https://doi.org/10.1038/s41467-020-20008-3';
 const tideFigure='https://www.nature.com/articles/s41467-020-20008-3/figures/1';
@@ -20,6 +21,7 @@ const noDataColor=[22,48,61];
 const oceanColor=[13,47,69];
 const iceColor=[205,245,251];
 const radians=Math.PI/180;
+const plateArchive='https://doi.org/10.5281/zenodo.13382092';
 const nearest=(ages,age)=>ages.reduce((best,value)=>Math.abs(value-age)<Math.abs(best-age)?value:best);
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
@@ -135,82 +137,68 @@ function fillNativeImage(samples,type,frame,mask){
  }
 }
 
-function ekmanArrows(frame,eastStress,northStress){
- const {grid,ocean}=frame;
- const arrows=[];
- for(let y=1;y<grid.height;y+=3){
-  const latitude=grid.latitude[y];
-  if(Math.abs(latitude)<10||Math.abs(latitude)>80)continue;
-  const hemisphere=Math.sign(latitude);
-  for(let x=1;x<grid.width;x+=3){
-   const index=(y*grid.width+x)*4;
-   if(ocean.getFloat32(index,true)<.8)continue;
+function inferredCurrent(frame,kind,coast,clip){
+ const ice=kind==='ekman';
+ const wind=kind==='wind';
+ const band=wind?[56,80]:[-7,7];
+ const sample=(longitude,latitude)=>{
+  if(ice){
+   if(Math.abs(latitude)<10||Math.abs(latitude)>82)return null;
+   const index=iceCell(frame.grid,{longitude,latitude});
+   if(frame.ocean.getFloat32(index,true)<.8)return null;
    // The direction of depth-integrated Ekman transport is (τ_N, −τ_E) / f.
-   const east=hemisphere*northStress.getFloat32(index,true);
-   const north=-hemisphere*eastStress.getFloat32(index,true);
-   if(Math.hypot(east,north)<1e-6)continue;
-   const longitude=grid.longitude[x];
-   const bearing=Math.atan2(east,north);
-   const φ=latitude*radians;
-   const arc=7*radians;
-   const path=[.25,.5,.75,1].map(fraction=>{
-    const s=arc*fraction;
-    const target=Math.asin(Math.sin(φ)*Math.cos(s)+Math.cos(φ)*Math.sin(s)*Math.cos(bearing));
-    return {latitude:target/radians,longitude:longitude+Math.atan2(Math.sin(bearing)*Math.sin(s)*Math.cos(φ),
-     Math.cos(s)-Math.sin(φ)*Math.sin(target))/radians};
-   });
-   if(path.some(point=>ocean.getFloat32(iceCell(grid,point),true)<.8))continue;
-   const mid=path[1],end=path[3];
-   const northOffset=end.latitude-latitude;
-   arrows.push([longitude,latitude,end.longitude-longitude,2*(mid.latitude-latitude)-northOffset,northOffset]);
+   const sign=Math.sign(latitude);
+   const east=sign*frame.stressNorth.getFloat32(index,true);
+   const north=-sign*frame.stressEast.getFloat32(index,true);
+   const magnitude=Math.hypot(east,north);
+   return magnitude>1e-6?[east/magnitude,north/magnitude]:null;
   }
- }
- return arrows;
+  if(latitude<band[0]||latitude>band[1]||(!wind&&Math.abs(latitude)<.65))return null;
+  return [wind?1:-Math.sign(latitude),0];
+ };
+ return {
+  key:[kind,frame?.age,coast].join(':'), sample, clip, speedScale:15, maxAngularSpeed:17,
+  colour:[255,211,122],
+  seed:ice?undefined:(camera,random)=>({
+   longitude:(camera.longitude+180*random()+450)%360-180,latitude:band[0]+(band[1]-band[0])*random(),
+  }),
+ };
 }
 
-function paintScenarioLine(ctx,camera,longitude,latitude,length,bend,northOffset=0){
- const from=projectPoint(longitude,latitude,camera);
- const mid=projectPoint(longitude+length/2,latitude+northOffset/2+bend,camera);
- const end=projectPoint(longitude+length,latitude+northOffset,camera);
- const width=Math.hypot(end.x-from.x,end.y-from.y);
- if(!from.visible||!mid.visible||!end.visible||width<6||width>camera.width*.32)return null;
- ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.quadraticCurveTo(mid.x,mid.y,end.x,end.y);ctx.stroke();
- const angle=Math.atan2(end.y-mid.y,end.x-mid.x);
- ctx.setLineDash([]);
- ctx.beginPath();
- ctx.moveTo(end.x-4.6*Math.cos(angle-.55),end.y-4.6*Math.sin(angle-.55));ctx.lineTo(end.x,end.y);
- ctx.lineTo(end.x-4.6*Math.cos(angle+.55),end.y-4.6*Math.sin(angle+.55));ctx.stroke();
- ctx.setLineDash([4,3]);
- return {x:(from.x+2*mid.x+end.x)/4,y:(from.y+2*mid.y+end.y)/4};
-}
-
-export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language='en'}){
+export function mountNeoproterozoicOceans(host,badge,{
+ requestDraw,popup,language='en',preferences=new URLSearchParams(),onPreferenceChange=()=>{},pickCurrent=()=>null,
+}){
  const title=node('strong');
  const controls=node('div');controls.className='neoproterozoic-controls';
- const chosen=node('select'),current=node('input'),iceScenario=node('select');
- chosen.id='neoproterozoic-published';current.id='neoproterozoic-current';iceScenario.id='neoproterozoic-ice-scenario';
- current.type='checkbox';
- const modelCaption=node('span'),currentCaption=node('span'),scenarioCaption=node('span');
- const labelled=(caption,input)=>{
+ const base=node('select'),tide=node('input'),seaIce=node('input'),current=node('input'),iceScenario=node('select');
+ base.id='neoproterozoic-basemap';tide.id='neoproterozoic-tides';seaIce.id='neoproterozoic-sea-ice';
+ current.id='neoproterozoic-current';iceScenario.id='neoproterozoic-ice-scenario';
+ for(const [input,key] of [[tide,'tides'],[seaIce,'seaIce'],[current,'currents']]){
+  input.type='checkbox';input.checked=preferences.get(key)!=='off';
+ }
+ const baseCaption=node('span'),scenarioCaption=node('span');
+ const checkCaptions=[node('span'),node('span'),node('span')];
+ function labelled(caption,input){
   const label=node('label');
-  caption.id=input.id+'-label';
-  input.setAttribute('aria-labelledby',caption.id);
-  label.append(caption,input);
+  caption.id=input.id+'-label';input.setAttribute('aria-labelledby',caption.id);
+  if(input.type==='checkbox'){
+   label.className='check';label.append(input,caption);
+  }else label.append(caption,input);
   return label;
- };
- const currentLabel=labelled(currentCaption,current);
- currentLabel.className='check';
- currentLabel.prepend(current);
- controls.append(labelled(modelCaption,chosen),currentLabel,labelled(scenarioCaption,iceScenario));
+ }
+ controls.append(labelled(baseCaption,base),labelled(checkCaptions[0],tide),
+  labelled(checkCaptions[1],seaIce),labelled(checkCaptions[2],current),labelled(scenarioCaption,iceScenario));
  const result=node('p');result.className='fine neoproterozoic-status';
  const legend=node('div');legend.className='neoproterozoic-legend';
  host.append(title,controls,result,legend);
  const landCanvas=decodingCanvas(),nativeCanvas=decodingCanvas(),wetMask=decodingCanvas();
  const nativeCache=new Map();
- let cesmPromise,view,cameraForHit,visibleNative,scenarioActive,hits=[],sampleKey,renderKey,samples,lastStatus;
+ let cesmPromise,view,cameraForHit,visibleNative,scenarioActive,particleField,sampleKey,renderKey,samples,lastStatus;
  let canMask=false,iceTint,iceTintKey;
- const vocab=()=>earlyOceanCopy[language]??earlyOceanCopy.en;
- const t=key=>language==='el'?polytonicGreek(vocab()[key]):vocab()[key];
+ const t=key=>{
+  const value=(earlyLayerCopy[language]??earlyLayerCopy.en)[key]??(earlyOceanCopy[language]??earlyOceanCopy.en)[key];
+  return language==='el'?polytonicGreek(value):value;
+ };
  const num=(value,opts)=>new Intl.NumberFormat(language,opts).format(value);
  const localizeControl=(input,keys)=>{
   const selection=input.value;
@@ -218,19 +206,22 @@ export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language
   if(keys.includes(selection))input.value=selection;
  };
  function localize(){
-  title.textContent=t('title');modelCaption.textContent=t('published');
-  currentCaption.textContent=t('current');scenarioCaption.textContent=t('scenarioIce');
-  localizeControl(chosen,['auto','tide','ice','off']);
+  title.textContent=t('title');baseCaption.textContent=t('basemap');scenarioCaption.textContent=t('scenarioIce');
+  for(const [index,key] of ['tides','seaIce','particles'].entries())checkCaptions[index].textContent=t(key);
+  localizeControl(base,['sourceFrame','continents','cratons']);
   localizeControl(iceScenario,['noIce','hard','belt']);
   lastStatus=undefined;
  }
- for(const control of [chosen,current,iceScenario]){
+ for(const control of [base,tide,seaIce,current,iceScenario]){
   control.addEventListener('change',()=>{
    popup.close('neoproterozoic');
    requestDraw();
+   onPreferenceChange();
   });
  }
  localize();
+ if(['continents','cratons'].includes(preferences.get('deepBase')))base.value=preferences.get('deepBase');
+ if(['hard','belt'].includes(preferences.get('iceScenario')))iceScenario.value=preferences.get('iceScenario');
 
  function cesm(){
   cesmPromise??=fetch(new URL('./data/paleomap/ediacaran-cesm-sea-ice.json',import.meta.url)).then(response=>{
@@ -251,7 +242,8 @@ export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language
      if(!raw)throw Error('CESM source age unavailable');
      const size=grid.width*grid.height;
      const frame={age,grid,ice:fractions(raw.ice,size),land:fractions(raw.land,size),ocean:fractions(raw.ocean,size)};
-     frame.ekman=ekmanArrows(frame,fractions(raw.stressEast,size),fractions(raw.stressNorth,size));
+     frame.stressEast=fractions(raw.stressEast,size);
+     frame.stressNorth=fractions(raw.stressNorth,size);
      return frame;
     });
    load.then(value=>{pending.frame=value;}).catch(()=>{pending.failed=true;}).finally(requestDraw);
@@ -264,8 +256,8 @@ export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language
  }
  function scenarioSource(key){
   if(key!=='current')return {paper:tideStudy,name:iceScenario.value,details:'iceScenarioInfo'};
-  if(scenarioActive.ekman)return {paper:iceStudy,data:iceArchive,method:ekmanStudy,assetTitle:'grid',name:'ekman',details:'ekmanInfo'};
-  if(scenarioActive.wind)return {paper:deglacialStudy,name:'wind',details:'windInfo'};
+  if(scenarioActive.flow==='ekman')return {paper:iceStudy,data:iceArchive,method:ekmanStudy,assetTitle:'grid',name:'ekman',details:'ekmanInfo'};
+  if(scenarioActive.flow==='wind')return {paper:deglacialStudy,name:'wind',details:'windInfo'};
   return {paper:snowStudy,name:'snow',details:'snowInfo'};
  }
  function describe(source,frame,point){
@@ -274,6 +266,9 @@ export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language
    content.append(node('p',t('frameAge')+' · '+num(frame.age)+' Ma · '+t(source.format)));
   }
   content.append(node('p',t(source.details)));
+  if(source.name==='ekman'||source.name==='wind'||source.name==='snow'){
+   content.append(node('p',t('inference')+' · '+t('moving')));
+  }
   if(frame)content.append(node('p',t('unclear')));
   if(point&&frame){
    if(frame.grid){
@@ -299,52 +294,75 @@ export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language
  }
  badge.addEventListener('click',()=>{
   if(visibleNative)show('native',null,{from:badge});
-  else if(scenarioActive?.current)show('current',null,{from:badge});
+  else if(particleField)show('current',null,{from:badge});
   else if(scenarioActive?.ice)show('ice',null,{from:badge});
  });
 
- function status(type,frame,targetAge,failed){
-  const {age}=view;
-  const availability=[type,frame?.age,targetAge,failed,scenarioActive.current,scenarioActive.ice,scenarioActive.wind,scenarioActive.ekman,
-   chosen.value,current.disabled,iceScenario.disabled,language,frame?.age===age].join('|');
+ function status(type,frame,targetAge,failed,available){
+  const {age,cratonsReady,cratonsFailed}=view;
+  const {flow,ice}=scenarioActive;
+  const availability=[type,frame?.age,targetAge,failed,flow,ice,available,base.value,tide.checked,seaIce.checked,
+   current.checked,iceScenario.value,iceScenario.disabled,cratonsReady,cratonsFailed,language,frame?.age===age].join('|');
   if(lastStatus===availability)return;
   if(lastStatus!==undefined)popup.close('neoproterozoic');
   lastStatus=availability;
   legend.replaceChildren();
-  if(frame){
-   const source=nativeSource(type);
-   const scale=node('span');scale.className='neoproterozoic-ramp '+type;scale.setAttribute('aria-hidden','true');
-   const text=type==='tide'?'0–1.5 m · M₂':'0–100% · '+t('iceUnits');
-   const line=node('div');line.append(scale,node('span',text),' · ',citation(t('source'),source.paper));
-   if(type==='tide'){
-    const overflow=node('span');overflow.className='neoproterozoic-swatch overflow';overflow.setAttribute('aria-hidden','true');
-    const swatch=node('span');swatch.className='neoproterozoic-swatch';swatch.setAttribute('aria-hidden','true');
-    line.append(' · ',overflow,'>1.5 m',' · ',swatch,t('noCoverage'));
+
+  for(const [key,input] of [['tide',tide],['ice',seaIce]]){
+   const label=t(key==='tide'?'tides':'seaIce');
+   const line=node('div');line.className='neoproterozoic-layer-key';
+   line.append(node('strong',label),' · ');
+   if(!input.checked)line.append(t('dataOff'));
+   else if(key!==available)line.append(t('gap')+' · '+t(key==='tide'?'gapTide':'gapIce'));
+   else if(base.value!=='sourceFrame')line.append(t('locked'));
+   else if(!frame)line.append(t(failed?'missing':'loading'));
+   else{
+    const source=nativeSource(type);
+    const scale=node('span');scale.className='neoproterozoic-ramp '+type;scale.setAttribute('aria-hidden','true');
+    line.append(node('span',num(frame.age)+' Ma · '+t(source.format)),' · ',scale);
+    line.append(type==='tide'?'0–1.5 m':'0–100%',' · ',citation(t('source'),source.paper));
+    if(type==='tide'){
+     const overflow=node('span');overflow.className='neoproterozoic-swatch overflow';overflow.setAttribute('aria-hidden','true');
+     const swatch=node('span');swatch.className='neoproterozoic-swatch';swatch.setAttribute('aria-hidden','true');
+     line.append(' · ',overflow,'>1.5 m',' · ',swatch,t('noCoverage'));
+    }
    }
    legend.append(line);
   }
-  for(const key of ['current','ice']){
-   if(scenarioActive[key]){
-    const source=scenarioSource(key);
-    const line=node('div');
-    line.className='neoproterozoic-scenario-key '+key;
-    const detail=node('button',t(source.name));detail.type='button';
-    detail.addEventListener('click',()=>show(key,null,{from:detail}));
-    line.append(detail,' · ',citation(t('source'),source.paper));
-    legend.append(line);
-   }
+
+  const flowLine=node('div');flowLine.className='neoproterozoic-layer-key';
+  if(particleField)flowLine.classList.add('neoproterozoic-scenario-key','current');
+  flowLine.append(node('strong',t('particles')),' · ');
+  if(particleField){
+   const source=scenarioSource('current');
+   const detail=node('button',t(source.name));detail.type='button';
+   detail.addEventListener('click',()=>show('current',null,{from:detail}));
+   flowLine.append(t('inference'),' · ',detail,' · ',citation(t('source'),source.paper));
+  }else if(!current.checked)flowLine.append(t('dataOff'));
+  else if(flow==='ekman'&&base.value!=='sourceFrame')flowLine.append(t('locked'));
+  else if(flow==='ekman')flowLine.append(t(failed?'missing':'loading'));
+  else flowLine.append(t('gap')+' · '+t('noCurrent'));
+  legend.append(flowLine);
+
+  if(ice){
+   const source=scenarioSource('ice');
+   const line=node('div');line.className='neoproterozoic-scenario-key ice';
+   const detail=node('button',t(source.name));detail.type='button';
+   detail.addEventListener('click',()=>show('ice',null,{from:detail}));
+   line.append(t('schematic'),' · ',detail,' · ',citation(t('source'),source.paper));
+   legend.append(line);
   }
-  const nativeText=frame?[t('frameAge')+' '+num(frame.age)+' Ma',t(nativeSource(type).format),
-   frame.age!==targetAge?(failed?t('missing'):t('loading')):frame.age===age?'':t('closest'),t('unclear')].filter(Boolean).join(' · '):
-   type?(failed?t('missing'):t('loading')):chosen.value!=='off'?t('noData'):'';
-  result.textContent=[nativeText,scenarioActive.current||scenarioActive.ice?t('schematic'):'',
-   current.checked&&current.disabled?t('noCurrent'):'',
-   iceScenario.value!=='noIce'&&iceScenario.disabled?t('noScenarioIce'):''].filter(Boolean).join(' · ');
-  badge.hidden=!frame&&!scenarioActive.current&&!scenarioActive.ice;
-  if(!badge.hidden){
-   badge.textContent=frame?t(nativeSource(type).name)+' · '+num(frame.age)+' Ma'+
-    (scenarioActive.current||scenarioActive.ice?' · '+t('schematic'):''):t('schematic');
+  if(base.value!=='sourceFrame'){
+   const key=base.value==='cratons'?(cratonsReady?'cratonNote':cratonsFailed?'missing':'loading'):'continentNote';
+   const line=node('div',t(key)+' · ');
+   line.append(citation(t('cratonLink'),plateArchive));
+   legend.append(line);
   }
+
+  result.textContent=frame?[frame.age!==targetAge?t(failed?'missing':'held'):frame.age===age?'':t('closest'),t('unclear')].filter(Boolean).join(' · '):'';
+  badge.hidden=!frame&&!particleField&&!ice;
+  if(!badge.hidden)badge.textContent=frame?t(nativeSource(type).name)+' · '+num(frame.age)+' Ma'+
+   (particleField||ice?' · '+t('schematic'):''):t('schematic');
  }
 
  function cameraSamples(camera){
@@ -390,25 +408,6 @@ export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language
    }
    context.putImageData(iceTint,0,0);
   }
-  if(scenarioActive.current){
-   context.strokeStyle='#ffd899';context.lineWidth=1.6;context.lineCap='round';context.setLineDash([4,3]);
-   if(scenarioActive.ekman){
-    for(const arrow of native.frame.ekman){
-     const hit=paintScenarioLine(context,camera,...arrow);
-     if(hit)hits.push(hit);
-    }
-   }else{
-    const rows=scenarioActive.wind?[[64,19],[72,23]]:[[-3.4,8],[-1.5,8],[1.5,-8],[3.4,-8]];
-    const spacing=scenarioActive.wind?31:17;
-    for(const [lat,length] of rows){
-     for(let lon=-172;lon<180;lon+=spacing){
-      const hit=paintScenarioLine(context,camera,lon,lat,length,.45);
-      if(hit)hits.push(hit);
-     }
-    }
-   }
-   context.setLineDash([]);
-  }
   if(native?.type==='tide'){
    context.globalCompositeOperation='destination-out';
    context.drawImage(wetMask.canvas,0,0,camera.width,camera.height);
@@ -416,57 +415,64 @@ export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language
   }else if(!native&&state.precambrian){
    maskPrecambrianLand(context,camera,state.precambrian);
   }
-  if(scenarioActive.current){
-   const {data}=context.getImageData(0,0,canvas.width,canvas.height);
-   hits=hits.filter(({x,y})=>{
-    const j=Math.floor(y*canvas.height/camera.height)*canvas.width+Math.floor(x*canvas.width/camera.width);
-    return j>=0&&j*4+3<data.length&&data[j*4+3]>0;
-   });
-  }
   ctx.drawImage(canvas,0,0,camera.width,camera.height);
   canMask=true;
  }
 
  function paint(ctx,camera,state){
   const previous=visibleNative;
-  view=state;cameraForHit=camera;hits=[];canMask=false;visibleNative=null;
+  view=state;cameraForHit=camera;particleField=null;canMask=false;visibleNative=null;
   const {age,mode}=state;
-  host.hidden=mode!=='paleo'||age<=540||age>690;
+  host.hidden=mode!=='paleo'||age<=540||age>720;
   if(host.hidden){
    badge.hidden=true;lastStatus=undefined;popup.close('neoproterozoic');
    return false;
   }
-  const tideAvailable=age>=600&&age<=690;
-  const iceAvailable=age>=560&&age<=580;
-  const available=tideAvailable?'tide':iceAvailable?'ice':'';
-  const type=chosen.value==='auto'||chosen.value===available?available:'';
-  const ages=type==='tide'?tideAges:iceAges;
-  const targetAge=type?nearest(ages,age):null;
-  const pending=type?loading(type,targetAge):null;
-  const frame=pending?.frame??(type&&previous?.type===type?previous.frame:null);
+  const sourceFrame=base.value==='sourceFrame';
+  const available=age>=600&&age<=690?'tide':age>=560&&age<=580?'ice':'';
+  const type=sourceFrame&&((available==='tide'&&tide.checked)||(available==='ice'&&seaIce.checked))?available:'';
+  const event=neoproterozoicGlacialContext(age);
+  const glaciation=['sturtian','marinoanOnset','marinoan'].includes(event);
+  const flow=glaciation?'snow':age>=632.5&&age<635?'wind':available==='ice'?'ekman':'';
+  const loadType=type||((flow==='ekman'&&sourceFrame&&current.checked)?'ice':'');
+  const ages=loadType==='tide'?tideAges:iceAges;
+  const targetAge=loadType?nearest(ages,age):null;
+  const pending=loadType?loading(loadType,targetAge):null;
+  const frame=type?(pending?.frame??(previous?.type===type?previous.frame:null)):null;
   if(pending?.frame){
    const index=ages.indexOf(targetAge);
-   for(const adjacent of [ages[index-1],ages[index+1]])if(adjacent!==undefined)loading(type,adjacent);
+   for(const adjacent of [ages[index-1],ages[index+1]])if(adjacent!==undefined)loading(loadType,adjacent);
   }
-  const glaciation=age>=660&&age<=690||age>=635&&age<=650;
-  const wind=age>=632.5&&age<635;
-  const ekman=type==='ice'&&Boolean(frame?.ekman?.length);
-  current.disabled=!glaciation&&!wind&&!ekman;
   iceScenario.disabled=!glaciation;
-  scenarioActive={current:current.checked&&!current.disabled,ice:iceScenario.value!=='noIce'&&!iceScenario.disabled,wind,ekman};
+  const ice=iceScenario.value!=='noIce'&&glaciation;
+  scenarioActive={flow,ice};
   if(frame){
    visibleNative={type,frame};
    paintNative(ctx,camera,type,frame);
   }
-  if((scenarioActive.current||scenarioActive.ice)&&(frame||state.precambrian)){
-   paintScenario(ctx,camera,state,visibleNative);
+  if(ice&&(frame||state.precambrian))paintScenario(ctx,camera,state,visibleNative);
+
+  if(current.checked&&flow){
+   if(flow==='ekman'){
+    const stressFrame=sourceFrame&&(frame||pending?.frame);
+    if(stressFrame)particleField=inferredCurrent(stressFrame,flow,'native');
+   }else if(frame?.raster){
+    particleField=inferredCurrent(frame,flow,'native',(surface,cam)=>{
+     surface.globalCompositeOperation='destination-out';
+     surface.drawImage(wetMask.canvas,0,0,cam.width,cam.height);
+    });
+    const sample=particleField.sample;
+    particleField.sample=(longitude,latitude)=>tideCell(frame.raster,{longitude,latitude}).ocean?sample(longitude,latitude):null;
+   }else if(state.precambrian){
+    particleField=inferredCurrent(null,flow,'merdith',(surface,cam)=>maskPrecambrianLand(surface,cam,state.precambrian));
+   }
   }
-  status(type,frame,targetAge,pending?.failed);
+  status(type,frame,targetAge,pending?.failed,available);
   return Boolean(frame);
  }
  function activate(at){
   if(host.hidden)return false;
-  const hit=hits.some(point=>Math.hypot(at.x-point.x,at.y-point.y)<9);
+  const hit=particleField&&pickCurrent(at.x,at.y);
   const point=locatePoint(at.x,at.y,cameraForHit);
   if(!point)return false;
   if(hit)show('current',point,{at});
@@ -484,7 +490,16 @@ export function mountNeoproterozoicOceans(host,badge,{requestDraw,popup,language
   paint,activate,isNative:()=>Boolean(visibleNative),
   coordinateLabel:()=>t('modelCoordinates'),
   frameLabel:()=>visibleNative?t(nativeSource(visibleNative.type).name)+' · '+num(visibleNative.frame.age)+' Ma':'',
-  showPlates(){chosen.value='off';requestDraw();},
+  showPlates(){base.value='continents';requestDraw();},
+  basemap:()=>base.value,
+  particleField:()=>particleField,
+  writePreferences(params){
+   for(const [key,value,defaultValue] of [['deepBase',base.value,'sourceFrame'],['tides',tide.checked?'on':'off','on'],
+    ['seaIce',seaIce.checked?'on':'off','on'],['currents',current.checked?'on':'off','on'],
+    ['iceScenario',iceScenario.value,'noIce']]){
+    if(value===defaultValue)params.delete(key);else params.set(key,value);
+   }
+  },
   setLanguage(value){language=value;localize();requestDraw();},
  };
 }

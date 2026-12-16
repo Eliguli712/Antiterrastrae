@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b2029">
-<meta name="description" content="Explore 690 million years of plate history and Cenozoic paleogeography. Compare reconstructed terrain, ancient shorelines and cetacean fossil localities.">
-<title>Paleogeography · 690 Ma to present · CetaceanPhylogeny</title>
+<meta name="description" content="Explore 720 million years of plate history and Cenozoic paleogeography. Compare reconstructed terrain, ancient shorelines and cetacean fossil localities.">
+<title>Paleogeography · 720 Ma to present · CetaceanPhylogeny</title>
 <link rel="canonical" href="https://liveorca.com/CetaceanPhylogeny/paleomap">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./paleomap.css">
@@ -28,9 +28,9 @@
 </header>
 <main>
  <header class="intro">
-  <p class="kicker" id="map-kicker">Cryogenian to present · 690 Ma</p>
+  <p class="kicker" id="map-kicker">Cryogenian to present · 720 Ma</p>
   <h1 data-map-copy="headline">Ancient oceans and fossil localities</h1>
-  <p class="intro-copy" id="map-intro">Explore 690 million years of plate history, Cenozoic paleorelief and cetacean fossil sites.</p>
+  <p class="intro-copy" id="map-intro">Explore 720 million years of plate history, Cenozoic paleorelief and cetacean fossil sites.</p>
  </header>
  <section class="map-presets" aria-labelledby="map-presets-heading">
   <h2 id="map-presets-heading" data-map-copy="presets">Recommended scenes</h2>
@@ -60,6 +60,7 @@
    <div class="map-stage" id="map-stage" tabindex="0" role="group" aria-label="Interactive map. Use arrow keys to pan and plus or minus to zoom." data-map-aria="interactive">
     <canvas id="relief" aria-hidden="true"></canvas>
     <canvas id="points" aria-hidden="true"></canvas>
+    <canvas id="deep-current-particles" aria-hidden="true" hidden></canvas>
     <button id="selected-map-marker" class="selected-map-marker" type="button" hidden></button>
     <button id="deep-ocean-layer-badge" class="deep-ocean-layer-badge" type="button" hidden></button>
     <div class="map-readout"><output id="map-status" role="status" data-map-copy="loadingGrid">Loading paleogeographic grids…</output><output id="probe"></output></div>
@@ -95,8 +96,9 @@
      <label><span data-map-copy="step">Sampling step</span><select id="precision"><option value="0.1" data-map-copy="step100k">100,000 years</option><option value="0.01" data-map-copy="step10k">10,000 years</option><option value="0.001" data-map-copy="step1k">1,000 years</option><option value="0.0001" data-map-copy="step100">100 years</option></select></label>
      <label><span data-map-copy="ageMa">Age (Ma)</span><input id="time-number" type="number" step="any" min="0" max="55" value="55"></label>
      <label><span data-map-copy="internationalStage">International stage</span><select id="stage-select" disabled></select></label>
-     <label><span data-map-copy="extent">Time span</span><select id="extent"><option value="deep" data-map-copy="deepSpan">690 Ma to present</option><option value="all" selected data-map-copy="all">Cetacean range · 55 Ma to present</option><option value="miocene" data-map-copy="miocene">Langhian through Tortonian</option><option value="baikal" data-map-copy="baikalSpan">Baikal rift and lakes</option><option value="greatLakes" data-map-copy="greatLakesSpan">Great Lakes · last 22 ka</option><option value="ice" data-map-copy="deglacialSpan">Last deglaciation · 40 ka</option><option value="glacial" data-map-copy="glacialSpan">Glacial cycles · last 5.32 Ma</option><option value="messinian" data-map-copy="messinianSpan">Messinian salinity crisis</option><option value="pebas" data-map-copy="pebasSpan">Pebas wetlands · last 24 Ma</option><option value="blackSea" data-map-copy="blackSeaSpan">Black Sea shelf · 20 ka</option><option value="caspianSea" data-map-copy="caspianSeaSpan">Caspian and Manych · 36 ka</option><option value="aralSea" data-map-copy="aralSeaSpan">Aral Sea · 18 ka</option></select></label>
+     <label><span data-map-copy="extent">Time span</span><select id="extent"><option value="deep" data-map-copy="deepSpan">720 Ma to present</option><option value="all" selected data-map-copy="all">Cetacean range · 55 Ma to present</option><option value="miocene" data-map-copy="miocene">Langhian through Tortonian</option><option value="baikal" data-map-copy="baikalSpan">Baikal rift and lakes</option><option value="greatLakes" data-map-copy="greatLakesSpan">Great Lakes · last 22 ka</option><option value="ice" data-map-copy="deglacialSpan">Last deglaciation · 40 ka</option><option value="glacial" data-map-copy="glacialSpan">Glacial cycles · last 5.32 Ma</option><option value="messinian" data-map-copy="messinianSpan">Messinian salinity crisis</option><option value="pebas" data-map-copy="pebasSpan">Pebas wetlands · last 24 Ma</option><option value="blackSea" data-map-copy="blackSeaSpan">Black Sea shelf · 20 ka</option><option value="caspianSea" data-map-copy="caspianSeaSpan">Caspian and Manych · 36 ka</option><option value="aralSea" data-map-copy="aralSeaSpan">Aral Sea · 18 ka</option></select></label>
     </div>
+    <section id="neoproterozoic-glaciations" class="neoproterozoic-glaciations" hidden></section>
     <div class="strata-shelf" id="all-map-strata"></div>
     <div class="source-slices" id="source-slices" aria-label="Original source maps" data-map-aria="sourceMaps"></div>
    </section>

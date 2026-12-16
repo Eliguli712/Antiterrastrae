@@ -1,10 +1,10 @@
 import {geographicShape} from './paleomap-geographic-shapes.mjs';
 import {projectPoint} from './paleomap-renderer.mjs';
 
-const dataURL = new URL('./data/paleomap/deep-continents/', import.meta.url);
+const dataURL = new URL('./data/paleomap/', import.meta.url);
 const degrees = 180 / Math.PI;
 export const precambrianSource = {
-  older:690, younger:540,
+  older:720, younger:540,
   name:'Merdith et al. (2021) · continental shapes v1.2.3',
   paper:'https://doi.org/10.1016/j.earscirev.2020.103477',
   dataset:'https://doi.org/10.5281/zenodo.13382092',
@@ -19,7 +19,7 @@ export const precambrianSource = {
   ],
 };
 
-let loading;
+const models = new Map();
 
 async function asset(name, reader) {
   const response = await fetch(new URL(name, dataURL));
@@ -27,8 +27,10 @@ async function asset(name, reader) {
   return response[reader]();
 }
 
-export function loadPrecambrianModel() {
-  loading ??= Promise.all([asset('manifest.json', 'json'), asset('geometry.bin', 'arrayBuffer')])
+export function loadPrecambrianModel(kind='continents') {
+  if(models.has(kind))return models.get(kind);
+  const directory=kind==='cratons'?'deep-cratons/':'deep-continents/';
+  const loading=Promise.all([asset(directory+'manifest.json', 'json'), asset(directory+'geometry.bin', 'arrayBuffer')])
     .then(([manifest, binary]) => {
       const floats = new Float32Array(binary);
       const {agesMa, plateIds, rotationOffset, renderVertexCount} = manifest;
@@ -40,9 +42,10 @@ export function loadPrecambrianModel() {
       return {manifest, floats, plateOffsets};
     })
     .catch(error => {
-      loading = undefined;
+      models.delete(kind);
       throw error;
     });
+  models.set(kind,loading);
   return loading;
 }
 
@@ -150,7 +153,7 @@ export function maskPrecambrianLand(ctx,camera,reconstruction) {
   ctx.restore();
 }
 
-export function paintPrecambrian(ctx, camera, reconstruction) {
+export function paintPrecambrian(ctx, camera, reconstruction, cratons) {
   if (!reconstruction) return;
   const paths = projectContinents(camera,reconstruction);
   const shape = new Path2D();
@@ -167,10 +170,16 @@ export function paintPrecambrian(ctx, camera, reconstruction) {
   ctx.lineJoin = 'round';
   ctx.lineWidth = .4;
   for (const path of paths) {
-    ctx.fillStyle = '#9b9671';
+    ctx.fillStyle = cratons?'#565440':'#9b9671';
     ctx.fill(path, 'evenodd');
     ctx.strokeStyle = '#c3be87';
     ctx.stroke(path);
+  }
+  if(cratons){
+    ctx.fillStyle='#bda26c';ctx.strokeStyle='#ecce92';ctx.lineWidth=.7;
+    for(const path of projectContinents(camera,cratons)){
+      ctx.fill(path,'evenodd');ctx.stroke(path);
+    }
   }
   ctx.restore();
 }

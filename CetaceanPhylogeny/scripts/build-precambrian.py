@@ -17,10 +17,11 @@ MODEL_URL = "https://doi.org/10.5281/zenodo.13382092"
 PAPER_URL = "https://doi.org/10.1016/j.earscirev.2020.103477"
 EXPECTED_MD5 = "f8855389b49af837be72050d57527f7a"
 YOUNGER = 540
-OLDER = 690
+OLDER = 720
 MAX_ARC = radians(1)
 ROTATIONS = "Rotations/1000_0_rotfile_Merdith_etal.rot"
 CONTINENTS = "Continents/shapes_continents.gpml"
+CRATONS = "Cratons/cratons_Merdith_etal.gpml"
 
 
 def sample_times(rotation_text):
@@ -115,18 +116,18 @@ def little_endian(values):
     return values.tobytes()
 
 
-def build(archive_path, output):
+def build(archive_path, output, shapes_file=CONTINENTS):
     archive_checksum = md5(archive_path.read_bytes()).hexdigest()
     if archive_checksum != EXPECTED_MD5:
         raise ValueError("Archive checksum differs from the Zenodo v1.2.3 release")
     with TemporaryDirectory() as temporary, ZipFile(archive_path) as archive:
         root = Path(temporary)
-        for member in (ROTATIONS, CONTINENTS):
+        for member in (ROTATIONS, shapes_file):
             path = root / member
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(archive.read(member))
         ages = sample_times((root / ROTATIONS).read_text())
-        shapes = pg.FeatureCollection(str(root / CONTINENTS))
+        shapes = pg.FeatureCollection(str(root / shapes_file))
         model = pg.RotationModel(str(root / ROTATIONS))
         coordinates, features, native_vertices = collect_shapes(shapes)
         plates = {plate: [] for plate in sorted({feature["plate"] for feature in features})}
@@ -134,7 +135,7 @@ def build(archive_path, output):
             plates[feature["plate"]].append((feature["younger"], feature["older"]))
         rotations, max_midpoint_error, tested_midpoints = compile_rotations(model, plates, ages)
         polygon_audit = {}
-        for age in (540, 575, 600, 640, 650, 690):
+        for age in (540, 575, 600, 640, 650, 690, 717, 720):
             direct = []
             pg.reconstruct(shapes, model, direct, age)
             active = [item for item in features if item["younger"] <= age <= item["older"]]
@@ -150,7 +151,7 @@ def build(archive_path, output):
         "license": {"id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
         "archiveMd5": archive_checksum,
         "rotationFile": ROTATIONS,
-        "continentalShapesFile": CONTINENTS,
+        "continentalShapesFile": shapes_file,
         "anchorPlateId": 0,
         "referenceFrame": "Paleomagnetic reference frame",
         "sourceVertexCount": native_vertices,
@@ -175,5 +176,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="Merdith_etal_2021_ESR_v1.2.3.zip from " + MODEL_URL)
     parser.add_argument("--output", type=Path, default=default_output)
+    parser.add_argument("--cratons", action="store_true", help="Compile the original craton polygons")
     arguments = parser.parse_args()
-    build(arguments.archive, arguments.output)
+    output = arguments.output
+    if arguments.cratons and output == default_output:
+        output = output.with_name("deep-cratons")
+    build(arguments.archive, output, CRATONS if arguments.cratons else CONTINENTS)

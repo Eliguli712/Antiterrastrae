@@ -11,6 +11,8 @@ import {createUpliftLayers} from './paleomap-uplift.mjs';
 import {messinianRefloodAge,messinianWindow,mountMessinian} from './paleomap-messinian.mjs';
 import {mountCoastalEcology} from './paleomap-coastal-ecology.mjs';
 import {mountPlateModel} from './paleomap-plate-model.mjs';
+import {createSphericalCurrents} from './paleomap-spherical-currents.mjs';
+import {mountNeoproterozoicGlaciations} from './paleomap-neoproterozoic-glaciations.mjs';
 import {mountNeoproterozoicOceans} from './paleomap-neoproterozoic.mjs';
 import {createDeepOceans} from './paleomap-deep-oceans.mjs';
 import {createDeepFossils} from './paleomap-deep-fossils.mjs';
@@ -46,7 +48,7 @@ const root=new URL('./data/paleomap/',import.meta.url);
 const params=new URLSearchParams(location.search);
 const chronologyRanks=[['period','chronoPeriod'],['epoch','chronoEpoch'],['age','chronoStage']];
 const span={
- ice:deglacialWindow,glacial:glacialWindow,deep:{younger:0,older:690},miocene:{younger:7.246,older:15.98},all:{younger:0,older:55},messinian:messinianWindow,
+ ice:deglacialWindow,glacial:glacialWindow,deep:{younger:0,older:precambrianSource.older},miocene:{younger:7.246,older:15.98},all:{younger:0,older:55},messinian:messinianWindow,
  baikal:{younger:0,older:34},greatLakes:{younger:0,older:.022},pebas:{younger:0,older:24},
  blackSea:{younger:0,older:.020},caspianSea:{younger:0,older:.036},aralSea:{younger:0,older:.018},
 };
@@ -171,7 +173,7 @@ pressureScale.append(pressureBar,pressureNote,pressureSource);
 $('ramp').after(pressureScale);
 const presentModel=prepareTemporalModel([0,1],0);
 let presentGrid,presentLoad;
-let manifest,deepManifest,precambrianModel,precambrianLoad,precambrianFrame,gridIssue='',probe=null,pinnedPoint=null,queued=0,lastSize='',seekPosition;
+let manifest,deepManifest,precambrianModel,precambrianLoad,precambrianFrame,cratonModel,cratonLoad,cratonFrame,gridIssue='',probe=null,pinnedPoint=null,queued=0,lastSize='',seekPosition;
 let viewTimer=0,profiles,recentSpecies,profileRequest,bubbleOpen=false,bubbleSites=[],bubbleTrigger=null;
 let ageInteracted=false,playbackRequest=0,playbackRasters,playbackError=false,playAge,playStamp,clockStamp,playStarted,playMarkerUntil=0;
 let intervals=[],windowAges=[],windowKey='',fullTimer=0,selectedModel;
@@ -179,11 +181,15 @@ const previewRasters=new Map(),fullRasters=new Map(),deepRasters=new Map();
 const tectonics=mountTectonics($('tectonics-panel'),{getState:()=>state,scheduleDraw});
 const circulation=createCirculationLayers($('circulation-layers'),{requestDraw:scheduleDraw,currentVisible:true});
 const climate=createClimateLayers($('climate-layers'),{requestDraw:scheduleDraw,language:state.lang});
+const currentParticles=createSphericalCurrents($('deep-current-particles'));
+const neoGlaciations=mountNeoproterozoicGlaciations($('neoproterozoic-glaciations'),{
+ language:state.lang,setAge(age){stopPlayback();setAge(age,{exact:true});persist();},
+});
 const earlyOceans=mountNeoproterozoicOceans($('neoproterozoic-ocean-layers'),$('deep-ocean-layer-badge'),{
- requestDraw:scheduleDraw,language:state.lang,popup:regionPopup,
+ requestDraw:scheduleDraw,language:state.lang,popup:regionPopup,preferences:params,onPreferenceChange:persist,pickCurrent:currentParticles.pick,
 });
 const deepOceans=createDeepOceans($('deep-oceans'),{
- requestDraw:scheduleDraw,language:state.lang,popup:regionPopup,
+ requestDraw:scheduleDraw,language:state.lang,popup:regionPopup,pickCurrent:currentParticles.pick,
  focusEvidence(record){
   const center=reconstructPrecambrianPoint(precambrianModel,state.age,record.plate,record.point);
   if(center){earlyOceans.showPlates();stopPlayback();setProjection('globe');centerRegion(center,2.15);}
@@ -307,6 +313,7 @@ function updateTimeline(){
  const activeScene=selectedScene();
  for(const button of $('map-presets').querySelectorAll('button'))button.setAttribute('aria-pressed',String(activeScene===button.dataset.preset));
  const age=state.age;
+ neoGlaciations.update({age,mode:state.mode,extent:state.extent,language:state.lang});
  glacial.update(age,state.lang,{windowActive:iceExtent(state.extent),short:state.extent==='ice'});
  $('age').min=younger;$('age').max=older;$('age').value=age;
  const currentUnits=chronologyAt(age);
@@ -413,6 +420,7 @@ function persist(){
  const scene=selectedScene();
  if(scene)url.searchParams.set('preset',scene);else url.searchParams.delete('preset');
  if(state.reliefScale===12)url.searchParams.delete('relief');else url.searchParams.set('relief',state.reliefScale);
+ earlyOceans.writePreferences(url.searchParams);
  history.replaceState(null,'',url);
 }
 
@@ -947,6 +955,7 @@ function draw(){
  const layerAge=mode==='modern'?0:state.age;
  if(layerAge<=55)tectonics.refresh(layerAge,state.lang);
  paintPoints(camera,state.graticule?graticule:null,{grid:mode==='modern'?presentGrid:state.grid,model:mode==='modern'?(presentGrid?presentModel:null):model,mode:state.mode,modern:state.modern,ocean:state.ocean,age:layerAge,extent:state.extent});
+ currentParticles.update(camera,earlyOceans.particleField()??deepOceans.particleField());
  if(earlyOceans.isNative()){
   $('map-status').textContent=earlyOceans.frameLabel();
   usingNativeOceanMap=true;
@@ -996,11 +1005,15 @@ function paintPoints(camera,grid,scenario){
   ecology.paint(overlay,camera,ecologyScene,state.playing);
   uplift.paint(overlay,camera,scenario);
   aralObservations.paint(overlay,camera,state);
+  const selectingCratons=earlyOceans.basemap()==='cratons';
+  if(selectingCratons&&!cratonLoad)cratonLoad=loadPrecambrianModel('cratons')
+   .then(model=>{cratonModel=model;}).catch(()=>{cratonModel=false;}).finally(scheduleDraw);
   if(precambrianModel){
    if(precambrianFrame?.age!==scenario.age)precambrianFrame=reconstructPrecambrian(precambrianModel,scenario.age);
-   paintPrecambrian(overlay,camera,precambrianFrame);
+   if(selectingCratons&&cratonModel&&cratonFrame?.age!==scenario.age)cratonFrame=reconstructPrecambrian(cratonModel,scenario.age);
+   paintPrecambrian(overlay,camera,precambrianFrame,selectingCratons?cratonFrame:null);
   }
-  const nativeReference=earlyOceans.paint(overlay,camera,{...scenario,precambrian:precambrianFrame});
+  const nativeReference=earlyOceans.paint(overlay,camera,{...scenario,precambrian:precambrianFrame,cratonsReady:Boolean(cratonModel),cratonsFailed:cratonModel===false});
   if(grid)paintGraticule(overlay,camera,grid);
   if(!nativeReference){
    igneous.paint(overlay,camera,state);
@@ -1567,7 +1580,7 @@ async function exportSnapshot(){
 
 function paintSourceSlices(){
  if(!manifest)return;
- const ages=state.extent==='deep'?[0,5,15,25,35,45,55,...(deepManifest?.agesMa.filter(age=>age%25===0||age===540)??[]),550,600,650,690]:manifest.agesMa;
+ const ages=state.extent==='deep'?[0,5,15,25,35,45,55,...(deepManifest?.agesMa.filter(age=>age%25===0||age===540)??[]),550,600,650,690,717,720]:manifest.agesMa;
  const buttons=[...ages].reverse().map(age=>{
   const button=text('button',date(age)+(age===0&&manifest.modernAnchor?' · ETOPO 2022':''));button.type='button';button.value=age;
   button.addEventListener('click',()=>{

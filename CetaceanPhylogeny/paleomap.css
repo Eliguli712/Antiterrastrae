@@ -72,6 +72,25 @@ p:last-child { margin-bottom:0 }
 .timeline-controls,.source-slices { display:flex; flex-wrap:wrap; align-items:end; gap:.45rem .7rem; margin-top:.65rem }
 .timeline-controls label,.controls-panel label:not(.check) { display:grid; gap:.22rem; color:var(--muted); font-size:.8rem }
 .timeline-controls input { width:110px }
+.neoproterozoic-glaciations { border-top:1px solid var(--line); margin-top:.78rem; padding-top:.72rem }
+.neo-ice-current { margin:.15rem 0 .48rem; color:var(--muted) }
+.neo-ice-track { position:relative; height:.6rem; border-radius:.22rem; background:#142f3a; box-shadow:0 0 0 1px #426471 }
+.neo-ice-band { position:absolute; inset-block:0; min-width:2px; border-radius:.14rem; background:var(--ice-band) }
+.neo-ice-band.global,.neo-ice-choices .global { --ice-band:#77c7e4 }
+.neo-ice-band.interglacial,.neo-ice-choices .interglacial { --ice-band:#ad8f62 }
+.neo-ice-band.uncertain,.neo-ice-choices .uncertain { --ice-band:repeating-linear-gradient(120deg,#6ba4b8 0 2px,#1f4552 2px 5px) }
+.neo-ice-band.regional,.neo-ice-choices .regional { --ice-band:#81d8b4 }
+.neo-ice-band.tentative,.neo-ice-choices .tentative { --ice-band:repeating-linear-gradient(120deg,#81d8b4 0 2px,#255751 2px 4px) }
+.neo-ice-marker { position:absolute; inset-block:-.24rem; width:2px; background:#fff1c8; box-shadow:0 0 0 1px #382f23 }
+.neo-ice-choices,.neo-ice-references { display:flex; flex-wrap:wrap; gap:.36rem .5rem }
+.neo-ice-choices button { display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:.38rem; text-align:start; padding:.36rem .5rem; font-size:.77rem; line-height:1.25 }
+.neo-ice-choices button::before { content:''; grid-row:span 2; width:.42rem; height:1.32rem; border-radius:.14rem; background:var(--ice-band) }
+.neo-ice-choices small { color:var(--muted); font-variant-numeric:tabular-nums }
+.neo-ice-choices [aria-current='time'] { border-color:#a2dbe9 }
+.neo-ice-choices [aria-expanded='true'] { background:#204552 }
+.neo-ice-detail { margin-top:.48rem; padding:.5rem .66rem; border-inline-start:2px solid #a4c4ce; background:#112b36; font-size:.84rem }
+.neo-ice-detail p { margin:.2rem 0 .4rem }
+.neo-ice-detail button { margin-top:.45rem; min-height:30px; padding:.2rem .45rem }
 .source-slices { font-size:.79rem; color:var(--muted); align-items:center }
 .source-slices button { min-height:30px; padding:.18rem .52rem }
 .side-panel { display:grid; gap:1rem; min-width:0 }
@@ -243,3 +262,8 @@ p:last-child { margin-bottom:0 }
 .neoproterozoic-scenario-key::before { content:''; display:inline-block; width:1.3rem; margin-inline-end:.32rem; border-block-start:2px dashed #ffd899; vertical-align:middle }
 .neoproterozoic-scenario-key.ice::before { border-block-start:0; height:.5rem; background:#99daef; border-radius:.2rem }
 .neoproterozoic-scenario-key button { display:inline; padding:0; min-height:auto; border:0; background:none; font:inherit; color:inherit; text-decoration:underline; text-underline-offset:.15em }
+
+#deep-current-particles[hidden] { display:none }
+.neoproterozoic-legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); align-items:start }
+.neoproterozoic-layer-key { line-height:1.5 }
+.neoproterozoic-scenario-key.current::before { width:.75rem; border-top-style:solid; border-radius:1rem }
