@@ -86,6 +86,7 @@
   };
   const details = document.createElement('details');
   details.className = 'liveorca-counts';
+  details.open = path === '/' || path === '/design/megalodon/gallery';
   const style = document.createElement('style');
   style.textContent = `
   .liveorca-counts { position:relative; z-index:1; box-sizing:border-box; max-width:45rem; margin:1.25rem auto; padding:.75rem 1rem; border:1px solid #79a6a55c; border-radius:.7rem; font: .83rem/1.45 system-ui,sans-serif; color:inherit; }
