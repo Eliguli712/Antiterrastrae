@@ -1,7 +1,7 @@
 import {polytonicGreek} from './greek-polytonic.mjs';
 import {cryogenianBasins} from './paleomap-cryogenian-basins.mjs';
 import {mountPrecambrianOceanography} from './paleomap-precambrian-oceanography.mjs';
-import {projectPoint} from './paleomap-renderer.mjs';
+import {heightAt,projectPoint} from './paleomap-renderer.mjs';
 
 const study='https://doi.org/10.1038/s41586-022-05018-z';
 const dataset='https://doi.org/10.5281/zenodo.5780097';
@@ -168,7 +168,7 @@ export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvid
 
  function paint(ctx,camera,state){
   scenario=state;particleField=null;
-  const {age,mode,model,precambrian}=state;
+  const {age,mode,grid,model,precambrian}=state;
   const active=mode==='paleo'&&age>=506.5&&age<=720;
   const anchors=age>635?cryogenianBasins:age>540?olderBasins:youngerBasins;
   const basins=active?anchors
@@ -188,7 +188,8 @@ export function createDeepOceans(host,{language='en',requestDraw,popup,focusEvid
   if(frame&&currents.checked)particleField=foamField(frame);
   if(state.nativeReference){archaeology.reset();return;}
   if(age>540)archaeology.paint(ctx,camera,age,state.plateModel);
-  if(!labels.checked||age>540&&!precambrian||age<=540&&!model)return;
+  if(!labels.checked||age>540&&!precambrian||age<=540&&(!grid||!model))return;
+  const isWater=point=>grid&&model&&heightAt(point,grid,model)<0;
   const names=words().names;
   ctx.save();
   ctx.font='650 '+(camera.width<550?11:14)+'px system-ui, sans-serif';
