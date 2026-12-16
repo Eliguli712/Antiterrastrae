@@ -13,6 +13,9 @@
     .replace(/^\/cv$/,'')
     .replace(/^\/orca$/,'/orca/gallery') || '/';
   if (!/^\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]*$/i.test(path) || path.length > 170) return;
+  const homeFirstScreen = path === '/' && raw === '';
+  const galleryFirstScreen = path === '/design/megalodon/gallery';
+  const firstScreen = homeFirstScreen || galleryFirstScreen;
   const random = () => Array.from(crypto.getRandomValues(new Uint8Array(16)),
     byte => byte.toString(16).padStart(2,'0')).join('');
   const view = random();
@@ -74,7 +77,7 @@
         : baseline
           ? `计数于 ${date} 恢复。全站累计包含 ${baseline} 的已核实记录，停用期间的访问无法补计。${pageHasBaseline ? '本页累计也包含同日的已核实记录。' : '本页从恢复时起计。'}`
           : `全站和本页均从 ${date} 起计。`,
-      stale:'暂时无法刷新', snapshot:'最近可用记录', online:'在线', visits:'次访问', byDevice:'按设备分类的独立会话数据'},
+      stale:'暂时无法刷新', snapshot:'最近可用记录', online:'在线', visits:'次访问', byDevice:'按设备分类的独立会话数据', about:'统计说明'},
     en: {title:'Visitor activity', labels:['Site online','Page online','Site visits','Page visits'],
       definition:'Online estimates visible tabs active within 2½ minutes.',
       resumed:(date,baseline,pageHasBaseline,source)=>source==='blob'
@@ -82,11 +85,12 @@
         : baseline
           ? `Counting resumed on ${date}. The site total includes a verified snapshot from ${baseline} and omits unrecorded activity during the outage. ${pageHasBaseline ? 'The page total includes its snapshot from the same date.' : 'This page is counted from the restart.'}`
           : `Site and page visits are counted from ${date}.`,
-      stale:'Update unavailable', snapshot:'Last available reading', online:'online', visits:'visits', byDevice:'Distinct visits by device · data'}
+      stale:'Update unavailable', snapshot:'Last available reading', online:'online', visits:'visits', byDevice:'Distinct visits by device · data', about:'About these counts'}
   };
   const details = document.createElement('details');
   details.className = 'liveorca-counts';
-  details.open = (path === '/' && raw === '') || path === '/design/megalodon/gallery';
+  details.open = firstScreen;
+  details.classList.toggle('liveorca-counts--first-screen', firstScreen);
   const style = document.createElement('style');
   style.textContent = `
   .liveorca-counts { position:relative; z-index:1; box-sizing:border-box; max-width:45rem; margin:1.25rem auto; padding:.75rem 1rem; border:1px solid #79a6a55c; border-radius:.7rem; font: .83rem/1.45 system-ui,sans-serif; color:inherit; }
@@ -96,7 +100,15 @@
   .liveorca-counts dt { opacity:.8; }
   .liveorca-counts dd { margin:.17rem 0 0; font-size:1.25rem; font-weight:650; font-variant-numeric:tabular-nums; }
   .liveorca-counts p { margin:.5rem 0 0; opacity:.82; }
-  @media(max-width:560px){ .liveorca-counts { margin-inline:.85rem; } .liveorca-counts dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }`;
+  @media(max-width:560px){ .liveorca-counts { margin-inline:.85rem; } .liveorca-counts dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .liveorca-counts--first-screen { grid-column:1 / -1; width:100%; max-width:none; margin:.6rem 0; padding:.5rem .7rem; }
+  .liveorca-counts--first-screen dl { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.4rem; margin:.35rem 0 .2rem; }
+  .liveorca-counts--first-screen dt { font-size:.7rem; }
+  .liveorca-counts--first-screen dd { margin:0; font-size:1.05rem; }
+  .liveorca-counts--first-screen[open][data-live] .reading { display:none; }
+  .liveorca-counts--first-screen .liveorca-counts-about { font-size:.75rem; }
+  .liveorca-counts-about summary { font-weight:500; }
+  .study-entry-content > .liveorca-counts--first-screen { margin:0; }`;
   document.head.append(style);
   const summary = document.createElement('summary');
   const summaryTitle = document.createElement('span');
@@ -114,19 +126,55 @@
     list.append(card);
     return {term,value};
   });
+  let noteContainer = details;
+  let about;
+  if (firstScreen) {
+    noteContainer = document.createElement('details');
+    noteContainer.className = 'liveorca-counts-about';
+    about = document.createElement('summary');
+    noteContainer.append(about);
+    details.append(noteContainer);
+  }
   const note = document.createElement('p');
-  details.append(note);
+  noteContainer.append(note);
   let aggregateLink;
   if (location.origin === 'https://liveorca.com') {
     aggregateLink = document.createElement('a');
     aggregateLink.href = endpoint;
     const deviceNote = document.createElement('p');
     deviceNote.append(aggregateLink);
-    details.append(deviceNote);
+    noteContainer.append(deviceNote);
   }
-  const anchor = document.querySelector('footer');
-  if (anchor) anchor.before(details);
+  const footer = document.querySelector('footer');
+  if (footer) footer.before(details);
   else document.body.append(details);
+  if (homeFirstScreen) document.querySelector('.portfolio-identity')?.after(details);
+  if (galleryFirstScreen) {
+    const introduction = document.querySelector('main > .introduction');
+    const dialog = document.querySelector('#native-study-gateway');
+    const heading = dialog?.querySelector('.study-entry-heading');
+    const study = document.querySelector('#native74-batch');
+    const studyAnchors = new Set(['#native-statistics', '#native-study-statistics']);
+    function placeGalleryCounts() {
+      if (dialog?.open && heading) {
+        if (heading.nextElementSibling !== details) heading.after(details);
+      } else if (study && studyAnchors.has(location.hash)) {
+        const statistics = study.querySelector('#native-statistics') || study;
+        if (statistics.firstElementChild !== details) {
+          statistics.prepend(details);
+          // Moving out of the modal changes the height of the study anchor.
+          (study.querySelector(location.hash) || statistics).scrollIntoView({block:'start'});
+        }
+      } else if (introduction && introduction.previousElementSibling !== details) {
+        introduction.before(details);
+      }
+    }
+    placeGalleryCounts();
+    const galleryPlacement = new MutationObserver(placeGalleryCounts);
+    if (dialog) galleryPlacement.observe(dialog,{attributes:true,attributeFilter:['open']});
+    if (study) galleryPlacement.observe(study,{childList:true});
+    window.addEventListener('hashchange',placeGalleryCounts);
+  }
   // Precise counts from the last verified public aggregate before cutover.
   const published = {at:Date.parse('2026-12-14T20:49:21.235Z'), siteVisits:634};
   const publishedPages = {'/':221, '/orca/gallery':6};
@@ -165,6 +213,8 @@
     const copy = translations[zh ? 'zh' : 'en'];
     const number = new Intl.NumberFormat(zh ? 'zh-CN' : 'en-US');
     summaryTitle.textContent = copy.title;
+    if (about) about.textContent = copy.about;
+    details.toggleAttribute('data-live', !stale);
     if (aggregateLink) {
       aggregateLink.textContent = copy.byDevice;
       aggregateLink.parentElement.hidden = stale;
