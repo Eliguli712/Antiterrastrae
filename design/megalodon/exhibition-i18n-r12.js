@@ -50,9 +50,9 @@ Object.assign(words, {
     "Δύο όψεις του ίδιου δοντιού"
   ],
   "compactLead": [
-    "Each OBJ has 2,799,999 triangles. Unzip one set and import it in millimetres at 100% scale. Keep the OBJ, MTL and PNG together.",
-    "Jede OBJ-Datei enthält 2.799.999 Dreiecke. Ein Paket entpacken und bei 100 % in Millimetern importieren. OBJ, MTL und PNG im selben Ordner lassen.",
-    "Κάθε OBJ έχει 2.799.999 τρίγωνα. Αποσυμπιέστε ένα πακέτο και εισαγάγετε το μοντέλο σε χιλιοστά, σε κλίμακα 100%. Κρατήστε τα OBJ, MTL και PNG μαζί."
+    "Both finishes use one watertight, Taubin-smoothed mesh with 3,339,872 triangles. Choose 3MF for embedded colour or STL for a single colour. Import at 100% in millimetres.",
+    "Beide Varianten verwenden dasselbe geschlossene, mit Taubin geglättete Netz mit 3.339.872 Dreiecken. 3MF enthält die Farben, STL nur die Form. In Millimetern bei 100 % importieren.",
+    "Και οι δύο εκδοχές έχουν το ίδιο κλειστό πλέγμα με 3.339.872 τρίγωνα και εξομάλυνση Taubin. Επιλέξτε 3MF για ενσωματωμένα χρώματα ή STL για μονόχρωμη εκτύπωση. Εισαγωγή σε χιλιοστά, σε κλίμακα 100%."
   ],
   "compactFossil": [
     "Matte fossil",
@@ -75,9 +75,9 @@ Object.assign(words, {
     "Τα αρχικά χρώματα της μελέτης των 50 mm στο δόντι των 100 mm. Ο ανεξάρτητος υπολογισμός MR5 διατίθεται ξεχωριστά."
   ],
   "compactZip": [
-    "Download set",
-    "Paket herunterladen",
-    "Λήψη πακέτου"
+    "OBJ with textures",
+    "OBJ mit Texturen",
+    "OBJ με υφές"
   ],
   "compactViews": [
     "Front and back",
@@ -113,5 +113,20 @@ Object.assign(words, {
     "The compact OBJ uses a matching MTL and PNG. For JPEG, rename the supplied JPEG material to the default MTL name.",
     "Zum kompakten OBJ gehören MTL und PNG. Für JPEG die mitgelieferte JPEG-Materialdatei wie die Standard-MTL benennen.",
     "Το συμπτυγμένο OBJ χρησιμοποιεί τα αντίστοιχα MTL και PNG. Για JPEG μετονομάστε το αρχείο υλικού JPEG στο όνομα του αρχικού MTL."
+  ],
+  "compactPrint": [
+    "Colour print",
+    "Farbdruck",
+    "Έγχρωμη εκτύπωση"
+  ],
+  "compactPlain": [
+    "Single-colour print",
+    "Einfarbiger Druck",
+    "Μονόχρωμη εκτύπωση"
+  ],
+  "compactQA": [
+    "One solid · 0 open edges · 0 non-manifold edges · 500 closed sections at 0.20 mm",
+    "Ein Volumenkörper · 0 offene Kanten · 0 nichtmannigfaltige Kanten · 500 geschlossene Schnitte bei 0,20 mm",
+    "Ένα στερεό · 0 ανοιχτές ακμές · 0 μη πολλαπλές ακμές · 500 κλειστές τομές ανά 0,20 mm"
   ]
 });

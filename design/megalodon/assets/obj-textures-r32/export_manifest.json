@@ -1,0 +1,266 @@
+{
+  "nominal_height_mm": 100,
+  "export_vertices": 1669938,
+  "export_triangles": 3339872,
+  "source_surface": "18 \u00b5m CT, closed exterior from a 36 \u00b5m footprint, interior voids omitted",
+  "heatmap": {
+    "reference": "Megalodon_50mm_Native74_Paper_Reference_reduced_filled.3mf",
+    "scale": 2,
+    "method": "Original palette indices on the same vertices through smoothing. OBJ uses rounded triangle means. No new stress calculation."
+  },
+  "natural": "Photograph-based front with inferred reverse, matte OBJ",
+  "registration": {
+    "transfer_distance_percentiles_mm_50_95_99_100": [
+      0.01272788014646058,
+      0.022045362720007972,
+      0.0220454366591118,
+      0.3393847617418502
+    ],
+    "scanner_alignment_offset_from_bbox_center_mm": [
+      0,
+      0.009,
+      0
+    ],
+    "nearest_appearance_rgb_mean_absolute_difference_heat": 0.45167944358812523,
+    "heatmap": "Original filled paper palette and all original per-vertex indices retained."
+  },
+  "files": [
+    {
+      "name": "Megalodon_100mm_Fossil_Matte.jpeg",
+      "bytes": 19615,
+      "sha256": "7bd3db73e2e41cd8966aba325b21c43d5a31b45ed4a5cb74af18ef0c6991f297"
+    },
+    {
+      "name": "Megalodon_100mm_Fossil_Matte.mtl",
+      "bytes": 116,
+      "sha256": "36fc7d1eeeefa66202fb83d134bf80c846c793c5aa84ad0704f03a59e4e14baa"
+    },
+    {
+      "name": "Megalodon_100mm_Fossil_Matte.obj",
+      "bytes": 178851892,
+      "sha256": "f8552ac5dceeac905c9c65eb073e580a1b3cc081bf62a06bf400104e3e41d695"
+    },
+    {
+      "name": "Megalodon_100mm_Fossil_Matte.png",
+      "bytes": 23142,
+      "sha256": "d3acb1000ab3b330aeece9c4f13af8389b5a01d272c3d907bb2c64d7ffd576c2"
+    },
+    {
+      "name": "Megalodon_100mm_Fossil_Matte_JPEG.mtl",
+      "bytes": 117,
+      "sha256": "c58b1fc33bda7e3a9f0b46c155b3fa04e8bd114bc1eddfdb773f0671fe6ce712"
+    },
+    {
+      "name": "Megalodon_100mm_Paper_Heatmap_2x.jpeg",
+      "bytes": 11849,
+      "sha256": "5713267683a20e1ee235cbace979eb643b66dffdcf8bde1a002dafa09ed1a2c6"
+    },
+    {
+      "name": "Megalodon_100mm_Paper_Heatmap_2x.mtl",
+      "bytes": 120,
+      "sha256": "85b20d4d2fac78893f23177e8fc62d53c7062bedafca70d84546bab2b66fb4e6"
+    },
+    {
+      "name": "Megalodon_100mm_Paper_Heatmap_2x.obj",
+      "bytes": 176020984,
+      "sha256": "55714dc46a9a74b5527261b30ca2d21307d019b0000e5b740800b9d594f28e83"
+    },
+    {
+      "name": "Megalodon_100mm_Paper_Heatmap_2x.png",
+      "bytes": 13093,
+      "sha256": "712b3d13ec954f8fc59a61b79e26f15d08c576eb2c5ceddf6f798f60b1084faa"
+    },
+    {
+      "name": "Megalodon_100mm_Paper_Heatmap_2x_JPEG.mtl",
+      "bytes": 121,
+      "sha256": "1702ead65f1b4806c71afa458645cd2da11cebf32b8b33e6105d24d18e762373"
+    }
+  ],
+  "uncompressed_payload_bytes": 354941049,
+  "previews": [
+    {
+      "name": "Previews/Megalodon_100mm_Fossil_Matte_Both_Sides.jpeg",
+      "bytes": 935602,
+      "sha256": "c4ef9287f9ecf6ef4db3f00f51626326cc2e5e392793076f5ad44cb350f8669e"
+    },
+    {
+      "name": "Previews/Megalodon_100mm_Fossil_Matte_Both_Sides.png",
+      "bytes": 3089878,
+      "sha256": "6222d9b5a78b326396d7d7cd75478156e886aef921c68e26c34677c629e418ce"
+    },
+    {
+      "name": "Previews/Megalodon_100mm_Paper_Heatmap_2x_Both_Sides.jpeg",
+      "bytes": 1156803,
+      "sha256": "6f2cc948909538ddaf3645cac00d5b4d670936ae31cc8a72ba0ae708ba90ea79"
+    },
+    {
+      "name": "Previews/Megalodon_100mm_Paper_Heatmap_2x_Both_Sides.png",
+      "bytes": 3030379,
+      "sha256": "99db4d3559ddf136f1d26163bb7d4b2f780716f2b413502bb3c9a8e3e8c801d7"
+    }
+  ],
+  "preview_scale": {
+    "px_per_mm": 20,
+    "tooth_height_mm": 100,
+    "ppi": 508
+  },
+  "checks": {
+    "model": "100 mm Otodus megalodon solid print derivative",
+    "units": "mm",
+    "smoothing": {
+      "protected_vertices": 76,
+      "algorithm": "Taubin, normalized fixed adjacency, inverse squared weights above 0.1 mm",
+      "cycles": 4,
+      "positive": 0.5,
+      "negative": -0.53,
+      "local_cap_mm": 0.016,
+      "final_uniform_scale": 1.000111205031377,
+      "displacements_mm": [
+        0.010699177010875166,
+        0.018456678147387145,
+        0.02974114529889736
+      ],
+      "extent_mm": [
+        67.88618,
+        20.18856,
+        100.0
+      ],
+      "before_mm3": 41360.82213882518,
+      "after_mm3": 41374.72140279488
+    },
+    "surface": {
+      "vertices": 1669938,
+      "faces": 3339872,
+      "self_intersections": 0,
+      "degenerate_faces": 0,
+      "duplicate_faces": 0,
+      "pass": true,
+      "examples": []
+    },
+    "sections": {
+      "3mf_obj": {
+        "spacing_mm": 0.2,
+        "sampled_layers": 500,
+        "first_plane_mm": 0.100000479,
+        "last_plane_mm": 99.90000047900001,
+        "closed_layers": 500,
+        "defective_layers": [],
+        "segments_checked": 1167477,
+        "max_contours_per_layer": 4,
+        "total_closed_contours": 550,
+        "midpoint_volume_mm3": 41374.50964803592,
+        "relative_volume_error_pct": 0.0005117974255275605
+      },
+      "stl": {
+        "spacing_mm": 0.2,
+        "sampled_layers": 500,
+        "first_plane_mm": 0.100000479,
+        "last_plane_mm": 99.90000047900001,
+        "closed_layers": 500,
+        "defective_layers": [],
+        "segments_checked": 1167481,
+        "max_contours_per_layer": 4,
+        "total_closed_contours": 550,
+        "midpoint_volume_mm3": 41374.50964496797,
+        "relative_volume_error_pct": 0.0005118048405652447
+      }
+    },
+    "readback": {
+      "Megalodon_100mm_Solid.stl": {
+        "triangles": 3339872,
+        "unique_vertices": 1669938,
+        "unique_edges": 5009808,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "orientation_conflicts": 0,
+        "invalid_normals": 0,
+        "height_mm": 100,
+        "volume_mm3": 41374.7214015701,
+        "area_mm2": 10722.0134947795,
+        "source_volume_mm3": 41374.7214027948,
+        "max_float32_coordinate_error_mm": 3.81347656741582e-06,
+        "exact_float32_match": true,
+        "float32_intersections": {
+          "vertices": 1669938,
+          "faces": 3339872,
+          "self_intersections": 0,
+          "degenerate_faces": 0,
+          "duplicate_faces": 0,
+          "pass": true,
+          "examples": []
+        },
+        "sha256": "d345a49ad6bfda1b8bb8e0e0afca06e8e60e913da1cd54794eb0705a5f7a942e",
+        "bytes": 166993684
+      },
+      "Megalodon_100mm_Fossil_Matte.3mf": {
+        "vertices_checked": 1669938,
+        "triangles_checked": 3339872,
+        "palette_entries_checked": 28877,
+        "corner_colours_checked": 10019616,
+        "exact_coordinate_and_colour_match": true,
+        "sha256": "465091962631e670f3dd1ae8ba6ae67ac8203fb7db4fb5d8dbf6a38f1130f056",
+        "bytes": 70572710
+      },
+      "Megalodon_100mm_Paper_Heatmap_2x.3mf": {
+        "vertices_checked": 1669938,
+        "triangles_checked": 3339872,
+        "palette_entries_checked": 8470,
+        "corner_colours_checked": 10019616,
+        "exact_coordinate_and_colour_match": true,
+        "sha256": "263f3a7ff797b2118b925f1d2837199efedea155af347d9b2be7afe67417e26b",
+        "bytes": 65781230
+      }
+    },
+    "lib3mf": {
+      "Megalodon_100mm_Fossil_Matte.3mf": {
+        "is_valid": true,
+        "manifold_oriented": true,
+        "vertex_count": 1669938,
+        "triangle_count": 3339872,
+        "warnings": 0,
+        "color_count": 28877
+      },
+      "Megalodon_100mm_Paper_Heatmap_2x.3mf": {
+        "is_valid": true,
+        "manifold_oriented": true,
+        "vertex_count": 1669938,
+        "triangle_count": 3339872,
+        "warnings": 0,
+        "color_count": 8470
+      }
+    },
+    "obj_validation": {
+      "extra_vertex_fans": 0,
+      "vertices_with_single_fan": 1669938,
+      "models": {
+        "Megalodon_100mm_Fossil_Matte": {
+          "matching_vertices": 1669938,
+          "matching_faces_and_png_colors": 3339872,
+          "atlas": {
+            "colors": 11856,
+            "width": 1024,
+            "height": 1024,
+            "tile": 8,
+            "vertices": 1669938,
+            "triangles": 3339872,
+            "appearance": "rounded per-face mean of source corner RGB"
+          }
+        },
+        "Megalodon_100mm_Paper_Heatmap_2x": {
+          "matching_vertices": 1669938,
+          "matching_faces_and_png_colors": 3339872,
+          "atlas": {
+            "colors": 5356,
+            "width": 1024,
+            "height": 512,
+            "tile": 8,
+            "vertices": 1669938,
+            "triangles": 3339872,
+            "appearance": "rounded per-face mean of source corner RGB"
+          }
+        }
+      }
+    }
+  }
+}

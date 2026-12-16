@@ -3,7 +3,7 @@ import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedCon
 import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=26';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
-import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=5';
+import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=6';
 import{decodedBytes}from'./native-store-r15.js?v=2';
 import{layoutCadScale}from'./cad-palaeo-ruler-r14.js?v=2';
 async function get(url){
@@ -1118,7 +1118,7 @@ try{
  foldSections(engine);
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=32',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=33',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
  if(location.hash==='#compact-obj-downloads')q('#compact-obj-downloads')?.scrollIntoView({block:'start'});
