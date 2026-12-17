@@ -1,0 +1,41 @@
+{
+  "title": "PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic",
+  "authors": [
+    "Christopher R. Scotese",
+    "Nicky M. Wright"
+  ],
+  "year": 2018,
+  "version": "v2",
+  "doi": "10.5281/zenodo.5460860",
+  "url": "https://zenodo.org/records/5460860",
+  "archiveUrl": "https://zenodo.org/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip?download=1",
+  "archiveBytes": 207273848,
+  "archiveMd5": "89eb50d8645707ab221b023078535bda",
+  "archiveSha256": "ab360184d8260a815ef5ed6b8b4e0abdbf99ef5ee8aa87dfd070af323ceb42da",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "grid": {
+    "width": 3601,
+    "height": 1801,
+    "longitudeStart": -180,
+    "latitudeStart": 90,
+    "longitudeStep": 0.1,
+    "latitudeStep": -0.1
+  },
+  "encoding": "gzip-int16-le",
+  "units": "m",
+  "ageMa": 15,
+  "file": "15ma.bin",
+  "sha256": "fee839510b145e1b89345c0baef64aa3523ae03f2a3d545b0a0a584af952b32e",
+  "previewFile": "15ma.preview.i16.gz",
+  "previewSha256": "0162add0df24185678b29576dfa4c6907d747dd45b03b5e239a83cf520e75448",
+  "sourceMember": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map06_PALEOMAP_6min_Middle_Miocene_15Ma.nc",
+  "sourceSha256": "4d4d7d9db52412dc999121025c4b7b027eb0b1f3af76cdb5b4d7e50f27c11c29",
+  "minimumMetres": -7000,
+  "maximumMetres": 10200,
+  "differentAntimeridianRows": 1655,
+  "sourceFile": "PALEOMAP_15Ma_0p1deg.zip",
+  "sourceArchiveBytes": 4601880,
+  "sourceArchiveSha256": "cff7b74f721c4bb656b9af126443ea89274042a50f3c51d221ef6d5ee7f9287b",
+  "changes": "Original compressed data from the CetaceanPhylogeny archive. Duplicate antimeridian heights averaged at runtime. Bilinear interpolation. Coastline and relief colours are interpretive, not navigation data."
+}

@@ -1,0 +1,109 @@
+import {loadOcean,drawMap,unproject,elevation} from './map.mjs';
+import {createVoyage} from './voyage.mjs';
+const $=id=>document.getElementById(id), show=(k,v)=>{if($(k).textContent!==v)$(k).textContent=v};
+let voyage,scene,started=false,grounded=false,lastAction=0,last=0,frame,chartOnly=false,ctx,bus,muted=false,alertUntil=0;
+const keys=new Set(),presses=new Map(),active=()=>{lastAction=performance.now()};
+const paused=()=>!!document.querySelector('dialog[open]');
+function sound(){
+ if(!window.AudioContext)return;
+ if(!ctx){
+  ctx=new AudioContext();bus=ctx.createGain();bus.gain.value=.0;bus.connect(ctx.destination);
+  const buf=ctx.createBuffer(1,ctx.sampleRate*6,ctx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const waves=ctx.createBufferSource(),f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=280;
+  waves.buffer=buf;waves.loop=true;waves.connect(f).connect(bus);waves.start();
+  for(const hz of [55,82.41,110.18,164.81]){
+   const o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),a=ctx.createGain();
+   o.frequency.value=hz;l.frequency.value=.027+hz*.00017;a.gain.value=.025;g.gain.value=.029;l.connect(a).connect(g.gain);o.connect(g).connect(bus);l.start();o.start();
+  }
+ }
+ ctx.resume().catch(()=>{});bus.gain.setTargetAtTime(muted||!started?0:.31,ctx.currentTime,.42);
+}
+function ping(back=false){
+ if(!ctx||muted)return;
+ for(const [i,f] of [220,329.63,440].entries()){
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+(back?2-i:i)*.18;
+  o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*(back?.54:1.012),t+1.5);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.084,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+3);
+  o.connect(g).connect(bus);o.start(t);o.stop(t+3.1);
+ }
+}
+function notice(t){show('memory',t);alertUntil=performance.now()+2200}
+function rewind(){active();if(voyage.rewind()){ping(true);notice('思 想 回 溯')}else if(!voyage.s.rewind)notice('正在形成记忆')}
+function down(k){
+ if(!started||paused())return;
+ const t=performance.now();active();
+ if(!keys.has(k)){if(t-(presses.get(k)??-999)<335){rewind();presses.delete(k)}else presses.set(k,t)}
+ keys.add(k);
+}
+function release(){keys.clear();presses.clear()}
+window.onkeydown=e=>{
+ if(paused()||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+ if(!started){if(e.code==='Enter'&&!e.repeat&&document.activeElement===document.body)$('dive').click();return}
+ if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
+ if(!e.repeat)down(e.code);
+};
+window.onkeyup=e=>keys.delete(e.code);window.onblur=release;
+document.addEventListener('visibilitychange',()=>{release();last=performance.now();if(ctx){if(document.hidden)ctx.suspend();else if(started)ctx.resume()}});
+for(const b of document.querySelectorAll('[data-key]')){
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);down(b.dataset.key)};
+ b.onpointerup=b.onlostpointercapture=b.onpointercancel=()=>keys.delete(b.dataset.key);
+}
+$('back').onclick=rewind;
+$('sound').onclick=()=>{active();muted=!muted;sound();show('sound','海声 '+(muted?'关':'开'))};
+function open(id){release();active();$(id).showModal()}
+for(const b of document.querySelectorAll('.x'))b.onclick=()=>b.closest('dialog').close();
+for(const d of document.querySelectorAll('dialog'))d.onclose=()=>{active();last=performance.now()};
+$('how').onclick=$('help').onclick=()=>open('guide');
+function mapView(){
+ const s=voyage.s,f=drawMap($('map'),s.lon,s.lat,s.heading,s.trail);frame=f;
+ show('location',Math.abs(s.lat).toFixed(2)+'°'+(s.lat<0?' S':' N')+'　'+Math.abs(s.lon).toFixed(2)+'°'+(s.lon<0?' W':' E')+'　|　海底 '+Math.round(s.bottom)+' m　|　邻域海洋 '+Math.round(100*f.waterFraction)+'%');
+}
+$('mapBtn').onclick=()=>{open('atlas');mapView()};
+window.addEventListener('resize',()=>{if($('atlas').open)mapView()});
+$('map').onclick=e=>{
+ const r=e.currentTarget.getBoundingClientRect(),k=Math.min(r.width/2,r.height)*.96;
+ const p=unproject((e.clientX-r.left-r.width/2)*2*Math.SQRT2/k,(r.height/2-e.clientY+r.top)*2*Math.SQRT2/k,frame.central);
+ if(!p||!voyage.navigate(...p)){show('nav','请选择海水，避开陆地、极浅水区和海图边缘。回溯期间请稍候。');return}
+ $('atlas').close();notice('抵达另一片海');ping();
+};
+function tick(now){
+ if(!started)return;
+ const dt=Math.min(.15,Math.max(.001,(now-last)/1000));last=now;
+ if(!paused()&&!document.hidden){
+  if(keys.size)active();
+  const is=(a,b)=>keys.has(a)||keys.has(b),s=voyage.s;
+  voyage.tick(dt,{up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('Space'),idle:Math.max(0,(now-lastAction)/1000)});
+  if(chartOnly)drawMap($('sea'),s.lon,s.lat,s.heading,s.trail);else scene.render(s,dt,s.trail);
+  if(now>alertUntil)show('memory',s.rewind?'思 想 回 溯':s.oxygen<20?'按住空格　上浮换气':'');
+  $('sea').style.filter='blur('+(s.blur*5.3).toFixed(2)+'px) saturate('+(1+Math.min(s.idle,45)/90).toFixed(2)+')';
+  show('state',s.rewind?'回溯中':s.breathing?'换气中':s.auto?'自动巡游':s.surface?'上浮中':'自主游动');
+  show('age',s.age.toLocaleString('en-US')+' 年');show('depth',s.depth.toFixed(1));
+  show('head',String(Math.round(s.heading*180/Math.PI)%360).padStart(3,'0')+'°　'+['N','NE','E','SE','S','SW','W','NW'][Math.round(s.heading*4/Math.PI)%8]);
+  show('oxygen',String(Math.round(s.oxygen)));show('floor',String(Math.round(s.bottom)));show('press',s.pressure.toFixed(2));show('flow',s.flow.toFixed(2));
+  $('arc').style.strokeDashoffset=100-s.oxygen;$('arc').style.stroke=s.oxygen<25?'#ffb498':'#a3f5da';
+ }
+ requestAnimationFrame(tick);
+}
+$('home').onclick=()=>{started=false;release();$('opening').hidden=false;$('hud').hidden=true;$('opening').classList.remove('leaving');show('enter','继续游动');sound()};
+$('dive').onclick=()=>{
+ if(!grounded){location.reload();return}
+ if(started)return;started=true;active();last=lastAction;
+ $('dive').blur();$('opening').classList.add('leaving');$('hud').hidden=false;
+ setTimeout(()=>{if(started)$('opening').hidden=true},1100);requestAnimationFrame(tick);
+ try{sound();ping()}catch{muted=true;show('sound','海声 关')}
+};
+async function init(){
+ const ocean=loadOcean(),three=import('./scene.mjs').catch(()=>null);
+ await ocean;$('loading').value=1;show('ready','已载入 6,485,401 个古地形节点');voyage=createVoyage();
+ const g=await three;$('loading').value=2;show('enter','准备下潜');
+ const q=new URLSearchParams(location.search);
+ if(q.has('lon')&&q.has('lat'))voyage.navigate(+q.get('lon'),+q.get('lat'));
+ try{scene=g.createScene($('sea'));scene.render(voyage.s,.016)}
+ catch(err){
+  console.warn('3D unavailable',err);chartOnly=true;
+  $('sea').replaceWith($('sea').cloneNode());$('sea').width=1440;$('sea').height=720;drawMap($('sea'),voyage.s.lon,voyage.s.lat);
+ }
+ $('loading').value=3;grounded=true;$('dive').disabled=false;show('enter',chartOnly?'进入海图模式':'开始下潜');show('ready',chartOnly?'此设备未启用 3D，海图模式可用':'空格呼吸　·　方向键游动　·　双击任意键回溯');
+}
+init().catch(err=>{console.error(err);show('ready','未能加载古海地形，请检查网络后重试。');show('enter','重新加载');$('dive').disabled=false});

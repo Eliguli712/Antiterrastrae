@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>中新世全球海图 · Antiterrastrae 0.0.1 | Miocene Ocean Chart</title>
+<meta name="description" content="浏览 1,500 万年前的全球古海底高程。以太平洋为中心，按海岸邻域的陆海比例调节等面积海图，从所选位置出发。">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://antiterrastrae.app/chart"><link rel="icon" href="/game53/mark.svg"><meta property="og:title" content="中新世全球海图 · Antiterrastrae"><meta property="og:url" content="https://antiterrastrae.app/chart"><meta property="og:image" content="https://antiterrastrae.app/game53/chart.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://antiterrastrae.app/game53/chart.jpg">
+<link rel="stylesheet" href="/game53/game.css"><style>body{overflow:auto;background:radial-gradient(ellipse at center,#133949,#021321 75%);height:auto;min-height:100%}main{margin:auto;width:min(1100px,90vw);padding:5vh 0}nav,section{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}nav a{font:24px Georgia}h1{font-size:clamp(26px,4.4vw,63px);margin:26px 0 10px}p{font-size:14px;color:#bfd3d8}section a{color:#002430;background:#b3f6e6;padding:11px 20px}section a:hover{color:#174650;background:white}#map{background:center/contain no-repeat url(/game53/chart.jpg)}details{margin-top:26px;border-top:1px solid #ffffff33;padding:20px 0}summary{cursor:pointer}details a{color:#98e8d9}#location{font-size:14px}</style></head>
+<body><main><nav><a href="/">Antiterrastrae</a><div class="era">OCEAN CHART　/　15 MA</div></nav><h1>中新世全球海图</h1><p>点选海域，查看约一千五百万年前的水深。金色指针标记你的出发位置。</p>
+<canvas id="map" width="1600" height="800" aria-label="古海深度由浅青渐变为深蓝，棕色为陆地"></canvas>
+<section><div id="location" role="status">正在载入海底高程…</div><a href="/" id="go">从此处下潜　⟶</a></section>
+<details open><summary>海图如何保持面积</summary><p>海图使用 Hammer 等面积投影，海洋优先的初始中央经线是西经 122°。每次选点时在周围 4° 范围等面积采样 64 点，根据陆海比例调整中央经线。旋转不会改变海洋与陆地的面积比。形状和距离仍受投影影响。</p><p>数据经压缩、接缝校正与插值处理。图中海深为古地理重建估计值，不可用于航海。</p>
+<a href="https://doi.org/10.5281/zenodo.5460860">Scotese &amp; Wright (2018) · PALEOMAP 15 Ma ↗</a>　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></details></main>
+<script type="module">
+import {loadOcean,drawMap,elevation,unproject} from '/game53/map.mjs';
+const c=document.querySelector('canvas'),out=document.querySelector('#location'),go=document.querySelector('#go');
+let x=-145,y=-6,f;
+function draw(){f=drawMap(c,x,y);out.textContent=Math.abs(y).toFixed(2)+'°'+(y<0?'S':'N')+'　'+Math.abs(x).toFixed(2)+'°'+(x<0?'W':'E')+'　水深 '+Math.round(-elevation(x,y))+' m　周围海洋 '+Math.round(f.waterFraction*100)+'%';go.href='/?lon='+x.toFixed(6)+'&lat='+y.toFixed(6)}
+try{await loadOcean();draw();window.onresize=draw;
+c.onclick=e=>{let r=c.getBoundingClientRect(),k=Math.min(r.width/2,r.height)*.96;
+const p=unproject((e.clientX-r.left-r.width/2)*2*Math.SQRT2/k,(r.height/2-e.clientY+r.top)*2*Math.SQRT2/k,f.central);
+if(!p||elevation(...p)>-2){out.textContent='请选择海水，出发位置未变。';return}
+[x,y]=p;draw()}}catch(e){out.textContent='地形暂时不可用，请刷新页面。'}
+</script></body></html>

@@ -46,6 +46,36 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "antiterrastrae\\.app"
+        }
+      ],
+      "destination": "/play"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "antiterrastrae\\.app"
+        }
+      ],
+      "destination": "/game-robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "antiterrastrae\\.app"
+        }
+      ],
+      "destination": "/game-sitemap.xml"
+    },
+    {
       "source": "/orca/visitor-counts.js",
       "has": [
         {
