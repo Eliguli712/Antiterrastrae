@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f8f5">
+<title>Προσαρμογή ομιλίας · 語音擬合 — LiveOrca</title>
+<meta name="description" content="在浏览器中合成普通话和多语种语音，试听 V50 的原声、活力、轻柔和电流音，比较训练记录及逐句数据。">
+<link rel="canonical" href="https://liveorca.com/special-projects/speech">
+<meta property="og:image" content="https://liveorca.com/assets/speech/cover.svg">
+<link rel="stylesheet" href="/assets/speech/page.css">
+<script type="module" src="/assets/speech/app.mjs"></script>
+</head><body>
+<header><div class="nav wrap"><a class="brand" href="/" aria-label="LiveOrca 首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16V14M7 21V9M12 28V4M17 23V9M22 27V5M27 20V12M32 17V15"/></svg>LiveOrca</a>
+<nav><a href="#studio">合成</a><a href="#archive">样例</a><a href="#scores">评测</a></nav><a class="site" href="/">返回主页 ↗</a></div></header>
+<main class="wrap">
+<section id="studio">
+<div class="intro"><div><div class="kicker">LIVEORCA &nbsp; / &nbsp; SPEECH &nbsp; LAB</div><h1 lang="zh-Hant">語音擬合</h1></div><div lang="el" class="greek">Προσαρμογή ομιλίας</div></div>
+<div class="studio">
+<div class="editor">
+<div class="row"><label for="script">输入文本</label><span class="mono" id="count"></span></div>
+<textarea id="script" rows="4" spellcheck="false" aria-label="输入想听的内容" placeholder="输入一句话，也可以粘贴一段文字。">我真的超级喜欢泠珞。</textarea>
+<div class="examples" id="examples"></div>
+<div class="selections">
+<label>语言<select id="language"><option value="auto">自动识别</option><option value="zh">中文 · 普通话</option><option value="en-us">English · US</option><option value="el">Ελληνικά</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fr-fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="ko">한국어</option><option value="pt-br">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="yue">粵語 · 快速或設備</option></select></label>
+<label>合成方式<select id="engine"><option value="v50">拟合声线 · V50</option><option value="native">设备语音</option><option value="quick">快速预读 · eSpeak</option></select></label>
+</div>
+<div id="nativeOptions" hidden><label>本机可用声音<select id="native"></select></label></div>
+<div class="actions"><button class="primary" id="speak"><span aria-hidden="true">◖))</span> 生成并朗读</button><button class="cancel" id="cancel" hidden>停止</button></div>
+<div id="load" role="progressbar" aria-label="合成进度" hidden><div></div></div>
+<p id="msg" class="hint" role="status" aria-live="polite"></p></div>
+<div class="output">
+<div class="monitor">
+ <div class="row"><span class="source" id="source">主句试听 · V50</span><span class="mono" id="rate">24 kHz</span></div>
+ <div class="canvas"><canvas id="scope" role="slider" aria-label="播放进度" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas></div>
+ <div class="row player"><button class="play" id="play" aria-label="播放" disabled>▶</button><span id="time" class="mono">0.00 / 0.00 s</span><a id="wavefile" download="LiveOrca.wav" hidden>下载 WAV ↓</a></div>
+</div>
+<div class="stylepanel" id="stylepanel">
+ <div class="row"><b>声音表现</b><button class="link" id="reset">恢复原声</button></div>
+ <div id="presets"></div>
+ <label class="slider">语速<input type="range" id="speed" min="75" max="125" value="100"><output for="speed"></output></label>
+ <label class="slider">活力<input type="range" id="energy" min="0" max="100" value="0"><output for="energy"></output></label>
+ <label class="slider">电流音<input type="range" id="electric" min="0" max="100" value="0"><output for="electric"></output></label>
+ <label class="fade">句尾渐变到<select id="finish"><option value="same">保持当前音色</option></select></label>
+</div></div></div>
+<div class="help"><span id="playingtext">我真的超级喜欢泠珞。</span><span id="modelinfo">V50 · 浏览器本地推理</span></div>
+<details class="guide"><summary>读音、下载与隐私</summary>
+<p>V50 首次使用约需 155 MB 模型和运行文件，部分语言还需约 24 MB 的发音词典。模型在浏览器中运行，输入文本不会由本页发送给语音服务器。运行速度取决于设备。设备语音由浏览器或系统提供，可能使用其在线服务。设备语音无法导出 WAV。</p>
+<p>普通话与英语优先使用拟合声线。其他语言经国际音标转写后试读，可能有明显口音或音节错误。自动识别对混合语言和短文本有局限，可以直接选择语言。长文本会拆句合成。设备内存不足时，可选快速预读。快速预读使用 eSpeak NG 的独立合成音。</p>
+<p>默认试听使用已生成的 WAV。“生成并朗读”会按输入文本重新推理。语速、活力、电流音及句尾渐变调整当前波形，下载文件包含这些效果。下方测量采用未加风格效果的输出。</p>
+<details><summary>查看最近一次合成读音</summary><p id="pron">合成后显示。</p></details></details>
+</section>
+<section id="archive"><div class="kicker">01 &nbsp; / &nbsp; LISTENING ARCHIVE</div>
+<div class="sectiontitle"><h2>听见每次变化</h2><span id="archivecount"></span></div>
+<div id="compare"></div>
+<div class="row search"><input type="search" id="search" placeholder="查找一句话或文件名" aria-label="搜索所有测试样例"><select id="version" aria-label="按实验版本筛选"><option value="">全部版本</option></select><button id="series">按序播放</button></div>
+<div id="clips" aria-live="polite"></div><div class="row pages"><button id="prev">← 上一页</button><span id="range"></span><button id="next">下一页 →</button></div>
+<aside id="mini" hidden><div class="playerlabel"><small id="miniTitle"></small><span id="miniCaption"></span></div><audio controls id="listening"></audio><button id="stoplist" aria-label="关闭试听">×</button></aside>
+</section>
+<section id="scores"><div class="kicker">02 &nbsp; / &nbsp; VALIDATION</div>
+<div class="sectiontitle"><h2>发音评测</h2><select aria-label="选择评测组" id="dataset"></select></div>
+<div id="context"></div><div id="metrics"></div>
+<div class="scroll"><table><thead><tr><th>声调</th><th>命中 / 总数</th><th>精确率</th><th>召回率</th><th>F1</th><th>F1 的 95% 区间</th></tr></thead><tbody id="tones"></tbody></table></div>
+<div id="measure"></div>
+<details open class="guide"><summary>怎样看这些数字</summary><p>声调评分由固定的 V46 识别器从声音推断，结合声学特征、基频和转写文本的读音先验。对齐只使用去调拼音。音节得分计入插入、删除和替换。整句全对要求带调拼音序列完全一致。F1 综合精确率和召回率，宏平均对五种声调等权。95% 区间按整句重采样 10,000 次。</p><p>文字得分采用 1 − 字错误率，专名“泠珞”可能被记作“零落”。模型的文字结果不能代替真人对相似度、自然度和情绪的盲听评分。各组题目与长度不同。公开真人朗读组只检验识别能力。</p></details>
+<div class="files"><a href="/assets/speech/tests/report.md" download>训练报告 ↓</a><a href="/assets/speech/tests/results.csv" download>逐项指标 CSV ↓</a><a href="/assets/speech/tests/texts.csv" download>样例与转写 CSV ↓</a><a href="/assets/speech/tests/phonemes.csv" download>声韵母与声调 F1 ↓</a><a href="/assets/speech/tests/v50-params.zip" download>V50 部署参数 ↓</a></div>
+</section>
+</main>
+<footer><div class="wrap"><strong>LiveOrca</strong><span>Προσαρμογή ομιλίας &nbsp; / &nbsp; 語音擬合</span><a href="/assets/speech/credits.txt">模型与依赖</a></div></footer>
+</body></html>

@@ -44,4 +44,7 @@ function instrumentPages(directory) {
     }
   }
 }
+const {speechAssets,releaseWeights} = await import('./speech-assets.mjs');
+await speechAssets(root,out);
+releaseWeights(out);
 instrumentPages(out);

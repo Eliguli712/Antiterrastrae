@@ -1,0 +1,43 @@
+LiveOrca  ·  Προσαρμογή ομιλίας / 語音擬合
+V50 • local inference • 24 kHz mono
+
+The V50 voice uses a locally adapted Vocos decoder, a learned duration predictor with V49 calibration, and acoustic conditioning derived from synthesized test sentences. The downloadable parameter set contains these deployment components. The two public ZipVoice graphs are separate downloads. User training recordings are not included in this site.
+
+ZipVoice / ZipVoice Distill INT8
+https://github.com/k2-fsa/ZipVoice
+https://huggingface.co/k2-fsa/ZipVoice/tree/889dd609a42f0de9cf9aac335eae42677becb1b9/zipvoice_distill
+Vocos
+https://github.com/gemelo-ai/vocos
+https://huggingface.co/charactr/vocos-mel-24khz
+Mandarin transcription • pinyin-pro 3.29.5
+https://github.com/zh-lx/pinyin-pro
+/assets/speech/pinyin-license.txt
+Multilingual phonemization and quick speech • eSpeak NG, @echogarden/espeak-ng-emscripten 0.3.5
+https://github.com/echogarden-project/espeak-ng-emscripten
+https://github.com/espeak-ng/espeak-ng
+/assets/speech/espeak-license.txt
+Runtime • ONNX Runtime Web 1.22.0
+https://github.com/microsoft/onnxruntime/tree/v1.22.0
+
+Evaluation • BZNSYP_new (yvonne66), AISHELL-3 training transcripts, SenseVoice, Paraformer, VoxCeleb ResNet34. Reference transcripts, converted labels and measured predictions are separate fields. Human recordings used in model development are excluded from the online audition list.
+
+MIT License
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
