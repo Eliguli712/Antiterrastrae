@@ -1,0 +1,1425 @@
+{
+"R01L": {
+"tag": "R01L",
+"rib": "B075",
+"error": "no pin axis that the rib can slide onto and that zips",
+"path": [
+-0.07,
+-0.1,
+-0.09,
+-0.12,
+-0.1,
+-0.08,
+-0.1,
+-0.1
+],
+"zip_errors": []
+},
+"R01R": {
+"tag": "R01R",
+"rib": "B076",
+"type": "bonded",
+"host": "C7",
+"pin_diameter": 1.2,
+"pin_length": 3.4,
+"visible_gap": 0.1,
+"axis": [
+0.821,
+-0.497,
+-0.281
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.52,
+"slide_clear": 0.04,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.6,
+"inside_share": 0.72
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.23,
+"inside_share": 0.74
+},
+"rib_print_up": [
+0.182,
+0.983,
+0.023
+],
+"time_s": 121
+},
+"R02L": {
+"tag": "R02L",
+"rib": "B074",
+"type": "A",
+"host": "T1",
+"pin_diameter": 1.2,
+"pin_length": 3.7,
+"visible_gap": 0.4,
+"axis": [
+-0.388,
+-0.876,
+0.286
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.06,
+"slide_clear": 0.42,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.59,
+"inside_share": 0.68
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 12.64,
+"inside_share": 0.69
+},
+"rib_print_up": [
+0.03,
+-0.979,
+-0.203
+],
+"time_s": 169
+},
+"R02R": {
+"tag": "R02R",
+"rib": "B073",
+"type": "A",
+"host": "T2",
+"pin_diameter": 1.2,
+"pin_length": 4.4,
+"visible_gap": 1.1,
+"axis": [
+0.826,
+0.09,
+0.557
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.31,
+"slide_clear": 0.84,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.76,
+"inside_share": 0.65
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.41,
+"inside_share": 0.76
+},
+"rib_print_up": [
+0.152,
+0.986,
+0.062
+],
+"candidate": 7,
+"time_s": 704
+},
+"R03L": {
+"tag": "R03L",
+"rib": "B071",
+"type": "A",
+"host": "T2",
+"pin_diameter": 1.2,
+"pin_length": 3.5,
+"visible_gap": 0.2,
+"axis": [
+-0.933,
+-0.294,
+-0.207
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.27,
+"slide_clear": 0.07,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 10.74,
+"inside_share": 0.69
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 4.9,
+"inside_share": 0.72
+},
+"rib_print_up": [
+0.108,
+-0.987,
+-0.118
+],
+"time_s": 172
+},
+"R03R": {
+"tag": "R03R",
+"rib": "B072",
+"type": "A",
+"host": "T3",
+"pin_diameter": 1.2,
+"pin_length": 3.9,
+"visible_gap": 0.6,
+"axis": [
+0.867,
+0.158,
+0.473
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.37,
+"slide_clear": 0.64,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.82,
+"inside_share": 0.65
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.06,
+"inside_share": 0.75
+},
+"rib_print_up": [
+0.137,
+0.986,
+0.093
+],
+"time_s": 178
+},
+"R04L": {
+"tag": "R04L",
+"rib": "B070",
+"type": "A",
+"host": "T3",
+"pin_diameter": 1.2,
+"pin_length": 3.6,
+"visible_gap": 0.3,
+"axis": [
+-0.764,
+-0.617,
+-0.191
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.26,
+"slide_clear": 0.38,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.02,
+"inside_share": 0.66
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 6.93,
+"inside_share": 0.73
+},
+"rib_print_up": [
+0.095,
+-0.989,
+-0.115
+],
+"time_s": 212
+},
+"R04R": {
+"tag": "R04R",
+"rib": "B069",
+"type": "A",
+"host": "T4",
+"pin_diameter": 1.2,
+"pin_length": 3.8,
+"visible_gap": 0.5,
+"axis": [
+0.944,
+-0.17,
+0.283
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.22,
+"slide_clear": 0.36,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.15,
+"inside_share": 0.66
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 10.68,
+"inside_share": 0.75
+},
+"rib_print_up": [
+0.023,
+-0.984,
+-0.175
+],
+"time_s": 157
+},
+"R05L": {
+"tag": "R05L",
+"rib": "B067",
+"type": "A",
+"host": "T5",
+"pin_diameter": 1.2,
+"pin_length": 4.6,
+"visible_gap": 1.3,
+"axis": [
+-0.922,
+0.318,
+0.222
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.07,
+"slide_clear": 1.4,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 12.23,
+"inside_share": 0.65
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 6.21,
+"inside_share": 0.72
+},
+"rib_print_up": [
+0.031,
+-0.989,
+-0.147
+],
+"time_s": 208
+},
+"R05R": {
+"tag": "R05R",
+"rib": "B068",
+"type": "A",
+"host": "T5",
+"pin_diameter": 1.2,
+"pin_length": 3.9,
+"visible_gap": 0.6,
+"axis": [
+0.774,
+0.113,
+0.623
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.07,
+"slide_clear": 0.54,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.34,
+"inside_share": 0.63
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.96,
+"inside_share": 0.73
+},
+"rib_print_up": [
+-0.043,
+-0.985,
+-0.167
+],
+"time_s": 246
+},
+"R06L": {
+"tag": "R06L",
+"rib": "B065",
+"type": "A",
+"host": "T6",
+"pin_diameter": 1.2,
+"pin_length": 4.6,
+"visible_gap": 1.3,
+"axis": [
+-0.926,
+-0.251,
+0.282
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.22,
+"slide_clear": 1.24,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 12.33,
+"inside_share": 0.7
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 12.82,
+"inside_share": 0.73
+},
+"rib_print_up": [
+-0.049,
+-0.981,
+-0.189
+],
+"time_s": 303
+},
+"R06R": {
+"tag": "R06R",
+"rib": "B066",
+"type": "A",
+"host": "T6",
+"pin_diameter": 1.2,
+"pin_length": 4.2,
+"visible_gap": 0.9,
+"axis": [
+0.982,
+-0.06,
+0.18
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.07,
+"slide_clear": 0.88,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 10.02,
+"inside_share": 0.61
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.96,
+"inside_share": 0.76
+},
+"rib_print_up": [
+-0.041,
+-0.99,
+-0.132
+],
+"time_s": 191
+},
+"R07L": {
+"tag": "R07L",
+"rib": "B064",
+"type": "A",
+"host": "T7",
+"pin_diameter": 1.2,
+"pin_length": 4.7,
+"visible_gap": 1.4,
+"axis": [
+-0.924,
+0.216,
+0.315
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.12,
+"slide_clear": 1.43,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.98,
+"inside_share": 0.67
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 6.45,
+"inside_share": 0.71
+},
+"rib_print_up": [
+-0.063,
+0.986,
+0.155
+],
+"time_s": 107
+},
+"R07R": {
+"tag": "R07R",
+"rib": "B063",
+"type": "A",
+"host": "T7",
+"pin_diameter": 1.2,
+"pin_length": 3.7,
+"visible_gap": 0.4,
+"axis": [
+0.879,
+-0.201,
+0.432
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.31,
+"slide_clear": 0.35,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 6.66,
+"inside_share": 0.66
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 7.47,
+"inside_share": 0.76
+},
+"rib_print_up": [
+-0.056,
+-0.994,
+-0.089
+],
+"time_s": 97
+},
+"R08L": {
+"tag": "R08L",
+"rib": "B062",
+"type": "A",
+"host": "T8",
+"pin_diameter": 1.2,
+"pin_length": 4.4,
+"visible_gap": 1.1,
+"axis": [
+-0.894,
+0.228,
+0.386
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.06,
+"slide_clear": 1.08,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 10.2,
+"inside_share": 0.65
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.96,
+"inside_share": 0.7
+},
+"rib_print_up": [
+0.026,
+-0.977,
+-0.21
+],
+"candidate": 11,
+"time_s": 1075
+},
+"R08R": {
+"tag": "R08R",
+"rib": "B061",
+"type": "A",
+"host": "T8",
+"pin_diameter": 1.2,
+"pin_length": 3.4,
+"visible_gap": 0.1,
+"axis": [
+0.823,
+-0.341,
+0.454
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.11,
+"slide_clear": 0.14,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 10.05,
+"inside_share": 0.67
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.24,
+"inside_share": 0.72
+},
+"rib_print_up": [
+0.062,
+0.989,
+0.135
+],
+"time_s": 95
+},
+"R09L": {
+"tag": "R09L",
+"rib": "B060",
+"type": "A",
+"host": "T9",
+"pin_diameter": 1.2,
+"pin_length": 3.5,
+"visible_gap": 0.2,
+"axis": [
+-0.928,
+0.36,
+-0.097
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.36,
+"slide_clear": 0.19,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 10.33,
+"inside_share": 0.72
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 4.09,
+"inside_share": 0.73
+},
+"rib_print_up": [
+-0.027,
+0.982,
+0.185
+],
+"time_s": 106
+},
+"R09R": {
+"tag": "R09R",
+"rib": "B059",
+"type": "A",
+"host": "T9",
+"pin_diameter": 1.2,
+"pin_length": 4.4,
+"visible_gap": 1.1,
+"axis": [
+0.821,
+0.566,
+0.073
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": -0.03,
+"slide_clear": 1.16,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.39,
+"inside_share": 0.57
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 6.42,
+"inside_share": 0.67
+},
+"rib_print_up": [
+-0.015,
+0.977,
+0.215
+],
+"time_s": 109
+},
+"R10L": {
+"tag": "R10L",
+"rib": "B057",
+"type": "A",
+"host": "T10",
+"pin_diameter": 1.2,
+"pin_length": 3.4,
+"visible_gap": 0.1,
+"axis": [
+-0.913,
+-0.325,
+0.248
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.21,
+"slide_clear": 0.04,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.08,
+"inside_share": 0.68
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.23,
+"inside_share": 0.74
+},
+"rib_print_up": [
+-0.122,
+0.989,
+0.078
+],
+"candidate": 23,
+"time_s": 177
+},
+"R10R": {
+"tag": "R10R",
+"rib": "B058",
+"type": "A",
+"host": "T10",
+"pin_diameter": 1.2,
+"pin_length": 4.8,
+"visible_gap": 1.5,
+"axis": [
+0.99,
+0.108,
+-0.093
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": -0.03,
+"slide_clear": 1.57,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.31,
+"inside_share": 0.61
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 5.49,
+"inside_share": 0.68
+},
+"rib_print_up": [
+-0.106,
+-0.991,
+-0.077
+],
+"time_s": 116
+},
+"R11L": {
+"tag": "R11L",
+"rib": "B056",
+"type": "B",
+"host": "T11",
+"pin_diameter": 1.2,
+"pin_length": 5.2,
+"visible_gap": 1.9,
+"axis": [
+-0.93,
+-0.25,
+0.268
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.26,
+"slide_clear": 1.99,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 13.23,
+"inside_share": 0.69
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 5.23,
+"inside_share": 0.71
+},
+"rib_print_up": [
+-0.16,
+0.987,
+0.024
+],
+"time_s": 107
+},
+"R11R": {
+"tag": "R11R",
+"rib": "B055",
+"type": "B",
+"host": "T11",
+"pin_diameter": 1.2,
+"pin_length": 5.4,
+"visible_gap": 2.1,
+"axis": [
+0.984,
+-0.164,
+-0.073
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.17,
+"slide_clear": 1.94,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 12.94,
+"inside_share": 0.68
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 5.52,
+"inside_share": 0.72
+},
+"rib_print_up": [
+0.058,
+0.993,
+0.105
+],
+"time_s": 119
+},
+"R12L": {
+"tag": "R12L",
+"rib": "B054",
+"type": "B",
+"host": "T12",
+"pin_diameter": 1.2,
+"pin_length": 3.4,
+"visible_gap": 0.1,
+"axis": [
+-0.994,
+0.056,
+-0.098
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.54,
+"slide_clear": 0.16,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.93,
+"inside_share": 0.68
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 3.92,
+"inside_share": 0.75
+},
+"rib_print_up": [
+0.083,
+-0.997,
+0.002
+],
+"time_s": 86
+},
+"R12R": {
+"tag": "R12R",
+"rib": "B053",
+"type": "B",
+"host": "T12",
+"pin_diameter": 1.2,
+"pin_length": 5.2,
+"visible_gap": 1.9,
+"axis": [
+0.793,
+-0.193,
+0.578
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.11,
+"slide_clear": 1.99,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.4,
+"inside_share": 0.64
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.13,
+"inside_share": 0.71
+},
+"rib_print_up": [
+0.042,
+0.998,
+0.054
+],
+"time_s": 108
+},
+"R13L": {
+"tag": "R13L",
+"rib": "B052",
+"type": "B",
+"host": "T13",
+"pin_diameter": 1.2,
+"pin_length": 4.5,
+"visible_gap": 1.2,
+"axis": [
+-0.874,
+0.462,
+0.148
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.43,
+"slide_clear": 1.2,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 10.01,
+"inside_share": 0.65
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 4.09,
+"inside_share": 0.74
+},
+"rib_print_up": [
+-0.064,
+0.991,
+0.116
+],
+"time_s": 106
+},
+"R13R": {
+"tag": "R13R",
+"rib": "B051",
+"type": "B",
+"host": "T13",
+"pin_diameter": 1.2,
+"pin_length": 4.1,
+"visible_gap": 0.8,
+"axis": [
+0.988,
+0.152,
+0.03
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.27,
+"slide_clear": 0.8,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.03,
+"inside_share": 0.67
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 4.19,
+"inside_share": 0.75
+},
+"rib_print_up": [
+-0.083,
+-0.995,
+-0.05
+],
+"time_s": 104
+},
+"R14L": {
+"tag": "R14L",
+"rib": "B050",
+"type": "B",
+"host": "T14",
+"pin_diameter": 1.2,
+"pin_length": 5.0,
+"visible_gap": 1.7,
+"axis": [
+-0.932,
+0.338,
+0.129
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.36,
+"slide_clear": 1.39,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.93,
+"inside_share": 0.68
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 5.26,
+"inside_share": 0.75
+},
+"rib_print_up": [
+-0.066,
+0.982,
+0.177
+],
+"time_s": 111
+},
+"R14R": {
+"tag": "R14R",
+"rib": "B049",
+"type": "B",
+"host": "T14",
+"pin_diameter": 1.2,
+"pin_length": 3.4,
+"visible_gap": 0.1,
+"axis": [
+0.913,
+-0.183,
+0.365
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.27,
+"slide_clear": 0.14,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.24,
+"inside_share": 0.69
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 7.07,
+"inside_share": 0.75
+},
+"rib_print_up": [
+0.077,
+0.985,
+0.151
+],
+"time_s": 96
+},
+"R15L": {
+"tag": "R15L",
+"rib": "B048",
+"type": "B",
+"host": "T15",
+"pin_diameter": 1.2,
+"pin_length": 3.5,
+"visible_gap": 0.2,
+"axis": [
+-0.843,
+0.166,
+0.511
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.27,
+"slide_clear": 0.3,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.13,
+"inside_share": 0.66
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 6.88,
+"inside_share": 0.73
+},
+"rib_print_up": [
+-0.283,
+0.959,
+-0.01
+],
+"time_s": 76
+},
+"R15R": {
+"tag": "R15R",
+"rib": "B047",
+"type": "B",
+"host": "T15",
+"pin_diameter": 1.2,
+"pin_length": 3.4,
+"visible_gap": 0.1,
+"axis": [
+0.756,
+-0.015,
+0.654
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.16,
+"slide_clear": 0.16,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.39,
+"inside_share": 0.64
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.62,
+"inside_share": 0.76
+},
+"rib_print_up": [
+0.17,
+0.982,
+0.081
+],
+"time_s": 76
+},
+"R16L": {
+"tag": "R16L",
+"rib": "B045",
+"type": "B",
+"host": "T16",
+"pin_diameter": 1.2,
+"pin_length": 3.4,
+"visible_gap": 0.1,
+"axis": [
+-0.839,
+-0.093,
+0.536
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.42,
+"slide_clear": 0.07,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.82,
+"inside_share": 0.68
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 5.4,
+"inside_share": 0.71
+},
+"rib_print_up": [
+-0.206,
+0.978,
+0.037
+],
+"time_s": 75
+},
+"R16R": {
+"tag": "R16R",
+"rib": "B046",
+"type": "B",
+"host": "T16",
+"pin_diameter": 1.2,
+"pin_length": 3.9,
+"visible_gap": 0.6,
+"axis": [
+0.754,
+0.218,
+0.62
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.17,
+"slide_clear": 0.65,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.4,
+"inside_share": 0.65
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.09,
+"inside_share": 0.72
+},
+"rib_print_up": [
+0.126,
+0.987,
+0.104
+],
+"time_s": 105
+},
+"R17L": {
+"tag": "R17L",
+"rib": "B044",
+"type": "B",
+"host": "T17",
+"pin_diameter": 1.2,
+"pin_length": 4.3,
+"visible_gap": 1.0,
+"axis": [
+-0.866,
+-0.135,
+0.481
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.06,
+"slide_clear": 1.03,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.59,
+"inside_share": 0.6
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.55,
+"inside_share": 0.75
+},
+"rib_print_up": [
+0.032,
+-0.998,
+-0.062
+],
+"time_s": 108
+},
+"R17R": {
+"tag": "R17R",
+"rib": "B043",
+"type": "B",
+"host": "T17",
+"pin_diameter": 1.2,
+"pin_length": 4.1,
+"visible_gap": 0.8,
+"axis": [
+0.778,
+0.061,
+0.625
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.32,
+"slide_clear": 0.75,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 11.2,
+"inside_share": 0.7
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.72,
+"inside_share": 0.75
+},
+"rib_print_up": [
+0.065,
+0.995,
+0.069
+],
+"time_s": 79
+},
+"R18L": {
+"tag": "R18L",
+"rib": "B042",
+"type": "B",
+"host": "T18",
+"pin_diameter": 1.2,
+"pin_length": 3.4,
+"visible_gap": 0.1,
+"axis": [
+-0.905,
+0.086,
+0.417
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.27,
+"slide_clear": 0.19,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 14.74,
+"inside_share": 0.69
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 7.52,
+"inside_share": 0.77
+},
+"rib_print_up": [
+0.012,
+-0.985,
+-0.172
+],
+"time_s": 75
+},
+"R18R": {
+"tag": "R18R",
+"rib": "B041",
+"type": "B",
+"host": "T18",
+"pin_diameter": 1.2,
+"pin_length": 3.4,
+"visible_gap": 0.1,
+"axis": [
+0.97,
+0.053,
+0.239
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.02,
+"slide_clear": 0.19,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 14.27,
+"inside_share": 0.63
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 5.26,
+"inside_share": 0.75
+},
+"rib_print_up": [
+-0.015,
+0.983,
+0.184
+],
+"time_s": 68
+},
+"R19L": {
+"tag": "R19L",
+"rib": "B040",
+"type": "B",
+"host": "T19",
+"pin_diameter": 1.2,
+"pin_length": 4.6,
+"visible_gap": 1.3,
+"axis": [
+-0.817,
+0.037,
+0.576
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.02,
+"slide_clear": 1.45,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 14.65,
+"inside_share": 0.62
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.78,
+"inside_share": 0.73
+},
+"rib_print_up": [
+0.084,
+-0.98,
+-0.181
+],
+"time_s": 86
+},
+"R19R": {
+"tag": "R19R",
+"rib": "B039",
+"type": "B",
+"host": "T19",
+"pin_diameter": 1.2,
+"pin_length": 4.2,
+"visible_gap": 0.9,
+"axis": [
+0.868,
+0.051,
+0.494
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": -0.03,
+"slide_clear": 0.96,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 14.97,
+"inside_share": 0.6
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 9.31,
+"inside_share": 0.62
+},
+"rib_print_up": [
+-0.002,
+-0.969,
+-0.249
+],
+"time_s": 69
+},
+"R20L": {
+"tag": "R20L",
+"rib": "B037",
+"type": "B",
+"host": "T20",
+"pin_diameter": 1.2,
+"pin_length": 5.1,
+"visible_gap": 1.8,
+"axis": [
+-0.752,
+0.016,
+0.658
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.11,
+"slide_clear": 1.95,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 13.09,
+"inside_share": 0.64
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.99,
+"inside_share": 0.72
+},
+"rib_print_up": [
+0.069,
+-0.98,
+-0.186
+],
+"time_s": 87
+},
+"R20R": {
+"tag": "R20R",
+"rib": "B038",
+"type": "B",
+"host": "T20",
+"pin_diameter": 1.2,
+"pin_length": 3.4,
+"visible_gap": 0.1,
+"axis": [
+0.752,
+0.435,
+0.495
+],
+"into_rib": 1.5,
+"into_vertebra": 1.8,
+"wall_est_p10": 0.27,
+"slide_clear": 0.16,
+"hole_rib": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 13.17,
+"inside_share": 0.66
+},
+"hole_vertebra": {
+"wall_min": 0.0,
+"wall_p10": 0.0,
+"added_mm3": 8.89,
+"inside_share": 0.76
+},
+"rib_print_up": [
+-0.08,
+0.968,
+0.236
+],
+"time_s": 76
+}
+}

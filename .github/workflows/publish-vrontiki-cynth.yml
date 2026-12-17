@@ -1,0 +1,72 @@
+name: Publish the Cynthiacetus mount on vrontiki-cynth.vercel.app
+
+on:
+  push:
+    branches: [main, cynthiacetus-mount]
+    paths:
+      - 'cynthiacetus-mount/**'
+      - '.github/workflows/publish-vrontiki-cynth.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vrontiki-cynth
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SITE: https://vrontiki-cynth.vercel.app
+      PAGES: https://eliguli712.github.io/Antiterrastrae/cynthiacetus-mount
+      VERCEL_PROJECT: vrontiki-cynth
+      VERCEL_TOKEN_AVAILABLE: ${{ secrets.VERCEL_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: cynthiacetus-mount
+      - name: Keep the page the site shows now and assemble the deployment
+        run: python3 cynthiacetus-mount/deploy/vrontiki_cynth.py keep
+      - name: Wait for GitHub Pages to serve the viewer data
+        if: env.VERCEL_TOKEN_AVAILABLE == 'true' && github.ref == 'refs/heads/main'
+        run: python3 cynthiacetus-mount/deploy/vrontiki_cynth.py pages
+      - name: Deploy the existing Vercel project when authorized
+        id: deploy
+        if: env.VERCEL_TOKEN_AVAILABLE == 'true' && github.ref == 'refs/heads/main'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID || vars.VERCEL_ORG_ID }}
+        run: |
+          python3 cynthiacetus-mount/deploy/vrontiki_cynth.py link
+          npm install --prefix "$RUNNER_TEMP/vercel-cli" --no-audit --no-fund vercel@65.9.0
+          cd "$RUNNER_TEMP/site"
+          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prod --yes --token "$VERCEL_TOKEN"
+      - name: Read the site back
+        if: always()
+        env:
+          DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
+        run: python3 cynthiacetus-mount/deploy/vrontiki_cynth.py verify
+      - name: Record the report on its own branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f "$RUNNER_TEMP/evidence/report.json"
+          cp "$RUNNER_TEMP/evidence/report.json" "$RUNNER_TEMP/evidence/report-$GITHUB_SHA.json"
+          git init --quiet "$RUNNER_TEMP/record"
+          cd "$RUNNER_TEMP/record"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin vrontiki-cynth-evidence > /dev/null; then
+            git fetch --quiet --depth 1 origin vrontiki-cynth-evidence
+            git switch --quiet --detach FETCH_HEAD
+          else
+            git switch --quiet --orphan vrontiki-cynth-evidence
+          fi
+          cp -r "$RUNNER_TEMP/evidence/." .
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m "Record vrontiki-cynth.vercel.app for $GITHUB_SHA" || exit 0
+          git push --quiet origin HEAD:refs/heads/vrontiki-cynth-evidence

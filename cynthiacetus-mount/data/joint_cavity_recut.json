@@ -1,0 +1,67 @@
+{
+ "L11|L12": {
+  "id": "M10",
+  "vertebra": "L12",
+  "vol_change": -4.286,
+  "printed_clear": 0.199,
+  "bend_core_clear": -0.025,
+  "pad_squeeze": [
+   0.175,
+   0.199
+  ],
+  "rom_pos": 9.0,
+  "rom_neg": 9.0
+ },
+ "L14|L15": {
+  "id": "M13",
+  "vertebra": "L15",
+  "vol_change": -7.433,
+  "printed_clear": 0.244,
+  "bend_core_clear": 0.244,
+  "pad_squeeze": [
+   0.175,
+   0.199
+  ],
+  "rom_pos": 9.0,
+  "rom_neg": 9.0
+ },
+ "Ca1|Ca2": {
+  "id": "M16",
+  "vertebra": "Ca2",
+  "vol_change": -2.53,
+  "printed_clear": -0.025,
+  "bend_core_clear": -0.025,
+  "pad_squeeze": [
+   0.175,
+   0.181
+  ],
+  "rom_pos": 9.0,
+  "rom_neg": 6.0
+ },
+ "Ca2|Ca3": {
+  "id": "M17",
+  "vertebra": "Ca3",
+  "vol_change": -3.871,
+  "printed_clear": 0.21,
+  "bend_core_clear": 0.21,
+  "pad_squeeze": [
+   0.175,
+   0.181
+  ],
+  "rom_pos": 9.0,
+  "rom_neg": 9.0
+ },
+ "Ca3|Ca4": {
+  "id": "M18",
+  "vertebra": "Ca4",
+  "vol_change": -2.745,
+  "printed_clear": -0.025,
+  "bend_core_clear": -0.025,
+  "pad_squeeze": [
+   0.133,
+   0.175
+  ],
+  "rom_pos": 9.0,
+  "rom_neg": 9.0
+ }
+}
