@@ -13,6 +13,22 @@ export async function speechAssets(root,out){
   if(hash(b)!==sha)throw Error('Voice dependency integrity failure '+name);
   writeFileSync(join(dir,name),b);
  }
+ const dedicated={
+  'model_quantized.onnx':'fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478',
+  'jf_alpha.bin':'56b479360aad9f367aeb8cef908f9201cf48b4555e488c5f4590c9dfcd978bb6',
+  'if_sara.bin':'409b69248798fcdc2542330c76953d230710f19b057e59cb82fdc3c4cf71265c'
+ };
+ const specialty=Promise.all(Object.entries(dedicated).map(async ([key,h])=>{
+  try{
+   const base='https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/';
+   const r=await fetch(base+(key.endsWith('onnx')?'onnx/':'voices/')+key,{signal:AbortSignal.timeout(60000)});
+   if(!r.ok)throw Error('Download returned '+r.status);
+   const b=Buffer.from(await r.arrayBuffer());
+   if(hash(b)!==h)throw Error('Specialist graph hash mismatch');
+   for(let i=0;i<b.length;i+=8000000)writeFileSync(join(dir,'kokoro-'+key+'.'+i/8000000),b.subarray(i,i+8000000));
+   console.log('Mirrored',key,b.length);
+  }catch(e){console.warn('Browser will fetch pinned Kokoro asset',key,e.message)}
+ }));
  const graphs={
  'text_encoder_int8.onnx':'f2de9a761a85e5ddd125dee6e05bad1c7ee92c11b83b4d775dab216a6aa41379',
  'fm_decoder_int8.onnx':'3cc2e08a96610d7ea1b227398e97cdbbe0414499741d3aec0b8113db2a2ab251'
@@ -29,12 +45,15 @@ export async function speechAssets(root,out){
    }catch(e){console.warn('Speech model mirror',key,e.message)}
   }
  }));
+ await specialty;
 }
 // A small uncompressed parameter bundle generated from the same assets actually used for inference.
 export function releaseWeights(out) {
- const folder=join(out,'assets/speech'),meta=JSON.parse(readFileSync(join(folder,'model/voice.json'),'utf8'));
- const entries=['voice.json','pace.onnx','prompt.f32',...meta.spec].map(n=>['model/'+n,readFileSync(join(folder,'model',n))]);
- entries.push(['README.txt',Buffer.from('LiveOrca V50 speech inference parameters\n24 kHz, mono. The prompt features are derived from synthetic V48 and V49 samples.\nConcatenate vNN.bin in the order specified by voice.json to recover the quantized Vocos graph.\nThe application also uses the public ZipVoice Distill INT8 encoder and decoder, which are distributed separately.\nSource: https://github.com/Eliguli712/Antiterrastrae/tree/main/assets/speech\n')]);
+ for(const version of ['v50','v51']) {
+ const filename = version==='v50'?'voice.json':'voice-v51.json';
+ const folder=join(out,'assets/speech'),meta=JSON.parse(readFileSync(join(folder,'model',filename),'utf8'));
+ const entries=['voice.json','pace.onnx','prompt.f32',...meta.spec].map(n=>['model/'+n,readFileSync(join(folder,'model',n==='voice.json'?filename:n))]);
+ entries.push(['README.txt',Buffer.from('LiveOrca '+version.toUpperCase()+' speech inference parameters\n24 kHz, mono. The prompt features are derived from synthetic V48 and V49 samples.\nConcatenate vNN.bin in the order specified by voice.json to recover the quantized Vocos graph.\nThe application also uses the public ZipVoice Distill INT8 encoder and decoder, which are distributed separately.\nSource: https://github.com/Eliguli712/Antiterrastrae/tree/main/assets/speech\n')]);
  const crcMap=Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=(c&1)?(0xedb88320^(c>>>1)):c>>>1;return c>>>0});
  let items=[],index=[],offset=0;
  for(const [name,buf] of entries){
@@ -45,5 +64,6 @@ export function releaseWeights(out) {
   let info=Buffer.alloc(46);info.writeUInt32LE(0x02014b50);info.writeUInt16LE(20,4);header.copy(info,6,4,30);info.writeUInt32LE(offset,42);items.push(header,b,buf);index.push(info,b);offset+=header.length+b.length+buf.length;
  }
  let tab=Buffer.concat(index);const end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(entries.length,8);end.writeUInt16LE(entries.length,10);end.writeUInt32LE(tab.length,12);end.writeUInt32LE(offset,16);
- writeFileSync(join(folder,'tests/v50-params.zip'),Buffer.concat([...items,tab,end]));
+ writeFileSync(join(folder,'tests/'+version+'-params.zip'),Buffer.concat([...items,tab,end]));
+}
 }

@@ -1,4 +1,4 @@
-export const styles={'自然':[100,0,0],'清甜':[99,32,0],'活泼':[104,64,0],'微电流':[101,27,24]};
+export const styles={'自然':[100,0,0],'清甜':[99,32,0],'软萌':[101,48,8],'活泼':[104,64,0],'微电流':[101,27,24]};
 export function shape(x,sr,start,finish) {
  const out=new Float32Array(Math.ceil(x.length*1.6)+2);let head=0,lp=0,env=0,phase=0,delay=0,k=0;
  while(head<x.length-1) {
@@ -25,4 +25,18 @@ export function wav(y,sr) {
  txt(0,'RIFF');u(4,b.byteLength-8);txt(8,'WAVEfmt ');u(16,16);h(20,1);h(22,1);u(24,sr);u(28,2*sr);h(32,2);h(34,16);txt(36,'data');u(40,2*y.length);
  for(let i=0;i<y.length;i++)dv.setInt16(44+i*2,Math.max(-32768,Math.min(32767,Math.round(y[i]*32768))),true);
  return new Blob([b],{type:'audio/wav'})
+}
+
+// A gentle parallel resonance near 300 Hz adds body to voiced portions.
+export function nasalize(input,rate) {
+ const output=new Float32Array(input.length);
+ const radius=Math.exp(-Math.PI*115/rate);
+ const coefficient=2*radius*Math.cos(2*Math.PI*300/rate);
+ let last=0,previous=0;
+ for(let i=0;i<input.length;i++){
+  const value=(1-radius)*(input[i]-(input[i-2]||0))+coefficient*last-radius*radius*previous;
+  previous=last;last=value;
+  output[i]=Math.max(-.995,Math.min(.995,.95*input[i]+.22*value));
+ }
+ return output;
 }

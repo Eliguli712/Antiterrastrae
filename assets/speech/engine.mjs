@@ -1,11 +1,15 @@
-// LiveOrca V50. Inference runs in a dedicated worker with local text and no recordings.
+import {refine} from './mandarin.mjs';
+import {pieces,churchSlavonic} from './language.mjs';
+import {japaneseReading} from './japanese.mjs';
+// LiveOrca V51. Inference runs in a dedicated worker with local text and no recordings.
 import * as ort from './runtime/ort.wasm.min.mjs';
 import './runtime/pinyin.js';
 ort.env.wasm.wasmPaths=new URL('./runtime/',import.meta.url).href;
 ort.env.wasm.numThreads=1;
 ort.env.wasm.proxy=false;
 ort.env.logLevel='error';
-let cached, phoneEngine, M, downloaded=0, loadLang='zh';
+let shared, phoneEngine, M, downloaded=0;
+const vocoders = new Map();
 const hz=24000, sheet='v50.3', base=new URL('./',import.meta.url);
 const post=d=>self.postMessage(d);
 const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
@@ -45,13 +49,31 @@ async function graph(key) {
  return session(data);
 }
 async function session(data){return ort.InferenceSession.create(data,{executionProviders:['wasm'],graphOptimizationLevel:'all',enableCpuMemArena:true,enableMemPattern:false})}
-async function models() {
- status('model');let en=new TextDecoder();M=JSON.parse(en.decode(await file('model/voice.json',false)));
- const pace=await session(await file('model/pace.onnx')),prompt=new Float32Array((await file('model/prompt.f32')).buffer);
- const enc=await graph('text_encoder_int8.onnx');
- const dec=await graph('fm_decoder_int8.onnx');
- let vx=await collect(M.spec.map(n=>'model/'+n)); if(await digest(vx)!==M.sha)throw Error('V50 checksum');
- const voc=await session(vx);status('ready',1);return {enc,dec,voc,pace,prompt};
+async function sharedModels() {
+ const [enc,dec,pace,promptBytes]=await Promise.all([
+   graph('text_encoder_int8.onnx'), graph('fm_decoder_int8.onnx'),
+   file('model/pace.onnx').then(session), file('model/prompt.f32')
+ ]);
+ return {enc,dec,pace,prompt:new Float32Array(promptBytes.buffer)};
+}
+async function loadVocoder(version) {
+ const path = version==='v51' ? 'model/voice-v51.json' : 'model/voice.json';
+ const meta=JSON.parse(new TextDecoder().decode(await file(path,false)));
+ if(meta.synthesis.toLowerCase()!==version) throw Error('Voice manifest mismatch');
+ const bytes=await collect(meta.spec.map(name=>'model/'+name));
+ if(await digest(bytes)!==meta.sha) throw Error('Voice checksum');
+ return {meta,voc:await session(bytes)};
+}
+async function models(version) {
+ status('model');
+ shared??=sharedModels().catch(error=>{shared=null;throw error});
+ if(!vocoders.has(version)) {
+  vocoders.set(version,loadVocoder(version).catch(error=>{vocoders.delete(version);throw error}));
+ }
+ const [common,{meta,voc}]=await Promise.all([shared,vocoders.get(version)]);
+ M=meta;
+ status('ready',1);
+ return {...common,voc};
 }
 async function phones(){
  if(phoneEngine)return phoneEngine;
@@ -60,33 +82,11 @@ async function phones(){
  const s=new module.eSpeakNGWorker();
  phoneEngine={s,module,names:s.list_voices().flatMap(q=>q.languages.map(l=>l.name))};return phoneEngine
 }
-function findLang(t,l){
- if(l&&l!=='auto')return l;
- for(const [re,lang] of [[/[ぁ-ヿ]/,'ja'],[/[가-힣]/,'ko'],[/[一-鿿]/,'zh'],[/[α-ωΑ-Ωἀ-῾]/,'el'],[/[а-яё]/i,'ru'],[/[א-ת]/,'he'],[/[؀-ۿ]/,'ar'],[/[अ-ह]/,'hi'],[/[ก-๛]/,'th'],[/ä|ö|ü|ß|\b(ich|der|das|und|heute|guten|ist|die|über)\b/i,'de'],[/[¿¡ñ]|\b(hola|gracias|estoy|buenos)\b/i,'es'],[/[àèêëœç]|\b(je|bonjour|merci|avec|vous|nous)\b/i,'fr'],[/\b(ciao|buongiorno|grazie|amo)\b/i,'it'],[/[ãõ]/,'pt']])if(re.test(t))return lang;
- return 'en-us';
-}
-function pieces(raw,lang){
- let t=raw.normalize('NFKC').replace(/[\u0000-\u0008\u000b-\u001F]/g,' ').replace(/[。！？，、：；]/g,x=>'.!?,,:;'['。！？，、：；'.indexOf(x)]).trim();
- const chunks=t.match(/[^.!?;\n]+(?:[.!?;]+|\n|$)/gu)||[t];let result=[];
- for(let part of chunks){
-  part=part.replace(/\s+/g,' ').trim();if(!part)continue;
-  const l=findLang(part,lang);
-  let line='';const max=l==='zh'||l==='ja'||l==='ko'?24:90;
-  const push=()=>{if(line.trim())result.push([line.trim(),l]);line=''};
-  for(let u of (part.match(/[A-Za-zÀ-žА-яἀ-῾Α-ω]+|./gu)||[])){
-    if(line.length+u.length>max)push();
-    while(u.length>max){line=u.slice(0,max);push();u=u.slice(max)}
-    line+=u;
-    if(line.length>max*.5&&/[,;:]/.test(u))push()
-  }push();
- }
- return result;
-}
 async function ipa(t,l) {
  const {s}=await phones();
  let name=l==='zh'?'cmn':l;
  if(s.set_voice(name)!==0)throw Error('Language unavailable: '+name);
- let v=s.synthesize_ipa(t).ipa.trim().replace(/_/gu,'').replace(/\n+/g,', ').replace(/\([a-z-]+\)/g,'').replace(/g/g,'ɡ').replace(/ä/g,'a').replace(/ɫ/g,'l').replace(/ɝ/g,'ɜɹ');
+ let v=s.synthesize_ipa(t).ipa.trim().replace(/_/gu,'').replace(/\n+/g,', ').replace(/\([a-z-]+\)/g,'').replace(/g/g,'ɡ').replace(/ä/g,'a').replace(/ɫ/g,'l').replace(/ɝ/g,'ɜɹ').replace(/ɽ/g,'ɾ').replace(/ɯ/g,'u');
  return v;
 }
 const digits='零一二三四五六七八九';
@@ -104,7 +104,7 @@ const neutralMap={欢:'huan1',歡:'huan1',友:'you3',睛:'jing1',服:'fu2',事:'
 function splitpy(py){const u=py.slice(0,-1),init=u.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/i)?.[0]||'';return [init,u.slice(init.length),Number(py.at(-1))]}
 function chinese(txt) {
  const a=globalThis.pinyinPro.pinyin(txt,{toneType:'num',type:'array',v:true,nonZh:'consecutive',toneSandhi:true}).map(x=>x.replace(/0$/,'5'));
- const chars=[...txt];const base=a.slice(),light=a.slice();
+ const chars=[...txt];const base=M.synthesis==='V51'?refine(txt,a):a.slice(),light=base.slice();
  for(let j=0;j<a.length;j++){
    const c=chars[j],b=chars[j-1];
    if(c==='欢'||c==='歡'){if(b==='喜'){base[j]='huan1';light[j]='huan5'}}
@@ -116,7 +116,8 @@ function chinese(txt) {
  return [base,light,a];
 }
 function encode(p,tokens){
- if(!/^[a-zü]+[12345]$/.test(p))return;
+ if(!/^[a-zü]+[12345]$/.test(p))throw Error('Missing pronunciation '+p);
+ if(/^ng[1-5]$/.test(p)){tokens.push(M.vocab.ng5);return}
  let [i,f,k]=splitpy(p);const v=M.vocab;
  if(i&&v[i+'0']!==undefined)tokens.push(v[i+'0']);
  let x=v[f+k]??v[f+'3']??v[f+'1']??v[f+'4']??v[f.replace('ve','ue')+k];
@@ -129,11 +130,11 @@ const run=async (session,x)=>(await session.run(x))[session.outputNames[0]];
 async function front(text,lang){
  let v=M.vocab,a=[],b=[],r=[],en=0,phon=[],sil=(text.match(/[,;:]/g)||[]).length;
  const add=(key)=>{if(v[key]!==undefined){a.push(v[key]);b.push(v[key])}};
- const latin=async(t,l)=>{const ip=await ipa(t,l);phon.push(ip);for(const c of ip)if(v[c]!==undefined){add(c);if(!/[ ,ˈˌː]/.test(c))en++}};
- if(lang==='zh'||(lang!=='ja'&&/[一-鿿]/.test(text))){
+ const latin=async(t,l)=>{const ip=await ipa(t,l);if(!ip.trim()||!Array.from(ip).some(c=>v[c]!==undefined&&/\p{L}/u.test(c)))throw Error('Missing pronunciation '+t);phon.push(ip);for(const c of ip)if(v[c]!==undefined){add(c);if(!/[ ,ˈˌː]/.test(c))en++}};
+ if(lang==='zh'){
    const source=zhNumber(text.replace(/泠珞/g,'灵洛').replace(/([0-9])\.([0-9])/g,'$1点$2'));
-   for(const token of source.match(/[一-鿿]+|[a-zA-ZÀ-žΑ-ωἀ-῾А-яЁё]+|./gu)||[]){
-    if(/^[一-鿿]/.test(token)){
+   for(const token of source.match(/[\p{Script=Han}]+|[a-zA-ZÀ-žΑ-ωἀ-῾А-яЁё]+|./gu)||[]){
+    if(/^\p{Script=Han}/u.test(token)){
      let [normal,candidate,raw]=chinese(token);
      for(let i=0;i<raw.length;i++){
       if(!/[1-5]$/.test(raw[i]))throw Error('Missing pronunciation '+raw[i]);
@@ -142,7 +143,7 @@ async function front(text,lang){
       r.push(Math.max(0,M.initial.indexOf(on)),vi,n,Number(normal[i].at(-1)));
       encode(normal[i],a);encode(candidate[i],b);phon.push(candidate[i])
      }
-    }else if(/[a-zA-ZÀ-žΑ-ωἀ-῾А-яЁё]/.test(token))await latin(token,findLang(token,'auto'));
+    }else if(/[a-zA-ZÀ-žΑ-ωἀ-῾А-яЁё]/.test(token))await latin(token,'en-us');
     else if(/[,.:;!?]/.test(token))add(token)
    }
  }else{await latin(text,lang);if(/[?!.,]$/.test(text))add(text.at(-1))}
@@ -240,14 +241,37 @@ function join(parts){
 }
 self.onmessage=async e=>{
  try{
-  const {text,lang,engine}=e.data,config={rate:1,steps:8,guide:3,seed:145,...e.data};const arr=pieces(text,lang);if(!arr.length)throw Error('No words');
-  let model;if(engine==='v50'){cached??=models().catch(e=>{cached=null;throw e});model=await cached}
+  const {text,lang,engine}=e.data,config={rate:1,steps:8,guide:3,seed:145,...e.data};
+  const arr=pieces(text,lang);
+  if(!arr.length)throw Error('No words');
+  const neuralVoice=engine==='v50'||engine==='v51';
+  const prepared=Promise.all(arr.map(async ([part,language])=>{
+    let spoken=part;
+    if(language==='ja'){
+      const digits='ゼロ イチ ニ サン ヨン ゴ ロク ナナ ハチ キュウ'.split(' ');
+      spoken=await japaneseReading(part.replace(/[0-9]/g,n=>digits[Number(n)]));
+    }
+    if(language==='cu')spoken=churchSlavonic(part);
+    if(language==='ar')spoken=part.replace(/(?<!\p{L})مرحبا(?!\p{L})/gu,'مَرْحَبًا');
+    const voice = ({cu:'ru','fr-fr':'fr'})[language] || language;
+    return {part,spoken,language,voice};
+  }));
+  const specialized=lang=>engine==='v51'&&config.specialist!==false&&['ja','it'].includes(lang);
+  const needsBase=neuralVoice&&arr.some(([,language])=>!specialized(language));
+  const [model,segments]=await Promise.all([needsBase ? models(engine) : null,prepared]);
   let ys=[new Float32Array(600)],data=[];
   for(let i=0;i<arr.length;i++){
-   let [t,l]=arr[i];post({stage:'render',i,count:arr.length,n:0});
-   const {x,phon}=engine==='v50'?await neural(model,t,l,config,i,arr.length):await simple(t,l,config);
+   const {part,spoken:t,language,voice:l}=segments[i];post({stage:'render',i,count:arr.length,n:0});
+   let result;
+   if(specialized(language)){
+    const {specialist}=await import('./foreign.mjs');
+    result=await specialist(t,l,{collect,digest,file,session,ipa,run,vec,F,clean});
+   }else{
+    result=neuralVoice?await neural(model,t,l,config,i,arr.length):await simple(t,l,config);
+   }
+   const {x,phon}=result;
    ys.push(x,new Float32Array(Math.round(hz*(i===arr.length-1?.16:/[.!?]$/.test(t)?.24:.105))));
-   data.push({part:t,lang:l,phon,sec:x.length/hz})
+   data.push({part,lang:language,model:result.model||engine,phon:part===t?phon:t+' · '+phon,sec:x.length/hz})
   }
   let y=join(ys);self.postMessage({stage:'done',data,y,hz},[y.buffer]);
  }catch(error){post({stage:'error',message:String(error),detail:error.stack?.slice(0,640)})}

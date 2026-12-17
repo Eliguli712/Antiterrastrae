@@ -1,5 +1,12 @@
 LiveOrca  ·  Προσαρμογή ομιλίας / 語音擬合
-V50 • local inference • 24 kHz mono
+V51 / V50 • local inference • 24 kHz mono
+
+V51 adapts 513 magnitude scales and 513 biases from V50 with a held-out time split. Mandarin contextual readings were learned on the separate training portion of yvonne66/BZNSYP_new.
+https://huggingface.co/datasets/yvonne66/BZNSYP_new
+Japanese readings use an adapted IPADIC lexicon. License and notice in /assets/speech/ja/NOTICE.txt
+Japanese and Italian specialist voices use Kokoro-82M v1.0 ONNX Q8 (jf_alpha and if_sara), hexgrad and ONNX Community, Apache-2.0. Runtime files are split for delivery and reassembled unchanged.
+https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231
+/assets/speech/kokoro-license.txt
 
 The V50 voice uses a locally adapted Vocos decoder, a learned duration predictor with V49 calibration, and acoustic conditioning derived from synthesized test sentences. The downloadable parameter set contains these deployment components. The two public ZipVoice graphs are separate downloads. User training recordings are not included in this site.
 

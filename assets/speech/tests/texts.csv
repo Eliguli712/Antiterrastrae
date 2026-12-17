@@ -827,42 +827,110 @@
 826,V44,V44 · 提示录音 4,p4_0.wav,1.6,你听，窗外下雨了。,,,,,,,,787699d5566ee0d95c5c87f4bb5b0dba3d88c71e6af062e107d399e742b270ee
 827,V44,V44 · 提示录音 4,p4_1.wav,2.0693,我想去海边看看。,,,,,,,,4d39cbcff63f9aa3ab861262e62145aa08155a2bb87417972294e45b05daace2
 828,V44,V44 · 提示录音 4,p4_2.wav,3.0613,早上好，今天我们去哪里？,,,,,,,,e1f5e70cfc918a7a95b5aff57161331db6bf3c806cd8956a232bc8fffb4ee46b
-829,早期神经实验,早期神经实验,neural_voice_experiment.wav,3.1787,,原档缺少可核实的逐字脚本,,,,,,,1e2a9c60ece931945e1ba5cd3d5bb7085f6098b0b5d153a502fcff5582bebe6f
-830,V6,V6,neural_voice_v6.wav,3.1787,,原档缺少可核实的逐字脚本,,,,,,,7ad757079cb935a7230770e480716bf09f987040ff2b5d1f5995fe6dd5ebb19c
-831,录音单元实验,录音单元实验,source_based_test.wav,2.417,我真的超级喜欢泠珞。,,,,,,,,8b24655bd5d86c6d06ee74190dc914b6b216bcb106b8600f8c557420e93420ef
-832,上下文实验,上下文实验,raw_source_assembly.wav,2.315,,原档缺少可核实的逐字脚本,,,,,,,84dcabe525c845a192fcf5e5c6d28153fcecf0b4076a70695e54d321d24a68a5
-833,上下文实验,上下文实验,neural_context_demo.wav,2.315,,原档缺少可核实的逐字脚本,,,,,,,f9c47d8bc8510812d2a9ee94ff6963cd248ea1dd99399e272855e5715c968e4b
-834,上下文实验,上下文实验,neural_context_demo(1).wav,2.315,,原档缺少可核实的逐字脚本,,,,,,,f9c47d8bc8510812d2a9ee94ff6963cd248ea1dd99399e272855e5715c968e4b
-835,文本条件实验,文本条件实验,text_conditioned_experiment.wav,2.74,,原档缺少可核实的逐字脚本,,,,,,,7dcf1f3b831ffdf30596d5e8779d8dc8094e26593b993d34b9b2460f696e98fd
-836,波形实验,波形实验,neural_waveform_experiment.wav,2.75,,原档缺少可核实的逐字脚本,,,,,,,8e0735fcc1529352ec6caf3b94c39ea807fb02da4e3a05e37bf4bfaeb4cf0469
-837,连续合成实验,连续合成实验,continuous_test.wav,2.65,,原档缺少可核实的逐字脚本,,,,,,,f5f55c0d4fb840c1252f2cebd66cef3beb1f7b7f5e5512bb042f921b6c0070ae
-838,V11,V11,continuous_v11.wav,2.7,我真的超级喜欢泠珞。,,,,,,,,7ad7af83e706e3e30f65142956898cf0cc7001dd72086550d2a48cf0e4a519c3
-839,V13,V13,continuous_v13.wav,2.75,我真的超级喜欢泠珞。,,,,,,,,3190c89dff7232ec2788d440463d376aa0013953f91b1c2d9378cc4c24cd4d6e
-840,V14,V14,continuous_v14.wav,2.76,我真的超级喜欢泠珞。,,,,,,,,9d354b9bcd359622bc0055e5ee87dd40795a077fc0ba62f57a06ff85bebbe802
-841,V15,V15,continuous_v15.wav,2.62,我真的超级喜欢泠珞。,,,,,,,,317440bc7f5faff812edd01e853db0a1947a3509b4040c30b46861f67002eea1
-842,V22 压力测试,V22 压力测试,v15_clean.wav,2.62,我真的超级喜欢泠珞。,,,,,,,,317440bc7f5faff812edd01e853db0a1947a3509b4040c30b46861f67002eea1
-843,V22 压力测试,V22 压力测试,v15_noise20.wav,2.62,我真的超级喜欢泠珞。,,,,,,,,871f80e9c80ef1d3f08957d122067f9b7c022c9eb2211b15453b9c5c9049e8c9
-844,V22 压力测试,V22 压力测试,v15_noise10.wav,2.62,我真的超级喜欢泠珞。,,,,,,,,a8b4943486d7a048722db652f311989b85e1741354898ce26d09659f93598431
-845,V22 压力测试,V22 压力测试,v15_gain_minus12.wav,2.62,我真的超级喜欢泠珞。,,,,,,,,c9373300af2f2a96e3b84f033258becc353d6e3db3ec12c4a3e7f41417d3b590
-846,V22 压力测试,V22 压力测试,v15_lowpass3k.wav,2.62,我真的超级喜欢泠珞。,,,,,,,,8521efaf884a88ab2ca4355135521ef9829da7a8dbb64f008763bfd95fb0632e
-847,V22 压力测试,V22 压力测试,v15_speed1.15.wav,2.2783,我真的超级喜欢泠珞。,,,,,,,,39583e32405e97cd1046897386ef839faf77ab4a7b3a49eb573a0074d83ef400
-848,V24,V24,continuous_v24.wav,2.62,我真的超级喜欢泠珞。,,,,,,,,317440bc7f5faff812edd01e853db0a1947a3509b4040c30b46861f67002eea1
-849,V24,V24,stress_sentence_v24.wav,1.18,今天真的很开心。,,,,,,,,236f009ca5f7b5276ad1aa631da003cfc672f446748c126d45a4896d7e81d4a0
-850,V34 内的 V15 重建,V34 内的 V15 重建,continuous_v15_reconstructed.wav,1.69,我真的超级喜欢泠珞。,,,,,,,,8142e923ef576b738f237888afbf9f1dfe36f2a13f78f9d4573f6a85d8548b63
-851,V34,V34,continuous_v34.wav,2.6,我真的超级喜欢泠珞。,,,,,,,,a344bbdbe52502656b5102af35ab3e4d8dd0d80ff09810abac297f60228e0674
-852,V34 内的 V15 重建,V34 内的 V15 重建,stress_sentence_v15_reconstructed.wav,0.69,今天真的很开心。,,,,,,,,d048f1fe282dcdc1e33e932406e041c8b32e516bd247ad439358d9b4a8ff0b15
-853,V34,V34,stress_sentence_v34.wav,1.66,今天真的很开心。,,,,,,,,7505cc72e8561022ae7922b36ff552f036fcda0040f8c8f2858bfd800aac1cab
-854,V34 内部对照,V34 内部对照,oracle_v15_reconstructed.wav,0.24,,原档缺少可核实的逐字脚本,,,,,,,72b1160f983f1f3385ffa8c6c40fa5c3924ec625849c5b1137b43c445ebb7a24
-855,V34 内部对照,V34 内部对照,oracle_v34.wav,0.24,,原档缺少可核实的逐字脚本,,,,,,,2f191eb8660778a4404c05081dd3ccb6359065b7a210dcf32c82a939e1ba06ed
-856,V39,V39 · 1,V39_audition_01.wav,2.6,我真的超级喜欢泠珞。,,,,,,,,a344bbdbe52502656b5102af35ab3e4d8dd0d80ff09810abac297f60228e0674
-857,V39,V39 · 2,V39_audition_02.wav,3.37,你好，我很喜欢你。请你慢一点说。,,,,,,,,4967685c50a7fe6915fda6e376ef4198f5a2ff9c121c6865bc7c08408ad274eb
-858,V40,V40 · 1,V40_audition_01.wav,2.6,我真的超级喜欢泠珞。,,,,,,,,331cc96e98080b4f61c936492577615400bfb316a809c2758177ee9a3e10bfd8
-859,V40,V40 · 2,V40_audition_02.wav,4.88,今天的海风很轻，我想和你一起看鲸鱼。,,,,,,,,738c329b0939a66bc93605c0f27c7b9e7d44cfed66939d44d4c7afff1c29abc8
-860,V41,V41 · 1,V41_audition_01.wav,2.6,我真的超级喜欢泠珞。,,,,,,,,dabf26fd0147281805900df1ac096e76102690d6652397cf5fb7ce08c01a9867
-861,V41,V41 · 2,V41_audition_02.wav,2.71,你好，我想请你一起看海。,,,,,,,,e56d737ccaf4ae770a48459f0f81504522dccc3bf5f6e6bff4eee82bb70e6eae
-862,V42,V42 · 1,V42_audition_01.wav,2.17,我想请你一起赏海。,,,,,,,,413777364d391dd32c671e4ccf10e104479056d6e7a7e24b86a06614c5856218
-863,V42,V42 · 2,V42_audition_02.mp3,2.01,清晨的海风轻轻吹过。,,,,,,,,503d65e4183f1b7e64db24c993eb1518959a0c758cfd9536346b6690023ed921
 864,早期俄语 1,早期俄语 1,Russian_Sweet_Female_Voice.mp3,17.0764,,原档缺少可核实的逐字脚本,,,,,,,29b2370ec55b38dbba801d9d1bd3e6049e1b0ef10a696e9bf060d34ff90f5a43
 865,早期俄语 2,早期俄语 2,Russian_Female_Voice_Softened.mp3,17.0764,,原档缺少可核实的逐字脚本,,,,,,,bb94f51199953e47fac30db9683ec3fb0206c726081e07f525277099c0720ee5
 866,早期俄语 3,早期俄语 3,Russian_Female_Voice_Sweet_V3.mp3,17.1,,原档缺少可核实的逐字脚本,,,,,,,3f8ed647980b317f67a487b4209c140977cc080c4da8bde1700747120a23b9c1
 867,早期俄语 4,早期俄语 4,Russian_Female_Voice_Sweet_V4.mp3,17.1,,原档缺少可核实的逐字脚本,,,,,,,0e97534291d58f88d258a27d7bbc75bbb4e586a6a5e1a14093f1019da142d8ae
+868,V51,V51 · zh,V51_mirror.wav,3.2897,风穿过镜塔。水晶鲸游过星海。,,feng1 chuan1 guo4 jing4 ta3 / shui3 jing1 jing1 you2 guo4 xing1 hai3,,,,,,dedd6a0d3556f1f3cdd953a7069d809f514f8cbde05184d074ea61612403dbc7
+869,V51,V51 · 软萌到活泼 · 轻鼻音,V51_cute.wav,3.4094,嗯，风穿过镜塔。水晶鲸游过星海。,,,,,,,,e727b5d953051846ef2f0f604d0969bb4dfa682a2ce6502573d72fd7ccd4a457
+870,V51,V51 · 混合语言,V51_mixed.wav,2.2906,纸鹤 مرحبا 飞走了。,,zhi3 he4 / مَرْحَبًا · mˈarħabˌan / fei1 zou3 le5,,,,,,b180a42450e7989191fdad1e025e783e85368d3e95d3a61641106a7b6048bb34
+871,V51,V51 · 混合语言,V51_mixed2.wav,3.4362,海风 hello κόσμε привет 朋友。,,hai3 feng1 / həlˈoʊ / kˈosme / prʲivʲˈet / peng2 you5,,,,,,d0f285c73de8702a5e148a9176a21fed352f147b386ba1c2b6f8d84241fdfc98
+872,V51,V51 · 古教会斯拉夫语近似,V51_cu.wav,2.763,Вѣтръ вѣетъ сквозѣ стлъпъ.,,ветр веет сквозе стлоп. · vʲˈetr vʲˈejit skvˈoʑi stɭˈop,,,,,,aa9ab85f327d5832d53b274b01092b6674321d51f0ade07c30595ad3cf8a8872
+873,V51,V51 · 日语 · Kokoro,V51_japanese.wav,2.4404,小さな灯りが海辺で揺れます。,,チーサナアカリガウミベデユレマス. · ʨiːsanaakaɾʲiɡaɯmʲibedejɯɾemasɨ.,,,,,,c1cd1b44053a1836a6455b5cc9fd92c4bca0ffd17026bbcd13c0e8aceb55b874
+874,V51,V51 · 日语 · Kokoro,V51_ja2.wav,2.2996,風が鏡の塔を吹き抜ける。,,カゼガカガミノトーヲフキヌケル. · kazeɡakaɡamʲinotoːoɸɯkʲinɯkeɾɯ.,,,,,,1c2e5a553300e08a4f84ec2108ca10eb0d2f9013cde1fd4bf59611fca8b96c4f
+875,V51,V51 · 日语 · Kokoro,V51_ja3.wav,1.9734,明日は学校に行きます。,,アシタワガッコーニイキマス. · aɕitawaɡaʔkoːɲiikʲimasɨ.,,,,,,da43a16b894ae1cd8a6af730b7bbdf7639329317e0afa8dedd2b451335403bca
+876,V51,V51 · 日语 · Kokoro,V51_ja4.wav,2.5742,水晶の鯨が星の海を泳ぐ。,,スイショーノクジラガホシノウミヲオヨグ. · sɨiɕoːnokɯʥiɾaɡahoɕinoɯmʲioojoɡɯ.,,,,,,32618b8a384749ac705c16f2e2a8bbe7bdafb9df92a90c79d38287dc6e8ec6ae
+877,V51,V51 · 意大利语 · Kokoro,V51_it.wav,2.5837,Il vento attraversa la torre degli specchi.,,il vˈɛnto atːravˈɛrsa la tˈorɾe dˌeʎɪ spˈɛkːɪ,,,,,,0da47f7f6c9bb1bc90e4e5a3f9df1d55f35e91701008aa5ed1ff122a774ffd88
+878,V51,V51 · zh,V51_zh.wav,2.6543,傍晚，一只纸鹤落在窗台上。,,bang4 wan3 yi4 zhi1 zhi3 he4 luo4 zai4 chuang1 tai2 shang4,,,,,,291b8988a2baa4528fe00dc301202cee21b894f38c9a108673f10a24aa8f4d0d
+879,V51,V51 · en-us,V51_en.wav,3.4242,Two amber lanterns floated past the pier.,,tˈuː ˈæmbɚ lˈæntɚnz flˈoʊɾᵻd pˈæst ðə pˈɪɹ,,,,,,e2baae47790abb0c4e392b8b71f598b67f5899860843857a5ae9cc44d8526561
+880,V51,V51 · de,V51_de.wav,3.3052,Der Wind zieht durch den Spiegelturm.,,dɛɾ vˈɪnt tsˈiːt dʊɐç deːn ʃpˈiːɡəltˌʊɐm,,,,,,b4c56b4c26abfd39a517a945879172bcdbc8e108b333e4239de0c6d42ffe3fca
+881,V51,V51 · ru,V51_ru.wav,4.44,Ветер проходит сквозь зеркальную башню.,,"vʲˈetʲir prʌxˈodʲit skvˈoʑ ʑirkˈɑɭnuju bˈɑʃnʲu""",,,,,,2031bf755189a94f4f1cfd9294ad5b8540468fdcb81c72aeb24c8b25ad72e875
+882,V51,V51 · el,V51_el.wav,2.6517,Ένα γαλάζιο φανάρι φέγγει.,,ˌena ɣalˈazjo fanˈari fˈeŋɡi,,,,,,86b9d80830805fdf1979ad5e54158de0f3e06c4d4d0603c9fc7e518af5d15876
+883,V51,V51 · la,V51_la.wav,3.7053,Ventus per turrim speculorum spirat.,,wˈɛntʊs pɛr tˈʊrɾɪm spɛkˈʊlɔrʊm spˈɪrat,,,,,,da4d819cb53443b2efa540cde954bd60e94f8440da162de012f430fd3cc3f840
+884,V51,V51 · 古希腊语试读,V51_grc.wav,2.4409,Ἄνεμος διὰ τοῦ πύργου πνεῖ.,,ˈanemˌos diˈa tuː pˈyrɡuː pnˈeː,,,,,,253ec32a8ad2746316d5e3e2621ea61b340357df35526c3924496120d1fac184
+885,V51,V51 · 混合语言,V51_tags.wav,6.4162,"夜明けに [ja]東京[/ja]，海风里 hello, κόσμε! [it]Una voce[/it] [la]in nocte[/la]",,ヨアケニ · joakeɲi / トーキョー · toːkʲoː / hai3 feng1 li3 / həlˈoʊ / kˈosme / ˌʊna vˈotʃe / ɪn nˈɔktɛ,,,,,,9f9e6d856ce7ca4f170714bd70845f10e5ca21691fe55a7801064772aae244ae
+886,V51,V51 · yue,V51_yue.wav,2.9024,風吹過鏡塔。,,fˈunɡ1 cˈeoi1 ɡwˈoɜ ɡˈenɡɜ tˈaaɜp,,,,,,915a2f4b3d4ee82fc4afcb122b666371d837315a20be1322a7035c994952e699
+887,V51,V51 · 新留出 · 6417,V51_updated-6417.wav,3.2315,说到动情处，邢春英当庭洒泪。,,zh   shuo1 dao4 dong4 qing2 chu4 xing2 chun1 ying1 dang1 ting2 sa3 lei4,,,,,,da66946733f4134f8aef3cc35942b3bb1b4c94f14cd5735c032ae3e10fbc6457
+888,V51,V51 · 新留出 · 6418,V51_updated-6418.wav,2.9362,上面涂满了甜甜酸酸的感情。,,zh   shang4 mian4 tu2 man3 le5 tian2 tian2 suan1 suan1 de5 gan3 qing2,,,,,,64fff6d211df9aa24c7fac4d0d6262c33e2bfa12c949d5a05b459dff0fcb4930
+889,V51,V51 · 新留出 · 6419,V51_updated-6419.wav,3.2483,燕郊，踏上科学发展的新征程。,,zh   yan4 jiao1 ta4 shang4 ke1 xue2 fa1 zhan3 de5 xin1 zheng1 cheng2,,,,,,bd7a2a2d6cfe4cdb53fea77af316b8622bfc0659fe5c8c43f07bfd810986fc7d
+890,V51,V51 · 新留出 · 6420,V51_updated-6420.wav,3.0291,领导威信降低，党的形象受损。,,zh   ling2 dao3 wei1 xin4 jiang4 di1 dang3 de5 xing2 xiang4 shou4 sun3,,,,,,c02e7564a9605ce2200ba6eb2be48e1af4d52e34267c4b659a4a8dbfc3538096
+891,V51,V51 · 新留出 · 6421,V51_updated-6421.wav,2.996,岑某见林海毁约，便不再理他。,,zh   cen2 mou3 jian4 lin2 hai2 hui3 yue1 bian4 bu2 zai4 li3 ta1,,,,,,040a34011b18d19c58e0632f150a3476f912165b0eecf0e469020ce7904680fc
+892,V51,V51 · 新留出 · 6422,V51_updated-6422.wav,2.972,侯某犯诈骗罪，免予刑事处罚。,,zh   hou2 mou3 fan4 zha4 pian4 zui4 mian2 yu3 xing2 shi4 chu3 fa2,,,,,,6e331da13878ff37f9905aaa4ace06fc36040a51c6e0b8ac0767e29fc3538291
+893,V51,V51 · 新留出 · 6455,V51_updated-6455.wav,2.113,我在廊坊呆了一年半。,,zh   wo3 zai4 lang2 fang1 dai1 le5 yi4 nian2 ban4,,,,,,6a70bca48ce07d1ce29b5d9ee54117fe55c1ca1651fb3148d3d5c416acbed1ad
+894,V51,V51 · 新留出 · 6456,V51_updated-6456.wav,2.258,谁把车子停在这儿了？,,zh   shui2 ba3 che1 zi5 ting2 zai4 zhe4 er2 le5,,,,,,39e5358b0227c47af4f53ef86680437892cba020f0f4d6307fdcabc7a2116f60
+895,V51,V51 · 新留出 · 6457,V51_updated-6457.wav,2.1916,只要一百块就够了吗？,,zh   zhi3 yao4 yi4 bai3 kuai4 jiu4 gou4 le5 ma5,,,,,,237c7954a3471254f91ea1cfd404bd5df368615785f86e26d0670d5f074d546f
+896,V51,V51 · 新留出 · 6458,V51_updated-6458.wav,2.1514,握拳挥过去，软软的。,,zh   wo4 quan2 hui1 guo4 qu4 ruan2 ruan3 de5,,,,,,37483b79b4f5daad42f0d8d429fd045cf774daaadae68bc03031c52f6d7e5f29
+897,V51,V51 · 新留出 · 6464,V51_updated-6464.wav,2.8644,这是典型的“按下葫芦又起瓢”。,,zh   zhe4 shi4 dian3 xing2 de5 an4 xia4 hu2 lu5 you4 qi3 piao2,,,,,,1becdbb42395860313efb93b98dad8a1faa4a76d976f68d5f6a162d4fb5d0c23
+898,V51,V51 · 新留出 · 6465,V51_updated-6465.wav,2.849,很自然地，他也向对方笑笑。,,zh   hen3 zi4 ran2 di4 ta1 ye3 xiang4 dui4 fang1 xiao4 xiao4,,,,,,b9f3cd74e6123622651b471c7d41a81e1abcabdda7fc80fdf4ec795e03bb7d3c
+899,V51,V51 · 同句复测 · 01,V51_history51-01.wav,3.1347,现烧饼店关门，也让他很郁闷。,,xian4 shao1 bing3 dian4 guan1 men2 ye3 rang4 ta1 hen3 yu4 men4,,,,,,94b1a0921ef474bce04f91def64990a8e72030ccf6d16cc35044c54729494337
+900,V51,V51 · 同句复测 · 02,V51_history51-02.wav,2.4829,王先生曾多次到港旅游。,,wang2 xian1 sheng5 ceng2 duo1 ci4 dao4 gang2 lv3 you2,,,,,,80577fa8e34804af915c3543ff8d00ccdcd2b23b78cb863e3a218d484a391d80
+901,V51,V51 · 同句复测 · 03,V51_history51-03.wav,2.5774,爸爸打我，用木扫把打我。,,ba4 ba5 da2 wo3 yong4 mu4 sao4 ba2 da2 wo3,,,,,,2889af77899ad1a2c224270ec9ebab0eabc36aa9a79a30ec72f3609144e5c2bb
+902,V51,V51 · 同句复测 · 04,V51_history51-04.wav,2.8607,搭讪有技巧，恋爱更有学问。,,da1 shan4 you3 ji4 qiao3 lian4 ai4 geng4 you3 xue2 wen4,,,,,,d182117ebd82202fbb686ad885c580eebdcec3e3cf3f6e4b2640e99bb0361770
+903,V51,V51 · 同句复测 · 05,V51_history51-05.wav,2.8988,林莉也以高贵打扮出席活动。,,lin2 li4 ye2 yi3 gao1 gui4 da3 ban4 chu1 xi2 huo2 dong4,,,,,,133cdffffe9d9a9ff341dab22650e994c2e68bdfb245d24564a80e5d81709a1b
+904,V51,V51 · 同句复测 · 06,V51_history51-06.wav,3.2917,答：小菜，俺爹就是被我打残的。,,da2 xiao3 cai4 an3 die1 jiu4 shi4 bei4 wo2 da3 can2 de5,,,,,,fdbb3ae0e1380b1c28d68644ec62b05693e21540e299cb8cf08234a0d6cce034
+905,V51,V51 · 同句复测 · 07,V51_history51-07.wav,2.8353,有一种图片，叫眼不见为净。,,you3 yi4 zhong3 tu2 pian4 jiao4 yan3 bu2 jian4 wei2 jing4,,,,,,c13ad153786b20f80f250288574ff82ad6115e7f8df6330c4ff7fb7661457ef2
+906,V51,V51 · 同句复测 · 08,V51_history51-08.wav,2.442,记者致电宁波沁园公司。,,ji4 zhe3 zhi4 dian4 ning2 bo1 qin4 yuan2 gong1 si1,,,,,,2a44a989ce3109e35a5dcfbc495a6d35bb41a411ca53e852199a469a512ad246
+907,V51,V51 · 同句复测 · 09,V51_history51-09.wav,2.5386,轮胎马上漏气、瘪了下去。,,lun2 tai1 ma3 shang4 lou4 qi4 bie3 le5 xia4 qu4,,,,,,eab1d44fe5e43441d80b1fac67a715bdf8f1972978cb17a38189981765209e1c
+908,V51,V51 · 同句复测 · 10,V51_history51-10.wav,2.9448,目前还未有伤亡及损毁报告。,,mu4 qian2 hai2 wei4 you3 shang1 wang2 ji2 sun2 hui3 bao4 gao4,,,,,,5ec5705296b39f8f11188f77ac6eb85cb7952bbaee142c9e5c92caca0061247b
+909,V51,V51 · 同句复测 · 11,V51_history51-11.wav,2.9418,示威所在的广场内人满为患。,,shi4 wei1 suo3 zai4 de5 guang2 chang3 nei4 ren2 man3 wei2 huan4,,,,,,bd9057617d2a45b5716d5b001dcd7639d79203f05441cd23aa154b5ae4a0e471
+910,V51,V51 · 同句复测 · 12,V51_history51-12.wav,2.6772,今天晚上造雪机会开一宿。,,jin1 tian1 wan3 shang4 zao4 xue3 ji1 hui4 kai1 yi2 su4,,,,,,2e4a00645fbaf880517f6e3f5b1d2452a1f20b09452bd9d441e9576caab19946
+911,V51,V51 · 同句复测 · 13,V51_history51-13.wav,2.7436,刘丽问：称呢，你又如何呢？,,liu2 li4 wen4 cheng1 ne5 ni3 you4 ru2 he2 ne5,,,,,,c18cc9464419ff5c12f285e466abafd6003c8ee471a655051eeb2c9a7a2f0a46
+912,V51,V51 · 同句复测 · 14,V51_history51-14.wav,2.8485,经费紧张，干部们又发牢骚。,,jing1 fei4 jin3 zhang1 gan4 bu4 men5 you4 fa1 lao2 sao1,,,,,,9d0f710462e0d792269acd0d52ed73f7a3144772931b960f5a66e8fdd2074c6e
+913,V51,V51 · 同句复测 · 15,V51_history51-15.wav,2.8497,杨振宁并没有因此颓废下去。,,yang2 zhen4 ning2 bing4 mei2 you3 yin1 ci3 tui2 fei4 xia4 qu4,,,,,,81e26ac9d21fa8e375ad517b1cbb9ffca0122c801d4344795269e51cccceb30d
+914,V51,V51 · 同句复测 · 16,V51_history51-16.wav,2.7131,他们哪一个与穷苦沾边的？,,ta1 men5 na3 yi2 ge4 yu3 qiong2 ku3 zhan1 bian1 de5,,,,,,19f6c82a6938fc2fb22f4f6df3a6dd524b4f61bd784f264351e28f5aa4697bc9
+915,V51,V51 · 同句复测 · 17,V51_history51-17.wav,2.179,陪你一起赏月怎么样？,,pei2 ni3 yi4 qi2 shang3 yue4 zen3 me5 yang4,,,,,,0aa356919d3483a231f0a142dcf385290b123fa39c7d59985357553928ee25fb
+916,V51,V51 · 同句复测 · 18,V51_history51-18.wav,2.6696,这咋看咋不像光明正大呢。,,zhe4 za3 kan4 za3 bu2 xiang4 guang1 ming2 zheng4 da4 ne5,,,,,,0c09b94ffa0b8cdc80b8673cc93ccb9711c6c3cefdc55b1a9f9eb0cf345ae359
+917,V51,V51 · 同句复测 · 19,V51_history51-19.wav,2.8777,他们拉拢了快递员组长林某。,,ta1 men5 la1 long3 le5 kuai4 di4 yuan2 zu2 zhang3 lin2 mou3,,,,,,654b0438babb48f2abe879d9a5d7e78422f59dd52b10fc6144a7f1cf461ec04e
+918,V51,V51 · 同句复测 · 20,V51_history51-20.wav,2.2222,且每户农民限购一辆。,,qie2 mei3 hu4 nong2 min2 xian4 gou4 yi2 liang4,,,,,,7b4a1ac87d2434579014d30a50a56bedc09f70d0b16e58f185d1bc31d7a0d24e
+919,V51,V51 · 同句复测 · 21,V51_history51-21.wav,2.0198,像志玲姐姐那样嘛？,,xiang4 zhi4 ling2 jie3 jie5 na4 yang4 ma5,,,,,,f368425d7052af9cb40b241b066501a384a3afacc7c09b9c746f9e1a7d86078b
+920,V51,V51 · 同句复测 · 22,V51_history51-22.wav,1.9907,哎呦，都是大帅哥。,,ai1 you1 dou1 shi4 da4 shuai4 ge1,,,,,,c7acef464e7df38039abaae1c223b0c4b1768a130009557aff6db0c53fd673af
+921,V51,V51 · 同句复测 · 23,V51_history51-23.wav,1.8077,悍妻虐夫示意图。,,han4 qi1 nve4 fu1 shi4 yi4 tu2,,,,,,49c540536154c15faa0f2cfdf138eb72db8d437aee2049a585f56de0d0e51d33
+922,V51,V51 · 同句复测 · 24,V51_history51-24.wav,2.6858,所以必须及时阻止右倾化。,,suo2 yi3 bi4 xu1 ji2 shi2 zu2 zhi3 you4 qing1 hua4,,,,,,a6b9851755f5a25dc77b56ba03ac1d75f1124291b559bd74d60e972a54905b9e
+923,V51,V51 · 同句复测 · 25,V51_history51-25.wav,2.1778,回应得干脆直接利落。,,hui2 ying1 de2 gan1 cui4 zhi2 jie1 li4 luo4,,,,,,b4ae6d730ad3d34504de49c0be86ec324b0f75f494a43cac1e1f929a9345fe66
+924,V51,V51 · 同句复测 · 26,V51_history51-26.wav,2.8321,她嘴里的“我儿”，说的是姑爷。,,ta1 zui2 li3 de5 wo3 er2 shuo1 de5 shi4 gu1 ye2,,,,,,e4901463c670804f216f66ff8e87787bf9cb9873a5e39e0293bcc0b3b9bf1161
+925,V51,V51 · 同句复测 · 27,V51_history51-27.wav,2.7729,韩敏承认，孩子是她拐走的。,,han2 min3 cheng2 ren4 hai2 zi5 shi4 ta1 guai2 zou3 de5,,,,,,e0dfe3fbea16f2ef7a450e76d116d5cedb403a3f493c01fac80db797886d531d
+926,V51,V51 · 同句复测 · 28,V51_history51-28.wav,2.7791,葛伟和妈妈、姐姐留在杭州。,,ge2 wei3 he2 ma1 ma5 jie3 jie5 liu2 zai4 hang2 zhou1,,,,,,c39be13ebc376bd046b9a035627bdbdcbf88b69c5809ff1f760240d57ab19aa8
+927,V51,V51 · 同句复测 · 29,V51_history51-29.wav,2.6613,中央企业的利润降幅更大。,,zhong1 yang1 qi3 ye4 de5 li4 run4 jiang4 fu2 geng4 da4,,,,,,3f63965363dfa7368f0514035461d9a8adb660a4cc9953632f68ef0ec6218c82
+928,V51,V51 · 同句复测 · 30,V51_history51-30.wav,3.036,耿某一米七五左右，短发、大眼。,,geng2 mou3 yi4 mi3 qi1 wu2 zuo3 you4 duan3 fa4 da4 yan3,,,,,,9f25fd80c16f43348fd022e6d5f54f80dc07c75ae012ece97274bc90c0199d3e
+929,V51,V51 · 同句复测 · 31,V51_history51-31.wav,2.7628,南非法律允许一夫多妻制。,,nan2 fei1 fa3 lv4 yun2 xu3 yi4 fu1 duo1 qi1 zhi4,,,,,,dcc4b960fa6251a0dfec4b2321b8befda6231ef5d720b991c37dfdf9a3937c89
+930,V51,V51 · 同句复测 · 32,V51_history51-32.wav,2.2622,每分每秒你都要想好。,,mei3 fen1 mei2 miao2 ni3 dou1 yao4 xiang2 hao3,,,,,,2557a666872d1edc8bb08c418db78532619b1110ef09c00300bf50fa33a9fff4
+931,V51,V51 · 同句复测 · 33,V51_history51-33.wav,2.8505,目前，希贾卜和家人在约旦。,,mu4 qian2 xi1 jia2 bu3 he2 jia1 ren2 zai4 yue1 dan4,,,,,,1bab95c749a6a519f1fc8fdafc544c3bb5d6d63124fc8f4fefcab6fe0a8a7052
+932,V51,V51 · 同句复测 · 34,V51_history51-34.wav,2.9068,另一名男工人也被跑车剐倒。,,ling4 yi4 ming2 nan2 gong1 ren2 ye3 bei4 pao3 che1 gua2 dao3,,,,,,72f9450fa4f9ad6c8523393c5ca68aefb57b1197c897e5aec3670ac539a0e7e5
+933,V51,V51 · 同句复测 · 35,V51_history51-35.wav,2.4897,但我们的损失由谁来补？,,dan4 wo3 men5 de5 sun3 shi1 you2 shui2 lai2 bu3,,,,,,ed59186df80df1835d8ac1a0af86e416fae6c383c9536f9cb08f82a75b098c50
+934,V51,V51 · 同句复测 · 36,V51_history51-36.wav,2.1507,客场吃亏，主场扯平。,,ke4 chang3 chi1 kui1 zhu2 chang2 che3 ping2,,,,,,55d844e1e8814b1d97246e453d63a98fd77a484f71e6604becd58057e7d79780
+935,V51,V51 · 同句复测 · 37,V51_history51-37.wav,2.037,你是要和我约会吗？,,ni3 shi4 yao4 he2 wo3 yue1 hui4 ma5,,,,,,c53cd40e494bba53a8d2639b1b0ec4b8439da0847b6f7b8e9fb6bf63b747a062
+936,V51,V51 · 同句复测 · 38,V51_history51-38.wav,1.9065,货源充足，都还有。,,huo4 yuan2 chong1 zu2 dou1 hai2 you3,,,,,,9dbcc6134ee38accf146aaa633d800aa5a02408709080df3af4b991be0bddd8e
+937,V51,V51 · 同句复测 · 39,V51_history51-39.wav,2.1875,辛苦拉扯大一儿一女。,,xin1 ku3 la1 che3 da4 yi4 er2 yi4 nv3,,,,,,a72b22e13515d03dcf14e0d487d55ecb528c13e5759a0ea2d0b15b5389e2a0da
+938,V51,V51 · 同句复测 · 40,V51_history51-40.wav,2.9482,现在我们可以大胆展望一下。,,xian4 zai4 wo3 men5 ke2 yi3 da4 dan2 zhan3 wang4 yi2 xia4,,,,,,fa4eb802c880b342098fd070af503741e6a1e83646fd8a46e6319a5f38c08955
+939,V51,V51 · 同句复测 · 41,V51_history51-41.wav,2.6773,交警被颠下车摔在马路上。,,jiao1 jing3 bei4 dian1 xia4 che1 shuai1 zai4 ma3 lu4 shang4,,,,,,6a0c18cca016e401e1c5378d4cd550a2e1465177b3039f9260dcb549ccbe198e
+940,V51,V51 · 同句复测 · 42,V51_history51-42.wav,2.1538,其二，轴线尺寸不足。,,qi2 er4 zhou2 xian4 chi3 cun4 bu4 zu2,,,,,,9f022607cfc5fc877d48036ffc6734fa45bc5694bc5d550cfefcaa0c46e77f71
+941,V51,V51 · 同句复测 · 43,V51_history51-43.wav,2.9967,酬壮志、铁窗寒彻，泮池磅礴。,,chou2 zhuang4 zhi4 tie3 chuang1 han2 che4 pan4 chi2 bang4 bo2,,,,,,7c5a51d9976d306e5a26ac11debd4fe53959cf8b0743415aeefc6842285f36a9
+942,V51,V51 · 同句复测 · 44,V51_history51-44.wav,2.0411,君子动口不动手哦。,,jun1 zi3 dong4 kou3 bu2 dong4 shou3 o5,,,,,,d1a73c9b1d59ed8b55b98a24d222ddde48444dffa31c515f195ae00d617373f1
+943,V51,V51 · 同句复测 · 45,V51_history51-45.wav,1.9571,可能二零三一年会。,,ke3 neng2 er4 ling2 san1 yi1 nian2 hui4,,,,,,9240c301c93efe4a6d69deb247c9802c443f6628912eb6a809bb2fceeb0c1880
+944,V51,V51 · 同句复测 · 46,V51_history51-46.wav,2.5568,像巩新亮都是自己修图。,,xiang4 gong3 xin1 liang4 dou1 shi4 zi4 ji3 xiu1 tu2,,,,,,48ecbb97bd2b14de7775c1e622972176d31e695eb7a67e297e5eb9dbfdd4ac06
+945,V51,V51 · 同句复测 · 47,V51_history51-47.wav,2.3521,好害怕说错话，被你打。,,hao3 hai4 pa4 shuo1 cuo4 hua4 bei4 ni2 da3,,,,,,8fea2ebcb358d8700d574bac8664ad42d388242cdcaefcb45080e89c2bcbb497
+946,V51,V51 · 同句复测 · 48,V51_history51-48.wav,2.3685,红烧排骨，麻辣小龙虾。,,hong2 shao1 pai2 gu3 ma2 la4 xiao3 long2 xia1,,,,,,0b2495f939800259543c5e557beb472030f9b17cd3be366621dbeb1b747ce0c3
+947,V51,V51 · 同句复测 · 49,V51_history51-49.wav,2.8675,曾假装晕倒并小便在裤子里。,,ceng2 jia3 zhuang1 yun1 dao3 bing4 xiao3 bian4 zai4 ku4 zi5 li3,,,,,,fa6b4cd2ad88adf449d027e47b6cf389f8cb27f27843bd04b274ad1260847543
+948,V51,V51 · 同句复测 · 50,V51_history51-50.wav,2.2195,这是头上簪菊的变俗。,,zhe4 shi4 tou2 shang4 zan1 ju2 de5 bian4 su2,,,,,,ded3eaf6aafc13c692d8ffd4dcca1bc73f7108f0d968a58e86744077c10da100
+949,V51,V51 · 同句复测 · 51,V51_history51-51.wav,2.6275,护士在照料产子后的“胖妈”。,,hu4 shi4 zai4 zhao4 liao4 chan2 zi3 hou4 de5 pang4 ma1,,,,,,fadb52eb335b06a60ac4312b6dd279069d1bdc55e9a57e6ac20c37a6c6c007dd
+950,V51,V51 · 同句复测 · 52,V51_history51-52.wav,2.0349,你可以先冷静一下。,,ni2 ke2 yi3 xian1 leng3 jing4 yi2 xia4,,,,,,c54f40c5246e8505a44e6a41e992ce2e74c6dc0ad186ea31571371b8e6c368eb
+951,V51,V51 · 同句复测 · 53,V51_history51-53.wav,2.632,这显然比原判决还要荒谬。,,zhe4 xian3 ran2 bi3 yuan2 pan4 jue2 hai2 yao4 huang1 miu4,,,,,,02543a09d72ccf0a5664a33a6089ed310ef39e510989f4a738f5b02f97e200df
+952,V51,V51 · 同句复测 · 54,V51_history51-54.wav,2.6477,不妨试试用低沉嗓音讲话。,,bu4 fang2 shi4 shi4 yong4 di1 chen2 sang3 yin1 jiang3 hua4,,,,,,6cf2e50634dbb948c93dd26d4871555509e749c1c1ae69d3ae9a383e5e350fc7
+953,V51,V51 · 同句复测 · 55,V51_history51-55.wav,2.4629,皇帝的身子，奴才的命啊！,,huang2 di4 de5 shen1 zi5 nu2 cai2 de5 ming4 a5,,,,,,3aa6910bf21da6d6188dfae06794aa02ded75135b1b4a9678e84cc621278168b
+954,V51,V51 · 同句复测 · 56,V51_history51-56.wav,2.9422,外脚手架搭设与方案不一致。,,wai4 jiao2 shou3 jia4 da1 she4 yu3 fang1 an4 bu4 yi2 zhi4,,,,,,6244728da1d4d9daa29b5323df4390c9195af22888757595c0d51e333d4a1402
+955,V51,V51 · 同句复测 · 57,V51_history51-57.wav,2.0958,同日，敏敏也被抓获。,,tong2 ri4 min2 min2 ye3 bei4 zhua1 huo4,,,,,,4ae8d330c56f5efd127a139eb3ed4009251d82aaebe1c09acc491fd594892b81
+956,V51,V51 · 同句复测 · 58,V51_history51-58.wav,2.3617,蚂蚁蚂蚁，蝗虫的大腿。,,ma2 yi2 ma2 yi3 huang2 chong2 de5 da4 tui3,,,,,,9bd7636dad491cdb55081b65380aa021f8517bb7d62b7ecea6b25a9c6aa27e19
+957,V51,V51 · 同句复测 · 59,V51_history51-59.wav,2.262,难道那不比我厉害吗？,,nan2 dao4 na4 bu4 bi2 wo3 li4 hai4 ma5,,,,,,560968fb9c6db751628671328e0505015905b3a08503f7afa5f51ef933a0dc2e
+958,V51,V51 · 同句复测 · 60,V51_history51-60.wav,2.5044,第十六届中央候补委员。,,di4 shi2 liu4 jie4 zhong1 yang1 hou4 bu2 wei3 yuan2,,,,,,b2270c8d2fa49a45d3c9e0c5d6a5110ca1389b0ebec9df1f1d55bb53ddf3a09a
+959,V51,V51 · 同句复测 · 61,V51_history51-61.wav,2.8335,不过，恬妞的情路却颇为坎坷。,,bu2 guo4 tian2 niu1 de5 qing2 lu4 que4 po1 wei4 kan2 ke3,,,,,,951bbe81e7adfa5279a3032efbd99358036184a654a3f6b005b5fc8dee88541e
+960,V51,V51 · 同句复测 · 62,V51_history51-62.wav,2.9171,三是领土海洋问题不时凸显。,,san1 shi4 ling2 tu2 hai3 yang2 wen4 ti2 bu4 shi2 tu1 xian3,,,,,,8492eaa8426d10ac18070feacc28e238f3a9edcd4e4311f8b0f1c098f48f8c14
+961,V51,V51 · 同句复测 · 63,V51_history51-63.wav,2.1192,偶尔约一些朋友吃饭。,,ou2 er3 yue1 yi4 xie1 peng2 you5 chi1 fan4,,,,,,64a11cd08d7433896558adb9e09d754f7fc87466ae19058e0a3beb47954aea92
+962,V51,V51 · 同句复测 · 64,V51_history51-64.wav,1.884,我真的会答应的噢。,,wo3 zhen1 de5 hui4 da1 ying4 de5 o1,,,,,,e884928736abedaf74655dbd7923a45937cbdc5022a9ca5cb1f39503dbb7bc14
+963,V51,V51 · 同句复测 · 65,V51_history51-65.wav,2.1553,应酬少了，发言短了。,,ying4 chou5 shao3 le5 fa1 yan2 duan3 le5,,,,,,7c62129cbdd020f01f3a9322ce4dee94ca86ce0c479245bb352324f6cb4953a0
+964,V51,V51 · 同句复测 · 66,V51_history51-66.wav,2.0482,平壤民俗公园全景。,,ping2 rang3 min2 su2 gong1 yuan2 quan2 jing3,,,,,,68966f27ef77db5cd96d7e2afebe1160751da63ab3060a96ad0c8064f4aa2d47
+965,V51,V51 · 同句复测 · 67,V51_history51-67.wav,1.7568,颈子上还有掐痕。,,jing2 zi3 shang4 hai2 you3 qia1 hen2,,,,,,719541bcd0ce00cf945da06b3ebe722ef646f5fc61f93e0c6705f096fb021d45
+966,V51,V51 · 同句复测 · 68,V51_history51-68.wav,1.7421,好像有点儿荒唐。,,hao3 xiang4 you2 dian3 er5 huang1 tang2,,,,,,f8476ded4a6b2956772d72507a9cf98603e5611e2c6e498b9c90a8eb9b882aff
+967,V51,V51 · 同句复测 · 69,V51_history51-69.wav,2.1533,等菜卖完，俺回家吃。,,deng3 cai4 mai4 wan2 an3 hui2 jia1 chi1,,,,,,c34da0939a7a4e6be50f40872de2ad4310a188313892e813aad39625e00bb4c8
+968,V51,V51 · 同句复测 · 70,V51_history51-70.wav,2.3811,会议在五楼会议室举行。,,hui4 yi4 zai4 wu3 lou2 hui4 yi4 shi4 ju3 xing2,,,,,,ace25bea5af2f1c8accc02ca667c133287a30c9c18ac2184de1700fbe5322000
+969,V51,V51 · 同句复测 · 71,V51_history51-71.wav,2.2258,傍晚六点去超市购物。,,bang4 wan3 liu4 dian3 qu4 chao1 shi4 gou4 wu4,,,,,,f763d6fcbb351bdc389bb45f2cafebd3f9ad07740e18b7388959c2be067db770
+970,V51,V51 · 同句复测 · 72,V51_history51-72.wav,2.8149,其中，陈金火完成器官捐赠。,,qi2 zhong1 chen2 jin1 huo3 wan2 cheng2 qi4 guan1 juan1 zeng4,,,,,,29e71df5062d6a67a81b77b4bdb38d510561f1cb953287c821fccaab6217e74f
