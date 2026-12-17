@@ -37,7 +37,7 @@ export function reader({input,defaults,message}){
   const n=+work.value,[,full,code='zh']=editions[n];
   mode='work';
   if(n<works.length){lastEdition=n;lastPage=+part.value}
-  if(code==='art')$('engine').value='v52';
+  if(code==='art'&&!['v52','v53'].includes($('engine').value))$('engine').value='v53';
   assign(+part.value===-1?full:full.split(/\n\n/)[+part.value],code);
  }
  function choose(n,i){
@@ -68,7 +68,8 @@ export function reader({input,defaults,message}){
  lang.onchange=async()=>{
   const to=lang.value;
   if(field.value!==last)field.oninput();
-  const token=++revision;
+  ++revision;
+  if(mode==='custom'){defaults();show('已保留你的原文，只切换发音语言。');return}
   if(mode==='theme'){themeExample();return}
   if(mode==='work'&&to==='art'){choose(works.length+specialLines.length+(lastEdition<2&&lastPage===1?1:0));return}
   if(mode==='work'&&sourceLang==='art'&&!['auto','art'].includes(to)){choose(lastEdition,lastPage);lang.value=to;return lang.onchange()}
@@ -78,17 +79,6 @@ export function reader({input,defaults,message}){
   if(source===specialLines[0][1]&&kitten[to]){set(kitten[to]);show('例句译文');return}
   const from=sourceLang.split('-')[0],target=to.split('-')[0];
   if(from===target){set(source);return}
-  if(globalThis.Translator&&![from,target].some(x=>['auto','cu','art','grc','la'].includes(x))){
-   const pair={sourceLanguage:from,targetLanguage:target};
-   try{
-    if(await Translator.availability(pair)!=='unavailable'&&revision===token){
-     show('正在准备设备翻译…');const tx=await Translator.create(pair);
-     try{const result=await tx.translate(source);if(token===revision&&!field.readOnly){set(result);show('设备翻译 · 切回原语言可还原')}}finally{tx.destroy()}
-     return
-    }
-   }catch{}
-  }
-  if(token!==revision)return;
   if(mode==='work'&&+work.value<2&&+part.value===1){set(compose(to,0,0));show('此语种提供同主题改写，切回中文可恢复原段。');return}
   set(source);show('本机暂无这组译文。已保留原文，可以选择上方主题试读对应语种。');
  };

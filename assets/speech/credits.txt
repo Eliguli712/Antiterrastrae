@@ -130,3 +130,11 @@ Finetuned from the rdh base model (medium quality; nl_BE, one Flemish speaker, C
 Default inference settings are noise_scale 0.5 and noise_w 0.333.
 
 Requires Piper 1.5 or higher.
+
+V53 · 2026-12-17
+The local V52 residual was fine-tuned on the original private recording.
+Every V53 waveform passes through the verified adapted Vocos graph. Piper and
+Kokoro specialist voices retain their individual timbres and licenses above.
+Tone evaluation, including the unmodified external recognizer and human controls,
+is documented in tests/v53-report.md. Pinyin labels and reference controls from
+yvonne66/BZNSYP_new, revision 1a97fc04e129ead20f42fdd14d7c61a40e7c8d0b.

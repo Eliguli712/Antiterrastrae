@@ -141,5 +141,6 @@ export const specialLines=[
  ['小猫 · 日常对话','小猫在追自己的影子。','zh'],
  ['波动与字形','嗖一下波动的多层协波以及本身中文的笔画和字形拆分和语音构成','zh'],
  ['混读 · 自动分段','夜明けに 東京，海风里 hello, κόσμε! Una voce in nocte','auto'],
- ['混读 · 标明语种','夜明けに [ja]東京[/ja]，海风里 hello, κόσμε! [it]Una voce[/it] [la]in nocte','auto']
+ ['混读 · 标明语种','夜明けに [ja]東京[/ja]，海风里 hello, κόσμε! [it]Una voce[/it] [la]in nocte','auto'],
+ ['混读 · 整段日语和希腊语标记','[ja]夜明けに 東京[/ja]，海风里 hello, [el]κόσμε![/el] [it]Una voce[/it] [la]in nocte[/la]','auto']
 ];

@@ -1,5 +1,6 @@
 import {readHan,literary} from './literary.mjs';
 import './runtime/pinyin.js';
+import {contextual53} from './tone53.mjs';
 import {contextual} from './tone.mjs';
 const $=id=>document.getElementById(id);
 async function unzip(files){
@@ -51,13 +52,15 @@ export function initHan(){
   try{lookup=await (loading??=load())}catch(e){console.warn(String(e));loading=null;$('hanHint').textContent='未能加载笔顺字库。请重新展开再试。';return}
   const text=$('script').value;chars.replaceChildren();
   for(const [run] of text.matchAll(/\p{Script=Han}+/gu)){
-   const value=readHan(run);
+   const current=$('engine').value==='v53';
+   const value=readHan(current&&$('poemReading').value==='she'?run.replace(/囁(?=者)/gu,'摄'):run);
    const seq=globalThis.pinyinPro.pinyin(value,{toneType:'num',type:'array',v:true,toneSandhi:true}).map(x=>x.replace(/0$/,'5'));
-   const phones=literary(value,contextual(value,seq));
+   const phones=literary(value,(current?contextual53:contextual)(value,seq));
    [...run].forEach((ch,i)=>{const b=document.createElement('button');b.textContent=ch;b.onclick=()=>show(b,ch,phones[i]);chars.append(b)})
   }
   $('hanHint').textContent=chars.children.length?'点选任一汉字，查看普通话读音与书写顺序。':'在上方输入汉字后可查看笔顺。';
   $('hanView').hidden=!chars.children.length;chars.firstElementChild?.click()
  }
+ $('poemReading').addEventListener('change',update);$('engine').addEventListener('change',update);
  detail.ontoggle=update;new MutationObserver(update).observe($('count'),{childList:true})
 }

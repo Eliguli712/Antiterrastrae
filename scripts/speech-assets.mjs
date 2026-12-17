@@ -66,10 +66,11 @@ export async function speechAssets(root,out){
 }
 // A small uncompressed parameter bundle generated from the same assets actually used for inference.
 export function releaseWeights(out) {
- for(const version of ['v50','v51','v52']) {
+ for(const version of ['v50','v51','v52','v53']) {
  const filename = version==='v50'?'voice.json':'voice-'+version+'.json';
  const folder=join(out,'assets/speech'),meta=JSON.parse(readFileSync(join(folder,'model',filename),'utf8'));
  const entries=['voice.json','pace.onnx','prompt.f32',...meta.spec].map(n=>['model/'+n,readFileSync(join(folder,'model',n==='voice.json'?filename:n))]);
+ if(version==='v53')for(const file of ['model/tone-v53.mjs','model/tone-v52.mjs','tone53.mjs','mandarin.mjs','mel53.mjs','yi53.mjs','piper.mjs','aaineae.mjs','engine.mjs','language.mjs','foreign.mjs','literary.mjs'])entries.push([file,readFileSync(join(folder,file))]);
  if(version==='v52')for(const file of ['model/tone-v52.mjs','tone.mjs','mandarin.mjs'])entries.push([file,readFileSync(join(folder,file))]);
  entries.push(['README.txt',Buffer.from('LiveOrca '+version.toUpperCase()+' speech inference parameters\n24 kHz, mono. The prompt features are derived from synthetic V48 and V49 samples.\nConcatenate vNN.bin in the order specified by voice.json to recover the quantized Vocos graph.\nThe application also uses the public ZipVoice Distill INT8 encoder and decoder, which are distributed separately.\nSource: https://github.com/Eliguli712/Antiterrastrae/tree/main/assets/speech\n')]);
  const crcMap=Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=(c&1)?(0xedb88320^(c>>>1)):c>>>1;return c>>>0});

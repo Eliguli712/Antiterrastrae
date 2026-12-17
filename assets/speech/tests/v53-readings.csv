@@ -1,0 +1,161 @@
+﻿group,id,text,reference,prediction,edits,exact,tone_hits,reference_count,sha256
+v53,6505,九零幺室的火早已被扑灭。,jiu3 ling2 yao1 shi4 de5 huo3 zao2 yi3 bei4 pu1 mie4,jiu3 ling2 yao1 shi4 de5 huo3 zao3 yi3 bei4 pu1 mie4,1,0,10,11,a365565f10e76606af41d90d10c8aa90632e6f896095b4147ac82993a71ca5d7
+v53,6520,相关情况齐鲁网将继续追踪。,xiang1 guan1 qing2 kuang4 qi2 lu2 wang3 jiang1 ji4 xu4 zhui1 zong1,xiang1 guan1 qing2 kuang4 qi2 lu2 wang3 jiang1 ji4 xu4 zhui1 zong1,0,1,12,12,7fbf93a3a0c50acffc7b3b27751c3bfb16978407fe97f3175baa8f5a6e354b7f
+v53,6530,不想吃，闻见味了过敏！,bu4 xiang3 chi1 wen2 jian4 wei4 le5 guo4 min3,bu4 xiang3 chi1 wen2 jian4 wei4 le5 guo4 min3,0,1,9,9,56cd951f602694c7f0eb29e66aae28a40e5fae56a327a3ccea621da77a13e71d
+v53,6536,邹世龙的名字我只是听说。,zou1 shi4 long2 de5 ming2 zi4 wo2 zhi3 shi4 ting1 shuo1,zou1 shi4 long2 de5 ming2 zi4 wo3 zhi3 shi4 ting1 shuo1,1,0,10,11,5c173a25a4cb020c4b2bff87bf81e36a29d37a19015746155b0dbaf99d343354
+v53,6537,整个购物时间为三十一分钟。,zheng3 ge4 gou4 wu4 shi2 jian1 wei2 san1 shi2 yi1 fen1 zhong1,zheng3 ge4 gou4 wu4 shi2 jian1 wei4 san1 shi2 yi1 fen1 zhong1,1,0,11,12,6096abf8bb4658f754b00ffe102cc7045fc6d3f4aa3df45b9d26b839a77aaf8c
+v53,6559,别跟我抢男朋友！,bie2 gen1 wo2 qiang3 nan2 peng2 you5,bie2 gen1 wo3 qiang3 nan2 peng2 you3,2,0,5,7,fea04b0c48a875e55a5567649704511cc12b9b95edcfc6adb0ed1120136e8d55
+v53,6620,与之伴随的是那只藏獒的吼叫。,yu3 zhi1 ban4 sui2 de5 shi4 na4 zhi1 zang4 ao2 de5 hou3 jiao4,yu3 zhi1 ban4 sui2 de5 shi4 na4 zhi3 cang2 lao2 de5 kou3 jiao4,4,0,11,13,994fb5bb9d42d7eff6fc92407e1b95b09d38f39ea8b3f81204a337e207205d43
+v53,6648,监察部门应该查查。,jian1 cha2 bu4 men2 ying1 gai1 cha2 cha2,jian1 cha2 bu4 men2 ying1 gai1 cha2 cha2,0,1,8,8,34163b22abb171bfba5688edf734b9b2a4f51d42047b1c3f593a546f1ee9af1b
+v53,6662,李爹爹要求再度上街寻找。,li3 die1 die5 yao1 qiu2 zai4 du4 shang4 jie1 xun2 zhao3,li3 die1 de5 yao1 qiu2 zai4 du4 shang4 jie1 xun2 zhao3,1,0,11,11,ef4568647cdb5f459c1191736b8b25d6d2e2e5a19ffb92e9a5f1043bf32b82f6
+v53,6668,其间，小宇一直被碾在车下。,qi2 jian1 xiao2 yu3 yi4 zhi2 bei4 nian3 zai4 che1 xia4,qi2 jian1 xiao3 yu3 yi4 zhi2 bei4 nian3 zai4 che1 xia4,1,0,10,11,0fb8c3aad73b881807f65b5df512eecc6fde383ccb70f9047ea081229c01914c
+v53,6669,把马路和公共卫生搞好了。,ba2 ma3 lu4 he2 gong1 gong4 wei4 sheng1 gao2 hao3 le5,ba3 ma3 lu4 he2 gong1 gong4 wei4 sheng1 gao3 hao3 le5,2,0,9,11,e91a18ca869706b1dc4f741e8e3c299f6eda44741a3097e1ae9d29e66d686b40
+v53,6696,黎耀祥、黄宗泽马上撇清自己。,li2 yao4 xiang2 huang2 zong1 ze2 ma3 shang4 pie3 qing1 zi4 ji3,li3 yao4 xiang2 huang2 zong1 ze2 ma3 shang4 pie1 qing1 zi4 ji3,2,0,10,12,02a354cc007585d9cb4cf9f4235d1daa852281e5311c82a669cfbb44b6af44a4
+v53,6719,挨骂就挨骂，至少能听点新鲜的。,ai2 ma4 jiu4 ai2 ma4 zhi4 shao3 neng2 ting1 dian3 xin1 xian1 de5,ai1 ma4 jiu4 ai1 ma4 zhi4 shao3 neng2 ting1 dian3 xin1 xian1 de5,2,0,11,13,fc1c7c962705915f35355f46ca7f78398d8a1923e043d88134d8e6ed357d6916
+v53,6725,借条怎么“设计”，也有“学问”。,jie4 tiao2 zen3 me5 she4 ji4 ye2 you3 xue2 wen4,jie4 tiao2 zen3 me5 she4 ji4 ye3 you3 xue2 wen4,1,0,9,10,c34a5355feec362e2fc7d4df02b756761cf9d84886a90427e7fff93e288afb70
+v53,6729,考古人员发掘鹅卵石路。,kao2 gu3 ren2 yuan2 fa1 jue2 e2 luan3 shi2 lu4,kao3 gu3 ren2 yuan2 fa1 jue2 e2 nuan3 shi2 lu4,2,0,9,10,351ea25d8f6f8166f25ba61b01f6624a95c8ee2a29f4173390e3fd97a7550cfc
+v53,6733,大夫在为李秀英检查耳朵。,dai4 fu5 zai4 wei4 li3 xiu4 ying1 jian3 cha2 er3 duo5,da4 fu4 zai4 wei4 li3 xiu4 ying1 jian3 cha2 er3 duo3,3,0,9,11,162ec883b917ff45387de3674c6780810729e475370e5092025a865f35422130
+v53,6784,仪表天然磊落，梁山上端的夸能。,yi2 biao3 tian1 ran2 lei3 luo4 liang2 shan1 shang4 duan1 de5 kua1 neng2,yi3 biao3 tian1 ran2 lei3 luo4 liang2 shan1 shang4 duan1 de5 kua1 neng2,1,0,12,13,324b9f2328c27f8bc5ae62f1b4482b9bef483b63ffc00de551a6b0e15d016c77
+v53,6801,瓦尔克没有说明诉讼动机。,wa2 er3 ke4 mei2 you3 shuo1 ming2 su4 song4 dong4 ji1,hua2 er3 ke4 mei2 you3 shuo1 ming2 su4 song4 dong4 ji1,1,0,11,11,9b0a2f6033077865ac7c98ed794de53cf523e6a6398992129513e9aeb8c22af6
+v53,6805,一个人操持家务洗衣煮饭。,yi2 ge4 ren2 cao1 chi2 jia1 wu4 xi3 yi1 zhu3 fan4,yi1 ge4 ren2 cao1 chi2 jia1 wu4 xi3 zhu3 fan4,2,0,9,11,91234d7a5fab3cf7c6a26cc96415eaf44641a4e0e52b4d716fb85284b9465d56
+v53,6814,然后爸说：就是我没睁眼。,ran2 hou4 ba4 shuo1 jiu4 shi4 wo3 mei2 zheng1 yan3,ran2 hou4 ba4 shuo1 jiu4 shi4 wo3 mei2 zheng1 yan3,0,1,10,10,a6522bfdc0282ac333522af6ec751542568f50e87583ae6b4dda4ba46a76a688
+v53,6816,但是还不会熟练操作哦！,dan4 shi4 hai2 bu2 hui4 shu2 lian4 cao1 zuo4 o5,dan4 shi4 hai2 bu4 hui4 shu2 lian4 cao1 zuo4 o1,2,0,8,10,b4017bb785a75ea0d9e05d7293ae6e0ed8ac2a66522fa653fc910a708e9067e6
+v53,6827,波音七四七进入飞机拆卸场。,bo1 yin1 qi1 si4 qi1 jin4 ru4 fei1 ji1 chai1 xie4 chang3,bo1 yin1 qi1 si4 qi1 jin4 ru4 fei1 ji1 chai1 xie4 chang3,0,1,12,12,5c27768f9603301654995c9b323d3d115ddc43b2584304b1da9922d909868038
+v53,6829,第三宗罪则是鬼子脸谱化。,di4 san1 zong1 zui4 ze2 shi4 gui3 zi5 lian2 pu3 hua4,di4 san1 zong1 zui4 ze2 shi4 gui3 zi5 lian2 pu3 hua4,0,1,11,11,611fc30ec3316acfb973d53900b96c3eaa8be1a25a7289aeb2b91f02b331f56e
+v53,6845,终于有个木有的了。,zhong1 yu2 you3 ge4 mu4 you3 de5 le5,zhong1 yu2 you3 ge4 mu4 you3 de5 le5,0,1,8,8,697c959ba1ae2ac01909a993c82a663a1816076a07cef4c1bb6ddb92ad64abf1
+v53,6850,当然是利用热胀冷缩的原理啦。,dang1 ran2 shi4 li4 yong4 re4 zhang4 leng3 suo1 de5 yuan2 li3 la5,dang1 ran2 shi4 li4 yong4 re4 zhang4 leng3 suo1 de5 yuan2 li3 la5,0,1,13,13,cd7493b0613d6eae982538cd5180260d37913252f7d076f3d5a094d7c29aba93
+v53,6855,谢家格言，每天生日。,xie4 jia1 ge2 yan2 mei3 tian1 sheng1 ri4,xie4 jia1 ge2 yan2 mei3 tian1 sheng1 ri4,0,1,8,8,718e229d7bc1d0d8f4b68f6e867b47510cd8adae310041d3d2ba5f1bdde49bf1
+v53,6877,创新创业是中关村不朽的灵魂。,chuang4 xin1 chuang4 ye4 shi4 zhong1 guan1 cun1 bu4 xiu3 de5 ling2 hun2,chuang4 xin1 chuang4 ye4 shi4 zhong1 guan1 cun1 bu4 xiu4 de5 ling2 hun2,1,0,12,13,01b3f9278be3cf2ec4c7084d4ec9295bdf106f75f21d9f2d1e98b0a629da1e0f
+v53,6909,我是神灯，可以满足你一个愿望。,wo3 shi4 shen2 deng1 ke2 yi2 man3 zu2 ni3 yi2 ge4 yuan4 wang4,wo3 shi4 shen2 deng1 ke3 yi3 man3 zu2 ni3 yi1 ge4 yuan4 wang4,3,0,10,13,5775132a5773d91e9c04b4b7fefc985695cb108eafb9b950f2cd00447b1a6cd2
+v53,6928,黑瞎子岛正式开放了。,hei1 xia1 zi5 dao3 zheng4 shi4 kai1 fang4 le5,hei1 xia1 zi5 dao3 zheng4 shi4 kai1 fang4 le5,0,1,9,9,7e31bcd006bf039679e9f3c81b56a19c16af50283e8b5366aea1c3ef0945a2e9
+v53,6930,张咪就这样重归娱乐圈。,zhang1 mi1 jiu4 zhe4 yang4 chong2 gui1 yu2 le4 quan1,zhang1 mi3 jiu4 zhe4 yang4 zhong1 gui1 yu2 le4 quan2,3,0,7,10,787a71f7fafb8d153ab258c0bc54d200bedfc22dec0db938c9aa156a4c95f672
+v53,6972,孩子当时就呛奶了，喘不上气来。,hai2 zi5 dang1 shi2 jiu4 qiang4 nai3 le5 chuan3 bu2 shang4 qi4 lai2,hai2 zi5 dang1 shi2 jiu4 qiang1 nai3 le5 chuan2 bu4 shang4 qi4 lai2,3,0,10,13,23eae8f4f57a9e7fb746b3b366d8db3ad819581c5158c93adfce7cb8b5ead736
+v53,6974,食品安全标准，保证安全是底线。,shi2 pin3 an1 quan2 biao1 zhun3 bao3 zheng4 an1 quan2 shi4 di3 xian4,shi2 pin3 an1 quan2 biao1 zhun3 bao3 zheng4 an1 quan2 shi4 di3 xian4,0,1,13,13,25994be4940930fa4f8932a483a91c2fc27421b29304457fd7ed74726bbf9b7b
+v52,6505,九零幺室的火早已被扑灭。,jiu3 ling2 yao1 shi4 de5 huo3 zao2 yi3 bei4 pu1 mie4,jiu3 ling2 yi1 shi4 de5 huo3 zao3 yi3 bei4 pu1 mie4,2,0,10,11,3aed88ea0fea597484d1e208b83862a7a718c9730ee271a7924064ca2d326f20
+v52,6520,相关情况齐鲁网将继续追踪。,xiang1 guan1 qing2 kuang4 qi2 lu2 wang3 jiang1 ji4 xu4 zhui1 zong1,xiang1 guan1 qing2 kuang4 qi2 lu2 wang3 jiang1 ji4 xu4 zhui1 zong1,0,1,12,12,0f42d1065da05509c9c3e4aa62b43145904682614e92d90d8299df8711f7eae3
+v52,6530,不想吃，闻见味了过敏！,bu4 xiang3 chi1 wen2 jian4 wei4 le5 guo4 min3,bu4 xiang3 chi1 wen2 jian4 wei4 le5 guo4 min3,0,1,9,9,275febec57c9641696085167372336ecc2a42dbd8ab15e0b75cbc0977d164a70
+v52,6536,邹世龙的名字我只是听说。,zou1 shi4 long2 de5 ming2 zi4 wo2 zhi3 shi4 ting1 shuo1,zou1 shi4 long2 de5 ming2 zi4 wo3 zhi3 shi4 ting1 shuo1,1,0,10,11,eeaba763408d069b39705b74e3768f8ded3d37b21abb20f77cdf9ddc8cea955c
+v52,6537,整个购物时间为三十一分钟。,zheng3 ge4 gou4 wu4 shi2 jian1 wei2 san1 shi2 yi1 fen1 zhong1,zheng3 ge4 gou4 wu4 shi2 jian1 wei4 san1 shi2 yi1 fen1 zhong1,1,0,11,12,8c1dde63bea5602f36f09032d0a944fd41e57434d5b99bbdb75b49a31579dd31
+v52,6559,别跟我抢男朋友！,bie2 gen1 wo2 qiang3 nan2 peng2 you5,bie2 gen1 wo3 qiang3 nan2 peng2 you3,2,0,5,7,2d15628961ee10327f7ec11285b5174b22d828b9bfefd183f5b7a5f69ed6f83e
+v52,6620,与之伴随的是那只藏獒的吼叫。,yu3 zhi1 ban4 sui2 de5 shi4 na4 zhi1 zang4 ao2 de5 hou3 jiao4,yu3 zhi1 ban4 sui2 de5 shi4 na4 zhi3 cang2 lao2 de5 kou3 jiao4,4,0,11,13,66bb943e0c1769fd1d89559c8b4a1bcd6c8985bb4dbf6b74511956d743710b37
+v52,6648,监察部门应该查查。,jian1 cha2 bu4 men2 ying1 gai1 cha2 cha2,jian1 cha2 bu4 men2 ying1 gai1 cha2 cha2,0,1,8,8,49d6ef6dfe25517f11e7f98fda31f7ee6e2db4d022b8b9cb40ba0207772ea1ff
+v52,6662,李爹爹要求再度上街寻找。,li3 die1 die5 yao1 qiu2 zai4 du4 shang4 jie1 xun2 zhao3,li3 die1 de5 yao1 qiu2 zai4 du4 shang4 jie1 xun2 zhao3,1,0,11,11,49d3992d578ddc1b93f7d158273e7c202ec7872a583b2e643074e09af4528855
+v52,6668,其间，小宇一直被碾在车下。,qi2 jian1 xiao2 yu3 yi4 zhi2 bei4 nian3 zai4 che1 xia4,qi2 jian1 xiao3 yu3 yi4 zhi2 bei4 nian3 zai4 che1 xia4,1,0,10,11,72e794c5ed4e886c32f8c62b9896b478d8e300418077ac92aac8e212fc1b04d9
+v52,6669,把马路和公共卫生搞好了。,ba2 ma3 lu4 he2 gong1 gong4 wei4 sheng1 gao2 hao3 le5,ba3 ma3 lu4 he2 gong1 gong4 wei4 sheng1 gao3 hao3 le5,2,0,9,11,5ed8e8341e408a449e35e37dcd336b91c74e24b42a173d6e602cd82b87067784
+v52,6696,黎耀祥、黄宗泽马上撇清自己。,li2 yao4 xiang2 huang2 zong1 ze2 ma3 shang4 pie3 qing1 zi4 ji3,li3 yao4 xiang2 huang2 zong1 ze2 ma3 shang4 pie1 qing1 zi4 ji3,2,0,10,12,c7d2c441c3ae8bba4806d72dc49dc566c854dbd848463d616f295c9b08612e02
+v52,6719,挨骂就挨骂，至少能听点新鲜的。,ai2 ma4 jiu4 ai2 ma4 zhi4 shao3 neng2 ting1 dian3 xin1 xian1 de5,ai1 ma4 jiu4 ai1 ma4 zhi4 shao3 neng2 ting1 dian3 xin1 xian1 de5,2,0,11,13,a54872166805075b4c5a145b7a680fe7339063137e5b63f2d147becf5fc2eb65
+v52,6725,借条怎么“设计”，也有“学问”。,jie4 tiao2 zen3 me5 she4 ji4 ye2 you3 xue2 wen4,jie4 tiao2 zen3 me5 she4 ji4 ye3 you3 xue2 wen4,1,0,9,10,0bc22dd254883421d3b3482040a90777732107650650184c20ab764cd6b252ef
+v52,6729,考古人员发掘鹅卵石路。,kao2 gu3 ren2 yuan2 fa1 jue2 e2 luan3 shi2 lu4,kao3 gu3 ren2 yuan2 fa1 jue2 e2 nuan3 shi2 lu4,2,0,9,10,a6a3a29c31f365258a8a88b79ce2177e873fb7fef8eb779ceb363ea5e1830b29
+v52,6733,大夫在为李秀英检查耳朵。,dai4 fu5 zai4 wei4 li3 xiu4 ying1 jian3 cha2 er3 duo5,da4 fu4 zai4 wei4 li3 xiu4 ying1 jian3 cha2 er3 duo3,3,0,9,11,28c2f68f4ac0f74b2001d1c7ae01b3aee8465f6ff1321216b96f50be7164caf1
+v52,6784,仪表天然磊落，梁山上端的夸能。,yi2 biao3 tian1 ran2 lei3 luo4 liang2 shan1 shang4 duan1 de5 kua1 neng2,yi3 biao3 tian1 ran2 lei3 luo4 liang2 shan1 shang4 duan1 de5 kua1 neng2,1,0,12,13,4d74fd99a2d52031a8ad954cef3744370d088b40edfd72729a3875de3201377f
+v52,6801,瓦尔克没有说明诉讼动机。,wa2 er3 ke4 mei2 you3 shuo1 ming2 su4 song4 dong4 ji1,hua2 er3 ke4 mei2 you3 shuo1 ming2 su4 song4 dong4 ji1,1,0,11,11,df4bdcb630b97dfcfe710b2459839d092fe400fb24a573a1473c9fd9a66174ea
+v52,6805,一个人操持家务洗衣煮饭。,yi2 ge4 ren2 cao1 chi2 jia1 wu4 xi3 yi1 zhu3 fan4,yi1 ge4 ren2 cao1 chi2 jia1 wu4 xi3 yi1 zhu3 fan4,1,0,10,11,53b2cb90d10fcb4be77a697d7aeec1d1fb52be5dbdbc4ed73ae367232a1d1ffe
+v52,6814,然后爸说：就是我没睁眼。,ran2 hou4 ba4 shuo1 jiu4 shi4 wo3 mei2 zheng1 yan3,ran2 hou4 ba4 shuo1 jiu4 shi4 wo3 mei2 zheng1 yan3,0,1,10,10,80d681b968d9911d74371d8247c7faff94066e8e6a5249def1feece98160ecb7
+v52,6816,但是还不会熟练操作哦！,dan4 shi4 hai2 bu2 hui4 shu2 lian4 cao1 zuo4 o5,dan4 shi4 hai2 bu4 hui4 shu2 lian4 cao1 zuo4 o1,2,0,8,10,75be804a48f5be0324f9f4a5f337467965eed170218812c0a91b7e97320ffc25
+v52,6827,波音七四七进入飞机拆卸场。,bo1 yin1 qi1 si4 qi1 jin4 ru4 fei1 ji1 chai1 xie4 chang3,bo1 yin1 qi1 si4 qi1 jin4 ru4 fei1 ji1 chai1 xie4 chang3,0,1,12,12,47b38d8837a53ebae297db7e7a0e9ee31a5166d8ed2895b42e62e6d370ac7429
+v52,6829,第三宗罪则是鬼子脸谱化。,di4 san1 zong1 zui4 ze2 shi4 gui3 zi5 lian2 pu3 hua4,di4 san1 zong1 zui4 ze2 shi4 gui3 zi5 lian3 pu3 hua4,1,0,10,11,a8bcdcf801b64524924b7780bad8bbb1212e635c1c6c3f94a99b74121d8cdd4a
+v52,6845,终于有个木有的了。,zhong1 yu2 you3 ge4 mu4 you3 de5 le5,zhong1 yu2 you3 ge4 mu4 you3 de5 le5,0,1,8,8,ee9aa8450c1a6c2d471d198d87b09bbc33b553326b4f2c4ef3dbc36b3f42b269
+v52,6850,当然是利用热胀冷缩的原理啦。,dang1 ran2 shi4 li4 yong4 re4 zhang4 leng3 suo1 de5 yuan2 li3 la5,dang1 ran2 shi4 li4 yong4 re4 zhang4 leng3 suo1 de5 yuan2 li3 la5,0,1,13,13,0c9dfef7e8a149552f1582b9d3687313c26cd19486ca4d9f5c3aabd9b7c89bfc
+v52,6855,谢家格言，每天生日。,xie4 jia1 ge2 yan2 mei3 tian1 sheng1 ri4,xie4 jia1 ge2 yan2 mei3 tian1 sheng1 ri4,0,1,8,8,c1c6a831cce7fa7bbef5f0c9be223328daac82eaac2d1f8490ec23e7e65996fe
+v52,6877,创新创业是中关村不朽的灵魂。,chuang4 xin1 chuang4 ye4 shi4 zhong1 guan1 cun1 bu4 xiu3 de5 ling2 hun2,chuang4 xin1 chuang4 ye4 shi4 zhong1 guan1 cun1 bu4 xiu4 de5 ling2 hun2,1,0,12,13,479e9cd895f6db13d50671dc43b15267fa4e7307c2aed70c8a83eef334eb2689
+v52,6909,我是神灯，可以满足你一个愿望。,wo3 shi4 shen2 deng1 ke2 yi2 man3 zu2 ni3 yi2 ge4 yuan4 wang4,wo3 shi4 shen2 deng1 ke3 yi3 man3 zu2 ni3 yi1 ge4 yuan4 wang4,3,0,10,13,c37ba29b00445a0160d6b3dc9ad86835da44c3e40d609d0220bd057d2af9f33a
+v52,6928,黑瞎子岛正式开放了。,hei1 xia1 zi5 dao3 zheng4 shi4 kai1 fang4 le5,hei1 xia1 zi5 dao3 zheng4 shi4 kai1 fang4 le5,0,1,9,9,e0d128f72a2c4e109bf17867a072401338ffbe2566580b18145c3289e31f924f
+v52,6930,张咪就这样重归娱乐圈。,zhang1 mi1 jiu4 zhe4 yang4 chong2 gui1 yu2 le4 quan1,zhang1 mi3 jiu4 zhe4 yang4 zhong1 gui1 yu2 le4 quan2,3,0,7,10,aa873e631583ada8cef5452c2b60cce2f2c11313937fdb9a6b17af1312619d3a
+v52,6972,孩子当时就呛奶了，喘不上气来。,hai2 zi5 dang1 shi2 jiu4 qiang4 nai3 le5 chuan3 bu2 shang4 qi4 lai2,hai2 zi5 dang1 shi2 jiu4 qiang1 nai3 le5 chuan2 bu4 shang4 qi4 lai2,3,0,10,13,e227fbed6a8ce4ee2703730c48a94903fb4a9fab352f453d5f579aedfb7e4604
+v52,6974,食品安全标准，保证安全是底线。,shi2 pin3 an1 quan2 biao1 zhun3 bao3 zheng4 an1 quan2 shi4 di3 xian4,shi2 pin3 an1 quan2 biao1 zhun3 bao3 zheng4 an1 quan2 shi4 di3 xian4,0,1,13,13,2fa064e0873337e02b735439d1a8c60dbe8e9641eb74d878eecac527cde2cdae
+control,6505,九零幺室的火早已被扑灭。,jiu3 ling2 yao1 shi4 de5 huo3 zao2 yi3 bei4 pu1 mie4,jiu3 ling2 yao1 shi4 de5 huo3 zao3 yi3 bei4 pu1 mie4,1,0,10,11,5bbcbc6900ff2853801be2b60c3d935e351fe8b43832313b0e9d75fb1265ec08
+control,6520,相关情况齐鲁网将继续追踪。,xiang1 guan1 qing2 kuang4 qi2 lu2 wang3 jiang1 ji4 xu4 zhui1 zong1,xiang1 guan1 qing2 kuang4 qi2 lu3 wang3 jiang1 ji4 xu4 zhui1 zong1,1,0,11,12,c0b0ec4e3e08eb888d380f8aeaa80f7840a5bf4eefeabb31144cb1e2a71aa2f4
+control,6530,不想吃，闻见味了过敏！,bu4 xiang3 chi1 wen2 jian4 wei4 le5 guo4 min3,bu4 xiang3 chi1 wen2 jian4 wei4 le5 guo4 min3,0,1,9,9,95690cc32976fd9fa813647ee46bd59b9649ba0443f545d8eff1507ff267bb7b
+control,6536,邹世龙的名字我只是听说。,zou1 shi4 long2 de5 ming2 zi4 wo2 zhi3 shi4 ting1 shuo1,zou1 shi4 long2 de5 ming2 zi4 wo3 zhi3 shi4 ting1 shuo1,1,0,10,11,2d6ad1c85a5e97fd14d2fd06afe7130f751763fc54adfb9288ad63c5adcb9bb1
+control,6537,整个购物时间为三十一分钟。,zheng3 ge4 gou4 wu4 shi2 jian1 wei2 san1 shi2 yi1 fen1 zhong1,zheng3 ge4 gou4 wu4 shi2 jian1 wei4 san1 shi2 yi1 fen1 zhong1,1,0,11,12,1d90b7f515a27f214537ad542fc7bc69f59c85f6e22c01b335c4f358de885777
+control,6559,别跟我抢男朋友！,bie2 gen1 wo2 qiang3 nan2 peng2 you5,bie2 gen1 wo3 qiang3 nan2 peng2 you3,2,0,5,7,0af4dbf49094d77ae3a49900106972fe894e840a322711a549629454fa57a0bc
+control,6620,与之伴随的是那只藏獒的吼叫。,yu3 zhi1 ban4 sui2 de5 shi4 na4 zhi1 zang4 ao2 de5 hou3 jiao4,yu3 zhi1 ban4 sui2 de5 shi4 na4 zhi3 cang2 ao2 de5 kou3 jiao3,4,0,10,13,505ae899cba659a573a07d3a264ecb4545197a66d7df1ca6dc06e1cba1971969
+control,6648,监察部门应该查查。,jian1 cha2 bu4 men2 ying1 gai1 cha2 cha2,jian1 cha2 bu4 men2 ying1 gai1 cha2 cha2,0,1,8,8,e6acadfcf97d1168d0be7449d38886fbe40d0ee50ab846182c77e65c14125bc8
+control,6662,李爹爹要求再度上街寻找。,li3 die1 die5 yao1 qiu2 zai4 du4 shang4 jie1 xun2 zhao3,li3 die1 die1 yao1 qiu2 zai4 du4 shang4 jie1 xun2 zhao3,1,0,10,11,bcd8f3e6c3a14313fef653aa4372614f09c6863628fc2e7562f83000f5672d4d
+control,6668,其间，小宇一直被碾在车下。,qi2 jian1 xiao2 yu3 yi4 zhi2 bei4 nian3 zai4 che1 xia4,qi2 jian1 xiao3 yu3 yi4 zhi2 bei4 nian3 zai4 che1 xia4,1,0,10,11,a2e9146802f37d853ba6377e91b16ffb35dbeb349d063531d921fcb2a2133b31
+control,6669,把马路和公共卫生搞好了。,ba2 ma3 lu4 he2 gong1 gong4 wei4 sheng1 gao2 hao3 le5,ba3 ma3 lu4 he2 gong1 gong4 wei4 sheng1 gao3 hao3 le5,2,0,9,11,0825b6465b042738152c92079fc3ba601d49687cc1751d92eb41348cd31bed87
+control,6696,黎耀祥、黄宗泽马上撇清自己。,li2 yao4 xiang2 huang2 zong1 ze2 ma3 shang4 pie3 qing1 zi4 ji3,li3 yao4 xiang2 huang2 zong1 ze2 ma3 shang4 pie1 qing1 zi4 ji3,2,0,10,12,4c98db38b1ad80e37276138276d3d846795293e2b41614f19104836880cd5b85
+control,6719,挨骂就挨骂，至少能听点新鲜的。,ai2 ma4 jiu4 ai2 ma4 zhi4 shao3 neng2 ting1 dian3 xin1 xian1 de5,ai2 ma4 jiu4 ai2 ma4 zhi4 shao3 neng2 ting1 dian3 xin1 xian1 de5,0,1,13,13,5e4853256b1e3d60d5f67e1bcfc858fa5e1e52cd36e7b18af65bf148a415a5de
+control,6725,借条怎么“设计”，也有“学问”。,jie4 tiao2 zen3 me5 she4 ji4 ye2 you3 xue2 wen4,jie4 tiao2 zen3 me5 she4 ji4 ye3 you3 xue2 wen4,1,0,9,10,94e2750a8ed0abe3b47c56d721c4fbbffe3bc6fe906984deff79f7d1275bf0a5
+control,6729,考古人员发掘鹅卵石路。,kao2 gu3 ren2 yuan2 fa1 jue2 e2 luan3 shi2 lu4,kao3 gu3 ren2 yuan2 fa1 jue2 e2 wan3 shi2 lu4,2,0,9,10,763cc2100db38f80294980ca68c57e8cb9d2faf4d76d77d9f9c30b804fa9cbad
+control,6733,大夫在为李秀英检查耳朵。,dai4 fu5 zai4 wei4 li3 xiu4 ying1 jian3 cha2 er3 duo5,da4 fu1 zai4 wei4 li3 xiu4 ying1 jian3 cha2 er3 duo3,3,0,9,11,74239912afb0386699eb86fa2a21a1c9b4acbc11ef9777a9527c9dedb7716af3
+control,6784,仪表天然磊落，梁山上端的夸能。,yi2 biao3 tian1 ran2 lei3 luo4 liang2 shan1 shang4 duan1 de5 kua1 neng2,yi3 biao3 tian1 ran2 lei3 luo4 liang2 shan1 shang4 duan1 de5 kua1 neng2,1,0,12,13,3b072987e6847703e124aadf8ef5db73b9a488f51f735804a679b13b09922f46
+control,6801,瓦尔克没有说明诉讼动机。,wa2 er3 ke4 mei2 you3 shuo1 ming2 su4 song4 dong4 ji1,wa3 er3 ke4 mei2 you3 shuo1 ming2 su4 song4 dong4 ji1,1,0,10,11,6e67131dd9b93163d72e36320c5d5b69655b9c85856d5ee309ee1b9b10a55789
+control,6805,一个人操持家务洗衣煮饭。,yi2 ge4 ren2 cao1 chi2 jia1 wu4 xi3 yi1 zhu3 fan4,yi1 ge4 ren2 cao1 chi2 jia1 wu4 xi3 yi1 zhu3 fan4,1,0,10,11,ba2db39a656676e1a1273ba319d8f3dfaa6a76e65bbc092cfbb9b5a64550cdfc
+control,6814,然后爸说：就是我没睁眼。,ran2 hou4 ba4 shuo1 jiu4 shi4 wo3 mei2 zheng1 yan3,ran2 hou4 ba4 shuo1 jiu4 shi4 wo3 mei2 zheng1 yan3,0,1,10,10,4e3f73fb3b3a22890124b158527975af50cf66026f5c415b89bfb162896aca6e
+control,6816,但是还不会熟练操作哦！,dan4 shi4 hai2 bu2 hui4 shu2 lian4 cao1 zuo4 o5,dan4 shi4 hai2 bu4 hui4 shu2 lian4 cao1 zuo4 o1,2,0,8,10,499076ec72bbd102fb2a5fd062a689d13fd6e3261d47c814281c363570a15548
+control,6827,波音七四七进入飞机拆卸场。,bo1 yin1 qi1 si4 qi1 jin4 ru4 fei1 ji1 chai1 xie4 chang3,bo1 yin1 qi1 si4 qi1 jin4 ru4 fei1 ji1 chai1 xie4 chang3,0,1,12,12,0b4b39f2a89a07c08e2026afa2b22fb3a6e50fed2ac4310affc49e3003736865
+control,6829,第三宗罪则是鬼子脸谱化。,di4 san1 zong1 zui4 ze2 shi4 gui3 zi5 lian2 pu3 hua4,di4 san1 zong1 zui4 ze2 shi4 gui3 zi5 lian2 pu3 hua4,0,1,11,11,068c42163e5b9b3aef72cf28fdf2465845a3b8dea3114fd93a9e4fa4a31644a4
+control,6845,终于有个木有的了。,zhong1 yu2 you3 ge4 mu4 you3 de5 le5,zhong1 yu2 you3 ge4 mu4 you3 de5 le5,0,1,8,8,dbfc759b1063e5b046d73638289c14317b6a0277738300b70350e9099083b552
+control,6850,当然是利用热胀冷缩的原理啦。,dang1 ran2 shi4 li4 yong4 re4 zhang4 leng3 suo1 de5 yuan2 li3 la5,dang1 ran2 shi4 li4 yong4 re4 zhuang4 leng3 suo1 de5 yuan2 li3 la5,1,0,13,13,1e74615156ce18e94522c575e62b9db0b5e571893c2a8e2f7815dac51278da2e
+control,6855,谢家格言，每天生日。,xie4 jia1 ge2 yan2 mei3 tian1 sheng1 ri4,xie4 jia1 ge2 yan2 mei3 tian1 sheng1 ri4,0,1,8,8,fecfdeb05dbba36222fb16581afeeb3ab358f56cbfe3eac8d2da5ac91aeb0999
+control,6877,创新创业是中关村不朽的灵魂。,chuang4 xin1 chuang4 ye4 shi4 zhong1 guan1 cun1 bu4 xiu3 de5 ling2 hun2,chuang4 xin1 chuang4 ye4 shi4 zhong1 guan1 cun1 bu4 xiu4 de5 ling2 hun2,1,0,12,13,ec5bb33dfb32462bd78ea2806b2ad9611235fdfcb1d5d9c559156dc87a0b46ce
+control,6909,我是神灯，可以满足你一个愿望。,wo3 shi4 shen2 deng1 ke2 yi2 man3 zu2 ni3 yi2 ge4 yuan4 wang4,wo3 shi4 shen2 deng1 ke3 yi3 man3 zu2 ni3 yi1 ge4 yuan4 wang4,3,0,10,13,fa838062ad91a67e7f61b03dd35eacae00ea20bff601818cd81bee0c3f6b7a17
+control,6928,黑瞎子岛正式开放了。,hei1 xia1 zi5 dao3 zheng4 shi4 kai1 fang4 le5,hei1 xia1 zi5 dao3 zheng4 shi4 kai1 fang4 le5,0,1,9,9,61b06fccdd4bb64d9581ab156fb716e2474cf5baaeaf5943c661e7b8a79ffaf0
+control,6930,张咪就这样重归娱乐圈。,zhang1 mi1 jiu4 zhe4 yang4 chong2 gui1 yu2 le4 quan1,zhang1 mi3 jiu4 zhe4 yang4 zhong4 gui1 yu2 le4 quan1,2,0,8,10,0f71ab6a97d7b3617d17341d984a89e144716491e57cbcea400d287e3edacb83
+control,6972,孩子当时就呛奶了，喘不上气来。,hai2 zi5 dang1 shi2 jiu4 qiang4 nai3 le5 chuan3 bu2 shang4 qi4 lai2,hai2 zi5 dang1 shi2 jiu4 qiao4 nai3 le5 chuan2 bu4 shang4 qi4 lai2,3,0,11,13,101df07a9e03860b189f0e9b4b332599d44dad506a8d73cdd207d876c8f6c7ab
+control,6974,食品安全标准，保证安全是底线。,shi2 pin3 an1 quan2 biao1 zhun3 bao3 zheng4 an1 quan2 shi4 di3 xian4,shi2 pin3 an1 quan2 biao1 zhun3 bao3 zheng4 an1 quan2 shi4 di3 xian4,0,1,13,13,14b6e5978e39713559ba6b95cb623b9cf156ea949754ca70b8ed903b6265efca
+v53-frontend,6505,九零幺室的火早已被扑灭。,jiu3 ling2 yao1 shi4 de5 huo3 zao2 yi3 bei4 pu1 mie4,jiu3 ling2 yao1 shi4 de5 huo3 zao2 yi3 bei4 pu1 mie4,0,1,11,11,
+v53-frontend,6520,相关情况齐鲁网将继续追踪。,xiang1 guan1 qing2 kuang4 qi2 lu2 wang3 jiang1 ji4 xu4 zhui1 zong1,xiang1 guan1 qing2 kuang4 qi2 lu2 wang3 jiang1 ji4 xu4 zhui1 zong1,0,1,12,12,
+v53-frontend,6530,不想吃，闻见味了过敏！,bu4 xiang3 chi1 wen2 jian4 wei4 le5 guo4 min3,bu4 xiang3 chi1 wen2 jian4 wei4 le5 guo4 min3,0,1,9,9,
+v53-frontend,6536,邹世龙的名字我只是听说。,zou1 shi4 long2 de5 ming2 zi4 wo2 zhi3 shi4 ting1 shuo1,zou1 shi4 long2 de5 ming2 zi5 wo2 zhi3 shi4 ting1 shuo1,1,0,10,11,
+v53-frontend,6537,整个购物时间为三十一分钟。,zheng3 ge4 gou4 wu4 shi2 jian1 wei2 san1 shi2 yi1 fen1 zhong1,zheng3 ge4 gou4 wu4 shi2 jian1 wei4 san1 shi2 yi1 fen1 zhong1,1,0,11,12,
+v53-frontend,6559,别跟我抢男朋友！,bie2 gen1 wo2 qiang3 nan2 peng2 you5,bie2 gen1 wo2 qiang3 nan2 peng2 you5,0,1,7,7,
+v53-frontend,6620,与之伴随的是那只藏獒的吼叫。,yu3 zhi1 ban4 sui2 de5 shi4 na4 zhi1 zang4 ao2 de5 hou3 jiao4,yu3 zhi1 ban4 sui2 de5 shi4 na4 zhi1 cang2 ao2 de5 hou3 jiao4,1,0,12,13,
+v53-frontend,6648,监察部门应该查查。,jian1 cha2 bu4 men2 ying1 gai1 cha2 cha2,jian1 cha2 bu4 men2 ying1 gai1 cha2 cha5,1,0,7,8,
+v53-frontend,6662,李爹爹要求再度上街寻找。,li3 die1 die5 yao1 qiu2 zai4 du4 shang4 jie1 xun2 zhao3,li3 die1 die5 yao1 qiu2 zai4 du4 shang4 jie1 xun2 zhao3,0,1,11,11,
+v53-frontend,6668,其间，小宇一直被碾在车下。,qi2 jian1 xiao2 yu3 yi4 zhi2 bei4 nian3 zai4 che1 xia4,qi2 jian1 xiao2 yu3 yi4 zhi2 bei4 nian3 zai4 che1 xia4,0,1,11,11,
+v53-frontend,6669,把马路和公共卫生搞好了。,ba2 ma3 lu4 he2 gong1 gong4 wei4 sheng1 gao2 hao3 le5,ba2 ma3 lu4 he2 gong1 gong4 wei4 sheng1 gao2 hao3 le5,0,1,11,11,
+v53-frontend,6696,黎耀祥、黄宗泽马上撇清自己。,li2 yao4 xiang2 huang2 zong1 ze2 ma3 shang4 pie3 qing1 zi4 ji3,li2 yao4 xiang2 huang2 zong1 ze2 ma3 shang4 pie3 qing1 zi4 ji3,0,1,12,12,
+v53-frontend,6719,挨骂就挨骂，至少能听点新鲜的。,ai2 ma4 jiu4 ai2 ma4 zhi4 shao3 neng2 ting1 dian3 xin1 xian1 de5,ai1 ma4 jiu4 ai1 ma4 zhi4 shao3 neng2 ting1 dian3 xin1 xian1 de5,2,0,11,13,
+v53-frontend,6725,借条怎么“设计”，也有“学问”。,jie4 tiao2 zen3 me5 she4 ji4 ye2 you3 xue2 wen4,jie4 tiao2 zen3 me5 she4 ji4 ye2 you3 xue2 wen4,0,1,10,10,
+v53-frontend,6729,考古人员发掘鹅卵石路。,kao2 gu3 ren2 yuan2 fa1 jue2 e2 luan3 shi2 lu4,kao2 gu3 ren2 yuan2 fa1 jue2 e2 luan3 shi2 lu4,0,1,10,10,
+v53-frontend,6733,大夫在为李秀英检查耳朵。,dai4 fu5 zai4 wei4 li3 xiu4 ying1 jian3 cha2 er3 duo5,dai4 fu5 zai4 wei4 li3 xiu4 ying1 jian3 cha2 er3 duo5,0,1,11,11,
+v53-frontend,6784,仪表天然磊落，梁山上端的夸能。,yi2 biao3 tian1 ran2 lei3 luo4 liang2 shan1 shang4 duan1 de5 kua1 neng2,yi2 biao3 tian1 ran2 lei3 luo4 liang2 shan1 shang4 duan1 de5 kua1 neng2,0,1,13,13,
+v53-frontend,6801,瓦尔克没有说明诉讼动机。,wa2 er3 ke4 mei2 you3 shuo1 ming2 su4 song4 dong4 ji1,wa2 er3 ke4 mei2 you3 shuo1 ming2 su4 song4 dong4 ji1,0,1,11,11,
+v53-frontend,6805,一个人操持家务洗衣煮饭。,yi2 ge4 ren2 cao1 chi2 jia1 wu4 xi3 yi1 zhu3 fan4,yi2 ge4 ren2 cao1 chi2 jia1 wu4 xi3 yi1 zhu3 fan4,0,1,11,11,
+v53-frontend,6814,然后爸说：就是我没睁眼。,ran2 hou4 ba4 shuo1 jiu4 shi4 wo3 mei2 zheng1 yan3,ran2 hou4 ba4 shuo1 jiu4 shi4 wo3 mei2 zheng1 yan3,0,1,10,10,
+v53-frontend,6816,但是还不会熟练操作哦！,dan4 shi4 hai2 bu2 hui4 shu2 lian4 cao1 zuo4 o5,dan4 shi4 hai2 bu2 hui4 shu2 lian4 cao1 zuo4 o5,0,1,10,10,
+v53-frontend,6827,波音七四七进入飞机拆卸场。,bo1 yin1 qi1 si4 qi1 jin4 ru4 fei1 ji1 chai1 xie4 chang3,bo1 yin1 qi1 si4 qi1 jin4 ru4 fei1 ji1 chai1 xie4 chang3,0,1,12,12,
+v53-frontend,6829,第三宗罪则是鬼子脸谱化。,di4 san1 zong1 zui4 ze2 shi4 gui3 zi5 lian2 pu3 hua4,di4 san1 zong1 zui4 ze2 shi4 gui3 zi5 lian2 pu3 hua4,0,1,11,11,
+v53-frontend,6845,终于有个木有的了。,zhong1 yu2 you3 ge4 mu4 you3 de5 le5,zhong1 yu2 you3 ge4 mu4 you3 de5 le5,0,1,8,8,
+v53-frontend,6850,当然是利用热胀冷缩的原理啦。,dang1 ran2 shi4 li4 yong4 re4 zhang4 leng3 suo1 de5 yuan2 li3 la5,dang1 ran2 shi4 li4 yong4 re4 zhang4 leng3 suo1 de5 yuan2 li3 la5,0,1,13,13,
+v53-frontend,6855,谢家格言，每天生日。,xie4 jia1 ge2 yan2 mei3 tian1 sheng1 ri4,xie4 jia1 ge2 yan2 mei3 tian1 sheng1 ri4,0,1,8,8,
+v53-frontend,6877,创新创业是中关村不朽的灵魂。,chuang4 xin1 chuang4 ye4 shi4 zhong1 guan1 cun1 bu4 xiu3 de5 ling2 hun2,chuang4 xin1 chuang4 ye4 shi4 zhong1 guan1 cun1 bu4 xiu3 de5 ling2 hun2,0,1,13,13,
+v53-frontend,6909,我是神灯，可以满足你一个愿望。,wo3 shi4 shen2 deng1 ke2 yi2 man3 zu2 ni3 yi2 ge4 yuan4 wang4,wo3 shi4 shen2 deng1 ke2 yi2 man3 zu2 ni3 yi2 ge4 yuan4 wang4,0,1,13,13,
+v53-frontend,6928,黑瞎子岛正式开放了。,hei1 xia1 zi5 dao3 zheng4 shi4 kai1 fang4 le5,hei1 xia1 zi2 dao3 zheng4 shi4 kai1 fang4 le5,1,0,8,9,
+v53-frontend,6930,张咪就这样重归娱乐圈。,zhang1 mi1 jiu4 zhe4 yang4 chong2 gui1 yu2 le4 quan1,zhang1 mi1 jiu4 zhe4 yang4 zhong4 gui1 yu2 le4 quan1,1,0,9,10,
+v53-frontend,6972,孩子当时就呛奶了，喘不上气来。,hai2 zi5 dang1 shi2 jiu4 qiang4 nai3 le5 chuan3 bu2 shang4 qi4 lai2,hai2 zi5 dang1 shi2 jiu4 qiang4 nai3 le5 chuan3 bu2 shang4 qi4 lai2,0,1,13,13,
+v53-frontend,6974,食品安全标准，保证安全是底线。,shi2 pin3 an1 quan2 biao1 zhun3 bao3 zheng4 an1 quan2 shi4 di3 xian4,shi2 pin3 an1 quan2 biao1 zhun3 bao3 zheng4 an1 quan2 shi4 di3 xian4,0,1,13,13,
+v52-frontend,6505,九零幺室的火早已被扑灭。,jiu3 ling2 yao1 shi4 de5 huo3 zao2 yi3 bei4 pu1 mie4,jiu3 ling2 yao1 shi4 de5 huo3 zao2 yi3 bei4 pu1 mie4,0,1,11,11,
+v52-frontend,6520,相关情况齐鲁网将继续追踪。,xiang1 guan1 qing2 kuang4 qi2 lu2 wang3 jiang1 ji4 xu4 zhui1 zong1,xiang1 guan1 qing2 kuang4 qi2 lu2 wang3 jiang1 ji4 xu4 zhui1 zong1,0,1,12,12,
+v52-frontend,6530,不想吃，闻见味了过敏！,bu4 xiang3 chi1 wen2 jian4 wei4 le5 guo4 min3,bu4 xiang3 chi1 wen2 jian4 wei4 le5 guo4 min3,0,1,9,9,
+v52-frontend,6536,邹世龙的名字我只是听说。,zou1 shi4 long2 de5 ming2 zi4 wo2 zhi3 shi4 ting1 shuo1,zou1 shi4 long2 de5 ming2 zi5 wo2 zhi3 shi4 ting1 shuo1,1,0,10,11,
+v52-frontend,6537,整个购物时间为三十一分钟。,zheng3 ge4 gou4 wu4 shi2 jian1 wei2 san1 shi2 yi1 fen1 zhong1,zheng3 ge4 gou4 wu4 shi2 jian1 wei4 san1 shi2 yi1 fen1 zhong1,1,0,11,12,
+v52-frontend,6559,别跟我抢男朋友！,bie2 gen1 wo2 qiang3 nan2 peng2 you5,bie2 gen1 wo2 qiang3 nan2 peng2 you5,0,1,7,7,
+v52-frontend,6620,与之伴随的是那只藏獒的吼叫。,yu3 zhi1 ban4 sui2 de5 shi4 na4 zhi1 zang4 ao2 de5 hou3 jiao4,yu3 zhi1 ban4 sui2 de5 shi4 na4 zhi1 cang2 ao2 de5 hou3 jiao4,1,0,12,13,
+v52-frontend,6648,监察部门应该查查。,jian1 cha2 bu4 men2 ying1 gai1 cha2 cha2,jian1 cha2 bu4 men2 ying1 gai1 cha2 cha5,1,0,7,8,
+v52-frontend,6662,李爹爹要求再度上街寻找。,li3 die1 die5 yao1 qiu2 zai4 du4 shang4 jie1 xun2 zhao3,li3 die1 die5 yao1 qiu2 zai4 du4 shang4 jie1 xun2 zhao3,0,1,11,11,
+v52-frontend,6668,其间，小宇一直被碾在车下。,qi2 jian1 xiao2 yu3 yi4 zhi2 bei4 nian3 zai4 che1 xia4,qi2 jian1 xiao2 yu3 yi4 zhi2 bei4 nian3 zai4 che1 xia4,0,1,11,11,
+v52-frontend,6669,把马路和公共卫生搞好了。,ba2 ma3 lu4 he2 gong1 gong4 wei4 sheng1 gao2 hao3 le5,ba2 ma3 lu4 he2 gong1 gong4 wei4 sheng1 gao2 hao3 le5,0,1,11,11,
+v52-frontend,6696,黎耀祥、黄宗泽马上撇清自己。,li2 yao4 xiang2 huang2 zong1 ze2 ma3 shang4 pie3 qing1 zi4 ji3,li2 yao4 xiang2 huang2 zong1 ze2 ma3 shang4 pie3 qing1 zi4 ji3,0,1,12,12,
+v52-frontend,6719,挨骂就挨骂，至少能听点新鲜的。,ai2 ma4 jiu4 ai2 ma4 zhi4 shao3 neng2 ting1 dian3 xin1 xian1 de5,ai1 ma4 jiu4 ai1 ma4 zhi4 shao3 neng2 ting1 dian3 xin1 xian1 de5,2,0,11,13,
+v52-frontend,6725,借条怎么“设计”，也有“学问”。,jie4 tiao2 zen3 me5 she4 ji4 ye2 you3 xue2 wen4,jie4 tiao2 zen3 me5 she4 ji4 ye2 you3 xue2 wen4,0,1,10,10,
+v52-frontend,6729,考古人员发掘鹅卵石路。,kao2 gu3 ren2 yuan2 fa1 jue2 e2 luan3 shi2 lu4,kao2 gu3 ren2 yuan2 fa1 jue2 e2 luan3 shi2 lu4,0,1,10,10,
+v52-frontend,6733,大夫在为李秀英检查耳朵。,dai4 fu5 zai4 wei4 li3 xiu4 ying1 jian3 cha2 er3 duo5,dai4 fu5 zai4 wei4 li3 xiu4 ying1 jian3 cha2 er3 duo5,0,1,11,11,
+v52-frontend,6784,仪表天然磊落，梁山上端的夸能。,yi2 biao3 tian1 ran2 lei3 luo4 liang2 shan1 shang4 duan1 de5 kua1 neng2,yi2 biao3 tian1 ran2 lei3 luo4 liang2 shan1 shang4 duan1 de5 kua1 neng2,0,1,13,13,
+v52-frontend,6801,瓦尔克没有说明诉讼动机。,wa2 er3 ke4 mei2 you3 shuo1 ming2 su4 song4 dong4 ji1,wa2 er3 ke4 mei2 you3 shuo1 ming2 su4 song4 dong4 ji1,0,1,11,11,
+v52-frontend,6805,一个人操持家务洗衣煮饭。,yi2 ge4 ren2 cao1 chi2 jia1 wu4 xi3 yi1 zhu3 fan4,yi2 ge4 ren2 cao1 chi2 jia1 wu4 xi3 yi1 zhu3 fan4,0,1,11,11,
+v52-frontend,6814,然后爸说：就是我没睁眼。,ran2 hou4 ba4 shuo1 jiu4 shi4 wo3 mei2 zheng1 yan3,ran2 hou4 ba4 shuo1 jiu4 shi4 wo3 mei2 zheng1 yan3,0,1,10,10,
+v52-frontend,6816,但是还不会熟练操作哦！,dan4 shi4 hai2 bu2 hui4 shu2 lian4 cao1 zuo4 o5,dan4 shi4 hai2 bu2 hui4 shu2 lian4 cao1 zuo4 o5,0,1,10,10,
+v52-frontend,6827,波音七四七进入飞机拆卸场。,bo1 yin1 qi1 si4 qi1 jin4 ru4 fei1 ji1 chai1 xie4 chang3,bo1 yin1 qi1 si4 qi1 jin4 ru4 fei1 ji1 chai1 xie4 chang3,0,1,12,12,
+v52-frontend,6829,第三宗罪则是鬼子脸谱化。,di4 san1 zong1 zui4 ze2 shi4 gui3 zi5 lian2 pu3 hua4,di4 san1 zong1 zui4 ze2 shi4 gui3 zi5 lian2 pu3 hua4,0,1,11,11,
+v52-frontend,6845,终于有个木有的了。,zhong1 yu2 you3 ge4 mu4 you3 de5 le5,zhong1 yu2 you3 ge5 mu4 you3 de5 le5,1,0,7,8,
+v52-frontend,6850,当然是利用热胀冷缩的原理啦。,dang1 ran2 shi4 li4 yong4 re4 zhang4 leng3 suo1 de5 yuan2 li3 la5,dang1 ran2 shi4 li4 yong4 re4 zhang4 leng3 suo1 de5 yuan2 li3 la5,0,1,13,13,
+v52-frontend,6855,谢家格言，每天生日。,xie4 jia1 ge2 yan2 mei3 tian1 sheng1 ri4,xie4 jia1 ge2 yan2 mei3 tian1 sheng1 ri4,0,1,8,8,
+v52-frontend,6877,创新创业是中关村不朽的灵魂。,chuang4 xin1 chuang4 ye4 shi4 zhong1 guan1 cun1 bu4 xiu3 de5 ling2 hun2,chuang4 xin1 chuang4 ye4 shi4 zhong1 guan1 cun1 bu4 xiu3 de5 ling2 hun2,0,1,13,13,
+v52-frontend,6909,我是神灯，可以满足你一个愿望。,wo3 shi4 shen2 deng1 ke2 yi2 man3 zu2 ni3 yi2 ge4 yuan4 wang4,wo3 shi4 shen2 deng1 ke2 yi2 man3 zu2 ni3 yi2 ge4 yuan4 wang4,0,1,13,13,
+v52-frontend,6928,黑瞎子岛正式开放了。,hei1 xia1 zi5 dao3 zheng4 shi4 kai1 fang4 le5,hei1 xia1 zi2 dao3 zheng4 shi4 kai1 fang4 le5,1,0,8,9,
+v52-frontend,6930,张咪就这样重归娱乐圈。,zhang1 mi1 jiu4 zhe4 yang4 chong2 gui1 yu2 le4 quan1,zhang1 mi1 jiu4 zhe4 yang4 zhong4 gui1 yu2 le4 quan1,1,0,9,10,
+v52-frontend,6972,孩子当时就呛奶了，喘不上气来。,hai2 zi5 dang1 shi2 jiu4 qiang4 nai3 le5 chuan3 bu2 shang4 qi4 lai2,hai2 zi5 dang1 shi2 jiu4 qiang4 nai3 le5 chuan3 bu2 shang4 qi4 lai2,0,1,13,13,
+v52-frontend,6974,食品安全标准，保证安全是底线。,shi2 pin3 an1 quan2 biao1 zhun3 bao3 zheng4 an1 quan2 shi4 di3 xian4,shi2 pin3 an1 quan2 biao1 zhun3 bao3 zheng4 an1 quan2 shi4 di3 xian4,0,1,13,13,

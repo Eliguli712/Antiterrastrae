@@ -4,7 +4,9 @@ import {contextual} from './tone.mjs';
 import {refine} from './mandarin.mjs';
 import {pieces,churchSlavonic} from './language.mjs';
 import {japaneseReading} from './japanese.mjs';
-// LiveOrca V52. Inference runs in a dedicated worker with local text and no recordings.
+import {contextual53} from './tone53.mjs';
+import {logMel53} from './mel53.mjs';
+// LiveOrca V53. Inference runs in a dedicated worker with local text and no recordings.
 import * as ort from './runtime/ort.wasm.min.mjs';
 import './runtime/pinyin.js';
 ort.env.wasm.wasmPaths=new URL('./runtime/',import.meta.url).href;
@@ -108,6 +110,10 @@ const neutralMap={欢:'huan1',歡:'huan1',友:'you3',睛:'jing1',服:'fu2',事:'
 function splitpy(py){const u=py.slice(0,-1),init=u.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/i)?.[0]||'';return [init,u.slice(init.length),Number(py.at(-1))]}
 function chinese(txt) {
  const a=globalThis.pinyinPro.pinyin(txt,{toneType:'num',type:'array',v:true,nonZh:'consecutive',toneSandhi:true}).map(x=>x.replace(/0$/,'5'));
+ if(M.synthesis==='V53'){
+  const best=literary(txt,contextual53(txt,a));
+  return [best,best,a];
+ }
  if(M.synthesis==='V52'){
   const best=literary(txt,contextual(txt,a));
   return [best,best,a];
@@ -251,7 +257,18 @@ self.onmessage=async e=>{
  try{
   const {text,lang,engine}=e.data,config={rate:1,steps:8,guide:3,seed:145,...e.data};
   const arr=pieces(text,lang);
-  if(config.expressive && engine==='v52'){
+  if(engine==='v53'){
+    for(let j=arr.length-1;j>=0;j--){
+     const [t,l]=arr[j];
+     if(l==='ja'&&j&&arr[j-1][1]==='ja'&&!/[.?!,、。？！]$/.test(arr[j-1][0])&&arr[j-1][0].length+t.length<=24)
+       arr.splice(j-1,2,[arr[j-1][0]+' '+t,'ja']);
+     if(l==='art'){
+      const chunks=t.split(/(?<=s)\s+(?=h[aeiou])/iu);
+      if(chunks.length>1)arr.splice(j,1,...chunks.map(c=>[c,l]));
+     }
+    }
+  }
+  if(config.expressive && ['v52','v53'].includes(engine)){
    for(let j=arr.length-1;j>=0;j--){
     const [sentence,code]=arr[j];
     const clauses=sentence.split(/(?<=[,;:…])(?=.{3})|(?=但是|可是|不过|然而|然今|或许|忽然|彼女頓悟|而我)/u).filter(x=>x.trim());
@@ -259,9 +276,10 @@ self.onmessage=async e=>{
    }
   }
   if(!arr.length)throw Error('No words');
-  const neuralVoice=['v50','v51','v52'].includes(engine);
+  const neuralVoice=['v50','v51','v52','v53'].includes(engine);
   const prepared=Promise.all(arr.map(async ([part,language])=>{
     let spoken=part;
+    if(engine==='v53'&&language==='zh'&&config.poemReading!=='nie')spoken=spoken.replace(/囁(?=者)/gu,'摄');
     if(config.expressive&&language==='zh'){
       spoken=spoken.replace(/(似乎|好像|我想|也许|大概|其实|我记得)(?![,.:;?!])/g,'$1,');
     }
@@ -275,23 +293,29 @@ self.onmessage=async e=>{
     return {part,spoken,language,voice};
   }));
   const isPiper=lang=>['de','ru','el','ar','cu'].includes(lang);
-  const specialized=lang=>lang==='art'||(config.specialist!==false&&(
-    (['v51','v52'].includes(engine)&&['ja','it'].includes(lang))||
-    (engine==='v52'&&(isPiper(lang)||lang==='la'))
+  const specialized=lang=>lang==='art'||((engine==='v53'||config.specialist!==false)&&(
+    (['v51','v52','v53'].includes(engine)&&['ja','it'].includes(lang))||
+    (['v52','v53'].includes(engine)&&(isPiper(lang)||lang==='la'))
   ));
   const needsBase=neuralVoice&&arr.some(([,language])=>!specialized(language));
-  const [model,segments]=await Promise.all([needsBase ? models(engine) : null,prepared]);
+  async function trainedOnly(){
+    if(!vocoders.has(engine))vocoders.set(engine,loadVocoder(engine).catch(err=>{vocoders.delete(engine);throw err}));
+    const {meta,voc}=await vocoders.get(engine);M=meta;
+    return {voc};
+  }
+  const [model,segments]=await Promise.all([needsBase?models(engine):engine==='v53'?trainedOnly():null,prepared]);
   let ys=[new Float32Array(600)],data=[];
   for(let i=0;i<arr.length;i++){
    const {part,spoken:t,language,voice:l}=segments[i];post({stage:'render',i,count:arr.length,n:0});
    let result;
    if(specialized(language)){
-    const io={collect,digest,file,session,ipa,run,vec,F,L,clean};
+    const io={collect,digest,file,session,ipa,run,vec,F,L,clean,voicedGreek:engine==='v53',speed:engine==='v53'&&language==='art'?(/[.!?]$/.test(t)?.966:1.018):1};
     if(isPiper(language)){
       try{
         const {sayPiper}=await import('./piper.mjs');
         result=await sayPiper(t,l,io);
       }catch(err){
+        if(engine==='v53')throw err;
         // Retain a complete audible phrase when a heavyweight voice cannot load.
         result=await simple(t,l,config);result.model='eSpeak · 备用';
       }
@@ -307,16 +331,29 @@ self.onmessage=async e=>{
     const local=config.expressive?{...config,rate:config.rate*(thoughtful?.947:lively?1.045:.985)}:config;
     result=neuralVoice?await neural(model,t,l,local,i,arr.length):await simple(t,l,local);
    }
+   if(engine==='v53'){
+    if(specialized(language)){
+     const mel=logMel53(result.x,inverse,windowH);
+     const spec=await run(model.voc,{mel:F(mel,[1,mel.length/100,100])});
+     result.x=clean(istft(spec.data));
+    }
+    if(language==='zh'&&/^嗖\s*一\s*下/u.test(t)){
+     const {shapeYi53}=await import('./yi53.mjs');
+     result.x=shapeYi53(result.x,t);
+    }
+    result.model='V53 · '+(result.model||'ZipVoice');
+   }
    const {x,phon}=result;
    let gap=i===arr.length-1?.16:/[.!?]$/.test(t)?.24:.105;
-   if(engine==='v52'&&i+1<arr.length){
+   if(['v52','v53'].includes(engine)&&i+1<arr.length){
     const switchLang=segments[i+1].language!==language;
     gap=/[!?]$/.test(t)?.32:/[.]$/.test(t)?.24:/[;:]$/.test(t)?.21:/[,]$/.test(t)?.145:switchLang?.083:.046;
+    if(engine==='v53'&&language==='art'&&/s$/i.test(t)&&/^h[aeiou]/i.test(segments[i+1].spoken))gap=.068;
     if(config.expressive)gap*=1.16;
    }
    if(!x.length||!phon.trim())throw Error('Missing pronunciation '+part);
    ys.push(x,new Float32Array(Math.round(hz*gap)));
-   data.push({part,lang:language,model:result.model||engine,gap,phon:part===t?phon:t+' · '+phon,sec:x.length/hz})
+   data.push({part,lang:language,trained:engine==='v53'?M.sha:undefined,model:result.model||engine,gap,phon:part===t?phon:t+' · '+phon,sec:x.length/hz})
   }
   let y=join(ys);self.postMessage({stage:'done',data,y,hz},[y.buffer]);
  }catch(error){post({stage:'error',message:String(error),detail:error.stack?.slice(0,640)})}
