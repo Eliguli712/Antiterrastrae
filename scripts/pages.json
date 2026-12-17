@@ -1,0 +1,506 @@
+[
+  {
+    "file": "CetaceanPhylogeny/atlas.html",
+    "route": "/CetaceanPhylogeny/atlas",
+    "title": "Cetacean Evolution | CetaceanPhylogeny",
+    "key": "458a9d5cdf",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/data-downloads.html",
+    "route": "/CetaceanPhylogeny/data-downloads",
+    "title": "Data and matrix downloads | CetaceanPhylogeny",
+    "key": "7835ec4c7d",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/fossil-placements.html",
+    "route": "/CetaceanPhylogeny/fossil-placements",
+    "title": "Fossil placements and matrices | CetaceanPhylogeny",
+    "key": "feb85905a2",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/kekenodontid-trees.html",
+    "route": "/CetaceanPhylogeny/kekenodontid-trees",
+    "title": "Kekenodontidae source trees | CetaceanPhylogeny",
+    "key": "ef6d46929e",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/lineage-notes.html",
+    "route": "/CetaceanPhylogeny/lineage-notes",
+    "title": "Cetacean lineages and published names | CetaceanPhylogeny",
+    "key": "a83e9e1af0",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/nomenclature.html",
+    "route": "/CetaceanPhylogeny/nomenclature",
+    "title": "鲸类中文译名与词源 · CetaceanPhylogeny",
+    "key": "134185a8d0",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/paleomap.html",
+    "route": "/CetaceanPhylogeny/paleomap",
+    "title": "Paleogeography · 720 Ma to present · CetaceanPhylogeny",
+    "key": "8b64ceb036",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/research-explorer.html",
+    "route": "/CetaceanPhylogeny/research-explorer",
+    "title": "Cetacean relatives & Miocene diversity | CetaceanPhylogeny",
+    "key": "9eef6c251a",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/research-sources.html",
+    "route": "/CetaceanPhylogeny/research-sources",
+    "title": "Research sources | CetaceanPhylogeny",
+    "key": "3ebaf9247c",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/sonification.html",
+    "route": "/CetaceanPhylogeny/sonification",
+    "title": "Evolution in sound | CetaceanPhylogeny",
+    "key": "bd86bf1ed2",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/specimen-index.html",
+    "route": "/CetaceanPhylogeny/specimen-index",
+    "title": "Numbered source-tree labels | CetaceanPhylogeny",
+    "key": "dea929e972",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "CetaceanPhylogeny/specimens.html",
+    "route": "/CetaceanPhylogeny/specimens",
+    "title": "Fossil specimen register | CetaceanPhylogeny",
+    "key": "aa9e3ec1b7",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "cv-de.html",
+    "route": "/cv-de",
+    "title": "Eliguli Han · Forschungslebenslauf | 3D-Voxelrekonstruktion und Kladistik der Wale",
+    "key": "f37af81518",
+    "cat": "RESEARCH"
+  },
+  {
+    "file": "cv-el.html",
+    "route": "/cv-el",
+    "title": "Eliguli Han · Βιογραφικὸ ἔρευνας | Τρισδιάστατη ἀνακατασκευὴ καὶ κλαδιστικὴ τῶν κητωδῶν",
+    "key": "524d2b0e76",
+    "cat": "RESEARCH"
+  },
+  {
+    "file": "cv-zh-hant.html",
+    "route": "/cv-zh-hant",
+    "title": "Eliguli Han · 研究履歷 | 古生物三維體素重建與鯨類支序分類",
+    "key": "fc1bb95d00",
+    "cat": "RESEARCH"
+  },
+  {
+    "file": "cv-zh.html",
+    "route": "/cv-zh",
+    "title": "Eliguli Han · 研究简历 | 古生物三维体素重建与鲸类支序分类",
+    "key": "cbd724e2dc",
+    "cat": "RESEARCH"
+  },
+  {
+    "file": "cv.html",
+    "route": "/",
+    "title": "Eliguli Han | NYU Research CV · Cetacean Cladistics & 3D Voxel Reconstruction",
+    "key": "8a5edab282",
+    "cat": "RESEARCH"
+  },
+  {
+    "file": "cynthiacetus-body-de.html",
+    "route": "/cynthiacetus-body-de",
+    "title": "Cynthiacetus peruvianus – 3D-Skelett eines fossilen Wals | LiveOrca",
+    "key": "78acc63e87",
+    "cat": "CYNTHIACETUS"
+  },
+  {
+    "file": "cynthiacetus-body-el.html",
+    "route": "/cynthiacetus-body-el",
+    "title": "Cynthiacetus peruvianus – 3D σκελετός απολιθωμένης φάλαινας | LiveOrca",
+    "key": "5e97b2e71c",
+    "cat": "CYNTHIACETUS"
+  },
+  {
+    "file": "cynthiacetus-body-zh.html",
+    "route": "/cynthiacetus-body-zh",
+    "title": "Cynthiacetus peruvianus 始新世古鲸三维骨架 | LiveOrca",
+    "key": "3f3ba2b33b",
+    "cat": "CYNTHIACETUS"
+  },
+  {
+    "file": "cynthiacetus-body.html",
+    "route": "/cynthiacetus-body",
+    "title": "Cynthiacetus peruvianus 3D Fossil Whale Skeleton | LiveOrca",
+    "key": "032060e91e",
+    "cat": "CYNTHIACETUS"
+  },
+  {
+    "file": "cynthiacetus-legacy-opal.html",
+    "route": "/cynthiacetus-legacy-opal",
+    "title": "Cynthiacetus peruvianus｜旧版欧珀全身骨架",
+    "key": "083fabd28b",
+    "cat": "CYNTHIACETUS"
+  },
+  {
+    "file": "cynthiacetus.html",
+    "route": "/cynthiacetus",
+    "title": "Cynthiacetus peruvianus | Digital Cranial Anatomy",
+    "key": "a9618196b9",
+    "cat": "CYNTHIACETUS"
+  },
+  {
+    "file": "design/megalodon/archive-r14.html",
+    "route": "/design/megalodon/archive-r14",
+    "title": "Otodus megalodon · Form & Force · Eliguli Han",
+    "key": "6df25b194d",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "design/megalodon/dual-scale-original-posters.html",
+    "route": "/design/megalodon/dual-scale-original-posters",
+    "title": "OTODUS / Native Surface & Structural Editions — Vrontiki Synaisthesma · Original Artwork Restored",
+    "key": "bcbcbfcaf2",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "design/megalodon/gallery.html",
+    "route": "/design/megalodon/gallery",
+    "title": "Otodus megalodon · Form & Force · Eliguli Han",
+    "key": "49fd9149f8",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "design/megalodon/legacy.html",
+    "route": "/design/megalodon/legacy",
+    "title": "Legacy · Otodus megalodon · Form & Force · Eliguli Han",
+    "key": "4807c55fcc",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "design/megalodon/studio.html",
+    "route": "/design/megalodon/studio",
+    "title": "Otodus megalodon · Chromatic study — Eliguli Han",
+    "key": "429bd6b618",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "downloads/moling-atlas/topology-v30.html",
+    "route": "/downloads/moling-atlas/topology-v30",
+    "title": "Moling Atlas · 秣陵与诸城 · 地铁轻轨等效拓扑",
+    "key": "c46724a16c",
+    "cat": "RESEARCH"
+  },
+  {
+    "file": "fea_research/high_res_meg_teeth/comparison.html",
+    "route": "/fea_research/high_res_meg_teeth/comparison",
+    "title": "Von Mises & regional Q_F | Eliguli Han",
+    "key": "e765df64e2",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "fea_research/high_res_meg_teeth/archive.html",
+    "route": "/fea_research/high_res_meg_teeth/archive",
+    "title": "Archived COMSOL solver · full 32M CT | Eliguli Han",
+    "key": "04818aa988",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "fea_research/high_res_meg_teeth/legacy-von-mises.html",
+    "route": "/fea_research/high_res_meg_teeth/legacy-von-mises",
+    "title": "Megalodon tooth · Full-resolution μCT research | Eliguli Han",
+    "key": "22149779f2",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "fea_research/high_res_meg_teeth/previous-edition.html",
+    "route": "/fea_research/high_res_meg_teeth/previous-edition",
+    "title": "Megalodon research · Von Mises & Table 9 Q | Eliguli Han",
+    "key": "8cd3419033",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "fea_research/high_res_meg_teeth/previous-pressure-case.html",
+    "route": "/fea_research/high_res_meg_teeth/previous-pressure-case",
+    "title": "Megalodon research · Von Mises & Table 9 Q | Eliguli Han",
+    "key": "1c3ae10b71",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "fea_research/high_res_meg_teeth/selectable.html",
+    "route": "/fea_research/high_res_meg_teeth/selectable",
+    "title": "Von Mises & regional Q_F | Eliguli Han",
+    "key": "d67122a163",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "antiterrastrae.html",
+    "route": "/antiterrastrae",
+    "title": "Antiterrastrae | Cetacean Biosonar and Echolocation",
+    "key": "a333a924d1",
+    "cat": "BIOSONAR"
+  },
+  {
+    "file": "neuroscience.html",
+    "route": "/neuroscience",
+    "title": "Eliguli Han | Computational Neuroscience & Perception",
+    "key": "ec438b07ac",
+    "cat": "RESEARCH"
+  },
+  {
+    "file": "publications/card.html",
+    "route": "/publications/card",
+    "title": "Full-size card · Eliguli Han",
+    "key": "15764543fe",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/kakeya-explorer.html",
+    "route": "/publications/kakeya-explorer",
+    "title": "Kakeya Fan Explorer · LiveOrca",
+    "key": "efd15d4f2e",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/library-entry.html",
+    "route": "/publications/library-entry",
+    "title": "Catalog version · Eliguli Han",
+    "key": "5ad611fbcb",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/moling-transit-topology.html",
+    "route": "/publications/moling-transit-topology",
+    "title": "Moling Atlas v30 · 河湖与轨道等效拓扑",
+    "key": "b7804b75b0",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/open-papers.html",
+    "route": "/publications/open-papers",
+    "title": "Open papers and learning visualizations · Eliguli Han",
+    "key": "75ae945be4",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/papers/K_class_q_copy_m_slot_markov_symmetry_report.html",
+    "route": "/publications/papers/K_class_q_copy_m_slot_markov_symmetry_report",
+    "title": "(K, q, m) Draw-and-Eliminate Models: Markov Chains, Martingales and Symmetry · Eliguli Han",
+    "key": "61a96d981d",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/papers/ancient-greek-semantic-dags.html",
+    "route": "/publications/papers/ancient-greek-semantic-dags",
+    "title": "Compiling Ancient Greek Semantic DAGs with Phoneme, Morpheme, and Lexeme Layers · Eliguli Han",
+    "key": "0af35ab9de",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/papers/brownian-motion-notes.html",
+    "route": "/publications/papers/brownian-motion-notes",
+    "title": "From Random Walks to Brownian Motion · Eliguli Han",
+    "key": "38a80a7c74",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/papers/cynthiacetus-v4-mount.html",
+    "route": "/publications/papers/cynthiacetus-v4-mount",
+    "title": "Modular Vertebral Articulation and Living Postures in a 1:10 Cynthiacetus peruvianus Mount with an all-PLA snap-fit build · Eliguli Han",
+    "key": "d31c5948c2",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/papers/kakeya-conditional-reduction.html",
+    "route": "/publications/papers/kakeya-conditional-reduction",
+    "title": "Compact Limits and a Conditional Maximal-Function Reduction for Kakeya-Type Carriers · Eliguli Han",
+    "key": "a99c09c23b",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/papers/massa-corporis.html",
+    "route": "/publications/papers/massa-corporis",
+    "title": "Massa Corporis et Densitas Architecturae · Eliguli Han",
+    "key": "a68b96a32c",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/papers/mathematical-probability-report.html",
+    "route": "/publications/papers/mathematical-probability-report",
+    "title": "Tennis PMFs, Pareto Tails, Fires, and Kullback–Leibler Divergence · Eliguli Han",
+    "key": "8d2e09d19b",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/papers/mathematical-statistics-practice.html",
+    "route": "/publications/papers/mathematical-statistics-practice",
+    "title": "Mathematical Statistics: Midterm 1 Practice Set and Solutions · Eliguli Han",
+    "key": "b4234ce789",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/papers/megalodon-2026-11-23-development.html",
+    "route": "/publications/papers/megalodon-2026-11-23-development",
+    "title": "Tooth-scale Stress Localisation in a µCT-derived Otodus megalodon Model · Eliguli Han",
+    "key": "df9e7a0d36",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-2026-11-25-crown-root.html",
+    "route": "/publications/papers/megalodon-2026-11-25-crown-root",
+    "title": "Tooth-scale Stress Localisation: Crown–root and 100 mm Edition · Eliguli Han",
+    "key": "b91595bd54",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-2026-11-25-ct-mechanics.html",
+    "route": "/publications/papers/megalodon-2026-11-25-ct-mechanics",
+    "title": "Tooth-scale Stress Localisation: 25 November CT and Mechanics Edition · Eliguli Han",
+    "key": "9653c2c12b",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-2026-11-25-development.html",
+    "route": "/publications/papers/megalodon-2026-11-25-development",
+    "title": "Tooth-scale Stress Localisation: 25 November Development Snapshot · Eliguli Han",
+    "key": "3b55c2ebe8",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-2026-11-25-qian-legacy.html",
+    "route": "/publications/papers/megalodon-2026-11-25-qian-legacy",
+    "title": "Tooth-scale Stress Localisation: 25 November Qian Edition · Eliguli Han",
+    "key": "d886340655",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-2026-11-25-verified-preprint.html",
+    "route": "/publications/papers/megalodon-2026-11-25-verified-preprint",
+    "title": "Tooth-scale Stress Localisation: 25 November Verified Preprint · Eliguli Han",
+    "key": "3ef1212244",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-2026-11-27-cervical-ct.html",
+    "route": "/publications/papers/megalodon-2026-11-27-cervical-ct",
+    "title": "Tooth-scale Stress Localisation: Cervical CT Edition · Eliguli Han",
+    "key": "52915773dc",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-2026-11-27-native-void-topology.html",
+    "route": "/publications/papers/megalodon-2026-11-27-native-void-topology",
+    "title": "Tooth-scale Stress Localisation: Native Void Topology Edition · Eliguli Han",
+    "key": "47d34f57e2",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-2026-11-28-fossil-cervical-compact.html",
+    "route": "/publications/papers/megalodon-2026-11-28-fossil-cervical-compact",
+    "title": "Tooth-scale Stress Localisation: 28 November Fossil and Cervical Guide Edition · Eliguli Han",
+    "key": "678dbf547e",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-2026-11-29-cavity-fracture-mapping.html",
+    "route": "/publications/papers/megalodon-2026-11-29-cavity-fracture-mapping",
+    "title": "Tooth-scale Stress Localisation: 29 November Cavity and Fracture Mapping Edition · Eliguli Han",
+    "key": "6d8f5517a4",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-20page-revised.html",
+    "route": "/publications/papers/megalodon-20page-revised",
+    "title": "Tooth-scale Stress Localisation: Expanded Revised Edition · Eliguli Han",
+    "key": "394d72b665",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-26page-recalculated.html",
+    "route": "/publications/papers/megalodon-26page-recalculated",
+    "title": "Tooth-Level Finite-Element Analysis: Recalculated Archive · Eliguli Han",
+    "key": "a85342b6d5",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-9page-report.html",
+    "route": "/publications/papers/megalodon-9page-report",
+    "title": "Tooth-scale Stress Localisation in a µCT-derived Otodus megalodon Model · Eliguli Han",
+    "key": "6621cfe577",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-current-preprint.html",
+    "route": "/publications/papers/megalodon-current-preprint",
+    "title": "Tooth-scale Stress Localisation in a µCT-derived Otodus megalodon Model · Eliguli Han",
+    "key": "f6fb9ecfb9",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/megalodon-durf-report.html",
+    "route": "/publications/papers/megalodon-durf-report",
+    "title": "Tooth-Level Finite-Element Analysis: Original DURF Report · Eliguli Han",
+    "key": "8792fe420d",
+    "cat": "PALEOBIOLOGY"
+  },
+  {
+    "file": "publications/papers/song-before-civilisation.html",
+    "route": "/publications/papers/song-before-civilisation",
+    "title": "The Song Before Civilisation / Das Lied vor der Zivilisation · Eliguli Han",
+    "key": "3af2af122a",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/reader.html",
+    "route": "/publications/reader",
+    "title": "Paper reader · Eliguli Han",
+    "key": "34045a5012",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/research-index.html",
+    "route": "/publications/research-index",
+    "title": "Research Works Directory · Eliguli Han",
+    "key": "d046e2de72",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "publications/source-to-sculpture.html",
+    "route": "/publications/source-to-sculpture",
+    "title": "Source to Sculpture · English / 中文 · LiveOrca",
+    "key": "fa827a861e",
+    "cat": "PUBLICATIONS"
+  },
+  {
+    "file": "special-projects/cenozoic/index.html",
+    "route": "/special-projects/cenozoic",
+    "title": "Cenozoic Chronicle · Evolution & Civilisation",
+    "key": "9b8dc31c3d",
+    "cat": "RESEARCH"
+  },
+  {
+    "file": "special-projects/speech.html",
+    "route": "/special-projects/speech",
+    "title": "Προσαρμογή ομιλίας · 語音擬合 — LiveOrca",
+    "key": "74ed13ffac",
+    "cat": "SPEECH LAB"
+  },
+  {
+    "file": "catalogue.html",
+    "route": "/catalogue",
+    "title": "LiveOrca · 图像索引 / Visual Index",
+    "key": "29fd19bea2",
+    "cat": "VISUAL INDEX"
+  }
+]

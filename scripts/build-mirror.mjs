@@ -39,7 +39,7 @@ function instrumentPages(directory) {
       instrumentPages(file);
     } else if (entry.isFile() && entry.name.endsWith('.html')) {
       const html = readFileSync(file, 'utf8');
-      if (html.includes(visitorScript)) continue;
+      if (html.includes(visitorScript) || ['play.html','chart.html'].includes(entry.name)) continue;
       const tag = '<script defer src="' + visitorScript + '"></script>';
       const next = /<\/head\s*>/i.test(html)
         ? html.replace(/<\/head\s*>/i, tag + '</head>')
@@ -52,3 +52,5 @@ const {speechAssets,releaseWeights} = await import('./speech-assets.mjs');
 await speechAssets(root,out);
 releaseWeights(out);
 instrumentPages(out);
+const {discover}=await import('./discover.mjs');
+discover(out);
