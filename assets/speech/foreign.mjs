@@ -56,12 +56,12 @@ export async function specialist(text,lang,io) {
   if(!cache.has(name))cache.set(name,read(name).catch(error=>{cache.delete(name);throw error}));
   return cache.get(name);
  }
- const [model,voices,phon]=await Promise.all([load('model_quantized.onnx'),load(filename),isJapanese?kanaPhones(text):io.ipa(text,lang)]);
+ const [model,voices,phon]=await Promise.all([load('model_quantized.onnx'),load(filename),isJapanese?kanaPhones(text):io.phonetic??io.ipa(text,lang)]);
  const ids=Array.from(phon,c=>vocabulary[c]).filter(x=>x!==undefined);
  if(!ids.length||ids.length>509)throw Error('Missing pronunciation');
  const offset=ids.length*256;
  const output=await io.run(model,{
   input_ids:io.vec([0,...ids,0]),style:io.F(voices.slice(offset,offset+256),[1,256]),speed:io.F(Float32Array.of(1),[1])
  });
- return {x:io.clean(output.data),phon,model:isJapanese?'Kokoro · jf_alpha':'Kokoro · if_sara'};
+ return {x:io.clean(output.data),phon,model:isJapanese?'Kokoro · jf_alpha':lang==='art'?'Aaineae · 近似':lang==='la'?'Latina · 试读':'Kokoro · if_sara'};
 }

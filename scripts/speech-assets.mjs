@@ -3,6 +3,7 @@ import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
+import {piperRoot,voices} from '../assets/speech/piper-meta.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 export async function speechAssets(root,out){
  const src=join(root,'scripts/voice-assets'),dir=join(out,'assets/speech/runtime');
@@ -46,13 +47,30 @@ export async function speechAssets(root,out){
   }
  }));
  await specialty;
+ // Load the specialist graphs in pairs so the build stays within its memory budget.
+ const queue=Object.values(voices);
+ async function mirrorVoice(){
+  while(queue.length){
+   const item=queue.shift();
+   try{
+    const r=await fetch(piperRoot+item.path,{signal:AbortSignal.timeout(58000)});
+    if(!r.ok)throw Error(String(r.status));
+    const b=Buffer.from(await r.arrayBuffer());
+    if(hash(b)!==item.sha)throw Error('checksum');
+    for(let i=0;i<b.length;i+=8000000)writeFileSync(join(dir,'piper-'+item.name+'.'+i/8000000),b.subarray(i,i+8000000));
+    console.log('Mirrored',item.name,b.length);
+   }catch(e){console.warn('Pinned voice available through fallback',item.name,e.message)}
+  }
+ }
+ await Promise.all([mirrorVoice(),mirrorVoice()]);
 }
 // A small uncompressed parameter bundle generated from the same assets actually used for inference.
 export function releaseWeights(out) {
- for(const version of ['v50','v51']) {
- const filename = version==='v50'?'voice.json':'voice-v51.json';
+ for(const version of ['v50','v51','v52']) {
+ const filename = version==='v50'?'voice.json':'voice-'+version+'.json';
  const folder=join(out,'assets/speech'),meta=JSON.parse(readFileSync(join(folder,'model',filename),'utf8'));
  const entries=['voice.json','pace.onnx','prompt.f32',...meta.spec].map(n=>['model/'+n,readFileSync(join(folder,'model',n==='voice.json'?filename:n))]);
+ if(version==='v52')for(const file of ['model/tone-v52.mjs','tone.mjs','mandarin.mjs'])entries.push([file,readFileSync(join(folder,file))]);
  entries.push(['README.txt',Buffer.from('LiveOrca '+version.toUpperCase()+' speech inference parameters\n24 kHz, mono. The prompt features are derived from synthetic V48 and V49 samples.\nConcatenate vNN.bin in the order specified by voice.json to recover the quantized Vocos graph.\nThe application also uses the public ZipVoice Distill INT8 encoder and decoder, which are distributed separately.\nSource: https://github.com/Eliguli712/Antiterrastrae/tree/main/assets/speech\n')]);
  const crcMap=Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=(c&1)?(0xedb88320^(c>>>1)):c>>>1;return c>>>0});
  let items=[],index=[],offset=0;

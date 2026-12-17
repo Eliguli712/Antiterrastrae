@@ -1,0 +1,43 @@
+"""Rebuild the separate dictionary and graphic data, using Python 3."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import struct
+import sys
+import urllib.request
+rev='bddc96d41bef78427ed0e034e9f7e31d71fd1b92'
+source=Path(__file__).parent
+target=Path(sys.argv[1]) if len(sys.argv)>1 else Path('.')
+target.mkdir(exist_ok=True,parents=True)
+
+def load(name,expected):
+    path=source/name
+    if not path.exists():
+        path.write_bytes(urllib.request.urlopen(f'https://raw.githubusercontent.com/skishore/makemeahanzi/{rev}/{name}',timeout=60).read())
+    raw=path.read_bytes()
+    assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==expected
+    return map(json.loads,raw.splitlines())
+
+dictionary=load('dictionary.txt','55c9492d36590079e1e851f98b3c46bc8733f91e')
+graphics=load('graphics.txt','ef25a9208f7c4daf942d6f12be0a0f85075d140a')
+lookup={}
+strokes=bytearray()
+for item,drawing in zip(dictionary,graphics,strict=True):
+    char=item['character']
+    assert char==drawing['character']
+    lookup[char]=[item['radical'],item['decomposition'],item['pinyin']]
+    medians=drawing['medians']
+    strokes.extend(struct.pack('<IB',ord(char),len(medians)))
+    for median in medians:
+        strokes.append(len(median))
+        for x,y in median:
+            strokes.extend([round(x/4),round((900-y)/4)])
+data=json.dumps(lookup,ensure_ascii=False,separators=(',',':')).encode()
+notice=b'2026-12-17 LiveOrca: extracted radical, IDS and reading fields from Make Me a Hanzi. See LGPL.txt.\n'
+(target/'readings.bin').write_bytes(notice+gzip.compress(data,mtime=0,compresslevel=9))
+packed=gzip.compress(strokes,mtime=0,compresslevel=9)
+for n,offset in enumerate(range(0,len(packed),440000)):
+    notice=b'2026-12-17 LiveOrca: stroke medians only, scaled to a 256-unit grid and compressed. Copyright 1999 Arphic Technology Co., Ltd. See ARPHICPL.TXT.\n'
+    (target/f'pen-{n}.bin').write_bytes(notice+packed[offset:offset+440000])
+print(len(lookup),'characters',len(packed),'compressed graphics bytes',len(strokes),'decompressed bytes')

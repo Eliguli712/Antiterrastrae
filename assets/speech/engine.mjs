@@ -1,7 +1,10 @@
+import {readHan,literary} from './literary.mjs';
+import {arcanian} from './aaineae.mjs';
+import {contextual} from './tone.mjs';
 import {refine} from './mandarin.mjs';
 import {pieces,churchSlavonic} from './language.mjs';
 import {japaneseReading} from './japanese.mjs';
-// LiveOrca V51. Inference runs in a dedicated worker with local text and no recordings.
+// LiveOrca V52. Inference runs in a dedicated worker with local text and no recordings.
 import * as ort from './runtime/ort.wasm.min.mjs';
 import './runtime/pinyin.js';
 ort.env.wasm.wasmPaths=new URL('./runtime/',import.meta.url).href;
@@ -57,7 +60,7 @@ async function sharedModels() {
  return {enc,dec,pace,prompt:new Float32Array(promptBytes.buffer)};
 }
 async function loadVocoder(version) {
- const path = version==='v51' ? 'model/voice-v51.json' : 'model/voice.json';
+ const path = version==='v50'?'model/voice.json':'model/voice-'+version+'.json';
  const meta=JSON.parse(new TextDecoder().decode(await file(path,false)));
  if(meta.synthesis.toLowerCase()!==version) throw Error('Voice manifest mismatch');
  const bytes=await collect(meta.spec.map(name=>'model/'+name));
@@ -82,10 +85,11 @@ async function phones(){
  const s=new module.eSpeakNGWorker();
  phoneEngine={s,module,names:s.list_voices().flatMap(q=>q.languages.map(l=>l.name))};return phoneEngine
 }
-async function ipa(t,l) {
+async function ipa(t,l,original=false) {
  const {s}=await phones();
  let name=l==='zh'?'cmn':l;
  if(s.set_voice(name)!==0)throw Error('Language unavailable: '+name);
+ if(original)return s.synthesize_ipa(t).ipa.trim().replace(/_/gu,'').replace(/\([a-z-]+\)/g,'').replace(/g/g,'ɡ');
  let v=s.synthesize_ipa(t).ipa.trim().replace(/_/gu,'').replace(/\n+/g,', ').replace(/\([a-z-]+\)/g,'').replace(/g/g,'ɡ').replace(/ä/g,'a').replace(/ɫ/g,'l').replace(/ɝ/g,'ɜɹ').replace(/ɽ/g,'ɾ').replace(/ɯ/g,'u');
  return v;
 }
@@ -104,6 +108,10 @@ const neutralMap={欢:'huan1',歡:'huan1',友:'you3',睛:'jing1',服:'fu2',事:'
 function splitpy(py){const u=py.slice(0,-1),init=u.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/i)?.[0]||'';return [init,u.slice(init.length),Number(py.at(-1))]}
 function chinese(txt) {
  const a=globalThis.pinyinPro.pinyin(txt,{toneType:'num',type:'array',v:true,nonZh:'consecutive',toneSandhi:true}).map(x=>x.replace(/0$/,'5'));
+ if(M.synthesis==='V52'){
+  const best=literary(txt,contextual(txt,a));
+  return [best,best,a];
+ }
  const chars=[...txt];const base=M.synthesis==='V51'?refine(txt,a):a.slice(),light=base.slice();
  for(let j=0;j<a.length;j++){
    const c=chars[j],b=chars[j-1];
@@ -132,7 +140,7 @@ async function front(text,lang){
  const add=(key)=>{if(v[key]!==undefined){a.push(v[key]);b.push(v[key])}};
  const latin=async(t,l)=>{const ip=await ipa(t,l);if(!ip.trim()||!Array.from(ip).some(c=>v[c]!==undefined&&/\p{L}/u.test(c)))throw Error('Missing pronunciation '+t);phon.push(ip);for(const c of ip)if(v[c]!==undefined){add(c);if(!/[ ,ˈˌː]/.test(c))en++}};
  if(lang==='zh'){
-   const source=zhNumber(text.replace(/泠珞/g,'灵洛').replace(/([0-9])\.([0-9])/g,'$1点$2'));
+   const source=zhNumber(readHan(text).replace(/泠珞/g,'灵洛').replace(/([0-9])\.([0-9])/g,'$1点$2'));
    for(const token of source.match(/[\p{Script=Han}]+|[a-zA-ZÀ-žΑ-ωἀ-῾А-яЁё]+|./gu)||[]){
     if(/^\p{Script=Han}/u.test(token)){
      let [normal,candidate,raw]=chinese(token);
@@ -243,10 +251,20 @@ self.onmessage=async e=>{
  try{
   const {text,lang,engine}=e.data,config={rate:1,steps:8,guide:3,seed:145,...e.data};
   const arr=pieces(text,lang);
+  if(config.expressive && engine==='v52'){
+   for(let j=arr.length-1;j>=0;j--){
+    const [sentence,code]=arr[j];
+    const clauses=sentence.split(/(?<=[,;:…])(?=.{3})|(?=但是|可是|不过|然而|然今|或许|忽然|彼女頓悟|而我)/u).filter(x=>x.trim());
+    if(clauses.length>1&&clauses.every(x=>x.trim().length>2))arr.splice(j,1,...clauses.map(x=>[x.trim(),code]));
+   }
+  }
   if(!arr.length)throw Error('No words');
-  const neuralVoice=engine==='v50'||engine==='v51';
+  const neuralVoice=['v50','v51','v52'].includes(engine);
   const prepared=Promise.all(arr.map(async ([part,language])=>{
     let spoken=part;
+    if(config.expressive&&language==='zh'){
+      spoken=spoken.replace(/(似乎|好像|我想|也许|大概|其实|我记得)(?![,.:;?!])/g,'$1,');
+    }
     if(language==='ja'){
       const digits='ゼロ イチ ニ サン ヨン ゴ ロク ナナ ハチ キュウ'.split(' ');
       spoken=await japaneseReading(part.replace(/[0-9]/g,n=>digits[Number(n)]));
@@ -256,7 +274,11 @@ self.onmessage=async e=>{
     const voice = ({cu:'ru','fr-fr':'fr'})[language] || language;
     return {part,spoken,language,voice};
   }));
-  const specialized=lang=>engine==='v51'&&config.specialist!==false&&['ja','it'].includes(lang);
+  const isPiper=lang=>['de','ru','el','ar','cu'].includes(lang);
+  const specialized=lang=>lang==='art'||(config.specialist!==false&&(
+    (['v51','v52'].includes(engine)&&['ja','it'].includes(lang))||
+    (engine==='v52'&&(isPiper(lang)||lang==='la'))
+  ));
   const needsBase=neuralVoice&&arr.some(([,language])=>!specialized(language));
   const [model,segments]=await Promise.all([needsBase ? models(engine) : null,prepared]);
   let ys=[new Float32Array(600)],data=[];
@@ -264,14 +286,37 @@ self.onmessage=async e=>{
    const {part,spoken:t,language,voice:l}=segments[i];post({stage:'render',i,count:arr.length,n:0});
    let result;
    if(specialized(language)){
-    const {specialist}=await import('./foreign.mjs');
-    result=await specialist(t,l,{collect,digest,file,session,ipa,run,vec,F,clean});
+    const io={collect,digest,file,session,ipa,run,vec,F,L,clean};
+    if(isPiper(language)){
+      try{
+        const {sayPiper}=await import('./piper.mjs');
+        result=await sayPiper(t,l,io);
+      }catch(err){
+        // Retain a complete audible phrase when a heavyweight voice cannot load.
+        result=await simple(t,l,config);result.model='eSpeak · 备用';
+      }
+    }else{
+      const {specialist}=await import('./foreign.mjs');
+      if(language==='art')io.phonetic=arcanian(t);
+      if(language==='la')io.phonetic=(await ipa(t,l)).replace(/w/g,'w').replace(/ʊ/g,'u').replace(/ɪ/g,'i').replace(/r/g,'ɾ').replace(/ɐ/g,'a').replace(/ɛ/g,'e');
+      result=await specialist(t,l,io);
+    }
    }else{
-    result=neuralVoice?await neural(model,t,l,config,i,arr.length):await simple(t,l,config);
+    const thoughtful=/[?]|想|犹豫|記憶|回想|不知|其实/.test(t);
+    const lively=/[!]|开心|快看|欢笑|太好了/.test(t);
+    const local=config.expressive?{...config,rate:config.rate*(thoughtful?.947:lively?1.045:.985)}:config;
+    result=neuralVoice?await neural(model,t,l,local,i,arr.length):await simple(t,l,local);
    }
    const {x,phon}=result;
-   ys.push(x,new Float32Array(Math.round(hz*(i===arr.length-1?.16:/[.!?]$/.test(t)?.24:.105))));
-   data.push({part,lang:language,model:result.model||engine,phon:part===t?phon:t+' · '+phon,sec:x.length/hz})
+   let gap=i===arr.length-1?.16:/[.!?]$/.test(t)?.24:.105;
+   if(engine==='v52'&&i+1<arr.length){
+    const switchLang=segments[i+1].language!==language;
+    gap=/[!?]$/.test(t)?.32:/[.]$/.test(t)?.24:/[;:]$/.test(t)?.21:/[,]$/.test(t)?.145:switchLang?.083:.046;
+    if(config.expressive)gap*=1.16;
+   }
+   if(!x.length||!phon.trim())throw Error('Missing pronunciation '+part);
+   ys.push(x,new Float32Array(Math.round(hz*gap)));
+   data.push({part,lang:language,model:result.model||engine,gap,phon:part===t?phon:t+' · '+phon,sec:x.length/hz})
   }
   let y=join(ys);self.postMessage({stage:'done',data,y,hz},[y.buffer]);
  }catch(error){post({stage:'error',message:String(error),detail:error.stack?.slice(0,640)})}

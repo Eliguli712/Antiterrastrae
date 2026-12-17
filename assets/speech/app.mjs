@@ -1,30 +1,12 @@
-import {compose,excerpts} from './poems.mjs';
+import {reader} from './reader.mjs';
 import {pieces,churchSlavonic} from './language.mjs';
 import {styles,shape,wav,nasalize} from './color.mjs';
 const $=id=>document.getElementById(id), create=t=>document.createElement(t);
 const base='/assets/speech/tests/', initial=$('script').value;
-let theme=0, variant=0, composed=initial;
+
 const recent = new Map();
-const fitted = engine => engine==='v51'||engine==='v50';
-function example() {
- composed=compose($('language').value,theme,variant);
- $('script').value=composed;
- for(const [index,button] of Array.from($('examples').children).entries()){
-   if(index<excerpts.length) button.setAttribute('aria-pressed',String(theme===index));
- }
- input();
-}
-function chooseExample(title,index) {
- const button=create('button');
- button.textContent=title;
- button.onclick=()=>{
-  if(index===excerpts.length)variant=(variant+1)%6;
-  else {theme=index;variant=0}
-  example();
- };
- $('examples').append(button);
-}
-let raw,samples,hz=24000,position=0,playing=false,ctx,src,startTime,link,worker,generating=false,frame,newCount=0,primaryName='V51',activePrompt=initial;
+const fitted = engine => ['v52','v51','v50'].includes(engine);
+let raw,samples,hz=24000,position=0,playing=false,ctx,src,startTime,link,worker,generating=false,frame,newCount=0,primaryName='V52',activePrompt=initial;
 const sliders=['speed','energy','electric'],osc=$('scope');
 const preset=()=>sliders.map(s=>Number($(s).value));
 function message(s){$('msg').textContent=s}
@@ -33,21 +15,24 @@ function defaults(){
  const engine=$('engine').value;const nat=engine==='native';$('nativeOptions').hidden=!nat;$('stylepanel').hidden=nat;
  $('speak').textContent=nat?'使用设备朗读':'生成并朗读';
  const cantonese=$('language').querySelector('[value=yue]');
- cantonese.disabled=engine==='v50';$('specialLabel').hidden=engine!=='v51';$('qualityLabel').hidden=!fitted(engine);
- if(cantonese.disabled&&$('language').value==='yue'){$('language').value='zh';if($('script').value===composed)example()}
+ cantonese.disabled=engine==='v50';$('specialLabel').hidden=!['v51','v52'].includes(engine);$('expressionLabel').hidden=engine!=='v52';$('qualityLabel').hidden=!fitted(engine);
+ if(cantonese.disabled&&$('language').value==='yue'){$('language').value='zh';input()}
  const l=$('language').value;
  let foreign=!['auto','zh','en-us'].includes(l);
- if(engine==='v51'&&$('specialist').checked&&['it','ja'].includes(l)){message('首次加载约 93 MB 的 Kokoro 专用声线，在设备上合成。此声线不使用步数设置。');return}
+ if(l==='art'){if(engine!=='v52'){$('engine').value='v52';return defaults()}message('Arcaniaei Aaineae · 试读。未规定的重音和辅音采用暂定读法。');return}
+ if(['v51','v52'].includes(engine)&&$('specialist').checked&&['it','ja'].includes(l)){message('首次加载约 93 MB 的 Kokoro 专用声线，在设备上合成。此声线不使用步数设置。');return}
  if(!nat&&l==='cu'){message('古教会斯拉夫语按历史字母转写后，以俄语语音近似试读。');return}
  message(nat?'使用浏览器或系统声音，发音语言取决于设备的语音包。':engine==='quick'?'快速预读使用独立的 eSpeak 声音。首次加载约 24 MB。':foreign?'跨语种试读有口音，建议与设备语音对照。首次使用需加载模型。':'在设备上生成新声音。首次需下载约 155 MB，语速与效果可在生成后调整。')
 }
 function input(){let n=[...$('script').value].length;$('count').textContent=n+' 字符';$('speak').disabled=!$('script').value.trim()||generating}
-[...excerpts,'换一句 ↻'].forEach(chooseExample);
-$('script').oninput=input;
 $('engine').onchange=defaults;
 $('specialist').onchange=defaults;
-$('language').onchange=()=>{if($('script').value===composed)example();defaults()};
-example();defaults();
+reader({input,defaults,message});
+$('language').value='auto';defaults();
+$('hanGuide').addEventListener('toggle',async function openGuide(){
+ if(!this.open)return;this.removeEventListener('toggle',openGuide);
+ try{(await import('./han.mjs')).initHan();this.ontoggle()}catch{$('hanHint').textContent='未能载入笔顺工具。'}
+});
 function draw(){
  const c=osc.getContext('2d'),d=Math.min(2,window.devicePixelRatio||1),w=osc.clientWidth,h=osc.clientHeight;
  if(osc.width!==Math.round(w*d)||osc.height!==Math.round(h*d)){osc.width=Math.round(w*d);osc.height=Math.round(h*d)}
@@ -80,9 +65,9 @@ function seek(r){if(!samples)return;let q=playing;pause();position=Math.max(0,Ma
 osc.onclick=e=>seek(e.offsetX/osc.clientWidth);
 osc.onkeydown=e=>{if(!samples)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();seek((position+(e.key==='ArrowLeft'?-.2:.2))*hz/samples.length)}};
 function refresh(){
- let p=preset(),z=styles[$('finish').value]||p;
+ let p=preset(),z=[...(styles[$('finish').value]||p)];z[0]=p[0];
  sliders.forEach((s,j)=>{$(s).nextElementSibling.textContent=j===0?(p[j]/100).toFixed(2)+'×':p[j]+'%'});
- for(let b of $('presets').children)b.setAttribute('aria-pressed',String(styles[b.textContent].every((x,i)=>p[i]===x)));
+ for(let b of $('presets').children)b.setAttribute('aria-pressed',String(styles[b.textContent].every((x,i)=>i===0||p[i]===x)));
  if(!raw)return;
  let q=playing;pause();let relative=samples?position*hz/samples.length:0;
  samples=p.every((n,j)=>n===styles['自然'][j]&&n===z[j])?raw:shape(raw,hz,p,z);
@@ -91,18 +76,21 @@ function refresh(){
  if(link)URL.revokeObjectURL(link);link=URL.createObjectURL(wav(samples,hz));$('wavefile').href=link;$('wavefile').download=primaryName+'_'+activePrompt.replace(/[^\p{L}\p{N}]/gu,'').slice(0,16)+'.wav';$('wavefile').hidden=false;$('play').disabled=false;
  if(q)play();else draw();
 }
-for(const [k,v] of Object.entries(styles)){let b=create('button');b.textContent=k;b.onclick=()=>{sliders.forEach((s,j)=>$(s).value=v[j]);refresh()};$('presets').append(b);$('finish').add(new Option(k,k))}
+for(const [k,v] of Object.entries(styles)){let b=create('button');b.textContent=k;b.onclick=()=>{sliders.slice(1).forEach((s,j)=>$(s).value=v[j+1]);refresh()};$('presets').append(b);$('finish').add(new Option(k,k))}
+const speedKey='liveorca.speech.speed';
+try{const v=Number(localStorage.getItem(speedKey));if(v>=75&&v<=125)$('speed').value=v}catch{}
+$('setDefault').onclick=()=>{try{localStorage.setItem(speedKey,$('speed').value);message('默认语速已保存为 '+(Number($('speed').value)/100).toFixed(2)+'×。')}catch{message('浏览器未开启本机存储，语速仅本次生效。')}};
 $('nasal').onchange=refresh;
-for(let s of sliders)$(s).oninput=refresh;$('finish').onchange=refresh;$('reset').onclick=()=>{$('nasal').checked=false;$('finish').value='same';$('presets').firstElementChild.click()};refresh();
+for(let s of sliders)$(s).oninput=refresh;$('finish').onchange=refresh;$('reset').onclick=()=>{$('speed').value=100;$('nasal').checked=false;$('finish').value='same';$('presets').firstElementChild.click()};refresh();
 function setSound(x,t,name,label,rate=24000){
- pause();position=0;$('reuse').hidden=false;raw=x;hz=rate;activePrompt=t;primaryName=name;
+ pause();position=0;$('reuse').hidden=false;raw=x;hz=rate;activePrompt=t;primaryName=name.replace(/[^a-zA-Z0-9_.-]+/g,'_').slice(0,58);
  $('source').textContent=label;$('rate').textContent=(hz/1000)+' kHz';$('caption').textContent=t;$('playingtext').textContent=label;$('modelinfo').textContent=name+' · '+(x.length/hz).toFixed(2)+' 秒原声';refresh()
 }
 async function preview(){
- let r=await fetch(base+'mirror-v51.wav');if(!r.ok)throw Error('missing');
+ let r=await fetch(base+'mirror-v52.wav');if(!r.ok)throw Error('missing');
  let buf=await r.arrayBuffer();if(newCount)return;let v=new DataView(buf),p=12;
  while(p+8<buf.byteLength&&v.getUint32(p,false)!==0x64617461)p+=8+v.getUint32(p+4,true);
- const pcm=Float32Array.from(new Int16Array(buf,p+8),x=>x/32768);setSound(pcm,initial,'V51','鏡塔残響 · V51')
+ const pcm=Float32Array.from(new Int16Array(buf,p+8),x=>x/32768);setSound(pcm,initial,'V52','鏡塔残響 · V52')
 }
 preview().catch(()=>message('主句暂未加载。可直接输入文字生成。'));
 $('reuse').onclick=()=>{$('script').value=activePrompt;input();$('script').focus()};
@@ -135,7 +123,7 @@ function voices(){
  if([...$('native').options].some(q=>q.value===keep))$('native').value=keep
 }
 voices();speech?.addEventListener?.('voiceschanged',voices);
-function busy(yes){generating=yes;for(const id of ['quality','specialist','hesitate','importButton','reuse'])$(id).disabled=yes;$('cancel').hidden=!yes;$('load').hidden=!yes;$('engine').disabled=yes;$('language').disabled=yes;$('script').readOnly=yes;for(let e of $('examples').children)e.disabled=yes;input()}
+function busy(yes){generating=yes;for(const id of ['quality','specialist','hesitate','expressive','workChoice','passage','nextPassage','importButton','reuse'])$(id).disabled=yes||(id==='nextPassage'&&$('passage').options.length<2);$('cancel').hidden=!yes;$('load').hidden=!yes;$('engine').disabled=yes;$('language').disabled=yes;$('script').readOnly=yes;for(let e of $('examples').children)e.disabled=yes;input()}
 function progress(n){$('load').firstElementChild.style.width=(n*100)+'%';$('load').setAttribute('aria-valuenow',Math.round(n*100))}
 let nativeToken=0;
 function native(t,l){
@@ -154,7 +142,7 @@ function native(t,l){
   const voice=preferred&&supports(preferred)?preferred:all.find(supports);
   if(!voice){busy(false);message('设备缺少 '+lang+' 语音。请改用拟合声线或快速预读。');return}
   const u=new SpeechSynthesisUtterance(lang==='cu'?churchSlavonic(text):text);
-  u.voice=voice;u.lang=voice.lang;u.onend=()=>next(i+1);
+  u.rate=Number($('speed').value)/100;u.voice=voice;u.lang=voice.lang;u.onend=()=>next(i+1);
   u.onerror=()=>{if(vt===nativeToken){busy(false);message('设备未能朗读。可改用快速预读。')}};
   progress((i+.1)/lines.length);message('设备朗读中 · '+voice.name);speech.speak(u)
  }
@@ -174,19 +162,19 @@ $('speak').onclick=()=>{
  if($('hesitate').checked){
   try{
    const primary=pieces(text,lang)[0]?.[1];
-   const filler={zh:'嗯，',ja:'ええと、','en-us':'Um, ',de:'Ähm, ',ru:'Эм, ',it:'Ehm, ',el:'Εμ, ',grc:'Ὦ, ',la:'Ah, ',cu:'О, ',ar:'أمم، ',ko:'음, ',hi:'अम्, ',yue:'嗯，'}[primary]||'Hm, ';
+   const filler={zh:'嗯，',ja:'ええと、','en-us':'Um, ',de:'Ähm, ',ru:'Эм, ',it:'Ehm, ',el:'Εμ, ',grc:'Ὦ, ',la:'Ah, ',cu:'О, ',ar:'أمم، ',ko:'음, ',hi:'अम्, ',yue:'嗯，',art:'Ah, '}[primary]||'Hm, ';
    spoken=filler+spoken;
   }catch(error){fail(String(error));return}
  }
  if(engine==='native'){native(spoken,lang);return}
- const specialist=$('specialist').checked;
+ const specialist=$('specialist').checked,expressive=engine==='v52'&&$('expressive').checked;
  const caption=spoken;
- const key=JSON.stringify([engine,lang,spoken,steps,specialist]);
+ const key=JSON.stringify([engine,lang,spoken,steps,specialist,expressive]);
  function complete(m,reused){
    busy(false);
-   const name=fitted(engine)?[...new Set(m.data.map(d=>d.model?.startsWith('Kokoro')?d.model:engine.toUpperCase()))].join(' + '):'eSpeak';
-   setSound(m.y,caption,name,(reused?'本次缓存 · ':'刚刚生成 · ')+name,m.hz);
-   $('pron').textContent=m.data.map(d=>d.lang+'   '+d.phon).join(' / ');
+   const name=fitted(engine)?[...new Set(m.data.map(d=>d.model&&d.model!==engine?d.model:engine.toUpperCase()))].join(' + '):'eSpeak';
+   setSound(m.y,caption,name,(reused?'本次缓存 · ':'刚刚生成 · ')+(name.length>30?engine.toUpperCase()+' · 多语混读':name),m.hz);
+   $('pron').textContent=m.data.map(d=>d.lang+' · '+d.model+'   '+d.phon).join(' / ');
    message((reused?'已复用':'已生成')+' '+m.data.length+' 段。可调整音色、试听或下载 WAV。');play();
  }
  if(recent.has(key)){complete(recent.get(key),true);return}
@@ -212,7 +200,7 @@ $('speak').onclick=()=>{
   spoken=spoken.normalize('NFKC').replace(/([0-9]+(?:[.][0-9]+)?)%/g,'百分之$1')
    .replace(/([0-9]+)[.]([0-9]+)/g,(_,a,b)=>a+'点'+[...b].map(k=>num[k]).join(''));
  }
- worker.postMessage({engine,lang,specialist,text:spoken,rate:1,steps,seed:145})
+ worker.postMessage({engine,lang,specialist,expressive,text:spoken,rate:1,steps,seed:145})
  }catch(e){fail(String(e))}
 };
 let records=[],visible=[],currentPage=0,perPage=8,token=0,listLink,auto=false,current=-1;
@@ -259,10 +247,15 @@ async function listenRow(i){
 }
 listener.onended=()=>{if(auto&&current>=0&&current+1<visible.length)listenRow(current+1);else auto=false};
 $('series').onclick=()=>{auto=true;listenRow(currentPage*perPage)};
+let perfect=new Set();$('perfect').onchange=filter;
 function filter(){closeList();const s=$('search').value.trim().toLowerCase(),v=$('version').value;
- visible=records.filter(r=>(!v||v===r[0])&&r.slice(0,4).join(' ').toLowerCase().includes(s));currentPage=0;display()}
+ visible=records.filter(r=>(!$('perfect').checked||perfect.has(r[3]))&&(!v||v===r[0])&&r.slice(0,4).join(' ').toLowerCase().includes(s));currentPage=0;display()}
 $('version').onchange=filter;$('search').oninput=filter;$('prev').onclick=()=>{currentPage--;display()};$('next').onclick=()=>{currentPage++;display()};
 for(let [file,name,caption] of [
+ ['switch52.mp3','六语切换 · V51 与 V52','夜明けに 東京，海风里 hello, κόσμε! Una voce in nocte'],
+ ['kitten52.mp3','小猫在追自己的影子。','V51 与 V52 · 轻声对照'],
+ ['anemo52.mp3','Arcaniaei Aaineae','Anemo · 第 7 页序句试读'],
+ ['swoosh52.mp3','嗖一下波动的多层协波','V51 与 V52 · 原句对照'],
  ['compare.mp3','我真的超级喜欢泠珞','V44 至 V50 · 同句七版'],
  ['endings.mp3','句尾修复前后','五组对照 · 每组先 V48 后 V49'],
  ['morph.mp3','从自然到活泼','同一段话 · 原声、渐变、微电流'],
@@ -275,8 +268,8 @@ for(let [file,name,caption] of [
  const btn=create('button'),h=create('strong'),sub=create('span');h.textContent='▶　'+name;sub.textContent=caption;
  btn.append(h,sub);btn.onclick=()=>{closeList();listen(base+file,name,caption)};$('compare').append(btn)
 }
-Promise.all(['new.json','clips.json'].map(k=>fetch(base+k).then(r=>r.json()))).then(a=>{
- records=a.flat();$('archivecount').textContent=records.length+' 条可试听记录';
+Promise.all(['correct-v52.json','v52.json','new.json','clips.json'].map(k=>fetch(base+k).then(r=>r.json()))).then(a=>{
+ perfect=new Set(a.shift());records=a.flat();$('archivecount').textContent=records.length+' 条可试听记录';
  for(let v of new Set(records.map(x=>x[0])))$('version').add(new Option(v,v));
  filter()
 }).catch(()=>{$('archivecount').textContent='请刷新页面以重新加载样例。'});

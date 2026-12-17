@@ -1,6 +1,6 @@
 // Script boundaries survive even when the selector supplies a preferred language.
 // A preference disambiguates scripts shared by several supported languages.
-const latinLanguages = new Set(['en-us','en','de','it','la','fr-fr','fr','es','pt-br','tr','nl','sv','pl']);
+const latinLanguages = new Set(['art','en-us','en','de','it','la','fr-fr','fr','es','pt-br','tr','nl','sv','pl']);
 const scriptRules = [
   [/\p{Script=Latin}/u, 'latin'],
   [/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々]/u, 'cjk'],
@@ -39,6 +39,7 @@ function languageOf(script, text, preferred) {
   switch (script) {
     case 'latin': {
       if (latinLanguages.has(preferred)) return preferred;
+      if (/\b(?:anemo|iterrgunt|rovesciatoie|euggunt|candelias|aaineae|suspensias|arcaniaei|atretchgent|lanternias|receptaculus)\b/i.test(text)) return 'art';
       if (/\b(the|this|there|to|for|my|your|is|are|was|hello|and|a)\b/i.test(text)) return 'en-us';
       const match = languageHints.find(([, pattern]) => pattern.test(text));
       return match?.[0] || 'en-us';
@@ -84,8 +85,10 @@ function chunks(text, lang) {
   return parts;
 }
 
-const explicitLanguages = new Set(['en-us','zh','de','ru','it','el','grc','cu','la','ja','yue','fr-fr','es','ko','pt-br','hi','ar','tr','nl','sv','pl','uk']);
+const explicitLanguages = new Set(['art','en-us','zh','de','ru','it','el','grc','cu','la','ja','yue','fr-fr','es','ko','pt-br','hi','ar','tr','nl','sv','pl','uk']);
 export function pieces(raw, lang = 'auto') {
+  // A Chinese transliteration in the author's editions ends with a single katakana.
+  if(lang==='zh'||lang==='auto')raw=raw.replace(/伊卡洛ス/g,'伊卡洛斯');
   const result=[];
   let cursor=0;
   for(const match of raw.matchAll(/\[([a-z]{2,3}(?:-[a-z]{2})?)\]([\s\S]*?)\[\/\1\]/gi)){
@@ -96,6 +99,11 @@ export function pieces(raw, lang = 'auto') {
     cursor=match.index+match[0].length;
   }
   result.push(...splitScripts(raw.slice(cursor),lang));
+  // Preserve punctuation just outside closing tags as a phrase boundary.
+  for(let i=1;i<result.length;i++){
+    const lead=result[i][0].match(/^[,.!?;:]+/);
+    if(lead){result[i-1][0]+=lead[0];result[i][0]=result[i][0].slice(lead[0].length).trim()}
+  }
   return result;
 }
 function splitScripts(raw, lang) {
@@ -112,7 +120,11 @@ function splitScripts(raw, lang) {
     const text = current.trim();
     if (text) {
       const language = languageOf(script, text, lang);
-      result.push(...chunks(text, language));
+      if(script==='latin'&&!latinLanguages.has(lang)){
+        // Anchor distinctive short phrases even when two Latin scripts meet.
+        const runs=text.split(/(?=\b(?:in (?:nocte|caelo|terra|aeternum)|ad astra|per aspera|lux (?:lunae|aeterna)|una voce|guten (?:tag|morgen)|ciao|hello|bonsoir|salve)\b)/iu);
+        for(const run of runs)if(run.trim())result.push(...chunks(run,languageOf('latin',run,lang)));
+      }else result.push(...chunks(text,language));
     }
     script = '';
     current = '';
@@ -121,6 +133,14 @@ function splitScripts(raw, lang) {
   for (let i = 0; i < chars.length; i++) {
     const char = chars[i];
     const next = scriptOf(char);
+    if(script==='cjk'&&next==='cjk'&&/[,;:]\s*$/.test(current)&&lang==='auto'){
+      const following=chars.slice(i).join('').split(/[,;:.!?\s]/)[0];
+      if(/[ぁ-ヿ]/u.test(current)!==/[ぁ-ヿ]/u.test(following))flush();
+    }
+    if(script==='cjk'&&next==='cjk'&&lang==='auto'&&/\s$/.test(current)&&/[ぁ-ヿ]/u.test(current)){
+      const following=chars.slice(i).join('').split(/[,;:.!?\s]/)[0];
+      if(/[风里说这会对来见听国发门语汉书车么多层]/u.test(following)&&!/[ぁ-ヿ]/u.test(following))flush();
+    }
     if (next && script && next !== script) flush();
     if (next) script = next;
     current += char;

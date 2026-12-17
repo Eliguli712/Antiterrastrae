@@ -32,3 +32,17 @@ h2{font-size:clamp(29px,3.5vw,40px);font-weight:600;letter-spacing:.01em}.sectio
 .effects{padding-top:6px}.examples button[aria-pressed=true]{background:var(--wash);color:var(--blue);border-color:#c1bdf4}
 #examples button:last-child{margin-left:auto;color:var(--blue);background:transparent}
 @media(max-width:480px){.modes>label:first-child{gap:6px}.modes select{width:100px}.modes{gap:6px}.caption{font-size:14px}.editor .examples button{padding-inline:8px}}
+.passages,.brushTools,.speedTools,#hanzis{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.passages{display:grid;grid-template-columns:1fr 1.2fr auto;margin:12px 0}
+.passages select{font-size:13px;min-width:0;width:100%;padding:7px 9px;text-overflow:ellipsis}
+.passages button,.brushTools button{white-space:nowrap}.modes{flex-wrap:wrap}
+#translationInfo:empty{display:none}.speedTools{font-size:12px;color:var(--muted);margin:2px 0 10px}.perfect{margin:0 0 14px}
+#hanzis{gap:5px;max-height:150px;overflow:auto;margin:14px 0}
+#hanzis button{border:1px solid var(--line);background:white;border-radius:7px;font-size:17px;width:36px;height:36px;padding:0}
+#hanzis button[aria-pressed=true]{background:var(--blue);color:white}
+#hanView:not([hidden]){display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:24px;align-items:center;margin:12px 0 18px}
+#hanView p{margin:5px 0}#character{font-size:18px}#hanGuide a{font-size:12px;color:var(--muted)}
+#brush{width:100%;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:linear-gradient(90deg,transparent 49.6%,#efedf5 50%,transparent 50.4%),linear-gradient(transparent 49.6%,#efedf5 50%,transparent 50.4%),#fff}
+#source{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}#rate{white-space:nowrap}#playingtext,#modelinfo,#pron,#caption,.clip span{overflow-wrap:anywhere}
+#caption{max-height:120px;overflow:auto}#workChoice,#passage,#language,#engine{max-width:100%;min-width:0}
+@media(max-width:570px){.passages{grid-template-columns:1fr auto}.passages #workChoice{grid-column:1/-1}#hanView:not([hidden]){grid-template-columns:1fr;gap:12px}#brush{max-width:164px}#hanView p{font-size:14px}}

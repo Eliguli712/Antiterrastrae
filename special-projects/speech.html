@@ -2,7 +2,7 @@
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f8f5">
 <title>Προσαρμογή ομιλίας · 語音擬合 — LiveOrca</title>
-<meta name="description" content="在浏览器中合成普通话和多语种语音，试听 V51 的原声、活力、轻柔和电流音，比较训练记录及逐句数据。">
+<meta name="description" content="在浏览器中合成普通话和多语种语音，试听 V52 的原声、活力、轻柔和电流音，比较训练记录及逐句数据。">
 <link rel="canonical" href="https://liveorca.com/special-projects/speech">
 <meta property="og:image" content="https://liveorca.com/assets/speech/cover.svg">
 <link rel="stylesheet" href="/assets/speech/page.css">
@@ -16,21 +16,23 @@
 <div class="studio">
 <div class="editor">
 <div class="row"><label for="script">输入文本</label><span class="mono" id="count"></span></div>
-<textarea id="script" rows="4" spellcheck="false" aria-label="输入想听的内容" placeholder="输入一句话，也可以粘贴一段文字。">风穿过镜塔。水晶鲸游过星海。</textarea>
+<div class="passages"><select id="workChoice" aria-label="作品与版本"></select><select id="passage" aria-label="原文段落"></select><button id="nextPassage" class="link">下一段 →</button></div>
+<textarea id="script" rows="4" spellcheck="false" aria-label="输入想听的内容" placeholder="输入一句话，也可以粘贴一段文字。">風、此重層世界最古囁者。辺境峡谷哮来幾百層、浮山倒懸城塞貫嘶、終「她」居処、硝子塔至。</textarea>
 <div class="examples" id="examples" aria-label="选取作品意象"></div>
+<div id="translationInfo" class="hint" role="status"></div>
 <div class="selections">
-<label>语言<select id="language"><option value="auto">自动识别</option><option value="zh">中文 · 普通话</option><option value="en-us">English · US</option><option value="el">Ελληνικά</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="la">Latina · 拉丁语</option><option value="grc">古希腊语 · 试读</option><option value="cu">古教会斯拉夫语 · 近似</option><option value="fr-fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="ko">한국어</option><option value="pt-br">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="yue">粵語</option></select></label>
-<label>合成方式<select id="engine"><option value="v51">智能合成 · V51</option><option value="v50">对照声线 · V50</option><option value="native">设备语音</option><option value="quick">快速预读 · eSpeak</option></select></label>
+<label>语言<select id="language"><option value="auto">自动识别</option><option value="zh">中文 · 普通话</option><option value="en-us">English · US</option><option value="el">Ελληνικά</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="art">Arcaniaei Aaineae · 试读</option><option value="la">Latina · 拉丁语</option><option value="grc">古希腊语 · 试读</option><option value="cu">古教会斯拉夫语 · 近似</option><option value="fr-fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="ko">한국어</option><option value="pt-br">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="yue">粵語</option></select></label>
+<label>合成方式<select id="engine"><option value="v52">智能合成 · V52</option><option value="v51">对照声线 · V51</option><option value="v50">对照声线 · V50</option><option value="native">设备语音</option><option value="quick">快速预读 · eSpeak</option></select></label>
 </div>
-<div class="modes"><label id="qualityLabel">推理速度<select id="quality"><option value="8">精细 · 8 步</option><option value="4">加速 · 4 步</option></select></label><label class="switch"><input type="checkbox" id="hesitate">犹豫与停顿</label></div>
-<label class="switch" id="specialLabel"><input type="checkbox" id="specialist" checked>日语和意大利语优先用专用声线</label>
+<div class="modes"><label id="qualityLabel">推理速度<select id="quality"><option value="8">精细 · 8 步</option><option value="4">加速 · 4 步</option></select></label><label class="switch" id="expressionLabel"><input type="checkbox" id="expressive">语境停顿</label><label class="switch"><input type="checkbox" id="hesitate">犹豫语气</label></div>
+<label class="switch" id="specialLabel"><input type="checkbox" id="specialist" checked>优先使用对应语言的专用声线</label>
 <div id="nativeOptions" hidden><label>本机可用声音<select id="native"></select></label></div>
 <div class="actions"><button class="primary" id="speak"><span aria-hidden="true">◖))</span> 生成并朗读</button><button class="cancel" id="cancel" hidden>停止</button></div>
 <div id="load" role="progressbar" aria-label="合成进度" hidden><div></div></div>
 <p id="msg" class="hint" role="status" aria-live="polite"></p></div>
 <div class="output">
 <div class="monitor">
- <div class="row"><span class="source" id="source">鏡塔残響 · V51</span><span class="mono" id="rate">24 kHz</span></div>
+ <div class="row"><span class="source" id="source">鏡塔残響 · V52</span><span class="mono" id="rate">24 kHz</span></div>
  <div class="canvas"><canvas id="scope" role="slider" aria-label="播放进度" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas></div>
  <div class="row player"><button class="play" id="play" aria-label="播放" disabled>▶</button><span id="time" class="mono">0.00 / 0.00 s</span><a id="wavefile" download="LiveOrca.wav" hidden>下载 WAV ↓</a></div>
 </div>
@@ -39,23 +41,33 @@
  <div class="row"><b>声音表现</b><button class="link" id="reset">恢复原声</button></div>
  <div id="presets"></div>
  <label class="slider">语速<input type="range" id="speed" min="75" max="125" value="100"><output for="speed"></output></label>
+ <div class="row speedTools"><span>变速保留音高</span><button id="setDefault" class="link">设为默认语速</button></div>
  <label class="slider">活力<input type="range" id="energy" min="0" max="100" value="0"><output for="energy"></output></label>
  <label class="slider">电流音<input type="range" id="electric" min="0" max="100" value="0"><output for="electric"></output></label>
  <div class="row effects"><label class="switch"><input type="checkbox" id="nasal">轻鼻音</label><button class="link" id="importButton">导入音频 ↗</button><input id="importAudio" type="file" accept="audio/*" hidden></div>
  <label class="fade">句尾渐变到<select id="finish"><option value="same">保持当前音色</option></select></label>
 </div></div></div>
-<div class="help"><span id="playingtext">风穿过镜塔。水晶鲸游过星海。</span><span id="modelinfo">V51 · 浏览器本地推理</span></div>
+<div class="help"><span id="playingtext">風、此重層世界最古囁者。辺境峡谷哮来幾百層、浮山倒懸城塞貫嘶、終「她」居処、硝子塔至。</span><span id="modelinfo">V52 · 浏览器本地推理</span></div>
+<details class="guide" id="hanGuide"><summary>汉字笔顺、字形与读音</summary>
+<p id="hanHint">正在加载字库…</p><div id="hanzis"></div>
+<div id="hanView" hidden><canvas id="brush" width="512" height="512" aria-label="笔顺示意"></canvas>
+<div><b id="character"></b><p id="structure"></p><p id="phone"></p><p id="other"></p>
+<div class="brushTools"><button class="link" id="drawStroke">播放笔顺</button><button id="nextStroke" class="link">下一笔</button><span id="strokeCount"></span></div></div></div>
+<a href="/assets/speech/han/NOTICE.txt">字库来源与许可 ↗</a></details>
 <details class="guide"><summary>读音、下载与隐私</summary>
-<p>V51 与 V50 共用基础模型。首次使用约需 155 MB 模型和运行文件，部分语言还需约 24 MB 的发音词典。模型在浏览器中运行，导入的音频仅在本机解码，用于波形预览、音色调整和导出。运行速度取决于设备。设备语音由浏览器或系统提供，可能使用其在线服务。设备语音无法导出 WAV。</p>
-<p>普通话与英语优先使用拟合声线。智能合成按需为日语和意大利语加载 Kokoro 专用声线（首次约 93 MB），音色会改变。关闭专用声线即可用拟合声线试读。其他语言经国际音标转写后试读，可能有明显口音或音节错误。自动识别对混合语言和短文本有局限，可以直接选择语言。长文本会拆句合成。设备内存不足时，可选快速预读。快速预读使用 eSpeak NG 的独立合成音。</p>
+<p>原文菜单收录《鏡塔残響》分词版、标点版与三组诗稿，可逐段或整篇朗读。切换语言可查看首段译文和主题例句。自写文本仅在设备支持相应翻译时转换。语境停顿按标点、转折和疑问语气调整节奏。默认语速只保存在本机。</p>
+<p>Arcaniaei Aaineae 试读收录第 5、7、8、11 页的六组选段。按五元音、不重读末音节和词首变化处理。多音节词暂取倒数第二音节重读，采用近似音色。两种拼法均可试听，尚无参考录音确认读音。</p>
+<p>V52、V51 与 V50 共用基础模型。首次使用约需 155 MB 模型和运行文件，部分语言还需约 24 MB 的发音词典。模型在浏览器中运行，导入的音频仅在本机解码，用于波形预览、音色调整和导出。运行速度取决于设备。设备语音由浏览器或系统提供，可能使用其在线服务。设备语音无法导出 WAV。</p>
+<p>普通话与英语优先使用拟合声线。V52 按需为日语、意大利语、拉丁语和人造语加载 Kokoro（首次约 93 MB），德、俄、希腊、阿拉伯语可加载 Piper 声线（每种约 63 MB），切换时音色会改变。关闭专用声线可用拟合声线试读，人造语始终使用专用声线。其他语言经国际音标转写后试读，可能有明显口音或音节错误。自动识别对混合语言和短文本有局限，可以直接选择语言。长文本会拆句合成。设备内存不足时，可选快速预读。快速预读使用 eSpeak NG 的独立合成音。</p>
 <p>例句取材于《鏡塔残響》《燭》和诗稿。选择语言后，按主题或“换一句”组合对应译句。古教会斯拉夫语使用历史字母转写和俄语近似读法。古希腊语使用 grc 读音。日语汉字通过本地词典转为假名，纯汉字文本请手动选择日语。混读时可以标出同一文字系统中的不同语言，例如 [ja]東京[/ja]，或 [it]Una voce[/it] [la]in nocte[/la]。</p>
-<p>“犹豫与停顿”会加入对应语言的语气词。精细模式使用 8 步推理，加速模式使用 4 步，音质可能不同。默认试听使用已生成的 WAV。“生成并朗读”会按输入文本重新推理。语速、活力、电流音及句尾渐变调整当前波形，下载文件包含这些效果。下方测量采用未加风格效果的输出。</p>
+<p>“犹豫语气”会加入对应语言的语气词。精细模式使用 8 步推理，加速模式使用 4 步，音质可能不同。默认试听使用已生成的 WAV。“生成并朗读”会按输入文本重新推理。语速、活力、电流音及句尾渐变调整当前波形，下载文件包含这些效果。下方测量采用未加风格效果的输出。</p>
 <details><summary>查看最近一次合成读音</summary><p id="pron">合成后显示。</p></details></details>
 </section>
 <section id="archive"><div class="kicker">01 &nbsp; / &nbsp; LISTENING ARCHIVE</div>
 <div class="sectiontitle"><h2>听见每次变化</h2><span id="archivecount"></span></div>
 <div id="compare"></div>
 <div class="row search"><input type="search" id="search" placeholder="查找一句话或文件名" aria-label="搜索所有测试样例"><select id="version" aria-label="按实验版本筛选"><option value="">全部版本</option></select><button id="series">按序播放</button></div>
+<label class="switch perfect"><input type="checkbox" id="perfect">只听带调拼音整句全对的样例</label>
 <div id="clips" aria-live="polite"></div><div class="row pages"><button id="prev">← 上一页</button><span id="range"></span><button id="next">下一页 →</button></div>
 <aside id="mini" hidden><div class="playerlabel"><small id="miniTitle"></small><span id="miniCaption"></span></div><audio controls id="listening"></audio><button id="stoplist" aria-label="关闭试听">×</button></aside>
 </section>
@@ -64,8 +76,8 @@
 <div id="context"></div><div id="metrics"></div>
 <div class="scroll"><table><thead><tr><th>声调</th><th>命中 / 总数</th><th>精确率</th><th>召回率</th><th>F1</th><th>F1 的 95% 区间</th></tr></thead><tbody id="tones"></tbody></table></div>
 <div id="measure"></div>
-<details open class="guide"><summary>怎样看这些数字</summary><p>V51 同句对照使用独立的拼音识别器，未输入目标文本。72 句复测与 12 句新测试分别比较相同材料上的两版声音，两组的录音格式不同。历史 V50 的 72 句评分由固定的 V46 识别器从声音推断，结合声学特征、基频和转写文本的读音先验。对齐只使用去调拼音。音节得分计入插入、删除和替换。整句全对要求带调拼音序列完全一致。F1 综合精确率和召回率，宏平均对五种声调等权。95% 区间按整句重采样 10,000 次。</p><p>文字得分采用 1 − 字错误率，专名“泠珞”可能被记作“零落”。模型的文字结果不能代替真人对相似度、自然度和情绪的盲听评分。各组题目与长度不同。公开真人朗读组只检验识别能力。</p></details>
-<div class="files"><a href="/assets/speech/tests/v51-params.zip" download>V51 部署参数 ↓</a><a href="/assets/speech/tests/v51-report.md" download>V51 训练与验证 ↓</a><a href="/assets/speech/tests/v51-classes.csv" download>V51 分类指标 ↓</a><a href="/assets/speech/tests/v51-readings.csv" download>V51 同句对照 ↓</a><a href="/assets/speech/tests/report.md" download>历史报告 ↓</a><a href="/assets/speech/tests/results.csv" download>逐项指标 CSV ↓</a><a href="/assets/speech/tests/texts.csv" download>样例与转写 CSV ↓</a><a href="/assets/speech/tests/phonemes.csv" download>声韵母与声调 F1 ↓</a><a href="/assets/speech/tests/v50-params.zip" download>V50 部署参数 ↓</a></div>
+<details open class="guide"><summary>怎样看这些数字</summary><p>V52 与 V51 的新句对照使用相同的 32 句普通话短句，共 341 个音节。独立识别器只接收音频。真人对照用于观察识别偏差。文字注音单列，不计入声音成绩。新句音频中整句全对 5 句，尚未达到 99%。声学测试中，63 个留出片段的对数梅尔谱均方误差从 0.05730 降至 0.05627。</p><p>V51 同句对照使用独立的拼音识别器，未输入目标文本。72 句复测与 12 句新测试分别比较相同材料上的两版声音，两组的录音格式不同。历史 V50 的 72 句评分由固定的 V46 识别器从声音推断，结合声学特征、基频和转写文本的读音先验。对齐只使用去调拼音。音节得分计入插入、删除和替换。整句全对要求带调拼音序列完全一致。F1 综合精确率和召回率，宏平均对五种声调等权。95% 区间按整句重采样 10,000 次。</p><p>文字得分采用 1 − 字错误率，专名“泠珞”可能被记作“零落”。模型的文字结果不能代替真人对相似度、自然度和情绪的盲听评分。各组题目与长度不同。公开真人朗读组只检验识别能力。</p></details>
+<div class="files"><a href="/assets/speech/tests/v52-params.zip" download>V52 部署参数 ↓</a><a href="/assets/speech/tests/v52-report.md" download>V52 训练与验证 ↓</a><a href="/assets/speech/tests/v52-classes.csv" download>V52 分类指标 ↓</a><a href="/assets/speech/tests/v52-readings.csv" download>V52 逐句对照 ↓</a><a href="/assets/speech/tests/v51-params.zip" download>V51 部署参数 ↓</a><a href="/assets/speech/tests/v51-report.md" download>V51 训练与验证 ↓</a><a href="/assets/speech/tests/v51-classes.csv" download>V51 分类指标 ↓</a><a href="/assets/speech/tests/v51-readings.csv" download>V51 同句对照 ↓</a><a href="/assets/speech/tests/report.md" download>历史报告 ↓</a><a href="/assets/speech/tests/results.csv" download>逐项指标 CSV ↓</a><a href="/assets/speech/tests/texts.csv" download>样例与转写 CSV ↓</a><a href="/assets/speech/tests/phonemes.csv" download>声韵母与声调 F1 ↓</a><a href="/assets/speech/tests/v50-params.zip" download>V50 部署参数 ↓</a></div>
 </section>
 </main>
 <footer><div class="wrap"><strong>LiveOrca</strong><span>Προσαρμογή ομιλίας &nbsp; / &nbsp; 語音擬合</span><a href="/assets/speech/credits.txt">模型与依赖</a></div></footer>

@@ -1,0 +1,30 @@
+LiveOrca · 2026-12-17
+Make Me a Hanzi, commit bddc96d41bef78427ed0e034e9f7e31d71fd1b92
+https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92
+
+LiveOrca extracted the radical, IDS and alternate pinyin fields from dictionary.txt and stored them as a gzip-compressed JSON object in readings.bin. Copyright © 1991–2009 Unicode, Inc. See LGPL.txt and GPL.txt for the dictionary notices and license.
+
+The separate pen-0.bin through pen-3.bin files contain the stroke medians from graphics.txt scaled to a 256-unit grid, flipped to screen coordinates, packed and compressed. Copyright © 1999 Arphic Technology Co., Ltd. Available for redistribution and modification under ARPHICPL.TXT with no warranty. See also APL-zh_CN.txt and APL-zh_TW.txt.
+
+Each data file begins with a one-line notice. To rebuild the converted data, download pack-data.py.txt and run it with Python 3.10 or later. The source data and the conversion recipe are available for copying and modification under their respective licenses.
+
+dictionary.txt is derived from:
+    Unihan - http://unicode.org/charts/unihan.html
+    CJKlib - https://github.com/cburgmer/cjklib
+
+You can redistribute and/or modify dictionary.txt under the terms of the GNU
+Lesser General Public License as published by the Free Software Foundation,
+either version 3 of the license, or (at your option) any later version. You
+should have recieved a copy of this license (the file "LGPL") along with
+dictionary.txt; if not, see see <http://www.gnu.org/licenses/>.
+
+
+
+graphics.txt is derived from:
+    Arphic PL KaitiM GB - https://apps.ubuntu.com/cat/applications/precise/fonts-arphic-gkai00mp/
+    Arphic PL UKai - https://apps.ubuntu.com/cat/applications/fonts-arphic-ukai/
+
+You can redistribute and/or modify graphics.txt under the terms of the Arphic
+Public License as published by Arphic Technology Co., Ltd. You should have
+received a copy of this license (the directory "APL") along with graphics.txt;
+if not, see <http://ftp.gnu.org/non-gnu/chinese-fonts-truetype/LICENSE>.
