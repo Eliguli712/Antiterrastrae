@@ -1,19 +1,19 @@
 {
-  "source_commit": "b8c6c52b00bf17511674cc433a11a33ee6d8f372",
-  "verified_at": "2026-12-17T07:32:05.734307+00:00",
+  "source_commit": "b463fb4aa4d2c4c5042eff8c4675a9d68a840dde",
+  "verified_at": "2026-12-17T08:14:00.379684+00:00",
   "execution": "GitHub Actions",
-  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/50000242145",
+  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/50007271402",
   "sites": {
     "github_pages": {
       "url": "https://eliguli712.github.io/Antiterrastrae/",
       "http": "failed",
-      "error": "The complete supplied works index is missing entries",
+      "error": "Published file differs: cv.html; expected SHA-256 4e34a2ce6836b141e43f1b157f908668db2e785532678ef796938a57ab016f61, observed 9d4e145e0ea4af9952e00a7856b0f2bfe571efd1f23210e88f41a91fa229aaea",
       "attempts": 4
     },
     "vercel": {
       "url": "https://eliguli.vercel.app/",
       "http": "failed",
-      "error": "Published file differs: cv.html; expected SHA-256 9d4e145e0ea4af9952e00a7856b0f2bfe571efd1f23210e88f41a91fa229aaea, observed 290d7ee634a13bb804c411d00870faa0026143553b849e856b38cf69da7cf2e2",
+      "error": "Published file differs: cv.html; expected SHA-256 4e34a2ce6836b141e43f1b157f908668db2e785532678ef796938a57ab016f61, observed 290d7ee634a13bb804c411d00870faa0026143553b849e856b38cf69da7cf2e2",
       "attempts": 4
     }
   },
