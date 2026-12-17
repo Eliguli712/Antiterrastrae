@@ -20,7 +20,11 @@ writeFileSync(join(out, researchDirectory, 'archive.html'), readFileSync(join(ro
 // A file-style URL keeps the gallery's relative media and module scope on Vercel.
 const galleryDirectory = 'design/megalodon';
 writeFileSync(join(out, galleryDirectory, 'gallery.html'), readFileSync(join(root, galleryDirectory, 'index.html')));
-writeFileSync(join(out, 'index.html'), cv);
+// Static files win over host rewrites. Keep both domain roots virtual.
+for(const name of ['robots.txt','sitemap.xml']){
+ writeFileSync(join(out,'live-'+name),readFileSync(join(out,name)));
+ rmSync(join(out,name));
+}
 writeFileSync(join(out, 'cv.html'), cv);
 writeFileSync(join(out, 'antiterrastrae.html'), demo);
 console.log('Built Eliguli: CV homepage, local prototype, publications and downloads.');

@@ -76,6 +76,18 @@
       "destination": "/game-sitemap.xml"
     },
     {
+      "source": "/",
+      "destination": "/cv"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/live-robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/live-sitemap.xml"
+    },
+    {
       "source": "/orca/visitor-counts.js",
       "has": [
         {
