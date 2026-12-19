@@ -1,0 +1,74 @@
+{
+  "series": "鲸类演化与古生态研究周报",
+  "coverage": [
+    "2026-12-12",
+    "2026-12-18"
+  ],
+  "timezone": "America/New_York",
+  "verified": "2026-12-19",
+  "items": [
+    {
+      "topic": "simocetid-range-hearing",
+      "title": "The most archaic toothed whale from the Southern Hemisphere",
+      "doi": "10.1016/j.cub.2026.11.034",
+      "firstOnline": "2026-12-11",
+      "publication": "peer-reviewed",
+      "inclusion": "上一期未覆盖，补入新种的听觉与分布原始证据",
+      "identifiers": [
+        "NMNZ S.049446",
+        "S0960982226016052"
+      ],
+      "scope": "核验正文、方法、两份补充 PDF。S4、S5 为出版社所列下载链接，未能独立读取文件内容。",
+      "links": [
+        "https://doi.org/10.1016/j.cub.2026.11.034",
+        "https://www.sciencedirect.com/science/article/pii/S0960982226016052?dgcid=rss_sd_all",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc1.pdf",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc4.pdf",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc2.csv",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc3.zip"
+      ]
+    },
+    {
+      "topic": "taxon-murk-cetacean-diversification",
+      "title": "Phylogenetic Extinction Estimates and Taxon Murk: Diversification Dynamics in Whales Revisited",
+      "doi": "10.1002/ece3.74824",
+      "firstOnline": "2026-12-15",
+      "publication": "peer-reviewed",
+      "inclusion": "本期首次在线",
+      "identifiers": [
+        "10.5061/dryad.xksn02vvj",
+        "RPANDA 2.2"
+      ],
+      "scope": "核验期刊正文及图注。原树由作者指向 RPANDA 2.2；未能读取补充文档与 Dryad 文件，未复跑模型。",
+      "links": [
+        "https://doi.org/10.1002/ece3.74824",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ece3.74824",
+        "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1002%2Fece3.74824&file=ece374824-sup-0001-FigureS1-S2-TableS1.docx",
+        "https://doi.org/10.5061/dryad.xksn02vvj"
+      ]
+    },
+    {
+      "topic": "perucetus-whale-fall",
+      "title": "The post‐mortem history of the giant early whale Perucetus colossus and the beginnings of whale fall ecosystems",
+      "doi": "10.1111/pala.70101",
+      "firstOnline": "2026-12-14",
+      "publication": "peer-reviewed",
+      "inclusion": "本期首次在线",
+      "identifiers": [
+        "MUSM 3248"
+      ],
+      "scope": "2026 年论文仅核验机构摘要和元数据，机构所存全文限阅；未核实新研究的独立数据集或补充材料。标本号、清单及地层年龄来自 Bianucci 等（2023）。",
+      "links": [
+        "https://doi.org/10.1111/pala.70101",
+        "https://boa.unimib.it/handle/10281/632462",
+        "https://www.nature.com/articles/s41586-023-06381-1",
+        "https://arpi.unipi.it/retrieve/0bb72b9d-1af7-4618-8bd2-67154cd56273/Bianucci-2023-Nature-preprint.pdf"
+      ]
+    }
+  ],
+  "priorKeysOnly": [
+    "10.1111/mms.70301",
+    "10.1007/s12562-026-02056-8",
+    "10.1038/s41467-026-79180-7"
+  ]
+}

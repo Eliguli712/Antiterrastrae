@@ -11,11 +11,13 @@ export function standardize(value,values,method='reference'){
 }
 export function makeRows(data,curation){
  const functions=[...new Set(data.pairs.flatMap(p=>[p.geo.function,p.history.function]))],map=new Map(curation.nodes.map(n=>[n.eventId,n])),hy=data.pairs.map(p=>p.history.year),lo=Math.min(...hy),hi=Math.max(...hy),ns=data.pairs.flatMap(p=>[p.geo.sources.length,p.history.sources.length]),nmax=Math.max(...ns);
+ // History and geology have independent order in thematic supplements.
+ const historicalOrder=new Map([...data.pairs].sort((a,b)=>a.history.year-b.history.year||a.history.id.localeCompare(b.history.id)).map((p,i)=>[p.id,i]));
  const rows=[];
- data.pairs.forEach((p,i)=>{for(const side of['geo','history']){const e=p[side],node=side==='geo'?map.get(e.id):null,values={time:side==='geo'?minmax(66-(e.older+e.younger)/2,0,66-5.333):minmax(e.year,lo,hi),order:i/(data.pairs.length-1),sources:minmax(e.sources.length,0,nmax)};
+ data.pairs.forEach((p,i)=>{for(const side of['geo','history']){const index=side==='geo'?i:historicalOrder.get(p.id),e=p[side],node=side==='geo'?map.get(e.id):null,values={time:side==='geo'?minmax(66-(e.older+e.younger)/2,0,66-5.333):minmax(e.year,lo,hi),order:index/Math.max(1,data.pairs.length-1),sources:minmax(e.sources.length,0,nmax)};
  for(let j=0;j<functions.length;j++)values['fn'+j]=e.function===functions[j]?1:0;
  for(const f of curation.features)values[f.id]=node?.values[f.id]??null;
- rows.push({key:e.id,pairId:p.id,side,event:e,index:i,values,node,sourceMax:nmax,timeBounds:side==='geo'?[5.333,66]:[lo,hi]});
+ rows.push({key:e.id,pairId:p.id,side,event:e,index,values,node,sourceMax:nmax,timeBounds:side==='geo'?[5.333,66]:[lo,hi]});
  }});return{rows,functions};
 }
 export function validScenario(x,features,parents){

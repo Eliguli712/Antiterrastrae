@@ -420,6 +420,7 @@
         "L005",
         "L007",
         "L009",
+        "L083",
         "L035",
         "L036"
       ]
@@ -1779,6 +1780,71 @@
         "https://doi.org/10.1111/zoj.12456"
       ],
       "basis": "curatorial-ordinal-from-published-description"
+    },
+    {
+      "eventId": "L083",
+      "values": {
+        "aquaticcommitment": null,
+        "terrestrialsupport": null,
+        "functionaldentition": 0.75,
+        "bulkfeeding": null,
+        "raptorialapparatus": null,
+        "acousticstructures": 0.5,
+        "axialswimming": null
+      },
+      "rationales": {
+        "functionaldentition": {
+          "en": "At least 25 teeth, including differentiated, multicusped postcanines (Data S1). Level 3/4 describes crown form, not diet or bite force.",
+          "de": "Mindestens 25 Zähne, darunter mehrspitzige, differenzierte Backenzähne (Data S1). Stufe 3/4 beschreibt die Kronenform, keine Nahrung oder Beißkraft."
+        },
+        "acousticstructures": {
+          "en": "Micro-CT documents the shape of the bony cochlea (Table S3). Level 2/4 marks sensory anatomy only. No ultrasonic reception or sound production is coded.",
+          "de": "Die Mikro-CT belegt die Form der knöchernen Hörschnecke (Tab. S3). Stufe 2/4 kennzeichnet nur die Sinnesanatomie. Ultraschallwahrnehmung und Schallerzeugung bleiben offen."
+        }
+      },
+      "sources": [
+        "https://doi.org/10.1016/j.cub.2026.11.034",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc1.pdf",
+        "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc4.pdf"
+      ],
+      "basis": "curatorial-ordinal-from-published-description",
+      "specimen": "NMNZ S.049446",
+      "measurements": {
+        "unit": "mm",
+        "reference": "Marx et al. (2026), Document S1, Table S3",
+        "method": "micro-CT",
+        "CL": 34.96,
+        "SBL": 20.46,
+        "CW": 12.4,
+        "CH": 5.23,
+        "W2": 9.35,
+        "ITD": 1.04,
+        "GAN": null,
+        "AR": 1.24,
+        "BR": 8.5
+      },
+      "observations": {
+        "preservedTeethMin": 25,
+        "cochlearTurns": 2.25,
+        "pixelSize_um": 27.114,
+        "independentIndividuals": 1
+      },
+      "derived": {
+        "radiiRatio": 6.86,
+        "bodyLength_m": 2.25,
+        "lowerHearingLimit_Hz": 51.1,
+        "upperHearingLimit_Hz": null
+      },
+      "hypotheses": {
+        "en": {
+          "status": "testable-curatorial-hypothesis",
+          "text": "If ultrasonic reception arose independently, adult simocetids may retain this cochlear shape even where the face suggests sound production. An earlier origin followed by loss could produce a similar pattern. Compare adults and juveniles across early branches, rescore the ear and face separately, and repeat the analysis without imputed widths. Adult ears consistently resembling high-frequency specialists would weaken the family-wide interpretation."
+        },
+        "de": {
+          "status": "testable-curatorial-hypothesis",
+          "text": "Entstand das Ultraschallhören mehrfach, könnten erwachsene Simocetiden diese Schneckenform auch dann behalten haben, wenn der Gesichtsschädel auf Schallerzeugung hindeutet. Ein früherer Ursprung mit anschließendem Verlust wäre ebenfalls denkbar. Prüfen ließe sich das an Jungtieren und erwachsenen Tieren mehrerer früher Linien, mit getrennter Erfassung von Ohr und Gesicht und einer Analyse ohne ergänzte Kanalbreiten. Ähnelten erwachsene Tiere durchweg Hochfrequenzspezialisten, wäre die Deutung für die ganze Familie geschwächt."
+        }
+      }
     }
   ]
 }

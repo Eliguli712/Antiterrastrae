@@ -1,7 +1,7 @@
 {
   "title": "Cenozoic Chronicle",
-  "version": "2.0",
-  "updated": "2026-11-20",
+  "version": "2.1",
+  "updated": "2026-12-19",
   "curator": "Eliguli Han · Vrontiki Synaisthesma",
   "counts": {
     "scienceEvents": 160,
@@ -19,7 +19,8 @@
     "science": "Geologische Intervallmitten von alt nach jung; stabile Ereignis-ID bei Gleichstand.",
     "history": "Aufsteigendes astronomisches Jahr; 1 v. Chr. = 0.",
     "mainMapping": "Reihenfolgetreue Bijektion von 160 sortierten Knoten.",
-    "themeMapping": "Unabhängige gestalterische Querverbindungen, auch mehrdeutig."
+    "themeMapping": "Unabhängige gestalterische Querverbindungen, auch mehrdeutig.",
+    "supplements": "Im Verzeichnis nach geologischer Intervallmitte einsortiert. Die 160 Hauptpaare bleiben die Grundlage der Kurven."
   },
   "stageBoundariesMa": [
     66,
@@ -9530,5 +9531,175 @@
       "P133",
       "P136"
     ]
+  },
+  "supplements": [
+    {
+      "id": "P163",
+      "title": "Ein Ohr aus dem Süden und ein Fluss mit vielen Namen",
+      "kind": "thematic-supplement",
+      "published": "2026-12-19",
+      "calibration": false,
+      "geo": {
+        "id": "L083",
+        "title": "Ein früher Zahnwal in südlichen Gewässern",
+        "taxon": "Olympicetus kahurangi",
+        "taxonLabel": "Olympicetus kahurangi sp. nov.",
+        "older": 30,
+        "younger": 26,
+        "ageBasis": "Kalkiger Schluffstein auf der Küstenplattform am Kahurangi Point, Tasman. Lage und Gestein sprechen für das Turimawiwi-Member der Abel-Head-Formation im oberen Whaingaroan. Ein vergleichbarer Aufschluss am etwa 3 km entfernten Big River stützt die Zuordnung.",
+        "ageSemantics": "Etwa 30–26 Ma ist das stratigraphische Zeitfenster des Fundes. Die Schale einer beigesellten Muschel wurde nach der Einbettung verändert. Ihr Strontiumwert wurde verworfen. Die Foraminiferen am Fundort erlauben keine engere Datierung. Ursprung und Dauer der Art bleiben offen.",
+        "habitat": "海洋",
+        "fact": "Am Kahurangi Point in Aotearoa Neuseeland belegen der Schädel eines Jungtiers, mindestens 25 Zähne und ein rechter Ohrknochen einen frühen Verwandten heutiger Zahnwale im Südpazifik. Was konnte dieser Wal hören?",
+        "limitation": "Ein Jungtier, kein Hörtest. Die unbekannte Breite des Kanals für das Spiralganglion bleibt in der Ausstellung leer. Die Studie ergänzte fehlende Werte für die Formanalyse statistisch. Die Zahl unabhängiger Vergleichsexemplare in der Matrix ließ sich nicht gesondert prüfen.",
+        "function": "分化",
+        "sources": [
+          {
+            "author": "Felix G. Marx et al.",
+            "title": "The most archaic toothed whale from the Southern Hemisphere",
+            "year": 2026,
+            "url": "https://doi.org/10.1016/j.cub.2026.11.034",
+            "type": "Originalarbeit · Current Biology",
+            "scope": "Volltext, Abb. 1–4 und STAR Methods; online am 11. Dezember 2026."
+          },
+          {
+            "author": "Marx et al.",
+            "title": "Document S1 · Figures S1–S3 and Tables S1–S3",
+            "year": 2026,
+            "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc1.pdf",
+            "type": "Zusatzmaterial",
+            "scope": "Tab. S1–S3; Schalenchemie und Cochlea-Messwerte."
+          },
+          {
+            "author": "Marx et al.",
+            "title": "Data S1 · Supplemental description of Olympicetus kahurangi sp. nov.",
+            "year": 2026,
+            "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc4.pdf",
+            "type": "Zusatzmaterial",
+            "scope": "Gebiss und Schädelanatomie geprüft."
+          },
+          {
+            "author": "Marx et al.",
+            "title": "Table S4 · Cochlear measurements (CSV)",
+            "year": 2026,
+            "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc2.csv",
+            "type": "Daten",
+            "scope": "Verlagslink geprüft; Datei nicht unabhängig ausgelesen."
+          },
+          {
+            "author": "Marx et al.",
+            "title": "Table S5 · Cladistic matrix and extant backbone constraint (TNT, ZIP)",
+            "year": 2026,
+            "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc3.zip",
+            "type": "Daten",
+            "scope": "Verlagslink geprüft; Analyse nicht nachgerechnet."
+          },
+          {
+            "author": "Rachel A. Racicot et al.",
+            "title": "Evidence for convergent evolution of ultrasonic hearing in toothed whales (Cetacea: Odontoceti)",
+            "year": 2019,
+            "url": "https://doi.org/10.1098/rsbl.2019.0083",
+            "type": "Originalarbeit",
+            "scope": "Abstract; Vergleich und Messwerte nach Marx et al."
+          },
+          {
+            "author": "Jorge Vélez-Juarbe",
+            "title": "New heterodont odontocetes from the Oligocene Pysht Formation in Washington State, U.S.A., and a reevaluation of Simocetidae (Cetacea, Odontoceti)",
+            "year": 2023,
+            "url": "https://doi.org/10.7717/peerj.15576",
+            "type": "Originalarbeit",
+            "scope": "P092 · Nordpazifik, Abstract."
+          },
+          {
+            "author": "Jonathan H. Geisler et al.",
+            "title": "A new fossil species supports an early origin for toothed whale echolocation",
+            "year": 2014,
+            "url": "https://doi.org/10.1038/nature13086",
+            "type": "Originalarbeit",
+            "scope": "P115 · Abstract und Bildlegenden, nur zur Schallerzeugung."
+          }
+        ],
+        "theme": "",
+        "habitatLabel": "Marin",
+        "functionLabel": "Differenzierung",
+        "specimen": "NMNZ S.049446",
+        "n": 1,
+        "story": [
+          "Bei Ebbe tritt am Kahurangi Point eine Felsplattform zutage. Hier lag ein junger Wal. Seine Zähne waren noch nicht abgenutzt, die Enden der Wirbel noch nicht verwachsen. Hinter den Eckzähnen sitzen mehrspitzige Zahnkronen. Die knöcherne Hörschnecke rechts beschreibt gut zwei Windungen. Jedes dieser Details beantwortet eine andere Frage.",
+          "Verwandte des kleinen Wals waren bereits aus dem US-Bundesstaat Washington bekannt. Der Fund in Neuseeland erweitert das belegte Verbreitungsgebiet seiner Familie über den Äquator hinweg. Zwei gleich sparsame Stammbäume stellen ihn an die Seite von Olympicetus thalassodon. Das ist eine anatomisch begründete Verwandtschaftshypothese. Wanderweg, Ursprungsgebiet und direkte Abstammung bleiben offen."
+        ],
+        "inference": "Eine Mikro-CT des rechten Perioticums (Pixelgröße 27,114 µm) lieferte das dreidimensionale Modell. Im Vergleich anhand von neun Variablen liegt die Hörschnecke nahe bei denen früher Wale und ursprünglicher Bartenwale. Das spricht für eine eingeschränkte Wahrnehmung hoher Frequenzen. Die geschätzte untere Hörgrenze von 51,10 Hz beruht auf einer vor allem an Landsäugern in Luft kalibrierten Gleichung. Sie bestimmt weder die obere Hörgrenze noch belegt sie ein Fehlen der Echoortung.",
+        "relativeYears": [
+          3600,
+          4000
+        ],
+        "adjacent": [
+          "P093",
+          "P094"
+        ],
+        "regionalComparison": "P092",
+        "landComparison": "P091",
+        "sequence": "odontocete-sensory-mosaics",
+        "sequenceNeighbors": [
+          "L009",
+          "L035"
+        ]
+      },
+      "history": {
+        "id": "H163",
+        "year": 950,
+        "yearRange": [
+          948,
+          952
+        ],
+        "displayDate": "ca. 948–952 n. Chr.",
+        "title": "Der Dnepr in einem byzantinischen Handbuch",
+        "civilization": "Byzanz · die Rus’ und der Dnepr",
+        "dateBasis": "Entstehung der Schrift am Hof Konstantins VII., keine Datierung einer bestimmten Fahrt. 950 dient nur als grafischer Mittelpunkt.",
+        "fact": "Kapitel 9 von De administrando imperio folgt der Fahrt der Rus’ den Dnepr hinab. Für eine Stromschnelle nennt der Hof zwei Namen. An diesen Felsen mussten die Reisenden ihren Weg an Land fortsetzen.",
+        "function": "网络",
+        "functionLabel": "Vernetzung",
+        "sources": [
+          {
+            "author": "Constantine VII Porphyrogenitus · Gy. Moravcsik (ed.), R. J. H. Jenkins (trans.)",
+            "title": "De administrando imperio · ch. 9",
+            "year": 1967,
+            "url": "https://cristoraul.org/BYZANTIUM/Porphyrogenitus_De-Administrando-Imperio.pdf",
+            "type": "Quellentext · Griechisch und Englisch",
+            "scope": "Kap. 9, besonders die vierte Stromschnelle. 1967 ist das Editionsjahr."
+          },
+          {
+            "author": "Predrag Komatina",
+            "title": "Constantine Porphyrogenitus, De administrando imperio and the Byzantine historiography of the mid-10th century",
+            "year": 2019,
+            "url": "https://doi.org/10.2298/ZRVI1956039K",
+            "type": "Historische Studie",
+            "scope": "Abstract: Entstehung am Hof 948–952 und diplomatische Quellen."
+          }
+        ],
+        "limitation": "Der Hof ordnete Berichte zur politischen Unterweisung. Namen und Sprachbezeichnungen sind durch Redaktion und Abschriften vermittelt. Daraus lassen sich weder die Herkunft aller Reisenden noch eine Herrschaft Konstantinopels über den Flussweg ableiten.",
+        "story": [
+          "Fern vom Dnepr stellte der Hof Konstantins VII. für dessen Sohn Romanos Wissen über die Völker jenseits der Reichsgrenzen zusammen. In Kapitel 9 beginnt die Reise weit flussaufwärts. In Kyjiw kauften die Rus’ ausgehöhlte Baumstämme und rüsteten sie mit Rudern und Beschlägen älterer Boote aus. Die Fahrt nach Süden setzte ein Netz von Zulieferern voraus.",
+          "Die vierte Stromschnelle heißt dem Text zufolge in der Sprache der Rus’ Aeifor und auf Slawisch Neasit. Hier hielten Wachen nach Petschenegen Ausschau. Die Besatzungen zogen und trugen die Boote an den Felsen vorbei. Versklavte Menschen wurden in Ketten über Land geführt. Eine Linie auf der Karte ließe Arbeit, Zwang und Gefahr auf dem Weg zum Schwarzen Meer und nach Konstantinopel unsichtbar werden."
+        ],
+        "adjacent": [
+          "H102",
+          "H103"
+        ]
+      },
+      "shortComparison": "Ein Fossil belegt einen Wal an einer Küste, ein Name eine Stromschnelle in einem Buch. Welche Spuren bräuchten wir, um den Weg zwischen zwei Orten zu rekonstruieren?",
+      "comparison": "Eine Route erscheint als Linie, sobald jemand sie zeichnet. Der Hof in Konstantinopel überliefert für die vierte Stromschnelle sogar, wie die Reisenden das Hindernis überwanden. Am Kahurangi Point liegt eine ganz andere Überlieferung vor: der Körper eines Tieres am Ende eines unbekannten Weges. Nebeneinander gelesen zeigen die Quellen, was fehlt. Der Text schildert die Arbeit des Überquerens. Der Ohrknochen verrät keine Richtung einer Pazifikquerung.",
+      "boundary": "Neuer kuratorischer Vorschlag: Wie gelangen ferne Orte in eine Überlieferung? Olympicetus gehört zur Stammgruppe der Zahnwale, nicht zu den Archaeoceti. Der Bezug zu Byzanz führt das Motiv der Wissensweitergabe fort, ohne diesen Wal den Archaeoceti zuzuordnen. Die Zeitangaben stehen für sich. Die Analogie behauptet weder Gleichzeitigkeit noch eine gemeinsame Ursache.",
+      "branch": {
+        "status": "testable-curatorial-hypothesis",
+        "text": "Entstand das Ultraschallhören mehrfach, könnten erwachsene Simocetiden diese Schneckenform auch dann behalten haben, wenn der Gesichtsschädel auf Schallerzeugung hindeutet. Ein früherer Ursprung mit anschließendem Verlust wäre ebenfalls denkbar. Prüfen ließe sich das an Jungtieren und erwachsenen Tieren mehrerer früher Linien, mit getrennter Erfassung von Ohr und Gesicht und einer Analyse ohne ergänzte Kanalbreiten. Ähnelten erwachsene Tiere durchweg Hochfrequenzspezialisten, wäre die Deutung für die ganze Familie geschwächt."
+      },
+      "pending": "Bleiben bei einem sicher datierten erwachsenen Simocetiden Gesichtsschädel und Innenohr gemeinsam erhalten? Als Nächstes lässt sich Echovenator sandersi mit den Indizien für Schallerzeugung aus P115 vergleichen. Historisch wären zunächst die Flussnamen in verschiedenen Handschriften abzugleichen, ehe man sie heutigen Orten zuweist.",
+      "status": "Dokumentierter Fund / neuer kuratorischer Vergleich"
+    }
+  ],
+  "supplementCounts": {
+    "scienceEvents": 1,
+    "historyEvents": 1,
+    "pairs": 1
   }
 }

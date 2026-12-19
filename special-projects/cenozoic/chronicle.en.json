@@ -1,7 +1,7 @@
 {
   "title": "Cenozoic Chronicle",
-  "version": "2.0",
-  "updated": "2026-11-20",
+  "version": "2.1",
+  "updated": "2026-12-19",
   "curator": "Eliguli Han · Vrontiki Synaisthesma",
   "counts": {
     "scienceEvents": 160,
@@ -19,7 +19,8 @@
     "science": "Descending geological interval midpoint; stable event ID breaks ties.",
     "history": "Ascending astronomical year; 1 BCE = 0.",
     "mainMapping": "Order-preserving bijection of 160 sorted nodes.",
-    "themeMapping": "Independent, potentially many-to-one creative cross-links."
+    "themeMapping": "Independent, potentially many-to-one creative cross-links.",
+    "supplements": "Filed by geological interval midpoint in the catalogue. Curves use the original 160 main pairs."
   },
   "stageBoundariesMa": [
     66,
@@ -9530,5 +9531,175 @@
       "P133",
       "P136"
     ]
+  },
+  "supplements": [
+    {
+      "id": "P163",
+      "title": "A southern ear and a river of many names",
+      "kind": "thematic-supplement",
+      "published": "2026-12-19",
+      "calibration": false,
+      "geo": {
+        "id": "L083",
+        "title": "An archaic toothed whale in southern waters",
+        "taxon": "Olympicetus kahurangi",
+        "taxonLabel": "Olympicetus kahurangi sp. nov.",
+        "older": 30,
+        "younger": 26,
+        "ageBasis": "Calcareous siltstone on the shore platform at Kahurangi Point, Tasman. Position and rock type suggest the Turimawiwi Member of the Abel Head Formation, upper Whaingaroan. A similar outcrop at Big River, about 3 km away, supports the correlation.",
+        "ageSemantics": "About 30–26 Ma is a stratigraphic bracket for the find. The associated shell was altered after burial; its strontium result was rejected. Local foraminifera do not refine this interval. It dates neither the origin nor the duration of the species.",
+        "habitat": "海洋",
+        "fact": "At Kahurangi Point, Aotearoa New Zealand, a juvenile skull, at least 25 teeth and a right ear bone put an early relative of living toothed whales in the South Pacific. The ear preserves a test of what that whale could hear.",
+        "limitation": "One immature animal; no behavioural hearing test. A missing spiral ganglion canal width was left blank here. The study imputed missing entries for its shape analysis. The number of independent specimens in the comparison matrix was not independently checked.",
+        "function": "分化",
+        "sources": [
+          {
+            "author": "Felix G. Marx et al.",
+            "title": "The most archaic toothed whale from the Southern Hemisphere",
+            "year": 2026,
+            "url": "https://doi.org/10.1016/j.cub.2026.11.034",
+            "type": "Research article · Current Biology",
+            "scope": "Full text, Figs 1–4 and STAR Methods; online 11 December 2026."
+          },
+          {
+            "author": "Marx et al.",
+            "title": "Document S1 · Figures S1–S3 and Tables S1–S3",
+            "year": 2026,
+            "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc1.pdf",
+            "type": "Supplement",
+            "scope": "Tables S1–S3; shell chemistry and cochlear measurements."
+          },
+          {
+            "author": "Marx et al.",
+            "title": "Data S1 · Supplemental description of Olympicetus kahurangi sp. nov.",
+            "year": 2026,
+            "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc4.pdf",
+            "type": "Supplement",
+            "scope": "Dentition and cranial anatomy checked."
+          },
+          {
+            "author": "Marx et al.",
+            "title": "Table S4 · Cochlear measurements (CSV)",
+            "year": 2026,
+            "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc2.csv",
+            "type": "Data",
+            "scope": "Publisher link verified; file not independently read."
+          },
+          {
+            "author": "Marx et al.",
+            "title": "Table S5 · Cladistic matrix and extant backbone constraint (TNT, ZIP)",
+            "year": 2026,
+            "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0960982226016052-mmc3.zip",
+            "type": "Data",
+            "scope": "Publisher link verified; analysis not rerun."
+          },
+          {
+            "author": "Rachel A. Racicot et al.",
+            "title": "Evidence for convergent evolution of ultrasonic hearing in toothed whales (Cetacea: Odontoceti)",
+            "year": 2019,
+            "url": "https://doi.org/10.1098/rsbl.2019.0083",
+            "type": "Research article",
+            "scope": "Abstract; specimen comparison and values follow Marx et al."
+          },
+          {
+            "author": "Jorge Vélez-Juarbe",
+            "title": "New heterodont odontocetes from the Oligocene Pysht Formation in Washington State, U.S.A., and a reevaluation of Simocetidae (Cetacea, Odontoceti)",
+            "year": 2023,
+            "url": "https://doi.org/10.7717/peerj.15576",
+            "type": "Research article",
+            "scope": "P092 · North Pacific comparison, abstract."
+          },
+          {
+            "author": "Jonathan H. Geisler et al.",
+            "title": "A new fossil species supports an early origin for toothed whale echolocation",
+            "year": 2014,
+            "url": "https://doi.org/10.1038/nature13086",
+            "type": "Research article",
+            "scope": "P115 · Abstract and figure legends, sound production only."
+          }
+        ],
+        "theme": "",
+        "habitatLabel": "Marine",
+        "functionLabel": "Diversification",
+        "specimen": "NMNZ S.049446",
+        "n": 1,
+        "story": [
+          "The tide exposes a shelf of stone at Kahurangi Point. In it lay a young whale with unworn teeth and vertebral ends that had not fused. The teeth behind its canines carry several points. The bony cochlea inside the right ear winds through just over two turns. Each detail has a different story to tell.",
+          "Relatives of this little whale were already known from Washington State. The New Zealand find extends the documented range of its family across the equator. Two equally parsimonious trees place it closest to Olympicetus thalassodon. That is a relationship proposed from anatomy, not a route, a place of origin or a line of direct descent."
+        ],
+        "inference": "The right periotic was scanned by micro-CT (27.114 µm pixel size). In a nine-variable comparison the cochlea falls near archaic whales and early baleen whales. This supports limited sensitivity to high frequencies. The proposed low-frequency limit of 51.10 Hz comes from a model calibrated mostly on land mammals in air. It cannot establish an upper limit for hearing or demonstrate the absence of sonar.",
+        "relativeYears": [
+          3600,
+          4000
+        ],
+        "adjacent": [
+          "P093",
+          "P094"
+        ],
+        "regionalComparison": "P092",
+        "landComparison": "P091",
+        "sequence": "odontocete-sensory-mosaics",
+        "sequenceNeighbors": [
+          "L009",
+          "L035"
+        ]
+      },
+      "history": {
+        "id": "H163",
+        "year": 950,
+        "yearRange": [
+          948,
+          952
+        ],
+        "displayDate": "c. 948–952 CE",
+        "title": "The Dnieper in a Byzantine handbook",
+        "civilization": "Byzantium · the Rus’ and the Dnieper",
+        "dateBasis": "The court compilation under Constantine VII, not the date of a single voyage. The year 950 is a plotting midpoint only.",
+        "fact": "Chapter 9 of De administrando imperio follows the Rus’ down the Dnieper. At one rapid, the court text preserves two names for the same rocks and describes a journey that had to continue on land.",
+        "function": "网络",
+        "functionLabel": "Network",
+        "sources": [
+          {
+            "author": "Constantine VII Porphyrogenitus · Gy. Moravcsik (ed.), R. J. H. Jenkins (trans.)",
+            "title": "De administrando imperio · ch. 9",
+            "year": 1967,
+            "url": "https://cristoraul.org/BYZANTIUM/Porphyrogenitus_De-Administrando-Imperio.pdf",
+            "type": "Primary text · Greek and English",
+            "scope": "Chapter 9, especially the fourth rapid. 1967 dates the edition."
+          },
+          {
+            "author": "Predrag Komatina",
+            "title": "Constantine Porphyrogenitus, De administrando imperio and the Byzantine historiography of the mid-10th century",
+            "year": 2019,
+            "url": "https://doi.org/10.2298/ZRVI1956039K",
+            "type": "Historical study",
+            "scope": "Abstract: composition at court, 948–952, and diplomatic sources."
+          }
+        ],
+        "limitation": "The court arranged reports for political instruction. Its names and language labels pass through compilers and copyists. They cannot establish the ethnicity of every traveller or control of the route by Constantinople.",
+        "story": [
+          "Far from the river, the court of Constantine VII assembled a guide to the peoples beyond its borders for his son Romanos. Chapter 9 begins its journey well upstream. At Kyiv the Rus’ bought hollowed trunks and fitted them out with oars and fittings salvaged from older boats. The journey south depended on a chain of suppliers.",
+          "The chapter calls the fourth rapid Aeifor in the speech of the Rus’ and Neasit in Slavonic. Here guards watched for Pechenegs. Crews hauled their boats past the rocks, while enslaved people were driven overland in chains. A line on a map would hide the labour, coercion and risk that connected the river to the Black Sea and Constantinople."
+        ],
+        "adjacent": [
+          "H102",
+          "H103"
+        ]
+      },
+      "shortComparison": "A fossil puts a whale on a coast. A river name puts a rapid in a book. What would it take to reconstruct the journey between two points?",
+      "comparison": "A route looks like a line once someone draws it. But the compiler in Constantinople recorded how travellers negotiated the fourth rapid. At Kahurangi we have the opposite kind of record: a body at the end of an unknown journey. Put the two archives side by side and the missing evidence comes into focus. The text describes the work of crossing; the ear bone tells us nothing about the direction of a Pacific crossing.",
+      "boundary": "New curatorial proposal: compare the ways in which distant places entered a record. Olympicetus is a stem odontocete, not an archaeocete. This encounter with Byzantium extends the exhibition’s theme of inherited knowledge without assigning this lineage to the archaeocete motif. The two dates are independent; no shared cause or synchrony is implied.",
+      "branch": {
+        "status": "testable-curatorial-hypothesis",
+        "text": "If ultrasonic reception arose independently, adult simocetids may retain this cochlear shape even where the face suggests sound production. An earlier origin followed by loss could produce a similar pattern. Compare adults and juveniles across early branches, rescore the ear and face separately, and repeat the analysis without imputed widths. Adult ears consistently resembling high-frequency specialists would weaken the family-wide interpretation."
+      },
+      "pending": "Can a securely dated adult simocetid preserve both the face and the inner ear? Next, compare Echovenator sandersi with the sound-production evidence in P115. On the historical side, compare the river names across manuscript witnesses before mapping them to modern sites.",
+      "status": "Documented find / new curatorial comparison"
+    }
+  ],
+  "supplementCounts": {
+    "scienceEvents": 1,
+    "historyEvents": 1,
+    "pairs": 1
   }
 }
