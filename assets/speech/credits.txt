@@ -138,3 +138,13 @@ Kokoro specialist voices retain their individual timbres and licenses above.
 Tone evaluation, including the unmodified external recognizer and human controls,
 is documented in tests/v53-report.md. Pinyin labels and reference controls from
 yvonne66/BZNSYP_new, revision 1a97fc04e129ead20f42fdd14d7c61a40e7c8d0b.
+
+V54 · 2026-12-19
+Both the residual and tone models were continued from V53. The browser checks
+the adapted graph digest before use. Language-specific models still determine
+the source pronunciation. See tests/v54-report.md for evaluation and limits.
+Optional local transcription uses Transformers.js 3.7.2 and the multilingual
+onnx-community/whisper-tiny model at ff4177021cc41f7db950912b73ea4fdf7d01d8e7.
+Its draft is never ingested as training data without confirmation.
+https://huggingface.co/onnx-community/whisper-tiny
+https://github.com/huggingface/transformers.js
