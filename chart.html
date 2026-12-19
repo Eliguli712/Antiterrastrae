@@ -6,7 +6,7 @@
 <canvas id="map" width="1600" height="800" aria-label="古海深度由浅青渐变为深蓝，棕色为陆地"></canvas>
 <section><div id="location" role="status">正在载入海底高程…</div><a href="/" id="go">从此处下潜　⟶</a></section>
 <details open><summary>海图如何保持面积</summary><p>海图使用 Hammer 等面积投影，海洋优先的初始中央经线是西经 122°。每次选点时在周围 4° 范围等面积采样 64 点，根据陆海比例调整中央经线。旋转不会改变海洋与陆地的面积比。形状和距离仍受投影影响。</p><p>数据经压缩、接缝校正与插值处理。图中海深为古地理重建估计值，不可用于航海。</p>
-<a href="https://doi.org/10.5281/zenodo.5460860">Scotese &amp; Wright (2018) · PALEOMAP 15 Ma ↗</a>　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></details></main>
+<a href="/field-guide">Field guide ↗</a>　<a href="https://doi.org/10.5281/zenodo.5460860">Scotese &amp; Wright (2018) · PALEOMAP 15 Ma ↗</a>　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></details></main>
 <script type="module">
 import {loadOcean,drawMap,elevation,unproject} from '/game53/map.mjs';
 const c=document.querySelector('canvas'),out=document.querySelector('#location'),go=document.querySelector('#go');
