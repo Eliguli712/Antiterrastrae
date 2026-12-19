@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
-const required = ['cv.html', 'index.html', 'game53', 'play.html', 'chart.html', 'game-sitemap.xml', 'game-robots.txt', 'cv-de.html', 'cv-el.html', 'cv-zh.html', 'cv-zh-hant.html', 'assets', 'publications', 'cv.pdf', 'cv.docx', 'cv.md', 'fea_research', 'downloads', 'neuroscience.html', 'cynthiacetus.html', 'cynthiacetus-body.html', 'cynthiacetus-body-de.html', 'cynthiacetus-body-el.html', 'cynthiacetus-body-zh.html', 'cynthiacetus-legacy-opal.html', 'design/megalodon', 'special-projects', 'CetaceanPhylogeny', 'robots.txt', 'sitemap.xml', 'indexnow-verification.txt'];
+const required = ['cv.html', 'index.html', 'game53', 'play.html', 'chart.html', 'story.html', 'game-sitemap.xml', 'game-robots.txt', 'cv-de.html', 'cv-el.html', 'cv-zh.html', 'cv-zh-hant.html', 'assets', 'publications', 'cv.pdf', 'cv.docx', 'cv.md', 'fea_research', 'downloads', 'neuroscience.html', 'cynthiacetus.html', 'cynthiacetus-body.html', 'cynthiacetus-body-de.html', 'cynthiacetus-body-el.html', 'cynthiacetus-body-zh.html', 'cynthiacetus-legacy-opal.html', 'design/megalodon', 'special-projects', 'CetaceanPhylogeny', 'robots.txt', 'sitemap.xml', 'indexnow-verification.txt'];
 for (const name of required) {
   if (!existsSync(join(root, name))) throw new Error('Missing source: ' + name);
 }
@@ -39,7 +39,7 @@ function instrumentPages(directory) {
       instrumentPages(file);
     } else if (entry.isFile() && entry.name.endsWith('.html')) {
       const html = readFileSync(file, 'utf8');
-      if (html.includes(visitorScript) || ['play.html','chart.html'].includes(entry.name)) continue;
+      if (html.includes(visitorScript) || ['play.html','chart.html', 'story.html'].includes(entry.name)) continue;
       const tag = '<script defer src="' + visitorScript + '"></script>';
       const next = /<\/head\s*>/i.test(html)
         ? html.replace(/<\/head\s*>/i, tag + '</head>')

@@ -4,7 +4,7 @@ import {trim} from './policy.mjs';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),tau=2*Math.PI;
 const near=(x,y,k,h)=>x+(y-x)*(-Math.expm1(-k*h));
 export function createSwimmer(){
- return {depth:6,heading:0,speed:2.9,oxygen:100,pressure:1.595,phase:0,auto:false,
+ return {reserve:false,charge:0,burst:0,burstSpeed:0,roll:0,hit:0,skin:.12,sonar:99,deep:false,pod:false,kelp:0,crystals:0,view:0,orbit:[0,0],day:.32,sun:.91,envTemp:21,depth:6,heading:0,speed:2.9,oxygen:100,pressure:1.595,phase:0,auto:false,
    turn:0,pitch:0,accel:0,breathing:false,breathTimer:0,breaths:0,
    surface:false,seconds:0,decision:0,targetPitch:0,verticalFlow:0,verticalSpeed:0,
    flow:0,idle:0,blur:0,amplitude:0.05,stroke:0,effort:0,targetDepth:6}
@@ -29,17 +29,31 @@ export function step(s,dt,input={},env={}){
   s.flow=near(s.flow,flow,2.5,h);
   const current=clamp(env.verticalFlow??(.13*s.flow*Math.sin(.17*s.seconds+s.heading)),-.33,.33);
   s.verticalFlow=current;
-  if(s.auto){
-   // The automatic controller budgets oxygen for the return trip.
-   if(s.oxygen<21+s.depth*.6)s.surface=true;
-   if(s.oxygen>99.8&&s.breathTimer<=0)s.surface=false;
-  } else s.surface=!!input.breath;
+  // The ascent reserve survives leaving idle mode. Vertical travel is
+  // accelerated below the surface, independently of the speed readout.
+  if(s.oxygen < 18+.041*s.depth)s.reserve=true;
+  if(s.oxygen>99.8&&s.breathTimer<=0)s.reserve=false;
+  s.surface=s.reserve||!!input.breath;
+  s.burst=Math.max(0,s.burst-h);
+  if(input.charge&&!s.surface&&!s.burst&&!s.breathing)s.charge=Math.min(1,s.charge+h/1.8);
+  else if(s.charge){
+    if(!s.surface){s.burst=.85+.65*s.charge;s.burstSpeed=13.7+4.2*s.charge;s.oxygen=Math.max(0,s.oxygen-2.4*s.charge)}
+    s.charge=0;
+  }
+  if(s.surface)s.burst=0;
+  s.hit=s.burst?Math.min(1,s.burst*3):Math.max(0,s.hit-h*3);
+  s.sonar+=h;
+  s.roll=near(s.roll,(input.roll||0)*1.38+.34*s.turn+(s.burst?.22*Math.sin(6*s.seconds):0),4.6,h);
+  s.day=(.32+s.seconds/360)%1;
+  s.sun=.5-.5*Math.cos(tau*s.day);
+  s.envTemp=3+18/(1+Math.exp((s.depth-165)/38))+2*s.sun*Math.exp(-s.depth/90);
+  s.skin=near(s.skin,clamp(.08+.20*s.sun+.28*s.hit+.32*Math.exp(-s.sonar)+.18*Math.abs(s.roll),0,1),4,h);
   if(s.breathTimer<=0&&s.surface&&s.depth<=.48&&s.oxygen<99.8){
    s.breathTimer=2.4;s.breaths++;s.decision=0;
   }
   s.breathing=s.breathTimer>0;
-  const turn=s.auto?clamp(.27*Math.sin(.13*s.seconds)+.18*Math.sin(.29*s.seconds)-.085*s.flow,-.65,.65):
-    Number(!!input.right)-Number(!!input.left);
+  const turn=input.steer??(s.auto?clamp(.27*Math.sin(.13*s.seconds)+.18*Math.sin(.29*s.seconds)-.085*s.flow,-.65,.65):
+    Number(!!input.right)-Number(!!input.left));
   s.turn=near(s.turn,turn,3.0,h);
   s.heading=(s.heading+h*s.turn*(.49+.085*s.speed)+tau)%tau;
   const surface=s.surface||s.breathing;
@@ -55,11 +69,13 @@ export function step(s,dt,input={},env={}){
   const effort=clamp(.42+.35*Math.abs(s.targetPitch)+.23*Math.abs(s.turn)+.055*Math.abs(s.flow),0,1);
   const targetSpeed=s.breathing?1.55:surface?4.6:1.75+2.62*effort;
   const prev=s.speed;
-  s.speed=near(s.speed,targetSpeed,.98,h);
+  s.speed=s.burst?s.burstSpeed:s.charge?4.5+3*s.charge:near(s.speed,targetSpeed,1.5,h);
   s.accel=near(s.accel,(s.speed-prev)/h,3.9,h);
   s.pitch=near(s.pitch,s.depth<.08&&s.targetPitch>0?0:s.targetPitch,2.7,h);
   const last=s.depth;
-  s.depth=s.breathing?0:clamp(last+h*(current-s.speed*Math.sin(s.pitch)),0,bottom);
+  s.depth=s.breathing?0:clamp(last+h*(current-s.speed*Math.sin(s.pitch)*(1+9*clamp(last/45,0,1))),0,bottom);
+  s.deep=s.depth>=700;
+  s.kelp=clamp((170-bottom)/105,0,1)*clamp((74-s.depth)/36,0,1);
   s.verticalSpeed=(s.depth-last)/h;
   s.pressure=1+1025*9.80665*s.depth/101325;
   if(s.breathing){s.breathTimer=Math.max(0,s.breathTimer-h);s.oxygen=Math.min(100,s.oxygen+h*42)}

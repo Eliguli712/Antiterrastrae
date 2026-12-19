@@ -71,6 +71,17 @@ a:focus-visible {
   min-height: 44px;
 }
 
+.cv-locale-actions .cv-game {
+  padding-inline: .85rem;
+  border-radius: .5rem;
+  background: #153840;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.cv-locale-actions .cv-game:hover { text-decoration: underline; }
+
 .cv-locale-actions [aria-current="page"] {
   font-weight: 750;
   text-decoration: none;

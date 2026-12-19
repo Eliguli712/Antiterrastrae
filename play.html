@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Antiterrastrae 0.0.1 · 中新世之海 | Miocene Ocean Game</title>
-<meta name="description" content="化身虎鲸，潜入一千五百万年前的中新世海洋。手动呼吸，横穿真实古地形，沿破碎的世纪回溯记忆。Play Antiterrastrae, an open-ocean exploration game.">
+<title>Antiterrastrae 0.0.2 · 中新世之海 | Cetacean Civilisation Game</title>
+<meta name="description" content="化身虎鲸，潜入一千五百万年前的中新世海洋。手动呼吸，横穿真实古地形，沿破碎的世纪回溯记忆。Explore non-anthropocentric intelligence and a cetacean civilisation in an abyssal narrative game.">
 <meta name="theme-color" content="#021521"><meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://antiterrastrae.app/">
 <meta property="og:url" content="https://antiterrastrae.app/"><meta property="og:type" content="website">
-<meta property="og:title" content="Antiterrastrae 0.0.1 · 中新世之海"><meta property="og:image" content="https://antiterrastrae.app/game53/awakening.jpg">
+<meta property="og:title" content="Antiterrastrae 0.0.2 · 中新世之海"><meta property="og:image" content="https://antiterrastrae.app/game53/awakening.jpg">
 <meta property="og:description" content="在古海中游动、呼吸，双击任意键回到上一段记忆。">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://antiterrastrae.app/game53/awakening.jpg">
 <link rel="preload" href="/game53/awakening.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/game53/game.css"><link rel="icon" href="/game53/mark.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Antiterrastrae","softwareVersion":"0.0.1","url":"https://antiterrastrae.app/","image":"https://antiterrastrae.app/game53/awakening.jpg","genre":"Ocean exploration","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"description":"Swim as an orca through the Miocene Ocean. Revisit your recent movements across a broken timeline."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Antiterrastrae", "softwareVersion": "0.0.2", "url": "https://antiterrastrae.app/", "image": "https://antiterrastrae.app/game53/awakening.jpg", "genre": ["Narrative adventure", "Ocean exploration"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": true, "description": "An abyssal narrative game about non-anthropocentric intelligence. Swim as an orca through a Miocene ocean and follow the memories of a fictional cetacean civilisation.", "@id": "https://antiterrastrae.app/#game", "subjectOf": {"@type": "Article", "url": "https://antiterrastrae.app/story"}, "inLanguage": "zh-Hans", "downloadUrl": "https://antiterrastrae.app/game53/Antiterrastrae-PC.zip"}</script>
 </head>
-<body><canvas id="sea" aria-label="中新世海洋中的虎鲸"></canvas><div id="veil"></div>
+<body><canvas id="sea" aria-label="中新世海洋中的虎鲸"></canvas><div id="veil"></div><canvas id="senses" aria-hidden="true" hidden></canvas>
 <main id="opening">
 <img class="cover" src="/game53/awakening.webp" fetchpriority="high" alt="一头虎鲸穿过海崖，银色鱼群在光柱间环绕">
-<div class="mast"><img alt="" src="/game53/mark.svg" width="46" height="46"><span>PELAGIC MEMORY</span><i></i><small>0.0.1</small></div>
+<div class="mast"><img alt="" src="/game53/mark.svg" width="46" height="46"><span>PELAGIC MEMORY</span><i></i><small>0.0.2</small></div>
 <section id="gate">
 <div class="era">MIOCENE <b>·</b> 15 MA</div>
 <h1>Antiterrastrae</h1>
@@ -25,24 +25,37 @@
 <button id="how" class="ghost">操作指南</button></div>
 <progress id="loading" max="3" value=".2" aria-label="加载海洋"></progress><div id="ready" role="status">正在展开全球海图…</div>
 </section>
-<footer><a href="/chart">全球海图 ↗</a><a href="https://liveorca.com/antiterrastrae?demo=1">原版实验室 ↗</a><span>15,000,000 YEARS BEFORE PRESENT</span></footer>
+<footer><a href="/story" lang="en">Story · EN</a><a href="/game53/Antiterrastrae-PC.zip" download>PC 离线版 ↓</a><a href="/chart">全球海图 ↗</a><a href="https://liveorca.com/antiterrastrae?demo=1">原版实验室 ↗</a><span>15,000,000 YEARS BEFORE PRESENT</span></footer>
 </main>
 <section id="hud" hidden>
 <header><button id="home" aria-label="返回主画面"><img alt="" src="/game53/mark.svg" width="39" height="39"></button>
 <div class="time"><small>中新世　·　距今</small><span id="age"></span></div>
 <div class="tools"><button id="sound" aria-label="切换海声">海声 开</button><button id="mapBtn">海图</button><button id="help" aria-label="操作指南">?</button></div></header>
 <div class="north"><span id="head"></span><div></div></div>
+<div id="telemetry"><span id="position"></span><span id="loop"></span></div>
+<div class="verbs">
+<button id="sense" title="F">声呐</button><button id="view" title="C">伴游</button><button id="kin" title="G">鲸群</button><button id="nodes" title="N">演化</button><button id="weave" title="X">加工</button>
+<button data-key="ShiftLeft" title="按住蓄力，松开冲击">冲击</button><button data-key="KeyQ">左滚</button><button data-key="KeyE">右滚</button>
+</div>
 <div id="memory" aria-live="polite"></div>
 <div class="foot"><div class="o2"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="39"/><circle id="arc" cx="45" cy="45" r="39" pathLength="100"/></svg><div><strong id="oxygen">100</strong><small>血氧 %</small></div></div>
 <div class="depth"><div id="state">自主游动</div><div><b id="depth">6.0</b> m</div></div>
 <div class="instruments"><div><small>流速　m/s</small><b id="flow"></b></div><div><small>水压　atm</small><b id="press"></b></div><div><small>海底　m</small><b id="floor"></b></div></div></div>
-<div id="keys">WASD / 方向键　游动　　　空格　上浮呼吸　　　双击任意键　思想回溯</div>
+<div id="keys">WASD 游动　 空格 呼吸　 Shift 蓄力　 Q / E 横滚　 F 声呐　 C 视角　 双击 回溯</div>
 <div id="touch"><div><button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button></div><button data-key="Space">呼吸</button><button id="back">回溯</button></div>
 </section>
+<dialog id="evolution"><button class="x" aria-label="关闭">×</button><div class="era">PELAGIC MEMORY　 /　 02</div><h2>感知演化</h2>
+<p id="crystal"></p><div id="branches"></div><p>完成相应动作后，点亮一个分支。回溯会还原皮肤、晶体和身体姿态，已学会的感觉会留下。</p>
+<label><input type="checkbox" id="aa"> Arcaniaei Aaineae · 世纪跃迁原文</label><br>
+<label><input type="checkbox" id="photo"> 回溯后单次明暗渐变与点线</label><p>光敏感时请保持关闭。系统减少动态效果时停用此项。</p></dialog>
 <dialog id="guide"><button class="x" aria-label="关闭">×</button><div class="era">FIELD NOTES　 /　 01</div><h2>呼吸与回溯</h2>
-<dl><dt>W / S　↑ / ↓</dt><dd>上浮或下潜。虎鲸会持续向前游。</dd><dt>A / D　← / →</dt><dd>向左或向右弯曲脊柱，改变航向。</dd><dt>按住空格</dt><dd>返回水面换气，血氧过低时视野会模糊。</dd><dt>双击任意键</dt><dd>回溯最近十秒的游动，在过去重新选择方向。</dd><dt>停留 45 秒</dt><dd>自动游动并换气。再次操作即可接管。</dd><dt>海图</dt><dd>点击海水即可迁移。水平方向以 3,600 倍速跨越古海。</dd></dl>
+<dl><dt>W / S　↑ / ↓</dt><dd>上浮或下潜。虎鲸会持续向前游。</dd><dt>A / D　← / →</dt><dd>向左或向右弯曲脊柱，改变航向。</dd><dt>按住空格</dt><dd>返回水面换气，血氧过低时视野会模糊。</dd><dt>双击任意键</dt><dd>回溯最近十秒的游动，在过去重新选择方向。</dd><dt>停留 45 秒</dt><dd>自动游动并换气。再次操作即可接管。</dd><dt>海图</dt><dd>点击海水即可迁移。水平方向以 3,600 倍速跨越古海。</dd><dt>Shift · Q / E</dt><dd>按住蓄力至 4.5–7.5 m/s，松开冲击至 13.7–17.9 m/s。Q、E 向两侧横滚。</dd>
+<dt>F · C · N</dt><dd>发出声呐，切换四种视角，探索演化分支。环视可拖动。700 米以下自动回声扫描。模拟中心频率为 50 / 15 kHz，播放时已降频。</dd>
+<dt>G · X</dt><dd>呼唤鲸群。在海图选择巨藻林，约每两秒按 G 传环一次，按 X 将两枚晶体加工为透光薄膜。</dd>
+<dt>海图</dt><dd>陆架自动沿等深线巡游，左右转向可接管。三条河道沿现代地理位置虚构，默认溯流，按左键返航。可随时在海图选择外海。</dd></dl>
+<p>时间与路程已压缩。速度、血氧、深潜、河道和鲸群游戏属于叙事设定。</p><p><a href="/story">Story in English ↗</a>　<a href="/game53/Antiterrastrae-PC.zip" download>PC 离线版 ↓</a></p>
 <p>海底高程来自约 1,500 万年前的重建。百年跳动的时间、洋流、血氧和虎鲸穿越古海的故事均为游戏设定。</p>
 <a href="https://doi.org/10.5281/zenodo.5460860" target="_blank" rel="noopener">PALEOMAP 15 Ma · Scotese &amp; Wright (2018) · CC BY 4.0 ↗</a></dialog>
-<dialog id="atlas"><button class="x" aria-label="关闭">×</button><div class="era">PALEOCEAN　 /　 15 MA</div><h2>中新世海图</h2><canvas id="map" width="1440" height="720" aria-label="太平洋居中的等面积全球海图"></canvas><div id="location"></div><p id="nav">点击海水迁移，陆地与极浅水区不可进入。</p><a href="/chart" target="_blank" rel="noopener">打开独立海图 ↗</a></dialog>
+<dialog id="atlas"><button class="x" aria-label="关闭">×</button><div class="era">PALEOCEAN　 /　 15 MA</div><h2>中新世海图</h2><canvas id="map" width="1440" height="720" aria-label="太平洋居中的等面积全球海图"></canvas><div id="location"></div><p id="nav">点击海水迁移。等深线标出 200 米与整千米，陆地每 500 米一条。</p><div class="routes"><button data-zone="sea">外海</button><button data-zone="shelf">陆架 · 巨藻林</button><button data-zone="deep">深潜 · 728 m</button><button data-zone="amazon">亚马孙河</button><button data-zone="yangtze">长江</button><button data-zone="nile">尼罗河</button></div><p>河道为虚构的记忆航路，不改变中新世高程数据。</p><a href="/chart" target="_blank" rel="noopener">打开独立海图 ↗</a></dialog>
 <noscript>请开启 JavaScript 以加载海洋和控制虎鲸。</noscript>
 <script type="module" src="/game53/main.mjs"></script></body></html>

@@ -37,7 +37,7 @@ export function reader({input,defaults,message}){
   const n=+work.value,[,full,code='zh']=editions[n];
   mode='work';
   if(n<works.length){lastEdition=n;lastPage=+part.value}
-  if(code==='art'&&!['v52','v53'].includes($('engine').value))$('engine').value='v53';
+  if(code==='art'&&!['v52','v53','v54'].includes($('engine').value))$('engine').value='v54';
   assign(+part.value===-1?full:full.split(/\n\n/)[+part.value],code);
  }
  function choose(n,i){

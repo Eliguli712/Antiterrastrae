@@ -1,3 +1,4 @@
+import {mountPrediction} from './predict54.mjs';
 import {reader} from './reader.mjs';
 import {pieces,churchSlavonic} from './language.mjs';
 import {styles,shape,wav,nasalize} from './color.mjs';
@@ -5,8 +6,8 @@ const $=id=>document.getElementById(id), create=t=>document.createElement(t);
 const base=new URL('./tests/',import.meta.url).href, initial=$('script').value;
 
 const recent = new Map();
-const fitted = engine => ['v53','v52','v51','v50'].includes(engine);
-let raw,samples,hz=24000,position=0,playing=false,ctx,src,startTime,link,worker,generating=false,frame,newCount=0,primaryName='V53',activePrompt=initial;
+const fitted = engine => ['v54','v53','v52','v51','v50'].includes(engine);
+let raw,samples,hz=24000,position=0,playing=false,ctx,src,startTime,link,worker,generating=false,frame,newCount=0,primaryName='V54',activePrompt=initial;
 const sliders=['speed','energy','electric'],osc=$('scope');
 const preset=()=>sliders.map(s=>Number($(s).value));
 function message(s){$('msg').textContent=s}
@@ -14,13 +15,13 @@ function defaults(){
  if(generating)return;
  const engine=$('engine').value;
  $('speak').textContent='生成并朗读';
- $('poemLabel').hidden=engine!=='v53';
+ $('poemLabel').hidden=!['v53','v54'].includes(engine);
  const cantonese=$('language').querySelector('[value=yue]');
- cantonese.disabled=engine==='v50';$('specialLabel').hidden=!['v51','v52'].includes(engine);$('expressionLabel').hidden=!['v52','v53'].includes(engine);$('qualityLabel').hidden=!fitted(engine);
+ cantonese.disabled=engine==='v50';$('specialLabel').hidden=!['v51','v52'].includes(engine);$('expressionLabel').hidden=!['v52','v53','v54'].includes(engine);$('qualityLabel').hidden=!fitted(engine);
  if(cantonese.disabled&&$('language').value==='yue'){$('language').value='zh';input()}
  const l=$('language').value;
- if(l==='art'&&!['v52','v53'].includes(engine)){$('engine').value='v53';return defaults()}
- if(engine==='v53'){message(l==='art'?'按原文试读，h 不发音。重音与语调尚待母语参考确认。':'每段均由 V53 声码器生成。缺少模型时会停止，不会切换到系统声音。');return}
+ if(l==='art'&&!['v52','v53','v54'].includes(engine)){$('engine').value='v54';return defaults()}
+ if(['v53','v54'].includes(engine)){message(l==='art'?'按原文试读，h 不发音。重音与语调尚待母语参考确认。':'每段均由 '+engine.toUpperCase()+' 声码器生成。缺少模型时会停止，不会切换到系统声音。');return}
  message('历史模型对照。不同语言可能使用不同声线。')
 }
 function input(){let n=[...$('script').value].length;$('count').textContent=n+' 字符';$('speak').disabled=!$('script').value.trim()||generating}
@@ -86,10 +87,10 @@ function setSound(x,t,name,label,rate=24000){
  $('source').textContent=label;$('rate').textContent=(hz/1000)+' kHz';$('caption').textContent=t;$('playingtext').textContent=label;$('modelinfo').textContent=name+' · '+(x.length/hz).toFixed(2)+' 秒原声';refresh()
 }
 async function preview(){
- let r=await fetch(base+'mirror-v53.wav');if(!r.ok)throw Error('missing');
+ let r=await fetch(base+'mirror-v54.wav');if(!r.ok)throw Error('missing');
  let buf=await r.arrayBuffer();if(newCount)return;let v=new DataView(buf),p=12;
  while(p+8<buf.byteLength&&v.getUint32(p,false)!==0x64617461)p+=8+v.getUint32(p+4,true);
- const pcm=Float32Array.from(new Int16Array(buf,p+8),x=>x/32768);setSound(pcm,initial,'V53','预先生成 · 鏡塔残響 · V53')
+ const pcm=Float32Array.from(new Int16Array(buf,p+8),x=>x/32768);setSound(pcm,initial,'V54','预先生成 · 鏡塔残響 · V54')
 }
 preview().catch(()=>message('主句暂未加载。可直接输入文字生成。'));
 $('reuse').onclick=()=>{$('script').value=activePrompt;input();$('script').focus()};
@@ -135,25 +136,26 @@ $('speak').onclick=()=>{
    spoken=filler+spoken;
   }catch(error){fail(String(error));return}
  }
- const specialist=$('specialist').checked,expressive=['v53','v52'].includes(engine)&&$('expressive').checked;
+ const specialist=$('specialist').checked,expressive=['v54','v53','v52'].includes(engine)&&$('expressive').checked;
  const caption=spoken;
  const key=JSON.stringify([engine,lang,spoken,steps,specialist,expressive]);
  function complete(m,reused){
    busy(false);
    const name=fitted(engine)?[...new Set(m.data.map(d=>d.model&&d.model!==engine?d.model:engine.toUpperCase()))].join(' + '):'eSpeak';
    setSound(m.y,caption,name,(reused?'本次缓存 · ':'刚刚生成 · ')+(name.length>30?engine.toUpperCase()+' · 多语混读':name),m.hz);
-   $('pron').textContent=m.data.map(d=>d.lang+' · '+d.model+'   '+d.phon).join(' / ');
+   $('pron').textContent=m.data.map(d=>d.lang+' · '+d.model+' · '+({memory:'回想',contrast:'转折',question:'疑问',plain:'平叙',uncertain:'犹豫',joy:'喜悦'}[d.mood]||'原速')+'   '+d.phon).join(' / ');
    message((reused?'已复用':'已生成')+' '+m.data.length+' 段。可调整音色、试听或下载 WAV。');play();
  }
- if(engine!=='v53'&&recent.has(key)){complete(recent.get(key),true);return}
+ if(!['v53','v54'].includes(engine)&&recent.has(key)){complete(recent.get(key),true);return}
  try{unlock();worker??=new Worker(new URL('./engine.mjs',import.meta.url),{type:'module'});
  message('准备朗读…');worker.onerror=e=>fail(e.message||'worker');
  worker.onmessage=ev=>{
   const m=ev.data;
   if(m.stage==='error'){fail(m.message);return}
   if(m.stage==='done'){
+   if(engine==='v54'&&(!m.data?.length||m.data.some(d=>d.trained!=='e4eabaf3af55c77e30e1e6c181e5324e08ea8afb269be7c9aa7cea265248d8b3'))){fail('V54 voice mismatch');return}
    if(engine==='v53'&&(!m.data?.length||m.data.some(d=>d.trained!=='a952263d1a6ff9489c3a2eadb9361a4f0f77e92a3c53f94aa4704e9b468658f6'))){fail('V53 voice mismatch');return}
-   if(engine!=='v53'&&m.y.length<=24000*60){
+   if(!['v53','v54'].includes(engine)&&m.y.length<=24000*60){
     recent.set(key,m);
     if(recent.size>5)recent.delete(recent.keys().next().value);
    }
@@ -221,6 +223,13 @@ function filter(){closeList();const s=$('search').value.trim().toLowerCase(),v=$
  visible=records.filter(r=>(!$('perfect').checked||perfect.has(r[3]))&&(!v||v===r[0])&&r.slice(0,4).join(' ').toLowerCase().includes(s));currentPage=0;display()}
 $('version').onchange=filter;$('search').oninput=filter;$('prev').onclick=()=>{currentPage--;display()};$('next').onclick=()=>{currentPage++;display()};
 for(let [file,name,caption] of [
+ ['switch-raw54.mp3','六语自动切换 · V53 → V54','夜明けに 東京，海风里 hello, κόσμε! Una voce in nocte'],
+ ['switch54.mp3','日语合并与希腊语 · V53 → V54','同一段带语言标记的输入'],
+ ['kitten54.mp3','小猫在追自己的影子。','V53 → V54 · 轻声复测'],
+ ['swoosh54.mp3','嗖一下 · V53 → V54','对比“一”的音高变化'],
+ ['anemo54.mp3','Arcaniaei Aaineae · V53 → V54','Cuius huius · 词间停顿'],
+ ['orig-154.mp3','鏡塔残響 · V53 → V54','作品读法 · 囁者'],
+ ['kosme54.mp3','κόσμε · 单词重音','V53 → V54 · 希腊语诊断'],
  ['switch-raw53.mp3','六语自动切换 · V52 → V53','夜明けに 東京，海风里 hello, κόσμε! Una voce in nocte'],
  ['switch53.mp3','日语合并与希腊语 · V52 → V53','同一段带语言标记的输入'],
  ['kitten53.mp3','小猫在追自己的影子。','V52 → V53 · 轻声复测'],
@@ -243,7 +252,7 @@ for(let [file,name,caption] of [
  const btn=create('button'),h=create('strong'),sub=create('span');h.textContent='▶　'+name;sub.textContent=caption;
  btn.append(h,sub);btn.onclick=()=>{closeList();listen(base+file,name,caption)};$('compare').append(btn)
 }
-Promise.all(['correct-v53.json','v53.json','v52.json','new.json','clips.json'].map(k=>fetch(base+k).then(r=>r.json()))).then(a=>{
+Promise.all(['correct-v54.json','v54.json','v53.json','v52.json','new.json','clips.json'].map(k=>fetch(base+k).then(r=>r.json()))).then(a=>{
  perfect=new Set(a.shift());records=a.flat();$('archivecount').textContent=records.length+' 条可试听记录';
  for(let v of new Set(records.map(x=>x[0])))$('version').add(new Option(v,v));
  filter()
@@ -263,3 +272,5 @@ function metrics(){
  $('measure').textContent='声母 '+pct(q.onset_aligned)+'　韵母 '+pct(q.rime_aligned)+(g.sense==null?'':'　SenseVoice 文字得分 '+pct(g.sense)+'　Paraformer 文字得分 '+pct(g.para))+'。'+(g.status||'')
 }
 fetch(base+'metrics.json').then(r=>r.json()).then(x=>{groups=x;for(let [i,g] of groups.entries())$('dataset').add(new Option(g.title,i));$('dataset').onchange=metrics;metrics()}).catch(()=>$('context').textContent='数据加载失败，可下载下方的逐项指标。');
+
+mountPrediction(()=>samples?.length?{samples,hz}:null);

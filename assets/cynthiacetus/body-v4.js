@@ -13,12 +13,18 @@ const animation = document.querySelector('#model-animation');
 const region = document.querySelector('#model-body');
 const text = JSON.parse(document.querySelector('#body-v4-text').textContent);
 const manifestURL = new URL(viewer.dataset.manifest, document.baseURI);
-const initialOrbit = '196deg 76deg 75%';
+const initialOrbit = matchMedia('(max-width: 700px)').matches ? '196deg 76deg 100%' : '196deg 76deg 75%';
 model.setAttribute('camera-orbit',initialOrbit);
 const format = new Intl.NumberFormat(document.documentElement.lang);
 const localeOrder = ['en','de','el','zh'];
 const lang = Math.max(0,localeOrder.indexOf(document.documentElement.lang.split('-')[0]));
 const fieldCopy = {
+  compact:['Mobile 3D','Mobile 3D-Ansicht','3D για κινητά','轻量三维'],
+  compactFetch:['Opening the 5.3 MB interactive skeleton…','Interaktives Skelett wird geöffnet (5,3 MB)…','Φόρτωση διαδραστικού σκελετού 5,3 MB…','正在打开 5.3 MB 交互骨架…'],
+  compactReady:['Mobile 3D · 401 parts · 277,232 triangles. Choose Full mesh for the original geometry.','Mobile 3D-Ansicht · 401 Teile · 277.232 Dreiecke. Das vollständige Netz enthält die Originalgeometrie.','3D για κινητά · 401 μέρη · 277.232 τρίγωνα. Επιλέξτε το πλήρες πλέγμα για την αρχική γεωμετρία.','轻量三维 · 401 个部件 · 277,232 个三角面。选择完整网格可查看原始几何。'],
+  recovered:['Original mesh unavailable. ','Originalnetz nicht verfügbar. ','Το πλήρες πλέγμα δεν είναι διαθέσιμο. ','原始网格暂时不可用。'],
+  fullHint:['Original V4 · 111 MB download, 188 MB unpacked','Original V4 · 111 MB Download, 188 MB entpackt','Αρχικό V4 · 111 MB λήψη, 188 MB με αποσυμπίεση','原始 V4 · 下载 111 MB，解压后 188 MB'],
+
   mesh:['Full mesh','Vollständiges Netz','Πλήρες πλέγμα','完整网格'],
   vertices:['All native vertices','Alle Originalknoten','Όλες οι αρχικές κορυφές','全部原始顶点'],
   'surface-10m':['10M surface points','10 Mio. Oberflächenpunkte','10 εκατ. σημεία επιφάνειας','1,000 万个表面点'],
@@ -40,7 +46,16 @@ const fieldCopy = {
 };
 const local = key => fieldCopy[key][lang];
 
-let assembly, assemblyPromise, modelURL, modelLoaded=false, openingModel=false;
+let assembly, assemblyPromise, modelURL, modelLoaded=false, displayed, compactPromise;
+let recovered=false;
+const isMesh=choice=>choice==='compact'||choice==='mesh';
+const modestDevice=matchMedia('(pointer:coarse), (max-width:760px)').matches || navigator.maxTouchPoints>1 ||
+  navigator.deviceMemory<=4 || navigator.connection?.saveData;
+function getCompact(){
+ if (!compactPromise) compactPromise=import('./mobile-assembly.js?v=1').then(m=>m.mobileAssembly())
+  .catch(error=>{compactPromise=null;throw error});
+ return compactPromise;
+}
 let mode='mesh', modeToken=0, pointRenderer, pointData, fieldTask, warmField;
 let assemblyControls, exhibitMaterials, activePartIds=null;
 const modeButtons=new Map();
@@ -59,9 +74,10 @@ const modes=document.createElement('div');
 modes.className='native-modes';
 modes.setAttribute('role','group');
 modes.setAttribute('aria-label',local('mode'));
-for (const choice of ['mesh',...pointModes]) {
+for (const choice of ['compact','mesh',...pointModes]) {
   const button=makeButton(local(choice),()=>activate(choice));
   button.dataset.nativeView=choice;
+  if (choice==='mesh')button.title=local('fullHint');
   modes.append(button);
   modeButtons.set(choice,button);
 }
@@ -125,6 +141,7 @@ function report(phase, fraction, suffix = '') {
 function prepareAssembly(worker) {
   return new Promise((resolve,reject)=>{
     worker.addEventListener('message',({data})=>{
+      if (!['ready','failure'].includes(data.phase) && mode==='compact') return;
       switch (data.phase) {
         case 'ready': resolve(data); break;
         case 'failure': reject(new Error(data.message)); break;
@@ -150,6 +167,7 @@ function getAssembly() {
   const worker=new Worker(new URL('./full-assembly-worker.js?v=2',import.meta.url));
   assemblyPromise=prepareAssembly(worker).then(result=>{
     assembly=result;
+    if(mode==='compact')return result;
     viewer.dataset.assemblySource=assembly.source;
     viewer.dataset.assemblyPrepared=String(assembly.prepared);
     viewer.dataset.assemblyTriangles=String(assembly.triangles);
@@ -170,6 +188,15 @@ function showMeshStatus() {
   model.hidden=false;
   canvas.hidden=true;
   report('ready');
+  viewer.dataset.assemblySource=displayed.source;
+  viewer.dataset.assemblyTriangles=String(displayed.triangles);
+  viewer.dataset.assemblyParts=String(displayed.parts);
+  if (displayed.source==='compact'){
+    delete viewer.dataset.assemblyVertices;
+    viewer.dataset.assemblyPrepared='false';
+    progress.textContent=(recovered?local('recovered'):'')+local('compactReady');
+    return;
+  }
   const description = text.counts.replace('{triangles}',format.format(assembly.triangles))
     .replace('{parts}',format.format(assembly.parts));
   const cacheMessage=assembly.source==='cache'?text.cached:assembly.prepared?text.saved:text.session;
@@ -181,10 +208,16 @@ function showFailure(error, stage) {
     if (modelURL) URL.revokeObjectURL(modelURL);
     modelURL=undefined;
     modelLoaded=false;
-    openingModel=false;
+    displayed=undefined;
     exhibitMaterials=undefined;
     exhibit.setMeshActive(false);
     model.removeAttribute('src');
+    if(mode==='mesh'){
+      console.warn('V4 full mesh unavailable, opening the local 401-part assembly.',error);
+      recovered=true;
+      activate('compact',false);
+      return;
+    }
   }
   start.hidden=false;
   controls.hidden=true;
@@ -201,20 +234,32 @@ function showFailure(error, stage) {
   console.error('Cynthiacetus V4 '+stage,error);
 }
 
-async function openMesh() {
-  if (modelLoaded) { showMeshStatus(); return; }
-  if (openingModel) return;
-  openingModel=true;
+async function openMesh(choice,token) {
+  if (modelLoaded && (displayed.source==='compact')===(choice==='compact')) { showMeshStatus(); return; }
+  if (modelURL) {
+    assemblyControls?.suspend();
+    model.pause?.();
+    URL.revokeObjectURL(modelURL);modelURL=undefined;
+    modelLoaded=false;displayed=undefined;exhibitMaterials=undefined;
+    exhibit.setMeshActive(false);
+    model.removeAttribute('src');
+  }
   try {
-    const [result]=await Promise.all([getAssembly(),import('./model-viewer-4.1.0.min.js')]);
-    if (mode!=='mesh') return;
+    if(choice==='compact'){
+      viewer.dataset.assemblyState='compact-loading';
+      hint.textContent=progress.textContent=local('compactFetch');
+      meter.hidden=true;
+    }
+    const [result]=await Promise.all([choice==='compact'?getCompact():getAssembly(),import('./model-viewer-4.1.0.min.js')]);
+    if (mode!==choice || token!==modeToken) return;
+    // Never retain the high-resolution model in an inactive viewer cache on phones.
+    if (modestDevice) customElements.get('model-viewer').modelCacheSize=0;
+    displayed=result;
     modelURL=URL.createObjectURL(result.blob);
     report('opening',.98);
     model.src=modelURL;
   } catch (error) {
-    if (mode==='mesh') showFailure(error,'mesh');
-  } finally {
-    if (!modelURL) openingModel=false;
+    if (mode===choice && token===modeToken) showFailure(error,'mesh');
   }
 }
 
@@ -325,8 +370,9 @@ function activate(choice, user = true) {
   mode=choice;
   const token=++modeToken;
   if (user) {
+    recovered=false;
     const url=new URL(location.href);
-    if (choice==='mesh') url.searchParams.delete('view');
+    if (choice===(modestDevice?'compact':'mesh')) url.searchParams.delete('view');
     else url.searchParams.set('view',choice);
     history.replaceState(null,'',url);
   }
@@ -338,13 +384,13 @@ function activate(choice, user = true) {
   fieldControls.hidden=true;
   canvas.hidden=true;
   start.hidden=false;
-  model.hidden=choice!=='mesh';
-  exhibit.setMeshActive(choice==='mesh' && Boolean(exhibitMaterials));
-  if (choice==='mesh') {
+  model.hidden=!isMesh(choice);
+  exhibit.setMeshActive(isMesh(choice) && Boolean(exhibitMaterials));
+  if (isMesh(choice)) {
     pointRenderer?.dispose();
     pointRenderer=null;
     if (assembly && !modelLoaded) report('opening',.98);
-    void openMesh();
+    void openMesh(choice,token);
   } else {
     assemblyControls?.suspend();
     model.pause?.();
@@ -378,16 +424,16 @@ open.addEventListener('click',()=>activate(mode,false));
 model.addEventListener('load',()=>{
   if (!modelURL) return;
   modelLoaded=true;
-  openingModel=false;
+
   try {
     const materials=createNativeExhibitMaterials(model);
-    if (materials.stats.triangles!==assembly.triangles || materials.stats.meshes!==assembly.parts) {
+    if (materials.stats.triangles!==displayed.triangles || materials.stats.meshes!==displayed.parts) {
       throw new Error('The live mesh does not match the verified V4 assembly.');
     }
     exhibitMaterials=materials;
     exhibitMaterials.setMaterial(exhibit.material);
     exhibitMaterials.setSection(exhibit.section.side,exhibit.section.height);
-    exhibit.setMeshActive(mode==='mesh');
+    exhibit.setMeshActive(isMesh(mode));
   } catch (error) {
     exhibitMaterials=undefined;
     console.warn('Cynthiacetus V4 exhibition materials:',error);
@@ -399,15 +445,15 @@ model.addEventListener('load',()=>{
   } catch (error) {
     console.warn('Cynthiacetus V4 assembly bindings:',error);
   }
-  if (mode==='mesh') { showMeshStatus(); warmVertices(); }
+  if (isMesh(mode)) { showMeshStatus(); if (mode==='mesh'&&!modestDevice) warmVertices(); }
 });
 model.addEventListener('error',event=>{
   if (!modelURL) return;
-  if (mode==='mesh') showFailure(event.detail?.type || 'WebGL or GLB decode error','mesh');
+  if (isMesh(mode)) showFailure(event.detail?.type || 'WebGL or GLB decode error','mesh');
   else {
     URL.revokeObjectURL(modelURL);
     modelURL=undefined;
-    openingModel=false;
+    displayed=undefined;
     model.removeAttribute('src');
   }
 });
@@ -422,6 +468,6 @@ document.querySelector('#model-fullscreen').addEventListener('click',()=>{
   else if (region.requestFullscreen) void region.requestFullscreen().catch(error=>console.info(error.message));
 });
 
-const firstMode=pointModes.has(requestedView)?requestedView:'mesh';
+const firstMode=modeButtons.has(requestedView)?requestedView:modestDevice?'compact':'mesh';
 for (const [key,button] of modeButtons) button.setAttribute('aria-pressed',String(firstMode===key));
 idle(()=>{ if (!modeToken) activate(firstMode,false); });

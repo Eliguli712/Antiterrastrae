@@ -372,7 +372,8 @@ input[type=range]{animation:none}
 #atNoScript{position:fixed;inset:80px 20px auto;z-index:16000;color:#fff;font:14px/1.6 Arial,sans-serif}
 @media(max-width:600px){#atNav{top:auto;bottom:max(40px,env(safe-area-inset-bottom));gap:5px;padding:5px 6px}#atNav button,#atNav a{font-size:10px;padding:8px}#atNav #atStatus{font-size:9px;min-width:40px}}
 @media print{#antiterrastrae{display:none!important}#cvPage{display:block!important;position:static;overflow:visible;background:white}}
-</style></head><body>
+</style><script src="/game53/glyphs.js"></script>
+</head><body>
 <section id="antiterrastrae" aria-label="Antiterrastrae simulation">
 <div id="veil">
 <canvas id="veilCv"></canvas>
@@ -5200,7 +5201,7 @@ o.connect(g).connect(AOUT); o.start(t+i*0.09); o.stop(t+i*0.09+0.6);
 const _gs=[0,0];
 function drawGlyphs(now){
 if(!glyphs.length) return;
-const shuf=(now/90)|0;
+const shuf=matchMedia('(prefers-reduced-motion: reduce)').matches?0:(now/650)|0;
 for(const G of glyphs){
 if(!project(G.p,_gs)){ G._ok=0; continue; }
 const dx=G.p[0]-cam.p[0], dy=G.p[1]-cam.p[1], dz=G.p[2]-cam.p[2];
@@ -5232,7 +5233,19 @@ sctx.fillStyle='rgba(200,190,255,'+(0.55+G.prog*0.4).toFixed(2)+')';
 } else {
 sctx.fillStyle='rgba(178,150,230,'+(0.20+8/zc).toFixed(3)+')';
 }
-sctx.fillText(txt, G._sx+jx, G._sy+jy);
+if(typeof drawSeaGlyph==='function'&&!G.done){
+sctx.save();sctx.strokeStyle=sctx.fillStyle;
+for(let k=0;k<txt.length;k++){
+const id=RUNES.indexOf(txt[k]),x=G._sx+jx+(k-(txt.length-1)/2)*fs*.83;
+if(id<0)sctx.fillText(txt[k],x,G._sy+jy);
+else drawSeaGlyph(sctx,id,x,G._sy+jy-fs*.34,fs,0,.82);
+}
+if(G===gazeG)for(let k=0;k<RUNES.length;k++){
+const a=k*2*Math.PI/RUNES.length;
+drawSeaGlyph(sctx,k,G._sx+2.8*fs*Math.sin(a),G._sy-2.8*fs*Math.cos(a),fs*.68,a,.69);
+}
+sctx.restore();
+}else sctx.fillText(txt,G._sx+jx,G._sy+jy);
 if(G===gazeG&&!G.done){
 sctx.strokeStyle='rgba(111,227,255,0.8)'; sctx.lineWidth=1.4;
 sctx.beginPath();

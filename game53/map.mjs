@@ -48,7 +48,8 @@ function atlas(w,h,central){
    const m=elevation(z[0],z[1]),idx=Math.round(m+7300)*3,px=(y*w+x)*4;
    const shade=Math.max(-19,Math.min(19,(m*.65-prev*.45-last[x]*.2)*.019));
    const coast=(prev<0)!==(m<0)||(last[x]<0)!==(m<0);
-   const contour=m<0&&(Math.floor(m/1200)!==Math.floor(prev/1200))?5:0;
+   const band=z=>z<0?z>-200?-1:Math.floor(z/1000)-1:Math.floor(z/500);
+   const contour=(band(m)!==band(prev)||band(m)!==band(last[x]))?(m<0?11:-12):0;
    for(let k=0;k<3;k++)d[px+k]=lut[idx+k]+shade+contour+(coast?24:0);
    d[px+3]=255;prev=m;last[x]=m;
   }

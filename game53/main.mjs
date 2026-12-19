@@ -1,3 +1,5 @@
+import {perception} from './perception.mjs';
+let senses;
 import {loadOcean,drawMap,unproject,elevation} from './map.mjs';
 import {createVoyage} from './voyage.mjs';
 const $=id=>document.getElementById(id), show=(k,v)=>{if($(k).textContent!==v)$(k).textContent=v};
@@ -34,6 +36,7 @@ function down(k){
  if(!started||paused())return;
  const t=performance.now();active();
  if(!keys.has(k)){if(t-(presses.get(k)??-999)<335){rewind();presses.delete(k)}else presses.set(k,t)}
+ if(!keys.has(k))senses?.choose(k);
  keys.add(k);
 }
 function release(){keys.clear();presses.clear()}
@@ -73,7 +76,8 @@ function tick(now){
  if(!paused()&&!document.hidden){
   if(keys.size)active();
   const is=(a,b)=>keys.has(a)||keys.has(b),s=voyage.s;
-  voyage.tick(dt,{up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('Space'),idle:Math.max(0,(now-lastAction)/1000)});
+  voyage.tick(dt,{up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('Space'),charge:is('ShiftLeft','ShiftRight'),roll:Number(keys.has('KeyE'))-Number(keys.has('KeyQ')),idle:Math.max(0,(now-lastAction)/1000)});
+  senses.update();
   if(chartOnly)drawMap($('sea'),s.lon,s.lat,s.heading,s.trail);else scene.render(s,dt,s.trail);
   if(now>alertUntil)show('memory',s.rewind?'思 想 回 溯':s.oxygen<20?'按住空格　上浮换气':'');
   $('sea').style.filter='blur('+(s.blur*5.3).toFixed(2)+'px) saturate('+(1+Math.min(s.idle,45)/90).toFixed(2)+')';
@@ -85,10 +89,10 @@ function tick(now){
  }
  requestAnimationFrame(tick);
 }
-$('home').onclick=()=>{started=false;release();$('opening').hidden=false;$('hud').hidden=true;$('opening').classList.remove('leaving');show('enter','继续游动');sound()};
+$('home').onclick=()=>{started=false;release();$('senses').hidden=true;$('opening').hidden=false;$('hud').hidden=true;$('opening').classList.remove('leaving');show('enter','继续游动');sound()};
 $('dive').onclick=()=>{
  if(!grounded){location.reload();return}
- if(started)return;started=true;active();last=lastAction;
+ if(started)return;started=true;$('senses').hidden=false;active();last=lastAction;
  $('dive').blur();$('opening').classList.add('leaving');$('hud').hidden=false;
  setTimeout(()=>{if(started)$('opening').hidden=true},1100);requestAnimationFrame(tick);
  try{sound();ping()}catch{muted=true;show('sound','海声 关')}
@@ -104,6 +108,7 @@ async function init(){
   console.warn('3D unavailable',err);chartOnly=true;
   $('sea').replaceWith($('sea').cloneNode());$('sea').width=1440;$('sea').height=720;drawMap($('sea'),voyage.s.lon,voyage.s.lat);
  }
+ senses=perception(voyage,scene,notice,()=>[ctx,muted?null:bus],open,active);
  $('loading').value=3;grounded=true;$('dive').disabled=false;show('enter',chartOnly?'进入海图模式':'开始下潜');show('ready',chartOnly?'此设备未启用 3D，海图模式可用':'空格呼吸　·　方向键游动　·　双击任意键回溯');
 }
 init().catch(err=>{console.error(err);show('ready','未能加载古海地形，请检查网络后重试。');show('enter','重新加载');$('dive').disabled=false});

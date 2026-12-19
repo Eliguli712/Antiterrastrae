@@ -10,7 +10,7 @@ const pressure=d=>1+1025*9.80665*d/101325;
 const water=(lon,lat)=>-elevation(lon,lat);
 const snapshot=s=>{const {trail,...state}=s;return state};
 const angles=new Set(['heading','phase']);
-const discrete=new Set(['age','breaths','nextJump','seed']);
+const discrete=new Set(['age','breaths','nextJump','seed','view','riverIndex','crystals']);
 
 function advance(s,bearing,metres){
   const lat=s.lat*rad,d=metres/R;
@@ -46,7 +46,7 @@ function jump(s){
 export function createVoyage(){
   const s=Object.assign(createSwimmer(),{
     lon:-145,lat:-6,bottom:water(-145,-6),time:0,age:15000000,
-    distance:0,travelScale:3600,rewind:false,trail:[[-145,-6]],
+    river:false,riverIndex:0,riverT:0,shelf:false,distance:0,travelScale:3600,rewind:false,trail:[[-145,-6]],
     seed:0x15a3,lastAge:15000000,nextJump:6.4
   });
   s.pressure=pressure(s.depth);
@@ -56,7 +56,7 @@ export function createVoyage(){
     if(s.rewind||!Number.isFinite(lon)||!Number.isFinite(lat)||Math.abs(lat)>=90)return false;
     const bottom=water(lon,lat);
     if(bottom<2)return false;
-    s.lon=wrapLon(lon);s.lat=lat;s.bottom=bottom;
+    s.river=false;s.shelf=false;s.travelScale=3600;s.lon=wrapLon(lon);s.lat=lat;s.bottom=bottom;
     s.depth=Math.min(s.depth,bottom-1);s.pressure=pressure(s.depth);
     s.trail.length=trailTimes.length=frames.length=0;
     s.trail.push([s.lon,s.lat]);trailTimes.push(s.time);frames.push(snapshot(s));
@@ -86,7 +86,7 @@ export function createVoyage(){
       else s[key]=v+f*(w-v);
     }
     // A corner close to a headland may not admit linear interpolation.
-    s.bottom=water(s.lon,s.lat);
+    if(!s.river)s.bottom=water(s.lon,s.lat);
     if(s.bottom<2){s.lon=a.lon;s.lat=a.lat;s.bottom=a.bottom}
     s.depth=Math.min(s.depth,s.bottom-1);s.pressure=pressure(s.depth);
     while(trailTimes.length>1&&trailTimes.at(-1)>target){trailTimes.pop();s.trail.pop()}
@@ -102,13 +102,28 @@ export function createVoyage(){
     const n=Math.ceil(dt/.05),h=dt/n;
     for(let j=0;j<n;j++){
       const [east,north,verticalFlow]=currents(s);
-      step(s,h,input,{flow:Math.hypot(east,north),verticalFlow,bottom:s.bottom});
+      let steer;
+      if(input.left||input.right)s.shelf=false;
+      if(s.shelf){
+        // Local tangent to a depth isoline, biased back toward a 70 m shelf.
+        const dx=water(s.lon+.08,s.lat)-water(s.lon-.08,s.lat),dy=water(s.lon,s.lat+.08)-water(s.lon,s.lat-.08);
+        const a=Math.atan2(dx,dy)+Math.PI/2+clamp((s.bottom-70)*.008,-1,1);
+        steer=clamp(wrapAngle(a-s.heading)*1.7,-1,1);
+      }
+      step(s,h,{...input,steer},{flow:Math.hypot(east,north),verticalFlow,bottom:s.bottom});
       s.time=s.seconds;
       if(s.time>=s.nextJump)jump(s);
       const v=s.speed*Math.cos(s.pitch);
       const vx=v*Math.sin(s.heading)+east,vy=v*Math.cos(s.heading)+north;
       const bearing=Math.atan2(vx,vy),metres=h*s.travelScale*Math.hypot(vx,vy);
-      if(!advance(s,bearing,metres)){
+      if(s.river){
+        const points=rivers[s.riverIndex];
+        s.riverT=clamp(s.riverT+metres/160000*(input.left?-1:1),0,points.length-1.0001);
+        const a=Math.floor(s.riverT),u=s.riverT-a,p=points[a],q=points[a+1];
+        s.lon=p[0]+(q[0]-p[0])*u;s.lat=p[1]+(q[1]-p[1])*u;
+        s.heading=(Math.atan2(q[0]-p[0],q[1]-p[1])+(input.left?Math.PI:0)+tau)%tau;
+        s.distance+=metres;s.bottom=28+7*Math.cos(s.riverT*4);
+      }else if(!advance(s,bearing,metres)){
         // Try the less disruptive tangent first. Turn offshore if boxed in.
         const side=s.turn<0?-1:1;
         for(const a of [1,-1,1.85,-1.85,Math.PI]){
@@ -127,5 +142,32 @@ export function createVoyage(){
     }
     return s;
   }
-  return {s,tick,rewind,navigate};
+  // Fictional travel corridors referenced to modern rivers. Never modify
+  // bathymetry, which remains the original Miocene reconstruction.
+  const rivers=[[[-49,0],[-52,-1.5],[-55,-2],[-58,-3],[-60,-3.1],[-64,-3.8],[-68,-3.3]],[[122,31.4],[120,32],[118.6,32],[117,30.8],[114.3,30.6],[111.3,30.7],[108,30]],[[31.5,31.5],[31,30],[30.7,28],[31.8,26.6],[32.8,25.6],[32.9,24]]];
+  function travel(zone){
+    if(s.rewind)return false;
+    if(zone==='shelf'){
+      for(let i=0;i<=7200;i++){
+        // Use a checked shallow-water waypoint if the surrounding basin is too deep.
+        const a=i*2.3999632,r=.55*Math.sqrt(i);
+        const x=i===7200?30.342450431758312:wrapLon(s.lon+r*Math.sin(a));
+        const y=i===7200?31.04529814577806:clamp(s.lat+r*Math.cos(a),-84,84);
+        const z=water(x,y);
+        if(z>30&&z<75&&navigate(x,y)){s.shelf=true;s.depth=8;s.pod=true;s.deep=false;s.travelScale=220;
+          s.kelp=1;s.pressure=pressure(s.depth);frames[0]=snapshot(s);return true}
+      }
+      return false;
+    }
+    if(!navigate(-145,-6))return false;
+    s.travelScale=3600;
+    if(zone==='deep'){s.depth=Math.min(s.bottom-2,728);s.deep=s.depth>=700;s.sonar=0}
+    else s.depth=6;
+    if(['amazon','yangtze','nile'].includes(zone)){
+      s.riverIndex=['amazon','yangtze','nile'].indexOf(zone);s.river=true;s.riverT=0;
+      [s.lon,s.lat]=rivers[s.riverIndex][0];s.bottom=35;
+    }
+    s.deep=s.depth>=700;s.pressure=pressure(s.depth);s.trail[0]=[s.lon,s.lat];frames[0]=snapshot(s);return true;
+  }
+  return {s,tick,rewind,navigate,travel};
 }

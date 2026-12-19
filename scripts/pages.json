@@ -32,7 +32,8 @@
     "route": "/CetaceanPhylogeny/lineage-notes",
     "title": "Cetacean lineages and published names | CetaceanPhylogeny",
     "key": "a83e9e1af0",
-    "cat": "CETACEA"
+    "cat": "CETACEA",
+    "description": "Compare published names for dolphin and other toothed whale lineages, review Basilosauridae labels and search the 2020–2023 literature register."
   },
   {
     "file": "CetaceanPhylogeny/nomenclature.html",
@@ -200,21 +201,24 @@
     "route": "/downloads/moling-atlas/topology-v30",
     "title": "Moling Atlas · 秣陵与诸城 · 地铁轻轨等效拓扑",
     "key": "c46724a16c",
-    "cat": "RESEARCH"
+    "cat": "RESEARCH",
+    "description": "秣陵与诸城的架空轨道交通图。按线路、车站或建设状态查找地铁、轻轨和快速轨道，查看换乘关系，下载矢量地图。"
   },
   {
     "file": "fea_research/high_res_meg_teeth/comparison.html",
     "route": "/fea_research/high_res_meg_teeth/comparison",
     "title": "Von Mises & regional Q_F | Eliguli Han",
     "key": "e765df64e2",
-    "cat": "PALEOBIOLOGY"
+    "cat": "PALEOBIOLOGY",
+    "description": "Compare von Mises stresses with the volume-weighted regional percentiles in Table 9 on a megalodon CT reconstruction or the solved L2 mesh."
   },
   {
     "file": "fea_research/high_res_meg_teeth/archive.html",
     "route": "/fea_research/high_res_meg_teeth/archive",
     "title": "Archived COMSOL solver · full 32M CT | Eliguli Han",
     "key": "04818aa988",
-    "cat": "PALEOBIOLOGY"
+    "cat": "PALEOBIOLOGY",
+    "description": "Explore the archived COMSOL stress field on the natural-colour megalodon tooth, from a light preview to the full 32,687,264-triangle CT reconstruction."
   },
   {
     "file": "fea_research/high_res_meg_teeth/legacy-von-mises.html",
@@ -228,21 +232,24 @@
     "route": "/fea_research/high_res_meg_teeth/previous-edition",
     "title": "Megalodon research · Von Mises & Table 9 Q | Eliguli Han",
     "key": "8cd3419033",
-    "cat": "PALEOBIOLOGY"
+    "cat": "PALEOBIOLOGY",
+    "description": "Review the earlier Table 9 regional stress analysis and download the original 18 µm tooth reconstructions, including the lossless voxel mask."
   },
   {
     "file": "fea_research/high_res_meg_teeth/previous-pressure-case.html",
     "route": "/fea_research/high_res_meg_teeth/previous-pressure-case",
     "title": "Megalodon research · Von Mises & Table 9 Q | Eliguli Han",
     "key": "1c3ae10b71",
-    "cat": "PALEOBIOLOGY"
+    "cat": "PALEOBIOLOGY",
+    "description": "Inspect the earlier pressure-case figures, regional stress percentiles, archived COMSOL results and natural fossil colour plates for the megalodon tooth."
   },
   {
     "file": "fea_research/high_res_meg_teeth/selectable.html",
     "route": "/fea_research/high_res_meg_teeth/selectable",
     "title": "Von Mises & regional Q_F | Eliguli Han",
     "key": "d67122a163",
-    "cat": "PALEOBIOLOGY"
+    "cat": "PALEOBIOLOGY",
+    "description": "Switch between continuous surfaces and scattered points to inspect the megalodon stress field, change its colours and select a Table 9 percentile."
   },
   {
     "file": "antiterrastrae.html",
@@ -263,7 +270,8 @@
     "route": "/publications/card",
     "title": "Full-size card · Eliguli Han",
     "key": "15764543fe",
-    "cat": "PUBLICATIONS"
+    "cat": "PUBLICATIONS",
+    "description": "Explore both sides of Eliguli Han’s card at actual size, download the original artwork and read the accompanying notes."
   },
   {
     "file": "publications/kakeya-explorer.html",
@@ -277,7 +285,8 @@
     "route": "/publications/library-entry",
     "title": "Catalog version · Eliguli Han",
     "key": "5ad611fbcb",
-    "cat": "PUBLICATIONS"
+    "cat": "PUBLICATIONS",
+    "description": "Browse catalog information for a work by Eliguli Han, find its public edition or PDF when available and return to the works directory."
   },
   {
     "file": "publications/moling-transit-topology.html",
@@ -466,7 +475,8 @@
     "route": "/publications/reader",
     "title": "Paper reader · Eliguli Han",
     "key": "34045a5012",
-    "cat": "PUBLICATIONS"
+    "cat": "PUBLICATIONS",
+    "description": "Read a paper or note from Eliguli Han’s research CV, navigate its pages, adjust the zoom and download the PDF."
   },
   {
     "file": "publications/research-index.html",
@@ -488,6 +498,13 @@
     "title": "Cenozoic Chronicle · Evolution & Civilisation",
     "key": "9b8dc31c3d",
     "cat": "RESEARCH"
+  },
+  {
+    "file": "special-projects/cenozoic/whales-2026-12-18.html",
+    "route": "/special-projects/cenozoic/whales-2026-12-18",
+    "title": "一枚耳骨能告诉我们什么？｜鲸类演化与古生态研究周报 · 2026-12-18 · LiveOrca",
+    "key": "543d34b217",
+    "cat": "CETACEA"
   },
   {
     "file": "special-projects/speech.html",

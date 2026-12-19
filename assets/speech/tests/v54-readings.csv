@@ -1,0 +1,161 @@
+﻿group,id,text,reference,prediction,edits,exact,tone_hits,reference_count,sha256
+v54,6112,暖暖的阳光晒久了让人直犯困。,nuan2 nuan3 de5 yang2 guang1 shai4 jiu3 le5 rang4 ren2 zhi2 fan4 kun4,nuan3 nuan3 de5 yang2 guang1 shai4 jiu3 le5 rang4 ren2 zhi2 fan4 kun4,1,0,12,13,17677319b74586312fdc4e38960bd9694d136b78b853bcf306cb1ca6a6124e8d
+v54,6119,我心里有杆秤，我只跟自己拼。,wo3 xin1 li3 you2 gan3 cheng4 wo2 zhi3 gen1 zi4 ji3 pin1,wo3 xin1 li3 you3 gan1 cheng1 wo3 zhi3 gen1 zi4 ji3 pin1,4,0,8,12,954c514b7e312cc4e4b3e7a77d943b5ffc157380d908dcafd4f58b176b7a7eef
+v54,6146,去年，中国采购了大量美国玉米。,qu4 nian2 zhong1 guo2 cai3 gou4 le5 da4 liang4 mei3 guo2 yu4 mi3,qu4 nian2 zhong1 guo2 cai3 gou4 le5 da4 liang4 mei3 guo2 yu4 mi3,0,1,13,13,838ecf5639b51daf7c2bbd8f089f0df15a8cb7408baca7d5839f1a3048bf2b7b
+v54,6153,标准的美少女样子呀。,biao1 zhun3 de5 mei3 shao4 nv3 yang4 zi5 ya5,biao1 zhun3 de5 mei3 shao3 nv3 yang4 zi5 ya5,1,0,8,9,54efe6d0d131856b1a33f29426e15eb884f52a9ac440e55083f6bfd376086ec8
+v54,6162,对手顿时胆寒心怯，斗志全无。,dui4 shou3 dun4 shi2 dan3 han2 xin1 qie4 dou4 zhi4 quan2 wu2,dui4 shou3 dun4 shi2 dan3 han2 xin1 qie4 dou4 zhi4 quan2 wu2,0,1,12,12,408b3013b174098f4a5699ee2a7c90d382c724d3af8f2cb3529d980868dae850
+v54,6166,海关总署将严查此类违规现象。,hai3 guan1 zong2 shu3 jiang1 yan2 cha2 ci3 lei4 wei2 gui1 xian4 xiang4,hai3 guan1 zong3 shu3 jiang1 yan2 cha2 ci3 lei4 wei2 gui1 xian4 xiang4,1,0,12,13,184e281c9558f6829e7b938898b7f91cbe18d0c6cf9d0e5c9bcc8f40623fa755
+v54,6183,在看守所里，刘俊终于醒酒。,zai4 kan1 shou3 suo2 li3 liu2 jun4 zhong1 yu2 xing2 jiu3,zai4 kan1 shou3 suo3 li3 liu2 jun4 zhong1 yu2 xing3 jiu3,2,0,9,11,6e6c0a7e395607e3705af6a3335f2f3199a082ad08b4642289be5b4510f09b74
+v54,6209,三是公共投资增长走平。,san1 shi4 gong1 gong4 tou2 zi1 zeng1 zhang2 zou3 ping2,san1 shi4 gong1 gong4 tou2 zi1 zeng1 zhang3 zou3 ping2,1,0,9,10,6cc6e515259da449cea13065c41a6865c8b759298dafccde7e9c0176e7b21e1a
+v54,6224,人又长得漂亮，穿旗袍又好看。,ren2 you4 zhang3 de5 piao4 liang5 chuan1 qi2 pao2 you4 hao3 kan4,ren2 you4 zhang3 de2 piao4 le5 chuan1 qi2 pao2 you4 hao3 kan4,2,0,11,12,86032b602158d35112e69f922baf3180b2692e1c2654a572afa6979abf835a26
+v54,6226,这场运动最终被中央停止。,zhe4 chang3 yun4 dong4 zui4 zhong1 bei4 zhong1 yang1 ting2 zhi3,zhe4 chang3 yun4 dong4 zui4 zhong1 bei4 zhong1 yang1 ting2 zhi3,0,1,11,11,86516dc7a6ddac9e094e9c251a49badd1681f212a5d18693a2575de331842ac6
+v54,6250,我有肝癌，医生说只能活半年。,wo2 you3 gan1 ai2 yi1 sheng1 shuo1 zhi3 neng2 huo2 ban4 nian2,wo3 you3 gan1 ai2 yi1 sheng1 shuo1 zhi3 neng2 huo2 ban4 nian2,1,0,11,12,ec4f1c67c135f0035237ca08c5ca5b0f5ea668c92ee0dfaf5c54d06d05544c1e
+v54,6280,第一道闸门，市卫生局。,di4 yi1 dao4 zha2 men2 shi4 wei4 sheng1 ju2,di4 yi1 dao4 zha2 men2 shi4 wei4 sheng1 ju2,0,1,9,9,8222d3d48d994502195c39c9a81d99364d56447d5129f5544e505f0a8858bdf5
+v54,6282,他软软地躺在椅子上。,ta1 ruan2 ruan3 de5 tang3 zai4 yi3 zi5 shang4,ta1 ruan3 ruan3 di4 tang3 zai4 yi3 zi5 shang4,2,0,7,9,a4e726bf5c57f251b4b76ead8677cbcae0b600aa00fb7a49e6760c77b00632ed
+v54,6291,陶瓿两侧的人面像“耳朵”。,tao2 bu4 liang3 ce4 de5 ren2 mian4 xiang4 er3 duo5,tou2 bu4 liang3 ce4 de5 ren2 mian4 xiang4 er3 duo3,2,0,9,10,faf91db1c59e9c8c0f6b40545584ff1ab705116ed4ab348ef4f870a806932c83
+v54,6312,股市跌这么惨，我不想活了！,gu3 shi4 die1 zhe4 me5 can3 wo3 bu4 xiang3 huo2 le5,gu3 shi4 die1 zhe4 me5 can3 wo3 bu4 xiang3 huo2 le5,0,1,11,11,c3948fa28e838a065391176506a356511b079e390950162a6b41c5723fb4f1b0
+v54,6315,这条网帖迅速引发网友关注。,zhe4 tiao2 wang2 tie3 xun4 su4 yin3 fa1 wang2 you3 guan1 zhu4,zhe4 tiao2 wang3 tie1 xun4 su4 yin3 fa1 wang3 you3 guan1 zhu4,3,0,9,12,4fbb8a07fa09e8f01f6405066dcabf22070274cb1634db4828c4628394fc33d1
+v54,6318,这嗟来之食，于我而言，难呐！,zhe4 jie1 lai2 zhi1 shi2 yu2 wo3 er2 yan2 nan2 na5,zhe4 jie1 lai2 zhi1 shi4 yu3 wo3 er2 yan2 nan2 ne5,3,0,9,11,72e0d4373e960fee3623ac8b6ebede2ec6416ddc697382e8f7f256d7da3bfa67
+v54,6324,随后，何背部又被捅两刀。,sui2 hou4 he2 bei4 bu4 you4 bei4 tong2 liang3 dao1,sui2 hou4 he2 bei4 bu4 you4 bei4 tong3 liang3 dao1,1,0,9,10,8fdb2b6fd5c3cc78215e11bed8c548a94e7a63d00cd7f9c231114d7108b34de0
+v54,6328,简直是一个人顶两个人用。,jian3 zhi2 shi4 yi2 ge5 ren2 ding2 liang3 ge5 ren2 yong4,jian3 zhi2 shi4 yi1 ge4 ren2 ding1 liang3 ge4 ren2 yong4,4,0,7,11,b7a43eb52233f0632657df0b8a29f3317438160af5bef89bf1b7d2f3e29dbde6
+v54,6331,因此保护江豚已刻不容缓。,yin1 ci3 bao3 hu4 jiang1 tun2 yi3 ke4 bu4 rong2 huan3,yin1 ci3 bao3 hu4 jiang1 tun2 yi1 ke4 bu4 rong2 huan3,1,0,10,11,fa7bf36289536a1eb7066dd8e84c64e500f3ab8b18b315fd4ceee1711f1d93b8
+v54,6352,吃梨可以止咳润肺。,chi1 li2 ke2 yi2 zhi3 ke2 run4 fei4,chi1 li2 ke3 yi3 zhi3 ke2 run4 fei4,2,0,6,8,19fdf1cd53ae21300bdfb14f9f1f7ea0583658f273f74e6f96ef65e443b42261
+v54,6353,涝过之后依然亢旱。,lao4 guo4 zhi1 hou4 yi1 ran2 kang4 han4,nao4 guo4 zhi1 hou4 yi1 ran2 kang4 han4,1,0,8,8,a562a981782b18916f6bd68cd336ede66094bb13c67d5d12743e71a0d71bde14
+v54,6360,我的柔情，你总是不懂。,wo3 de5 rou2 qing2 ni2 zong3 shi4 bu4 dong3,wo3 de5 rou2 qing2 ni3 zong3 shi4 bu4 dong3,1,0,8,9,1d647a2a6d16357b68dfc5e1f35240534bfc8acf4fe7b03484781577be62542a
+v54,6378,现在看起来，“八字或许有一撇”了。,xian4 zai4 kan4 qi3 lai2 ba1 zi4 huo4 xu2 you3 yi4 pie3 le5,xian4 zai4 kan4 qi3 lai2 ba1 zi4 huo4 xu3 you3 yi1 pie1 le5,3,0,10,13,7575e7d5a78c5c85d5e9c9ca3b429d344972ce267d02070e816a8e13e40af9e6
+v54,6387,靠！洗碗用的橡胶手套！,kao4 xi2 wan3 yong4 de5 xiang4 jiao1 shou3 tao4,kao4 xi3 wan3 yong4 de5 xiang4 jiao1 shou3 tao4,1,0,8,9,d9f7297f153d8d22b79b5df4bca9c056f841d28c15cffb05523a69bde13edaa5
+v54,6391,受审时，阮某自认无罪。,shou4 shen3 shi2 ruan2 mou3 zi4 ren4 wu2 zui4,shou4 shen3 shi2 ruan3 mou3 zi4 ren4 wu2 zui4,1,0,8,9,99ceb75f48d25f069e7f56979c55b1eb0fd3b051207424ff11abc9d3840a7467
+v54,6393,头晕了吗？需要去医院吗？,tou2 yun1 le5 ma5 xu1 yao4 qu4 yi1 yuan4 ma5,tou2 yun1 le5 ma5 xu1 yao4 qu4 yi1 yuan4 ma5,0,1,10,10,a740e29be39c756d5e174ad1b07e47772b529a1e9181f370dc02ad85c1db122a
+v54,6413,我都折腾零碎了，可别再折腾了。,wo3 dou1 zhe1 teng5 ling2 sui4 le5 ke3 bie2 zai4 zhe1 teng5 le5,wo3 dou1 zhe2 teng5 ling2 sui4 le5 ke3 bie2 zai4 zhe1 teng5 le5,1,0,12,13,63636d7647d204fd42f0a8d04d6ed4a5c53f209beb0eb4b7336c0036dd4a7d75
+v54,6459,如果做官，就要跟企业撇清关系。,ru2 guo3 zuo4 guan1 jiu4 yao4 gen1 qi3 ye4 pie3 qing1 guan1 xi5,ru2 guo3 zuo4 guan1 jiu4 yao4 gen1 qi3 ye4 pie1 qing1 guan1 xi4,2,0,11,13,dad60d637194f47b7b052388d38a9ef191903833d6f0bd3428dc7a47a96b8785
+v54,6469,一转眼你都这么大了。,yi4 zhuan2 yan2 ni3 dou1 zhe4 me5 da4 le5,yi1 zhuan3 yan3 ni3 dou1 zhe4 me5 da4 le5,3,0,6,9,7eebf808065a643e7b42ace109e6af8f795c3fbf6dcae178db8c51aad49c9f13
+v54,6487,绕、落、回，是嫦娥探月的三部曲。,rao4 luo4 hui2 shi4 chang2 e2 tan4 yue4 de5 san1 bu4 qu3,rao4 luo4 hui2 shi4 chang2 e2 tan4 yue4 de5 san1 bu4 qu1,1,0,11,12,c95fab34af6ec297ab75fca4301bf4486c116697f0fd24d8f5534fd7dceccdb7
+v54,6491,老人终身未婚，无儿无女。,lao3 ren2 zhong1 shen1 wei4 hun1 wu2 er2 wu2 nv3,lao3 ren2 zhong1 shen1 wei4 hun1 wu2 er2 wu2 nv3,0,1,10,10,619b6da04fe017628dd7d7a348786a39c6179d46c51de82a3599ab22f6088c26
+v53,6112,暖暖的阳光晒久了让人直犯困。,nuan2 nuan3 de5 yang2 guang1 shai4 jiu3 le5 rang4 ren2 zhi2 fan4 kun4,nuan3 nuan3 de5 yang2 guang1 shai4 jiu3 le5 rang4 ren2 zhi2 fan4 kun4,1,0,12,13,93665e44d74d5da06fa54a5589d8fc602560a5b8dbe5076cb2c1a248cf76b4da
+v53,6119,我心里有杆秤，我只跟自己拼。,wo3 xin1 li3 you2 gan3 cheng4 wo2 zhi3 gen1 zi4 ji3 pin1,wo3 xin1 li3 you3 gan1 cheng1 wo3 zhi3 gen1 zi4 ji3 pin1,4,0,8,12,dfbed06420fc36e39efb1ffd4c3c1b03de8205dfd7883652c3917377859aaacd
+v53,6146,去年，中国采购了大量美国玉米。,qu4 nian2 zhong1 guo2 cai3 gou4 le5 da4 liang4 mei3 guo2 yu4 mi3,qu4 nian2 zhong1 guo2 cai3 gou4 le5 da4 liang4 mei3 guo2 yu4 mi3,0,1,13,13,6173c203b8610a3022c99dc7c06354627c376b1e4e2a3518eba3e5d739f781b2
+v53,6153,标准的美少女样子呀。,biao1 zhun3 de5 mei3 shao4 nv3 yang4 zi5 ya5,biao1 zhun3 de5 mei3 shao3 nv3 yang4 zi5 ya5,1,0,8,9,0e378db47d2344e51badbdf7e344ec0664b9904b93cfea33dac36d96cde5b713
+v53,6162,对手顿时胆寒心怯，斗志全无。,dui4 shou3 dun4 shi2 dan3 han2 xin1 qie4 dou4 zhi4 quan2 wu2,dui4 shou3 dun4 shi2 dan3 han2 xin1 qie4 dou4 zhi4 quan2 wu2,0,1,12,12,278f086d4680e0c8cb0a0e854eb49d2235bd4d4adc84ef91bb6f03099116c2c0
+v53,6166,海关总署将严查此类违规现象。,hai3 guan1 zong2 shu3 jiang1 yan2 cha2 ci3 lei4 wei2 gui1 xian4 xiang4,hai3 guan1 zong3 shu3 jiang1 yan2 cha2 ci3 lei4 wei2 gui1 xian4 xiang4,1,0,12,13,69f5f00e854b2306db5e368f3545faf00152c9a4bc76bd7cf56f08debf17d86f
+v53,6183,在看守所里，刘俊终于醒酒。,zai4 kan1 shou3 suo2 li3 liu2 jun4 zhong1 yu2 xing2 jiu3,zai4 kan1 shou3 suo3 li3 liu2 jun4 zhong1 yu2 xing3 jiu3,2,0,9,11,4c030e3e62d940aee7781245bd941f2577d39a01256aa8650ce529516981c0ed
+v53,6209,三是公共投资增长走平。,san1 shi4 gong1 gong4 tou2 zi1 zeng1 zhang2 zou3 ping2,san1 shi4 gong1 gong4 tou2 zi1 zeng1 zhang3 zou3 ping2,1,0,9,10,a0a3bbf679d79fce7df29fad31ee89a77cd64f477fd86a8d0ca9e22404b7497e
+v53,6224,人又长得漂亮，穿旗袍又好看。,ren2 you4 zhang3 de5 piao4 liang5 chuan1 qi2 pao2 you4 hao3 kan4,ren2 you4 zhang3 de2 piao4 le5 chuan1 qi2 pao2 you4 hao3 kan4,2,0,11,12,b366f7be3446e0f67f9a658d7e6b825ba6a952d3930c17ca33c764239b30f461
+v53,6226,这场运动最终被中央停止。,zhe4 chang3 yun4 dong4 zui4 zhong1 bei4 zhong1 yang1 ting2 zhi3,zhe4 chang3 yun4 dong4 zui4 zhong1 bei4 zhong1 yang1 ting2 zhi2,1,0,10,11,177ee87477032cf20a64211bbc218f5b148ec9bb6951091c78b88228e1b823bd
+v53,6250,我有肝癌，医生说只能活半年。,wo2 you3 gan1 ai2 yi1 sheng1 shuo1 zhi3 neng2 huo2 ban4 nian2,wo3 you3 gan1 ai2 yi1 sheng1 shuo1 zhi3 neng2 huo2 ban4 nian2,1,0,11,12,3813eb7101146e0a9b2fa742ca537561e787452df32873e613aa1176dd971584
+v53,6280,第一道闸门，市卫生局。,di4 yi1 dao4 zha2 men2 shi4 wei4 sheng1 ju2,di4 yi1 dao4 zha2 men2 shi4 wei4 sheng1 ju2,0,1,9,9,2115ceaa1a0a0016fb51f209b4cc5eba37244e8783cd6e458b7de55d335fc591
+v53,6282,他软软地躺在椅子上。,ta1 ruan2 ruan3 de5 tang3 zai4 yi3 zi5 shang4,ta1 ruan3 ruan3 di4 tang3 zai4 yi3 zi5 shang4,2,0,7,9,9401f039a0f59721382ecb42471476505e5eb204062ab4dc969798ff9ac05c4e
+v53,6291,陶瓿两侧的人面像“耳朵”。,tao2 bu4 liang3 ce4 de5 ren2 mian4 xiang4 er3 duo5,tou2 bu4 liang3 ce4 de5 ren2 mian4 xiang4 er3 duo3,2,0,9,10,d088434ae804ebef02c7296eab88ac2e12ef50d77d56b075904d78af4e4ce32f
+v53,6312,股市跌这么惨，我不想活了！,gu3 shi4 die1 zhe4 me5 can3 wo3 bu4 xiang3 huo2 le5,gu3 shi4 die1 zhe4 me5 can3 wo3 bu4 xiang3 huo2 le5,0,1,11,11,766406db873443d6a1d1987cd6d90d0998a14e805d36c70327f32429e2fee861
+v53,6315,这条网帖迅速引发网友关注。,zhe4 tiao2 wang2 tie3 xun4 su4 yin3 fa1 wang2 you3 guan1 zhu4,zhe4 tiao2 wang3 tie1 xun4 su4 yin3 fa1 wang3 you3 guan1 zhu4,3,0,9,12,b09bec0fc304b1e4add590acba67a568bfddc06de4f9139cfc368185c6a727bd
+v53,6318,这嗟来之食，于我而言，难呐！,zhe4 jie1 lai2 zhi1 shi2 yu2 wo3 er2 yan2 nan2 na5,zhe4 jie1 lai2 zhi1 shi4 yu3 wo3 er2 yan2 nan2 ne5,3,0,9,11,9db752d51c31307a9d8f1e18ff96fdf7a308b244fdda48ae00b79527e5e0ca01
+v53,6324,随后，何背部又被捅两刀。,sui2 hou4 he2 bei4 bu4 you4 bei4 tong2 liang3 dao1,sui2 hou4 he2 bei4 bu4 you4 bei4 tong3 liang3 dao1,1,0,9,10,eaa381d96335ebc1e9dc0f4272e4fb7d9b4a05f95c391a71510ba7462db6d12f
+v53,6328,简直是一个人顶两个人用。,jian3 zhi2 shi4 yi2 ge5 ren2 ding2 liang3 ge5 ren2 yong4,jian3 zhi2 shi4 yi1 ge4 ren2 ding1 liang3 ge4 ren2 yong4,4,0,7,11,6976f9997ffc21cd6573aa06b2f014eaf97f78a6a74b3e938ae31e6888024109
+v53,6331,因此保护江豚已刻不容缓。,yin1 ci3 bao3 hu4 jiang1 tun2 yi3 ke4 bu4 rong2 huan3,yin1 ci3 bao3 hu4 jiang1 tun2 yi1 ke4 bu4 rong2 huan3,1,0,10,11,9f2ea32c6c689320665d26d8c4bfb2a2d3234c8fcdb0fa0b108d9b27b5ac4a84
+v53,6352,吃梨可以止咳润肺。,chi1 li2 ke2 yi2 zhi3 ke2 run4 fei4,chi1 li2 ke3 yi3 zhi3 ke2 run4 fei4,2,0,6,8,ca171cf7a941ec65ab33733e1ee22ff4659fc69c6c8ee2b890baf79c02185fa8
+v53,6353,涝过之后依然亢旱。,lao4 guo4 zhi1 hou4 yi1 ran2 kang4 han4,nao4 guo4 zhi1 hou4 yi1 ran2 kang4 han4,1,0,8,8,52713d1f6cd6777654ee98ccaeab0aa5b363d1ab6776b773641f28e49b301a18
+v53,6360,我的柔情，你总是不懂。,wo3 de5 rou2 qing2 ni2 zong3 shi4 bu4 dong3,wo3 de5 rou2 qing2 ni3 zong3 shi4 bu4 dong3,1,0,8,9,88238bf3435da197d03dd771953712ef6d8895fd7fcb81c7239e536e285f6cf4
+v53,6378,现在看起来，“八字或许有一撇”了。,xian4 zai4 kan4 qi3 lai2 ba1 zi4 huo4 xu2 you3 yi4 pie3 le5,xian4 zai4 kan4 qi3 lai2 ba1 zi4 huo4 xu3 you3 yi1 pie1 le5,3,0,10,13,7048b4ba05ed2fcbd731f7b785901b563804f3118d6693d3f9e114768f88782e
+v53,6387,靠！洗碗用的橡胶手套！,kao4 xi2 wan3 yong4 de5 xiang4 jiao1 shou3 tao4,kao4 xi3 wan3 yong4 de5 xiang4 jiao1 shou3 tao4,1,0,8,9,eebc3a8416df7b4639222ea96836ad2bd553b402022b0a07d9da6b264131cf65
+v53,6391,受审时，阮某自认无罪。,shou4 shen3 shi2 ruan2 mou3 zi4 ren4 wu2 zui4,shou4 shen3 shi2 ruan3 mou3 zi4 ren4 wu2 zui4,1,0,8,9,ba34654aa0b6511f1d2e99d26dc1e12ec96a07b041999879afacf1f929bb649a
+v53,6393,头晕了吗？需要去医院吗？,tou2 yun1 le5 ma5 xu1 yao4 qu4 yi1 yuan4 ma5,tou2 yun1 le5 ma5 xu1 yao4 qu4 yi1 yuan4 ma5,0,1,10,10,d4600f290104de89135775e0ae9258f4076f540fc7a0f2cf5b66589675476b11
+v53,6413,我都折腾零碎了，可别再折腾了。,wo3 dou1 zhe1 teng5 ling2 sui4 le5 ke3 bie2 zai4 zhe1 teng5 le5,wo3 dou1 zhe1 teng5 ling2 sui4 le5 ke3 bie2 zai4 zhe2 teng5 le5,1,0,12,13,68a7130ad643cfc5dd313aa3979bee22a18685e1efa778ebf2034209774615dc
+v53,6459,如果做官，就要跟企业撇清关系。,ru2 guo3 zuo4 guan1 jiu4 yao4 gen1 qi3 ye4 pie3 qing1 guan1 xi5,ru2 guo3 zuo4 guan1 jiu4 yao4 gen1 qi3 ye4 pie1 qing1 guan1 xi4,2,0,11,13,01a9d2bbfa8cfb87f6b0c34811ee413eca692db32b7e1b8dcf787c3134732c0a
+v53,6469,一转眼你都这么大了。,yi4 zhuan2 yan2 ni3 dou1 zhe4 me5 da4 le5,yi1 zhuan3 yan3 ni3 dou1 zhe4 me5 da4 le5,3,0,6,9,9213d1e6c87adfcc35190a024c36eb71e9c9a7a59456e5ca2c0268a0b5ab7dc9
+v53,6487,绕、落、回，是嫦娥探月的三部曲。,rao4 luo4 hui2 shi4 chang2 e2 tan4 yue4 de5 san1 bu4 qu3,rao4 luo4 hui2 shi4 chang2 e2 tan4 yue4 de5 san1 bu4 qu1,1,0,11,12,fb21b04019065aaecf24aa883656a616fa837ba63ba16edc2e8248a84357a932
+v53,6491,老人终身未婚，无儿无女。,lao3 ren2 zhong1 shen1 wei4 hun1 wu2 er2 wu2 nv3,lao3 ren2 zhong1 shen1 wei4 hun1 wu2 er2 wu2 nv3,0,1,10,10,7f58898bac5a20c0939b3e8752906cc0defe61fd2d3b6673a16f6b575aa9f469
+control,6112,暖暖的阳光晒久了让人直犯困。,nuan2 nuan3 de5 yang2 guang1 shai4 jiu3 le5 rang4 ren2 zhi2 fan4 kun4,nuan3 nuan3 de5 yang2 guang1 shai4 jiu3 le5 rang4 ren2 zhi2 fan4 kun4,1,0,12,13,5fcf95682bb10ccd8d8b51cfe1f0d810caf318e71bada64479de322a3165c1e9
+control,6119,我心里有杆秤，我只跟自己拼。,wo3 xin1 li3 you2 gan3 cheng4 wo2 zhi3 gen1 zi4 ji3 pin1,wo3 xin1 li3 you3 gan3 cheng1 wo3 zhi3 gen1 zi4 ji3 pin1,3,0,9,12,6e6f1b64fd731406515b9d0af0b5b0f14730f8d90649c83a738cf77932302ed3
+control,6146,去年，中国采购了大量美国玉米。,qu4 nian2 zhong1 guo2 cai3 gou4 le5 da4 liang4 mei3 guo2 yu4 mi3,qu4 nian2 zhong1 guo2 cai3 gou4 le5 da4 liang4 mei3 guo2 yu4 mi3,0,1,13,13,b144bbd0258160a28e3ea7fa6970fe7a42c97d13dcf9de98a0b344367cc53363
+control,6153,标准的美少女样子呀。,biao1 zhun3 de5 mei3 shao4 nv3 yang4 zi5 ya5,biao1 zhun3 de5 mei3 shao3 nv3 yang4 zi5 ya5,1,0,8,9,731d49f26f06238738c757f97e9ab2eb95e68d1261714f6f2bd90acd5df04ee1
+control,6162,对手顿时胆寒心怯，斗志全无。,dui4 shou3 dun4 shi2 dan3 han2 xin1 qie4 dou4 zhi4 quan2 wu2,dui4 shou3 dun4 shi2 dan3 han2 xin1 qie4 dou4 zhi4 quan2 wu2,0,1,12,12,992e5cfaef73c41ff8c4b0173e2a8397d9e8105ef56f2f1dd1c4cd9d2088170e
+control,6166,海关总署将严查此类违规现象。,hai3 guan1 zong2 shu3 jiang1 yan2 cha2 ci3 lei4 wei2 gui1 xian4 xiang4,hai3 guan1 zong3 shu3 jiang1 yan2 cha2 ci3 lei4 wei2 gui1 xian4 xiang4,1,0,12,13,4c2eeebb9f96cf19fa3410a5e3988631aa3550052b5340459bcbfcc506ec88be
+control,6183,在看守所里，刘俊终于醒酒。,zai4 kan1 shou3 suo2 li3 liu2 jun4 zhong1 yu2 xing2 jiu3,zai4 kan1 shou3 suo3 li3 liu2 jun4 zhong1 yu2 xing3 jiu3,2,0,9,11,e2d11c6c2009c32499c806cdf91450abc8cf2f45352ddb6a1bacf85b1f51d137
+control,6209,三是公共投资增长走平。,san1 shi4 gong1 gong4 tou2 zi1 zeng1 zhang2 zou3 ping2,san1 shi4 gong1 gong4 tou2 zi1 zeng1 zhang3 zou3 ping2,1,0,9,10,c9f555eefe8281aff4071d419579fb3bb64c82e17ec1e6937522b7e4f27cbdf9
+control,6224,人又长得漂亮，穿旗袍又好看。,ren2 you4 zhang3 de5 piao4 liang5 chuan1 qi2 pao2 you4 hao3 kan4,ren2 you4 zhang3 de2 piao4 liang4 chuan1 qi2 pao2 you4 hao3 kan4,2,0,10,12,6bc780174d31e0edbed551a337850406e91ab0c11358820879b3e1bfdfe6acf1
+control,6226,这场运动最终被中央停止。,zhe4 chang3 yun4 dong4 zui4 zhong1 bei4 zhong1 yang1 ting2 zhi3,zhe4 chang3 yun4 dong4 zui4 zhong1 bei4 zhong1 yang1 ting2 zhi3,0,1,11,11,585c70f3786f2f38e1dcb6b187b6e3f6acf9e0da00f353d9d0ffddb626537793
+control,6250,我有肝癌，医生说只能活半年。,wo2 you3 gan1 ai2 yi1 sheng1 shuo1 zhi3 neng2 huo2 ban4 nian2,wo3 you3 gan1 ai2 yi1 sheng1 shuo1 zhi3 neng2 huo2 ban4 nian2,1,0,11,12,4ddd1c62ca0e6d5f237cfd143a25e2fa1ead63b7fec898c649a661b3ae4d2c0d
+control,6280,第一道闸门，市卫生局。,di4 yi1 dao4 zha2 men2 shi4 wei4 sheng1 ju2,di4 yi1 dao4 zha2 men2 shi4 wei4 sheng1 ju2,0,1,9,9,59ced11a1a770303d2263df4288ace20996c5542f433610a28b65081844408c3
+control,6282,他软软地躺在椅子上。,ta1 ruan2 ruan3 de5 tang3 zai4 yi3 zi5 shang4,ta1 ruan3 ruan3 di4 tang3 zai4 yi3 zi5 shang4,2,0,7,9,d424820f2f61729ce54c634fc25ad3bebbadf9a08f74cf7440105dd735f1bb7a
+control,6291,陶瓿两侧的人面像“耳朵”。,tao2 bu4 liang3 ce4 de5 ren2 mian4 xiang4 er3 duo5,tou2 bu4 liang3 ce4 de5 ren2 mian4 xiang4 er3 duo3,2,0,9,10,cfbc047fc3ce4b9befd3731430ee83b6a1092a96efee377bda6f8883989caead
+control,6312,股市跌这么惨，我不想活了！,gu3 shi4 die1 zhe4 me5 can3 wo3 bu4 xiang3 huo2 le5,gu3 shi4 die1 zhe4 me5 can3 wo3 bu4 xiang3 huo2 le5,0,1,11,11,5e150dbc29b3caaf621860a2f213f0f987dbcb477b7243e1bdb2168acddf7200
+control,6315,这条网帖迅速引发网友关注。,zhe4 tiao2 wang2 tie3 xun4 su4 yin3 fa1 wang2 you3 guan1 zhu4,zhe4 tiao2 wang3 tie1 xun4 su4 yin3 fa1 wang3 you3 guan1 zhu4,3,0,9,12,4c5479dbbfe774bb9e8f3760b45faa78cc11cc1a0ee881f3a552c91dd133fe75
+control,6318,这嗟来之食，于我而言，难呐！,zhe4 jie1 lai2 zhi1 shi2 yu2 wo3 er2 yan2 nan2 na5,zhe4 jie1 lai2 zhi1 shi2 yu3 wo3 er2 yan2 nan2 nan2,2,0,9,11,81e33e1933e0d6ef8c0411b9a2309eb02c119c42a73389d12cd8bc4dd1e6a9f9
+control,6324,随后，何背部又被捅两刀。,sui2 hou4 he2 bei4 bu4 you4 bei4 tong2 liang3 dao1,sui2 hou4 he2 bei4 bu4 you4 bei4 tong3 liang3 dao1,1,0,9,10,eb4087fdebdbe1f4016f67d07d99e374a82fa2dc8aa099bee606ac962b4bb104
+control,6328,简直是一个人顶两个人用。,jian3 zhi2 shi4 yi2 ge5 ren2 ding2 liang3 ge5 ren2 yong4,jian3 zhi2 shi4 yi1 ge4 ren2 ding3 liang3 ge4 ren2 yong4,4,0,7,11,d36e0725ed7e3a89087bca20b7fd6fbae1ad695423fbc02e1458afd14e972b7c
+control,6331,因此保护江豚已刻不容缓。,yin1 ci3 bao3 hu4 jiang1 tun2 yi3 ke4 bu4 rong2 huan3,yin1 ci3 bao3 kuo4 jiang1 tun2 yi3 ke4 bu4 rong2 huan3,1,0,11,11,21a8306268771b41485db697953e78f241b8fa51cf122bdf9cb31af49b554e7e
+control,6352,吃梨可以止咳润肺。,chi1 li2 ke2 yi2 zhi3 ke2 run4 fei4,chi1 li2 ke3 yi3 zhi3 ke2 run4 fei4,2,0,6,8,fbb4034a1d0ad34cbd71bf3170f670d09f9382905cf376a383e9d1d1377ded5c
+control,6353,涝过之后依然亢旱。,lao4 guo4 zhi1 hou4 yi1 ran2 kang4 han4,lao1 guo4 zhi1 hou4 yi1 ran2 kang4 han4,1,0,7,8,1fd0d430e192f23200ff5e9371c19d0d0a9b0da05bcf4b42b5d723eb85f75a95
+control,6360,我的柔情，你总是不懂。,wo3 de5 rou2 qing2 ni2 zong3 shi4 bu4 dong3,wo3 de5 rou2 qing2 ni3 zong3 shi4 bu4 dong3,1,0,8,9,67fb9252ed7c2647b22c7e5c7599f3e10b3fb6f84247170fdb6acc942d1f17d2
+control,6378,现在看起来，“八字或许有一撇”了。,xian4 zai4 kan4 qi3 lai2 ba1 zi4 huo4 xu2 you3 yi4 pie3 le5,xian4 zai4 kan4 qi3 lai2 ba1 zi4 huo4 xu3 you3 yi1 pie1 le5,3,0,10,13,15d13c9f4c087974318ffa1d6b0edf0d09b528abedb48838c041e9f3ceb197ba
+control,6387,靠！洗碗用的橡胶手套！,kao4 xi2 wan3 yong4 de5 xiang4 jiao1 shou3 tao4,kao4 xi3 wan3 yong4 de5 xiang4 jiao1 shou3 tao4,1,0,8,9,cb936d0833676e2680b5874e9e53232436a711ff108dcf3ae1c8d2e03f9a3fab
+control,6391,受审时，阮某自认无罪。,shou4 shen3 shi2 ruan2 mou3 zi4 ren4 wu2 zui4,shou4 shen3 shi2 ruan3 mou3 zi4 ren4 wu2 zui4,1,0,8,9,91c4fbec377de659c9484cca76fb0f209d2e080e7509795f5cb5f1bfef249eb5
+control,6393,头晕了吗？需要去医院吗？,tou2 yun1 le5 ma5 xu1 yao4 qu4 yi1 yuan4 ma5,tou2 yun1 le5 ma5 xu1 yao4 qu4 yi1 yuan4 ma5,0,1,10,10,e88e9a51f8b52d67adfe2bd1ceb6d6ae778364d118889a5e2d0a5a61d0f23e76
+control,6413,我都折腾零碎了，可别再折腾了。,wo3 dou1 zhe1 teng5 ling2 sui4 le5 ke3 bie2 zai4 zhe1 teng5 le5,wo3 dou1 zhe1 teng5 ling2 sui4 le5 ke3 bie2 zai4 zhe1 teng5 le5,0,1,13,13,6669113c655a549298120d8a048255738ed1974e7094c8dcfcdd4253c0af814b
+control,6459,如果做官，就要跟企业撇清关系。,ru2 guo3 zuo4 guan1 jiu4 yao4 gen1 qi3 ye4 pie3 qing1 guan1 xi5,ru2 guo3 zuo4 guan1 jiu4 yao4 gen1 qi3 ye4 pie1 qing1 guan1 xi4,2,0,11,13,2c69c7b430690346137758b4d7ed2d98c66f3a0ea0da8b9cd044b78c52e6592f
+control,6469,一转眼你都这么大了。,yi4 zhuan2 yan2 ni3 dou1 zhe4 me5 da4 le5,yi1 zhuan3 yan3 ni3 dou1 zhe4 me5 da4 le5,3,0,6,9,c4f884ac733e32a75834bcc083a35e5a188832eb456d7a816fcb658c665b7b01
+control,6487,绕、落、回，是嫦娥探月的三部曲。,rao4 luo4 hui2 shi4 chang2 e2 tan4 yue4 de5 san1 bu4 qu3,yao4 luo4 hui2 shi4 chang2 e2 tan4 yue4 de5 san1 bu4 qu1,2,0,11,12,9ca05e48be2d2aac18457ab0d49353d014645ce43245c4f167f49a331957e3f2
+control,6491,老人终身未婚，无儿无女。,lao3 ren2 zhong1 shen1 wei4 hun1 wu2 er2 wu2 nv3,lao3 ren2 zhong1 shen1 wei4 hun1 wu2 er2 wu2 nv3,0,1,10,10,382129d76172bfbafe916da8d6b8b8e02e618187b96b029b50a613d73b2b3177
+v54-frontend,6112,暖暖的阳光晒久了让人直犯困。,nuan2 nuan3 de5 yang2 guang1 shai4 jiu3 le5 rang4 ren2 zhi2 fan4 kun4,nuan2 nuan3 de5 yang2 guang1 shai4 jiu3 le5 rang4 ren2 zhi2 fan4 kun4,0,1,13,13,
+v54-frontend,6119,我心里有杆秤，我只跟自己拼。,wo3 xin1 li3 you2 gan3 cheng4 wo2 zhi3 gen1 zi4 ji3 pin1,wo3 xin1 li3 you3 gan1 cheng4 wo3 zhi1 gen1 zi4 ji3 pin1,4,0,8,12,
+v54-frontend,6146,去年，中国采购了大量美国玉米。,qu4 nian2 zhong1 guo2 cai3 gou4 le5 da4 liang4 mei3 guo2 yu4 mi3,qu4 nian2 zhong1 guo2 cai3 gou4 le5 da4 liang4 mei3 guo2 yu4 mi3,0,1,13,13,
+v54-frontend,6153,标准的美少女样子呀。,biao1 zhun3 de5 mei3 shao4 nv3 yang4 zi5 ya5,biao1 zhun3 de5 mei3 shao4 nv3 yang4 zi5 ya5,0,1,9,9,
+v54-frontend,6162,对手顿时胆寒心怯，斗志全无。,dui4 shou3 dun4 shi2 dan3 han2 xin1 qie4 dou4 zhi4 quan2 wu2,dui4 shou3 dun4 shi2 dan3 han2 xin1 qie4 dou4 zhi4 quan2 wu2,0,1,12,12,
+v54-frontend,6166,海关总署将严查此类违规现象。,hai3 guan1 zong2 shu3 jiang1 yan2 cha2 ci3 lei4 wei2 gui1 xian4 xiang4,hai3 guan1 zong2 shu3 jiang1 yan2 cha2 ci3 lei4 wei2 gui1 xian4 xiang4,0,1,13,13,
+v54-frontend,6183,在看守所里，刘俊终于醒酒。,zai4 kan1 shou3 suo2 li3 liu2 jun4 zhong1 yu2 xing2 jiu3,zai4 kan1 shou2 suo2 li3 liu2 jun4 zhong1 yu2 xing2 jiu3,1,0,10,11,
+v54-frontend,6209,三是公共投资增长走平。,san1 shi4 gong1 gong4 tou2 zi1 zeng1 zhang2 zou3 ping2,san1 shi4 gong1 gong4 tou2 zi1 zeng1 zhang2 zou3 ping2,0,1,10,10,
+v54-frontend,6224,人又长得漂亮，穿旗袍又好看。,ren2 you4 zhang3 de5 piao4 liang5 chuan1 qi2 pao2 you4 hao3 kan4,ren2 you4 chang2 de5 piao4 liang5 chuan1 qi2 pao2 you4 hao3 kan4,1,0,11,12,
+v54-frontend,6226,这场运动最终被中央停止。,zhe4 chang3 yun4 dong4 zui4 zhong1 bei4 zhong1 yang1 ting2 zhi3,zhe4 chang3 yun4 dong4 zui4 zhong1 bei4 zhong1 yang1 ting2 zhi3,0,1,11,11,
+v54-frontend,6250,我有肝癌，医生说只能活半年。,wo2 you3 gan1 ai2 yi1 sheng1 shuo1 zhi3 neng2 huo2 ban4 nian2,wo2 you3 gan1 ai2 yi1 sheng1 shuo1 zhi3 neng2 huo2 ban4 nian2,0,1,12,12,
+v54-frontend,6280,第一道闸门，市卫生局。,di4 yi1 dao4 zha2 men2 shi4 wei4 sheng1 ju2,di4 yi1 dao4 zha2 men2 shi4 wei4 sheng1 ju2,0,1,9,9,
+v54-frontend,6282,他软软地躺在椅子上。,ta1 ruan2 ruan3 de5 tang3 zai4 yi3 zi5 shang4,ta1 ruan2 ruan3 di4 tang3 zai4 yi3 zi5 shang4,1,0,8,9,
+v54-frontend,6291,陶瓿两侧的人面像“耳朵”。,tao2 bu4 liang3 ce4 de5 ren2 mian4 xiang4 er3 duo5,tao2 bu4 liang3 ce4 de5 ren2 mian4 xiang4 er3 duo5,0,1,10,10,
+v54-frontend,6312,股市跌这么惨，我不想活了！,gu3 shi4 die1 zhe4 me5 can3 wo3 bu4 xiang3 huo2 le5,gu3 shi4 die1 zhe4 me5 can3 wo3 bu4 xiang3 huo2 le5,0,1,11,11,
+v54-frontend,6315,这条网帖迅速引发网友关注。,zhe4 tiao2 wang2 tie3 xun4 su4 yin3 fa1 wang2 you3 guan1 zhu4,zhe4 tiao2 wang2 tie3 xun4 su4 yin3 fa1 wang2 you3 guan1 zhu4,0,1,12,12,
+v54-frontend,6318,这嗟来之食，于我而言，难呐！,zhe4 jie1 lai2 zhi1 shi2 yu2 wo3 er2 yan2 nan2 na5,zhe4 jie1 lai2 zhi1 shi2 yu2 wo3 er2 yan2 nan2 na4,1,0,10,11,
+v54-frontend,6324,随后，何背部又被捅两刀。,sui2 hou4 he2 bei4 bu4 you4 bei4 tong2 liang3 dao1,sui2 hou4 he2 bei4 bu4 you4 bei4 tong2 liang3 dao1,0,1,10,10,
+v54-frontend,6328,简直是一个人顶两个人用。,jian3 zhi2 shi4 yi2 ge5 ren2 ding2 liang3 ge5 ren2 yong4,jian3 zhi2 shi4 yi2 ge4 ren2 ding2 liang3 ge4 ren2 yong4,2,0,9,11,
+v54-frontend,6331,因此保护江豚已刻不容缓。,yin1 ci3 bao3 hu4 jiang1 tun2 yi3 ke4 bu4 rong2 huan3,yin1 ci2 bao3 hu4 jiang1 tun2 yi3 ke4 bu4 rong2 huan3,1,0,10,11,
+v54-frontend,6352,吃梨可以止咳润肺。,chi1 li2 ke2 yi2 zhi3 ke2 run4 fei4,chi1 li2 ke2 yi2 zhi3 ke2 run4 fei4,0,1,8,8,
+v54-frontend,6353,涝过之后依然亢旱。,lao4 guo4 zhi1 hou4 yi1 ran2 kang4 han4,lao4 guo4 zhi1 hou4 yi1 ran2 kang4 han4,0,1,8,8,
+v54-frontend,6360,我的柔情，你总是不懂。,wo3 de5 rou2 qing2 ni2 zong3 shi4 bu4 dong3,wo3 de5 rou2 qing2 ni2 zong3 shi4 bu4 dong3,0,1,9,9,
+v54-frontend,6378,现在看起来，“八字或许有一撇”了。,xian4 zai4 kan4 qi3 lai2 ba1 zi4 huo4 xu2 you3 yi4 pie3 le5,xian4 zai4 kan4 qi3 lai2 ba1 zi4 huo4 xu2 you3 yi4 pie3 liao3,1,0,12,13,
+v54-frontend,6387,靠！洗碗用的橡胶手套！,kao4 xi2 wan3 yong4 de5 xiang4 jiao1 shou3 tao4,kao4 xi2 wan3 yong4 de5 xiang4 jiao1 shou3 tao4,0,1,9,9,
+v54-frontend,6391,受审时，阮某自认无罪。,shou4 shen3 shi2 ruan2 mou3 zi4 ren4 wu2 zui4,shou4 shen3 shi2 ruan2 mou3 zi4 ren4 wu2 zui4,0,1,9,9,
+v54-frontend,6393,头晕了吗？需要去医院吗？,tou2 yun1 le5 ma5 xu1 yao4 qu4 yi1 yuan4 ma5,tou2 yun1 le5 ma5 xu1 yao4 qu4 yi1 yuan4 ma5,0,1,10,10,
+v54-frontend,6413,我都折腾零碎了，可别再折腾了。,wo3 dou1 zhe1 teng5 ling2 sui4 le5 ke3 bie2 zai4 zhe1 teng5 le5,wo3 dou1 zhe1 teng5 ling2 sui4 le5 ke3 bie2 zai4 zhe1 teng5 le5,0,1,13,13,
+v54-frontend,6459,如果做官，就要跟企业撇清关系。,ru2 guo3 zuo4 guan1 jiu4 yao4 gen1 qi3 ye4 pie3 qing1 guan1 xi5,ru2 guo3 zuo4 guan1 jiu4 yao4 gen1 qi3 ye4 pie3 qing1 guan1 xi5,0,1,13,13,
+v54-frontend,6469,一转眼你都这么大了。,yi4 zhuan2 yan2 ni3 dou1 zhe4 me5 da4 le5,yi4 zhuan2 yan2 ni3 dou1 zhe4 me5 da4 le5,0,1,9,9,
+v54-frontend,6487,绕、落、回，是嫦娥探月的三部曲。,rao4 luo4 hui2 shi4 chang2 e2 tan4 yue4 de5 san1 bu4 qu3,rao4 luo4 hui2 shi4 chang2 e2 tan4 yue4 de5 san1 bu4 qu3,0,1,12,12,
+v54-frontend,6491,老人终身未婚，无儿无女。,lao3 ren2 zhong1 shen1 wei4 hun1 wu2 er2 wu2 nv3,lao3 ren2 zhong1 shen1 wei4 hun1 wu2 er2 wu2 nv3,0,1,10,10,
+v53-frontend,6112,暖暖的阳光晒久了让人直犯困。,nuan2 nuan3 de5 yang2 guang1 shai4 jiu3 le5 rang4 ren2 zhi2 fan4 kun4,nuan2 nuan3 de5 yang2 guang1 shai4 jiu3 le5 rang4 ren2 zhi2 fan4 kun4,0,1,13,13,
+v53-frontend,6119,我心里有杆秤，我只跟自己拼。,wo3 xin1 li3 you2 gan3 cheng4 wo2 zhi3 gen1 zi4 ji3 pin1,wo3 xin1 li3 you3 gan1 cheng4 wo3 zhi1 gen1 zi4 ji3 pin1,4,0,8,12,
+v53-frontend,6146,去年，中国采购了大量美国玉米。,qu4 nian2 zhong1 guo2 cai3 gou4 le5 da4 liang4 mei3 guo2 yu4 mi3,qu4 nian2 zhong1 guo2 cai3 gou4 le5 da4 liang4 mei3 guo2 yu4 mi3,0,1,13,13,
+v53-frontend,6153,标准的美少女样子呀。,biao1 zhun3 de5 mei3 shao4 nv3 yang4 zi5 ya5,biao1 zhun3 de5 mei3 shao4 nv3 yang4 zi5 ya5,0,1,9,9,
+v53-frontend,6162,对手顿时胆寒心怯，斗志全无。,dui4 shou3 dun4 shi2 dan3 han2 xin1 qie4 dou4 zhi4 quan2 wu2,dui4 shou3 dun4 shi2 dan3 han2 xin1 qie4 dou4 zhi4 quan2 wu2,0,1,12,12,
+v53-frontend,6166,海关总署将严查此类违规现象。,hai3 guan1 zong2 shu3 jiang1 yan2 cha2 ci3 lei4 wei2 gui1 xian4 xiang4,hai3 guan1 zong2 shu3 jiang1 yan2 cha2 ci3 lei4 wei2 gui1 xian4 xiang4,0,1,13,13,
+v53-frontend,6183,在看守所里，刘俊终于醒酒。,zai4 kan1 shou3 suo2 li3 liu2 jun4 zhong1 yu2 xing2 jiu3,zai4 kan1 shou2 suo2 li3 liu2 jun4 zhong1 yu2 xing2 jiu3,1,0,10,11,
+v53-frontend,6209,三是公共投资增长走平。,san1 shi4 gong1 gong4 tou2 zi1 zeng1 zhang2 zou3 ping2,san1 shi4 gong1 gong4 tou2 zi1 zeng1 zhang3 zou3 ping2,1,0,9,10,
+v53-frontend,6224,人又长得漂亮，穿旗袍又好看。,ren2 you4 zhang3 de5 piao4 liang5 chuan1 qi2 pao2 you4 hao3 kan4,ren2 you4 chang2 de5 piao4 liang5 chuan1 qi2 pao2 you4 hao3 kan4,1,0,11,12,
+v53-frontend,6226,这场运动最终被中央停止。,zhe4 chang3 yun4 dong4 zui4 zhong1 bei4 zhong1 yang1 ting2 zhi3,zhe4 chang3 yun4 dong4 zui4 zhong1 bei4 zhong1 yang1 ting2 zhi3,0,1,11,11,
+v53-frontend,6250,我有肝癌，医生说只能活半年。,wo2 you3 gan1 ai2 yi1 sheng1 shuo1 zhi3 neng2 huo2 ban4 nian2,wo2 you3 gan1 ai2 yi1 sheng1 shuo1 zhi3 neng2 huo2 ban4 nian2,0,1,12,12,
+v53-frontend,6280,第一道闸门，市卫生局。,di4 yi1 dao4 zha2 men2 shi4 wei4 sheng1 ju2,di4 yi1 dao4 zha2 men2 shi4 wei4 sheng1 ju2,0,1,9,9,
+v53-frontend,6282,他软软地躺在椅子上。,ta1 ruan2 ruan3 de5 tang3 zai4 yi3 zi5 shang4,ta1 ruan2 ruan3 di4 tang3 zai4 yi3 zi5 shang4,1,0,8,9,
+v53-frontend,6291,陶瓿两侧的人面像“耳朵”。,tao2 bu4 liang3 ce4 de5 ren2 mian4 xiang4 er3 duo5,tao2 bu4 liang3 ce4 de5 ren2 mian4 xiang4 er3 duo5,0,1,10,10,
+v53-frontend,6312,股市跌这么惨，我不想活了！,gu3 shi4 die1 zhe4 me5 can3 wo3 bu4 xiang3 huo2 le5,gu3 shi4 die1 zhe4 me5 can3 wo3 bu4 xiang3 huo2 le5,0,1,11,11,
+v53-frontend,6315,这条网帖迅速引发网友关注。,zhe4 tiao2 wang2 tie3 xun4 su4 yin3 fa1 wang2 you3 guan1 zhu4,zhe4 tiao2 wang2 tie3 xun4 su4 yin3 fa1 wang2 you3 guan1 zhu4,0,1,12,12,
+v53-frontend,6318,这嗟来之食，于我而言，难呐！,zhe4 jie1 lai2 zhi1 shi2 yu2 wo3 er2 yan2 nan2 na5,zhe4 jie1 lai2 zhi1 shi2 yu2 wo3 er2 yan2 nan2 na4,1,0,10,11,
+v53-frontend,6324,随后，何背部又被捅两刀。,sui2 hou4 he2 bei4 bu4 you4 bei4 tong2 liang3 dao1,sui2 hou4 he2 bei4 bu4 you4 bei4 tong2 liang3 dao1,0,1,10,10,
+v53-frontend,6328,简直是一个人顶两个人用。,jian3 zhi2 shi4 yi2 ge5 ren2 ding2 liang3 ge5 ren2 yong4,jian3 zhi2 shi4 yi2 ge4 ren2 ding2 liang3 ge4 ren2 yong4,2,0,9,11,
+v53-frontend,6331,因此保护江豚已刻不容缓。,yin1 ci3 bao3 hu4 jiang1 tun2 yi3 ke4 bu4 rong2 huan3,yin1 ci2 bao3 hu4 jiang1 tun2 yi3 ke4 bu4 rong2 huan3,1,0,10,11,
+v53-frontend,6352,吃梨可以止咳润肺。,chi1 li2 ke2 yi2 zhi3 ke2 run4 fei4,chi1 li2 ke2 yi2 zhi3 ke2 run4 fei4,0,1,8,8,
+v53-frontend,6353,涝过之后依然亢旱。,lao4 guo4 zhi1 hou4 yi1 ran2 kang4 han4,lao4 guo4 zhi1 hou4 yi1 ran2 kang4 han4,0,1,8,8,
+v53-frontend,6360,我的柔情，你总是不懂。,wo3 de5 rou2 qing2 ni2 zong3 shi4 bu4 dong3,wo3 de5 rou2 qing2 ni2 zong3 shi4 bu4 dong3,0,1,9,9,
+v53-frontend,6378,现在看起来，“八字或许有一撇”了。,xian4 zai4 kan4 qi3 lai2 ba1 zi4 huo4 xu2 you3 yi4 pie3 le5,xian4 zai4 kan4 qi3 lai2 ba1 zi4 huo4 xu2 you3 yi4 pie3 liao3,1,0,12,13,
+v53-frontend,6387,靠！洗碗用的橡胶手套！,kao4 xi2 wan3 yong4 de5 xiang4 jiao1 shou3 tao4,kao4 xi2 wan3 yong4 de5 xiang4 jiao1 shou3 tao4,0,1,9,9,
+v53-frontend,6391,受审时，阮某自认无罪。,shou4 shen3 shi2 ruan2 mou3 zi4 ren4 wu2 zui4,shou4 shen3 shi2 ruan2 mou3 zi4 ren4 wu2 zui4,0,1,9,9,
+v53-frontend,6393,头晕了吗？需要去医院吗？,tou2 yun1 le5 ma5 xu1 yao4 qu4 yi1 yuan4 ma5,tou2 yun1 le5 ma5 xu1 yao4 qu4 yi1 yuan4 ma5,0,1,10,10,
+v53-frontend,6413,我都折腾零碎了，可别再折腾了。,wo3 dou1 zhe1 teng5 ling2 sui4 le5 ke3 bie2 zai4 zhe1 teng5 le5,wo3 dou1 zhe1 teng5 ling2 sui4 le5 ke3 bie2 zai4 zhe1 teng5 le5,0,1,13,13,
+v53-frontend,6459,如果做官，就要跟企业撇清关系。,ru2 guo3 zuo4 guan1 jiu4 yao4 gen1 qi3 ye4 pie3 qing1 guan1 xi5,ru2 guo3 zuo4 guan1 jiu4 yao4 gen1 qi3 ye4 pie3 qing1 guan1 xi5,0,1,13,13,
+v53-frontend,6469,一转眼你都这么大了。,yi4 zhuan2 yan2 ni3 dou1 zhe4 me5 da4 le5,yi4 zhuan2 yan2 ni3 dou1 zhe4 me5 da4 le5,0,1,9,9,
+v53-frontend,6487,绕、落、回，是嫦娥探月的三部曲。,rao4 luo4 hui2 shi4 chang2 e2 tan4 yue4 de5 san1 bu4 qu3,rao4 luo4 hui2 shi4 chang2 e2 tan4 yue4 de5 san1 bu4 qu3,0,1,12,12,
+v53-frontend,6491,老人终身未婚，无儿无女。,lao3 ren2 zhong1 shen1 wei4 hun1 wu2 er2 wu2 nv3,lao3 ren2 zhong1 shen1 wei4 hun1 wu2 er2 wu2 nv3,0,1,10,10,

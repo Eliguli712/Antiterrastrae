@@ -24,9 +24,19 @@ export function discover(out){
  for(const p of pages){
   const file=join(out,p.file);if(!existsSync(file)||!existsSync(join(out,'assets/previews',p.key+'.jpg')))throw Error('Missing page asset '+p.route);
   const src=readFileSync(file,'utf8');let pos=src.search(/<\/head\s*>/i);if(pos<0)pos=src.search(/<style[ >]/i);if(pos<0)throw Error('No head '+p.file);
-  let head=src.slice(0,pos).replace(/<link\s[^>]*?rel\s*=\s*["']canonical["'][^>]*>/gi,'')
-   .replace(/<meta\s[^>]*?(?:property|name)\s*=\s*["'](?:og:(?:image(?::[\w_]+)?|url|title)|twitter:(?:image(?::[\w_]+)?|card|title))["'][^>]*>/gi,'')
+  let head=src.slice(0,pos).replace(/<link\s[^>]*?rel\s*=\s*["'](?:canonical|image_src)["'][^>]*>/gi,'')
+   .replace(/<meta\s[^>]*?(?:property|name)\s*=\s*["'](?:og:(?:image(?::[\w_]+)?|url|title|description)|twitter:(?:image(?::[\w_]+)?|card|title|description))["'][^>]*>/gi,'')
    .replace(/<title[^>]*>[\s\S]*?<\/title>/i,'<title>'+esc(p.title)+'</title>');
+  // Mirror the page's own summary, retaining any escaped punctuation and language.
+  const field=/\bname\s*=\s*["']description["']/i;
+  let summary=head.match(/<meta\s[^>]*?\bname\s*=\s*["']description["'][^>]*>/i)?.[0];
+  if(p.description){
+   if(summary)head=head.replace(summary,'');
+   summary='<meta name="description" content="'+esc(p.description)+'">';
+   head+='\n'+summary;
+  }
+  if(summary)head+='\n'+summary.replace(field,'property="og:description"')+summary.replace(field,'name="twitter:description"');
+  if(!/\bproperty\s*=\s*["']og:type["']/i.test(head))head+='<meta property="og:type" content="website">';
   const image=p.image;
   head+='\n<link rel="canonical" href="'+esc(p.url)+'"><link rel="image_src" href="'+image+'"><meta property="og:url" content="'+esc(p.url)+'"><meta property="og:title" content="'+esc(p.title)+'"><meta property="og:image" content="'+image+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="'+esc(p.title)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+image+'"><meta name="twitter:title" content="'+esc(p.title)+'">\n';
   if(!/name=["']robots/i.test(head))head+='<meta name="robots" content="index,follow,max-image-preview:large">\n';
@@ -35,7 +45,7 @@ export function discover(out){
   writeFileSync(file,head+body);
   const loc='<loc>'+esc(p.url)+'</loc>',tag='<image:image><image:loc>'+image+'</image:loc></image:image>';
   let matched=false;
-  xml=xml.replace(/<url>[\s\S]*?<\/url>/g,z=>{if(!z.includes(loc))return z;matched=true;return z.replace(/<lastmod>[^<]+<\/lastmod>/,'').replace('</url>',tag+'</url>')});
+  xml=xml.replace(/<url>[\s\S]*?<\/url>/g,z=>{if(!z.includes(loc))return z;matched=true;return z.replace('</url>',tag+'</url>')});
   if(!matched)xml=xml.replace('</urlset>','  <url>'+loc+tag+'</url>\n</urlset>');
  }
  writeFileSync(sitemap,xml);

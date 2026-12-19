@@ -43,7 +43,7 @@
 
 .entry-projects {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
   padding: 0;
   margin: 0;
@@ -185,7 +185,7 @@
   .entry-projects { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .entry-project { grid-template: auto / minmax(88px, 31%) 1fr; }
   .entry-project img { height: 100%; min-height: 88px; aspect-ratio: auto; border: 0; border-right: 1px solid var(--entry-border); }
-  .entry-projects li:first-child img { object-fit: contain; background: #fff; }
+  .entry-projects .entry-game + li img { object-fit: contain; background: #fff; }
   .entry-project-copy { align-content: center; gap: 3px; padding: 8px 9px; }
   .entry-project-copy p { font-size: 12px; }
   .entry-project-copy span { font-size: 11px; }
@@ -196,7 +196,11 @@
   .portfolio-entry, .exhibit-shortcuts { display: none !important; }
 }
 
-@media (min-width: 760px) and (max-width: 1000px) {
-  .portfolio-entry .entry-projects { grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (min-width: 661px) and (max-width: 1000px) {
+  .portfolio-entry .entry-projects { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .entry-game { grid-row: span 2; }
+  .entry-game .entry-project { grid-template-rows: 1fr auto; }
+  .entry-game img { height: 100%; min-height: 0; aspect-ratio: auto; }
+
 }
 .portfolio-entry .entry-project h2 span[lang] { color:inherit; font-size:.94em; }
