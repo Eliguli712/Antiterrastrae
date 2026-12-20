@@ -49,16 +49,32 @@ function scan(id){
  g.userData={source:'MSNUP C-301',comparative:!!id,license:'CC BY-SA 4.0'};
  return g;
 }
-function bodySamples(parent){
- // Use the same visible skin and appendages as the player rather than a
- // second body envelope. Keep these buffers independent of the live meshes.
- const a=[];
- for(const obj of parent?.children||[]){
+// Independent, area-proportional samples on the original indexed triangles.
+// A seeded stream and the per-species cache hold positions across frames.
+export function bodySamples(parent){
+ const tiles=[],cdf=[];let total=0,seed=0xa04155;
+ const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ const A=new T.Vector3(),B=A.clone(),C=A.clone();
+ for(const obj of parent.children){
   if(!obj.isMesh||!obj.material?.uniforms?.part)continue;
-  const p=obj.geometry.attributes.position.array;
-  for(let i=0;i<p.length;i+=6)a.push(p[i],p[i+1],p[i+2]);
+  const p=obj.geometry.attributes.position,indices=obj.geometry.index.array;
+  for(let j=0;j<indices.length;j+=3){
+   A.fromBufferAttribute(p,indices[j]);B.fromBufferAttribute(p,indices[j+1]);C.fromBufferAttribute(p,indices[j+2]);
+   const area=B.sub(A).cross(C.sub(A)).length();
+   if(area<1e-10)continue;
+   total+=area;tiles.push([p,indices,j]);cdf.push(total);
+  }
  }
- return geometry(Float32Array.from(a));
+ if(!tiles.length)throw Error('No body triangles');
+ const xyz=new Float32Array(3*12600);
+ for(let i=0;i<xyz.length;i+=3){
+  let lo=0,hi=tiles.length-1;const target=random()*total;
+  while(lo<hi){const mid=(lo+hi)>>1;if(cdf[mid]<target)lo=mid+1;else hi=mid}
+  const [p,idx,j]=tiles[lo],u=Math.sqrt(random()),v=random();
+  A.fromBufferAttribute(p,idx[j]);B.fromBufferAttribute(p,idx[j+1]);C.fromBufferAttribute(p,idx[j+2]);
+  A.multiplyScalar(1-u).addScaledVector(B,u*(1-v)).addScaledVector(C,u*v).toArray(xyz,i);
+ }
+ const output=geometry(xyz);output.userData.source='Area-sampled player skin';return output;
 }
 // Sparse returns carry very few points on thin appendages. These lofts are
 // comparative skin geometry only. They never enter the measured return layer.
@@ -132,7 +148,9 @@ const fs=`
    float rr=length(gl_PointCoord-.5);
    if(rr>.5)discard;
    a*=smoothstep(0.,.36,.5-rr);
-   c*=.7+.65*wave+bright+.24*sin(dot(p,vec3(37.,41.,117.)));
+   float rnd=fract(93.87*sin(dot(p,vec3(13.1,42.6,7.91))));
+   float star=pow(max(0.,sin(211.*rnd+t*(.76+1.25*rnd))),31.);
+   c=mix(c,vec3(1.,.76,.34),step(.956,rnd))*(.53+.65*wave+bright+1.74*star+.19*rnd);
   #else
    vec3 eye=normalize(cameraPosition-w),normal=normalize(n);
    if(!gl_FrontFacing)normal=-normal;

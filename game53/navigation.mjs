@@ -1,10 +1,7 @@
-import {drawMap,elevation,distanceKm} from './map.mjs';
+import {iceAt} from './ice.mjs';
+import {describe} from './pod.mjs';
+import {places,drawMap,elevation,distanceKm} from './map.mjs';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const places=[
- ['远洋',-145,-6,'sea'],['热泉',-109,-27,'vent'],['巨藻',30.34245043,31.04529815,'kelp'],
- ['西北太平洋',142,24],['南洋脊',172,-50],['北大西洋',-32,27],['印度洋',82,-34],
- ['亚马孙河',-49,0,'amazon'],['长江',122,31.4,'yangtze'],['尼罗河',31.5,31,'nile']
-].map(([name,lon,lat,zone])=>({name,lon,lat,zone}));
 const coord=(x,y)=>Math.abs(y).toFixed(2)+'°'+(y<0?' S':' N')+' · '+Math.abs(x).toFixed(2)+'°'+(x<0?' W':' E');
 const lengthText=n=>n<1?Math.round(n*1000)+' m':Math.round(n).toLocaleString()+' km';
 export function installMap(voyage,open,notice,ping){
@@ -28,6 +25,18 @@ export function installMap(voyage,open,notice,ping){
  const v={projection:'globe',zoom:1,x:0,y:0,detail:true,markers:places},pointers=new Map();
  let frame,selected=null,drag=null,pinch=0,refine,raf=0;
  const size=()=>[map.clientWidth,map.clientHeight];
+ // Follow the selected, still-present individual. Never silently substitute
+ // the first whale when the pod changed size while the player was travelling.
+ function companion(){
+  const pod=s.eco?.pod||[];
+  if(pod[s.targetMember])return s.targetMember;
+  let id=-1,range=Infinity;
+  for(const [i,p] of pod.entries()){
+   const d=Math.hypot(p.x,p.y,p.z);
+   if(d<range){range=d;id=i}
+  }
+  return id;
+ }
  const show=t=>get('nav').textContent=t;
  const dist=p=>lengthText(distanceKm(s.lon,s.lat,p.lon,p.lat));
  const message=p=>p.name+' · '+coord(p.lon,p.lat)+' · 距离 '+dist(p)+(p.zone&&['amazon','yangtze','nile'].includes(p.zone)?' · 记忆河道':' · 水深 '+Math.round(-elevation(p.lon,p.lat))+' m');
@@ -35,9 +44,9 @@ export function installMap(voyage,open,notice,ping){
   if(!atlas.open)return;
   const [w,h]=size(),scale=Math.min(w/2,h)*.96*v.zoom;
   v.x=clamp(v.x,-scale+.14*w,scale-.14*w);v.y=clamp(v.y,-scale*.5+.14*h,scale*.5-.14*h);
-  v.destination=selected||s.course;
+  v.destination=selected||s.course;v.iceTime=s.time;
   frame=drawMap(map,s.lon,s.lat,s.heading,s.trail,v);
-  get('location').textContent=coord(s.lon,s.lat)+'　·　'+(s.crawling?'潮间带 '+s.landTravelM.toFixed(1)+' m':'海底 '+Math.round(s.bottom)+' m')+'　·　邻域海洋 '+Math.round(100*frame.waterFraction)+'%';
+  get('location').textContent=coord(s.lon,s.lat)+'　·　'+(s.crawling?'潮间带 '+s.landTravelM.toFixed(1)+' m':'海底 '+Math.round(s.bottom)+' m')+'　·　邻域海洋 '+Math.round(100*frame.waterFraction)+'% · '+iceAt(s.lon,s.lat,s.time).label;
   get('mapRatio').textContent=v.zoom.toFixed(1)+'×';get('mapScale').value=v.zoom;
   get('mapBack').hidden=!s.course;
  }
@@ -51,7 +60,11 @@ export function installMap(voyage,open,notice,ping){
   v.x+=(x-w/2-v.x)*(1-k);v.y+=(y-h/2-v.y)*(1-k);v.zoom=next;
   if(next<=1.001)v.x=v.y=0;refresh();
  }
+ const iceNotice='冰盖封航 · 请选择蓝白冰缘外的开阔水面，或等待冰退。';
  function select(point){
+  if(point&&iceAt(point.lon,point.lat,s.time).blocked){
+   select(null);show(iceNotice);return;
+  }
   selected=point;
   get('mapGo').disabled=!point||s.rewind;
   get('mapCourse').disabled=!point||s.rewind||s.crawling||s.river||['nile','amazon','yangtze'].includes(point.zone);
@@ -62,6 +75,7 @@ export function installMap(voyage,open,notice,ping){
   const node=frame.pins.map(p=>({...p,d:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.d-b.d)[0];
   if(node&&node.d<13){select(node);return}
   const geo=frame.geographic(x,y);
+  if(geo&&iceAt(geo[0],geo[1],s.time).blocked){select(null);show(iceNotice);return}
   if(!geo||elevation(...geo)>-2){select(null);show('此处是陆地、浅滩或图外区域。请选择海水或使用岸爬。');return}
   select({name:'海上目标',lon:geo[0],lat:geo[1]});
  }
@@ -73,7 +87,7 @@ export function installMap(voyage,open,notice,ping){
    ok=voyage.navigate(selected.lon,selected.lat);
    if(ok&&selected.zone==='kelp'){s.shelf=true;s.depth=8;s.pod=true;s.travelScale=220}
   }
-  if(!ok){show('此处无法进入，回溯结束后请重新选择海水。');return}
+  if(!ok){show(iceAt(selected.lon,selected.lat,s.time).blocked?iceNotice:'此处无法进入，回溯结束后请重新选择海水。');return}
   atlas.close();notice('抵达 · '+selected.name);ping();
  }
  let unfold=0;
@@ -92,25 +106,28 @@ export function installMap(voyage,open,notice,ping){
   if(v.projection==='globe')centre();
   map.setAttribute('aria-label',projection.selectedOptions[0].textContent);
   open('atlas');v.detail=true;draw();select(null);
-  show(s.course?'航线剩余直线距离 '+dist(s.course)+'。左右转向可取消。':'拖动平移，滚轮或双指缩放。选中海水或圆点后选择迁移方式。虚线表示目标方向，途中遇浅水会停止引导。');
-  const p=s.eco?.pod?.[0],g=s.eco?.crystal;
-  get('mapPod').textContent=(s.follow?'停止跟随':'跟随同伴')+(p?' · '+Math.hypot(p.x,p.y,p.z).toFixed(1)+' m':'');
+  show(s.course?'航线剩余直线距离 '+dist(s.course)+'。左右转向可取消。':'拖动平移，滚轮或双指缩放。选中海水或圆点后选择迁移方式。虚线表示目标方向，躲开蓝白冰盖，遇浅水或冰缘会停止引导。');
+  const id=companion(),p=s.eco?.pod?.[id],g=s.eco?.crystal;
+  get('mapPod').disabled=s.rewind||!p;
+  get('mapPod').textContent=(s.follow?'停止跟随':'跟随同伴')+(p?' · '+describe(s,id).name+' · '+Math.hypot(p.x,p.y,p.z).toFixed(1)+' m':'');
   get('mapGem').textContent=(s.collect?'停止收集':'协作找晶体')+(g?' · '+Math.hypot(g.x,g.y,g.z).toFixed(1)+' m':'');
   get('mapShore').textContent=s.crawling?'返回外海':'潮间带 · 岸爬';
  };
  get('mapGo').onclick=go;
  get('mapCourse').onclick=()=>{
   if(selected&&voyage.route(selected.lon,selected.lat)){atlas.close();notice('朝目标游动 · '+dist(selected));ping()}
-  else show('请在开阔海域选择海上目标。');
+  else show(selected&&iceAt(selected.lon,selected.lat,s.time).blocked?iceNotice:'请在开阔海域选择海上目标。');
  };
  get('mapBack').onclick=()=>{s.course=null;s.routeStatus='';select(null);show('已撤销航向。')};
  get('mapShore').onclick=()=>{
-  if(!voyage.travel(s.crawling?'sea':'shore')){show('暂时无法找到海陆交界，请先返回外海。');return}
+  if(!voyage.travel(s.crawling?'sea':'shore')){show(s.iceBlockedUntil>s.time?iceNotice:'暂时无法找到海陆交界，请先返回外海。');return}
   atlas.close();notice(s.crawling?'沿岸爬行 · W 前进，S 后退，A / D 转向':'已回到外海');ping();
  };
  get('mapPod').onclick=()=>{
   if(s.rewind)return;
-  s.follow=!s.follow;s.pod=true;s.targetMember=s.follow?0:-1;
+  const id=companion();
+  if(id<0){show('附近没有可跟随的同伴。');return}
+  s.follow=!s.follow;s.pod=true;s.targetMember=s.follow?id:-1;
   atlas.close();notice(s.follow?'跟随同伴':'停止跟随');
  };
  get('mapGem').onclick=()=>{
@@ -162,7 +179,12 @@ export function installMap(voyage,open,notice,ping){
   pointers.delete(e.pointerId);map.style.cursor='crosshair';drag=null;pinch=0;
   if(pointers.size===1){const [[x,y]]=pointers.values();drag={x,y,ox:v.x,oy:v.y,moved:true}}
  };
- atlas.addEventListener('close',()=>{pointers.clear();drag=null;clearTimeout(refine);cancelAnimationFrame(unfold);v.reveal=1});
+ atlas.addEventListener('close',()=>{
+  pointers.clear();drag=null;pinch=0;clearTimeout(refine);
+  cancelAnimationFrame(raf);raf=0;cancelAnimationFrame(unfold);v.reveal=1;
+  map.style.cursor='crosshair';
+  if(!atlas.open)get('mapBtn').blur();
+ });
  window.addEventListener('resize',()=>{if(atlas.open)refresh()});
  return {draw,scaleTo,select,go};
 }

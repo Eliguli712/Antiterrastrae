@@ -1,14 +1,36 @@
+import {setupEvolutionLab} from './evolution-lab.mjs';
+import {setupHistology} from './histology.mjs';
 import {installMap} from './navigation.mjs';
+import {installForage} from './forage.mjs';
 import {connectPod} from './channel.mjs';
 import {perception} from './perception.mjs';
 let senses,channel,breach=false,mediumFilter,mediumGain,lastEncounter;
-import {loadOcean,drawMap,unproject,elevation} from './map.mjs';
+import {seaWindow} from './seawindow.mjs';
+import {loadOcean} from './map.mjs';
 import {createVoyage} from './voyage.mjs';
 const $=id=>document.getElementById(id), show=(k,v)=>{if($(k).textContent!==v)$(k).textContent=v};
-let voyage,scene,started=false,grounded=false,lastAction=0,last=0,frame,chartOnly=false,ctx,bus,muted=false,alertUntil=0;
+let voyage,scene,started=false,grounded=false,lastAction=0,last=0,frame,ctx,bus,muted=false,alertUntil=0;
 const keys=new Set(),presses=new Map(),active=()=>{lastAction=performance.now()};
 const paused=()=>!!document.querySelector('dialog[open]');
+const visual=['weatherMode','waveMode','bioGlow','auroraEnabled','emotion'];
+function preferences(){
+ if(!voyage)return;
+ const s=voyage.s;s.silent=muted;
+ for(const id of visual){const field=$(id);s[id]=field.type==='checkbox'?field.checked:field.value}
+}
+function silence(next){
+ muted=next;$('silent').checked=$('silentLaunch').checked=next;
+ show('sound','海声 '+(next?'关':'开'));$('sound').setAttribute('aria-pressed',String(!next));
+ try{localStorage.setItem('pelagic.quiet',String(next))}catch{}
+ preferences();sound()
+}
+for(const id of ['silent','silentLaunch'])$(id).onchange=e=>silence(e.target.checked);
+try{silence(localStorage.getItem('pelagic.quiet')==='true')}catch{}
 function sound(){
+ if(!started||muted){
+  if(bus){bus.gain.cancelScheduledValues(ctx.currentTime);bus.gain.setValueAtTime(0,ctx.currentTime)}
+  return;
+ }
  if(!window.AudioContext)return;
  if(!ctx){
   ctx=new AudioContext();bus=ctx.createGain();bus.gain.value=.0;mediumFilter=ctx.createBiquadFilter();mediumFilter.type='lowpass';mediumFilter.frequency.value=18000;
@@ -38,12 +60,14 @@ function rewind(){active();if(!channel.ready()){notice('点击联络，等待同
 function down(k){
  if(!started||paused())return;
  const t=performance.now();active();
- if(!keys.has(k)){if(t-(presses.get(k)??-999)<335){if(['KeyW','ArrowUp'].includes(k)&&voyage.s.breachReady)breach=true;else rewind();presses.delete(k)}else presses.set(k,t)}
+ if(!keys.has(k)){if(t-(presses.get(k)??-999)<335){if(['KeyW','ArrowUp'].includes(k)&&voyage.s.breachReady)breach=true;else if(voyage.s.breachAge<0&&!voyage.s.entry)rewind();presses.delete(k)}else presses.set(k,t)}
  if(!keys.has(k)){if(k==='KeyV'){channel.menu();return}if(k==='KeyF')channel.aim();else senses?.choose(k)}
  keys.add(k);
 }
 function release(){keys.clear();presses.clear()}
 window.onkeydown=e=>{
+ if($('atlas').open&&['KeyM','Escape'].includes(e.code)){e.preventDefault();$('atlas').close();return}
+ if(started&&!paused()&&e.code==='KeyM'&&!e.repeat&&!e.metaKey&&!e.ctrlKey){$('mapBtn').click();return}
  if(paused()||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
  if(!started){if(e.code==='Enter'&&!e.repeat&&document.activeElement===document.body)$('dive').click();return}
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
@@ -56,7 +80,8 @@ for(const b of document.querySelectorAll('[data-key]')){
  b.onpointerup=b.onlostpointercapture=b.onpointercancel=()=>keys.delete(b.dataset.key);
 }
 $('back').onclick=()=>{const t=performance.now();if(t-(presses.get('tap')??-999)<440)rewind();else notice('再点一次回溯');presses.set('tap',t)};
-$('sound').onclick=()=>{active();muted=!muted;sound();show('sound','海声 '+(muted?'关':'开'))};
+$('sound').onclick=()=>{active();silence(!muted)};
+$('chartReturn').onclick=()=>$('atlas').close();
 function open(id){release();active();$(id).showModal()}
 for(const b of document.querySelectorAll('.x'))b.onclick=()=>b.closest('dialog').close();
 for(const d of document.querySelectorAll('dialog'))d.onclose=()=>{active();last=performance.now()};
@@ -68,8 +93,8 @@ function tick(now){
   if(keys.size)active();
   const is=(a,b)=>keys.has(a)||keys.has(b),s=voyage.s;
   voyage.tick(dt,{...channel.inputs(),breach,up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('Space'),charge:is('ShiftLeft','ShiftRight'),roll:Number(keys.has('KeyE'))-Number(keys.has('KeyQ')),idle:Math.max(0,(now-lastAction)/1000)});
-  breach=false;senses.update();
-  if(chartOnly)drawMap($('sea'),s.lon,s.lat,s.heading,s.trail);else scene.render(s,dt,s.trail);
+  breach=false;preferences();senses.update();
+  scene.render(s,dt,s.trail);
   channel.update(now);
   const lens=s.lensField;
   if(ctx&&mediumGain){
@@ -77,11 +102,11 @@ function tick(now){
    mediumGain.gain.setTargetAtTime(1-a,ctx.currentTime,.084);
    mediumFilter.frequency.setTargetAtTime(18000*Math.exp(-3.35*a),ctx.currentTime,.09);
   }
-  if(lens?.active&&lens.absorb>.37&&channel.ready()&&s.shock&&s.time-s.shock.time<2.2&&!s.rewind){
+  if(lens?.active&&lens.absorb>.37&&s.time-s.lastGate>10&&!s.relicFocus&&channel.ready()&&s.shock&&s.time-s.shock.time<2.2&&!s.rewind){
    const id=lens.seed+'/'+lens.episode;
    if(id!==lastEncounter){lastEncounter=id;if(Math.random()<.16+.52*lens.absorb**2)rewind()}
   }
-  if(now>alertUntil)show('memory',s.rewind?'思 想 回 溯':s.oxygen<20?'按住空格　上浮换气':'');
+  if(now>alertUntil)show('memory',s.rewind?'思 想 回 溯':s.iceBlockedUntil>s.time?'冰盖封航 · 沿冰缘绕行或等待冰退':s.oxygen<20?'按住空格　上浮换气':'');
   $('sea').style.filter='blur('+(s.blur*5.3).toFixed(2)+'px) saturate('+(1+Math.min(s.idle,45)/90).toFixed(2)+')';
   show('state',s.rewind?'回溯中':s.airHeight>0?'跃出水面':s.crawling?'岸上挪动':s.breathing?'换气中':s.auto?'自动巡游':s.surface?'上浮中':'自主游动');
   show('age',(s.age-(s.time%100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' 年');show('depth',s.depth.toFixed(1));
@@ -100,18 +125,15 @@ $('dive').onclick=()=>{
  try{sound();ping()}catch{muted=true;show('sound','海声 关')}
 };
 async function init(){
- const ocean=loadOcean(),three=import('./scene.mjs').catch(()=>null);
- await ocean;$('loading').value=1;show('ready','已载入 6,485,401 个古地形节点');voyage=createVoyage();installMap(voyage,open,notice,ping);
- const g=await three;$('loading').value=2;show('enter','准备下潜');
+ setupEvolutionLab();setupHistology();
+ const ocean=loadOcean();
+ await ocean;$('loading').value=1;show('ready','已载入 6,485,401 个古地形节点');voyage=createVoyage();installForage(voyage,notice,active,installMap(voyage,open,notice,ping));
+ preferences();$('loading').value=2;show('enter','准备下潜');
  const q=new URLSearchParams(location.search);
  if(q.has('lon')&&q.has('lat'))voyage.navigate(+q.get('lon'),+q.get('lat'));
- try{scene=g.createScene($('sea'));scene.render(voyage.s,.016)}
- catch(err){
-  console.warn('3D unavailable',err);chartOnly=true;
-  $('sea').replaceWith($('sea').cloneNode());$('sea').width=1440;$('sea').height=720;drawMap($('sea'),voyage.s.lon,voyage.s.lat);
- }
+ scene=await seaWindow($('sea'),voyage.s,()=>import('./scene.mjs'),notice);
  senses=perception(voyage,scene,notice,()=>[ctx,muted?null:bus],open,active);
  channel=connectPod(voyage,scene,notice,()=>[ctx,muted?null:bus],open,active,senses);
- $('loading').value=3;grounded=true;$('dive').disabled=false;show('enter',chartOnly?'进入海图模式':'开始下潜');show('ready',chartOnly?'此设备未启用 3D，海图模式可用':'空格呼吸　·　方向键游动　·　联络后双击回溯');
+ $('loading').value=3;grounded=true;$('dive').disabled=false;show('enter','开始下潜');show('ready',$('sea').dataset.renderer==='2d'?'轻量游动视图 · 下潜后可重试 3D':'空格呼吸　·　方向键游动　·　联络后双击回溯');
 }
 init().catch(err=>{console.error(err);show('ready','未能加载古海地形，请检查网络后重试。');show('enter','重新加载');$('dive').disabled=false});

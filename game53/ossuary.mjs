@@ -3,8 +3,8 @@ import {fossil} from './ossuary-data.mjs';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const overTrench=s=>s.depth>2300&&Math.hypot((s.lon+109)*.89,s.lat+27)<1.8;
 export function remember(s,role,notice){
- if(!overTrench(s)||role<0||role>2||!s.pod)return;
- const before=s.relicMask||0;s.relicMask=before|(1<<role);s.gates=[1,2,4].filter(k=>s.relicMask&k).length;
+ if(!overTrench(s)||role<0||role>10||!s.pod)return;
+ const before=s.relicMask||0;s.relicMask=before|(1<<role);s.gates=Math.min(3,s.relicMask.toString(2).split("1").length-1);
  if(s.relicMask===before)return;
  s.lastGate=s.time;
  notice(s.gates===3?'海床掀起　·　Cynthiacetus peruvianus':'沉积物回声　'+s.gates+' / 3　·　寻找另一位同伴');

@@ -61,10 +61,10 @@ export function display(canvas,analysis){
  g.fillStyle='#c8f6ed';g.fillText('0',w-38,15);g.fillText('−90',w-39,h-32);
  for(let i=0;i<5;i++)g.fillText((i*.24).toFixed(2)+'s',97+(w-169)*i/4,h-7);
 }
-export function soundCall(audio,a,dist,pan,shift=0){
+export function soundCall(audio,a,dist,pan,shift=0,answerOnly=false){
  const [ctx,bus]=audio();if(!ctx||!bus)return;
  const buf=ctx.createBuffer(1,a.length,fs);buf.copyToChannel(a,0);
- for(const [delay,volume,dir] of [[0,.67,0],[.96+dist/1500,.46/(1+dist/100),pan]]){
+ for(const [delay,volume,dir] of answerOnly?[[0,.52/(1+dist/100),pan]]:[[0,.67,0],[.96+dist/1500,.46/(1+dist/100),pan]]){
   const src=ctx.createBufferSource(),g=ctx.createGain(),p=ctx.createStereoPanner();
   src.buffer=buf;src.playbackRate.value=(delay?.95:1)*(1+shift);g.gain.value=volume;p.pan.value=Math.max(-1,Math.min(1,dir));
   src.connect(p).connect(g).connect(bus);src.start(ctx.currentTime+delay);

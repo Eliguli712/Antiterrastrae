@@ -8,6 +8,7 @@ const words = {
   partCount:['{visible} of {total} meshes visible','{visible} von {total} Netzen sichtbar','Ορατά πλέγματα {visible} από {total}','显示 {visible} / {total} 个网格部件'],
   paper:['Assembly paper','Montageaufsatz','Άρθρο συναρμολόγησης','装配论文'],
   pack:['All-PLA print pack','Voll-PLA-Druckpaket','Πακέτο εκτύπωσης PLA','全 PLA 打印包'],
+  atlas:['Interactive block atlas','Interaktiver Baugruppenatlas','Διαδραστικός άτλαντας συναρμολόγησης','动态分块装配图谱'],
   phase:['Motion phase','Bewegungsphase','Φάση κίνησης','运动相位'],
   drag:['Drag to pose','Zum Einstellen ziehen','Σύρετε για ρύθμιση στάσης','拖动调整姿态'],
   orbit:['Drag to orbit','Zum Drehen ziehen','Σύρετε για περιστροφή','拖动旋转视角'],
@@ -56,8 +57,16 @@ export async function createAssemblyControls({model, toolbar, controls, region, 
   option(choices,'metal',t('metal'));
   option(choices,'pla',t('pla'));
   const notes=element('p'), geometryState=element('span');
+  const atlasURL=new URL('./atlas/blocks.html',import.meta.url);
+  atlasURL.searchParams.set('lang',language===3?'zh':'en');
+  const atlas=link(t('atlas'),atlasURL);
+  atlas.id='cynthiacetus-atlas';
+  choices.addEventListener('change',()=>{
+    atlasURL.searchParams.set('version',choices.value==='metal'?'metal':'pla');
+    atlas.href=atlasURL;
+  });
   selectors.append(labeled(choices,t('scheme')),labeled(selection,t('component')),geometryState,
-    link(t('paper'),data.assemblyPaper),link(t('pack'),data.printPack));
+    link(t('paper'),data.assemblyPaper),link(t('pack'),data.printPack),atlas);
   shell.append(selectors,notes);
   toolbar.after(shell);
 

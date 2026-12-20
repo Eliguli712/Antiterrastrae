@@ -2,6 +2,7 @@
 // uses the reversible voyage clock. Individual fish retain their own body cues.
 import * as T from '../design/megalodon/vendor/three.module.js';
 import {clouds} from './ancestral.mjs';
+import {maxFish,fishTraits} from './forage.mjs';
 import {fishCount,fishPose,fishWater,nursery} from './ecology.mjs';
 const tau=2*Math.PI,clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
 const attr=(a,n)=>new T.Float32BufferAttribute(a,n);
@@ -22,21 +23,33 @@ function fishGeometry(){
  g.setAttribute('position',attr(v,3));g.setIndex(idx);g.computeVertexNormals();return g;
 }
 export function createShoal(U,random,common){
- const g=fishGeometry(),all=Array.from({length:fishCount},(_,id)=>({
-  id,group:id%4,size:.245+.14*random(),silver:.78+.42*random()
+ const g=fishGeometry(),all=Array.from({length:maxFish},(_,id)=>({
+  id,group:id%4,base:.245+.14*(id<fishCount?random():(id*419%967)/967),
+  silver:.78+.42*(id<fishCount?random():(id*73%331)/331)
  })),school=[],fallback=nursery();
  const stream=(name,n)=>{
-  const buffer=new T.InstancedBufferAttribute(new Float32Array(fishCount*n),n).setUsage(T.DynamicDrawUsage);
+  const buffer=new T.InstancedBufferAttribute(new Float32Array(maxFish*n),n).setUsage(T.DynamicDrawUsage);
   g.setAttribute(name,buffer);return buffer;
  };
- const pose=stream('pose',4),motion=stream('motion',4),state=stream('state',2);g.instanceCount=0;
+ const pose=stream('pose',4),motion=stream('motion',4),state=stream('state',3);g.instanceCount=0;
  const m=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:common+`
- attribute vec4 pose,motion;attribute vec2 state;
- varying vec3 P,N,W;varying vec2 signal;
+ attribute vec4 pose,motion;attribute vec3 state;
+ varying vec3 P,N,W;varying vec3 signal;
  void main(){
   vec3 p=position;P=p;signal=state;
   float flex=smoothstep(.01,.71,-p.x);
   float stroke=(.13+.084*state.x)*sin(6.*p.x+motion.z)*flex;
+  float kind=state.z;
+  // Body depth, caudal taper and fin proportions are independent of scale.
+  if(kind==1.)p.y*=1.15;
+  if(kind==2.)p.y*=1.26;
+  if(kind==3.){p.y*=1.+1.12*smoothstep(-.33,.22,p.x);p.x*=.83;p.z*=.76;}
+  if(kind==4.){p.y*=1.22;p.z*=1.19;}
+  if(kind>=5.){
+   p.yz*=mix(.17,1.36,smoothstep(-.54,.33,p.x));
+   p.x*=kind==6.?1.65:1.33;
+   if(kind==6.)p.yz*=.69;
+  }
   p.z+=stroke;
   mat2 turn=mat2(motion.x,motion.y,-motion.y,motion.x);
   float angle=motion.w;
@@ -47,7 +60,7 @@ export function createShoal(U,random,common){
   N.xy=tilt*N.xy;N.xz=turn*N.xz;
   gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);
  }`,fragmentShader:common+`
- varying vec3 P,N,W;varying vec2 signal;
+ varying vec3 P,N,W;varying vec3 signal;
  void main(){
   if(W.y>depth-.08||crawl>.01)discard;
   vec3 n=normalize(N),v=normalize(cameraPosition-W);
@@ -57,11 +70,23 @@ export function createShoal(U,random,common){
   vec3 c=mix(vec3(.63,.82,.88),vec3(.014,.107,.145),smoothstep(-.11,.105,P.y));
   float stripe=1.-smoothstep(.004,.021+min(.03,fwidth(P.y)),abs(P.y-.009));
   c+=vec3(.39,.56,.52)*stripe*smoothstep(-.42,-.25,P.x);
+  float kind=signal.z;
+  if(kind==1.)c*=1.-.42*smoothstep(.02,.075,P.y)*smoothstep(.16,.72,sin(57.*P.x+2.*sin(38.*P.y)));
+  if(kind>=2.){
+   vec3 skin=kind==3.?vec3(.50,.78,.83):kind==4.?vec3(.69,.45,.36):
+             kind==5.?vec3(.52,.42,.65):kind==6.?vec3(.24,.48,.38):vec3(.24,.37,.62);
+   c=mix(c,skin*(.7-.86*P.y),.58);
+  }
   c+=vec3(.73,.92,.99)*(spec+.56*flash)*signal.y;
-  float eye=length(P.xy-vec2(.318,.032));
+  float eye=length(P.xy-vec2(.318,.032))*(kind>=2.?.72:1.);
   c=mix(c,vec3(.9,.94,.78),1.-smoothstep(.028,.038,eye));
   c*=1.-.97*(1.-smoothstep(.013,.023,eye));
   float d=length(cameraPosition-W);c*=shade*signal.y;
+  if(kind==2.||kind==3.){
+   vec2 uv=vec2(fract(12.*P.x)-.5,12.*(P.y+.059-.25*P.x*P.x));
+   float bio=(1.-smoothstep(.075,.22+min(.32,fwidth(P.x)*7.),length(uv)))*step(-.29,P.x)*step(P.x,.28);
+   c+=vec3(.18,.96,.83)*bio*(.83+.28*signal.x);
+  }else if(kind>=4.)c+=vec3(.083,.16,.23)*(.7+flash);
   c+=vec3(.22,.83,.99)*exp(-abs(length(W-vec3(2.61,.24,0.))-ping*14.)*1.6);
   gl_FragColor=vec4(veil(c,d,W.y/max(d,1.)),1.);
  }`});
@@ -69,13 +94,14 @@ export function createShoal(U,random,common){
  return {mesh,school,update(s){
   const eco=s.eco??fallback,dt=clamp((s.seconds??0)-eco.clock,0,.1),w=fishWater(s);
   school.length=0;
-  if(w.wet)for(let i=0;i<fishCount;i++){
+  if(w.wet)for(let i=0;i<eco.absent.length;i++){
    const f=fishPose(eco,i,w,dt,all[i]);if(!f)continue;
+   fishTraits(f,s,w);
    const j=school.length;school.push(f);
    const yaw=Math.atan2(f.vz,f.vx),pitch=clamp(Math.atan2(f.vy,Math.hypot(f.vx,f.vz)),-.79,.79);
    pose.setXYZW(j,f.x,f.y,f.z,f.size);
    motion.setXYZW(j,Math.cos(yaw),Math.sin(yaw),f.beat,pitch);
-   state.setXY(j,f.alarm,f.silver);
+   state.setXYZ(j,f.alarm,f.silver,f.kind);
   }
   g.instanceCount=school.length;mesh.visible=school.length>0;
   pose.needsUpdate=motion.needsUpdate=state.needsUpdate=true;

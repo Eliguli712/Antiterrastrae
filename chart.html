@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>中新世全球海图 · Antiterrastrae 0.0.4 | Miocene Ocean Chart</title>
+<title>中新世全球海图 · Antiterrastrae 0.0.5 | Miocene Ocean Chart</title>
 <meta name="description" content="旋转地球，沿太平洋展开等面积海图，或切换 Hammer 投影。在约一千五百万年前的古海底高程图上选择 Antiterrastrae 的下潜位置。">
 <meta name="theme-color" content="#041321">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://antiterrastrae.app/chart">
 <link rel="icon" href="/game53/mark.svg">
-<meta property="og:title" content="中新世全球海图 · Antiterrastrae 0.0.4">
+<meta property="og:title" content="中新世全球海图 · Antiterrastrae 0.0.5">
 <meta property="og:url" content="https://antiterrastrae.app/chart">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://antiterrastrae.app/game53/chart.jpg">
@@ -158,11 +158,11 @@ details p{max-width:78ch;margin:8px 0}
   </details>
   <a href="https://doi.org/10.5281/zenodo.5460860">Scotese &amp; Wright (2018) · PALEOMAP 15 Ma ↗</a>
   <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a>
-  <span>Antiterrastrae 0.0.4</span>
+  <span>Antiterrastrae 0.0.5</span>
 </footer>
 </main>
 <script type="module">
-import {loadOcean,drawMap,elevation,coastFrame} from '/game53/map.mjs';
+import {places,loadOcean,drawMap,elevation,coastFrame} from '/game53/map.mjs';
 import {wrapLon} from '/game53/ocean.mjs';
 const $=id=>document.getElementById(id),map=$('map'),go=$('go'),note=$('note');
 const modes=[...document.querySelectorAll('[data-mode]')];
@@ -174,7 +174,7 @@ const describe={
   hammer:'海洋居中的 Hammer 等面积投影。选择近岸位置时，中央经线会随周围的陆海比例调整。'
 };
 let lon=-145,lat=-6,frame,renderID,refineID,unfoldID;
-const view={projection:'globe',zoom:1,x:0,y:0,centerLon:lon,centerLat:lat,markers:[],detail:true,reveal:1};
+const view={projection:'globe',zoom:1,x:0,y:0,centerLon:lon,centerLat:lat,markers:places,detail:true,reveal:1};
 function draw(){
   const w=map.clientWidth,h=map.clientHeight;
   if(!w||!h)return;

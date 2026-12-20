@@ -1,12 +1,19 @@
 // Optical water column, with underwater single-scatter integration and a grazing waterline.
 import * as T from '../design/megalodon/vendor/three.module.js';
+import {createWeather,skyShader,rainShader} from './weather.mjs';
+function weatherUniforms(U){
+ U.weatherFront??={value:new T.Vector4()};
+ U.weatherSky??={value:new T.Vector4(0,0,1,1)};
+}
 const quad=`varying vec2 q;
 void main(){q=uv;gl_Position=vec4(position.xy,1.,1.);}`;
 export function atmosphere(U,common){
+ weatherUniforms(U);
  const m=new T.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:U,vertexShader:quad,fragmentShader:common+`
  varying vec2 q;
  uniform float aspect,angle,crossing,waterline;
  uniform mat3 basis;
+ ${skyShader}
  float stars(vec2 p,float layer){
   vec2 a=p*vec2(118.,90.)*layer;
   vec2 cell=floor(a);
@@ -92,7 +99,18 @@ export function atmosphere(U,common){
    float cloudEdge=smoothstep(.52,.63,vapour)*smoothstep(.021,.10,height);
    airSky=mix(airSky,vec3(.13,.29,.38)+vec3(.91,.72,.54)*(1.-smoothstep(.59,.82,vapour)),.64*cloudEdge);
    airSky+=vec3(.98,.63,.29)*exp(-sunDisk*4.)*max(0.,.56-vapour);
-   airSky=mix(vec3(.011,.036,.082)+vec3(.23,.44,.47)*exp(-height*12.)+vec3(stars(d+angle*.07,1.)*.85),airSky,sun);
+   float cover=weatherFront.y;
+   float overcast=cover*smoothstep(.13,.71,vapour+.18*cover);
+   vec3 dark=vec3(.008,.019,.059)+vec3(.18,.34,.40)*exp(-height*14.);
+   if(air>.0&&sun<.71){
+    float opening=(1.-.75*cloudEdge)*(1.-overcast);
+    dark+=starLight(D)*opening*(1.-smoothstep(.06,.71,sun));
+    if(weatherFront.z>.001)dark+=polarCurtain(D)*weatherFront.z*opening;
+   }
+   airSky=mix(dark,airSky,sun);
+   vec3 rainCloud=mix(vec3(.029,.055,.09),vec3(.23,.32,.41),sun)
+     *(.65+.98*(1.-vapour)+.49*exp(-height*11.));
+   airSky=mix(airSky,rainCloud,.94*overcast);
    float below=max(.002,horizon-y);
    vec2 wavefield=vec2(d.x*.56/below+travel*.43,t*.36+.67/below);
    float water=cloud(wavefield+noise(wavefield*.41+t*.25));
@@ -101,12 +119,13 @@ export function atmosphere(U,common){
    vec3 seaSky=mix(vec3(.009,.11,.16),vec3(.11,.51,.53),water)*(.33+.67*sun);
    seaSky+=smoothstep(.55,.86,water)*vec3(.94,.80,.60)*(.29+sun*.8)*exp(-abs(uv.x-light.x)*10.);
    seaSky+=vec3(.8,.88,.92)*.4*exp(-below*60.);
+   seaSky*=1.-.36*cover;
    c=mix(c,mix(seaSky,airSky,air),crossing);
   }
   float outer=clamp(.8*deep+.48*night+.35*echo,0.,1.);
   vec2 sphere=d+vec2(.035*angle+t*.0025,.008*sin(t*.09));
   if(outer>.06){
-   c+=vec3(.58,.89,1.)*(stars(sphere,1.)+.35*stars(sphere,1.7))*outer*smoothstep(.17,.69,y);
+   c+=vec3(.58,.89,1.)*(stars(sphere,1.)+.35*stars(sphere,1.7))*outer*smoothstep(.17,.69,y)*(1.-crossing);
    vec2 v=sphere*vec2(3.5,5.9);
    float stream=cloud(v+1.29*noise(v+vec2(.21*t,0.)));
    c+=vec3(.045,.16,.256)*deep*pow(stream,4.1);
@@ -120,6 +139,8 @@ export function atmosphere(U,common){
  const mesh=new T.Mesh(new T.PlaneGeometry(2,2),m);mesh.frustumCulled=false;mesh.renderOrder=-1000;return mesh;
 }
 export function refraction(U,renderer,common){
+ weatherUniforms(U);
+ const weather=createWeather(U.weatherFront.value,U.weatherSky.value);
  const target=new T.WebGLRenderTarget(2,2,{depthBuffer:true,stencilBuffer:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
  // The aperture reads scene depth, so a nearby whale occludes the disc.
  const depthMap=new T.DepthTexture(2,2,T.UnsignedIntType);
@@ -135,6 +156,7 @@ export function refraction(U,renderer,common){
  uniform float aspect,crossing,waterline,breath,keep,angle;
  uniform mat3 basis;
  uniform sampler2D linearDepth,historyLight;
+ ${rainShader}
  float distanceAt(vec2 point){
   float z=texture2D(linearDepth,point).r;
   return 9./max(.05,180.-z*179.95);
@@ -253,6 +275,12 @@ export function refraction(U,renderer,common){
    float spark=smoothstep(.46,.80,chopB*.55+.45*chopA);
    tide+=vec3(.94,.68,.41)*shine*(.096+spark*(.63+thinBand));
    tide+=vec3(.59,.80,.84)*smoothstep(.72,.92,chopB*.72+chopA*.28)*.38;
+   tide*=1.-.40*weatherFront.y;
+   if(weatherFront.z>.001){
+    // The narrow reflected band breaks across each wave normal.
+    float shimmer=exp(-abs(mirrorRay.y-.16)*8.)*(.25+.75*chopB);
+    tide+=vec3(.045,.31,.23)*shimmer*weatherFront.z*(1.-weatherFront.y);
+   }
    // The water plane occludes submerged schools before the exposed body.
    // Projecting at each texel keeps the horizon level during an orbital drag.
    float nearBody=1.-smoothstep(8.,15.,eyeZ);
@@ -316,6 +344,19 @@ export function refraction(U,renderer,common){
     float w=exp(-x*x)*smoothstep(0.,.023,plume.y)*(1.-smoothstep(.12,.27,plume.y));
     c+=vec3(.91,.86,.73)*w*breath*crossing*(.27+.60*fog)*(.18+.82*sun);
    }
+   if(weatherFront.x>.001&&optic.x>.0){
+    float rate=weatherFront.x*crossing*smoothstep(.0,.19,optic.x);
+    float stopAt=min(eyeZ,cameraRay.y<-.0001?surfaceAt:180.);
+    float haze=rate*(1.-exp(-stopAt*.018))*.38;
+    c=mix(c,mix(vec3(.037,.089,.14),vec3(.47,.57,.64),sun),haze);
+    vec2 filmUV=(uv-.5)*vec2(aspect,1.);
+    float streak=.34*drops(filmUV,1.,stopAt,rate)+.49*drops(filmUV,2.,stopAt,rate);
+    float rings=0.;
+    if(wetRay>.001&&surfaceAt<22.)
+     rings=rainRings(cameraRay.xz*surfaceAt+vec2(travel*.52,.0),surfaceAt)*wetRay*(1.-crawl);
+    vec3 silver=mix(vec3(.39,.62,.80),vec3(.86,.95,.99),sun);
+    c+=silver*(.57*streak*weatherSky.z+.53*rings)*rate;
+   }
   }
   c=mix(c,vec3(dot(c,vec3(.24,.66,.10))),echo*.28);
   if(keep>.001){
@@ -349,5 +390,5 @@ export function refraction(U,renderer,common){
   }
   active=persist;lastTime=now;
  }
- return {resize,draw,dispose(){target.dispose();for(const dst of history)dst.dispose();plane.geometry.dispose();mat.dispose();copy.dispose()}};
+ return {resize,draw,weather,dispose(){target.dispose();for(const dst of history)dst.dispose();plane.geometry.dispose();mat.dispose();copy.dispose()}};
 }

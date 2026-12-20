@@ -27,7 +27,14 @@ export function layers(s,origin){
  add('底床',0,-Math.max(.4,s.bottom-s.depth+origin.y),0,6.2e6,155);
  if(!s.crawling)add('海面',0,Math.max(.25,s.depth-origin.y),0,415,267);
  const p=s.signalPoint||s.eco?.pod?.[s.targetMember];
- if(p)add('目标',p.x-origin.x,p.y-origin.y,p.z-origin.z,s.targetMember>=0?1.72e6:4.6e6,11);
+ // A directed return uses the same delay and amplitude as the readout.
+ // A residual beam can remain visible without injecting false future echoes.
+ if(s.directedEcho){
+  const {range:r,delay,speed:c,dx,dy,dz,gain,kind}=s.directedEcho;
+  lobes.push({name:kind==='bed'?'底向':kind==='surface'?'面向':'散射',r,delay,c,dx,dy,dz,gain,hue:184});
+ }else if(p&&(s.targetMember>=0||s.signalAt===s.time)){
+  add('目标',p.x-origin.x,p.y-origin.y,p.z-origin.z,s.targetMember>=0?1.72e6:4.6e6,11);
+ }
  if(s.pod)for(const m of s.eco.pod)add('同伴',m.x-origin.x,m.y-origin.y,m.z-origin.z,1.73e6,186);
  return lobes.sort((a,b)=>a.delay-b.delay);
 }

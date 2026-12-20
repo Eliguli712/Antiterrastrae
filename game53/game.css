@@ -35,3 +35,53 @@
 .relic-view #sea{cursor:grab}
 .relic-view #sea:active{cursor:grabbing}
 .relic-view #hud::after{content:'Cynthiacetus peruvianus   /   拖动旋转';position:absolute;top:70%;width:100%;text-align:center;font:italic 15px Georgia,serif;letter-spacing:.06em;color:#bde7ff}
+#orcaSections{width:min(744px,96vw);background:linear-gradient(165deg,#102c39,#031722 62%);border:1px solid #8adace44;color:#eefbfa}
+#orcaSections h2{font:400 clamp(23px,4vw,35px)/1.2 Georgia,serif;margin:10px 0 20px}
+#orcaSections nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 15px}
+#orcaSections nav button,.sliceAccess{border:1px solid #89caba63;padding:8px 14px;border-radius:24px;font-size:13px}
+#orcaSections nav [aria-pressed=true]{background:#b8efde;color:#0c3337;border-color:transparent}
+.sliceAccess{display:block;width:100%;margin:10px 0 14px;background:#30566052;color:#c1f8e8;border-radius:6px;min-height:44px}
+#orcaSections figure{margin:0}
+#orcaSections .slide{overflow:hidden;position:relative;margin:auto;background:#09222d;border-radius:3px}
+#orcaSections img{position:absolute;height:auto;max-width:none;display:block}
+#orcaSections figcaption{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:13px;padding:12px 0;border-bottom:1px solid #83c9cb42;font-size:12px;color:#a4cdd0}
+#orcaSections .sourcePlate{font-size:13px;color:#ffdc98;text-decoration:underline;text-underline-offset:4px}
+#orcaSections .finding{color:#f0f9f5;font-size:15px;margin:14px 0}
+#orcaSections .citation{line-height:1.65;margin-bottom:0}
+@media(max-width:520px){#orcaSections nav button{padding:9px;font-size:12px}#orcaSections{padding:25px 16px}#orcaSections figcaption{gap:6px}}
+#topologyLab{width:min(790px,96vw);padding:clamp(18px,3vw,33px);background:linear-gradient(154deg,#0d2a37,#051b28 70%);border-radius:13px}
+#topologyLab h2{font-size:28px;margin:10px 0}
+#tlKinds,.tlStep,.tlUnder{display:flex;align-items:center;gap:9px}
+#tlKinds button,.tlStep button{padding:8px 14px;border:1px solid #9df8f047;border-radius:20px;color:#cbf7f4;font-size:13px}
+#tlKinds [aria-pressed=true]{background:#d1f4e9;color:#063440}
+.tlUnder{justify-content:space-between;color:#e6f9f6;font-size:14px;margin:16px 0 6px}
+.tlUnder span,#tlLegend b{color:#f7c582}
+.tlFigures{display:grid;grid-template-columns:1fr 1.55fr 1fr;gap:12px;align-items:center}
+.tlFigures figure{margin:0;text-align:center;font-size:12px;color:#abdbde}
+.tlFigures canvas{display:block;background:#081825;width:100%;height:auto;image-rendering:pixelated;outline:1px solid #c3f7f22b;margin:7px 0}
+.tlFigures figure:nth-child(2) canvas{outline-color:#87eae680}
+.tlStep input{flex:1;min-width:0;accent-color:#87ece0}
+#tlLegend{color:#ccdfdf;font-size:12px;text-align:center;margin:9px auto}
+#tlLegend em{color:#c2a0ff}#tlLegend span{color:#90b8bf}
+.tlStep button:disabled{opacity:.42;cursor:auto}
+#tlNumbers{color:#acede8;margin:12px auto;font:13px/1.65 system-ui}
+.tlControls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tlControls label{font-size:12px;color:#a6c8d0}
+.tlControls :is(select,input){width:100%;min-height:37px;margin-top:4px;border-radius:6px;padding:5px;border:1px solid #97cad25c;background:#061c29;color:#e7f5f5;font-size:13px}
+#topologyLab summary{cursor:pointer;font-size:13px;color:#e6d3ae}
+@media(max-width:600px){.tlControls{grid-template-columns:1fr 1fr;gap:8px}.tlFigures{gap:8px;grid-template-columns:1fr 1fr}.tlFigures figure:nth-child(2){grid-area:1/1/2/3;width:67%;margin:auto}.tlFigures figure:not(:nth-child(2)){width:79%;margin:auto}.tlStep button{padding:6px 10px}.tlUnder{font-size:12px}}
+#coast{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.quietLaunch{display:flex;align-items:center;gap:.4rem;font-size:13px;letter-spacing:.08em;color:#c4e1e3;margin-top:1em;width:max-content;cursor:pointer}
+.quietLaunch input,#channel input{accent-color:#7ce7d4}
+#retry3d{position:absolute;top:18%;left:50%;transform:translateX(-50%);border-radius:24px;border:1px solid #86ccc880;background:#052a38de;padding:7px 13px;color:#d3fffa;font-size:12px}
+#podState{padding:11px 14px;background:#081f2e;border-radius:12px;margin:10px 0;color:#abdeea}
+#podSummary{cursor:pointer;color:#bfffee;letter-spacing:.07em}
+#podList{display:grid;grid-template-columns:repeat(auto-fit,minmax(223px,1fr));gap:4px 17px;margin:12px 0;font-variant-numeric:tabular-nums}
+#podList>div{padding:8px 0;border-top:1px solid #8dd9db30}
+#podList strong,#podList span{display:block;font-size:12px;line-height:1.75}
+#podList strong{color:#dcfff4;font-weight:550}
+#podList span{color:#a0c7d3}
+#channel .members button[hidden]{display:none}
+#atlas .chartTop{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-2px;background:#06222efa;z-index:3;padding:7px 34px 7px 0}
+#atlas .chartTop h2{margin:0;font-size:clamp(16px,3vw,27px)}
+#chartReturn{padding:7px 12px;background:#b7f8ec;color:#062638;border-radius:24px;border:none;font-size:13px;white-space:nowrap}

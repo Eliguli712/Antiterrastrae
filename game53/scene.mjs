@@ -1,3 +1,6 @@
+import {createIce} from './ice-mesh.mjs';
+import {profiles,captain} from './pod.mjs';
+import {outlineWaves,livingLight} from './ocean-life.mjs';
 // Antiterrastrae • pelagic scene. Geometry and surface patterns are generated locally.
 import {echoWorld,overTrench} from './ossuary.mjs';
 import * as T from '../design/megalodon/vendor/three.module.js';
@@ -5,7 +8,6 @@ import {createVentField,waterProfile} from './vent-field.mjs';
 import {atmosphere,refraction} from './ocean-light.mjs';
 import {createGarden,createShoal,ancestralShoal,traces} from './life.mjs';
 import {fitSpine} from './motion.mjs';
-import {podScale} from './ecology.mjs';
 import {elevation} from './map.mjs';
 import {flow} from './flow.mjs';
 import {pelagic,nerveRibbon} from './pelagic.mjs';
@@ -238,7 +240,7 @@ function makeOrca(uniforms){
   const ex=2.592,ey=.014,[hh,ww,off]=curve(whaleShape,(3.35-ex)/7.8);
   const ez=side*ww*Math.sqrt(1-Math.pow((ey-off)/hh,2));
   const eye=new T.Mesh(new T.SphereGeometry(.046,16,10),new T.MeshBasicMaterial({color:0x010b11}));
-  eye.position.set(ex,ey,ez);eye.scale.set(1,.8,.51);animal.add(eye);
+  eye.name='iris';eye.position.set(ex,ey,ez);eye.scale.set(1,.8,.51);animal.add(eye);
   const glint=new T.Mesh(new T.SphereGeometry(.011,8,6),new T.MeshBasicMaterial({color:0xd8f7ff}));
   glint.position.set(ex+.011,ey+.012,ez+.022*side);animal.add(glint);
  }
@@ -413,7 +415,10 @@ function poseUniforms(base,fade=0){
 }
 const neutral=v3(0,1,0);
 export function createScene(canvas){
- const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
+ const options={antialias:false,alpha:false,powerPreference:'high-performance'};
+ const context=canvas.getContext('webgl2',options);
+ if(!context||context.isContextLost())throw new Error('WebGL2 unavailable');
+ const renderer=new T.WebGLRenderer({canvas,context,...options});
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.05,180);
  const U={airHeight:{value:0},optic:{value:new T.Vector2()},oceanProfile:{value:new T.Vector4()},aperture:{value:new T.Vector4(-3,-3,.05,0)},disk:{value:new T.Vector4()},currentLocal:{value:v3()},melt:{value:0},emerge:{value:0},basis:{value:new T.Matrix3()},tail:{value:v3()},vent:{value:v3()},hull:{value:new T.Vector2()},spout:{value:new T.Vector2()}};
  for(const k of ['t','travel','depth','echo','drift','shade','aspect','angle','pixel','breath','floorGap','sun','ping','hit','deep','kelp','turn','flipper','river','crystals','crossing','viewAngle','waterline','rift','gravity','shore','splash'])U[k]={value:0};
@@ -424,15 +429,36 @@ export function createScene(canvas){
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  scene.add(atmosphere(U,common),reef.mesh,shoal.mesh,animal,particles(U,random),forest,past.group,wake);
  // Geometry is shared across the pod, with independent skinning transforms for each whale.
- const school=Array.from({length:3},(_,j)=>{
-  const local=poseUniforms(U,.38+j*.115),obj=animal.clone();
+ const ice=createIce(scene),originalFin=animal.children[1].geometry;
+ const fins=profiles.map(profile=>{
+  const g=originalFin.clone(),v=g.attributes.position,scale=profile.length/7.8;
+  for(let i=0;i<v.count;i++){
+   const u=(v.getY(i)-.595)/1.47;
+   v.setY(i,.595+u*profile.fin/scale);
+   v.setX(i,v.getX(i)+(profile.sex==='雄'&&profile.age>=16?.37:-.14)*u*u);
+  }
+  g.computeVertexNormals();g.computeBoundingSphere();return g;
+ });
+ function identity(obj,i){
+  const a=profiles[i]||captain;
+  obj.scale.setScalar(a.length/7.8);obj.children[1].geometry=fins[i]||originalFin;
+ }
+ const school=Array.from({length:profiles.length},(_,j)=>{
+  const local=poseUniforms(U,.27+.042*j),obj=animal.clone();
   obj.traverse(o=>{if(o.material?.isShaderMaterial){const src=o.material;o.material=new T.ShaderMaterial({
    uniforms:{...local,part:src.uniforms.part},side:T.DoubleSide,vertexShader:src.vertexShader,fragmentShader:src.fragmentShader})}});
-  const scale=podScale[j];obj.scale.setScalar(scale);scene.add(obj);return {obj,local};
+  identity(obj,j);scene.add(obj);return {obj,local};
  });
  const shell=[...animal.children],ribbon=nerveRibbon(U,common),world=pelagic(U,common),head=v3();
  animal.add(ribbon);scene.add(world.group);
  const echoes=echoWorld(scene,animal);
+ const waves=outlineWaves(renderer,scene,camera,canvas,shell);
+ U.stir={value:0};
+ const plankton=livingLight(U,random);scene.add(plankton);
+ const eyes=shell.filter(obj=>obj.name==='iris');
+ const darkEye=new T.Color(0x010b11),redEye=new T.Color(0xff1239),roseEye=new T.Color(0xff69be);
+ for(const iris of eyes)iris.material=iris.material.clone();
+ let eyeHeat=0;
  let width=0,height=0,mode=0,anatomy,loading=false,closed=false;
  function needAnatomy(){
   if(anatomy||loading||closed)return;
@@ -479,6 +505,17 @@ export function createScene(canvas){
   reef.update(s);shoal.update(s);past.update(s);forest.visible=U.kelp.value>.045&&!s.deep;
   const view=Number(s.view)||0;
   animal.visible=view!==2;
+  plankton.visible=s.bioGlow!==false&&!s.crawling&&s.depth>.24&&!s.airHeight;
+  U.stir.value=Math.min(4,.51+s.speed*.22+(s.hit||0));
+  const urgent=s.emotion==='alert'||s.emotion!=='rose'&&(s.burst>0||s.charge>0||s.airHeight>.01||s.oxygen<20||s.hit>.25||s.hunt);
+  const vivid=s.emotion==='rose'||s.evolved||s.auto;
+  const eyeTarget=s.emotion==='off'?0:urgent?1:vivid?.92:0;
+  eyeHeat+=(eyeTarget-eyeHeat)*(1-Math.exp(-dt*(eyeTarget>eyeHeat?11:3)));
+  for(const iris of eyes){
+   iris.material.color.copy(darkEye).lerp(urgent?redEye:roseEye,eyeHeat);
+   iris.scale.set(1+eyeHeat*.32,.8+.24*eyeHeat,.51+.21*eyeHeat);
+  }
+  canvas.dataset.iris=eyeTarget?(urgent?'red':'pink'):'natural';
   const inspect=s.layer>0||s.species>0;
   if(inspect)needAnatomy();
   for(const obj of shell)obj.visible=!(anatomy&&inspect);
@@ -486,8 +523,9 @@ export function createScene(canvas){
   ribbon.visible=mode>.01||s.deep||s.hit>.05;
   animal.rotation.order='YZX';
   const breath=s.breathing?Math.sin(Math.PI*clamp((s.breathTimer??0)/2.4,0,1)):0;
-  const air=s.airHeight||0,arc=air>0?Math.atan2(s.launchSpeed-9.81*s.breachAge,5.75)*Math.min(1,air*2.4):0;
-  animal.rotation.set(roll+turn*.055+.024*Math.sin(time*.93),-.31*turn+.041*Math.cos(time*.4),.67*s.pitch+.016*Math.cos(s.phase-.28)+breath*.049+arc);
+  const air=s.airHeight||0,arc=s.flightPitch||0;
+  identity(animal,s.controlled);
+  animal.rotation.set(roll+turn*.055+.024*Math.sin(time*.93),-.31*turn+.041*Math.cos(time*.4),.67*s.pitch*(s.entry?1-s.entry/.52:1)+.016*Math.cos(s.phase-.28)+breath*.049+arc);
   animal.position.set(0,-.17+.046*Math.sin(s.phase-.52)+cross*(.125+.12*breath)+air,0);
   if(s.crawling){animal.rotation.x=.53+.14*Math.sin(s.phase);animal.position.y=-.04+.041*Math.sin(s.phase*2.)}
   head.set(2.61,.24,0).applyQuaternion(animal.quaternion).add(animal.position);
@@ -498,23 +536,22 @@ export function createScene(canvas){
   animal.updateMatrix();U.flukeBasis.value.setFromMatrix4(animal.matrix);
   U.wakePower.value=clamp(((s.speed||0)-.4)/3.8,0,1)*clamp(1.3-air,0,1);
   for(let j=0;j<school.length;j++){
-   const {obj,local}=school[j];obj.visible=!!s.pod&&!s.crawling;
+   const {obj,local}=school[j];obj.visible=!!s.pod&&!s.crawling&&!!s.eco?.pod[j];identity(obj,s.controlled===j?-1:j);
    if(!obj.visible)continue;
    const phase=s.phase-time*.23+j*1.538+Math.sin(time*.43+j)*1.1;
    local.phase.value=phase;local.skin.value=U.skin.value*.6;
-   const pose={...s,phase,amplitude:s.amplitude*(.87+.08*j),turn:.36*Math.sin(.4*time+j)};
+   const pose={...s,phase,amplitude:s.amplitude*(.87+.05*(j%4)),turn:.36*Math.sin(.4*time+j)};
    local.turn.value=pose.turn;local.flipper.value=pose.turn*.41-.15*s.pitch;
    local.drive.value=clamp(pose.amplitude/.058,.3,1.42);fitSpine(pose,local.bones.value);
    const a=.14*time+j*2.05;
-   obj.position.set([5.65,12.8,-6.3][j]+Math.cos(a)*2.3,Math.min(s.depth-.84,[1.24,-.69,-1.48][j]+1.29*Math.cos(a+.43)),[-8.7,3.4,-11.9][j]+Math.sin(a)*1.55);
    obj.rotation.order='YZX';obj.rotation.set(.12*Math.sin(a*1.3),.17*Math.cos(.5*a)+.22*j,.17*Math.cos(a+1.1)+s.pitch*.35);
    const member=s.eco?.pod[j];
    if(member){
     const dt=clamp(s.seconds-s.eco.clock,0,.10),jump=member.leap||0;
-    const stamp=s.breachAge-.42*(j+1);
+
     obj.position.set(member.x+dt*member.vx,member.y+dt*member.vy+jump,member.z+dt*member.vz);
     obj.rotation.y=-Math.atan2(member.vz,Math.max(1.4,s.speed+member.vx));
-    obj.rotation.z=clamp(member.vy*.19,-.39,.39)+(jump>0?.53*Math.atan(s.launchSpeed*.87-j*.24-9.81*stamp):0);
+    obj.rotation.z=clamp(member.vy*.19,-.39,.39)+(member.arc||0);
     obj.rotation.x=.07*Math.sin(a*1.3)+clamp(-member.vz*.14,-.45,.45);
    }
   }
@@ -524,7 +561,7 @@ export function createScene(canvas){
   if(view===1){
    offset.set(-9.0,2.01,1.04).multiplyScalar(Math.max(1,.70/camera.aspect)).applyAxisAngle(lateral,.70*s.pitch);
    eye.copy(offset).add(animal.position);focus.copy(ahead).multiplyScalar(2.25).add(animal.position);
-   camera.up.applyAxisAngle(ahead,roll*.22);
+   camera.up.applyAxisAngle(ahead,Math.sin(roll)*.22);
   }else if(view===2){
    eye.copy(ahead).multiplyScalar(2.66).add(animal.position);
    focus.copy(eye).addScaledVector(ahead,10.);camera.up.applyQuaternion(animal.quaternion);
@@ -569,6 +606,12 @@ export function createScene(canvas){
   const dissolve=clamp(s.melt??Math.max(.81*mode,.71*(s.blur||0),.62*s.lensField.absorb),0,1);
   U.melt.value=dissolve*(reduced.matches?.36:1.);
   if(inspecting){U.melt.value=0;U.aperture.value.w=0}
+  const climate=lens.weather(s,dt,reduced.matches);
+  canvas.dataset.weather=climate.rain>.27?'rain':climate.cloud>.65?'cloud':'clear';
+  canvas.dataset.aurora=climate.aurora>.04?'visible':'quiet';
+  waves.draw(s,dt,reduced.matches,inspecting);
+  ice.update(s);
+  canvas.dataset.pod=String(s.eco.pod.length+1);
   lens.draw(scene,camera,dt,!inspecting&&!reduced.matches&&Boolean(s.persistLight||dissolve>.025));
  }
  function memberScreen(){
@@ -591,5 +634,5 @@ export function createScene(canvas){
  }
  function setZoom(value){camera.zoom=clamp(Number(value)||1,.72,2.8);camera.updateProjectionMatrix();return camera.zoom}
  return {render,fish:shoal.school,memberScreen,setZoom,screenPoint,emitter:()=>({x:head.x,y:head.y,z:head.z}),
-  dispose(){closed=true;scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});U.wakeField.value.dispose();lens.dispose();renderer.dispose()}};
+  dispose(){closed=true;waves.dispose();scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});U.wakeField.value.dispose();lens.dispose();renderer.dispose()}};
 }
