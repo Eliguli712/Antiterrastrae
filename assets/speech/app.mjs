@@ -1,3 +1,4 @@
+import {mountInterface} from './interface.mjs';
 import {mountPrediction} from './predict54.mjs';
 import {reader} from './reader.mjs';
 import {pieces,churchSlavonic} from './language.mjs';
@@ -67,7 +68,7 @@ osc.onkeydown=e=>{if(!samples)return;if(['ArrowLeft','ArrowRight'].includes(e.ke
 function refresh(){
  let p=preset(),z=[...(styles[$('finish').value]||p)];z[0]=p[0];
  sliders.forEach((s,j)=>{$(s).nextElementSibling.textContent=j===0?(p[j]/100).toFixed(2)+'×':p[j]+'%'});
- for(let b of $('presets').children)b.setAttribute('aria-pressed',String(styles[b.textContent].every((x,i)=>i===0||p[i]===x)));
+ for(let b of $('presets').children)b.setAttribute('aria-pressed',String(styles[b.dataset.preset].every((x,i)=>i===0||p[i]===x)));
  if(!raw)return;
  let q=playing;pause();let relative=samples?position*hz/samples.length:0;
  samples=p.every((n,j)=>n===styles['自然'][j]&&n===z[j])?raw:shape(raw,hz,p,z);
@@ -76,7 +77,7 @@ function refresh(){
  if(link)URL.revokeObjectURL(link);link=URL.createObjectURL(wav(samples,hz));$('wavefile').href=link;$('wavefile').download=primaryName+'_'+activePrompt.replace(/[^\p{L}\p{N}]/gu,'').slice(0,16)+'.wav';$('wavefile').hidden=false;$('play').disabled=false;
  if(q)play();else draw();
 }
-for(const [k,v] of Object.entries(styles)){let b=create('button');b.textContent=k;b.onclick=()=>{sliders.slice(1).forEach((s,j)=>$(s).value=v[j+1]);refresh()};$('presets').append(b);$('finish').add(new Option(k,k))}
+for(const [k,v] of Object.entries(styles)){let b=create('button');b.dataset.preset=k;b.textContent=k;b.onclick=()=>{sliders.slice(1).forEach((s,j)=>$(s).value=v[j+1]);refresh()};$('presets').append(b);$('finish').add(new Option(k,k))}
 const speedKey='liveorca.speech.speed';
 try{const v=Number(localStorage.getItem(speedKey));if(v>=75&&v<=125)$('speed').value=v}catch{}
 $('setDefault').onclick=()=>{try{localStorage.setItem(speedKey,$('speed').value);message('默认语速已保存为 '+(Number($('speed').value)/100).toFixed(2)+'×。')}catch{message('浏览器未开启本机存储，语速仅本次生效。')}};
@@ -283,3 +284,5 @@ function metrics(){
 fetch(base+'metrics.json').then(r=>r.json()).then(x=>{groups=x;for(let [i,g] of groups.entries())$('dataset').add(new Option(g.title,i));$('dataset').onchange=metrics;metrics()}).catch(()=>$('context').textContent='数据加载失败，可下载下方的逐项指标。');
 
 mountPrediction(()=>samples?.length?{samples,hz}:null);
+
+mountInterface();

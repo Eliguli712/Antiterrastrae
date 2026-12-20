@@ -1,3 +1,5 @@
+import {jawField} from './great-white-jaw-field.js';
+import {sites as cusp,insertionAxis,installBoundaryStudy} from './great-white-jaw-fit.js';
 import * as THREE from './vendor/three.module.js';
 import {subdivideJaw} from './great-white-jaw-detail.js';
 import {figure8Placement} from './great-white-jaw-registration.js';
@@ -12,10 +14,6 @@ const DEG = Math.PI/180;
 const hinge=new THREE.Vector2(-.006,-.042);
 const closeTurn=-128;
 const openingFraction=y=>1-THREE.MathUtils.smoothstep(y,-.065,.022);
-const cusp={
- anterior:{fixed:new THREE.Vector3(.0477,.2268,.0936),moving:new THREE.Vector3(.0396,-.2349,.045)},
- posterior:{fixed:new THREE.Vector3(.1512,.0558,-.0027),moving:new THREE.Vector3(.1161,-.0756,-.009)},
-};
 const axisZ=new THREE.Vector3(0,0,1);
 const axisX=new THREE.Vector3(1,0,0);
 const crownAxis=new THREE.Vector3(0,-1,0);
@@ -25,6 +23,7 @@ const registeredOrigin=new THREE.Vector3(...figure8Placement.location);
 const seatApproach=new THREE.Vector3(-.37583121,-.07509078,.92364077).multiplyScalar(.024);
 const protectedJawPoints=[
  ...Object.values(cusp).flatMap(({fixed,moving})=>[fixed,moving]),
+ ...Array.from({length:figure8Placement.seatSamples.length/3},(_,i)=>new THREE.Vector3().fromArray(figure8Placement.seatSamples,i*3)),
  ...figure8Placement.seatCenters.map(p=>new THREE.Vector3(...p)),
 ];
 
@@ -56,7 +55,7 @@ function decodeGeometry(buffer) {
 }
 
 function makeJaw(geometry,gape) {
- const material = new THREE.MeshStandardMaterial({color:0xd2b28a,roughness:.77,metalness:.02});
+ const material = new THREE.MeshStandardMaterial({color:0xdacdb5,roughness:.68,metalness:.045});
  material.onBeforeCompile = shader=>{
   shader.uniforms.jawAngle = gape;
   shader.uniforms.jawHinge = {value:hinge};
@@ -83,15 +82,15 @@ function makeJaw(geometry,gape) {
 
 export default function createViewer(host,buffer) {
  const [jawGeometry,toothGeometry] = decodeGeometry(buffer);
- const renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));
+ const renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(1);
  renderer.toneMapping = THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure = 1.22;
+ renderer.toneMappingExposure = 1.01;
  const scene = new THREE.Scene();
  const camera = new THREE.PerspectiveCamera(37,1,.002,8);
  camera.up.set(0,0,1);
  const controls = new OrbitControls(camera,renderer.domElement);
- controls.minDistance = .12;
+ controls.minDistance = .016;
  controls.maxDistance = 2.2;
  controls.enableDamping = false;
  const gape = {value:(closeTurn+20)*DEG};
@@ -115,11 +114,32 @@ export default function createViewer(host,buffer) {
  testBody.add(rotationBody);
  scene.add(testBody);
  let uploaded,highGeometry,detailMode='native',registrationMode=false,samplesVisible=false;
- function setDetail(value){
-  detailMode=value;
-  if(value==='high')highGeometry??=subdivideJaw(jawGeometry,protectedJawPoints);
-  jaw.geometry=registrationMode||value!=='high'?jawGeometry:highGeometry;
-  draw();
+ let requested='native',pending=false,built='native';
+ function meshForView(){
+  const raw=registrationMode||detailMode==='native'||!highGeometry;
+  jaw.geometry=raw?jawGeometry:highGeometry;
+  host.dataset.jawTriangles=String(jaw.geometry.index.count/3);draw();
+ }
+ async function setDetail(value){
+  requested=value;detailMode=value==='native'?'native':'high';
+  meshForView();
+  if(pending||value==='native'||value===built)return;
+  pending=true;host.setAttribute('aria-busy','true');host.dataset.refining=value;
+  try{
+   const next=await subdivideJaw(jawGeometry,protectedJawPoints,value==='ultra'?2:1);
+   const previous=highGeometry;highGeometry=next;built=value;
+   host.dataset.lockedVertices=String(next.userData.refinement.locked);
+   meshForView();previous?.dispose();
+  }catch(error){
+   console.warn('Retaining previous display mesh',error);
+   if(requested===value){
+    requested=built;detailMode=built==='native'?'native':'high';
+    host.closest('section').querySelector('[data-jaw-detail]').value=built;meshForView();
+   }
+  }finally{
+   pending=false;host.removeAttribute('aria-busy');delete host.dataset.refining;
+   if(requested!==built&&requested!=='native')setDetail(requested);
+  }
  }
  function setBody(object){
   if(uploaded)rotationBody.remove(uploaded);
@@ -170,14 +190,20 @@ export default function createViewer(host,buffer) {
   new THREE.Vector3(0,0,-1),new THREE.Vector3(),.043,0xffd289,.012,.014,
  );
  scene.add(arrow);
- scene.add(new THREE.HemisphereLight(0xf7eddb,0x55757f,2.35));
- const key = new THREE.DirectionalLight(0xffe9c5,3.2);
+ scene.add(new THREE.HemisphereLight(0xe5f0fc,0x487083,1.24));
+ const key = new THREE.DirectionalLight(0xffebcc,2.19);
  key.position.set(-.2,.5,.65);
  scene.add(key);
- const rim = new THREE.DirectionalLight(0x89ddec,2.25);
+ const rim = new THREE.DirectionalLight(0x82d8ee,2.05);
  rim.position.set(.35,-.45,.25);
  scene.add(rim);
 
+ const field=jawField(host,step=>{
+  const offset=camera.position.clone().sub(controls.target);
+  offset.applyAxisAngle(axisZ,step);camera.position.copy(controls.target).add(offset);
+  controls.update();draw()
+ });
+ controls.addEventListener('start',()=>{field.stop();manualView=true});
  const target = new THREE.Vector3();
  const direction = new THREE.Vector3();
  let frame;
@@ -185,33 +211,57 @@ export default function createViewer(host,buffer) {
   if(frame)return;
   frame=requestAnimationFrame(()=>{
    frame=undefined;
+   const raw=registrationMode||!jaw.visible||detailMode==='native'||!highGeometry;
+   if(jaw.visible)jaw.geometry=raw?jawGeometry:highGeometry;
+   host.dataset.jawTriangles=String(raw?jawGeometry.index.count/3:jaw.geometry.index.count/3);
    renderer.render(scene,camera);
   });
  }
  function resize(){
   const {clientWidth:width,clientHeight:height} = host;
   if(!width||!height)return;
-  renderer.setSize(width,height,false);
+  const ratio=Math.min(2.5,Math.max(1.55,devicePixelRatio||1),Math.sqrt(3150000/(width*height)));
+  renderer.setPixelRatio(ratio);renderer.setSize(width,height,false);
+  host.dataset.sampleRatio=ratio.toFixed(2);
   camera.aspect=width/height;
   camera.updateProjectionMatrix();
-  draw();
+  if(!manualView)view(lastClose,lastLayout);else draw();
  }
- let focus=new THREE.Vector3(0,.14,.045);
+ let focus=new THREE.Vector3(0,.14,.045),manualView=false,lastClose=false,lastLayout='oblique';
+ // Fit the perspective frustum to the articulated scan including the back row.
+ function fit(layout){
+  const raw=!jaw.visible;
+  const dir=new THREE.Vector3(...(raw?[0,-.03,1]:layout==='front'?[0,1,.24]:layout==='side'?[1,.05,.06]:[.64,1,.48])).normalize();
+  const right=new THREE.Vector3().crossVectors(axisZ,dir).normalize();
+  const up=new THREE.Vector3().crossVectors(dir,right).normalize();
+  const input=jawGeometry.attributes.position.array;
+  const lim=Math.tan(camera.fov*DEG/2),sx=lim*camera.aspect*.84,sy=lim*.74;
+  let minU=Infinity,maxU=-Infinity,minV=Infinity,maxV=-Infinity,minD=Infinity,maxD=-Infinity;
+  for(let i=0;i<input.length;i+=3){
+   const x=input[i],y=input[i+1]-hinge.x,z=input[i+2]-hinge.y;
+   const ang=raw?0:gape.value*openingFraction(y+hinge.x),sn=Math.sin(ang),cs=Math.cos(ang);
+   const vy=hinge.x+cs*y-sn*z,vz=hinge.y+sn*y+cs*z;
+   const u=right.x*x+right.y*vy,v=up.x*x+up.y*vy+up.z*vz,d=dir.x*x+dir.y*vy+dir.z*vz;
+   minU=Math.min(minU,u-sx*d);maxU=Math.max(maxU,u+sx*d);
+   minV=Math.min(minV,v-sy*d);maxV=Math.max(maxV,v+sy*d);
+   minD=Math.min(minD,d);maxD=Math.max(maxD,d);
+  }
+  const mid=(minD+maxD)*.5,dist=Math.max((maxU-minU)/(2*sx),(maxV-minV)/(2*sy))-mid;
+  target.copy(right).multiplyScalar((minU+maxU)*.5).addScaledVector(up,(minV+maxV)*.5-.055*dist*lim).addScaledVector(dir,mid);
+  camera.position.copy(target).addScaledVector(dir,dist);
+ }
  function view(close=false,layout='oblique'){
+  lastClose=close;lastLayout=layout;manualView=false;field.stop();
   if(close){
    target.copy(focus);
-   const offset=registrationMode?new THREE.Vector3(.065,.083,.18):new THREE.Vector3(.12,.19,.13);
-   camera.position.copy(target).add(offset);
-  }else{
-   target.set(0,.080,.036);
-   const portraitScale = 1.2*Math.max(1,1.27/camera.aspect);
-   const preset=layout==='front'?[0,.62,.105]:layout==='side'?[.62,.13,.12]:[.33,.60,.20];
-   camera.position.set(...preset).sub(target).multiplyScalar(portraitScale).add(target);
-  }
+   const offset=registrationMode?new THREE.Vector3(.065,.083,.18):new THREE.Vector3(.104,.152,.079);
+   camera.position.copy(target).addScaledVector(offset,Math.max(1,.93/camera.aspect));
+  }else fit(layout);
   controls.target.copy(target);
   controls.update();
   draw();
  }
+ installBoundaryStudy(host,scene,jaw,jawGeometry,gape,hinge,draw);
  function contactGeometry(opening,position,layout,dimensions){
   const angle=(closeTurn+opening)*DEG;
   const stationary=cusp[position].fixed,moving=articulated(cusp[position].moving,angle);
@@ -223,11 +273,14 @@ export default function createViewer(host,buffer) {
   if(registrationMode){
    registrationMode=false;
    host.dataset.jawPlacement='bite';
-   jaw.geometry=detailMode==='high'?highGeometry:jawGeometry;
+   meshForView();
   }
   seats.visible=false;
   markers.visible=arrow.visible=true;
-  const seatedProgress=uploaded?1:progress;
+  progress=THREE.MathUtils.clamp(progress,0,1);
+  // Ease into both rigid supports with zero endpoint velocity and acceleration.
+  const travel=THREE.MathUtils.smootherstep(progress,0,1);
+  const seatedProgress=uploaded?1:travel;
   // Opposing-arch triangle tests put first contact at 7.44° at the
   // registered seat and 12.86° at the start of the archived mesh approach.
   // Keep this visual envelope above the clearance tests without changing the solver.
@@ -237,10 +290,12 @@ export default function createViewer(host,buffer) {
   gape.value=angle;
   const normal=moving.clone().sub(stationary).normalize();
   focus=stationary.clone().lerp(moving,.5);
-  const away=position==='posterior'?new THREE.Vector3(.075,.021,0):new THREE.Vector3(0,.087,0);
+  const away=insertionAxis(position,normal);
+  host.dataset.cuspIds=cusp[position].ids.join(',');
+  host.dataset.shownGapMm=(1000*stationary.distanceTo(moving)).toFixed(3);
   positionSpecimen(seatedProgress);
   testBody.visible=Boolean(uploaded);
-  testBody.position.copy(focus).addScaledVector(away,1-progress);
+  testBody.position.copy(focus).addScaledVector(away,1-travel);
   testBody.quaternion.setFromUnitVectors(axisZ,normal);
   rotationBody.quaternion.identity();
   if(layout==='transverse')rotationBody.quaternion.setFromUnitVectors(axisX,axisZ);
@@ -261,7 +316,7 @@ export default function createViewer(host,buffer) {
   host.dataset.specimenSeated=String(progress>=1);
  }
  function showRegistration(){
-  registrationMode=true;
+  registrationMode=true;field.lock(true);
   host.dataset.jawPlacement='figure8';
   gape.value=0;
   jaw.geometry=jawGeometry;
@@ -278,6 +333,10 @@ export default function createViewer(host,buffer) {
   draw();
  }
  function showContact(model,enabled){
+  field.lock(registrationMode||!jaw.visible);field.energy(.15+.65*Math.abs(gape.value)/Math.PI+.2*Number(enabled));
+  if(!manualView&&!lastClose&&jaw.visible&&host.dataset.fittedAngle!==String(gape.value)){
+   host.dataset.fittedAngle=String(gape.value);fit(lastLayout);controls.target.copy(target);controls.update();
+  }
   patch.visible=Boolean(!registrationMode&&enabled&&model?.force>0);
   if(patch.visible)patch.children.forEach((ring,index)=>
    ring.scale.setScalar(Math.max(.0001,model.contactRadius*(1-index*.23))));
@@ -290,7 +349,7 @@ export default function createViewer(host,buffer) {
   s22:{anchors:[-22,-4,0,4,22],palette:[0x143875,0x639bc4,0xf1e9da,0xf39a67,0x9a251e]},
  };
  function showStress(metric,samples){
-  const stressMode=metric!=='motion';
+  const stressMode=metric!=='motion';field.lock(stressMode||registrationMode);
   if(stressMode){
    const {anchors,palette}=stressStyles[metric];
    const count=jawGeometry.index.count/3;
@@ -331,7 +390,7 @@ export default function createViewer(host,buffer) {
  host.addEventListener('keydown',event=>{
   const sign={ArrowLeft:1,ArrowRight:-1,'+':-1,'-':1}[event.key];
   if(!sign)return;
-  event.preventDefault();
+  event.preventDefault();manualView=true;field.stop();
   direction.copy(camera.position).sub(controls.target);
   if(event.key.startsWith('Arrow'))direction.applyAxisAngle(camera.up,sign*12*DEG);
   else direction.setLength(THREE.MathUtils.clamp(direction.length()*(1+.12*sign),controls.minDistance,controls.maxDistance));

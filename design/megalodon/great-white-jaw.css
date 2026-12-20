@@ -49,3 +49,58 @@
 .jaw-comparison output{white-space:nowrap}
 .great-white-jaw-controls .jaw-preset{padding:.72rem;border:1px solid #618582;border-radius:.45rem;background:#1a3038;font-weight:700}
 @media (max-width:420px){.jaw-comparison{font-size:.73rem}}
+
+/* The angular field has its own backing store under the antialiased surface. */
+.great-white-jaw-viewport{background:#091c25;isolation:isolate}
+.great-white-jaw-model{height:clamp(430px,min(52vw,81dvh),815px);background:radial-gradient(ellipse at 50% 45%,#204852 0%,#102e38 44%,#071a23 82%);isolation:isolate}
+.great-white-jaw-model>canvas.jaw-field-plot{z-index:0;pointer-events:none}
+.great-white-jaw-model>canvas:not(.jaw-field-plot){z-index:1}
+.great-white-jaw-model [hidden]{display:none!important}
+.jaw-field-controls,.jaw-field-readout{position:absolute;z-index:2;display:flex;align-items:center;left:16px;right:16px;font:12px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.jaw-field-controls{gap:8px;bottom:16px;color:#bddadd;padding:8px 10px;border:1px solid #70aab44d;border-radius:10px;background:#061921e6}
+.jaw-field-readout{top:15px;justify-content:space-between;gap:12px;pointer-events:none;color:#adccd0}
+.jaw-field-readout output{color:#efd6a2;white-space:nowrap;letter-spacing:.05em}
+.jaw-field-controls button{cursor:pointer;border:1px solid #83b7c455;color:#c7e0df;border-radius:6px;font:inherit;padding:7px 11px;background:transparent}
+.jaw-field-controls button[aria-pressed=true]{color:#b6fff4;background:#224b4e;border-color:#4c8384}
+.jaw-field-controls button:disabled{opacity:.5;cursor:auto}
+.jaw-field-controls label{display:flex;gap:8px;align-items:center;flex:1;justify-content:center;min-width:0}
+.jaw-field-controls input{width:100%;min-width:40px;max-width:160px;accent-color:#8ee1cb}
+.jaw-field-controls :focus-visible{outline:2px solid #f0d696;outline-offset:2px}
+.great-white-jaw-model[aria-busy=true]::before{position:absolute;inset:0 auto auto 0;height:2px;width:100%;background:linear-gradient(90deg,#0c2d38,#9cf6db,#123846);content:"";z-index:4}
+.great-white-jaw-controls{align-content:start;gap:.86rem;padding:clamp(15px,1.65vw,24px);font-family:system-ui,sans-serif}
+.great-white-jaw-controls>.jaw-control-grid{grid-template-columns:minmax(98px,.85fr) minmax(185px,1.55fr)}
+.great-white-jaw-controls button,.great-white-jaw-controls select{font-size:14px;box-sizing:border-box;line-height:1.4}
+.great-white-jaw-controls .jaw-geometry-note{font-size:.82rem;color:#adcece;line-height:1.5}
+.great-white-jaw-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.great-white-jaw-buttons button:last-child{grid-column:1/-1}
+.great-white-jaw-controls .jaw-contact-results{font-size:.9rem;line-height:1.45;gap:.63rem}
+.great-white-jaw-controls .jaw-test-settings{overflow:auto}
+@media (min-width:721px) and (max-width:1130px){
+.great-white-jaw-layout{grid-template-columns:minmax(0,1fr) minmax(285px,37%)}
+.great-white-jaw-controls>.jaw-control-grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+.great-white-jaw-model{height:clamp(340px,99vw,500px)}
+.great-white-jaw-controls>.jaw-control-grid{grid-template-columns:1fr}
+}
+@media (max-width:940px){
+.jaw-field-controls,.jaw-field-readout{left:8px;right:8px;font-size:11px}
+.jaw-field-readout{top:9px;line-height:1.4}
+.jaw-field-controls{bottom:9px;padding:5px;gap:5px;flex-wrap:wrap;justify-content:space-between}
+.jaw-field-controls button{padding:6px}
+.jaw-field-controls label{gap:4px}
+.jaw-field-controls label span{white-space:nowrap}
+}
+/* Keep the whole exhibition within the same scroll width as the jaw viewer. */
+@media (max-width:1120px){
+ .print-height-cards{grid-template-columns:minmax(0,1fr)}
+ .print-height-card{min-width:0}
+}
+@media (max-width:365px){
+ header.masthead{grid-template-columns:minmax(0,1fr);gap:12px}
+ header.masthead .brand,header.masthead nav,header.masthead .languages{grid-column:1;grid-row:auto;justify-self:center}
+ header.masthead nav{gap:13px;flex-wrap:wrap}
+ .native-global-tools label{min-width:0;max-width:100%;flex-wrap:wrap}
+ .native-global-tools label select{min-width:0;max-width:100%}
+ .jaw-field-controls label{order:1;flex:1 0 100%}
+}

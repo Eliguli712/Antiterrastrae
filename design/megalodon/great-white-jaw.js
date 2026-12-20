@@ -59,7 +59,7 @@ const copy = {
   stressLoading:'正在加载存档有限元应力…',stressError:'有限元应力场加载失败。',
   jump:'查看大白鲨颌骨三维演示',title:'大白鲨颌骨与化石牙齿就位',
   intro:'化石牙齿沿论文图 8 的比例和方向就位于两处前部牙根支撑面。前后牙区的力学演示可调整张角、试样及接触参数。',
-  camera:'相机',oblique:'斜视',front:'正视',side:'侧视',detail:'显示网格',native:'存档网格 · 281,280',high:'插值网格 · 1,125,120',
+  camera:'相机',oblique:'斜视',front:'正视',side:'侧视',detail:'显示网格',native:'存档网格 · 281,280',high:'Taubin · 1,125,120',
   settings:'模型与接触设置',import:'导入本地 OBJ、3MF 或 STL',units:'导入单位',automatic:'自动',
   alignment:'接触测试轴',vertical:'竖轴沿咬合方向',transverse:'宽轴沿咬合方向',longitudinal:'长轴沿咬合方向',sharkMass:'鲨鱼体重（kg）',bodyDensity:'试样密度（g/cm³）',
   contactModulus:'等效接触模量（MPa）',contactRadius:'等效接触半径（mm）',muscleCurve:'张口角力曲线',

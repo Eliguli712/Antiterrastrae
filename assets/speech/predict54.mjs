@@ -1,3 +1,4 @@
+import {tr} from './interface.mjs';
 // All user text stays local. The prediction model learns only adjacent, confirmed
 // lines and the supplied editions. ASR hypotheses are drafts, never labels.
 import {works} from './originals.mjs';
@@ -215,7 +216,7 @@ export function mountPrediction(getAudio){
  };
  keep.onchange=()=>{msg.textContent=keep.checked?'已确认的文字将保存在这个浏览器。':'已关闭持久保存，本页仍可使用。';write()};
  $('clear').onclick=()=>{
-  if(saved.length&&!confirm('清空全部已确认的对话和当前草稿？作品原文和音频会保留。'))return;
+  if(saved.length&&!confirm(tr('清空全部已确认的对话和当前草稿？作品原文和音频会保留。')))return;
   stop('对话和草稿已清空。');saved=[];draft.value='';keep.checked=false;fit();write();
  };
  fit();

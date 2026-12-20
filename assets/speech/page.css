@@ -46,3 +46,20 @@ h2{font-size:clamp(29px,3.5vw,40px);font-weight:600;letter-spacing:.01em}.sectio
 #source{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}#rate{white-space:nowrap}#playingtext,#modelinfo,#pron,#caption,.clip span{overflow-wrap:anywhere}
 #caption{max-height:120px;overflow:auto}#workChoice,#passage,#language,#engine{max-width:100%;min-width:0}
 @media(max-width:570px){.passages{grid-template-columns:1fr auto}.passages #workChoice{grid-column:1/-1}#hanView:not([hidden]){grid-template-columns:1fr;gap:12px}#brush{max-width:164px}#hanView p{font-size:14px}}
+.uiTools,.uiPicker{display:flex;align-items:center;gap:18px}.uiPicker{position:relative;gap:0;color:var(--blue)}
+.uiPicker svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.55;position:absolute;left:10px;pointer-events:none}
+#uiLanguage{height:36px;padding:4px 9px 4px 32px;border-radius:18px;font-size:14px;color:var(--ink);background-color:#fff}
+html:not(:lang(zh)) h1{letter-spacing:-.018em;font-size:clamp(34px,4.85vw,64px);overflow-wrap:anywhere}
+html:not(:lang(zh)) .intro{flex-wrap:wrap}
+html:not(:lang(zh)) .slider{grid-template-columns:minmax(82px,28%) 1fr 50px;gap:9px}
+html:not(:lang(zh)) .selections>label{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+html:not(:lang(zh)) .modes>label:first-child{flex:1 1 100%;white-space:normal}
+html:not(:lang(zh)) .modes select{width:auto;min-width:0}
+html:not(:lang(zh)) .switch{overflow-wrap:anywhere}
+html:not(:lang(zh)) .switch input{flex-shrink:0}
+#poemLabel,.fade,.effects,.player,.brushTools,.speedTools,.stylepanel>.row:first-child,footer .wrap{flex-wrap:wrap}
+#poemReading,#finish,.monitor,.slider,.p54-col{min-width:0;max-width:100%}
+#poemReading{width:auto;flex:1 1 140px}
+@media(max-width:920px){.nav nav{gap:16px}.site{display:none}.nav{height:auto;min-height:64px;flex-wrap:wrap;padding-block:10px}.uiTools{margin-left:auto}}
+@media(max-width:690px){.nav nav{order:3;flex:1 0 100%;justify-content:space-between;gap:7px}.nav{row-gap:7px}.nav a{overflow-wrap:anywhere}.nav .brand{flex:none}.nav nav a{font-size:13px}.uiTools{flex:none}.stylepanel{padding-inline:16px}.editor .actions button{height:auto;min-height:52px}.editor .actions{flex-wrap:wrap}.search{flex-wrap:wrap}.search input{min-width:0;flex-basis:100%}#version{max-width:48%}#series{flex:1}.pages{gap:5px}.pages button{padding:7px 9px}.output .help,.help{flex-wrap:wrap;gap:4px}.help span:last-child{max-width:100%;white-space:normal}.metric span{overflow-wrap:anywhere}.studio h2,.sectiontitle h2{overflow-wrap:anywhere}.p54-row,.p54-tools{flex-wrap:wrap}}
+@media(max-width:420px){html:not(:lang(zh)) .selections{grid-template-columns:1fr}html:not(:lang(zh)) .fade select{width:100%}.caption{flex-wrap:wrap}.nav .brand{font-size:19px}.pages{flex-wrap:wrap}.slider{font-size:13px}}

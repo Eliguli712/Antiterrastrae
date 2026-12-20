@@ -9,10 +9,12 @@
 <script type="module" src="/assets/speech/app.mjs"></script>
 </head><body>
 <header><div class="nav wrap"><a class="brand" href="/" aria-label="LiveOrca 首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16V14M7 21V9M12 28V4M17 23V9M22 27V5M27 20V12M32 17V15"/></svg>LiveOrca</a>
-<nav><a href="#studio">合成</a><a href="#archive">样例</a><a href="#scores">评测</a></nav><a class="site" href="/">返回主页 ↗</a></div></header>
+<nav><a href="#studio">合成</a><a href="#archive">样例</a><a href="#scores">评测</a></nav><div class="uiTools"><a class="site" href="/">返回主页 ↗</a>
+<label class="uiPicker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12H21"/></svg><select id="uiLanguage" aria-label="界面语言">
+<option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="zh" lang="zh" selected>中文</option><option value="it" lang="it">Italiano</option><option value="ru" lang="ru">Русский</option><option value="el" lang="el">Ελληνικά</option><option value="la" lang="la">Latina</option></select></label></div></div></header>
 <main class="wrap">
 <section id="studio">
-<div class="intro"><div><div class="kicker">LIVEORCA &nbsp; / &nbsp; SPEECH &nbsp; LAB</div><h1 lang="zh-Hant">語音擬合</h1></div><div lang="el" class="greek">Προσαρμογή ομιλίας</div></div>
+<div class="intro"><div><div class="kicker">LIVEORCA &nbsp; / &nbsp; SPEECH &nbsp; LAB</div><h1 lang="zh-Hant">語音擬合</h1></div><div lang="el" class="greek" translate="no">Προσαρμογή ομιλίας</div></div>
 <div class="studio">
 <div class="editor">
 <div class="row"><label for="script">输入文本</label><span class="mono" id="count"></span></div>

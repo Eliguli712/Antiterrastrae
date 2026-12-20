@@ -127,5 +127,5 @@ Independent research-verification assessment submission
 
 ---
 
-Seeking supervised undergraduate research · Summer 2027 · New York F-1 international student
+Seeking supervised undergraduate research · Summer 2027 · New York · New Yorker and Beyond
 
