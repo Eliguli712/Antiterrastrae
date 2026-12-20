@@ -1,0 +1,226 @@
+{
+"B081|B088": {
+"part": "B081",
+"obstacles": [
+"B088"
+],
+"pressed": true,
+"before": -0.434,
+"after": 0.025,
+"n_pressed": 1285,
+"floored": 0,
+"through": 21,
+"through_share": 0.016,
+"max_move": 0.484,
+"removed_mm3": 3.135,
+"t": 11.7,
+"pocket_reach": 0.0,
+"saved": true,
+"clear_after": 0.004
+},
+"B081|B087": {
+"part": "B081",
+"obstacles": [
+"B087"
+],
+"pressed": true,
+"before": -0.439,
+"after": 0.03,
+"n_pressed": 1368,
+"floored": 0,
+"through": 9,
+"through_share": 0.007,
+"max_move": 0.484,
+"removed_mm3": 3.23,
+"t": 10.7,
+"pocket_reach": 0.0,
+"saved": true,
+"clear_after": 0.018
+},
+"B077|B086": {
+"part": "B077",
+"obstacles": [
+"B086"
+],
+"pressed": true,
+"before": -0.5,
+"after": 0.036,
+"n_pressed": 1318,
+"floored": 0,
+"through": 0,
+"through_share": 0.0,
+"max_move": 0.551,
+"removed_mm3": 6.081,
+"t": 5.3,
+"pocket_reach": 0.0,
+"saved": true,
+"clear_after": 0.037
+},
+"B077|B091": {
+"part": "B077",
+"obstacles": [
+"B091"
+],
+"pressed": true,
+"before": -0.392,
+"after": 0.01,
+"n_pressed": 1541,
+"floored": 0,
+"through": 270,
+"through_share": 0.175,
+"max_move": 0.446,
+"removed_mm3": 4.747,
+"t": 6.7,
+"pocket_reach": 0.113,
+"kept_old": "pockets",
+"clear_after": -0.392
+},
+"B090|B086": {
+"part": "B090",
+"obstacles": [
+"B086"
+],
+"pressed": true,
+"before": -0.211,
+"after": 0.036,
+"n_pressed": 102,
+"floored": 0,
+"through": 0,
+"through_share": 0.0,
+"max_move": 0.26,
+"removed_mm3": 0.175,
+"t": 1.6,
+"pocket_reach": 0.0,
+"saved": true,
+"clear_after": 0.035
+},
+"B090|B077": {
+"a": {
+"part": "B090",
+"obstacles": [
+"B077"
+],
+"pressed": true,
+"mode": "half",
+"before": -1.323,
+"g_max": 1.854,
+"vs_old_b": -1.533,
+"max_move": 0.937,
+"removed_mm3": 16.93,
+"t": 51.4,
+"kept_old": "too much removed"
+},
+"b": {
+"part": "B077",
+"obstacles": [
+"B090"
+],
+"pressed": true,
+"mode": "half",
+"before": -1.571,
+"g_max": 1.587,
+"vs_old_b": -1.571,
+"max_move": 0.782,
+"removed_mm3": 6.956,
+"t": 9.5,
+"pocket_reach": 0.0,
+"saved": true
+},
+"clear_after": -0.6
+},
+"B090|B077|2": {
+"part": "B090",
+"obstacles": [
+"B077"
+],
+"pressed": true,
+"before": -0.73,
+"after": 0.024,
+"n_pressed": 2031,
+"floored": 0,
+"through": 228,
+"through_share": 0.112,
+"max_move": 0.779,
+"removed_mm3": 6.912,
+"t": 5.7,
+"pocket_reach": 0.0,
+"saved": true,
+"clear_after": -0.028
+},
+"B077|B091|2": {
+"part": "B077",
+"obstacles": [
+"B091"
+],
+"pressed": true,
+"before": -0.392,
+"after": 0.01,
+"n_pressed": 1582,
+"floored": 0,
+"through": 270,
+"through_share": 0.171,
+"max_move": 0.446,
+"removed_mm3": 4.737,
+"t": 7.1,
+"pocket_reach": 0.0,
+"saved": true,
+"clear_after": -0.027
+},
+"B090|B077|3": {
+"part": "B090",
+"obstacles": [
+"B077"
+],
+"pressed": true,
+"before": 0.009,
+"after": 0.057,
+"n_pressed": 2091,
+"floored": 0,
+"through": 355,
+"through_share": 0.17,
+"max_move": 0.102,
+"removed_mm3": 0.82,
+"t": 5.9,
+"pocket_reach": 0.0,
+"saved": true,
+"clear_after": 0.04
+},
+"B077|B091|3": {
+"part": "B077",
+"obstacles": [
+"B091"
+],
+"pressed": true,
+"before": -0.029,
+"after": 0.073,
+"n_pressed": 1645,
+"floored": 0,
+"through": 292,
+"through_share": 0.178,
+"max_move": 0.13,
+"removed_mm3": 0.868,
+"t": 7.8,
+"pocket_reach": 0.0,
+"saved": true,
+"clear_after": 0.034
+},
+"B091|B065|3": {
+"part": "B091",
+"obstacles": [
+"B065"
+],
+"pressed": true,
+"before": -0.165,
+"after": -0.165,
+"n_pressed": 393,
+"floored": 0,
+"through": 0,
+"through_share": 0.0,
+"max_move": 0.341,
+"removed_mm3": 0.171,
+"t": 4.6,
+"pocket_reach": 0.0,
+"saved": true,
+"clear_after": 0.026
+}
+}
