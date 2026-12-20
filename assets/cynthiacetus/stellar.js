@@ -9,10 +9,10 @@ const words={
  el:['Λάπις λάζουλι','Προσαρμοστικός φωτισμός οκταδέντρου','Ηχώ περιγράμματος','Μεγέθυνση','Σμίκρυνση','Διπλό κλικ για εστίαση. Τα περιγράμματα προέρχονται από τα ορατά μέρη.']
 };
 export const stellarText=()=>words[document.documentElement.lang.split('-')[0]]||words.en;
-const orbitLimit='auto auto 0.02%';
+const orbitLimit='auto auto 0.001%';
 export function deepZoom(model){
  model.setAttribute('min-camera-orbit',orbitLimit);
- model.setAttribute('min-field-of-view','0.2deg');
+ model.setAttribute('min-field-of-view','0.01deg');
  model.setAttribute('max-camera-orbit','auto auto 180%');
 }
 function sceneOf(model){return model[Object.getOwnPropertySymbols(model).find(x=>x.description==='scene')]}
@@ -58,13 +58,13 @@ export function lapisMaterial(material,adaptive){
    float glint=pow(max(0.,dot(ref,normalize(vec3(-.32,.86,.55)))),29.);
    float facet=pow(max(0.,dot(ref,normalize(vec3(.87,.32,.46)))),52.);
    float veins=.5+.5*sin(dot(cynthLocal,vec3(4.3,10.1,13.2))+cynthLocal.x*.5);
-   outgoingLight*=vec3(.43,.64,.97);
-   outgoingLight+=vec3(.042,.13,.29)*(.48+.43*veins)+vec3(.60,.94,1.)*(.63*rim+.82*glint);
-   outgoingLight+=vec3(1.,.65,.22)*(facet+.67*slope*pow(veins,7.))*cynthAdaptive;
+   outgoingLight*=vec3(.19,.38,.77);
+   outgoingLight+=vec3(.023,.055,.17)*(.48+.43*veins)+vec3(.60,.94,1.)*(.63*rim+.82*glint);
+   outgoingLight+=vec3(1.,.65,.22)*(1.22*facet+.74*slope*pow(veins,7.))*cynthAdaptive;
    outgoingLight+=vec3(.32,.85,1.)*slope*rim*cynthAdaptive;
    #include <opaque_fragment>`);
  };
- material.customProgramCacheKey=()=>previous+'-lapis-v3';
+ material.customProgramCacheKey=()=>previous+'-lapis-v4';
  material.needsUpdate=true;return material;
 }
 
@@ -119,6 +119,94 @@ function drawSky(c,w,h){
   if(r>1.2){g.fillRect(x-3,y-.28,6,.56);g.fillRect(x-.28,y-3,.56,6)}
  }
 }
+// Compact incident-corner lists, allocated only for bones picked on screen.
+// The original index, positions, normals and triangle order remain read-only.
+const fans=new WeakMap();
+function incidence(g){
+ if(fans.has(g))return fans.get(g);
+ const index=g.index?.array,n=g.attributes.position.count;
+ if(!index||index.length<6||index.length>6000000)return;
+ const begin=new Uint32Array(n+1),corners=new Uint32Array(index.length);
+ for(let i=0;i<index.length;i++)begin[index[i]+1]++;
+ for(let i=1;i<=n;i++)begin[i]+=begin[i-1];
+ for(let i=0;i<index.length;i++)corners[begin[index[i]]++]=i;
+ for(let i=n;i>0;i--)begin[i]=begin[i-1];begin[0]=0;
+ const table={index,begin,corners};fans.set(g,table);return table;
+}
+function traceRidges(e,first,vp,V,w,h){
+ const near=new V(),next=new V(),projected=new V(),other=new V(),d=new V(),d2=new V(),prior=new V(),normal=new V(),n2=new V();
+ const matrix=vp.clone(),used=new Set(),reserved=new Set(),paths=[],cw=Math.ceil(w/30);
+ let work=0;
+ // Start on the more prominent faces, with at most one seed per screen cell.
+ const candidates=Array.from(first.values()).sort((a,b)=>b.weight-a.weight);
+ for(const start of candidates){
+  if(paths.length>=(w<700?23:56))break;
+  const {row,x,y}=start,{mesh}=row,g=mesh.geometry,P=g.attributes.position,N=g.attributes.normal;
+  const cell=Math.floor(x/30)+cw*Math.floor(y/30);
+  if(!N||!g.index||reserved.has(cell))continue;
+  if(!fans.has(g)){
+   if(work&&work+g.index.count>3400000)continue;
+   work+=g.index.count;
+  }
+  const fan=incidence(g);if(!fan)continue;
+  const {begin,corners,index}=fan;
+  matrix.multiplyMatrices(vp,mesh.matrixWorld);
+  let at=row.a,prev=-1,total=0;
+  const points=[[x,y]];
+  for(let step=0;step<38;step++){
+   near.fromBufferAttribute(P,at);normal.fromBufferAttribute(N,at).normalize();
+   if(prev!==-1)prior.copy(near).sub(other.fromBufferAttribute(P,prev)).normalize();
+   let best=-1,score=-1,px=0,py=0,gap=0;
+   const last=points[points.length-1];
+   for(let z=begin[at];z<begin[at+1];z++){
+    const corner=corners[z],base=corner-corner%3;
+    for(let side=1;side<=2;side++){
+     const dest=index[base+(corner+side)%3];
+     if(dest===prev||used.has(mesh.id+':'+dest))continue;
+     next.fromBufferAttribute(P,dest);
+     d.copy(next).sub(near);
+     const len=d.length();if(len<1e-11)continue;
+     const turn=prev<0?1:prior.dot(d)/len;if(turn<.14)continue;
+     projected.copy(next).applyMatrix4(matrix);
+     if(Math.abs(projected.x)>1||Math.abs(projected.y)>1||Math.abs(projected.z)>1)continue;
+     const u=w*(.5+.5*projected.x),v=h*(.5-.5*projected.y),delta=Math.hypot(u-last[0],v-last[1]);
+     if(!Number.isFinite(delta)||delta>w*.1)continue;
+     const front=first.get(Math.floor(u/7)+Math.ceil(w/7)*Math.floor(v/7));
+     if(front&&front.z+.00025<projected.z)continue;
+     other.fromBufferAttribute(P,index[base+(corner+3-side)%3]);
+     const area=d2.copy(other).sub(near).cross(d).length()*.5;
+     const crease=Math.max(0,1-normal.dot(n2.fromBufferAttribute(N,dest).normalize()));
+     const rank=(.16+turn*turn)*(.09+Math.sqrt(crease))*(.22+Math.min(1,Math.sqrt(area)/len));
+     if(rank>score){score=rank;best=dest;px=u;py=v;gap=delta}
+    }
+   }
+   if(best<0)break;
+   used.add(mesh.id+':'+at);prev=at;at=best;total+=gap;points.push([px,py]);
+   if(total>Math.min(135,w*.14))break;
+  }
+  if(points.length<4||total<4)continue;
+  reserved.add(cell);paths.push(points);
+ }
+ e.save();e.lineJoin='round';e.globalCompositeOperation='lighter';
+ for(const [i,points] of paths.entries()){
+  const [x,y]=points[0],end=points[points.length-1],gold=i%4===0;
+  const rgb=gold?'255,181,66':'63,210,255';
+  e.beginPath();e.moveTo(x,y);
+  for(let i=1;i<points.length;i++)e.lineTo(...points[i]);
+  e.strokeStyle='rgba('+rgb+',.13)';e.lineWidth=3.3;e.stroke();
+  const grad=e.createLinearGradient(x,y,...end);
+  for(const [s,a] of [[0,.12],[.33,.85],[.57,.54],[1,.04]])grad.addColorStop(s,'rgba('+rgb+','+a+')');
+  e.strokeStyle=grad;e.lineWidth=gold?1.12:.93;e.stroke();
+  if(i%3===0){
+   const [u,v]=points[Math.floor(points.length/3)],r=gold?4:2.8;
+   e.fillStyle=gold?'rgba(255,196,112,.9)':'rgba(149,241,255,.93)';
+   e.beginPath();e.moveTo(u-r,v);e.lineTo(u-.52,v-.52);e.lineTo(u,v-r*1.3);e.lineTo(u+.52,v-.52);
+   e.lineTo(u+r,v);e.lineTo(u+.52,v+.52);e.lineTo(u,v+r*1.3);e.lineTo(u-.52,v+.52);e.fill();
+  }
+ }
+ e.restore();return paths.length;
+}
+
 function outline(graph,camera,set,canvas,edges,adaptive,ripples){
  const w=canvas.width,h=canvas.height,g=canvas.getContext('2d'),e=edges.getContext('2d');
  g.clearRect(0,0,w,h);e.clearRect(0,0,w,h);
@@ -142,7 +230,7 @@ function outline(graph,camera,set,canvas,edges,adaptive,ripples){
   if(!adaptive)continue;
   const k=Math.floor(x/7)+Math.ceil(w/7)*Math.floor(y/7);
   if(!sampleDepth.has(k)||sampleDepth.get(k).z>a.z){
-   sampleDepth.set(k,{x,y,z:a.z,bx:w*(.5+.5*b.x),by:h*(.5-.5*b.y),cx:w*(.5+.5*c.x),cy:h*(.5-.5*c.y),weight:row.weight});
+   sampleDepth.set(k,{row,x,y,z:a.z,bx:w*(.5+.5*b.x),by:h*(.5-.5*b.y),cx:w*(.5+.5*c.x),cy:h*(.5-.5*c.y),weight:row.weight});
   }
  }
  if(adaptive){
@@ -154,6 +242,8 @@ function outline(graph,camera,set,canvas,edges,adaptive,ripples){
    e.beginPath();e.moveTo(x,y);e.lineTo(bx,by);e.lineTo(cx,cy);e.stroke();
   }
  }
+ const paths=adaptive?traceRidges(e,sampleDepth,vp,V,w,h):0;
+ edges.dataset.connectedPaths=String(paths);
  if(!ripples)return;
  // The outer envelopes come from projected surface vertices. Nested echoes
  // expand away from both sides of the specimen, leaving the mesh unobscured.
@@ -186,6 +276,7 @@ export function installStellar(model,region,toolsHost,{onLight,modal=false}={}){
  toolsHost.append(tools);
  const edge=tools.querySelector('[data-edge]'),echo=tools.querySelector('[data-wave]');
  const adaptive={value:1};
+ const origin={orbit:model.getAttribute('camera-orbit')||'auto auto auto',target:model.getAttribute('camera-target')||'auto auto auto',fov:model.getAttribute('field-of-view')||'auto'};
  let graph,cache,request=0,active=true,ready=false,patched=[];
  const small=matchMedia('(max-width:760px),(pointer:coarse)').matches;
  function repaint(){
@@ -241,16 +332,57 @@ export function installStellar(model,region,toolsHost,{onLight,modal=false}={}){
   refresh();
  });
  new ResizeObserver(schedule).observe(region);
- for(const [i,btn] of [...tools.querySelectorAll('button')].entries())btn.onclick=()=>{
+ const home=document.createElement('button');home.type='button';home.textContent='⟲';
+ home.title=({zh:'复位视角',de:'Ansicht zurücksetzen',el:'Επαναφορά όψης'})[document.documentElement.lang.split('-')[0]]||'Reset view';
+ home.setAttribute('aria-label',home.title);
+ tools.querySelector('small').before(home);
+ let initialRadius,initialFov,lastTouch;
+ model.addEventListener('load',()=>{
+  initialRadius=initialFov=lastTouch=null;
+  if(modal){
+   origin.orbit=model.getAttribute('camera-orbit')||'auto auto auto';
+   origin.target=model.getAttribute('camera-target')||'auto auto auto';
+   origin.fov=model.getAttribute('field-of-view')||'auto';
+  }
+ });
+ function zoom(out){
   if(!model.loaded)return;
-  const orbit=model.getCameraOrbit(),next=range(.000001,1e5,orbit.radius*(i?1.65:.61));
-  model.cameraOrbit=orbit.theta+'rad '+orbit.phi+'rad '+next+'m';
- };
- model.addEventListener('dblclick',e=>{
-  if(!model.loaded||!model.positionAndNormalFromPoint)return;
-  const hit=model.positionAndNormalFromPoint(e.clientX,e.clientY);if(!hit)return;
-  const {x,y,z}=hit.position;model.cameraTarget=x+'m '+y+'m '+z+'m';
-  tools.querySelector('button').click();
+  const orbit=model.getCameraOrbit(),fov=model.getFieldOfView();
+  initialRadius??=orbit.radius;initialFov??=fov;
+  const factor=out?1/.61:.61;
+  // Once close enough, narrow the lens instead of moving the near plane
+  // through the picked bone. Unwind the lens first when zooming back out.
+  if((out&&fov<initialFov*.999)||(!out&&orbit.radius<initialRadius*.07)){
+   const next=range(.01,initialFov,fov*factor);
+   model.fieldOfView=next+'deg';
+  }else model.cameraOrbit=orbit.theta+'rad '+orbit.phi+'rad '+orbit.radius*factor+'m';
+ }
+ const [plus,minus]=tools.querySelectorAll('button');
+ plus.onclick=()=>zoom(false);minus.onclick=()=>zoom(true);
+ home.onclick=()=>{model.cameraTarget=origin.target;model.cameraOrbit=origin.orbit;model.fieldOfView=origin.fov;initialRadius=initialFov=null;schedule()};
+ let focusTime=-Infinity;
+ function focus(x,y){
+  if(!model.loaded||!model.positionAndNormalFromPoint||performance.now()-focusTime<360)return;
+  const hit=model.positionAndNormalFromPoint(x,y);if(!hit)return;
+  focusTime=performance.now();const p=hit.position;
+  model.cameraTarget=p.x+'m '+p.y+'m '+p.z+'m';zoom(false);
+ }
+ model.addEventListener('dblclick',e=>focus(e.clientX,e.clientY));
+ let down;
+ model.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch')return;
+  down=e.isPrimary?{x:e.clientX,y:e.clientY,time:performance.now()}:null;
+  if(!down)lastTouch=null;
+ });
+ model.addEventListener('pointercancel',()=>{down=lastTouch=null});
+ model.addEventListener('pointerup',e=>{
+  if(e.pointerType!=='touch'||!e.isPrimary||!down)return;
+  if(performance.now()-down.time>400||Math.hypot(e.clientX-down.x,e.clientY-down.y)>12){down=lastTouch=null;return}
+  down=null;
+  const x=e.clientX,y=e.clientY,time=performance.now();
+  if(lastTouch&&time-lastTouch.time<320&&Math.hypot(x-lastTouch.x,y-lastTouch.y)<18){
+   lastTouch=null;focus(x,y);
+  }else lastTouch={x,y,time};
  });
  return {schedule,reset(){clearTimeout(request);ready=false;cache=graph=null;wave.hidden=edges.hidden=true;
   for(const [mesh,original,finish] of patched){mesh.material=original;for(const m of [finish].flat())m.dispose()}patched=[]},
