@@ -18,11 +18,14 @@ export function installMap(voyage,open,notice,ping){
  controls.innerHTML='<button id="mapMinus" aria-label="缩小">−</button><input id="mapScale" type="range" min="1" max="24" step=".05" value="1" aria-label="地图比例" style="width:min(23vw,190px);accent-color:#92e1db"><button id="mapPlus" aria-label="放大">＋</button><output id="mapRatio" style="font:12px monospace;min-width:50px"></output><button id="mapHere">回到当前位置</button><button id="mapWorld">全球</button>';
  actions.innerHTML='<button id="mapGo" disabled>立即抵达</button><button id="mapCourse" disabled>按航向游动</button><button id="mapBack" hidden>撤销航向</button><button id="mapShore">潮间带 · 岸爬</button>';
  nearby.innerHTML='<button id="mapPod">跟随同伴</button><button id="mapGem">协作找晶体</button>';
+ const projection=document.createElement('select');projection.id='projection';projection.setAttribute('aria-label','海图投影');
+ projection.innerHTML='<option value="globe">球面 · 随当前位置</option><option value="pacific">太平洋 · 等面积展开</option><option value="hammer">海洋中心 · Hammer 等面积</option>';
+ controls.prepend(projection);
  map.before(controls);get('nav').after(actions);const routes=atlas.querySelector('[data-zone]')?.parentElement;
  (routes||actions).after(nearby);
  map.style.touchAction='none';map.style.cursor='crosshair';map.tabIndex=0;
  get('nav').setAttribute('role','status');
- const v={zoom:1,x:0,y:0,detail:true,markers:places},pointers=new Map();
+ const v={projection:'globe',zoom:1,x:0,y:0,detail:true,markers:places},pointers=new Map();
  let frame,selected=null,drag=null,pinch=0,refine,raf=0;
  const size=()=>[map.clientWidth,map.clientHeight];
  const show=t=>get('nav').textContent=t;
@@ -73,7 +76,21 @@ export function installMap(voyage,open,notice,ping){
   if(!ok){show('此处无法进入，回溯结束后请重新选择海水。');return}
   atlas.close();notice('抵达 · '+selected.name);ping();
  }
+ let unfold=0;
+ function centre(){
+  v.x=v.y=0;v.centerLon=s.lon;v.centerLat=s.lat;v.reveal=1;cancelAnimationFrame(unfold);
+ }
+ projection.onchange=()=>{
+  v.projection=projection.value;v.zoom=1;centre();v.detail=true;
+  map.setAttribute('aria-label',projection.selectedOptions[0].textContent);
+  if(v.projection!=='pacific'||matchMedia('(prefers-reduced-motion: reduce)').matches){draw();return}
+  const start=performance.now();
+  function expand(now){if(!atlas.open)return;v.reveal=1-(1-Math.min(1,(now-start)/840))**3;draw();if(v.reveal<1)unfold=requestAnimationFrame(expand)}
+  unfold=requestAnimationFrame(expand);
+ };
  get('mapBtn').onclick=()=>{
+  if(v.projection==='globe')centre();
+  map.setAttribute('aria-label',projection.selectedOptions[0].textContent);
   open('atlas');v.detail=true;draw();select(null);
   show(s.course?'航线剩余直线距离 '+dist(s.course)+'。左右转向可取消。':'拖动平移，滚轮或双指缩放。选中海水或圆点后选择迁移方式。虚线表示目标方向，途中遇浅水会停止引导。');
   const p=s.eco?.pod?.[0],g=s.eco?.crystal;
@@ -104,8 +121,9 @@ export function installMap(voyage,open,notice,ping){
  };
  get('mapPlus').onclick=()=>scaleTo(v.zoom*1.5);get('mapMinus').onclick=()=>scaleTo(v.zoom/1.5);
  get('mapScale').oninput=e=>scaleTo(+e.target.value);
- get('mapWorld').onclick=()=>scaleTo(1);
+ get('mapWorld').onclick=()=>{centre();scaleTo(1)};
  get('mapHere').onclick=()=>{
+  if(v.projection==='globe'){centre();refresh();return}
   draw();const [x,y]=frame.point(s.lon,s.lat);v.x+=map.clientWidth*.5-x;v.y+=map.clientHeight*.5-y;refresh();
  };
  map.onwheel=e=>{e.preventDefault();const b=map.getBoundingClientRect();scaleTo(v.zoom*Math.exp(-clamp(e.deltaY*(e.deltaMode?17:1),-300,300)*.0023),e.clientX-b.left,e.clientY-b.top)};
@@ -121,7 +139,7 @@ export function installMap(voyage,open,notice,ping){
  function position(e){const b=map.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
  map.onpointerdown=e=>{
   map.setPointerCapture(e.pointerId);const [x,y]=position(e);pointers.set(e.pointerId,[x,y]);
-  if(pointers.size===1)drag={x,y,ox:v.x,oy:v.y,moved:false};
+  if(pointers.size===1)drag={x,y,ox:v.x,oy:v.y,lon:v.centerLon,lat:v.centerLat,moved:false};
   if(pointers.size>1){if(drag)drag.moved=true;const [a,b]=pointers.values();pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}
  };
  map.onpointermove=e=>{
@@ -132,7 +150,10 @@ export function installMap(voyage,open,notice,ping){
    if(pinch>1)scaleTo(v.zoom*d/pinch,(a[0]+b[0])*.5,(a[1]+b[1])*.5);pinch=d;return;
   }
   if(drag&&(drag.moved||Math.hypot(x-drag.x,y-drag.y)>4)){
-   drag.moved=true;v.x=drag.ox+x-drag.x;v.y=drag.oy+y-drag.y;map.style.cursor='grabbing';refresh();
+   drag.moved=true;
+   if(v.projection==='globe'&&drag.lon!=null){
+    const k=115/(Math.min(...size())*v.zoom);v.centerLon=drag.lon-(x-drag.x)*k;v.centerLat=clamp(drag.lat+(y-drag.y)*k,-89.9,89.9);
+   }else{v.x=drag.ox+x-drag.x;v.y=drag.oy+y-drag.y;}map.style.cursor='grabbing';refresh();
   }
  };
  map.onpointerup=map.onpointercancel=e=>{
@@ -141,7 +162,7 @@ export function installMap(voyage,open,notice,ping){
   pointers.delete(e.pointerId);map.style.cursor='crosshair';drag=null;pinch=0;
   if(pointers.size===1){const [[x,y]]=pointers.values();drag={x,y,ox:v.x,oy:v.y,moved:true}}
  };
- atlas.addEventListener('close',()=>{pointers.clear();drag=null;clearTimeout(refine)});
+ atlas.addEventListener('close',()=>{pointers.clear();drag=null;clearTimeout(refine);cancelAnimationFrame(unfold);v.reveal=1});
  window.addEventListener('resize',()=>{if(atlas.open)refresh()});
  return {draw,scaleTo,select,go};
 }

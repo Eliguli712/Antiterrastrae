@@ -72,7 +72,7 @@ export async function createAssemblyControls({model, toolbar, controls, region, 
   phaseLabel.className='native-phase';
   controls.append(phaseLabel,drag,capsLabel);
   const orbitAction=model.getAttribute('touch-action') || 'pan-y';
-  let scene, matched=[], jointNodes=[], clipActive=false, playing=false, dragging=false, pointer;
+  let scene, matched=[], jointNodes=[], spineLinks=[], clipActive=false, playing=false, dragging=false, pointer;
   let requestFrame=0, previousFrame=null, version=0, phaseFraction=0;
   const spineName=Array.from(motion.options).find(item=>item.value.startsWith('spine wave'))?.value;
 
@@ -124,6 +124,41 @@ export async function createAssemblyControls({model, toolbar, controls, region, 
       return {node, positive:Math.min(joint.romPositive,joint.discCap,regionCap),
         negative:Math.min(joint.romNegative,joint.discCap,regionCap)};
     });
+    // Preserve the V4 bind pose. Loose mount pieces share their vertebra's
+    // rest-space transform, including the rigid sleeves around the hind limbs.
+    scene.updateMatrixWorld(true);
+    const vertebrae=new Map(),ribPins=new Map();
+    for(const [name,node] of nodes) {
+      const spine=/^B\d+_((?:T|C|L|Ca)\d+)$/.exec(name);
+      if(spine)vertebrae.set(spine[1],node);
+      const pin=/^PIN_rib_.*_(B\d+)-(C\d+|T\d+)$/.exec(name);
+      if(pin)ribPins.set(pin[1],pin[2]);
+    }
+    spineLinks=[];
+    let arches=0,pelvis=0,ribs=0;
+    for(const [p,part] of matched){
+      let key;
+      if(p.group==='CHEVRONS'){
+        key='Ca'+((Number(p.name.slice(1,4))-132)/2);
+        arches++;
+      }else if(p.group==='C4L'||p.group==='C4R'){
+        key='L17';
+        pelvis++;
+      }else if(p.group.startsWith('RIBS')){
+        // V4 has asymmetric rib mounts. The named pin takes precedence over
+        // rib numbering. Left rib 1 is the sole unpinned rib in this assembly.
+        const id=p.name.match(/B\d{3}/)?.[0];
+        key=ribPins.get(id)??('T'+p.name.match(/_Rib_(\d+)/)?.[1]);
+        ribs++;
+      }else continue;
+      const carrier=vertebrae.get(key);
+      if(!carrier)throw new Error('Missing spine carrier for '+p.name);
+      const offset=carrier.matrixWorld.clone().invert().multiply(part.matrixWorld);
+      spineLinks.push({carrier,part,offset,tmp:offset.clone()});
+    }
+    model.dataset.boundTailElements=String(arches);
+    model.dataset.boundPelvicElements=String(pelvis);
+    model.dataset.boundRibElements=String(ribs);
     model.dataset.boundSpineJoints=String(jointNodes.length);
     refreshVisible();
     selectClip();
@@ -144,12 +179,24 @@ export async function createAssemblyControls({model, toolbar, controls, region, 
     scene?.queueRender();
   }
 
+  function syncSpineAttachments(){
+    if(!spineLinks.length)return;
+    scene.updateMatrixWorld(true);
+    for(const {part,carrier,offset,tmp} of spineLinks){
+      tmp.copy(part.parent.matrixWorld).invert().multiply(carrier.matrixWorld).multiply(offset);
+      tmp.decompose(part.position,part.quaternion,part.scale);
+      part.updateMatrix();part.updateMatrixWorld(true);
+    }
+    scene.queueRender();
+  }
+
   function applyPhase(fraction) {
     if (!clipActive) return;
     phaseFraction=Math.max(0,Math.min(1,fraction));
     phase.value=String(Math.round(1000*phaseFraction));
     model.currentTime=phaseFraction*model.duration;
     limitSagittalRotation();
+    syncSpineAttachments();
     model.dataset.motionPhase=phaseFraction.toFixed(4);
   }
 
@@ -186,6 +233,7 @@ export async function createAssemblyControls({model, toolbar, controls, region, 
       phaseFraction=0;
       phase.value='0';
       model.currentTime=0;
+      syncSpineAttachments();
       model.dataset.motionPhase='0.0000';
     }
     setDisabled();

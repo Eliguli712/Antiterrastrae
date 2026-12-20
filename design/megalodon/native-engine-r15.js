@@ -1,3 +1,4 @@
+import {lapisShader,makeStarlight,makePathGuide} from './native-lapis.js?v=1';
 import*as THREE from'three';
 import{OrbitControls}from'./vendor/OrbitControls.js';
 import{arrays,setPersistence}from'./native-store-r15.js?v=2';
@@ -9,7 +10,7 @@ export const NATIVE_FACES=74293846;
 const CENTRE=136.73910524340096;
 const GRAPHICS_CHECKPOINT='megalodon-native-graphics-r18';
 const sectionAppearance = (view) => {
- if(view.cavityDisplay==='inward')return view.mode;
+ if(view.cavityDisplay==='inward'||view.mode===13)return view.mode;
  return [2,3,4,5,6,7].includes(view.mode)?view.mode:8;
 };
 function graphicsCheckpoint(value){
@@ -86,6 +87,7 @@ vec3 ctTone(float value,vec4 density){
 bool intensityMode(){
  return uAppearance==2||uAppearance==3||uAppearance==4||uAppearance==5||uAppearance==7;
 }
+${lapisShader}
 vec4 pooledSlice(vec3 p){
  vec3 uvw=(p-uVolumeOrigin)/uVolumeExtent;
  bool valid=inCT(uvw);
@@ -93,7 +95,7 @@ vec4 pooledSlice(vec3 p){
  // The alpha channel is material fraction, pooled over an 8 × 8 × 8 native voxel block.
  float fill=smoothstep(.18,.79,density.a);
  if(uMaskBefore==1&&density.a<.16)discard;
- vec3 colour=intensityMode()?ctTone(ctValue(density,uvw,valid),density):vec3(.85);
+ vec3 colour=uAppearance==13?mineral(vec3(0.,0.,1.),4.*density.a*(1.-density.a)):intensityMode()?ctTone(ctValue(density,uvw,valid),density):vec3(.85);
  return vec4(colour*fill,1.);
 }
 vec2 maskUV(vec3 vector){
@@ -169,6 +171,7 @@ void main(){
   vec3 n=normalize(cross(dFdx(vView),dFdy(vView)));
   float light=abs(dot(n,normalize(vec3(-.35,.5,1.))));
   if(uTubeOverlay==2)result=vec4(vec3(.54,.57,.59)*(.72+.28*light),.16);
+  else if(uAppearance==13)result=vec4(mix(vec3(.82,.43,.085),vec3(1.,.94,.62),light*light),1.);
   else if(uTubeOverlay==1)result=vec4(vec3(.92,.73,.40)*(.78+.22*light),1.);
   else result=vec4(toSRGB(vColour*(.7+.3*light)),1.);
   return;
@@ -186,6 +189,11 @@ void main(){
    boundaryWeight=materialBoundaryWeight(uv);
    if(mask<.5)discard;
   }else if(uMaskBefore==1&&mask<.5)discard;
+ }
+ if(uAppearance==13){
+  vec3 n=uPoints==1?vec3(0.,0.,1.):normalize(cross(dFdx(vView),dFdy(vView)));
+  vec3 stone=mineral(n,max(ink,uPlane==1?boundaryWeight:0.));
+  result=vec4(stone,uPlane==1?coverage:1.);return;
  }
  if(uAppearance==9&&(uPlane==0||uPlane==1&&uCavityInward==1)){
   // The photographed face retains its RGB in the registered depth band.
@@ -424,6 +432,7 @@ export class NativeEngine{
   view.fallback=on=>{
    const showing=Boolean(on||(!this.preview&&!this.ready)||this.failed||this.lost||view.appearancePending);
    view.posterVisible=showing;
+   if(showing)view.stars?.(false,this.uniforms,false);
    element.classList.toggle('native-poster-visible',showing);
    for(const layer of element.querySelectorAll('.native-stage-poster,.native-stage-ruler')){
     if(showing)layer.style.removeProperty('display');
@@ -727,7 +736,7 @@ export class NativeEngine{
    .catch(error=>{this.microtubePromise=null;throw error;});
   const asset=await this.microtubePromise;
   if(!view.microtubesRequested)return null;
-  this.microtubeScene=asset.scene;
+  this.microtubeScene=asset.scene;this.tubeCatalogue=asset.record;
   view.microtubes=true;
   view.element.dataset.microtubes='on';
   view.element.dataset.microtubeCount=String(asset.record.survey.traces_displayed);
@@ -768,10 +777,10 @@ export class NativeEngine{
   const outline={whole:0,root:-1,crown:1,transition:2,split:2}[this.part]??0;
   const passes=[[v.sectionOnly?0:outline,0]];
   const atlas=v.cavityAtlasMode&&(!v.sectionOnly||v.cut!=='none')?this.cavityAtlas:null;
-  const tubes=Boolean(!atlas&&v.microtubes&&this.microtubeScene);
-  const finalTubes=tubes&&v.tubeFinal&&v.cut!=='none';
-  const localTubes=tubes&&!finalTubes&&v.cut!=='none';
-  const ghostTubes=tubes&&!finalTubes&&v.tubeGhost;
+  const tubes=Boolean(v.microtubes&&this.microtubeScene);
+  const ghostTubes=tubes&&v.tubeGhost;
+  const finalTubes=tubes&&v.tubeSlice!==false&&!ghostTubes&&(v.tubeFinal||v.cut==='none');
+  const localTubes=tubes&&v.tubeSlice!==false&&!finalTubes&&v.cut!=='none';
   const isolated=(finalTubes||localTubes||ghostTubes)&&v.microtubesOnly===true;
   const planeOnly=v.sectionOnly&&!isolated;
   const nativePasses=isolated||planeOnly?0:passes.length;
@@ -818,6 +827,16 @@ export class NativeEngine{
   }else{
    v.element.dataset.cutContours='hidden';
   }
+  v.element.dataset.cavityAtlasMode=atlas&&!isolated?v.cavityAtlasMode:'off';
+  if(atlas&&!isolated){
+   this.configure(v,0,0);
+   const before=this.renderer.info.render.points;
+   atlas.draw(this.renderer,v,r.height);
+   v.element.dataset.cavityAtlasSubmittedVoxels=String(this.renderer.info.render.points-before);
+  }else delete v.element.dataset.cavityAtlasSubmittedVoxels;
+  v.element.dataset.surfaceHidden=String(isolated);
+  v.element.dataset.tubeSlice=String(Boolean(localTubes));
+  v.element.dataset.tubeGhost=String(Boolean(ghostTubes));
   if(finalTubes||localTubes||ghostTubes){
    this.renderer.clearDepth();
    for(const [part,offset] of passes){
@@ -844,13 +863,15 @@ export class NativeEngine{
    }
    this.renderer.clearDepth();
   }
-  v.element.dataset.cavityAtlasMode=atlas?v.cavityAtlasMode:'off';
-  if(atlas){
-   this.configure(v,0,0);
-   const before=this.renderer.info.render.points;
-   atlas.draw(this.renderer,v,r.height);
-   v.element.dataset.cavityAtlasSubmittedVoxels=String(this.renderer.info.render.points-before);
-  }else delete v.element.dataset.cavityAtlasSubmittedVoxels;
+  if(ghostTubes||localTubes){
+   this.pathGuide??=makePathGuide(this.tubeCatalogue,this.uniforms);
+   this.pathGuide(this.renderer,v.camera,ghostTubes,localTubes);
+  }
+  if(v.glint&&tubes&&!v.stars&&!v.starFailure){
+   try{v.stars=makeStarlight(v,this.tubeCatalogue,this.uniforms.uR.value,this.uniforms.uT.value)}
+   catch(e){v.starFailure=true;this.hooks.note?.('Starlight unavailable. The CT paths remain visible.');}
+  }
+  v.stars?.(Boolean(v.glint&&tubes),this.uniforms,Boolean(finalTubes||ghostTubes));
   if(!v.sectionOnly){this.ruler(v);this.renderer.render(this.rulerScene,v.camera);}
  }
  tick(){if(this.lost||this.failed)return;this.frame=requestAnimationFrame(()=>this.tick());const now=performance.now(),dt=Math.min(.06,(now-this.lastFrame)/1000);this.lastFrame=now;if(!this.renderer||this.lost||this.failed||!this.active||!this.views.length)return;let changed=false;

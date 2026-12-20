@@ -57,14 +57,24 @@ export function lapisMaterial(material,adaptive){
    float slope=clamp(length(fwidth(cynthN))*.82,0.,1.);
    float glint=pow(max(0.,dot(ref,normalize(vec3(-.32,.86,.55)))),29.);
    float facet=pow(max(0.,dot(ref,normalize(vec3(.87,.32,.46)))),52.);
+   // Principal normal variation in screen coordinates. The tangent lies
+   // along the weaker direction of the 2x2 normal-derivative tensor.
+   vec3 nx=dFdx(cynthN),ny=dFdy(cynthN);
+   float aa=dot(nx,nx),bb=dot(nx,ny),cc=dot(ny,ny);
+   float theta=.5*atan(2.*bb,aa-cc+1.e-9);
+   vec3 tangent=dFdy(vViewPosition)*cos(theta)-dFdx(vViewPosition)*sin(theta);
+   tangent/=max(length(tangent),1.e-7);
+   vec3 halfVec=normalize(cynthV+normalize(vec3(.66,.64,.48)));
+   float kr=sqrt(max(0.,.5*(aa+cc+length(vec2(aa-cc,2.*bb)))));
+   float pathSpec=pow(max(0.,1.-pow(abs(dot(tangent,halfVec)),2.)),8.)*smoothstep(.025,.16,kr);
    float veins=.5+.5*sin(dot(cynthLocal,vec3(4.3,10.1,13.2))+cynthLocal.x*.5);
    outgoingLight*=vec3(.19,.38,.77);
    outgoingLight+=vec3(.023,.055,.17)*(.48+.43*veins)+vec3(.60,.94,1.)*(.63*rim+.82*glint);
-   outgoingLight+=vec3(1.,.65,.22)*(1.22*facet+.74*slope*pow(veins,7.))*cynthAdaptive;
+   outgoingLight+=vec3(1.,.65,.22)*(1.19*facet+.84*pathSpec+.74*slope*pow(veins,7.))*cynthAdaptive;
    outgoingLight+=vec3(.32,.85,1.)*slope*rim*cynthAdaptive;
    #include <opaque_fragment>`);
  };
- material.customProgramCacheKey=()=>previous+'-lapis-v4';
+ material.customProgramCacheKey=()=>previous+'-lapis-v5';
  material.needsUpdate=true;return material;
 }
 
@@ -300,9 +310,13 @@ export function installStellar(model,region,toolsHost,{onLight,modal=false}={}){
   wave.hidden=!echo.checked;edges.hidden=!edge.checked;
  }
  function schedule(){
-  clearTimeout(request);if(!active)return;
-  wave.hidden=edges.hidden=true;
-  request=setTimeout(()=>{try{repaint()}catch(error){console.warn('Cynthiacetus contour overlay unavailable',error)}},small?185:95);
+  if(request||!active||document.hidden)return;
+  // Reproject on the next frame even during a continuous drag. Never clear
+  // the preceding drawn overlay while the camera is changing.
+  request=requestAnimationFrame(()=>{
+   try{repaint();region.dataset.opticalFrames=String(1+(+region.dataset.opticalFrames||0))}
+   catch(error){request=0;console.warn('Cynthiacetus contour overlay unavailable',error)}
+  });
  }
  function refresh(){
   adaptive.value=+edge.checked;onLight?.(edge.checked);
@@ -310,12 +324,8 @@ export function installStellar(model,region,toolsHost,{onLight,modal=false}={}){
   schedule();
  }
  edge.onchange=echo.onchange=refresh;
- // Read the existing motion clock rather than advancing the animation. Limit
- // projection to 6–10 Hz and coalesce consecutive joint updates.
- if(!modal)new MutationObserver(()=>{
-  if(!active||!ready||request||document.hidden)return;
-  request=setTimeout(()=>{try{repaint()}catch{wave.hidden=edges.hidden=true}},small?165:100);
- }).observe(model,{attributes:true,attributeFilter:['data-motion-phase','data-visible-parts']});
+ if(!modal)new MutationObserver(schedule).observe(model,{attributes:true,attributeFilter:['data-motion-phase','data-visible-parts']});
+ document.addEventListener('visibilitychange',schedule);
  model.addEventListener('camera-change',schedule);
  model.addEventListener('load',()=>{
   ready=true;
@@ -384,7 +394,7 @@ export function installStellar(model,region,toolsHost,{onLight,modal=false}={}){
    lastTouch=null;focus(x,y);
   }else lastTouch={x,y,time};
  });
- return {schedule,reset(){clearTimeout(request);ready=false;cache=graph=null;wave.hidden=edges.hidden=true;
+ return {schedule,reset(){cancelAnimationFrame(request);request=0;ready=false;cache=graph=null;wave.hidden=edges.hidden=true;
   for(const [mesh,original,finish] of patched){mesh.material=original;for(const m of [finish].flat())m.dispose()}patched=[]},
-  setActive(v){active=v;tools.hidden=!v;if(!v)wave.hidden=edges.hidden=true;else schedule()}};
+  setActive(v){active=v;tools.hidden=!v;if(!v){cancelAnimationFrame(request);request=0;wave.hidden=edges.hidden=true;}else schedule()}};
 }

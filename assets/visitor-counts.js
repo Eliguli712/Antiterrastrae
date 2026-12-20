@@ -146,7 +146,11 @@
     noteContainer.append(deviceNote);
   }
   const footer = document.querySelector('footer');
-  if (footer) footer.before(details);
+  // The biosonar page has a full-viewport simulation. Keep visitor details
+  // in the scrolling article, outside the interactive canvas stacking context.
+  const biosonar=document.querySelector('#cvPage .sheet');
+  if (biosonar && document.getElementById('atStart')) biosonar.append(details);
+  else if (footer) footer.before(details);
   else document.body.append(details);
   if (homeFirstScreen) document.querySelector('.portfolio-identity')?.after(details);
   if (galleryFirstScreen) {

@@ -1,7 +1,7 @@
 import {installMap} from './navigation.mjs';
 import {connectPod} from './channel.mjs';
 import {perception} from './perception.mjs';
-let senses,channel,breach=false;
+let senses,channel,breach=false,mediumFilter,mediumGain,lastEncounter;
 import {loadOcean,drawMap,unproject,elevation} from './map.mjs';
 import {createVoyage} from './voyage.mjs';
 const $=id=>document.getElementById(id), show=(k,v)=>{if($(k).textContent!==v)$(k).textContent=v};
@@ -11,7 +11,8 @@ const paused=()=>!!document.querySelector('dialog[open]');
 function sound(){
  if(!window.AudioContext)return;
  if(!ctx){
-  ctx=new AudioContext();bus=ctx.createGain();bus.gain.value=.0;bus.connect(ctx.destination);
+  ctx=new AudioContext();bus=ctx.createGain();bus.gain.value=.0;mediumFilter=ctx.createBiquadFilter();mediumFilter.type='lowpass';mediumFilter.frequency.value=18000;
+  mediumGain=ctx.createGain();bus.connect(mediumFilter).connect(mediumGain).connect(ctx.destination);
   const buf=ctx.createBuffer(1,ctx.sampleRate*6,ctx.sampleRate),d=buf.getChannelData(0);
   for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const waves=ctx.createBufferSource(),f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=280;
@@ -70,6 +71,16 @@ function tick(now){
   breach=false;senses.update();
   if(chartOnly)drawMap($('sea'),s.lon,s.lat,s.heading,s.trail);else scene.render(s,dt,s.trail);
   channel.update(now);
+  const lens=s.lensField;
+  if(ctx&&mediumGain){
+   const a=lens?.absorb||0;
+   mediumGain.gain.setTargetAtTime(1-a,ctx.currentTime,.084);
+   mediumFilter.frequency.setTargetAtTime(18000*Math.exp(-3.35*a),ctx.currentTime,.09);
+  }
+  if(lens?.active&&lens.absorb>.37&&channel.ready()&&s.shock&&s.time-s.shock.time<2.2&&!s.rewind){
+   const id=lens.seed+'/'+lens.episode;
+   if(id!==lastEncounter){lastEncounter=id;if(Math.random()<.16+.52*lens.absorb**2)rewind()}
+  }
   if(now>alertUntil)show('memory',s.rewind?'思 想 回 溯':s.oxygen<20?'按住空格　上浮换气':'');
   $('sea').style.filter='blur('+(s.blur*5.3).toFixed(2)+'px) saturate('+(1+Math.min(s.idle,45)/90).toFixed(2)+')';
   show('state',s.rewind?'回溯中':s.airHeight>0?'跃出水面':s.crawling?'岸上挪动':s.breathing?'换气中':s.auto?'自动巡游':s.surface?'上浮中':'自主游动');

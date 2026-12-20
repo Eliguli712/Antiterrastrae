@@ -11,7 +11,7 @@ const water=(lon,lat)=>-elevation(lon,lat);
 const snapshot=s=>{const {trail,...state}=s;return state};
 const angles=new Set(['heading','phase']);
 const discrete=new Set(['age','breaths','nextJump','seed','view','riverIndex','crystals','qEpisodes',
- 'breachCount','catches','crystalCount','targetMember','breathMinutes','species','layer','launchSpeed']);
+ 'relicMask','gates','breachCount','catches','crystalCount','targetMember','breathMinutes','species','layer','launchSpeed']);
 // Locate a wet/dry boundary on the 15 Ma grid, without altering the DEM.
 function boundary(x,y){
  let a=[x,y],b=null;
@@ -61,7 +61,7 @@ function jump(s){
 
 export function createVoyage(){
   const s=Object.assign(createSwimmer(),{
-    lon:-145,lat:-6,bottom:water(-145,-6),time:0,age:15000000,
+    relicMask:0,gates:0,lastGate:-10,relicFocus:false,lon:-145,lat:-6,bottom:water(-145,-6),time:0,age:15000000,
     river:false,riverIndex:0,riverT:0,shelf:false,distance:0,travelScale:3600,rewind:false,trail:[[-145,-6]],
     seed:0x15a3,lastAge:15000000,nextJump:6.4,course:null,routeStatus:'',crawling:false,terrainHeight:0,landTravelM:0,
   });
@@ -73,7 +73,7 @@ export function createVoyage(){
     const bottom=water(lon,lat);
     if(bottom<2)return false;
     s.river=false;s.shelf=false;s.crawling=false;s.course=null;s.routeStatus='';s.terrainHeight=0;
-    s.travelScale=3600;s.lon=wrapLon(lon);s.lat=lat;s.bottom=bottom;
+    s.relicFocus=false;s.travelScale=3600;s.lon=wrapLon(lon);s.lat=lat;s.bottom=bottom;
     s.breachAge=-10;s.breach=0;s.splash=0;s.airHeight=0;
     s.depth=Math.min(s.depth,bottom-1);s.pressure=pressure(s.depth);
     s.trail.length=trailTimes.length=frames.length=0;
@@ -214,6 +214,7 @@ export function createVoyage(){
     s.travelScale=3600;
     if(zone==='deep'||zone==='vent'){
       if(zone==='vent'&&!navigate(-109,-27))return false;
+      if(zone==='vent')s.travelScale=80;
       s.depth=Math.min(s.bottom-2,zone==='vent'?2530:728);s.deep=s.depth>=700;s.sonar=0;
       s.vent=clamp((s.depth-2300)/180,0,1);s.singularity=s.vent*.62;s.breathing=false;s.breathTimer=0;
     }

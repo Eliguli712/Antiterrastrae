@@ -46,9 +46,9 @@
 
   const sheet = document.createElement('style');
   sheet.textContent = `
-    #liveorca-analytics-notice { position: fixed; z-index: 20;
-      inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-      margin-left: auto; max-width: 25rem; padding: .9rem 1rem; border: 1px solid #a9beb6;
+    #liveorca-analytics-notice { position:relative; z-index:auto; box-sizing:border-box; clear:both;
+      inset:auto; width:calc(100% - 2rem); margin:1.25rem auto;
+      max-width:48rem; padding: .9rem 1rem; border: 1px solid #a9beb6;
       border-radius: .6rem; background: #fff; color: #162f27; box-shadow: 0 4px 24px #10282124;
       font: .875rem/1.45 system-ui,sans-serif; }
     #liveorca-analytics-notice[hidden] { display: none; }
@@ -78,7 +78,9 @@
   preferences.id = 'liveorca-analytics-preferences';
   preferences.setAttribute('aria-controls', notice.id);
   preferencesWrap.append(preferences);
-  document.body.append(preferencesWrap, notice);
+  document.body.append(notice,preferencesWrap);
+  const header=document.querySelector('.portfolio-identity');
+  if(header)header.after(notice);
 
   function updateLanguage() {
     const language = document.documentElement.lang.split('-')[0];
@@ -112,7 +114,7 @@
   preferences.addEventListener('click', () => {
     openedFromPreferences = notice.hidden;
     showPreferences(openedFromPreferences);
-    if (openedFromPreferences) accept.focus();
+    if (openedFromPreferences) { notice.scrollIntoView({block:"center"});accept.focus({preventScroll:true}); }
   });
   accept.addEventListener('click', () => saveChoice('allow'));
   reject.addEventListener('click', () => saveChoice('decline'));

@@ -13,11 +13,14 @@
   <link rel="alternate" hreflang="zh-Hant" href="https://liveorca.com/cv-zh-hant">
   <link rel="alternate" hreflang="x-default" href="https://liveorca.com/">
   <link rel="stylesheet" href="./assets/portfolio/cv-locales.css?v=20261219">
+<link rel="stylesheet" href="/assets/portfolio/penrose.css?v=4">
+<script type="module" src="/assets/portfolio/penrose.mjs?v=4"></script>
 </head>
 <body>
   <main class="cv-locale">
     <nav aria-label="Sprachauswahl" class="cv-locale-actions">
       <a class="cv-game" href="https://antiterrastrae.app/" aria-label="Antiterrastrae spielen">Antiterrastrae ↗</a>
+      <a class="penrose-download" href="https://antiterrastrae.app/game53/Antiterrastrae-PC.zip" download="Antiterrastrae-0.0.4-PC.zip"><svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M9 1v10M5 7l4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Offlineversion 0.0.4 laden</a>
       <a href="https://liveorca.com/" lang="en" hreflang="en">English</a>
       <a href="https://liveorca.com/cv-de" lang="de" hreflang="de" aria-current="page">Deutsch</a>
       <a href="https://liveorca.com/cv-el" lang="el" hreflang="el">Ἑλληνικά</a>
@@ -25,7 +28,27 @@
       <a href="https://liveorca.com/cv-zh-hant" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
     </nav>
     <header>
-      <h1>Eliguli Han</h1>
+<div class="penrose-atlas" id="penrose" role="region" aria-label="Penrose-Parkettierung" data-mode="relief">
+  <canvas class="penrose-plot" tabindex="0" role="img" aria-label="Penrose-Parkettierung. Fünf Geradenscharen bilden zwei Rautenformen. Auf der gekrümmten Fläche lassen sich die Gaußkrümmung K und die mittlere Krümmung H ablesen. Zum Drehen ziehen. Punkt für Messwerte wählen."></canvas>
+  <div class="penrose-copy">
+    <div class="penrose-byline"><svg width="26" height="26" viewBox="-15 -15 30 30" aria-hidden="true"><g fill="none" stroke="currentColor"><path id="penrose-ray" d="M0-14 4-6 0 0 -4-6Z"/><use href="#penrose-ray" transform="rotate(72)"/><use href="#penrose-ray" transform="rotate(144)"/><use href="#penrose-ray" transform="rotate(216)"/><use href="#penrose-ray" transform="rotate(288)"/></g></svg> LiveOrca</div>
+    <h1>Eliguli Han</h1>
+    <p class="penrose-bio">Mathematik und Informatik an der NYU</p>
+    <div class="penrose-control" hidden>
+      <div class="penrose-caption">Penrose-Parkettierung</div>
+      <div class="penrose-choices" role="group" aria-label="Penrose-Parkettierung"><button type="button" data-view="plane" aria-pressed="false">Ebene</button><button type="button" data-view="relief" aria-pressed="true">Relief</button><button type="button" data-view="curvature" aria-pressed="false">Krümmung</button></div>
+      <label class="penrose-bend">Biegung <input type="range" min="0" max="100" value="66" step="1"><output>66%</output></label>
+      <p class="penrose-hint">Zum Drehen ziehen. Punkt für Messwerte wählen.</p>
+      <p class="penrose-explain">Fünf Geradenscharen bilden zwei Rautenformen. Auf der gekrümmten Fläche lassen sich die Gaußkrümmung K und die mittlere Krümmung H ablesen.</p>
+    </div>
+  </div>
+  <div class="penrose-tools" hidden>
+    <button type="button" data-pause data-on="Animation starten" data-off="Animation pausieren" title="Animation pausieren" aria-label="Animation pausieren"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+    <button type="button" data-reset aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen"><svg viewBox="0 0 20 20"><path d="M5 6.3A6.4 6.4 0 1 1 4 12M4 2.6v4.8h4.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <button type="button" data-zoom data-on="Ansicht schließen" data-off="Ansicht vergrößern" title="Ansicht vergrößern" aria-label="Ansicht vergrößern"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+  <div class="penrose-measure" hidden><div class="penrose-key"><span>Negativ</span><i></i><span>Positiv</span></div><span data-k></span><span data-h></span></div>
+</div>
       <p class="cv-locale-affiliation">Mathematik und Informatik an der New York University</p>
       <p>Ich studiere Mathematik und Informatik am College of Arts & Science der New York University (NYU). In meinen unabhängigen Projekten auf LiveOrca verbinde ich Wirbeltierpaläontologie, numerische Mechanik und wissenschaftliche Visualisierung.</p>
       <p class="cv-locale-actions">

@@ -1,3 +1,5 @@
+import {remember,overTrench} from './ossuary.mjs';
+import {waterProfile} from './vent-field.mjs';
 import {coda,analyse,display,soundCall} from './coda.mjs';
 const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const roles=['前探','侧翼','合围'],code=['scout','flank','herd'],names=['叶','潮','微光'];
@@ -34,17 +36,17 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
  function signal(index,point=null){
   if(s.rewind)return;
   const m=s.eco.pod[index],origin=scene?.emitter()||{x:0,y:0,z:0};
-  const r=m?range(m):Math.hypot(point.x-origin.x,point.y-origin.y,point.z-origin.z);
+  const dest=m||point,r=Math.hypot(dest.x-origin.x,dest.y-origin.y,dest.z-origin.z);
   const role=m?code.indexOf(m.role):0;
   const sample=coda(role,r),a=analyse(sample);
   s.signalAt=s.time;s.signalPoint=point;s.targetMember=index;
   if(m){
-   s.pod=true;answered=false;waiting=true;ack=index;decode=a;due=s.time+1.9+2*r/1500;
+   s.pod=true;answered=false;waiting=true;ack=index;decode=a;due=s.time+1.9+2*r/waterProfile(s).speed;
    s.follow=$('bond').value==='follow';takeover=$('bond').value==='lead'?index:-1;
    notice(names[index]+'　·　等待回应')
   }else{waiting=false;takeover=-1;s.follow=false;notice('定向探测　'+r.toFixed(1)+' m')}
-  senses.pulse();soundCall(audio,sample,r,(m||point).z/Math.max(.1,r));
-  const c=1449+4.6*s.envTemp-.055*s.envTemp**2+.016*s.depth;
+  senses.pulse();soundCall(audio,sample,r,((m||point).z-origin.z)/Math.max(.1,r),s.lensField?.shift||0);
+  const c=waterProfile(s).speed;
   $('beamName').textContent=(m?names[index]+' / '+roles[role]:'额隆 / 目标')+'　'+r.toFixed(1)+' m　'+(2*r/c*1000).toFixed(1)+' ms';
   $('callData').textContent=(s.deep?'15':'50')+' kHz 模拟载频　·　'+Math.round(c)+' m/s　·　合成声谱 '+a.starts.length+' 脉冲';
   display($('bands'),a);panel.hidden=!$('readCoda').checked&&s.depth<780;
@@ -65,15 +67,26 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
  $('bond').onchange=e=>{s.follow=e.target.value==='follow'&&s.targetMember>=0;takeover=e.target.value==='lead'?s.targetMember:-1};
  function aim(){if(s.rewind)return;aimed=!aimed;sea.style.cursor=aimed?'crosshair':'';notice(aimed?'点选水域或鲸体　·　定向声呐':'已取消定向探测');active()}
  $('sense').onclick=aim;
+ $('relic').onclick=()=>{if(s.gates===3){s.relicFocus=!s.relicFocus;if(s.relicFocus){s.relicOrbit=[-.23,.08];aimed=false;sea.style.cursor=''}active();notice(s.relicFocus?'追踪化石轮廓':'回到鲸群')}else menu()};
+ s.internalEcho=true;
+ $('internalEcho').onchange=e=>s.internalEcho=e.target.checked;
+ $('persistLight').onchange=e=>s.persistLight=e.target.checked;
+ $('melt').oninput=e=>{s.melt=Number(e.target.value)<0?undefined:Number(e.target.value)/100;$('meltValue').textContent=s.melt==null?'自动':Math.round(s.melt*100)+'%'};
+ $('roomScale').oninput=e=>$('relativeSize').textContent=(+e.target.value).toFixed(1)+'×';
  sea.addEventListener('wheel',e=>{if(!$('hud').hidden){e.preventDefault();chooseZoom(zoom*Math.exp(-e.deltaY*.001))}},{passive:false});
- sea.addEventListener('pointerdown',e=>{if($('hud').hidden)return;drag=[e.clientX,e.clientY,...s.orbit,s.view];sea.setPointerCapture(e.pointerId)});
+ sea.addEventListener('pointerdown',e=>{if($('hud').hidden)return;drag=[e.clientX,e.clientY,...(s.relicFocus?s.relicOrbit:s.orbit),s.view];sea.setPointerCapture(e.pointerId)});
  sea.addEventListener('pointermove',e=>{
-  if(!drag||drag[4]===3||aimed)return;
+  if(!drag)return;
+  if(s.relicFocus){
+   s.relicOrbit=[drag[2]+(e.clientX-drag[0])*.009,clamp(drag[3]+(e.clientY-drag[1])*.007,-1.4,1.4)];
+   active();return
+  }
+  if(drag[4]===3||aimed)return;
   const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)<7)return;
   s.view=3;$('view').textContent='环视';s.orbit=[drag[2]+dx*.009,clamp(drag[3]+dy*.007,-1.25,1.25)];active()
  });
  sea.addEventListener('pointerup',e=>{
-  const start=drag;drag=null;if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>8||!scene)return;
+  const start=drag;drag=null;if(s.relicFocus||!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>8||!scene)return;
   const near=scene.memberScreen().map(m=>({...m,d:Math.hypot(m.x-e.clientX,m.y-e.clientY)})).sort((a,b)=>a.d-b.d)[0];
   if(near&&near.d<near.r)signal(near.index);
   else if(aimed)signal(-1,scene.screenPoint(e.clientX,e.clientY,clamp(s.bottom-s.depth,12,350)));
@@ -87,6 +100,7 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
   if(waiting&&s.time>=due){
    waiting=false;answered=!$('readCoda').checked||decode.role>=0;
    notice(answered?names[ack]+'　'+roles[decode.role]+' · 已应答，双击回溯':'无法辨认应答');
+   if(answered)remember(s,ack,notice);
    if(answered&&takeover===ack&&s.targetMember===ack){
     // Exchange local coordinates while retaining global chart continuity.
     const m=s.eco.pod[ack],a=s.heading,dx=m.x*Math.sin(a)+m.z*Math.cos(a),dy=m.x*Math.cos(a)-m.z*Math.sin(a);
@@ -103,7 +117,14 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
   wasDeep=s.depth>=780;
   if(wasBack&&!s.rewind){branchTime=now;s.heading=(s.heading+Number($('future').value)*.58+Math.PI*2)%(Math.PI*2);s.turn=0}
   wasBack=s.rewind;
+  if(s.relicFocus&&(!overTrench(s)||s.gates!==3||s.rewind))s.relicFocus=false;
+  document.body.classList.toggle('relic-view',Boolean(s.relicFocus));
   if(now-lastStatus>150){
+   const relic=$('relic'); relic.hidden=!overTrench(s);
+   if(!relic.hidden){
+    relic.textContent=s.relicFocus?'← 返回鲸群　·　Cynthiacetus':s.gates===3?'✧ Cynthiacetus · 3 / 3':'未知骨缘　'+(s.gates||0)+' / 3　·　联络不同同伴';
+    relic.dataset.progress=String(s.gates||0);
+   }
    $('reserveClock').textContent='◌ '+timeLeft(s.airSeconds)+' / '+s.breathMinutes+' min　'+(answered?'应答已连接':waiting?'信号往返中':'');
    $('strategy').textContent=(s.controlled>=0?names[s.controlled]+' · ':'')+(s.hunt?'围猎 '+s.catches:s.collect?'协作晶体 '+s.crystalCount:s.follow?'跟随 '+names[s.targetMember]:'')+(s.routeStatus?'　'+s.routeStatus:'');
    lastStatus=now;

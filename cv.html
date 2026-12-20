@@ -469,16 +469,31 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/portfolio/penrose.css?v=4">
+<script type="module" src="/assets/portfolio/penrose.mjs?v=4"></script>
 </head><body>
 <header class="portfolio-entry">
-  <div class="portfolio-identity">
-    <div>
-      <p class="portfolio-brand">LiveOrca</p>
-      <h1>Eliguli Han</h1>
-      <p>NYU mathematics and computer science undergraduate</p>
+  <div class="penrose-atlas" id="penrose" role="region" aria-label="Penrose tiling" data-mode="relief">
+  <canvas class="penrose-plot" tabindex="0" role="img" aria-label="Penrose tiling. Five line families generate two rhombi. Lift the vertices onto a curved surface to inspect its Gaussian curvature K and mean curvature H. Drag to rotate. Point to sample the surface."></canvas>
+  <div class="penrose-copy">
+    <div class="penrose-byline"><svg width="26" height="26" viewBox="-15 -15 30 30" aria-hidden="true"><g fill="none" stroke="currentColor"><path id="penrose-ray" d="M0-14 4-6 0 0 -4-6Z"/><use href="#penrose-ray" transform="rotate(72)"/><use href="#penrose-ray" transform="rotate(144)"/><use href="#penrose-ray" transform="rotate(216)"/><use href="#penrose-ray" transform="rotate(288)"/></g></svg> LiveOrca</div>
+    <h1>Eliguli Han</h1>
+    <p class="penrose-bio">NYU undergraduate in mathematics and computer science</p>
+    <div class="penrose-control" hidden>
+      <div class="penrose-caption">Penrose tiling</div>
+      <div class="penrose-choices" role="group" aria-label="Penrose tiling"><button type="button" data-view="plane" aria-pressed="false">Plane</button><button type="button" data-view="relief" aria-pressed="true">Relief</button><button type="button" data-view="curvature" aria-pressed="false">Curvature</button></div>
+      <label class="penrose-bend">Bend <input type="range" min="0" max="100" value="66" step="1"><output>66%</output></label>
+      <p class="penrose-hint">Drag to rotate. Point to sample the surface.</p>
+      <p class="penrose-explain">Five line families generate two rhombi. Lift the vertices onto a curved surface to inspect its Gaussian curvature K and mean curvature H.</p>
     </div>
-    <img src="/assets/kayeka-order-4-icon.png" alt="" width="192" height="192">
   </div>
+  <div class="penrose-tools" hidden>
+    <button type="button" data-pause data-on="Resume motion" data-off="Pause motion" title="Pause motion" aria-label="Pause motion"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+    <button type="button" data-reset aria-label="Reset view" title="Reset view"><svg viewBox="0 0 20 20"><path d="M5 6.3A6.4 6.4 0 1 1 4 12M4 2.6v4.8h4.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <button type="button" data-zoom data-on="Close viewer" data-off="Open geometry viewer" title="Open geometry viewer" aria-label="Open geometry viewer"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+  <div class="penrose-measure" hidden><div class="penrose-key"><span>Negative</span><i></i><span>Positive</span></div><span data-k></span><span data-h></span></div>
+</div>
   <nav id="interactive-projects" aria-label="Featured interactive projects">
     <ul class="entry-projects">
       <li class="entry-game">
@@ -490,6 +505,7 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
             <span aria-hidden="true">Enter the ocean ↗</span>
           </div>
         </a>
+        <a class="penrose-download" href="https://antiterrastrae.app/game53/Antiterrastrae-PC.zip" download="Antiterrastrae-0.0.4-PC.zip"><svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M9 1v10M5 7l4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Download 0.0.4 offline</a>
       </li>
       <li>
         <a class="entry-project" href="/design/megalodon/gallery#native-statistics">
@@ -577,7 +593,7 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 <ul class="portfolio-search-results" id="portfolio-search-results" hidden></ul>
 </div>
 <script defer src="./assets/portfolio-search.js"></script>
-<nav class="section-nav" aria-label="Page sections"><a class="research-pub-link" href="#research-publications">Research Pub.</a><a href="#cv">Research CV</a><a href="#projects">Research projects</a><a href="#special-projects">Special Projects</a><a href="#publications">Research report</a><a href="#manuscripts">Works directory</a><a href="#cynthiacetus-downloads">Cynthiacetus downloads</a><a href="#artworks">Art &amp; interactive work</a><a class="mirror-entry" href="https://eliguli712.github.io/Antiterrastrae/cv.html" target="_blank" rel="noopener">GitHub Pages</a><a class="mirror-entry" href="https://eliguli.vercel.app/cv.html" target="_blank" rel="noopener">Vercel mirror</a><a href="neuroscience.html">Neuroscience</a></nav>
+<nav class="section-nav" aria-label="Page sections"><a href="#penrose" data-search-terms="Penrose tiling differential geometry curvature">Penrose tiling</a><a class="research-pub-link" href="#research-publications">Research Pub.</a><a href="#cv">Research CV</a><a href="#projects">Research projects</a><a href="#special-projects">Special Projects</a><a href="#publications">Research report</a><a href="#manuscripts">Works directory</a><a href="#cynthiacetus-downloads">Cynthiacetus downloads</a><a href="#artworks">Art &amp; interactive work</a><a class="mirror-entry" href="https://eliguli712.github.io/Antiterrastrae/cv.html" target="_blank" rel="noopener">GitHub Pages</a><a class="mirror-entry" href="https://eliguli.vercel.app/cv.html" target="_blank" rel="noopener">Vercel mirror</a><a href="neuroscience.html">Neuroscience</a></nav>
 <main class="sheet" id="cv">
 <header class="masthead">
 <p class="kicker">LiveOrca · Mathematics, Computation &amp; Vertebrate Paleontology</p>

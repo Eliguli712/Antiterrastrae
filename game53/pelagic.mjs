@@ -86,7 +86,7 @@ export function pelagic(U,common){
    gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
   }`,fragmentShader:'varying float fade;void main(){gl_FragColor=vec4(.38,.98,1.,fade);}'}));
  beam.frustumCulled=false;group.add(beam);
- return {group,update(s,school,emitter,camera){
+ return {group,vents,update(s,school,emitter,camera){
   const t=U.t.value;
   rift.visible=U.rift.value>.01;
   if(rift.visible)rift.position.y=-Math.min(6.1,U.floorGap.value*.70);

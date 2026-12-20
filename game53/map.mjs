@@ -66,7 +66,95 @@ export function distanceKm(lon,lat,x,y){
  const a=Math.sin((lat-y)*rad/2)**2+Math.cos(lat*rad)*Math.cos(y*rad)*Math.sin((lon-x)*rad/2)**2;
  return 12742.0176*Math.asin(Math.sqrt(Math.max(0,Math.min(1,a))));
 }
+// Orthographic visible hemisphere, and a Lambert azimuthal equal-area
+// unfolding of the whole sphere. Longitudes wrap across the date line.
+export function sphereFrame(lon0,lat0,equal=false){
+ const p=lat0*rad,s=Math.sin(p),c=Math.cos(p);
+ function forward(lon,lat){
+  const a=wrapLon(lon-lon0)*rad,b=lat*rad,k=Math.cos(b),z=s*Math.sin(b)+c*k*Math.cos(a);
+  if((!equal&&z<0)||z<=-1+1e-12)return [NaN,NaN];
+  const r=equal?1/Math.sqrt(2*(1+z)):1;
+  return [r*k*Math.sin(a),r*(c*Math.sin(b)-s*k*Math.cos(a))];
+ }
+ function inverse(u,v){
+  const r2=u*u+v*v;
+  if(r2>1+1e-10)return null;
+  const h=Math.sqrt(Math.max(0,1-r2)),z=equal?1-2*r2:h,k=equal?2*h:1;
+  return [wrapLon(lon0+Math.atan2(u*k,c*z-s*v*k)/rad),Math.asin(Math.max(-1,Math.min(1,s*z+c*v*k)))/rad];
+ }
+ return {forward,inverse};
+}
+function discMap(canvas,lon,lat,heading,trail,o){
+ const equal=o.projection==='pacific',clon=equal?180:o.centerLon??lon,clat=equal?0:o.centerLat??lat;
+ const ctx=canvas.getContext('2d'),cw=canvas.clientWidth||canvas.width,ch=canvas.clientHeight||canvas.height;
+ const radius=.465*Math.min(cw,ch)*o.zoom,ox=cw/2+o.x,oy=ch/2+o.y;
+ const {forward,inverse}=sphereFrame(clon,clat,equal);
+ const point=(l,p)=>{const [x,y]=forward(l,p);return [ox+radius*x,oy-radius*y]};
+ const geographic=(x,y)=>inverse((x-ox)/radius,(oy-y)/radius);
+ const q=Math.min(o.detail?1.75:.57,(o.detail?1180:420)/cw);
+ const w=Math.max(2,Math.round(cw*q)),h=Math.max(2,Math.round(ch*q));
+ let cache=states.get(canvas);if(!cache){cache={};states.set(canvas,cache)}
+ const id=[w,h,ox,oy,clon,clat,radius,equal].join('/');
+ if(cache.discID!==id){
+  const buf=cache.disc||document.createElement('canvas');buf.width=w;buf.height=h;
+  const g=buf.getContext('2d'),im=g.createImageData(w,h),bytes=im.data,line=new Float32Array(w);
+  for(let j=0;j<h;j++){
+   let last;
+   for(let i=0;i<w;i++){
+    const u=((i+.5)*cw/w-ox)/radius,v=(oy-(j+.5)*ch/h)/radius,geo=inverse(u,v);
+    if(!geo)continue;
+    const z=elevation(...geo),idx=3*Math.min(18000,Math.max(0,Math.round(z+7300))),at=(j*w+i)*4;
+    const west=last??z,north=line[i]||z,limb=Math.sqrt(Math.max(0,1-u*u-v*v));
+    const diffuse=equal?1:.42+.65*Math.max(0,.88*limb+.29*v-.31*u);
+    const slope=Math.max(-27,Math.min(29,(z-.5*west-.5*north)*.021));
+    const coast=(z<0)!==(west<0)||(z<0)!==(north<0);
+    const contour=Math.floor(z/750)!==Math.floor(west/750);
+    for(let c=0;c<3;c++)bytes[at+c]=(lut[idx+c]+slope+(coast?42:contour?9:0))*diffuse+(equal?0:[21,74,105][c]*(1-limb)**4);
+    bytes[at+3]=255;last=z;line[i]=z;
+   }
+  }
+  g.putImageData(im,0,0);cache.disc=buf;cache.discID=id;
+ }
+ ctx.save();ctx.setTransform(canvas.width/cw,0,0,canvas.height/ch,0,0);ctx.clearRect(0,0,cw,ch);
+ const f=Math.min(1,Math.max(.001,o.reveal??1));
+ const disc=()=>{ctx.beginPath();ctx.arc(ox,oy,radius*f,0,Math.PI*2)};
+ disc();ctx.strokeStyle='#9cffee';ctx.lineWidth=1.4;ctx.shadowBlur=14;ctx.shadowColor='#61ceff';ctx.stroke();ctx.shadowBlur=0;ctx.clip();
+ ctx.drawImage(cache.disc,0,0,cw,ch);
+ function curve(coords,color,width){
+  let prev;ctx.beginPath();
+  for(const [a,b] of coords){const xy=point(a,b);
+   if(!Number.isFinite(xy[0])){prev=null;continue}
+   ctx[prev&&Math.hypot(prev[0]-xy[0],prev[1]-xy[1])<radius*.52?'lineTo':'moveTo'](...xy);prev=xy;
+  }
+  ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
+ }
+ const grid=o.zoom>3?10:30;
+ for(let a=-180;a<180;a+=grid)curve(Array.from({length:91},(_,i)=>[a,2*i-90]),'#e9faff36',.65);
+ for(let b=-90+grid;b<90;b+=grid)curve(Array.from({length:181},(_,i)=>[2*i-180,b]),'#e9faff36',.65);
+ if(o.destination){
+  const t=o.destination;ctx.setLineDash([3,5]);
+  curve(Array.from({length:101},(_,i)=>[lon+wrapLon(t.lon-lon)*i/100,lat+(t.lat-lat)*i/100]),'#ffcf82',1.6);ctx.setLineDash([]);
+ }
+ curve(trail.slice(-600).map(t=>[t.lon??t[0],t.lat??t[1]]),'#ffe1a6',1.6);
+ const pins=[];
+ for(const m of o.markers){
+  const [x,y]=point(m.lon,m.lat);if(!Number.isFinite(x+y)||x<0||y<0||x>cw||y>ch)continue;
+  pins.push({...m,x,y});ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fillStyle='#a4ffe3';ctx.fill();
+  if(cw>560||o.zoom>1.4){ctx.font='12px system-ui';ctx.fillStyle='#f3f8ed';ctx.strokeStyle='#082438';ctx.lineWidth=3;ctx.strokeText(m.name,x+7,y-5);ctx.fillText(m.name,x+7,y-5)}
+ }
+ const [x,y]=point(lon,lat);
+ if(Number.isFinite(x+y)){
+  const up=point(lon+.001*Math.sin(heading)/Math.max(.01,Math.cos(lat*rad)),lat+.001*Math.cos(heading));
+  ctx.translate(x,y);ctx.rotate(Math.atan2(up[0]-x,y-up[1])||0);ctx.strokeStyle='#ffd591';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffeac0';ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(4,5);ctx.lineTo(0,3);ctx.lineTo(-4,5);ctx.fill();
+ }
+ ctx.restore();canvas.dataset.projection=o.projection;
+ return {...coastFrame(lon,lat),point,geographic,pins,scale:2*radius};
+}
+
 export function drawMap(canvas,lon,lat,heading=0,trail=[],options={}){
+ if(options.projection&&options.projection!=='hammer')return discMap(canvas,lon,lat,heading,trail,options);
+ canvas.dataset.projection='hammer';
  const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
  if(!w||!h)return;
  // Compensate nonuniform CSS scaling so the ellipse always has a 2:1 aspect.

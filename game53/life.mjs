@@ -2,6 +2,7 @@
 // uses the reversible voyage clock. Individual fish retain their own body cues.
 import * as T from '../design/megalodon/vendor/three.module.js';
 import {clouds} from './ancestral.mjs';
+import {fishCount,fishPose,fishWater,nursery} from './ecology.mjs';
 const tau=2*Math.PI,clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
 const attr=(a,n)=>new T.Float32BufferAttribute(a,n);
 function fishGeometry(){
@@ -21,71 +22,63 @@ function fishGeometry(){
  g.setAttribute('position',attr(v,3));g.setIndex(idx);g.computeVertexNormals();return g;
 }
 export function createShoal(U,random,common){
- const count=124,g=fishGeometry(),coordinates=new Float32Array(count*4),movement=new Float32Array(count*4);
- const school=Array.from({length:count},(_,id)=>({group:id%4,a:random(),b:random(),c:random(),phase:random()*tau,size:.39+.52*random()}));
- const pose=new T.InstancedBufferAttribute(coordinates,4).setUsage(T.DynamicDrawUsage);
- const motion=new T.InstancedBufferAttribute(movement,4).setUsage(T.DynamicDrawUsage);
- g.setAttribute('pose',pose);g.setAttribute('motion',motion);g.instanceCount=count;
+ const g=fishGeometry(),all=Array.from({length:fishCount},(_,id)=>({
+  id,group:id%4,size:.245+.14*random(),silver:.78+.42*random()
+ })),school=[],fallback=nursery();
+ const stream=(name,n)=>{
+  const buffer=new T.InstancedBufferAttribute(new Float32Array(fishCount*n),n).setUsage(T.DynamicDrawUsage);
+  g.setAttribute(name,buffer);return buffer;
+ };
+ const pose=stream('pose',4),motion=stream('motion',4),state=stream('state',2);g.instanceCount=0;
  const m=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:common+`
- attribute vec4 pose,motion;varying vec3 P,N,W;
+ attribute vec4 pose,motion;attribute vec2 state;
+ varying vec3 P,N,W;varying vec2 signal;
  void main(){
-  vec3 p=position;P=p;
-  p.z+=.18*sin(p.x*6.+motion.z)*smoothstep(.05,.73,-p.x);
-  vec2 shift=vec2(motion.x,motion.y);
-  mat2 turn=mat2(shift.x,shift.y,-shift.y,shift.x);
-  p.y+=p.x*motion.w;
-  p.xz=turn*p.xz;
-  W=pose.xyz+p*pose.w;N=normal;N.xz=turn*N.xz;
+  vec3 p=position;P=p;signal=state;
+  float flex=smoothstep(.01,.71,-p.x);
+  float stroke=(.13+.084*state.x)*sin(6.*p.x+motion.z)*flex;
+  p.z+=stroke;
+  mat2 turn=mat2(motion.x,motion.y,-motion.y,motion.x);
+  float angle=motion.w;
+  mat2 tilt=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
+  p.xy=tilt*p.xy;p.xz=turn*p.xz;
+  W=pose.xyz+p*pose.w;
+  N=normal;N.x+=stroke*N.z;
+  N.xy=tilt*N.xy;N.xz=turn*N.xz;
   gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);
  }`,fragmentShader:common+`
- varying vec3 P,N,W;
+ varying vec3 P,N,W;varying vec2 signal;
  void main(){
+  if(W.y>depth-.08||crawl>.01)discard;
   vec3 n=normalize(N),v=normalize(cameraPosition-W);
-  float spec=pow(max(0.,dot(n,normalize(v+vec3(.5,.7,.23)))),12.);
-  vec3 c=mix(vec3(.38,.70,.70),vec3(.018,.095,.141),smoothstep(-.12,.11,P.y));
-  c+=vec3(.51,.85,.86)*spec*.75;
-  c+=vec3(.36,.58,.50)*(1.-smoothstep(.0,.014,abs(P.y-.015)))*smoothstep(-.44,-.28,P.x);
-  c*=1.-.9*(1.-smoothstep(.012,.030,length(P.xy-vec2(.31,.04))));
-  float d=length(cameraPosition-W);c*=shade;
-  c+=vec3(.22,.83,.99)*exp(-abs(length(W)-ping*14.)*1.6);
+  n=faceforward(n,-v,n);
+  float spec=pow(max(0.,dot(n,normalize(v+vec3(.5,.7,.23)))),14.);
+  float flash=pow(1.-abs(dot(n,v)),2.)*(.43+.48*signal.x);
+  vec3 c=mix(vec3(.63,.82,.88),vec3(.014,.107,.145),smoothstep(-.11,.105,P.y));
+  float stripe=1.-smoothstep(.004,.021+min(.03,fwidth(P.y)),abs(P.y-.009));
+  c+=vec3(.39,.56,.52)*stripe*smoothstep(-.42,-.25,P.x);
+  c+=vec3(.73,.92,.99)*(spec+.56*flash)*signal.y;
+  float eye=length(P.xy-vec2(.318,.032));
+  c=mix(c,vec3(.9,.94,.78),1.-smoothstep(.028,.038,eye));
+  c*=1.-.97*(1.-smoothstep(.013,.023,eye));
+  float d=length(cameraPosition-W);c*=shade*signal.y;
+  c+=vec3(.22,.83,.99)*exp(-abs(length(W-vec3(2.61,.24,0.))-ping*14.)*1.6);
   gl_FragColor=vec4(veil(c,d,W.y/max(d,1.)),1.);
  }`});
- const mesh=new T.Mesh(g,m);mesh.frustumCulled=false;
+ const mesh=new T.Mesh(g,m);mesh.frustumCulled=false;mesh.name='Sardines';
  return {mesh,school,update(s){
-  const t=U.t.value,travel=U.travel.value;
-  const flee=Math.max(0,1-Math.abs(U.ping.value-.62)*1.16)+.84*U.hit.value;
-  const groupCenters=[
-   [9*Math.sin(.144*t)+3.2,1.6+.9*Math.sin(.33*t),-7.5,1],
-   [4.6+5.1*Math.cos(.11*t),-1.35+.54*Math.sin(.21*t),-9.9,-1],
-   [14+.5*Math.cos(.32*t),1.6*Math.sin(.12*t),2.5,1],
-   [14+7*Math.sin(.21*t),.2+Math.cos(.22*t),-1.3,-1]
-  ];
-  const n=s.river?54:s.deep?70:count;g.instanceCount=n;
-  if(s.eco?.fish){
-   const dt=clamp(s.seconds-s.eco.clock,0,.1),fish=s.eco.fish;
-   for(let i=0;i<n;i++){
-    const j=6*i,f=school[i],vx=fish[j+3],vy=fish[j+4],vz=fish[j+5];
-    f.x=fish[j]+vx*dt;f.y=Math.min(s.depth-.28,fish[j+1]+vy*dt);f.z=fish[j+2]+vz*dt;
-    const a=Math.atan2(vz,.46+vx),power=Math.hypot(vx,vy,vz);
-    coordinates.set([f.x,f.y,f.z,f.size],4*i);
-    movement.set([Math.cos(a),Math.sin(a),f.phase+6.5*t+power*.72,clamp(vy*.3,-.55,.55)],4*i);
-   }
-   pose.needsUpdate=motion.needsUpdate=true;return;
+  const eco=s.eco??fallback,dt=clamp((s.seconds??0)-eco.clock,0,.1),w=fishWater(s);
+  school.length=0;
+  if(w.wet)for(let i=0;i<fishCount;i++){
+   const f=fishPose(eco,i,w,dt,all[i]);if(!f)continue;
+   const j=school.length;school.push(f);
+   const yaw=Math.atan2(f.vz,f.vx),pitch=clamp(Math.atan2(f.vy,Math.hypot(f.vx,f.vz)),-.79,.79);
+   pose.setXYZW(j,f.x,f.y,f.z,f.size);
+   motion.setXYZW(j,Math.cos(yaw),Math.sin(yaw),f.beat,pitch);
+   state.setXY(j,f.alarm,f.silver);
   }
-  for(let j=0;j<n;j++){
-   const f=school[j],row=groupCenters[f.group],r=f.phase,dir=row[3];
-   let x=row[0]+(f.a-.5)*8+.62*Math.sin(r+t*.57)+Math.cos(.02*travel+r)*.64,
-       y=row[1]+(f.b-.5)*2.15+1.06*Math.sin(f.a*2+.55*t)+flee*(f.b-.5)*3.8,
-       z=row[2]+(f.c-.5)*3.23+.72*Math.sin(.36*t+r*.18)+flee*2.5*(f.c-.52);
-   if(f.group>=2){const tmp=x;x=10+(f.c-.5)*5+.72*Math.sin(.21*t+r)+6.*(f.group-2);z=row[2]+(tmp-row[0])*1.25+4.*Math.cos(.15*t+f.group)}
-   y=Math.min(y,s.depth-.58-f.c*.93);
-   const toward=Math.exp(-.17*(x*x+y*y+z*z));
-   y+=toward*1.6*Math.sign(y||1);z+=toward*2.86*Math.sign(z||1);
-   const angle=(f.group<2?0:Math.PI*.5)+(dir==-1?Math.PI:0)+.12*Math.cos(t*.65+r*.50)+.25*Math.sin(t*.38+f.group*1.4)+flee*(f.c-.42);
-   f.x=x;f.y=y;f.z=z;
-   coordinates.set([x,y,z,f.size],4*j);movement.set([Math.cos(angle),Math.sin(angle),r+6.5*t+flee*1.9,.075*Math.cos(t*.68+r)],4*j);
-  }
-  pose.needsUpdate=motion.needsUpdate=true;
+  g.instanceCount=school.length;mesh.visible=school.length>0;
+  pose.needsUpdate=motion.needsUpdate=state.needsUpdate=true;
  }};
 }
 // Ribbon stems, pneumatic floats and staggered blades are made from one indexed
@@ -145,7 +138,9 @@ export function ancestralShoal(U,common){
    void main(){
     vec3 p=position;
     p.y+=.12*sin(p.x*1.04+t*3.)*smoothstep(0.,3.,-p.x);
-    vec4 w=modelMatrix*vec4(p,1.);float pressure=exp(-abs(length(w.xyz)-ping*14.)*.49);
+    vec4 w=modelMatrix*vec4(p,1.);
+    if(w.y>=depth-.12){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=1.;return;}
+    float pressure=exp(-abs(length(w.xyz)-ping*14.)*.49);
     opacity=(.52*echo+.85*pressure+.31*deep)*(.45+.55*sin(t*1.5+p.x*.61)*sin(t*1.5+p.x*.61));
     gl_Position=projectionMatrix*viewMatrix*w;
     gl_PointSize=pixel*clamp(45./gl_Position.w,1.6,4.9);
@@ -155,7 +150,7 @@ export function ancestralShoal(U,common){
   const obj=new T.Points(g,mat);obj.name=id;obj.frustumCulled=false;group.add(obj);instances.push(obj);
  }
  return {group,update(s){
-  group.visible=U.echo.value>.01||U.ping.value<3||s.deep;
+  group.visible=!s.crawling&&!s.river&&s.depth>5&&(U.echo.value>.01||U.ping.value<3||s.deep);
   if(!group.visible)return;
   const t=U.t.value;
   instances[0].position.set(1.7+4*Math.sin(.105*t),1.49+.5*Math.cos(.3*t),-14.6);

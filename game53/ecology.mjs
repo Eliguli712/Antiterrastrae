@@ -9,6 +9,7 @@ const dot=(x,y,z)=>Math.sqrt(x*x+y*y+z*z);
 function random(e){e.seed=(Math.imul(e.seed,1664525)+1013904223)>>>0;return e.seed/4294967296}
 export function nursery(){
  const e={clock:0,seed:0x86aa,fish:new Float32Array(fishCount*6),pod:[],agents:[],nextChoice:0,
+  absent:new Float32Array(fishCount),alarm:new Float32Array(fishCount),beat:new Float32Array(fishCount),
   crystal:{x:12,y:.3,z:1.1},retrieved:0,contact:0,foodDelay:0,training:0};
  for(let i=0;i<7;i++){
   e.agents.push({q:new Float32Array(18),choice:i%3,state:-1,reward:0});
@@ -17,7 +18,7 @@ export function nursery(){
   }
  }
  for(let i=0;i<fishCount;i++){
-  const o=origins[i%4];
+  const o=origins[i%4];e.beat[i]=(2.39996*i)%(2*Math.PI);
   e.fish.set([o[0]+(random(e)-.5)*7,o[1]+(random(e)-.5)*2.5,o[2]+(random(e)-.5)*3,
    .42*(random(e)-.5),0,.45*(random(e)-.5)],6*i);
  }
@@ -35,18 +36,165 @@ function policy(e,j,state,reward){
  else for(let k=0;k<3;k++)if(q[b+k]>q[b+choice])choice=k;
  e.agents[j]={q,choice,state,reward};
 }
-function centres(fish){
+function centres({fish,absent}){
+ const totals=[0,0,0,0];
  const list=origins.map(()=>[0,0,0,0,0,0]);
  for(let i=0;i<fishCount;i++){
-  const a=list[i%4];for(let j=0;j<6;j++)a[j]+=fish[6*i+j]*4/fishCount;
+  if(absent[i]>0)continue;
+  const a=list[i%4];totals[i%4]++;for(let j=0;j<6;j++)a[j]+=fish[6*i+j];
  }
- return list;
+ return list.map((a,i)=>a.map(x=>x/Math.max(1,totals[i])));
+}
+// Keep the full fish (including a rotating forked tail) in the wet volume.
+// Local coordinates are referenced to the sea, never to the airborne animal.
+// The central reef is capped at -2.1 m in scene.mjs and river banks start
+// 5 m from this same winding centreline. Size <= .385 m per mesh unit.
+export function fishWater(s){
+ const travel=(s.distance??(s.time??s.seconds??0)*(s.speed||0))/(s.travelScale||1);
+ const bottom=s.bottom??4000,depth=s.depth??0;
+ const high=Math.min(7,depth-.75),low=Math.max(s.river?-2.62:-1.67,depth-bottom+.52);
+ return {travel,low,high,wet:!s.crawling&&high>low+.08,river:s.river,shore:s.shore>0};
+}
+function confine(f,w){
+ const r=Math.hypot(f.x,f.z);
+ if(r>16.5){
+  const nx=f.x/r,nz=f.z/r,d=Math.max(0,nx*f.vx+nz*f.vz);
+  f.x=16.5*nx;f.z=16.5*nz;f.vx-=1.3*d*nx;f.vz-=1.3*d*nz;
+ }
+ let zMin=w.shore?-10.2:-16.5,zMax=16.5;
+ if(w.river){
+  const centre=-1.9*Math.sin((f.x+w.travel)*.092);
+  zMin=centre-4.25;zMax=centre+4.25;
+ }
+ if(f.z<zMin){f.z=zMin;f.vz=.33*Math.abs(f.vz)}
+ if(f.z>zMax){f.z=zMax;f.vz=-.33*Math.abs(f.vz)}
+ if(f.y>w.high){f.y=w.high;f.vy=-.34*Math.abs(f.vy)}
+ if(f.y<w.low){f.y=w.low;f.vy=.34*Math.abs(f.vy)}
+ return f;
+}
+// Shared by capture testing, sonar and rendering, including the interval
+// between fixed simulation ticks. A consumed fish has no spatial proxy.
+export function fishPose(e,id,w,dt=0,f={}){
+ if(!w.wet||e.absent[id]>0)return null;
+ const a=e.fish,i=id*6;
+ f.id=id;f.vx=a[i+3];f.vy=a[i+4];f.vz=a[i+5];f.alarm=e.alarm[id];
+ f.x=a[i]+dt*f.vx;f.y=a[i+1]+dt*f.vy;f.z=a[i+2]+dt*f.vz;
+ f.beat=e.beat[id]+dt*(7.4+Math.hypot(f.vx,f.vy,f.vz)*4.5);
+ return confine(f,w);
+}
+export const podScale=[.74,.93,.55];
+function mouths(s,e){
+ const yaw=-.31*(s.turn||0)+.041*Math.cos(.4*(s.time??s.seconds));
+ const tilt=.67*(s.pitch||0)+.016*Math.cos(s.phase-.28);
+ const front=2.59*Math.cos(tilt);
+ const jaws=[{x:front*Math.cos(yaw),y:-.27+2.59*Math.sin(tilt),z:-front*Math.sin(yaw),id:-1}];
+ if(s.pod)for(const [j,p] of e.pod.entries()){
+  if(p.leap>0)continue;
+  const angle=Math.atan2(p.vz,Math.max(1.4,s.speed+p.vx)),pitch=clamp(p.vy*.19,-.39,.39);
+  const d=2.59*podScale[j]*Math.cos(pitch);
+  jaws.push({x:p.x+d*Math.cos(angle),y:p.y+2.59*podScale[j]*Math.sin(pitch)-.13*podScale[j],
+             z:p.z+d*Math.sin(angle),id:j});
+ }
+ return jaws;
+}
+// Short-range repulsion in all directions. For social stimuli we attend to
+// up to seven closest neighbours ahead or beside the fish within 2.35 m.
+// Read only the preceding tick, so a startle cannot cross a school instantly.
+function schoolStep(s,old,e,hunt,helpers){
+ const w=fishWater(s),dt=substep,t=e.clock;
+ const jaws=mouths(s,e),near=new Int16Array(7),dist=new Float32Array(7);
+ const live=Array.from({length:fishCount},(_,i)=>fishPose(old,i,w));
+ const canTake=w.wet&&hunt&&helpers>=2&&e.foodDelay<=0&&!(s.airHeight>0);
+ let prey=-1,assailant=-1,closest=Infinity;
+ for(let i=0;i<fishCount;i++){
+  const a=i*6,k=i%4,f=live[i];
+  if(!f){
+   if(w.wet&&old.absent[i]>0){
+    e.absent[i]=Math.max(0,old.absent[i]-dt);
+    if(!e.absent[i]){
+     const [x,y,z]=origins[k];
+     const spawn=confine({x:12+random(e)*3,y:y+random(e)-.5,z:z+2*random(e)-1,vx:-1.1,vy:0,vz:0},w);
+     e.fish.set([spawn.x,spawn.y,spawn.z,spawn.vx,0,0],a);e.alarm[i]=0;
+    }
+   }
+   continue;
+  }
+  let {x,y,z,vx,vy,vz}=f;
+  const speed=Math.hypot(vx,vy,vz);
+  let ax=0,ay=0,az=0,n=0;
+  for(let j=0;j<fishCount;j++){
+   const b=live[j];if(i===j||!b)continue;
+   const dx=b.x-x,dy=b.y-y,dz=b.z-z,d2=dx*dx+dy*dy+dz*dz;
+   if(d2>5.5225)continue;
+   if(d2<.30){
+    const repulse=11*(.30-d2)/Math.sqrt(.001+d2);
+    ax-=dx*repulse;ay-=dy*repulse;az-=dz*repulse;
+   }
+   if(dx*vx+dy*vy+dz*vz<-.74*speed*Math.sqrt(d2))continue;
+   let at=n;
+   while(at>0&&d2<dist[at-1]){
+    if(at<7){near[at]=near[at-1];dist[at]=dist[at-1]}
+    --at;
+   }
+   if(at<7){near[at]=j;dist[at]=d2;n=Math.min(7,n+1)}
+  }
+  let signal=old.alarm[i]*.75;
+  const action=e.agents[3+k].choice;
+  for(let j=0;j<n;j++){
+   const b=live[near[j]],cohere=action===1?1.75:1.18;
+   signal=Math.max(signal,b.alarm*(.88-.038*dist[j]));
+   const align=1.37+.65*b.alarm;
+   ax+=(cohere*(b.x-x)+align*(b.vx-vx))/n;
+   ay+=(cohere*(b.y-y)+align*(b.vy-vy))/n;
+   az+=(cohere*(b.z-z)+align*(b.vz-vz))/n;
+  }
+  for(const jaw of jaws){
+   if(jaw.id===-1&&s.airHeight>.12)continue;
+   const dx=x-jaw.x,dy=y-jaw.y,dz=z-jaw.z,d=Math.hypot(dx,dy,dz);
+   const intensity=clamp(1-d/3.2,0,1);
+   signal=Math.max(signal,intensity);
+   const flee=(hunt?5.4:3.7)*intensity*intensity/(d+.12);
+   ax+=dx*flee;ay+=dy*flee;az+=dz*flee;
+  }
+  const radius=dot(x-2.61,y-.24,z);
+  if(s.sonar>=0&&s.sonar<1.7)signal=Math.max(signal,1-Math.abs(radius-14*s.sonar)/1.3);
+  signal=Math.max(signal,Math.max(s.splash||0,s.hit||0)*Math.max(0,1-radius/10));
+  e.alarm[i]=signal=clamp(signal,0,1);
+  // A weak food/current field prevents isolated fish drifting out of view.
+  // Predators cannot attract fish by enabling the hunting control.
+  const [sx,sy,sz]=origins[k],seek=n?.18:.44;
+  const tx=sx+3.3*Math.sin(t*.19+k*1.7),ty=clamp(sy+.77*Math.cos(t*.41+k),w.low+.05,w.high-.05);
+  const tz=w.river?-1.9*Math.sin((w.travel+x)*.092)+(k-1.5)*1.51:sz+1.9*Math.cos(.23*t+k);
+  ax+=seek*(tx-x)+.13*(s.flow||0)+.16*Math.sin(i*2.3+t);
+  az+=seek*(tz-z)-.18*(s.turn||0)*x+.16*Math.cos(i*3.1+t*.81);
+  ay+=.42*(ty-y)-.16*(s.verticalFlow||0)-signal*(action===2?1.3:.4);
+  ay+=2.8*Math.max(0,.38+w.low-y)-3.8*Math.max(0,y-w.high+.45);
+  const cruise=.74+signal*1.83;
+  const thrust=1.52*(cruise-speed)/Math.max(speed,.15);
+  vx+=dt*(ax+vx*thrust);vy+=dt*(ay+vy*(thrust-.53));vz+=dt*(az+vz*thrust);
+  const cap=Math.min(1,(1.61+1.66*signal)/Math.max(.01,Math.hypot(vx,vy,vz)));
+  vx*=cap;vy*=cap;vz*=cap;
+  const moved=confine({x:x+vx*dt,y:y+vy*dt,z:z+vz*dt,vx,vy,vz},w);
+  e.fish.set([moved.x,moved.y,moved.z,moved.vx,moved.vy,moved.vz],a);
+  e.beat[i]=(old.beat[i]+dt*(7.4+4.5*speed))%(2*Math.PI);
+  if(canTake)for(const jaw of jaws){
+   const d=dot(moved.x-jaw.x,moved.y-jaw.y,moved.z-jaw.z);
+   if(d<closest&&d<.86*(jaw.id<0?1:podScale[jaw.id])+.15){
+    closest=d;prey=i;assailant=jaw.id;
+   }
+  }
+ }
+ if(prey>=0){
+  e.absent[prey]=7+3*random(e);e.contact=.95;e.foodDelay=1.65;s.catches++;
+  e.lastCaught={id:prey,by:assailant,distance:closest,clock:t};
+ }
+ return prey;
 }
 const substep=.1;
 function advance(s,old){
  const e={...old,clock:old.clock+substep,agents:old.agents.slice(),pod:old.pod.map(p=>({...p})),
-   crystal:{...old.crystal},fish:new Float32Array(old.fish.length)};
- const t=e.clock,dt=substep,c=centres(old.fish),pack=s.pod||s.hunt||s.collect;
+   crystal:{...old.crystal},fish:old.fish.slice(),alarm:old.alarm.slice(),absent:old.absent.slice(),beat:old.beat.slice()};
+ const t=e.clock,dt=substep,c=centres(old),pack=s.pod||s.hunt||s.collect;
  const low=-Math.max(1.1,Math.min(10,(s.bottom??50)-s.depth-1.1)),high=Math.min(8,s.depth-.74);
  const highPod=Math.max(low,high-.18),target=s.collect?e.crystal:{x:c[0][0],y:c[0][1],z:c[0][2]};
  const hunt=s.hunt&&!s.collect,bearing=s.turn||0;
@@ -76,12 +224,32 @@ function advance(s,old){
   }else if(signal&&j===s.targetMember){
    x=4.6;z=3.6*side;y=.1;
   }
+  // One hunter runs an intercept while the others contain the shoal.
+  // Lock a real target for a short chase rather than aiming at empty water.
+  const chase=hunt&&j===Math.floor(t/6)%3&&e.foodDelay<=0;
+  if(chase){
+   const w=fishWater(s);
+   let best=Infinity,prey;
+   for(let i=0;i<fishCount;i+=4){
+    const f=fishPose(old,i,w);if(!f)continue;
+    const d=dot(f.x-p.x-2.59*podScale[j],f.y-p.y,f.z-p.z);
+    const bias=p.prey===i?-.85:0;
+    if(d+bias<best){best=d+bias;prey=f}
+   }
+   if(prey){
+    p.prey=prey.id;
+    x=prey.x+.51*prey.vx-2.5*podScale[j];
+    y=prey.y+.4*prey.vy+.11;
+    z=prey.z+.32*prey.vz;
+   }
+  }else p.prey=-1;
   for(let k=0;k<3;k++)if(k!==j){
    const b=old.pod[k],dx=p.x-b.x,dz=p.z-b.z,d=Math.hypot(dx,dz);
-   if(d<4.7){x+=(4.7-d)*dx/(.1+d);z+=(4.7-d)*dz/(.1+d)}
+   const gap=chase?2.2:4.7;
+   if(d<gap){x+=(gap-d)*dx/(.1+d);z+=(gap-d)*dz/(.1+d)}
   }
   if(s.river)z=clamp(z,-4.9,4.9);
-  const steer=(v,delta)=>v+clamp(1.5*delta-1.87*v,-5.2,5.2)*dt;
+  const steer=(v,delta)=>v+dt*(chase?clamp(5.2*delta-3.2*v,-7.3,7.3):clamp(1.5*delta-1.87*v,-5.2,5.2));
   p.vx=steer(p.vx,x-p.x);p.vz=steer(p.vz,z-p.z-.19*bearing*p.x);p.vy=steer(p.vy,y-p.y);
   p.x+=p.vx*dt;p.z+=p.vz*dt;p.y=clamp(p.y+p.vy*dt,low,highPod);
   if((p.y===highPod&&p.vy>0)||(p.y===low&&p.vy<0))p.vy=0;
@@ -89,14 +257,13 @@ function advance(s,old){
   const elapsed=s.breachAge-.42*(j+1);
   p.leap=elapsed>0&&s.depth<1.9?Math.max(0,(s.launchSpeed*.87-j*.24)*elapsed-4.905*elapsed*elapsed):0;
  }
- const captured=hunt&&helpers>=2&&range<2.85&&e.foodDelay<=0;
- if(captured){s.catches++;e.contact=.95;e.foodDelay=4.2}
+ const captured=schoolStep(s,old,e,hunt,helpers);
  e.helpers=helpers;
  for(let group=0;group<4;group++){
   const [x,y,z]=c[group],danger=dot(x-2.5,y,z);
   if(choice){
    const last=old.agents[3+group].danger??danger;
-   const reward=clamp(.1*(danger-last),-.7,.7)-.8*Number(captured&&group===0)-.08*Number(danger<4);
+   const reward=clamp(.1*(danger-last),-.7,.7)-.8*Number(captured>=0&&group===captured%4)-.08*Number(danger<4);
    policy(e,group+3,(pulse>.18?4:hunt?2:0)+Number(danger<6),reward);
    e.agents[group+3].danger=danger;
   }
@@ -104,41 +271,6 @@ function advance(s,old){
  if(choice)e.nextChoice=t+1.18;
  s.qEpisodes=e.training;
  s.podRole=e.pod[s.targetMember>=0&&s.targetMember<3?s.targetMember:0].role;
- // Reynolds-style alignment/cohesion and short-range separation. Four evenly
- // spaced neighbours per fish bound complexity on mobile.
- for(let i=0;i<fishCount;i++){
-  const at=6*i,k=i%4,f=old.fish,swarm=c[k],action=e.agents[3+k].choice;
-  let x=f[at],y=f[at+1],z=f[at+2],vx=f[at+3],vy=f[at+4],vz=f[at+5];
-  const packHunt=hunt&&k===0,focus=packHunt&&e.foodDelay<=0;
-  const [sx,sy,sz]=origins[k];
-  const tx=focus?2.58:sx+4.8*Math.sin(t*.19+k*1.7);
-  const ty=focus?-.26:sy+.97*Math.cos(t*.41+k);
-  const tz=focus?0:sz+2.2*Math.cos(t*.23+k);
-  const loose=action===1?.49:.28;
-  let ax=(tx-x)*(focus?1.24:.20)+loose*(swarm[0]-x)+.28*(swarm[3]-vx);
-  let ay=(ty-y)*(focus?1.5:.52)+.44*(swarm[1]-y)+.32*(swarm[4]-vy);
-  let az=(tz-z)*(focus?1.24:.29)+loose*(swarm[2]-z)+.28*(swarm[5]-vz);
-  for(let j=1;j<=4;j++){
-   const b=((i+4*j)%fishCount)*6,dx=x-f[b],dy=y-f[b+1],dz=z-f[b+2];
-   const weight=Math.max(0,1.25-dx*dx-dy*dy-dz*dz)*1.6;
-   ax+=weight*dx;ay+=weight*dy;az+=weight*dz;
-  }
-  const dist=dot(x-2.34,y,z),flight=(pulse+s.hit+.36)*(action===0?2.7:1.9)*Math.max(0,1-dist/8);
-  ax+=flight*(x-2.34)/(dist+.1)+.41*Math.sin(t+i*.98);
-  az+=flight*z/(dist+.1)+.52*Math.cos(.77*t+i*.41);
-  ay+=(action===2?-.54:0)*flight+.36*Math.sin(.93*t+i*.78);
-  if(pack){
-   for(const b of e.pod){
-    const dx=x-b.x,dy=y-b.y,dz=z-b.z,d=dx*dx+dy*dy+dz*dz;
-    const w=Math.max(0,1-d*.079)*.85;ax+=w*dx;ay+=w*dy;az+=w*dz;
-   }
-  }
-  vx=clamp(.91*vx+ax*dt,-4.6,4.6);vy=clamp(.88*vy+ay*dt,-2.8,2.8);vz=clamp(.91*vz+az*dt,-4.6,4.6);
-  x+=vx*dt;y=clamp(y+vy*dt,low,high);z+=vz*dt;
-  if(s.river)z=clamp(z,-5.9,5.9);
-  if(captured&&k===0){x=10+5*random(e);z=-9+5*random(e);vx=-1;}
-  e.fish[at]=x;e.fish[at+1]=y;e.fish[at+2]=z;e.fish[at+3]=vx;e.fish[at+4]=vy;e.fish[at+5]=vz;
- }
  const orb=e.crystal;
  if(s.collect){
   orb.x-=dt*(.58+.39*s.speed);orb.y=clamp(orb.y-dt*.39*orb.y,low,high);

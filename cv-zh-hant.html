@@ -13,11 +13,14 @@
   <link rel="alternate" hreflang="zh-Hant" href="https://liveorca.com/cv-zh-hant">
   <link rel="alternate" hreflang="x-default" href="https://liveorca.com/">
   <link rel="stylesheet" href="./assets/portfolio/cv-locales.css?v=20261219">
+<link rel="stylesheet" href="/assets/portfolio/penrose.css?v=4">
+<script type="module" src="/assets/portfolio/penrose.mjs?v=4"></script>
 </head>
 <body>
   <main class="cv-locale">
     <nav aria-label="語言" class="cv-locale-actions">
       <a class="cv-game" href="https://antiterrastrae.app/" aria-label="進入 Antiterrastrae 遊戲">Antiterrastrae ↗</a>
+      <a class="penrose-download" href="https://antiterrastrae.app/game53/Antiterrastrae-PC.zip" download="Antiterrastrae-0.0.4-PC.zip"><svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M9 1v10M5 7l4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>下載 0.0.4 離線版</a>
       <a href="https://liveorca.com/" lang="en" hreflang="en">English</a>
       <a href="https://liveorca.com/cv-de" lang="de" hreflang="de">Deutsch</a>
       <a href="https://liveorca.com/cv-el" lang="el" hreflang="el">Ἑλληνικά</a>
@@ -25,7 +28,27 @@
       <a href="https://liveorca.com/cv-zh-hant" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a>
     </nav>
     <header>
-      <h1>Eliguli Han</h1>
+<div class="penrose-atlas" id="penrose" role="region" aria-label="彭羅斯鋪砌" data-mode="relief">
+  <canvas class="penrose-plot" tabindex="0" role="img" aria-label="彭羅斯鋪砌. 五組平行線生成兩種菱形。把頂點提升到曲面上，觀察各點的高斯曲率 K 和平均曲率 H。 拖曳旋轉，點選曲面查看局部曲率。"></canvas>
+  <div class="penrose-copy">
+    <div class="penrose-byline"><svg width="26" height="26" viewBox="-15 -15 30 30" aria-hidden="true"><g fill="none" stroke="currentColor"><path id="penrose-ray" d="M0-14 4-6 0 0 -4-6Z"/><use href="#penrose-ray" transform="rotate(72)"/><use href="#penrose-ray" transform="rotate(144)"/><use href="#penrose-ray" transform="rotate(216)"/><use href="#penrose-ray" transform="rotate(288)"/></g></svg> LiveOrca</div>
+    <h1>Eliguli Han</h1>
+    <p class="penrose-bio">紐約大學數學與電腦科學本科生</p>
+    <div class="penrose-control" hidden>
+      <div class="penrose-caption">彭羅斯鋪砌</div>
+      <div class="penrose-choices" role="group" aria-label="彭羅斯鋪砌"><button type="button" data-view="plane" aria-pressed="false">平面</button><button type="button" data-view="relief" aria-pressed="true">浮雕</button><button type="button" data-view="curvature" aria-pressed="false">曲率</button></div>
+      <label class="penrose-bend">彎曲度 <input type="range" min="0" max="100" value="66" step="1"><output>66%</output></label>
+      <p class="penrose-hint">拖曳旋轉，點選曲面查看局部曲率。</p>
+      <p class="penrose-explain">五組平行線生成兩種菱形。把頂點提升到曲面上，觀察各點的高斯曲率 K 和平均曲率 H。</p>
+    </div>
+  </div>
+  <div class="penrose-tools" hidden>
+    <button type="button" data-pause data-on="繼續動畫" data-off="暫停動畫" title="暫停動畫" aria-label="暫停動畫"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+    <button type="button" data-reset aria-label="重設視角" title="重設視角"><svg viewBox="0 0 20 20"><path d="M5 6.3A6.4 6.4 0 1 1 4 12M4 2.6v4.8h4.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <button type="button" data-zoom data-on="關閉大圖" data-off="放大幾何視圖" title="放大幾何視圖" aria-label="放大幾何視圖"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+  <div class="penrose-measure" hidden><div class="penrose-key"><span>負曲率</span><i></i><span>正曲率</span></div><span data-k></span><span data-h></span></div>
+</div>
       <p class="cv-locale-affiliation">紐約大學文理學院 · 數學與電腦科學本科</p>
       <p>我在紐約大學（NYU）文理學院學習數學和電腦科學。在 LiveOrca 上，我將脊椎動物古生物學、數值力學與科學視覺化結合於獨立研究。</p>
       <p class="cv-locale-actions">

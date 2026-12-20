@@ -5,7 +5,7 @@ void main(){q=uv;gl_Position=vec4(position.xy,1.,1.);}`;
 export function atmosphere(U,common){
  const m=new T.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:U,vertexShader:quad,fragmentShader:common+`
  varying vec2 q;
- uniform float aspect,angle,crossing;
+ uniform float aspect,angle,crossing,waterline;
  uniform mat3 basis;
  float stars(vec2 p,float layer){
   vec2 a=p*vec2(118.,90.)*layer;
@@ -34,9 +34,13 @@ export function atmosphere(U,common){
  }
  void main(){
   vec2 uv=q,d=(q-.5)*vec2(aspect,1.);
-  vec3 D=normalize(basis*vec3(d*.788,-1.));
+  vec3 D=normalize(basis*vec3(d*optic.y,-1.));
   vec3 L=normalize(vec3(.24+.40*sin(angle*.88),.81,-.35+.21*cos(angle)));
   float y=uv.y,night=1.-sun;
+  float murk=oceanProfile.w;
+  float strat=clamp(abs(oceanProfile.y)*4.1,.0,.93);
+  float airHorizon=.5-((basis*vec3(d.x*optic.y,0.,-1.)).y)/max(.01,basis[1].y*optic.y);
+  float discontinuity=exp(-abs(y-(.51+strat*.11))/.053)*strat;
   vec2 light=vec2(.64+.197*sin(angle+.2)+.017*sin(t*.075),1.126);
   vec2 ray=(uv-light)*vec2(aspect,1.);
   float dist=length(ray),fan=ray.x/max(.051,-ray.y);
@@ -56,7 +60,9 @@ export function atmosphere(U,common){
   band+=vec3(1.,.52,.12)*amber*(.91+beams*1.5);
   band+=vec3(.30,.73,.77)*pow(thin,7.)*r1*smoothstep(.08,.86,y);
   float shafts=scatter(D,L);
-  band+=vec3(.37,.76,.80)*shafts*.52;
+  band+=vec3(.37,.76,.80)*shafts*(.41+.38*murk);
+  band*=1.-.17*discontinuity;
+  band=mix(band,band*vec3(.99,1.04,.74)+vec3(.08,.096,.036),murk*.61);
   // Nearly vertical columns are very faint close to the seafloor.
   float strand=noise(vec2((uv.x+.021*y)*33.+travel*.036,t*.067));
   band+=lightColor*pow(strand,8.)*.27*smoothstep(.13,1.,y);
@@ -75,13 +81,14 @@ export function atmosphere(U,common){
   // Above the water the sun and stars replace the underwater scattering field.
   if(crossing>.001){
    float waves=sin(uv.x*24.+t*1.7)*.005+noise(vec2(uv.x*65.+travel*.35,t*.55))*.009;
-   float horizon=.57+waves+.05*D.y;
+   float horizon=airHorizon+waves*.23;
    float air=smoothstep(horizon-.001,horizon+.002,y);
    float height=max(0.,y-horizon);
-   vec3 airSky=mix(vec3(1.,.697,.433),vec3(.049,.355,.554),smoothstep(0.,.48,height));
-   float sunDisk=length((uv-vec2(light.x,.74))*vec2(aspect,1.));
+   vec3 airSky=mix(vec3(1.,.764,.554),vec3(.065,.294,.534),smoothstep(0.,.395,height));
+   float sunDisk=length((uv-vec2(light.x,min(1.14,airHorizon+.159)))*vec2(aspect,1.));
    airSky+=vec3(1.,.78,.37)*(.82*exp(-sunDisk*10.)+.85*(1.-smoothstep(.025,.029,sunDisk)));
-   float vapour=cloud(vec2(uv.x*3.5+.016*t,height*14.+1.33));
+   vec2 cloudplane=vec2(uv.x*2.85+.017*t+angle*.6,height*9.2+1.33);
+   float vapour=cloud(cloudplane+vec2(.15*noise(cloudplane*2.3),.21*noise(cloudplane+t*.012)));
    float cloudEdge=smoothstep(.52,.63,vapour)*smoothstep(.021,.10,height);
    airSky=mix(airSky,vec3(.13,.29,.38)+vec3(.91,.72,.54)*(1.-smoothstep(.59,.82,vapour)),.64*cloudEdge);
    airSky+=vec3(.98,.63,.29)*exp(-sunDisk*4.)*max(0.,.56-vapour);
@@ -89,6 +96,8 @@ export function atmosphere(U,common){
    float below=max(.002,horizon-y);
    vec2 wavefield=vec2(d.x*.56/below+travel*.43,t*.36+.67/below);
    float water=cloud(wavefield+noise(wavefield*.41+t*.25));
+   float swell=.5+.5*sin(wavefield.y*.74+.36*t+water*4.3);
+   water=mix(water,swell,.22);
    vec3 seaSky=mix(vec3(.009,.11,.16),vec3(.11,.51,.53),water)*(.33+.67*sun);
    seaSky+=smoothstep(.55,.86,water)*vec3(.94,.80,.60)*(.29+sun*.8)*exp(-abs(uv.x-light.x)*10.);
    seaSky+=vec3(.8,.88,.92)*.4*exp(-below*60.);
@@ -98,17 +107,9 @@ export function atmosphere(U,common){
   vec2 sphere=d+vec2(.035*angle+t*.0025,.008*sin(t*.09));
   if(outer>.06){
    c+=vec3(.58,.89,1.)*(stars(sphere,1.)+.35*stars(sphere,1.7))*outer*smoothstep(.17,.69,y);
-   // An imagined gravitational caustic appears in the sensory field in deep water.
-   vec2 center=vec2(.706+.075*sin(angle+t*.019),.735+.022*sin(.16*t));
-   vec2 a=(q-center)*vec2(aspect,1.);
-   float R=length(a),bend=atan(a.y,a.x);
-   float disc=exp(-abs(length(a*vec2(1.,3.4))-.088)*95.);
-   float lens=.50*exp(-abs(R-.063)*150.)+.19*exp(-R*11.);
-   vec3 hot=mix(vec3(.49,.78,.96),vec3(.99,.66,.39),.5+.5*sin(bend+.3));
-   c+=hot*(lens+disc*(.41+gravity))*(.54+.46*noise(vec2(bend*6.-t*.2,R*17.)))*rift;
-   c*=1.-.997*rift*(1.-smoothstep(.047,.060,R));
-   c+=vec3(.36,.62,.76)*rift*exp(-abs(R-.055)*455.);
-   c+=rift*vec3(.56,.17,.06)*gravity*exp(-abs(R-.079)*88.)*(.5+.5*cos(8.*bend+t*.6));
+   vec2 v=sphere*vec2(3.5,5.9);
+   float stream=cloud(v+1.29*noise(v+vec2(.21*t,0.)));
+   c+=vec3(.045,.16,.256)*deep*pow(stream,4.1);
   }
   c+=deep*vec3(.018,.042,.081)*pow(1.-abs(sin(uv.x*4.+uv.y*2.+t*.056)),2.);
   c*=1.-.63*pow(length((uv-.5)*vec2(1.16,.97)),2.);
@@ -120,26 +121,101 @@ export function atmosphere(U,common){
 }
 export function refraction(U,renderer,common){
  const target=new T.WebGLRenderTarget(2,2,{depthBuffer:true,stencilBuffer:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+ // The aperture reads scene depth, so a nearby whale occludes the disc.
+ const depthMap=new T.DepthTexture(2,2,T.UnsignedIntType);
+ target.depthTexture=depthMap;
+ const samples=Math.min(4,renderer.capabilities.maxSamples||0);
+ const history=Array.from({length:2},()=>new T.WebGLRenderTarget(2,2,{depthBuffer:false,stencilBuffer:false}));
+ let active=false,read=0,lastTime=0;
  const fxScene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
- const mat=new T.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:{...U,source:{value:target.texture},stepXY:{value:new T.Vector2()}},
+ const mat=new T.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:{...U,source:{value:target.texture},linearDepth:{value:depthMap},historyLight:{value:history[0].texture},
+ keep:{value:0},stepXY:{value:new T.Vector2()}},
  vertexShader:quad,fragmentShader:common+`
  varying vec2 q;uniform sampler2D source;uniform vec2 stepXY,hull,spout;
- uniform float aspect,crossing,waterline,breath;
+ uniform float aspect,crossing,waterline,breath,keep,angle;
+ uniform mat3 basis;
+ uniform sampler2D linearDepth,historyLight;
+ float distanceAt(vec2 point){
+  float z=texture2D(linearDepth,point).r;
+  return 9./max(.05,180.-z*179.95);
+ }
+ float lum(vec3 paint){return dot(paint,vec3(.23,.64,.13));}
+ vec3 filterEdge(vec2 point,vec3 base,vec3 east,vec3 north){
+  vec3 west=texture2D(source,point-vec2(stepXY.x,0.)).rgb;
+  vec3 south=texture2D(source,point-vec2(0.,stepXY.y)).rgb;
+  vec4 taps=vec4(lum(east),lum(north),lum(west),lum(south));
+  float hi=max(max(taps.x,taps.y),max(taps.z,taps.w));
+  float lo=min(min(taps.x,taps.y),min(taps.z,taps.w));
+  float contrast=max(hi,lum(base))-min(lo,lum(base));
+  if(contrast<max(.048,hi*.15))return base;
+  vec2 slope=vec2(taps.y-taps.w,taps.z-taps.x);
+  vec2 stepper=stepXY*slope/max(.088,length(slope));
+  vec3 soft=.5*(texture2D(source,point+.64*stepper).rgb+texture2D(source,point-.64*stepper).rgb);
+  return mix(base,soft,.56*smoothstep(.055,.25,contrast));
+ }
+ vec3 corona(vec2 a,vec3 src,float visible){
+  float rad=max(.001,length(a)),tilt=disk.x;
+  a=mat2(cos(tilt),-sin(tilt),sin(tilt),cos(tilt))*a;
+  float phase=atan(a.y,a.x),turn=t*disk.y;
+  // A warped annulus, its lensed rear side and field-aligned ejecta.
+  float phi=phase-turn*.29;
+  float lens=exp(-abs(rad-1.08)*19.);
+  float h=.17*sin(1.8*a.x+t*.56)+.48*exp(-a.x*a.x*.36);
+  vec2 plane=vec2(a.x,(a.y-h)*3.55);
+  float r=length(plane),angle=atan(plane.y,plane.x);
+  float velocity=cos(angle)*disk.y;
+  float spiral=angle-.49*turn+log(max(r,.05))*4.5;
+  vec2 track=vec2(3.2*sin(spiral),3.2*cos(spiral))+r*vec2(8.,5.2);
+  float strands=.17+.94*noise(track)*noise(track*.39+turn*.15);
+  float trail=exp(-abs((r-1.73)*1.61))*smoothstep(.96,1.25,r);
+  float ring=exp(-abs(length(vec2(a.x,(a.y+h*.55)*4.1))-1.28)*5.);
+  float stream=exp(-abs(rad-1.47-.175*sin(3.*phi+1.3*rad))*(6.+3.*sin(phi)));
+  float arc=pow(max(0.,cos(phi*2.+turn*.19)),3.);
+  float tide=.5+.5*cos(t*.46+sin(phi*3.));
+  float ejection=arc*exp(-abs(rad-1.2-.95*tide-.38*cos(4.*phi))*15.)*tide;
+  float molten=clamp(.51+.47*velocity+1.1*disk.z,.0,1.);
+  vec3 hue=mix(vec3(1.19,.32,.093),vec3(.21,.7,1.32),molten);
+  vec3 c=src*(1.-.76*exp(-.54*rad));
+  c+=hue*(.122*exp(-rad*.78)+.48*stream*(.3+.7*arc)+.092*ring+.72*ejection+.22*lens);
+  c+=mix(hue,vec3(.84,.98,1.),.27)*trail*strands*(1.5+.47*velocity);
+  c+=vec3(.72,.85,.94)*lens*pow(.68+.31*cos(phase-.55*turn),2.);
+  c=mix(vec3(.001,.002,.008),c,smoothstep(.847,1.,rad));
+  c+=vec3(.76,.84,1.)*exp(-abs(rad-.99)*69.)*.72;
+  return mix(src,c,visible*(1.-smoothstep(3.6,5.8,rad)));
+ }
  void main(){
   vec2 d=q-.5,uv=q;float r=length(d*vec2(aspect,1.));
   float layer=exp(-abs(depth-76.)*.024)+.69*exp(-abs(depth-510.)*.014);
   float pulse=exp(-abs(r-.39*ping)*52.)*step(0.,ping)*exp(-ping*.7);
   float wave=sin(d.y*66.+t*.54+4.*sin(d.x*4.+t*.31));
-  float thermal=.26+layer*.93;
+  float thermal=.23+layer*.87+abs(oceanProfile.y)*.81;
   uv+=.00122*thermal*vec2(wave,sin(d.x*41.+t*.69+wave));
   uv+=d*(pulse*.035+hit*.023+echo*.009*sin(44.*r-t*3.6));
-  vec2 lens=(q-vec2(.706+.075*sin(viewAngle+t*.019),.735+.022*sin(.16*t)))*vec2(aspect,1.);
-  uv+=rift*lens*clamp((.00035+.0011*gravity)/(dot(lens,lens)+.003),0.,.32);
+  vec2 axis=vec2(aspect,1.);
+  vec2 a=(q-aperture.xy)*axis/max(.005,aperture.z);
+  float u2=dot(a,a),occlusion=0.;
+  if(aperture.w>.001&&u2<36.){
+   occlusion=aperture.w*smoothstep(disk.w-1.05,disk.w+.02,distanceAt(uv));
+   vec2 deflect=(a*.82+disk.y*vec2(-a.y,a.x)*.18)/(u2+.49);
+   uv-=occlusion*deflect*aperture.z/axis*(1.-smoothstep(12.,36.,u2));
+  }
+  // Keep the centre sharp, refract only the periphery under sensory strain.
+  float outer=smoothstep(.23,.79,r);
+  float sheet=noise(d*vec2(23.,8.)+vec2(.27*t,0.))-.5;
+  if(melt>.001)uv+=vec2(.012*sheet,.037*sheet+.007*sin(11.*d.x+2.2*t))*outer*melt;
+  uv=clamp(uv,vec2(.0001),vec2(.9999));
   vec3 c=texture2D(source,uv).rgb;
-  vec3 cx=texture2D(source,uv+vec2(stepXY.x,0.)*1.75).rgb;
-  vec3 cy=texture2D(source,uv+vec2(0.,stepXY.y)*1.75).rgb;
+  vec3 cx=texture2D(source,uv+vec2(stepXY.x,0.)).rgb;
+  vec3 cy=texture2D(source,uv+vec2(0.,stepXY.y)).rgb;
   float edge=clamp(length(c-cx)+length(c-cy),0.,1.);
+  c=filterEdge(uv,c,cx,cy);
   vec3 halo=(cx+cy+texture2D(source,uv-stepXY*2.).rgb)*.333;
+  if(melt>.001||occlusion>.001){
+   vec2 prism=d*outer*.007*melt+a*(disk.z*occlusion*aperture.z*.16/(u2+.41))/axis;
+   c.r=mix(c.r,texture2D(source,uv+prism).r,.63);
+   c.b=mix(c.b,texture2D(source,uv-prism).b,.63);
+  }
+  if(occlusion>.001)c=corona(a,c,occlusion);
   c+=max(halo-.64,vec3(0.))*.23;
   c+=pulse*vec3(.16,.78,.84)*(.36+edge*2.);
   float polar=.5+.5*cos(2.*atan(d.y,d.x)+t*.25+r*3.);
@@ -152,17 +228,58 @@ export function refraction(U,renderer,common){
    float horizon=waterline+.008*sin(14.*q.x+t*1.65)+.003*sin(q.x*59.-t*.63);
    horizon+=.008*(noise(vec2(79.*q.x+t*1.35,t*.91))-.5);
    float delta=horizon-q.y;
-   float film=smoothstep(-.002,.008,delta);
+   vec3 cameraRay=basis*vec3((uv-.5)*vec2(aspect,1.)*optic.y,-1.);
+   float surfaceAt=optic.x/max(.0001,-cameraRay.y);
+   float eyeZ=distanceAt(uv);
+   float underwater=smoothstep(-.10,.09,(eyeZ-surfaceAt)*max(.01,-cameraRay.y));
+   float wetRay=step(.0,optic.x)*step(cameraRay.y,-.0001)*underwater;
+   float skyOffset=max(.01,-cameraRay.y);
+   vec2 swells=cameraRay.xz*min(180.,max(.2,surfaceAt));
+   swells+=vec2(travel*.51,t*.52);
+   float distant=smoothstep(16.,96.,surfaceAt);
+   float chopA=noise(swells*vec2(.61,.92)+vec2(t*.69,0.));
+   float chopB=noise(swells*vec2(2.17,3.9)+chopA*1.67+vec2(-t*.38,t*.61));
+   chopA=mix(chopA,.52,.78*distant);chopB=mix(chopB,.5,.82*distant);
+   vec3 waveN=normalize(vec3((chopA-.5)*.22,1.,(chopB-.5)*.14));
+   vec3 mirrorRay=reflect(normalize(cameraRay),waveN);
+   float sunx=.64+.197*sin(angle+.2)+.017*sin(t*.075);
+   float shine=exp(-abs(uv.x-sunx)*aspect*10.)*sun;
+   vec3 tide=mix(vec3(.018,.132,.196),vec3(.016,.295,.32),chopB)*(.21+.79*sun);
+   float thinBand=exp(-skyOffset*7.);
+   tide=mix(tide,environment(mirrorRay,chopA),.21+.44*thinBand);
+   tide+=vec3(.59,.67,.63)*.5*exp(-skyOffset*36.)*sun;
+   tide=mix(tide,vec3(.29,.45,.51)*(.18+.82*sun),.51*distant);
+   tide+=vec3(.48,.33,.20)*sun*thinBand*distant*.51;
+   float spark=smoothstep(.46,.80,chopB*.55+.45*chopA);
+   tide+=vec3(.94,.68,.41)*shine*(.096+spark*(.63+thinBand));
+   tide+=vec3(.59,.80,.84)*smoothstep(.72,.92,chopB*.72+chopA*.28)*.38;
+   // The water plane occludes submerged schools before the exposed body.
+   // Projecting at each texel keeps the horizon level during an orbital drag.
+   float nearBody=1.-smoothstep(8.,15.,eyeZ);
+   float transmit=.39*nearBody*exp(-max(0.,eyeZ-surfaceAt)*.72);
+   c=mix(c,tide,wetRay*crossing*(1.-transmit)*(1.-crawl));
+   float footprint=smoothstep(min(hull.x,hull.y)-.09,min(hull.x,hull.y)+.05,q.x)
+                 *(1.-smoothstep(max(hull.x,hull.y),max(hull.x,hull.y)+.14,q.x));
+   float contact=footprint*(1.-smoothstep(.14,1.31,airHeight));
+   float film=smoothstep(-.006,.021,delta)*(.22+.78*contact);
    vec2 p=vec2(q.x*21.+travel*.21,max(.001,delta)*109.+t*.73);
    float ripple=noise(p+noise(p*.41+t*.31)*1.34);
    float glitter=noise(p*vec2(3.4,2.3)+vec2(t*.71,ripple*3.));
    vec2 rp=vec2(uv.x+.020*(ripple-.5),clamp(horizon+delta*.71+.024*(ripple-.4)+.007*glitter,.002,.998));
    vec3 refl=texture2D(source,rp).rgb;
    vec3 trans=texture2D(source,vec2(q.x+.012*(ripple-.5),q.y+.006*(ripple-.5))).rgb;
-   float fresnel=clamp(.17+.43*exp(-max(0.,delta)*13.)+.15*ripple,0.,.8);
+   float fresnel=clamp(.16+.52*exp(-max(0.,delta)*13.)+.16*ripple,0.,.8);
+   float seaAge=max(.013,delta);
+   vec2 sw=vec2((q.x-.5)*aspect*2.9/seaAge+.36*travel,1.06/seaAge-.53*t);
+   float chop=noise(sw+vec2(1.39*ripple+t*.14,glitter*.25));
+   float foamLine=smoothstep(.80,.965,.55*chop+.28*ripple+.27*glitter);
+   float glaze=pow(clamp(.26*ripple+.74*chop,0.,1.),4.);
+   refl=mix(refl,vec3(.161,.386,.532)+vec3(.84,.70,.42)*glaze*sun,.23+.21*(1.-exp(-seaAge*11.)));
    vec3 sea=mix(trans*vec3(.38,.71,.83)+vec3(.01,.102,.133),refl*vec3(.65,.86,.93),fresnel);
    sea+=vec3(.22,.37,.41)*smoothstep(.72,.92,ripple)*(.37+.63*sun);
-   float gold=exp(-abs(q.x-.69)*8.)*sun;
+   sea+=vec3(.55,.75,.79)*(.53*foamLine+.12*glaze)*(.43+.57*sun);
+   sea+=vec3(.27,.55,.59)*exp(-seaAge*53.)*(.35+.32*chop);
+   float gold=exp(-abs(q.x-sunx)*8.)*sun;
    float sparkle=smoothstep(.59,.81,.48*ripple+.52*glitter);
    sea+=vec3(1.,.75,.41)*gold*(.068+sparkle*.88);
    // Broad spreading wake from the projected bow. Foamy patches break up
@@ -174,8 +291,23 @@ export function refraction(U,renderer,common){
    float foam=exp(-crest*76.)*smoothstep(-.04,.04,away)*exp(-away*1.7)*smoothstep(.014,.09,abs(span));
    sea+=vec3(.86,.98,.98)*foam*(.12+.78*smoothstep(.39,.75,glitter))*(.38+.62*sun);
    sea+=vec3(.71,.92,.96)*splash*exp(-abs(delta-.058*(1.-splash))*18.)*(.22+.71*glitter);
-   c=mix(c,sea,film*crossing);
-   c+=vec3(.71,.95,.90)*crossing*exp(-abs(delta)*322.)*(.16+.44*ripple);
+   sea=mix(sea,tide,wetRay*(.48+.45*(1.-nearBody)));
+   float wakeBand=exp(-abs(delta-.006)*111.)*(.12+.36*chopB);
+   sea+=vec3(.56,.92,.93)*wakeBand*foamLine;
+   c=mix(c,sea,film*crossing*mix(1.,wetRay,.81*(1.-crawl)));
+   float innerWake=exp(-abs(delta+.007*(glitter-.5))*185.)*(.16+.45*chopA);
+   float wakeBow=exp(-abs(away+.02-.055*sin(delta*46.)) * 22.)*exp(-abs(delta)*11.);
+   float wakeFluke=exp(-abs((hull.y-q.x)*aspect-.026*sin(delta*41.)) * 13.)*exp(-abs(delta)*8.);
+   float feather=.74*innerWake+.61*foamLine*(wakeBow+wakeFluke)+.35*foam;
+   c+=vec3(.71,.95,.90)*crossing*contact*feather;
+   // A single expanding impact ring stays in the water under a breach.
+   vec2 wet=vec2((q.x-hull.y)*aspect,delta*3.07);
+   float eruption=exp(-abs(length(wet)-.16-.18*(1.-splash))*43.);
+   c+=vec3(.64,.85,.87)*splash*eruption*(.27+.73*chopB);
+   if(airHeight>.08){
+    vec2 shadePt=vec2((q.x-.5*(hull.x+hull.y))*aspect,delta-.062);
+    c*=1.-.25*exp(-dot(shadePt*vec2(3.1,14.),shadePt*vec2(3.1,14.)))*wetRay;
+   }
    if(breath>.01){
     vec2 plume=(uv-spout)*vec2(aspect,1.);
     float u=clamp(plume.y/.25,0.,1.);
@@ -186,10 +318,36 @@ export function refraction(U,renderer,common){
    }
   }
   c=mix(c,vec3(dot(c,vec3(.24,.66,.10))),echo*.28);
+  if(keep>.001){
+   vec2 offset=vec2(.002*sheet,-.008*(.35+sheet));
+   vec3 last=texture2D(historyLight,clamp(q+offset*melt,vec2(0.),vec2(1.))).rgb;
+   c=max(c,last*keep*vec3(.962,.996,1.));
+  }
   gl_FragColor=vec4(c,1.);
  }`});
  const plane=new T.Mesh(new T.PlaneGeometry(2,2),mat);plane.frustumCulled=false;fxScene.add(plane);
- return {resize(w,h){target.setSize(w,h);mat.uniforms.stepXY.value.set(1/w,1/h);},
-  draw(scene,camera){renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(fxScene,ortho)},
-  dispose(){target.dispose();plane.geometry.dispose();mat.dispose()}};
+ const copy=new T.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:{frame:{value:null}},
+  vertexShader:quad,fragmentShader:'varying vec2 q;uniform sampler2D frame;void main(){gl_FragColor=texture2D(frame,q);}'});
+ function resize(w,h){
+  // Tiled mobile GPUs and high-DPI screens use the edge resolve alone.
+  const n=w*h<=1850000&&!matchMedia('(pointer:coarse)').matches?samples:0;
+  if(n!==target.samples){target.dispose();target.samples=n}
+  target.setSize(w,h);mat.uniforms.stepXY.value.set(1/w,1/h);
+  for(const dst of history)dst.setSize(w,h);
+  active=false;
+ }
+ function draw(scene,camera,dt=1/60,persist=false){
+  renderer.setRenderTarget(target);renderer.render(scene,camera);
+  const now=U.t.value;
+  const retain=active&&persist&&Math.abs(now-lastTime)<1;
+  mat.uniforms.historyLight.value=history[read].texture;
+  mat.uniforms.keep.value=retain?Math.exp(-Math.max(.007,Math.min(.18,dt))*(3.15-1.34*U.melt.value)):0;
+  plane.material=mat;renderer.setRenderTarget(persist?history[1-read]:null);renderer.render(fxScene,ortho);
+  if(persist){
+   read=1-read;copy.uniforms.frame.value=history[read].texture;
+   plane.material=copy;renderer.setRenderTarget(null);renderer.render(fxScene,ortho);
+  }
+  active=persist;lastTime=now;
+ }
+ return {resize,draw,dispose(){target.dispose();for(const dst of history)dst.dispose();plane.geometry.dispose();mat.dispose();copy.dispose()}};
 }

@@ -1,10 +1,12 @@
 import './glyphs.js';
+import {acoustics} from './resonance.mjs';
 const tau=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const $=id=>document.getElementById(id);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const captions=['Anemo','Cuius huius multiversi','Il silentium ultimus','Ea attenuationias ineluctabilias il silentium adumbrent.'];
 export function perception(voyage,scene,notice,audio,open,active){
  const {s}=voyage,canvas=$('senses'),g=canvas.getContext('2d');
+ const echoRoom=acoustics(voyage,audio,notice);
  const known=new Set(),unlocked=new Set(),echoes=[],trace=[];
  let cameraDrag=null,playTime=-10,processed=-10,lastPulse=-5,deep=false,oldRewind=false,after=-10;
  let language=false,outline=false;
@@ -13,7 +15,7 @@ export function perception(voyage,scene,notice,audio,open,active){
   const rate=ctx.sampleRate,buf=ctx.createBuffer(1,Math.ceil(rate*.013),rate),w=buf.getChannelData(0);
   // Gaussian pulse from the original clickPulse kernel. Time expanded for
   // speakers. Modelled 15 / 50 kHz centres are never output as ultrasound.
-  const freq=(s.deep?15000:50000)/13;
+  const freq=(s.deep?15000:50000)/13*(1+(s.lensField?.shift||0));
   for(let j=0;j<w.length;j++){
    const t=(j/rate-.006)*tau*freq/2.6;
    w[j]=Math.cos(2.6*t)*Math.exp(-t*t/1.2)*level/(1+range/180);
@@ -22,6 +24,7 @@ export function perception(voyage,scene,notice,audio,open,active){
  }
  function pulse(){
   if(s.rewind)return;
+  echoRoom.excite(scene?.emitter()||{x:2.61,y:.24,z:0});
   s.sonar=0;lastPulse=s.time;known.add('echo');echoes.length=0;
   const c=1449+4.6*s.envTemp-.055*s.envTemp**2+.016*s.depth;
   const add=(distance,angle,k)=>{
@@ -84,11 +87,12 @@ export function perception(voyage,scene,notice,audio,open,active){
   else $('nav').textContent='暂未找到可通行海域，请在回溯结束后重试。'
  };
  const sea=$('sea');
- sea.onpointerdown=e=>{if(s.view===3){cameraDrag=[e.clientX,e.clientY,...s.orbit];sea.setPointerCapture(e.pointerId)}};
+ sea.onpointerdown=e=>{if(!s.relicFocus&&s.view===3){cameraDrag=[e.clientX,e.clientY,...s.orbit];sea.setPointerCapture(e.pointerId)}};
  sea.onpointermove=e=>{if(cameraDrag){active();s.orbit=[cameraDrag[2]+(e.clientX-cameraDrag[0])*.009,clamp(cameraDrag[3]+(e.clientY-cameraDrag[1])*.007,-1.25,1.25)]}};
  sea.onlostpointercapture=sea.onpointerup=()=>cameraDrag=null;
  let lastAge=s.age;
  function update(){
+  echoRoom.draw();
   if(s.breaths)known.add('air');
   if(s.rewind){known.add('rewind');lastPulse=-5}
   if(!s.rewind&&oldRewind){after=s.time;echoes.length=0}
