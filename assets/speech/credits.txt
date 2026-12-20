@@ -1,5 +1,5 @@
 LiveOrca  ·  Προσαρμογή ομιλίας / 語音擬合
-V51 / V50 • local inference • 24 kHz mono
+V55 / V54 / V53 / V52 / V51 / V50 • local inference • 24 kHz mono
 
 V51 adapts 513 magnitude scales and 513 biases from V50 with a held-out time split. Mandarin contextual readings were learned on the separate training portion of yvonne66/BZNSYP_new.
 https://huggingface.co/datasets/yvonne66/BZNSYP_new
@@ -148,3 +148,5 @@ onnx-community/whisper-tiny model at ff4177021cc41f7db950912b73ea4fdf7d01d8e7.
 Its draft is never ingested as training data without confirmation.
 https://huggingface.co/onnx-community/whisper-tiny
 https://github.com/huggingface/transformers.js
+
+V55 continues the V54 vocoder and Mandarin context model. V55 routes every spoken segment through the trained reconstruction graph. See tests/v55-report.md for the human controls and the development/holdout distinction.

@@ -1,3 +1,4 @@
+import {stellarText} from './stellar.js';
 import {boneRamps, fittingColours} from './ray-anatomy-palette.js';
 
 const locales = ['en', 'de', 'el', 'zh'];
@@ -43,7 +44,7 @@ export function createNativeExhibitControls({region, toolbar, language, onMateri
   const swatches = {...boneRamps, fittings: Object.values(fittingColours)};
   panel.innerHTML = `
     <div class="ray-settings">
-      <label>${t.material}<select id="native-appearance"><option value="anatomy">${t.anatomy}</option><option value="source">${t.source}</option><option value="metal">${t.metal}</option><option value="opal">${t.opal}</option></select></label>
+      <label>${t.material}<select id="native-appearance"><option value="lapis">${stellarText()[0]}</option><option value="anatomy">${t.anatomy}</option><option value="source">${t.source}</option><option value="metal">${t.metal}</option><option value="opal">${t.opal}</option></select></label>
       <label>${t.section}<select id="native-section"><option value="full">${t.full}</option><option value="above">${t.above}</option><option value="below">${t.below}</option></select></label>
       <label class="ray-height">${t.height}<span><input id="native-section-height" type="range" min="0" max="100" step="0.25" value="50" disabled><output for="native-section-height"></output></span></label>
       <label class="native-water-toggle"><input id="native-water" type="checkbox"> ${t.water}</label>
@@ -59,6 +60,7 @@ export function createNativeExhibitControls({region, toolbar, language, onMateri
   const height = panel.querySelector('#native-section-height');
   const readout = panel.querySelector('output');
   const legend = panel.querySelector('.ray-anatomy-legend');
+  legend.hidden = material.value !== "anatomy";
   const studio = panel.querySelector('[data-native-studio]');
   const rippleToggle = panel.querySelector('#native-water');
   const water = document.createElement('div');
@@ -90,7 +92,7 @@ export function createNativeExhibitControls({region, toolbar, language, onMateri
 
   material.addEventListener('change', () => {
     legend.hidden = material.value !== 'anatomy';
-    studio.hidden = material.value !== 'metal' && material.value !== 'opal';
+    studio.hidden = !['metal','lapis','opal'].includes(material.value);
     void Promise.resolve(onMaterial(material.value)).catch(error=>console.warn('Cynthiacetus surface material:',error));
   });
   side.addEventListener('change', updateSection);

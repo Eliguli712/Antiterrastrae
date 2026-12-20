@@ -1,3 +1,4 @@
+import {contextual55} from './tone55.mjs';
 import {contextual54} from './tone54.mjs';
 import {readHan,literary} from './literary.mjs';
 import './runtime/pinyin.js';
@@ -54,9 +55,9 @@ export function initHan(){
   const text=$('script').value;chars.replaceChildren();
   for(const [run] of text.matchAll(/\p{Script=Han}+/gu)){
    const current=$('engine').value;
-   const value=readHan(['v53','v54'].includes(current)&&$('poemReading').value==='she'?run.replace(/囁(?=者)/gu,'摄'):run);
+   const value=readHan(['v53','v54','v55'].includes(current)&&$('poemReading').value==='she'?run.replace(/囁(?=者)/gu,'摄'):run);
    const seq=globalThis.pinyinPro.pinyin(value,{toneType:'num',type:'array',v:true,toneSandhi:true}).map(x=>x.replace(/0$/,'5'));
-   const phones=literary(value,(current==='v54'?contextual54:current==='v53'?contextual53:contextual)(value,seq));
+   const phones=literary(value,(current==='v55'?contextual55:current==='v54'?contextual54:current==='v53'?contextual53:contextual)(value,seq));
    [...run].forEach((ch,i)=>{const b=document.createElement('button');b.textContent=ch;b.onclick=()=>show(b,ch,phones[i]);chars.append(b)})
   }
   $('hanHint').textContent=chars.children.length?'点选任一汉字，查看普通话读音与书写顺序。':'在上方输入汉字后可查看笔顺。';

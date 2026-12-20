@@ -98,16 +98,6 @@
       "destination": "/assets/visitor-counts.js"
     },
     {
-      "source": "/orca/gallery",
-      "has": [
-        {
-          "type": "host",
-          "value": "liveorca\\.com"
-        }
-      ],
-      "destination": "https://live-orca.vercel.app/"
-    },
-    {
       "source": "/orca/:asset+",
       "has": [
         {

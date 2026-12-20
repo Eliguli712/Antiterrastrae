@@ -7,7 +7,7 @@ import {installRayDenoiser} from './ray-display.js';
 import {anatomyRegion, boneRamps, fittingColours} from './ray-anatomy-palette.js';
 
 const defaultAsset = {url: new URL('./ray-assembly.glb', import.meta.url).href, orientation: [-90, 0, 90], anatomyPalette: true};
-const materialNames = new Set(['bone', 'metal', 'clear', 'opal']);
+const materialNames = new Set(['bone', 'metal', 'clear', 'opal', 'lapis']);
 const rayGLBLoader = new GLTFLoader();
 const degrees = MathUtils.degToRad;
 
@@ -43,8 +43,7 @@ function buildBackdrop() {
     direction.setFromSpherical(spherical);
     const horizon = 1 - Math.min(1, Math.abs(direction.y) * 1.5);
     const lateral = 0.5 + 0.5 * direction.x;
-    color.setRGB(0.014 + 0.022 * horizon, 0.028 + 0.041 * horizon,
-      0.033 + 0.047 * horizon + lateral * 0.011);
+    color.setRGB(.002+.006*horizon,.004+.014*horizon,.017+.035*horizon+.009*lateral);
   };
   backdrop.update();
   return backdrop;
@@ -176,10 +175,13 @@ function setFinish(entry, name) {
     attenuationDistance: Infinity,
     attenuationColor: new Color(0xffffff)
   });
-  if (name === 'anatomy' || name === 'metal' || name === 'clear') {
+  if (name === 'anatomy' || name === 'metal' || name === 'clear' || name === 'lapis') {
     material.setValues({map: null, normalMap: null, roughnessMap: null, metalnessMap: null, vertexColors: false});
   }
-  if (name === 'anatomy' && region) {
+  if(name==='lapis'){
+    material.setValues({color:new Color(0x629ee1),metalness:.46,roughness:.16,
+      clearcoat:.69,clearcoatRoughness:.11,ior:1.54,iridescence:.21,iridescenceIOR:1.38});
+  }else if (name === 'anatomy' && region) {
     const isBone = Object.hasOwn(boneRamps, region);
     material.setValues({
       color: new Color(isBone ? '#ffffff' : fittingColours[region]),
@@ -558,7 +560,7 @@ export function mountRayViewer(host, options = {}) {
       throw new Error('The ray geometry does not match the verified native assembly.');
     }
 
-    camera = new PerspectiveCamera(35, 1, 0.025, 100);
+    camera = new PerspectiveCamera(35, 1, 0.001, 100);
     const angle = degrees(asset.azimuth ?? 16);
     const elevation = degrees(asset.elevation ?? 14);
     const width = Math.max(host.clientWidth, 1);
@@ -567,7 +569,7 @@ export function mountRayViewer(host, options = {}) {
     initialDirection = new Vector3(Math.sin(angle) * Math.cos(elevation), Math.sin(elevation), Math.cos(angle) * Math.cos(elevation));
     camera.position.copy(fittedCameraPosition(bounds, initialDirection, camera));
     controls = new OrbitControls(camera, canvas);
-    controls.minDistance = 0.4;
+    controls.minDistance = 0.004;
     controls.maxDistance = 35;
     controls.enableDamping = false;
     controls.screenSpacePanning = true;

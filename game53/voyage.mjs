@@ -10,7 +10,23 @@ const pressure=d=>1+1025*9.80665*d/101325;
 const water=(lon,lat)=>-elevation(lon,lat);
 const snapshot=s=>{const {trail,...state}=s;return state};
 const angles=new Set(['heading','phase']);
-const discrete=new Set(['age','breaths','nextJump','seed','view','riverIndex','crystals']);
+const discrete=new Set(['age','breaths','nextJump','seed','view','riverIndex','crystals','qEpisodes',
+ 'breachCount','catches','crystalCount','targetMember','breathMinutes','species','layer','launchSpeed']);
+// Locate a wet/dry boundary on the 15 Ma grid, without altering the DEM.
+function boundary(x,y){
+ let a=[x,y],b=null;
+ for(let i=0;i<7600&&!b;i++){
+  const r=.59*Math.sqrt(i),angle=i*2.3999632297;
+  const q=[wrapLon(x+r*Math.sin(angle)),clamp(y+r*Math.cos(angle),-84,84)];
+  if(water(...q)<0)b=q;
+ }
+ if(!b)return null;
+ for(let i=0;i<32;i++){
+  const q=[wrapLon(a[0]+.5*wrapLon(b[0]-a[0])),(a[1]+b[1])/2];
+  if(water(...q)>0)a=q;else b=q;
+ }
+ return {lon:b[0],lat:b[1],heading:Math.atan2(wrapLon(b[0]-a[0])*Math.cos(b[1]*rad),b[1]-a[1])};
+}
 
 function advance(s,bearing,metres){
   const lat=s.lat*rad,d=metres/R;
@@ -47,7 +63,7 @@ export function createVoyage(){
   const s=Object.assign(createSwimmer(),{
     lon:-145,lat:-6,bottom:water(-145,-6),time:0,age:15000000,
     river:false,riverIndex:0,riverT:0,shelf:false,distance:0,travelScale:3600,rewind:false,trail:[[-145,-6]],
-    seed:0x15a3,lastAge:15000000,nextJump:6.4
+    seed:0x15a3,lastAge:15000000,nextJump:6.4,course:null,routeStatus:'',crawling:false,terrainHeight:0,landTravelM:0,
   });
   s.pressure=pressure(s.depth);
   const frames=[snapshot(s)],trailTimes=[0];
@@ -56,7 +72,9 @@ export function createVoyage(){
     if(s.rewind||!Number.isFinite(lon)||!Number.isFinite(lat)||Math.abs(lat)>=90)return false;
     const bottom=water(lon,lat);
     if(bottom<2)return false;
-    s.river=false;s.shelf=false;s.travelScale=3600;s.lon=wrapLon(lon);s.lat=lat;s.bottom=bottom;
+    s.river=false;s.shelf=false;s.crawling=false;s.course=null;s.routeStatus='';s.terrainHeight=0;
+    s.travelScale=3600;s.lon=wrapLon(lon);s.lat=lat;s.bottom=bottom;
+    s.breachAge=-10;s.breach=0;s.splash=0;s.airHeight=0;
     s.depth=Math.min(s.depth,bottom-1);s.pressure=pressure(s.depth);
     s.trail.length=trailTimes.length=frames.length=0;
     s.trail.push([s.lon,s.lat]);trailTimes.push(s.time);frames.push(snapshot(s));
@@ -86,9 +104,9 @@ export function createVoyage(){
       else s[key]=v+f*(w-v);
     }
     // A corner close to a headland may not admit linear interpolation.
-    if(!s.river)s.bottom=water(s.lon,s.lat);
-    if(s.bottom<2){s.lon=a.lon;s.lat=a.lat;s.bottom=a.bottom}
-    s.depth=Math.min(s.depth,s.bottom-1);s.pressure=pressure(s.depth);
+    if(!s.river&&!s.crawling)s.bottom=water(s.lon,s.lat);
+    if(s.bottom<2&&!s.crawling){s.lon=a.lon;s.lat=a.lat;s.bottom=a.bottom}
+    s.depth=s.crawling?0:Math.min(s.depth,s.bottom-1);s.pressure=pressure(s.depth);
     while(trailTimes.length>1&&trailTimes.at(-1)>target){trailTimes.pop();s.trail.pop()}
     if(u===1){
       s.rewind=false;frames.length=r.i+1;
@@ -103,20 +121,43 @@ export function createVoyage(){
     for(let j=0;j<n;j++){
       const [east,north,verticalFlow]=currents(s);
       let steer;
-      if(input.left||input.right)s.shelf=false;
+      if(input.left||input.right){s.shelf=false;s.course=null;s.routeStatus=''}
       if(s.shelf){
         // Local tangent to a depth isoline, biased back toward a 70 m shelf.
         const dx=water(s.lon+.08,s.lat)-water(s.lon-.08,s.lat),dy=water(s.lon,s.lat+.08)-water(s.lon,s.lat-.08);
         const a=Math.atan2(dx,dy)+Math.PI/2+clamp((s.bottom-70)*.008,-1,1);
         steer=clamp(wrapAngle(a-s.heading)*1.7,-1,1);
       }
-      step(s,h,{...input,steer},{flow:Math.hypot(east,north),verticalFlow,bottom:s.bottom});
+      if(s.course&&!s.crawling&& !s.river){
+        const a=s.lat*rad,b=s.course.lat*rad,d=wrapLon(s.course.lon-s.lon)*rad;
+        const x=Math.sin(d)*Math.cos(b),y=Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(d);
+        const distance=R*Math.atan2(Math.hypot(x,y),Math.sin(a)*Math.sin(b)+Math.cos(a)*Math.cos(b)*Math.cos(d));
+        if(distance<Math.max(4500,1.5*h*s.speed*s.travelScale)){
+          s.course=null;s.routeStatus='抵达目标附近';
+        }else steer=clamp(2.2*wrapAngle(Math.atan2(x,y)-s.heading),-1,1);
+      }
+      step(s,h,s.crawling?{left:input.left,right:input.right,idle:0}:{...input,steer},
+       {flow:Math.hypot(east,north),verticalFlow,bottom:s.bottom});
       s.time=s.seconds;
       if(s.time>=s.nextJump)jump(s);
       const v=s.speed*Math.cos(s.pitch);
       const vx=v*Math.sin(s.heading)+east,vy=v*Math.cos(s.heading)+north;
       const bearing=Math.atan2(vx,vy),metres=h*s.travelScale*Math.hypot(vx,vy);
-      if(s.river){
+      if(s.crawling){
+        // A separate intertidal movement state. Use the grid's real slope
+        // and a low surface speed. The ordinary swimming collision rule stays intact.
+        const direction=Number(!!input.up)-Number(!!input.down);
+        const stride=.61+.15*Math.sin(2*s.phase),metres=direction*h*stride;
+        const nx=wrapLon(s.lon+metres*Math.sin(s.heading)/(R*rad*Math.max(.01,Math.cos(s.lat*rad))));
+        const ny=clamp(s.lat+metres*Math.cos(s.heading)/(R*rad),-89,89);
+        const height=elevation(nx,ny);
+        if(height<12||height<s.terrainHeight){
+          s.lon=nx;s.lat=ny;s.terrainHeight=height;s.distance+=Math.abs(metres);s.landTravelM+=Math.abs(metres);
+        }
+        s.speed=direction?stride:0;s.depth=0;s.bottom=0;s.shore=1;s.oxygen=100;s.airSeconds=s.breathMinutes*60;
+        s.diveSeconds=0;s.pressure=1;s.pitch=0;s.blur=0;s.breathing=false;s.breathTimer=0;s.reserve=false;s.kelp=0;
+        if(s.terrainHeight<=-2){s.crawling=false;s.travelScale=3600;s.bottom=-s.terrainHeight;s.terrainHeight=0}
+      }else if(s.river){
         const points=rivers[s.riverIndex];
         s.riverT=clamp(s.riverT+metres/160000*(input.left?-1:1),0,points.length-1.0001);
         const a=Math.floor(s.riverT),u=s.riverT-a,p=points[a],q=points[a+1];
@@ -125,6 +166,7 @@ export function createVoyage(){
         s.distance+=metres;s.bottom=28+7*Math.cos(s.riverT*4);
       }else if(!advance(s,bearing,metres)){
         // Try the less disruptive tangent first. Turn offshore if boxed in.
+        if(s.course){s.course=null;s.routeStatus='航向遇浅水，已返回手动'}
         const side=s.turn<0?-1:1;
         for(const a of [1,-1,1.85,-1.85,Math.PI]){
           if(advance(s,bearing+a*side,metres*.65)){
@@ -147,6 +189,15 @@ export function createVoyage(){
   const rivers=[[[-49,0],[-52,-1.5],[-55,-2],[-58,-3],[-60,-3.1],[-64,-3.8],[-68,-3.3]],[[122,31.4],[120,32],[118.6,32],[117,30.8],[114.3,30.6],[111.3,30.7],[108,30]],[[31.5,31.5],[31,30],[30.7,28],[31.8,26.6],[32.8,25.6],[32.9,24]]];
   function travel(zone){
     if(s.rewind)return false;
+    if(zone==='shore'){
+      const where=boundary(s.lon,s.lat)||boundary(-145,-6);
+      if(!where)return false;
+      Object.assign(s,where,{crawling:true,course:null,river:false,shelf:false,depth:0,bottom:0,shore:1,
+       travelScale:1,landTravelM:0,pressure:1,breachAge:-10,airHeight:0,deep:false,
+       burst:0,charge:0,kelp:0,turn:0,pitch:0,speed:0,roll:0,rollRate:0,breathing:false,breathTimer:0});
+      s.terrainHeight=elevation(s.lon,s.lat);s.trail.length=0;s.trail.push([s.lon,s.lat]);
+      frames.length=trailTimes.length=0;frames.push(snapshot(s));trailTimes.push(s.time);return true;
+    }
     if(zone==='shelf'){
       for(let i=0;i<=7200;i++){
         // Use a checked shallow-water waypoint if the surrounding basin is too deep.
@@ -161,7 +212,11 @@ export function createVoyage(){
     }
     if(!navigate(-145,-6))return false;
     s.travelScale=3600;
-    if(zone==='deep'){s.depth=Math.min(s.bottom-2,728);s.deep=s.depth>=700;s.sonar=0}
+    if(zone==='deep'||zone==='vent'){
+      if(zone==='vent'&&!navigate(-109,-27))return false;
+      s.depth=Math.min(s.bottom-2,zone==='vent'?2530:728);s.deep=s.depth>=700;s.sonar=0;
+      s.vent=clamp((s.depth-2300)/180,0,1);s.singularity=s.vent*.62;s.breathing=false;s.breathTimer=0;
+    }
     else s.depth=6;
     if(['amazon','yangtze','nile'].includes(zone)){
       s.riverIndex=['amazon','yangtze','nile'].indexOf(zone);s.river=true;s.riverT=0;
@@ -169,5 +224,9 @@ export function createVoyage(){
     }
     s.deep=s.depth>=700;s.pressure=pressure(s.depth);s.trail[0]=[s.lon,s.lat];frames[0]=snapshot(s);return true;
   }
-  return {s,tick,rewind,navigate,travel};
+  function route(lon,lat){
+    if(s.rewind||s.river||s.crawling||!Number.isFinite(lon+lat)||Math.abs(lat)>=89.99||water(lon,lat)<2)return false;
+    s.course={lon:wrapLon(lon),lat};s.routeStatus='循航向游动';s.shelf=false;return true;
+  }
+  return {s,tick,rewind,navigate,travel,route};
 }

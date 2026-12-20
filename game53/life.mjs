@@ -61,6 +61,17 @@ export function createShoal(U,random,common){
    [14+7*Math.sin(.21*t),.2+Math.cos(.22*t),-1.3,-1]
   ];
   const n=s.river?54:s.deep?70:count;g.instanceCount=n;
+  if(s.eco?.fish){
+   const dt=clamp(s.seconds-s.eco.clock,0,.1),fish=s.eco.fish;
+   for(let i=0;i<n;i++){
+    const j=6*i,f=school[i],vx=fish[j+3],vy=fish[j+4],vz=fish[j+5];
+    f.x=fish[j]+vx*dt;f.y=Math.min(s.depth-.28,fish[j+1]+vy*dt);f.z=fish[j+2]+vz*dt;
+    const a=Math.atan2(vz,.46+vx),power=Math.hypot(vx,vy,vz);
+    coordinates.set([f.x,f.y,f.z,f.size],4*i);
+    movement.set([Math.cos(a),Math.sin(a),f.phase+6.5*t+power*.72,clamp(vy*.3,-.55,.55)],4*i);
+   }
+   pose.needsUpdate=motion.needsUpdate=true;return;
+  }
   for(let j=0;j<n;j++){
    const f=school[j],row=groupCenters[f.group],r=f.phase,dir=row[3];
    let x=row[0]+(f.a-.5)*8+.62*Math.sin(r+t*.57)+Math.cos(.02*travel+r)*.64,
@@ -166,7 +177,9 @@ export function traces(U,common){
     p.x-=u*13.;
     p.y+=u*(wave*.67+sin(k*42.+t*.63)*.61)-u*u*1.13;
     p.z+=position.z*(.07+k*1.14)+u*1.22*cos(k*6.28-t*.34)+turn*u*u*4.;
-    opacity=(.23*hit+.82*echo+.045*deep)*(1.-u)*(.22+.78*pow(.5+.5*wave,3.));
+    opacity=(.23*hit+.91*echo+.045*deep)*(1.-u)*(.22+.78*pow(.5+.5*wave,3.));
+    p.y+=echo*sin(u*19.-t*3.3+k*4.)*u*.46;
+    p.z+=echo*cos(u*19.-t*3.3+k*4.)*u*.79;
     gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
    }`,fragmentShader:`varying float opacity;void main(){gl_FragColor=vec4(.59,.96,1.,opacity);}`});
  const lines=new T.LineSegments(g,m);lines.frustumCulled=false;return lines;

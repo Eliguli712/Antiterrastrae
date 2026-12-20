@@ -1,0 +1,272 @@
+{
+  "source": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_3d_scan_Natural_History_Museum_University_of_Pisa_C_301.stl",
+  "original_sha256": "ed413aea63b776c3bc2d2e941ced3273d6de1d2784a158289a7e768ab718a7fd",
+  "original_faces": 2486130,
+  "specimen": "MSNUP C-301",
+  "credit": "SimoneFarina77, Natural History Museum, University of Pisa. Scan by Gaia Caneve and Marco Merella, edited by Marco Merella.",
+  "license": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "LiveOrca print derivative. Aligned and uniformly scaled to 545 mm skeletal span. Repaired, smoothed, reduced and sectioned for printing. Anatomical boundaries are approximate. No supports.",
+  "source_skeletal_span_mm": 5450,
+  "scale": "1:10",
+  "units": "mm",
+  "source_boundary_edges": 86,
+  "assembly_cuts_mm": [
+    94.5,
+    243.5,
+    370.5
+  ],
+  "method": "Native source rotation, uniform scaling, separation of pinched scan vertices, local hole repair, removal of three isolated one-triangle fragments, 12-pass windowed-sinc smoothing, controlled edge reduction, three print cuts. Two locally disconnected cut fragments were reunited with their connected neighbors. Cut surfaces are engineering approximations. Each section has its own origin. Whole file has its own simplification.",
+  "tools": {
+    "lib3mf": "2.5.0",
+    "manifold3d": "4.0.0",
+    "pymeshlab": "2025.7.post1"
+  },
+  "limits": "Numerical section checks are not printer toolpaths or test prints. Review support and wall thickness in your slicer. The scan includes fused anatomy and mounting structure. No individual-bone claim.",
+  "parts": {
+    "skull": {
+      "name": "Skull, mandible and adjoining neck",
+      "size_mm": [
+        96.44636,
+        55.81276,
+        68.91087
+      ],
+      "vertices": 106806,
+      "triangles": 213676,
+      "shells": 1,
+      "volume_mm3": 43542.2921,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonmanifold_vertices": 0,
+      "inconsistent_edges": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0,
+      "min_area_mm2": 9.333467460237443e-06,
+      "self_intersection_faces": 0,
+      "slice_height_mm": 0.2,
+      "nonempty_slices": 345,
+      "slice_integral_error_fraction": 8.166228794959096e-06,
+      "lib3mf_valid": true,
+      "lib3mf_warnings": 0,
+      "all_formats_geometry_identical": true,
+      "source_offset_mm": [
+        0.0,
+        35.24354988258982,
+        33.17346187309844
+      ],
+      "local_repair_displacement_mm": 5.491270880207938e-06,
+      "files": {
+        "3mf": {
+          "name": "C301-1-10-skull.3mf",
+          "bytes": 3090882,
+          "sha256": "e84e5792d36190262fd1975ef216e386b5dc89789f6867bf320d86d45368256d"
+        },
+        "stl": {
+          "name": "C301-1-10-skull.stl",
+          "bytes": 10683884,
+          "sha256": "859a6762ac246d39aacb4ba02b519755e0f01b959609720d901f647892fd20bd"
+        },
+        "obj": {
+          "name": "C301-1-10-skull.obj",
+          "bytes": 7949759,
+          "sha256": "f6c40ee9a01c21e6284269679084d204c866fdaf07c192c9a6c7205b778d658f"
+        }
+      }
+    },
+    "thorax": {
+      "name": "Thorax, ribs and pectoral limbs",
+      "size_mm": [
+        150.00667,
+        105.76022,
+        106.1022
+      ],
+      "vertices": 201212,
+      "triangles": 402692,
+      "shells": 1,
+      "volume_mm3": 62804.5112,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonmanifold_vertices": 0,
+      "inconsistent_edges": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0,
+      "min_area_mm2": 5.301689294691857e-05,
+      "self_intersection_faces": 0,
+      "slice_height_mm": 0.2,
+      "nonempty_slices": 531,
+      "slice_integral_error_fraction": -1.3800136176911337e-05,
+      "lib3mf_valid": true,
+      "lib3mf_warnings": 0,
+      "all_formats_geometry_identical": true,
+      "source_offset_mm": [
+        93.50424257698916,
+        0.00028460510474960163,
+        -0.013716492318702209
+      ],
+      "local_repair_displacement_mm": 0.1620864236059011,
+      "files": {
+        "3mf": {
+          "name": "C301-1-10-thorax.3mf",
+          "bytes": 5820318,
+          "sha256": "a324b393fc5a9a7a1ca41aabca5cc31333ad9b2b381935de031d2d9844f989a5"
+        },
+        "stl": {
+          "name": "C301-1-10-thorax.stl",
+          "bytes": 20134684,
+          "sha256": "3884ec32ab3270147c1e18b827d864f61b596df0e12189a3a45e0827c12022f1"
+        },
+        "obj": {
+          "name": "C301-1-10-thorax.obj",
+          "bytes": 15571558,
+          "sha256": "dfeab7ef6db0719d7ea8ce084b37651f3da247c06b03b50dbdcff79e8d5eae16"
+        }
+      }
+    },
+    "lumbar": {
+      "name": "Lumbar transition",
+      "size_mm": [
+        127.00137,
+        43.45905,
+        53.73881
+      ],
+      "vertices": 80746,
+      "triangles": 161540,
+      "shells": 1,
+      "volume_mm3": 21843.013,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonmanifold_vertices": 0,
+      "inconsistent_edges": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0,
+      "min_area_mm2": 4.262851916791988e-06,
+      "self_intersection_faces": 0,
+      "slice_height_mm": 0.2,
+      "nonempty_slices": 269,
+      "slice_integral_error_fraction": -8.593606874307547e-05,
+      "lib3mf_valid": true,
+      "lib3mf_warnings": 0,
+      "all_formats_geometry_identical": true,
+      "source_offset_mm": [
+        243.5,
+        45.21009411045987,
+        56.23655908923308
+      ],
+      "local_repair_displacement_mm": 4.252867269990211e-06,
+      "files": {
+        "3mf": {
+          "name": "C301-1-10-lumbar.3mf",
+          "bytes": 2328012,
+          "sha256": "6f95d1b96b13b30884e6067ded7ae184549b70b1f8dc595d6732434ae67abd10"
+        },
+        "stl": {
+          "name": "C301-1-10-lumbar.stl",
+          "bytes": 8077084,
+          "sha256": "899267eed2436c2d55b7efb9efb3f9b134caf75ec7b55ff025457e9f96774915"
+        },
+        "obj": {
+          "name": "C301-1-10-lumbar.obj",
+          "bytes": 5966200,
+          "sha256": "059de98cea6bca652b2bbc1dccf6dd318940402d0ae037f07edc6385b119a9d6"
+        }
+      }
+    },
+    "caudal": {
+      "name": "Caudal series",
+      "size_mm": [
+        174.50069,
+        27.65868,
+        51.98292
+      ],
+      "vertices": 79784,
+      "triangles": 159620,
+      "shells": 1,
+      "volume_mm3": 22624.6666,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonmanifold_vertices": 0,
+      "inconsistent_edges": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0,
+      "min_area_mm2": 7.744292670478412e-06,
+      "self_intersection_faces": 0,
+      "slice_height_mm": 0.2,
+      "nonempty_slices": 260,
+      "slice_integral_error_fraction": -2.5183158072428213e-05,
+      "lib3mf_valid": true,
+      "lib3mf_warnings": 0,
+      "all_formats_geometry_identical": true,
+      "source_offset_mm": [
+        370.50000000000006,
+        48.10616907459833,
+        36.66438848054761
+      ],
+      "local_repair_displacement_mm": 7.636253904503079e-06,
+      "files": {
+        "3mf": {
+          "name": "C301-1-10-caudal.3mf",
+          "bytes": 2345389,
+          "sha256": "1b8a04c1c6591148e84dd399ea0f31b0047712de5212a7f37ac2ca2167f892c8"
+        },
+        "stl": {
+          "name": "C301-1-10-caudal.stl",
+          "bytes": 7981084,
+          "sha256": "689d2499677d89119d75a5a827761260c257f15e22fd92147e7d3b2e20aa0cbd"
+        },
+        "obj": {
+          "name": "C301-1-10-caudal.obj",
+          "bytes": 5894802,
+          "sha256": "d5c719899948e4f1997e33051af66f20d7455873d1cf537e6d53b967623ff853"
+        }
+      }
+    },
+    "whole": {
+      "name": "Complete mounted skeleton",
+      "size_mm": [
+        545.0,
+        105.76628,
+        109.9691
+      ],
+      "vertices": 217962,
+      "triangles": 436336,
+      "shells": 1,
+      "volume_mm3": 150783.1428,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonmanifold_vertices": 0,
+      "inconsistent_edges": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0,
+      "min_area_mm2": 0.00227022100962411,
+      "self_intersection_faces": 0,
+      "slice_height_mm": 0.2,
+      "nonempty_slices": 550,
+      "slice_integral_error_fraction": -6.786954137472101e-06,
+      "lib3mf_valid": true,
+      "lib3mf_warnings": 0,
+      "all_formats_geometry_identical": true,
+      "source_offset_mm": [
+        0.0021940076036617052,
+        -0.0053514224128042645,
+        4.482995285530304e-05
+      ],
+      "local_repair_displacement_mm": 0.16122247354112962,
+      "files": {
+        "3mf": {
+          "name": "C301-1-10-whole.3mf",
+          "bytes": 6365360,
+          "sha256": "7c031eccf8c01646e91d8a5307ad45e6942651b9cc67113a3178996a34726760"
+        },
+        "stl": {
+          "name": "C301-1-10-whole.stl",
+          "bytes": 21816884,
+          "sha256": "8719c7263836d1fa3c740a8d65e904c352a8402897ad8bc1b3f871adda1f0408"
+        },
+        "obj": {
+          "name": "C301-1-10-whole.obj",
+          "bytes": 16925488,
+          "sha256": "5a5809bddd7864dfa37370ee76507d40c6b3023fb626f1523a29cd81515ad299"
+        }
+      }
+    }
+  }
+}

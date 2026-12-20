@@ -1,0 +1,161 @@
+﻿group,id,text,reference,prediction,edits,exact,tone_hits,reference_count,sha256
+v55,5009,第二个问题，说说文化思考。,di4 er4 ge5 wen4 ti2 shuo1 shuo1 wen2 hua4 si1 kao3,di4 er4 ge4 wen4 ti2 shuo1 shuo1 wen2 hua4 si1 kao3,1,0,10,11,da8d54ce2d85e3dd03951454bf25c8f0677886336aed199b2f897327140329b3
+v55,5018,是否准辞将待调查结果再说。,shi4 fou2 zhun3 ci2 jiang1 dai4 diao4 cha2 jie2 guo3 zai4 shuo1,shi4 fou3 zhun3 ci2 jiang1 dai4 diao4 cha2 jie2 guo3 zai4 shuo1,1,0,11,12,72a3d4fc73bc9bb2dc98dff6989bb059297d9a6132f7d337271318dda4326d44
+v55,5038,吆喝声、呵斥声、抱怨声此起彼伏。,yao1 he5 sheng1 he4 chi4 sheng1 bao4 yuan4 sheng1 ci2 qi2 bi3 fu2,yao2 he1 sheng1 he1 chi4 sheng1 bao4 yuan4 sheng1 ci3 qi3 bi3 fu2,5,0,8,13,e37d4dd0662e36256520ea406eb9b3d7b1094cba7ab5b885ae96472032163afa
+v55,5053,一直摸一直摸，这下好了。,yi4 zhi2 mo1 yi4 zhi2 mo1 zhe4 xia4 hao3 le5,yi4 zhi2 mo1 yi4 zhi2 mo1 zhe4 xia4 hao3 le5,0,1,10,10,d10252559986523d9cd712d5c95a957b889f48526758693846deeabb68949e2f
+v55,5075,奥林匹亚，我强力推荐。,ao4 lin2 pi3 ya4 wo3 qiang2 li4 tui1 jian4,ao4 lin2 pi3 ya4 wo3 qiang2 li4 tui1 jian4,0,1,9,9,1615a478cc71d0ab4d78d89d86c8a8ef16f4b5d833abca5a065d46ecca0a3570
+v55,5079,李先生为此非常苦恼。,li3 xian1 sheng5 wei4 ci3 fei1 chang2 ku2 nao3,li3 xian1 she4 wei4 ci3 fei1 chang2 ku3 nao3,2,0,7,9,85f67b87450dc9239e2d24d53d2f4cf08d0d0b7eb2d395f3be070e98f848105c
+v55,5103,逮到点官场臭事，就来大劲。,dai3 dao4 dian3 guan1 chang3 chou4 shi4 jiu4 lai2 da4 jin4,dai3 dao4 dian3 guan1 chang3 chou4 shi4 jiu4 lai2 da4 jin4,0,1,11,11,bb2ff8e5c62933e6f42b1fbce9a21086699ba5abb83f12f56a7136c5a29ac94b
+v55,5105,腾讯微博出了一个功能吹一吹。,teng2 xun4 wei1 bo2 chu1 le5 yi2 ge5 gong1 neng2 chui1 yi4 chui1,teng2 xun4 wei1 bo2 chu1 le5 yi1 ge4 gong1 neng2 chui1 yi1 chui1,3,0,10,13,a52e63b2a56875bb5981a2be5bf9fd2555981e3cf8408074bd464987bcd1b3d8
+v55,5109,匪徒脚踩平底鞋，没有穿袜。,fei3 tu2 jiao2 cai3 ping2 di3 xie2 mei2 you3 chuan1 wa4,fei3 tu2 jiao3 cai3 ping2 di3 xie2 mei2 you3 chuan1 wang4,2,0,10,11,b61e6ac6c83e3110617da9fc070a8e9362bb765b20bc9ee563136295294a560e
+v55,5125,敢骚扰姑奶奶，活腻了你。,gan3 sao1 rao3 gu1 nai3 nai5 huo2 ni4 le5 ni3,gan3 sao1 rao3 gu4 nai3 ne5 huo2 ni4 le5 ni3,2,0,9,10,1b4ba63bdfdcbb470b26df36d030067a6b624c3d60c6636a9e0042a8f89f00ff
+v55,5127,往昔对比，葛启义感慨良多。,wang3 xi1 dui4 bi3 ge2 qi3 yi4 gan2 kai3 liang2 duo1,wang3 xi1 dui4 bi3 ge2 qi3 yi1 gan3 kai3 liang2 duo1,2,0,9,11,d1a9ef3cc410f5a4c8e381c3bcfad19353c3c216dc3b75d5db7375835db9d8a8
+v55,5130,但欧盟可能已经抛弃了英国。,dan4 ou1 meng2 ke3 neng2 yi3 jing1 pao1 qi4 le5 ying1 guo2,dan4 ou1 meng2 ke3 neng2 yi3 jing1 pao1 qi4 le5 ying1 guo2,0,1,12,12,2a90aca6c8a0c41133a5523b712880ddb875c36b37f728b24ac873746253c00e
+v55,5147,要多给市民提供运动的场所。,yao4 duo1 gei3 shi4 min2 ti2 gong1 yun4 dong4 de5 chang2 suo3,yao4 duo1 gei3 shi4 min2 ti2 gong1 yun4 dong4 de5 chang3 suo3,1,0,11,12,cf77f82c41fe7d5aeb6dbd885109f392423596a2db27421406eed65a97cf1556
+v55,5170,该车无线路牌，系非法运营车辆。,gai1 che1 wu2 xian4 lu4 pai2 xi4 fei1 fa3 yun4 ying2 che1 liang4,gai1 che1 wu2 xian4 lu4 pai2 xi4 fei1 fa3 yun4 ying2 che1 liang4,0,1,13,13,53b524a729042a58050af8a53c3fbb78e499585763eb869147e0ddf726c26c6b
+v55,5178,下个礼拜我不跑了。,xia4 ge5 li3 bai4 wo3 bu4 pao3 le5,xia4 ge4 li3 bai4 wo3 bu4 pao3 le5,1,0,7,8,12624b5ca6701ca6e6c6544bc4531b916fa365539c8889b148b9f3e2f23554e9
+v55,5192,不依葫芦画瓢就是好干部吗？,bu4 yi1 hu2 lu5 hua4 piao2 jiu4 shi4 hao3 gan4 bu5 ma5,bu4 yi1 hu2 lu4 hua4 piao2 jiu4 shi4 hao3 gan4 bu4 ma5,2,0,10,12,a3da02f4178afefd170c6164b75cc78ad2a47d6dc86eff198eddff4d34d32bb9
+v55,5222,不，我是说你土，就像秦岭兵马俑。,bu4 wo3 shi4 shuo1 ni2 tu3 jiu4 xiang4 qin2 ling3 bing1 ma2 yong3,bu4 wo3 shi4 shuo1 ni2 tu3 jiu4 xiang4 qin2 ling3 bin1 ma3 yong3,2,0,12,13,ef56b7bc24e297c6705b09f8b56923f4cae5e3ae688fcfb3c8dbdc75d51094fe
+v55,5249,食物替代的规律是普遍规律。,shi2 wu4 ti4 dai4 de5 gui1 lv4 shi4 pu3 bian4 gui1 lv4,shi2 wu4 ti4 dai4 de5 gui1 lv4 shi4 pu3 bian4 gui1 lv4,0,1,12,12,3db144361e8f017ba6d78eab6b8ba306415b03a6c2b08473b3db11cc4f5b1799
+v55,5271,这是怕我跑了的节奏吗？,zhe4 shi4 pa4 wo2 pao3 le5 de5 jie2 zou4 ma5,zhe4 shi4 pa4 wo3 pao3 le5 de5 jie2 zou4 ma5,1,0,9,10,106c80397a3e65be27590e1f48fd9430c31f38db491dd1e64db8985ff4b0a487
+v55,5304,小猫被卡在车底，消防员来救。,xiao3 mao1 bei4 qia3 zai4 che1 di3 xiao1 fang2 yuan2 lai2 jiu4,xiao3 mao1 bei4 ka3 zai4 che1 di3 xiao1 fang2 yuan2 lai2 jiu4,1,0,12,12,b9c42c91f99e09c4ae4e683f6c017cff4eef87cf92a84d403feae922157c381a
+v55,5322,全部车次“晚点未定”。,quan2 bu4 che1 ci4 wan2 dian3 wei4 ding4,quan2 bu4 che1 ci4 wan3 dian3 wei4 ding4,1,0,7,8,8098905e16843227c0e77eb781291d3c08677502956c79cd08aaeda92df9aa1e
+v55,5325,没有为什么就是等我干嘛。,mei2 you3 wei4 shen2 me5 jiu4 shi4 deng2 wo3 gan4 ma2,mei2 you3 wei4 shen2 me5 jiu4 shi4 deng3 wo3 gan4 ma3,2,0,9,11,c1c8dada98a4a2d4f512214142667823ff54c22299b001f2470882beb6c0e434
+v55,5353,这项激励措施似乎很奏效。,zhe4 xiang4 ji1 li4 cuo4 shi1 si4 hu1 hen3 zou4 xiao4,zhe4 xiang4 ji1 li4 cuo4 shi1 si4 hu1 hen3 zou4 xiao4,0,1,11,11,cb50d005b8068cb5257da5340fed8965f248260a16474707b1a0ceb0f506b48b
+v55,5367,我非常喜欢思考哦。,wo3 fei1 chang2 xi3 huan1 si1 kao3 o5,wo3 fei1 chang2 xi3 huan1 si1 kao3,1,0,7,8,28301894860b44f33536600e23f8fff1cd8053e58e162ea412fa31213cbac9ac
+v55,5400,是马尔代夫，不是马儿带父。,shi4 ma2 er3 dai4 fu1 bu2 shi4 ma3 er2 dai4 fu4,shi4 ma3 er3 dai4 fu1 bu4 shi4 ma3 er3 dai4 fu4,3,0,8,11,8d87ceeb098afa64766e818b0f6e6cc5fa6999b976ac56e7c691938b4ad29911
+v55,5421,市民们在露天“科举考试”。,shi4 min2 men5 zai4 lu4 tian1 ke1 ju2 kao3 shi4,shi4 min2 men5 zai4 lu4 tian1 ke1 ju3 kao3 shi4,1,0,9,10,0aad6a1061533b33e0ecf63aaa61367586350431667a59bacbff2d3d062f8146
+v55,5427,布朗太太一分钱也没拿到。,bu4 lang3 tai4 tai5 yi4 fen1 qian2 ye3 mei2 na2 dao4,bu4 lang3 tai4 te4 yi1 fen1 qian2 ye3 mei2 na2 dao4,2,0,9,11,b5aaeaff96c45b8e1b00a6197acfbc13253207a8f8391450f9ebdf52818cae90
+v55,5447,但妻子刚刚动完手术，走得开吗？,dan4 qi1 zi3 gang1 gang1 dong4 wan2 shou3 shu4 zou3 de5 kai1 ma5,dan4 qi1 zi3 gang1 gang1 dong4 wan2 shou3 shu4 zou3 de2 kai1 ma5,1,0,12,13,b7e0f636871217b73a0d0f59d525fdef80d698f657a90fc1f1c14f7a5327d799
+v55,5450,但小诊所一比大医院便宜、方便。,dan4 xiao2 zhen2 suo3 yi4 bi3 da4 yi1 yuan4 bian4 yi5 fang1 bian4,dan4 xiao3 zhen3 suo3 yi4 bi3 da4 yi1 yuan4 pian2 yi5 fang1 bian4,3,0,10,13,e33878e0b1583a154a06c770fcbf42b4f9dffc09b8bcb5777f9cd0821679bc45
+v55,5456,会上那一刻有点尴尬。,hui4 shang4 na4 yi2 ke4 you2 dian3 gan1 ga4,hui4 shang4 na4 yi1 ke4 you3 dian3 gan1 ga4,2,0,7,9,79ae7f09f1c5f32c999b1ec06619e52ef51b0b18feba6b2457cb62fcf9ac80e1
+v55,5475,哥、人家错了、别凶人家了。,ge1 ren2 jia1 cuo4 le5 bie2 xiong1 ren2 jia1 le5,ge1 ren2 jia1 cuo4 le5 bie2 xiong1 ren2 jia1 le5,0,1,10,10,84748aeb5996440e54281d944fbc91d02e4ed0314e3f1b6fa1cd2946db7a5035
+v55,5484,关键现在价格低，没人收呀。,guan1 jian4 xian4 zai4 jia4 ge2 di1 mei2 ren2 shou1 ya5,guan1 jian4 xian4 zai4 jia4 ge2 di1 mei2 ren2 shou1 ya5,0,1,11,11,684d1b5ee3ca0c331a6db9238eb69853655c6e32f8484efb7f99e8dba4ed8b0b
+v54,5009,第二个问题，说说文化思考。,di4 er4 ge5 wen4 ti2 shuo1 shuo1 wen2 hua4 si1 kao3,di4 er4 ge4 wen4 ti2 shuo1 shuo1 wen2 hua4 si1 kao3,1,0,10,11,29c331540be532ceb3a90f029b209d403c43a0526d10960ea0039c4878beaa4c
+v54,5018,是否准辞将待调查结果再说。,shi4 fou2 zhun3 ci2 jiang1 dai4 diao4 cha2 jie2 guo3 zai4 shuo1,shi4 fou3 zhun3 ci2 jiang1 dai4 diao4 cha2 jie2 guo3 zai4 shuo1,1,0,11,12,6707c0cdb5323775320009072fde3dce2ab20249ed4e58bf36ad5cc0fc7f0c46
+v54,5038,吆喝声、呵斥声、抱怨声此起彼伏。,yao1 he5 sheng1 he4 chi4 sheng1 bao4 yuan4 sheng1 ci2 qi2 bi3 fu2,yao2 he1 sheng1 he1 chi4 sheng1 bao4 yuan4 sheng1 ci3 qi3 bi3 fu2,5,0,8,13,df5f393a3aac9f6dea061e353b1b0bcd4f9a3d005db58b57f65b987452dc5a55
+v54,5053,一直摸一直摸，这下好了。,yi4 zhi2 mo1 yi4 zhi2 mo1 zhe4 xia4 hao3 le5,yi4 zhi2 mo1 yi4 zhi2 mo1 zhe4 xia4 hao3 le5,0,1,10,10,8e055ec2e06bf41d21af2061f89bce288b1060b450a069254e300958dfcddd9b
+v54,5075,奥林匹亚，我强力推荐。,ao4 lin2 pi3 ya4 wo3 qiang2 li4 tui1 jian4,ao4 lin2 pi3 ya4 wo3 qiang2 li4 tui1 jian4,0,1,9,9,9ed2bffd3aeeac5c38024f6a1d52856f55849fc8b6f1165a571574c0841175b7
+v54,5079,李先生为此非常苦恼。,li3 xian1 sheng5 wei4 ci3 fei1 chang2 ku2 nao3,li3 xian1 she4 wei4 ci3 fei1 chang2 ku3 nao3,2,0,7,9,8d4a292f7cbaeced12da487c147158a592587215c363943acbf5e0eb89062133
+v54,5103,逮到点官场臭事，就来大劲。,dai3 dao4 dian3 guan1 chang3 chou4 shi4 jiu4 lai2 da4 jin4,dai3 dao4 dian3 guan1 chang3 chou4 shi4 jiu4 lai2 da4 jin4,0,1,11,11,f5c92139812fc077dc36c38a60468c7bf2466fb7b0d8adb78bf401b11b60d066
+v54,5105,腾讯微博出了一个功能吹一吹。,teng2 xun4 wei1 bo2 chu1 le5 yi2 ge5 gong1 neng2 chui1 yi4 chui1,teng2 xun4 wei1 bo2 chu1 le5 yi1 ge4 gong1 neng2 chui1 yi1 chui1,3,0,10,13,14759387532c52792265e60e24c585334f24a76b5f88a306b342a637e2ad588b
+v54,5109,匪徒脚踩平底鞋，没有穿袜。,fei3 tu2 jiao2 cai3 ping2 di3 xie2 mei2 you3 chuan1 wa4,fei3 tu2 jiao3 cai3 ping2 di3 xie2 mei2 you3 chuan1 wang4,2,0,10,11,e765a4a533128fb87becc0976a9c3286855acd5b10e1fcf25b184437f68ae5a1
+v54,5125,敢骚扰姑奶奶，活腻了你。,gan3 sao1 rao3 gu1 nai3 nai5 huo2 ni4 le5 ni3,gan3 sao1 rao3 gu4 nai3 ne5 huo2 ni4 le5 ni3,2,0,9,10,40227d2800f7fa50fdaeae158b5696371893ea1897c0a8d3f3e65dd0ffaa66e0
+v54,5127,往昔对比，葛启义感慨良多。,wang3 xi1 dui4 bi3 ge2 qi3 yi4 gan2 kai3 liang2 duo1,wang3 xi1 dui4 bi3 ge2 qi3 yi1 gan3 kai3 liang2 duo1,2,0,9,11,ca821e4f7dfec7c723968873d2b7125ae3d8dbc852c070d508c8b857a32b89f9
+v54,5130,但欧盟可能已经抛弃了英国。,dan4 ou1 meng2 ke3 neng2 yi3 jing1 pao1 qi4 le5 ying1 guo2,dan4 ou1 meng2 ke3 neng2 yi3 jing1 pao1 qi4 le5 ying1 guo2,0,1,12,12,5bb10ae87825f41d28727714bea840360dc8ca6c9225189378d4586eaa8e1370
+v54,5147,要多给市民提供运动的场所。,yao4 duo1 gei3 shi4 min2 ti2 gong1 yun4 dong4 de5 chang2 suo3,yao4 duo1 gei3 shi4 min2 ti2 gong1 yun4 dong4 de5 chang3 suo3,1,0,11,12,496a190b4caa13b557ee599972044c3850f576c0487bd1012e26013097e3748c
+v54,5170,该车无线路牌，系非法运营车辆。,gai1 che1 wu2 xian4 lu4 pai2 xi4 fei1 fa3 yun4 ying2 che1 liang4,gai1 che1 wu2 xian4 lu4 pai2 xi4 fei1 fa3 yun4 ying2 che1 liang4,0,1,13,13,8af3c925b99ed74d62292501c0bd3758fc62b3e4a4d1f0b31338095dd0abc82e
+v54,5178,下个礼拜我不跑了。,xia4 ge5 li3 bai4 wo3 bu4 pao3 le5,xia4 ge4 li3 bai4 wo3 bu4 pao3 le5,1,0,7,8,b440360bf135ac5f91e775a760c907a53743d02bb496673af5afc6f5860a8447
+v54,5192,不依葫芦画瓢就是好干部吗？,bu4 yi1 hu2 lu5 hua4 piao2 jiu4 shi4 hao3 gan4 bu5 ma5,bu4 yi1 hu2 lu4 hua4 piao2 jiu4 shi4 hao3 gan4 bu4 ma5,2,0,10,12,8337905eae432dc4c92b1ad8dff454e6984c0252b4f835e2b426a76f2878ee69
+v54,5222,不，我是说你土，就像秦岭兵马俑。,bu4 wo3 shi4 shuo1 ni2 tu3 jiu4 xiang4 qin2 ling3 bing1 ma2 yong3,bu4 wo3 shi4 shuo1 ni2 tu3 jiu4 xiang4 qin2 ling3 bin1 ma3 yong3,2,0,12,13,ce5de49d5919c9693772f0c66c870ca141fec6ea3634d1d217456f7e667d605e
+v54,5249,食物替代的规律是普遍规律。,shi2 wu4 ti4 dai4 de5 gui1 lv4 shi4 pu3 bian4 gui1 lv4,shi2 wu4 ti4 dai4 de5 gui1 lv4 shi4 pu3 bian4 gui1 lv4,0,1,12,12,46e468bcec099529ea3ce1d2b459bd99c615862bc4fa17f5d2b06a69f0953b5f
+v54,5271,这是怕我跑了的节奏吗？,zhe4 shi4 pa4 wo2 pao3 le5 de5 jie2 zou4 ma5,zhe4 shi4 pa4 wo3 pao3 le5 de5 jie2 zou4 ma5,1,0,9,10,67d0ed5e0dbd09b946d736a020b9fb88de01f68cf98c057f1e1a5a861fd7ee1b
+v54,5304,小猫被卡在车底，消防员来救。,xiao3 mao1 bei4 qia3 zai4 che1 di3 xiao1 fang2 yuan2 lai2 jiu4,xiao3 mao1 bei4 ka3 zai4 che1 di3 xiao1 fang2 yuan2 lai2 jiu4,1,0,12,12,d1f2737512bc9fa9d1b905de975846e1f2cb5ad44ed42598635922786760a503
+v54,5322,全部车次“晚点未定”。,quan2 bu4 che1 ci4 wan2 dian3 wei4 ding4,quan2 bu4 che1 ci4 wan3 dian3 wei4 ding4,1,0,7,8,de78e1e89b848206a0fe76c2e4c5ee88609d04a22e24e2ac244bd412c239f5bf
+v54,5325,没有为什么就是等我干嘛。,mei2 you3 wei4 shen2 me5 jiu4 shi4 deng2 wo3 gan4 ma2,mei2 you3 wei4 shen2 me5 jiu4 shi4 deng3 wo3 gan4 ma3,2,0,9,11,343c7ff1a460719e31f4982b74e1e2cd335060c0047e8a735b0251a3e9eee56c
+v54,5353,这项激励措施似乎很奏效。,zhe4 xiang4 ji1 li4 cuo4 shi1 si4 hu1 hen3 zou4 xiao4,zhe4 xiang4 ji1 li4 cuo4 shi1 si4 hu1 hen3 zou4 xiao4,0,1,11,11,73e6d54198913d73cd07dc7e68bdff7888bd7cefd9e40a825016f28d7403d58c
+v54,5367,我非常喜欢思考哦。,wo3 fei1 chang2 xi3 huan1 si1 kao3 o5,wo3 fei1 chang2 xi3 huan1 si1 kao3,1,0,7,8,77431b6cdd39507e1bd0cdeb943a775c7bc060fedb6551a87126f9541dcd08ae
+v54,5400,是马尔代夫，不是马儿带父。,shi4 ma2 er3 dai4 fu1 bu2 shi4 ma3 er2 dai4 fu4,shi4 ma3 er3 dai4 fu1 bu4 shi4 ma3 er3 dai4 fu1,4,0,7,11,dd8d96c75b67b02699ed6f58801750826db72a6f33ad4fd919bd8abc8916563c
+v54,5421,市民们在露天“科举考试”。,shi4 min2 men5 zai4 lu4 tian1 ke1 ju2 kao3 shi4,shi4 min2 men5 zai4 lu4 tian1 ke1 ju3 kao3 shi4,1,0,9,10,ba9c187c632de0ba0263b5e933b361368acf7d229fcf6a1db65b54778ad1c993
+v54,5427,布朗太太一分钱也没拿到。,bu4 lang3 tai4 tai5 yi4 fen1 qian2 ye3 mei2 na2 dao4,bu4 lang3 tai4 te4 yi1 fen1 qian2 ye3 mei2 na2 dao4,2,0,9,11,07ad265b37e4df7ae9567f0e2cb45d61275eed13b9e7a3e9d57cd33667056946
+v54,5447,但妻子刚刚动完手术，走得开吗？,dan4 qi1 zi3 gang1 gang1 dong4 wan2 shou3 shu4 zou3 de5 kai1 ma5,dan4 qi1 zi3 gang1 gang1 dong4 wan2 shou3 shu4 zou3 de2 kai1 ma5,1,0,12,13,8a90aaa53fd602d458a8e9dc55a54fe3df0da7bd52db4e8105fd209156722201
+v54,5450,但小诊所一比大医院便宜、方便。,dan4 xiao2 zhen2 suo3 yi4 bi3 da4 yi1 yuan4 bian4 yi5 fang1 bian4,dan4 xiao3 zhen3 suo3 yi4 bi3 da4 yi1 yuan4 pian2 yi5 fang1 bian4,3,0,10,13,bd48f7fde2dd242d7af6979e4c2c73334aa53c1c197afbc7f8770e4b5da46ea5
+v54,5456,会上那一刻有点尴尬。,hui4 shang4 na4 yi2 ke4 you2 dian3 gan1 ga4,hui4 shang4 na4 yi1 ke4 you3 dian3 gan1 ga4,2,0,7,9,1511f1126bdbada64a7a8b0265eca9ca5ab63d8e7f0efe05abe4b109499f4614
+v54,5475,哥、人家错了、别凶人家了。,ge1 ren2 jia1 cuo4 le5 bie2 xiong1 ren2 jia1 le5,ge1 ren2 jia1 cuo4 le5 bie2 xiong1 ren2 jia1 le5,0,1,10,10,4f128c1febdfdad3f8eaaff8ce17740da45d7f9a0528d72b47c4740402540f2c
+v54,5484,关键现在价格低，没人收呀。,guan1 jian4 xian4 zai4 jia4 ge2 di1 mei2 ren2 shou1 ya5,guan1 jian4 xian4 zai4 jia4 ge2 di1 mei2 ren2 shou1 ya5,0,1,11,11,617943e616f2722be536b790ccac2bddabea38e5400c2d1ce134db3fa2b59cf9
+control,5009,第二个问题，说说文化思考。,di4 er4 ge5 wen4 ti2 shuo1 shuo1 wen2 hua4 si1 kao3,di4 er4 ge4 wen4 ti2 shuo1 shuo1 wen2 hua4 si1 kao3,1,0,10,11,19f7feea0bcb831445353b27c845b39298625bf1a19d72f912545b4ecca88708
+control,5018,是否准辞将待调查结果再说。,shi4 fou2 zhun3 ci2 jiang1 dai4 diao4 cha2 jie2 guo3 zai4 shuo1,shi4 fou3 zhun3 ci2 jiang1 dai4 diao4 cha2 jie2 guo3 zai4 shuo1,1,0,11,12,2ae88a96ca73d8bc3bf6b017fa03733a7f8e70bb5dcd3985248aad78e7a99aa7
+control,5038,吆喝声、呵斥声、抱怨声此起彼伏。,yao1 he5 sheng1 he4 chi4 sheng1 bao4 yuan4 sheng1 ci2 qi2 bi3 fu2,yao1 he4 sheng1 he4 chi3 sheng1 bao4 yuan3 sheng1 ci3 qi3 bi3 fu2,5,0,8,13,9fd52177404af074ad54b469b4db3742bdd9d6a3e2746a6c9aa49777339a08e9
+control,5053,一直摸一直摸，这下好了。,yi4 zhi2 mo1 yi4 zhi2 mo1 zhe4 xia4 hao3 le5,yi4 zhi2 mo1 yi4 zhi2 mo1 zhe4 xia4 hao3 le5,0,1,10,10,116e2cec142b7cd0238b9a0d781c3a5201224492f595e34046c15ef66835ded1
+control,5075,奥林匹亚，我强力推荐。,ao4 lin2 pi3 ya4 wo3 qiang2 li4 tui1 jian4,ao4 lin2 pi3 ya4 wo3 qiang2 lie4 tui1 jian4,1,0,9,9,19f67f6635c500fb0a7c8e465248600b048f903211263cfaf7ca079050382ea6
+control,5079,李先生为此非常苦恼。,li3 xian1 sheng5 wei4 ci3 fei1 chang2 ku2 nao3,li3 xian1 sheng1 wei4 ci3 fei1 chang2 ku3 nao3,2,0,7,9,0d0b111d80c88a1875e4e495fbfc65629b38101b82b321e3b6dcd4af567de9a4
+control,5103,逮到点官场臭事，就来大劲。,dai3 dao4 dian3 guan1 chang3 chou4 shi4 jiu4 lai2 da4 jin4,gai3 dao4 dian3 guan1 chang3 chou4 shi4 jiu4 lai2 da4 jing4,2,0,11,11,cd7da1d78863f3d4a64d3c0675aa772b984ca38c7c3c4d352a9958bcfbe83a37
+control,5105,腾讯微博出了一个功能吹一吹。,teng2 xun4 wei1 bo2 chu1 le5 yi2 ge5 gong1 neng2 chui1 yi4 chui1,teng2 xun4 wei1 bo2 chu1 le5 yi1 ge4 gong1 neng2 chui1 yi1 chui1,3,0,10,13,2ecf3edeb5cbf32afeed031fd3cc84397be5b92e956204ac340319f95db59a36
+control,5109,匪徒脚踩平底鞋，没有穿袜。,fei3 tu2 jiao2 cai3 ping2 di3 xie2 mei2 you3 chuan1 wa4,fei3 tu2 jiao3 cai3 ping2 di3 xie2 mei2 you3 chuan1 wang4,2,0,10,11,ad08e14cb86598ab21e66a6e38ef355105475514098dcf9d74964dd1083b368b
+control,5125,敢骚扰姑奶奶，活腻了你。,gan3 sao1 rao3 gu1 nai3 nai5 huo2 ni4 le5 ni3,gan3 zao1 rao3 gu1 nai3 nai3 huo2 ni4 le5 ni3,2,0,9,10,8e0e7d0ca85fec93adba43eee3cc1a8ca5a50bb512cb9b7fbf3d597563c23037
+control,5127,往昔对比，葛启义感慨良多。,wang3 xi1 dui4 bi3 ge2 qi3 yi4 gan2 kai3 liang2 duo1,wang3 xi1 dui4 bi3 ge2 qi3 yi4 gan3 kai3 liang2 duo1,1,0,10,11,9c5bd87738685320e05552f17c165f4cf891e18fe782e1b8d734e8b372e06179
+control,5130,但欧盟可能已经抛弃了英国。,dan4 ou1 meng2 ke3 neng2 yi3 jing1 pao1 qi4 le5 ying1 guo2,dan4 ou1 meng2 ke3 neng2 yi3 jing1 pao1 qi4 le5 ying1 guo2,0,1,12,12,851c469477d4aed1fba2eb33b1081c97df4716dabee74e534988f321b243a856
+control,5147,要多给市民提供运动的场所。,yao4 duo1 gei3 shi4 min2 ti2 gong1 yun4 dong4 de5 chang2 suo3,yao4 duo1 gei3 shi4 min2 ti2 gong1 yun4 dong4 de5 chang3 suo3,1,0,11,12,ec4968658a425287185f1a49e3e02818a9e54d518c45dbdd8b2b10a0194b213c
+control,5170,该车无线路牌，系非法运营车辆。,gai1 che1 wu2 xian4 lu4 pai2 xi4 fei1 fa3 yun4 ying2 che1 liang4,gai1 che1 wu2 xian4 lu4 pai2 xi4 fei1 fa3 yun4 ying2 che1 liang4,0,1,13,13,261289cceaf3e7a39aa9f807605fcaa58421efa602b67aab91684a152d6b67f6
+control,5178,下个礼拜我不跑了。,xia4 ge5 li3 bai4 wo3 bu4 pao3 le5,xia4 ge4 li3 bai4 wo3 bu4 pao3 le5,1,0,7,8,ba40f120ba561a893c3a0148dfe4e2017beb88a68a7c135240573d585eab30b8
+control,5192,不依葫芦画瓢就是好干部吗？,bu4 yi1 hu2 lu5 hua4 piao2 jiu4 shi4 hao3 gan4 bu5 ma5,bu4 yi1 hu2 luo2 hua4 piao2 jiu4 shi4 hao3 gan4 bu4 ma5,2,0,10,12,a5dc3e5eebe51a9a7fa93b06038fd6df8a0059581cc26cf58ec1e7ac1300978e
+control,5222,不，我是说你土，就像秦岭兵马俑。,bu4 wo3 shi4 shuo1 ni2 tu3 jiu4 xiang4 qin2 ling3 bing1 ma2 yong3,bu4 wo3 shi4 shuo1 ni2 tu3 jiu4 xiang4 qin2 ling3 bing1 ma3 yong3,1,0,12,13,43a29800651638e49effecc898039a787ab802dd4432007a2a8823863960568a
+control,5249,食物替代的规律是普遍规律。,shi2 wu4 ti4 dai4 de5 gui1 lv4 shi4 pu3 bian4 gui1 lv4,shi2 wu4 ti4 dai4 de5 gui1 lv4 shi4 pu3 bian4 gui1 lv4,0,1,12,12,a26643ed0d226968fde4de68db989f9b98974934c6454ecf04d9f220436c3cb0
+control,5271,这是怕我跑了的节奏吗？,zhe4 shi4 pa4 wo2 pao3 le5 de5 jie2 zou4 ma5,zhe4 shi4 pa4 wo3 pao3 le5 de5 jie2 zou4 ma5,1,0,9,10,bd16305f9e62ff975468f2bb07accc5bd7538a8597c3ee340074f2174184beb9
+control,5304,小猫被卡在车底，消防员来救。,xiao3 mao1 bei4 qia3 zai4 che1 di3 xiao1 fang2 yuan2 lai2 jiu4,xiao3 mao1 bei4 ka3 zai4 che1 di3 xiao1 fang2 yuan2 lai2 jiu4,1,0,12,12,29dfa7ff4498d91257ec328261b62b2e16ef389af0d4ac146545f99eb7e1c22d
+control,5322,全部车次“晚点未定”。,quan2 bu4 che1 ci4 wan2 dian3 wei4 ding4,quan2 bu4 che1 ci4 wan3 dian3 wei4 ding4,1,0,7,8,81efb04d23ce631063272f84af498d37111cd70378bc055b77f7d915d1d5796d
+control,5325,没有为什么就是等我干嘛。,mei2 you3 wei4 shen2 me5 jiu4 shi4 deng2 wo3 gan4 ma2,mei2 you3 wei4 shen2 me5 jiu4 shi4 deng3 wo3 gan4 ma2,1,0,10,11,8ce1c92e607ef1eda29d90fae951ab69503f2c0c37a002715166ad169a9273ca
+control,5353,这项激励措施似乎很奏效。,zhe4 xiang4 ji1 li4 cuo4 shi1 si4 hu1 hen3 zou4 xiao4,zhe4 xiang4 ji1 li4 cuo4 shi1 si4 hu1 hen3 zou4 xiao4,0,1,11,11,88e6df0e909f2c4e594eddd328094104f63df9774b5570ece7d6815b4213676d
+control,5367,我非常喜欢思考哦。,wo3 fei1 chang2 xi3 huan1 si1 kao3 o5,wo3 fei1 chang2 xi3 huan1 si1 kao3 o2,1,0,7,8,682a67909c6b4068e273f1f72c76ff298cfcb00b78a9d32ad1087b78912b25e3
+control,5400,是马尔代夫，不是马儿带父。,shi4 ma2 er3 dai4 fu1 bu2 shi4 ma3 er2 dai4 fu4,shi4 ma3 er3 dai4 fu1 bu4 shi4 ma3 er3 dai4 fu4,3,0,8,11,e3bbfc7003a6bf3ec30f7f625293d6c5739ac90e573bf687c74c7520fd63ef08
+control,5421,市民们在露天“科举考试”。,shi4 min2 men5 zai4 lu4 tian1 ke1 ju2 kao3 shi4,shi4 min2 men5 zai4 lu4 tian1 ke1 ju3 kao3 shi4,1,0,9,10,08a3109fd20ef6548974443565e56ecbc8f4a9b934be74db093682a472618f16
+control,5427,布朗太太一分钱也没拿到。,bu4 lang3 tai4 tai5 yi4 fen1 qian2 ye3 mei2 na2 dao4,bu4 lang3 tai4 tai4 yi1 fen1 qian2 ye3 mei2 na2 dao4,2,0,9,11,05ceffc00954f7943da162f645dfcd26c416e7b36a687ebe9b1401001a5f2cd1
+control,5447,但妻子刚刚动完手术，走得开吗？,dan4 qi1 zi3 gang1 gang1 dong4 wan2 shou3 shu4 zou3 de5 kai1 ma5,dan4 qi1 zi3 gang1 gang1 dong4 wan2 shou3 shu4 zou3 de2 kai1 ma5,1,0,12,13,4f893f86eee86a834e3aadee2a9d8a367f5f9f24ecdb6d471be4b13c096b58a2
+control,5450,但小诊所一比大医院便宜、方便。,dan4 xiao2 zhen2 suo3 yi4 bi3 da4 yi1 yuan4 bian4 yi5 fang1 bian4,dan4 xiao3 zhen3 suo3 yi4 bi3 da4 yi1 yuan4 pian2 yi5 fang1 bian4,3,0,10,13,b6ae652374e65fbc4a47878f25d691d4e9ddbb5fca4afb8e888e469ac61415be
+control,5456,会上那一刻有点尴尬。,hui4 shang4 na4 yi2 ke4 you2 dian3 gan1 ga4,hui4 shang4 na4 yi1 ke4 you3 dian3 gan1 ga4,2,0,7,9,6369b5c6816586899635a07d56cb1d70b2cc8c6fb373efd3232aa4a87188371e
+control,5475,哥、人家错了、别凶人家了。,ge1 ren2 jia1 cuo4 le5 bie2 xiong1 ren2 jia1 le5,ge1 ren2 jia1 cuo4 le5 bie2 xiong1 ren2 jia1 le5,0,1,10,10,e6b61f489881fa4ad3176c77f95f435d3cb8792dfbc0c65cf6f09acc1ab5cca1
+control,5484,关键现在价格低，没人收呀。,guan1 jian4 xian4 zai4 jia4 ge2 di1 mei2 ren2 shou1 ya5,guan1 jian4 xian4 zai4 jia4 ge2 di1 mei2 ren2 shou1 ya5,0,1,11,11,49903574f9bbf16639424eb0e8df455508474dc5308c71ee22883c71321f8adf
+v55-frontend,5009,第二个问题，说说文化思考。,di4 er4 ge5 wen4 ti2 shuo1 shuo1 wen2 hua4 si1 kao3,di4 er4 ge4 wen4 ti2 shuo1 shuo1 wen2 hua4 si1 kao3,1,0,10,11,
+v55-frontend,5018,是否准辞将待调查结果再说。,shi4 fou2 zhun3 ci2 jiang1 dai4 diao4 cha2 jie2 guo3 zai4 shuo1,shi4 fou2 zhun3 ci2 jiang1 dai4 diao4 cha2 jie2 guo3 zai4 shuo1,0,1,12,12,
+v55-frontend,5038,吆喝声、呵斥声、抱怨声此起彼伏。,yao1 he5 sheng1 he4 chi4 sheng1 bao4 yuan4 sheng1 ci2 qi2 bi3 fu2,yao1 he5 sheng1 he1 chi4 sheng1 bao4 yuan4 sheng1 ci2 qi2 bi3 fu2,1,0,12,13,
+v55-frontend,5053,一直摸一直摸，这下好了。,yi4 zhi2 mo1 yi4 zhi2 mo1 zhe4 xia4 hao3 le5,yi4 zhi2 mo1 yi4 zhi2 mo1 zhe4 xia4 hao3 le5,0,1,10,10,
+v55-frontend,5075,奥林匹亚，我强力推荐。,ao4 lin2 pi3 ya4 wo3 qiang2 li4 tui1 jian4,ao4 lin2 pi3 ya4 wo3 qiang2 li4 tui1 jian4,0,1,9,9,
+v55-frontend,5079,李先生为此非常苦恼。,li3 xian1 sheng5 wei4 ci3 fei1 chang2 ku2 nao3,li3 xian1 sheng5 wei4 ci3 fei1 chang2 ku2 nao3,0,1,9,9,
+v55-frontend,5103,逮到点官场臭事，就来大劲。,dai3 dao4 dian3 guan1 chang3 chou4 shi4 jiu4 lai2 da4 jin4,dai3 dao4 dian3 guan1 chang3 chou4 shi4 jiu4 lai2 da4 jin4,0,1,11,11,
+v55-frontend,5105,腾讯微博出了一个功能吹一吹。,teng2 xun4 wei1 bo2 chu1 le5 yi2 ge5 gong1 neng2 chui1 yi4 chui1,teng2 xun4 wei1 bo2 chu1 le5 yi2 ge4 gong1 neng2 chui1 yi4 chui1,1,0,12,13,
+v55-frontend,5109,匪徒脚踩平底鞋，没有穿袜。,fei3 tu2 jiao2 cai3 ping2 di3 xie2 mei2 you3 chuan1 wa4,fei3 tu2 jiao2 cai3 ping2 di3 xie2 mei2 you3 chuan1 wa4,0,1,11,11,
+v55-frontend,5125,敢骚扰姑奶奶，活腻了你。,gan3 sao1 rao3 gu1 nai3 nai5 huo2 ni4 le5 ni3,gan3 sao1 rao3 gu1 nai3 nai5 huo2 ni4 le5 ni3,0,1,10,10,
+v55-frontend,5127,往昔对比，葛启义感慨良多。,wang3 xi1 dui4 bi3 ge2 qi3 yi4 gan2 kai3 liang2 duo1,wang3 xi1 dui4 bi3 ge2 qi3 yi4 gan2 kai3 liang2 duo1,0,1,11,11,
+v55-frontend,5130,但欧盟可能已经抛弃了英国。,dan4 ou1 meng2 ke3 neng2 yi3 jing1 pao1 qi4 le5 ying1 guo2,dan4 ou1 meng2 ke3 neng2 yi3 jing1 pao1 qi4 le5 ying1 guo2,0,1,12,12,
+v55-frontend,5147,要多给市民提供运动的场所。,yao4 duo1 gei3 shi4 min2 ti2 gong1 yun4 dong4 de5 chang2 suo3,yao4 duo1 gei3 shi4 min2 ti2 gong1 yun4 dong4 de5 chang2 suo3,0,1,12,12,
+v55-frontend,5170,该车无线路牌，系非法运营车辆。,gai1 che1 wu2 xian4 lu4 pai2 xi4 fei1 fa3 yun4 ying2 che1 liang4,gai1 che1 wu2 xian4 lu4 pai2 xi4 fei1 fa3 yun4 ying2 che1 liang4,0,1,13,13,
+v55-frontend,5178,下个礼拜我不跑了。,xia4 ge5 li3 bai4 wo3 bu4 pao3 le5,xia4 ge5 li3 bai4 wo3 bu4 pao3 le5,0,1,8,8,
+v55-frontend,5192,不依葫芦画瓢就是好干部吗？,bu4 yi1 hu2 lu5 hua4 piao2 jiu4 shi4 hao3 gan4 bu5 ma5,bu4 yi1 hu2 lu5 hua4 piao2 jiu4 shi4 hao3 gan4 bu4 ma5,1,0,11,12,
+v55-frontend,5222,不，我是说你土，就像秦岭兵马俑。,bu4 wo3 shi4 shuo1 ni2 tu3 jiu4 xiang4 qin2 ling3 bing1 ma2 yong3,bu4 wo3 shi4 shuo1 ni2 tu3 jiu4 xiang4 qin2 ling3 bing1 ma2 yong3,0,1,13,13,
+v55-frontend,5249,食物替代的规律是普遍规律。,shi2 wu4 ti4 dai4 de5 gui1 lv4 shi4 pu3 bian4 gui1 lv4,shi2 wu4 ti4 dai4 de5 gui1 lv4 shi4 pu3 bian4 gui1 lv4,0,1,12,12,
+v55-frontend,5271,这是怕我跑了的节奏吗？,zhe4 shi4 pa4 wo2 pao3 le5 de5 jie2 zou4 ma5,zhe4 shi4 pa4 wo2 pao3 le5 de5 jie2 zou4 ma5,0,1,10,10,
+v55-frontend,5304,小猫被卡在车底，消防员来救。,xiao3 mao1 bei4 qia3 zai4 che1 di3 xiao1 fang2 yuan2 lai2 jiu4,xiao3 mao1 bei4 ka3 zai4 che1 di3 xiao1 fang2 yuan2 lai2 jiu4,1,0,12,12,
+v55-frontend,5322,全部车次“晚点未定”。,quan2 bu4 che1 ci4 wan2 dian3 wei4 ding4,quan2 bu4 che1 ci4 wan2 dian3 wei4 ding4,0,1,8,8,
+v55-frontend,5325,没有为什么就是等我干嘛。,mei2 you3 wei4 shen2 me5 jiu4 shi4 deng2 wo3 gan4 ma2,mei2 you3 wei4 shen2 me5 jiu4 shi4 deng2 wo3 gan1 ma5,2,0,9,11,
+v55-frontend,5353,这项激励措施似乎很奏效。,zhe4 xiang4 ji1 li4 cuo4 shi1 si4 hu1 hen3 zou4 xiao4,zhe4 xiang4 ji1 li4 cuo4 shi1 si4 hu1 hen3 zou4 xiao4,0,1,11,11,
+v55-frontend,5367,我非常喜欢思考哦。,wo3 fei1 chang2 xi3 huan1 si1 kao3 o5,wo3 fei1 chang2 xi3 huan1 si1 kao3 o5,0,1,8,8,
+v55-frontend,5400,是马尔代夫，不是马儿带父。,shi4 ma2 er3 dai4 fu1 bu2 shi4 ma3 er2 dai4 fu4,shi4 ma2 er3 dai4 fu1 bu2 shi4 ma3 er2 dai4 fu4,0,1,11,11,
+v55-frontend,5421,市民们在露天“科举考试”。,shi4 min2 men5 zai4 lu4 tian1 ke1 ju2 kao3 shi4,shi4 min2 men5 zai4 lu4 tian1 ke1 ju2 kao3 shi4,0,1,10,10,
+v55-frontend,5427,布朗太太一分钱也没拿到。,bu4 lang3 tai4 tai5 yi4 fen1 qian2 ye3 mei2 na2 dao4,bu4 lang3 tai4 tai5 yi4 fen1 qian2 ye3 mei2 na2 dao4,0,1,11,11,
+v55-frontend,5447,但妻子刚刚动完手术，走得开吗？,dan4 qi1 zi3 gang1 gang1 dong4 wan2 shou3 shu4 zou3 de5 kai1 ma5,dan4 qi1 zi3 gang1 gang1 dong4 wan2 shou3 shu4 zou3 de2 kai1 ma5,1,0,12,13,
+v55-frontend,5450,但小诊所一比大医院便宜、方便。,dan4 xiao2 zhen2 suo3 yi4 bi3 da4 yi1 yuan4 bian4 yi5 fang1 bian4,dan4 xiao2 zhen2 suo3 yi4 bi3 da4 yi1 yuan4 pian2 yi5 fang1 bian4,1,0,12,13,
+v55-frontend,5456,会上那一刻有点尴尬。,hui4 shang4 na4 yi2 ke4 you2 dian3 gan1 ga4,hui4 shang4 na4 yi2 ke4 you2 dian3 gan1 ga4,0,1,9,9,
+v55-frontend,5475,哥、人家错了、别凶人家了。,ge1 ren2 jia1 cuo4 le5 bie2 xiong1 ren2 jia1 le5,ge1 ren2 jia1 cuo4 le5 bie2 xiong1 ren2 jia1 le5,0,1,10,10,
+v55-frontend,5484,关键现在价格低，没人收呀。,guan1 jian4 xian4 zai4 jia4 ge2 di1 mei2 ren2 shou1 ya5,guan1 jian4 xian4 zai4 jia4 ge2 di1 mei2 ren2 shou1 ya5,0,1,11,11,
+v54-frontend,5009,第二个问题，说说文化思考。,di4 er4 ge5 wen4 ti2 shuo1 shuo1 wen2 hua4 si1 kao3,di4 er4 ge4 wen4 ti2 shuo1 shuo5 wen2 hua4 si1 kao3,2,0,9,11,
+v54-frontend,5018,是否准辞将待调查结果再说。,shi4 fou2 zhun3 ci2 jiang1 dai4 diao4 cha2 jie2 guo3 zai4 shuo1,shi4 fou2 zhun3 ci2 jiang1 dai4 diao4 cha2 jie2 guo3 zai4 shuo1,0,1,12,12,
+v54-frontend,5038,吆喝声、呵斥声、抱怨声此起彼伏。,yao1 he5 sheng1 he4 chi4 sheng1 bao4 yuan4 sheng1 ci2 qi2 bi3 fu2,yao1 he5 sheng1 he1 chi4 sheng1 bao4 yuan4 sheng1 ci2 qi2 bi3 fu2,1,0,12,13,
+v54-frontend,5053,一直摸一直摸，这下好了。,yi4 zhi2 mo1 yi4 zhi2 mo1 zhe4 xia4 hao3 le5,yi4 zhi2 mo1 yi4 zhi2 mo1 zhe4 xia4 hao3 le5,0,1,10,10,
+v54-frontend,5075,奥林匹亚，我强力推荐。,ao4 lin2 pi3 ya4 wo3 qiang2 li4 tui1 jian4,ao4 lin2 pi3 ya4 wo3 qiang2 li4 tui1 jian4,0,1,9,9,
+v54-frontend,5079,李先生为此非常苦恼。,li3 xian1 sheng5 wei4 ci3 fei1 chang2 ku2 nao3,li3 xian1 sheng5 wei4 ci3 fei1 chang2 ku2 nao3,0,1,9,9,
+v54-frontend,5103,逮到点官场臭事，就来大劲。,dai3 dao4 dian3 guan1 chang3 chou4 shi4 jiu4 lai2 da4 jin4,dai3 dao4 dian3 guan1 chang3 chou4 shi4 jiu4 lai2 da4 jin4,0,1,11,11,
+v54-frontend,5105,腾讯微博出了一个功能吹一吹。,teng2 xun4 wei1 bo2 chu1 le5 yi2 ge5 gong1 neng2 chui1 yi4 chui1,teng2 xun4 wei1 bo2 chu1 le5 yi2 ge4 gong1 neng2 chui1 yi5 chui1,2,0,11,13,
+v54-frontend,5109,匪徒脚踩平底鞋，没有穿袜。,fei3 tu2 jiao2 cai3 ping2 di3 xie2 mei2 you3 chuan1 wa4,fei3 tu2 jiao2 cai3 ping2 di3 xie2 mei2 you3 chuan1 wa4,0,1,11,11,
+v54-frontend,5125,敢骚扰姑奶奶，活腻了你。,gan3 sao1 rao3 gu1 nai3 nai5 huo2 ni4 le5 ni3,gan3 sao1 rao3 gu1 nai3 nai5 huo2 ni4 le5 ni3,0,1,10,10,
+v54-frontend,5127,往昔对比，葛启义感慨良多。,wang3 xi1 dui4 bi3 ge2 qi3 yi4 gan2 kai3 liang2 duo1,wang3 xi1 dui4 bi3 ge2 qi3 yi4 gan2 kai3 liang2 duo1,0,1,11,11,
+v54-frontend,5130,但欧盟可能已经抛弃了英国。,dan4 ou1 meng2 ke3 neng2 yi3 jing1 pao1 qi4 le5 ying1 guo2,dan4 ou1 meng2 ke3 neng2 yi3 jing1 pao1 qi4 le5 ying1 guo2,0,1,12,12,
+v54-frontend,5147,要多给市民提供运动的场所。,yao4 duo1 gei3 shi4 min2 ti2 gong1 yun4 dong4 de5 chang2 suo3,yao4 duo1 gei3 shi4 min2 ti2 gong1 yun4 dong4 de5 chang2 suo3,0,1,12,12,
+v54-frontend,5170,该车无线路牌，系非法运营车辆。,gai1 che1 wu2 xian4 lu4 pai2 xi4 fei1 fa3 yun4 ying2 che1 liang4,gai1 che1 wu2 xian4 lu4 pai2 xi4 fei1 fa3 yun4 ying2 che1 liang4,0,1,13,13,
+v54-frontend,5178,下个礼拜我不跑了。,xia4 ge5 li3 bai4 wo3 bu4 pao3 le5,xia4 ge5 li3 bai4 wo3 bu4 pao3 le5,0,1,8,8,
+v54-frontend,5192,不依葫芦画瓢就是好干部吗？,bu4 yi1 hu2 lu5 hua4 piao2 jiu4 shi4 hao3 gan4 bu5 ma5,bu4 yi1 hu2 lu5 hua4 piao2 jiu4 shi4 hao3 gan4 bu4 ma5,1,0,11,12,
+v54-frontend,5222,不，我是说你土，就像秦岭兵马俑。,bu4 wo3 shi4 shuo1 ni2 tu3 jiu4 xiang4 qin2 ling3 bing1 ma2 yong3,bu4 wo3 shi4 shuo1 ni2 tu3 jiu4 xiang4 qin2 ling3 bing1 ma2 yong3,0,1,13,13,
+v54-frontend,5249,食物替代的规律是普遍规律。,shi2 wu4 ti4 dai4 de5 gui1 lv4 shi4 pu3 bian4 gui1 lv4,shi2 wu4 ti4 dai4 de5 gui1 lv4 shi4 pu3 bian4 gui1 lv4,0,1,12,12,
+v54-frontend,5271,这是怕我跑了的节奏吗？,zhe4 shi4 pa4 wo2 pao3 le5 de5 jie2 zou4 ma5,zhe4 shi4 pa4 wo2 pao3 le5 de5 jie2 zou4 ma5,0,1,10,10,
+v54-frontend,5304,小猫被卡在车底，消防员来救。,xiao3 mao1 bei4 qia3 zai4 che1 di3 xiao1 fang2 yuan2 lai2 jiu4,xiao3 mao1 bei4 ka3 zai4 che1 di3 xiao1 fang2 yuan2 lai2 jiu4,1,0,12,12,
+v54-frontend,5322,全部车次“晚点未定”。,quan2 bu4 che1 ci4 wan2 dian3 wei4 ding4,quan2 bu4 che1 ci4 wan2 dian3 wei4 ding4,0,1,8,8,
+v54-frontend,5325,没有为什么就是等我干嘛。,mei2 you3 wei4 shen2 me5 jiu4 shi4 deng2 wo3 gan4 ma2,mei2 you3 wei4 shen2 me5 jiu4 shi4 deng2 wo3 gan1 ma5,2,0,9,11,
+v54-frontend,5353,这项激励措施似乎很奏效。,zhe4 xiang4 ji1 li4 cuo4 shi1 si4 hu1 hen3 zou4 xiao4,zhe4 xiang4 ji1 li4 cuo4 shi1 si4 hu1 hen3 zou4 xiao4,0,1,11,11,
+v54-frontend,5367,我非常喜欢思考哦。,wo3 fei1 chang2 xi3 huan1 si1 kao3 o5,wo3 fei1 chang2 xi3 huan1 si1 kao3 o5,0,1,8,8,
+v54-frontend,5400,是马尔代夫，不是马儿带父。,shi4 ma2 er3 dai4 fu1 bu2 shi4 ma3 er2 dai4 fu4,shi4 ma2 er3 dai4 fu1 bu2 shi4 ma3 er2 dai4 fu4,0,1,11,11,
+v54-frontend,5421,市民们在露天“科举考试”。,shi4 min2 men5 zai4 lu4 tian1 ke1 ju2 kao3 shi4,shi4 min2 men5 zai4 lu4 tian1 ke1 ju2 kao3 shi4,0,1,10,10,
+v54-frontend,5427,布朗太太一分钱也没拿到。,bu4 lang3 tai4 tai5 yi4 fen1 qian2 ye3 mei2 na2 dao4,bu4 lang3 tai4 tai5 yi4 fen1 qian2 ye3 mei2 na2 dao4,0,1,11,11,
+v54-frontend,5447,但妻子刚刚动完手术，走得开吗？,dan4 qi1 zi3 gang1 gang1 dong4 wan2 shou3 shu4 zou3 de5 kai1 ma5,dan4 qi1 zi3 gang1 gang1 dong4 wan2 shou3 shu4 zou3 de2 kai1 ma5,1,0,12,13,
+v54-frontend,5450,但小诊所一比大医院便宜、方便。,dan4 xiao2 zhen2 suo3 yi4 bi3 da4 yi1 yuan4 bian4 yi5 fang1 bian4,dan4 xiao2 zhen2 suo3 yi4 bi3 da4 yi1 yuan4 pian2 yi5 fang1 bian4,1,0,12,13,
+v54-frontend,5456,会上那一刻有点尴尬。,hui4 shang4 na4 yi2 ke4 you2 dian3 gan1 ga4,hui4 shang4 na4 yi2 ke4 you2 dian3 gan1 ga4,0,1,9,9,
+v54-frontend,5475,哥、人家错了、别凶人家了。,ge1 ren2 jia1 cuo4 le5 bie2 xiong1 ren2 jia1 le5,ge1 ren2 jia1 cuo4 le5 bie2 xiong1 ren2 jia1 le5,0,1,10,10,
+v54-frontend,5484,关键现在价格低，没人收呀。,guan1 jian4 xian4 zai4 jia4 ge2 di1 mei2 ren2 shou1 ya5,guan1 jian4 xian4 zai4 jia4 ge2 di1 mei2 ren2 shou1 ya5,0,1,11,11,

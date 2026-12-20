@@ -67,7 +67,7 @@ function fieldProgram(gl) {
 }
 
 export function createNativeField(canvas, {onError} = {}) {
-  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});
+  const gl=canvas.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'high-performance'});
   if (!gl) throw new Error('WebGL 2 is required for the native point field.');
   const program=fieldProgram(gl);
   gl.useProgram(program);
@@ -82,7 +82,7 @@ export function createNativeField(canvas, {onError} = {}) {
   gl.enableVertexAttribArray(1);
   gl.vertexAttribIPointer(1,1,gl.UNSIGNED_SHORT,0,0);
   gl.enable(gl.DEPTH_TEST);
-  gl.clearColor(.055,.115,.128,1);
+  gl.clearColor(0,0,0,0);
 
   let count=0, parts=[], ranges=null, extent=[1,1,1], center=[0,0,0], length=1;
   let baseRight=[1,0,0], baseUp=[0,0,1], baseForward=[0,-1,0];
@@ -138,7 +138,7 @@ export function createNativeField(canvas, {onError} = {}) {
 
   function zoomBy(factor) {
     if (!Number.isFinite(factor) || factor<=0) return;
-    zoom=clamp(zoom*factor,.32,12);
+    zoom=clamp(zoom*factor,.32,2048);
     repaint();
   }
 

@@ -1,3 +1,4 @@
+import {installStellar} from './stellar.js';
 import {loadChunkedModel} from './chunked-model.js';
 
 const dialog = document.getElementById('model-dialog');
@@ -18,6 +19,9 @@ let controller;
 let preparing = false;
 let displayedSupport = false;
 const modelBlobs = new Map();
+const stage=document.createElement('div'),tools=document.createElement('div');
+model.before(stage);stage.append(model);stage.after(tools);
+const stellar=installStellar(model,stage,tools,{modal:true});
 
 function restoreCamera() {
   const wide = model.clientWidth / Math.max(model.clientHeight, 1) > 1.5;
@@ -127,6 +131,7 @@ model.addEventListener('error', () => {
   if (dialog.open && !preparing) { support.disabled = false; showError(); }
 });
 retry.addEventListener('click', () => {
+  stellar.reset();
   model.removeAttribute('src');
   load();
 });
@@ -151,6 +156,7 @@ dialog.addEventListener('close', () => {
   ++request;
   controller?.abort();
   preparing = false;
+  stellar.reset();
   model.removeAttribute('src');
   for (const url of modelBlobs.values()) URL.revokeObjectURL(url);
   modelBlobs.clear();

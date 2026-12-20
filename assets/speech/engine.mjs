@@ -1,5 +1,7 @@
+import {refine55,repair55} from './refine55.mjs';
 import {intent,phrases,effects} from './phrasing.mjs';
 import {contour} from './contour.mjs';
+import {contextual55} from './tone55.mjs';
 import {contextual54} from './tone54.mjs';
 import {readHan,literary} from './literary.mjs';
 import {arcanian} from './aaineae.mjs';
@@ -113,6 +115,10 @@ const neutralMap={欢:'huan1',歡:'huan1',友:'you3',睛:'jing1',服:'fu2',事:'
 function splitpy(py){const u=py.slice(0,-1),init=u.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/i)?.[0]||'';return [init,u.slice(init.length),Number(py.at(-1))]}
 function chinese(txt) {
  const a=globalThis.pinyinPro.pinyin(txt,{toneType:'num',type:'array',v:true,nonZh:'consecutive',toneSandhi:true}).map(x=>x.replace(/0$/,'5'));
+ if(M.synthesis==='V55'){
+  const best=refine55(txt,literary(txt,contextual55(txt,a)));
+  return [best,best,a];
+ }
  if(M.synthesis==='V54'){
   const best=literary(txt,contextual54(txt,a));
   return [best,best,a];
@@ -263,9 +269,9 @@ function join(parts){
 self.onmessage=async e=>{
  try{
   const {text,lang,engine}=e.data,config={rate:1,steps:8,guide:3,seed:145,...e.data};
-  const trainedSession=['v53','v54'].includes(engine);
+  const trainedSession=['v53','v54','v55'].includes(engine);
   let arr=pieces(text,lang);
-  const prosody=engine==='v54'&&config.expressive;
+  const prosody=['v54','v55'].includes(engine)&&config.expressive;
   if(trainedSession){
     for(let j=arr.length-1;j>=0;j--){
      const [t,l]=arr[j];
@@ -277,7 +283,7 @@ self.onmessage=async e=>{
      }
     }
   }
-  if(config.expressive && ['v52','v53','v54'].includes(engine)){
+  if(config.expressive && ['v52','v53','v54','v55'].includes(engine)){
    for(let j=arr.length-1;j>=0;j--){
     const [sentence,code]=arr[j];
     const clauses=sentence.split(/(?<=[,;:…])(?=.{3})|(?=但是|可是|不过|然而|然今|或许|忽然|彼女頓悟|而我)/u).filter(x=>x.trim());
@@ -285,9 +291,9 @@ self.onmessage=async e=>{
    }
   }
   if(prosody)arr=phrases(arr);
-  const mixed=engine==='v54'&&new Set(arr.map(r=>r[1])).size>1;
+  const mixed=['v54','v55'].includes(engine)&&new Set(arr.map(r=>r[1])).size>1;
   if(!arr.length)throw Error('No words');
-  const neuralVoice=['v50','v51','v52','v53','v54'].includes(engine);
+  const neuralVoice=['v50','v51','v52','v53','v54','v55'].includes(engine);
   const prepared=Promise.all(arr.map(async ([part,language])=>{
     let spoken=part;
     if(trainedSession&&language==='zh'&&config.poemReading!=='nie')spoken=spoken.replace(/囁(?=者)/gu,'摄');
@@ -305,8 +311,8 @@ self.onmessage=async e=>{
   }));
   const isPiper=lang=>['de','ru','el','ar','cu'].includes(lang);
   const specialized=lang=>lang==='art'||((trainedSession||config.specialist!==false)&&(
-    (['v51','v52','v53','v54'].includes(engine)&&['ja','it'].includes(lang))||
-    (['v52','v53','v54'].includes(engine)&&(isPiper(lang)||lang==='la'))
+    (['v51','v52','v53','v54','v55'].includes(engine)&&['ja','it'].includes(lang))||
+    (['v52','v53','v54','v55'].includes(engine)&&(isPiper(lang)||lang==='la'))
   ));
   const needsBase=neuralVoice&&arr.some(([,language])=>!specialized(language));
   async function trainedOnly(){
@@ -324,10 +330,11 @@ self.onmessage=async e=>{
    if(specialized(language)){
     const io={collect,digest,file,session,ipa,run,vec,F,L,clean,voicedGreek:trainedSession,speed:trainedSession&&language==='art'?(/[.!?]$/.test(t)?.966:1.018):1};
     io.speed*=pace;
-    if(engine==='v54'&&language==='el'&&/^κόσμε[.!,;?]?$/iu.test(t.trim())){
+    if(['v54','v55'].includes(engine)&&language==='el'&&/^κόσμε[.!,;?]?$/iu.test(t.trim())){
       const {specialist}=await import('./foreign.mjs');
       io.phonetic='kˈozme'+(t.trim().endsWith('!')?'!':'.');
       io.speed=.88;
+      if(engine==='v55')Object.assign(io,(await import('./prosody55.mjs')).greek55(t));
       result=await specialist(t,l,io);
     }else if(isPiper(language)){
       try{
@@ -356,16 +363,20 @@ self.onmessage=async e=>{
      const spec=await run(model.voc,{mel:F(mel,[1,mel.length/100,100])});
      result.x=clean(istft(spec.data));
     }
-    if(language==='zh'&&/^嗖\s*一\s*下/u.test(t)){
+    if(engine==='v55'){
+     const {accent55}=await import('./prosody55.mjs');
+     result.x=accent55(result.x,t,language,result.phon);
+    }else if(language==='zh'&&/^嗖\s*一\s*下/u.test(t)){
      const {shapeYi53}=await import(engine==='v54'?'./yi54.mjs':'./yi53.mjs');
      result.x=shapeYi53(result.x,t);
     }
     result.model=engine.toUpperCase()+' · '+(result.model||'ZipVoice');
    }
    if(mixed||prosody)result.x=contour(result.x,mixed,mood,['zh','yue'].includes(language));
+   if(engine==='v55')result.x=repair55(result.x,t,language,result.phon,mixed);
    const {x,phon}=result;
    let gap=i===arr.length-1?.16:/[.!?]$/.test(t)?.24:.105;
-   if(['v52','v53','v54'].includes(engine)&&i+1<arr.length){
+   if(['v52','v53','v54','v55'].includes(engine)&&i+1<arr.length){
     const switchLang=segments[i+1].language!==language;
     gap=/[!?]$/.test(t)?.32:/[.]$/.test(t)?.24:/[;:]$/.test(t)?.21:/[,]$/.test(t)?.145:switchLang?.083:.046;
     if(trainedSession&&language==='art'&&/s$/i.test(t)&&/^h[aeiou]/i.test(segments[i+1].spoken))gap=.068;

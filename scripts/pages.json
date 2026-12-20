@@ -519,5 +519,19 @@
     "title": "LiveOrca · 图像索引 / Visual Index",
     "key": "29fd19bea2",
     "cat": "VISUAL INDEX"
+  },
+  {
+    "file": "orca/gallery.html",
+    "route": "/orca/gallery",
+    "title": "Orca Gallery | Interactive Orcinus orca Skeleton",
+    "key": "24064f52d6",
+    "cat": "CETACEA"
+  },
+  {
+    "file": "orca/print/guide.html",
+    "route": "/orca/print/guide",
+    "title": "1:10 虎鲸骨架与头骨打印文件 · C-301 | LiveOrca",
+    "key": "4fbabc959a",
+    "cat": "CETACEA"
   }
 ]

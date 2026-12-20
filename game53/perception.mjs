@@ -31,7 +31,7 @@ export function perception(voyage,scene,notice,audio,open,active){
   };
   click(0,0,0,.86);
   add(Math.max(1,s.bottom-s.depth),Math.PI,0);
-  if(s.pod)add(34+4*Math.sin(s.time),-.87,1);
+  if(s.pod)for(const p of s.eco.pod)add(Math.hypot(p.x,p.y,p.z),Math.atan2(p.z,p.x),1);
   const fish=scene?.fish||[];
   for(let i=0;i<(s.river?54:s.deep?70:fish.length);i+=4){
    const f=fish[i];if(!Number.isFinite(f?.x))continue;
@@ -141,5 +141,5 @@ export function perception(voyage,scene,notice,audio,open,active){
   $('position').textContent=format(s.lat,'NS')+'  '+format(s.lon,'EW')+'   ·   '+s.speed.toFixed(1)+' m/s'+(s.river?'   ·   河道':s.shelf?'   ·   巨藻林':'');
   $('loop').textContent=(full?'内循环　':'')+(s.sonar<2.5||full?(s.deep?'15':'50')+' kHz　':'')+'晶体 '+s.crystals+(unlocked.has('air')?'　'+s.envTemp.toFixed(1)+' °C':'')+(s.charge?'　蓄力 '+Math.round(s.charge*100)+'%':'');
  }
- return {update,choose};
+ return {update,choose,pulse};
 }

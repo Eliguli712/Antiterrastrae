@@ -1,0 +1,23 @@
+MSNUP C-301 · Orcinus orca · 1:10
+虎鲸骨架打印与装配说明 / LiveOrca print notes
+
+将 5450 毫米的原骨架参考长度等比缩放为 545 毫米。保留标本的装架姿态。头骨段包含下颌及相连颈椎。其余三段为胸廓与前肢、腰椎和尾椎。模型包含原装架结构，三处工程切面不代表精确的解剖边界。
+请将 STL 或 OBJ 以毫米单位导入，保持 100% 比例。3MF 单位已经写入文件。各段以自己的包围盒起点为原点。请先在切片器中检查支撑、打印朝向、牙齿、肋骨与尾尖的最薄处。分段没有定位销，建议先试合再固定。未做实体试印。
+The uniform reference scale uses 5.45 m of bone length. The extra estimated disc allowance and the 9 m body-growth scenario are excluded. For STL and OBJ choose millimetres at 100%. 3MF already stores millimetres.
+The specimen was scanned mounted, with fused anatomy and mounting hardware. The print sections approximate anatomical groups, with no locating pins or printer supports. Fit the flat contact surfaces before bonding. Mating caps and local simplification can require light finishing. Check orientation, support access and fine features in your slicer before printing. No physical print test was made.
+The four pieces have separate origins. The following approximate assembly offsets in mm place each part back in the shared scan frame. Do not line up bounding box lengths end to end. Groups may overlap in length. The whole model uses its own mesh reduction.
+
+skull   96.446 × 55.813 × 68.911 mm   213,676 faces   offset 0.000, 35.244, 33.173 mm
+thorax   150.007 × 105.760 × 106.102 mm   402,692 faces   offset 93.504, 0.000, -0.014 mm
+lumbar   127.001 × 43.459 × 53.739 mm   161,540 faces   offset 243.500, 45.210, 56.237 mm
+caudal   174.501 × 27.659 × 51.983 mm   159,620 faces   offset 370.500, 48.106, 36.664 mm
+whole   545.000 × 105.766 × 109.969 mm   436,336 faces   offset 0.002, -0.005, 0.000 mm
+
+SimoneFarina77, Natural History Museum, University of Pisa. Scan by Gaia Caneve and Marco Merella, edited by Marco Merella.
+https://commons.wikimedia.org/wiki/File:Orcinus_orca_3d_scan_Natural_History_Museum_University_of_Pisa_C_301.stl
+LiveOrca print derivative. Aligned and uniformly scaled to 545 mm skeletal span. Repaired, smoothed, reduced and sectioned for printing. Anatomical boundaries are approximate. No supports.
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Original SHA-256 ed413aea63b776c3bc2d2e941ced3273d6de1d2784a158289a7e768ab718a7fd
+LiveOrca reference https://liveorca.com/orca/assets/nine-metres/transformation.json
+
+Share the source credit, license and modification notice with redistributed files. The print models and geometry renders are adapted under CC BY-SA 4.0.

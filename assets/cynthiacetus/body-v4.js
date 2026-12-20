@@ -1,5 +1,6 @@
-import {createNativeExhibitControls} from './native-exhibit-controls.js?v=2';
-import {createNativeExhibitMaterials} from './native-exhibit-materials.js?v=2';
+import {installStellar} from './stellar.js';
+import {createNativeExhibitControls} from './native-exhibit-controls.js?v=3';
+import {createNativeExhibitMaterials} from './native-exhibit-materials.js?v=3';
 
 const viewer = document.querySelector('#v4-view');
 const model = document.querySelector('#body-model');
@@ -13,7 +14,7 @@ const animation = document.querySelector('#model-animation');
 const region = document.querySelector('#model-body');
 const text = JSON.parse(document.querySelector('#body-v4-text').textContent);
 const manifestURL = new URL(viewer.dataset.manifest, document.baseURI);
-const initialOrbit = matchMedia('(max-width: 700px)').matches ? '196deg 76deg 100%' : '196deg 76deg 75%';
+const initialOrbit = matchMedia('(max-width: 700px)').matches ? '196deg 76deg 119%' : '196deg 76deg 75%';
 model.setAttribute('camera-orbit',initialOrbit);
 const format = new Intl.NumberFormat(document.documentElement.lang);
 const localeOrder = ['en','de','el','zh'];
@@ -89,10 +90,15 @@ const exhibit = createNativeExhibitControls({
   onSection:({side,height})=>exhibitMaterials?.setSection(side,height),
 });
 exhibit.setMeshActive(false);
+const stellar=installStellar(model,region,document.querySelector('.native-exhibit-controls'),{
+ onLight:visible=>exhibitMaterials?.setAdaptive(visible)
+});
+region.parentElement.addEventListener('change',stellar.schedule);
+region.parentElement.addEventListener('click',stellar.schedule);
 
 const rayHost=document.querySelector('[data-ray-v4]');
-if (rayHost) void import('./ray-panel.js?v=20261214').then(({mountRayPanel})=>mountRayPanel(rayHost,{
-  defaultMaterial:'metal',
+if (rayHost) void import('./ray-panel.js?v=20261219').then(({mountRayPanel})=>mountRayPanel(rayHost,{
+  defaultMaterial:'lapis',
   poster:rayHost.dataset.rayPoster,
   nativeAsset:async()=>{
     const {blob,triangles,parts}=await getAssembly();
@@ -237,6 +243,7 @@ function showFailure(error, stage) {
 async function openMesh(choice,token) {
   if (modelLoaded && (displayed.source==='compact')===(choice==='compact')) { showMeshStatus(); return; }
   if (modelURL) {
+    stellar.reset();
     assemblyControls?.suspend();
     model.pause?.();
     URL.revokeObjectURL(modelURL);modelURL=undefined;
@@ -349,7 +356,7 @@ async function openPointField(choice, token) {
       pointRenderer.repaint();
       return;
     }
-    const [{createNativeField},data]=await Promise.all([import('./native-field-view.js?v=1'),getField(choice)]);
+    const [{createNativeField},data]=await Promise.all([import('./native-field-view.js?v=2'),getField(choice)]);
     if (token!==modeToken || mode!==choice) return;
     if (!pointRenderer) pointRenderer=createNativeField(canvas,{onError:error=>{
       pointRenderer?.dispose();
@@ -385,6 +392,7 @@ function activate(choice, user = true) {
   canvas.hidden=true;
   start.hidden=false;
   model.hidden=!isMesh(choice);
+  stellar.setActive(isMesh(choice));
   exhibit.setMeshActive(isMesh(choice) && Boolean(exhibitMaterials));
   if (isMesh(choice)) {
     pointRenderer?.dispose();
@@ -431,6 +439,7 @@ model.addEventListener('load',()=>{
       throw new Error('The live mesh does not match the verified V4 assembly.');
     }
     exhibitMaterials=materials;
+    exhibitMaterials.setAdaptive(document.querySelector('[data-edge]')?.checked!==false);
     exhibitMaterials.setMaterial(exhibit.material);
     exhibitMaterials.setSection(exhibit.section.side,exhibit.section.height);
     exhibit.setMeshActive(isMesh(mode));

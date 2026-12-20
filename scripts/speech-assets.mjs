@@ -66,10 +66,11 @@ export async function speechAssets(root,out){
 }
 // A small uncompressed parameter bundle generated from the same assets actually used for inference.
 export function releaseWeights(out) {
- for(const version of ['v50','v51','v52','v53','v54']) {
+ for(const version of ['v50','v51','v52','v53','v54','v55']) {
  const filename = version==='v50'?'voice.json':'voice-'+version+'.json';
  const folder=join(out,'assets/speech'),meta=JSON.parse(readFileSync(join(folder,'model',filename),'utf8'));
  const entries=['voice.json','pace.onnx','prompt.f32',...meta.spec].map(n=>['model/'+n,readFileSync(join(folder,'model',n==='voice.json'?filename:n))]);
+ if(version==='v55')for(const file of ['model/tone-v55.mjs','tone55.mjs','prosody55.mjs','refine55.mjs','model/tone-v54.mjs','model/tone-v53.mjs','model/tone-v52.mjs','tone54.mjs','tone53.mjs','tone.mjs','mandarin.mjs','mel53.mjs','yi53.mjs','yi54.mjs','phrasing.mjs','contour.mjs','piper.mjs','aaineae.mjs','engine.mjs','language.mjs','foreign.mjs','literary.mjs','japanese.mjs'])entries.push([file,readFileSync(join(folder,file))]);
  if(version==='v54')for(const file of ['model/tone-v54.mjs','model/tone-v53.mjs','model/tone-v52.mjs','tone54.mjs','tone53.mjs','tone.mjs','mandarin.mjs','mel53.mjs','yi53.mjs','yi54.mjs','phrasing.mjs','contour.mjs','piper.mjs','aaineae.mjs','engine.mjs','language.mjs','foreign.mjs','literary.mjs','japanese.mjs'])entries.push([file,readFileSync(join(folder,file))]);
  if(version==='v53')for(const file of ['model/tone-v53.mjs','model/tone-v52.mjs','tone53.mjs','mandarin.mjs','mel53.mjs','yi53.mjs','piper.mjs','aaineae.mjs','engine.mjs','language.mjs','foreign.mjs','literary.mjs'])entries.push([file,readFileSync(join(folder,file))]);
  if(version==='v52')for(const file of ['model/tone-v52.mjs','tone.mjs','mandarin.mjs'])entries.push([file,readFileSync(join(folder,file))]);

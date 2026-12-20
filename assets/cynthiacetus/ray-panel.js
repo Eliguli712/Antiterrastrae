@@ -85,6 +85,7 @@ const anatomyLabels = {
 export function mountRayPanel(host, options = {}) {
   const lang = (options.lang ?? document.documentElement.lang).split('-')[0];
   const t = labels[lang] ?? labels.en;
+  t.lapis=({en:'Lapis crystal',zh:'青金石晶面',el:'Λάπις λάζουλι',de:'Lapislazuli'})[lang]||'Lapis crystal';
   const anatomy = anatomyLabels[lang] ?? anatomyLabels.en;
   // The full-body pages use the default V4 asset. Cranial exhibits supply a different asset.
   const hasAnatomy = !options.asset;
@@ -99,7 +100,7 @@ export function mountRayPanel(host, options = {}) {
   host.classList.add('ray-panel');
   host.innerHTML = `
     <div class="ray-settings">
-      <label>${t.material}<select data-ray-material>${hasAnatomy ? `<option value="anatomy">${anatomy.mode}</option>` : ''}${['bone','metal','clear','opal'].map(n => `<option value="${n}">${t[n]}</option>`).join('')}</select></label>
+      <label>${t.material}<select data-ray-material>${hasAnatomy ? `<option value="anatomy">${anatomy.mode}</option>` : ''}${['bone','metal','clear','opal','lapis'].map(n => `<option value="${n}">${t[n]}</option>`).join('')}</select></label>
       ${options.nativeAsset ? `<label>${t.geometry}<select data-ray-geometry><option value="native">${t.native}</option><option value="reduced">${t.reduced}</option></select></label>` : ''}
       <label>${t.section}<select data-ray-clip><option value="full">${t.full}</option><option value="above">${t.above}</option><option value="below">${t.below}</option></select></label>
       <label class="ray-height">${t.height}<span><input data-ray-height type="range" min="0" max="100" step="0.25" value="50" disabled><output data-ray-height-value>50%</output></span></label>

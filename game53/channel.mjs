@@ -1,0 +1,134 @@
+import {coda,analyse,display,soundCall} from './coda.mjs';
+const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const roles=['前探','侧翼','合围'],code=['scout','flank','herd'],names=['叶','潮','微光'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const timeLeft=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
+export function connectPod(voyage,scene,notice,audio,open,active,senses){
+ const s=voyage.s,sea=$('sea'),panel=$('acoustics'),canvas=$('pathLight'),g=canvas.getContext('2d');
+ let waiting=false,answered=false,due=0,zoom=1,aimed=false,drag=null,wasDeep=false,wasBack=false,branchTime=-10,flashStart=-10;
+ let unlocked=false,lastStatus=0,takeover=-1,ack=-1,decode=null,autoLayer=true;
+ const range=m=>Math.hypot(m.x,m.y,m.z);
+ const language=()=>$('nomoi').checked;
+ function chooseZoom(v){zoom=clamp(v,.72,2.8);scene?.setZoom(zoom);$('magnify').value=zoom;active()}
+ function evolved(){
+  unlocked=unlocked||s.breaths>0||s.crystalCount>0;
+  $('breathLen').disabled=!unlocked||!$('lockO2').checked;
+  $('minutes').textContent=(!$('lockO2').checked?4:unlocked?$('breathLen').value:19)+' 分钟';
+  $('evoNote').textContent=unlocked?'已获得呼吸分支 · 开启锁存后可调至 2–30 分钟。':'完成换气或收集一枚晶体后可自调锁存时长。';
+ }
+ const toggles=()=>{
+  $('plan').value=s.collect?'collect':s.hunt?'hunt':'cruise';$('bond').value=takeover>=0?'lead':s.follow?'follow':'observe';
+  $('layer').selectedIndex=s.layer||0;$('species').selectedIndex=s.species||0;$('upside').checked=!!s.inverted;
+ };
+ function menu(){
+  s.pod=true;active();toggles();evolved();
+  for(const b of document.querySelectorAll('[data-whale]')){
+   const i=+b.dataset.whale,m=s.eco.pod[i];
+   b.textContent=names[i]+'　'+roles[code.indexOf(m.role)]+'\n'+range(m).toFixed(1)+' m　↗';
+   b.setAttribute('aria-pressed',String(i===s.targetMember))
+  }
+  $('signalTitle').textContent=language()?'Arcaniaei Aaineae':'群体联络';
+  $('linkGuide').textContent=language()?'Anemo. Cuius huius multiversi ea multias antiquatias suspensias.':'点选日常游动中的同伴，向它发送脉冲。应答后双击同一按键，可回到十秒内的先前位置。';
+  open('channel');
+ }
+ function signal(index,point=null){
+  if(s.rewind)return;
+  const m=s.eco.pod[index],origin=scene?.emitter()||{x:0,y:0,z:0};
+  const r=m?range(m):Math.hypot(point.x-origin.x,point.y-origin.y,point.z-origin.z);
+  const role=m?code.indexOf(m.role):0;
+  const sample=coda(role,r),a=analyse(sample);
+  s.signalAt=s.time;s.signalPoint=point;s.targetMember=index;
+  if(m){
+   s.pod=true;answered=false;waiting=true;ack=index;decode=a;due=s.time+1.9+2*r/1500;
+   s.follow=$('bond').value==='follow';takeover=$('bond').value==='lead'?index:-1;
+   notice(names[index]+'　·　等待回应')
+  }else{waiting=false;takeover=-1;s.follow=false;notice('定向探测　'+r.toFixed(1)+' m')}
+  senses.pulse();soundCall(audio,sample,r,(m||point).z/Math.max(.1,r));
+  const c=1449+4.6*s.envTemp-.055*s.envTemp**2+.016*s.depth;
+  $('beamName').textContent=(m?names[index]+' / '+roles[role]:'额隆 / 目标')+'　'+r.toFixed(1)+' m　'+(2*r/c*1000).toFixed(1)+' ms';
+  $('callData').textContent=(s.deep?'15':'50')+' kHz 模拟载频　·　'+Math.round(c)+' m/s　·　合成声谱 '+a.starts.length+' 脉冲';
+  display($('bands'),a);panel.hidden=!$('readCoda').checked&&s.depth<780;
+  aimed=false;sea.style.cursor='';active();
+ }
+ for(const b of document.querySelectorAll('[data-whale]'))b.onclick=()=>{$('channel').close();signal(+b.dataset.whale)};
+ $('linkPod').onclick=menu;$('fold').onclick=()=>panel.hidden=true;
+ $('species').onchange=e=>{s.species=e.target.selectedIndex};
+ $('layer').onchange=e=>{s.layer=e.target.selectedIndex;autoLayer=false};
+ $('upside').onchange=e=>s.inverted=e.target.checked;
+ $('lockO2').onchange=()=>{$('breathLen').value=19;evolved()};
+ $('breathLen').oninput=evolved;
+ $('nomoi').onchange=e=>{$('aa').checked=e.target.checked;$('aa').dispatchEvent(new Event('change'));$('signalTitle').textContent=language()?'Arcaniaei Aaineae':'群体联络';$('linkGuide').textContent=language()?'Anemo. Cuius huius multiversi ea multias antiquatias suspensias.':'点选一名同伴发出联络。'};
+ $('aa').addEventListener('change',e=>$('nomoi').checked=e.target.checked);
+ $('readCoda').onchange=e=>{if(!e.target.checked)panel.hidden=true};
+ $('magnify').oninput=e=>chooseZoom(+e.target.value);
+ $('plan').onchange=e=>{s.hunt=e.target.value==='hunt';s.collect=e.target.value==='collect';s.pod=true};
+ $('bond').onchange=e=>{s.follow=e.target.value==='follow'&&s.targetMember>=0;takeover=e.target.value==='lead'?s.targetMember:-1};
+ function aim(){if(s.rewind)return;aimed=!aimed;sea.style.cursor=aimed?'crosshair':'';notice(aimed?'点选水域或鲸体　·　定向声呐':'已取消定向探测');active()}
+ $('sense').onclick=aim;
+ sea.addEventListener('wheel',e=>{if(!$('hud').hidden){e.preventDefault();chooseZoom(zoom*Math.exp(-e.deltaY*.001))}},{passive:false});
+ sea.addEventListener('pointerdown',e=>{if($('hud').hidden)return;drag=[e.clientX,e.clientY,...s.orbit,s.view];sea.setPointerCapture(e.pointerId)});
+ sea.addEventListener('pointermove',e=>{
+  if(!drag||drag[4]===3||aimed)return;
+  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)<7)return;
+  s.view=3;$('view').textContent='环视';s.orbit=[drag[2]+dx*.009,clamp(drag[3]+dy*.007,-1.25,1.25)];active()
+ });
+ sea.addEventListener('pointerup',e=>{
+  const start=drag;drag=null;if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>8||!scene)return;
+  const near=scene.memberScreen().map(m=>({...m,d:Math.hypot(m.x-e.clientX,m.y-e.clientY)})).sort((a,b)=>a.d-b.d)[0];
+  if(near&&near.d<near.r)signal(near.index);
+  else if(aimed)signal(-1,scene.screenPoint(e.clientX,e.clientY,clamp(s.bottom-s.depth,12,350)));
+ });
+ sea.addEventListener('pointercancel',()=>{drag=null});
+ function begin(){
+  answered=false;waiting=false;flashStart=performance.now();wasBack=true;active();
+ }
+ function inputs(){return {evolved:$('lockO2').checked,breathMinutes:unlocked?+$('breathLen').value:19}}
+ function update(now){
+  if(waiting&&s.time>=due){
+   waiting=false;answered=!$('readCoda').checked||decode.role>=0;
+   notice(answered?names[ack]+'　'+roles[decode.role]+' · 已应答，双击回溯':'无法辨认应答');
+   if(answered&&takeover===ack&&s.targetMember===ack){
+    // Exchange local coordinates while retaining global chart continuity.
+    const m=s.eco.pod[ack],a=s.heading,dx=m.x*Math.sin(a)+m.z*Math.cos(a),dy=m.x*Math.cos(a)-m.z*Math.sin(a);
+    const pod=s.eco.pod.map((p,i)=>({...p,x:(i===ack?0:p.x)-m.x,y:(i===ack?0:p.y)-m.y,z:(i===ack?0:p.z)-m.z}));
+    s.eco={...s.eco,pod};s.lat=clamp(s.lat+dy/111195,-89.9,89.9);s.lon=(s.lon+dx/Math.max(100,111195*Math.cos(s.lat*Math.PI/180))+540)%360-180;
+    s.depth=clamp(s.depth-m.y,0,s.bottom-1);s.controlled=ack;s.targetMember=-1;s.follow=false;takeover=-1;
+   }
+  }
+  if(s.depth>=780&&!wasDeep&&!s.rewind){
+   if(autoLayer)s.layer=1;
+   if(!waiting)signal(-1,{x:Math.min(90,s.bottom-s.depth),y:-Math.min(90,s.bottom-s.depth),z:0});
+  }
+  if(s.depth<780&&wasDeep&&autoLayer)s.layer=0;
+  wasDeep=s.depth>=780;
+  if(wasBack&&!s.rewind){branchTime=now;s.heading=(s.heading+Number($('future').value)*.58+Math.PI*2)%(Math.PI*2);s.turn=0}
+  wasBack=s.rewind;
+  if(now-lastStatus>150){
+   $('reserveClock').textContent='◌ '+timeLeft(s.airSeconds)+' / '+s.breathMinutes+' min　'+(answered?'应答已连接':waiting?'信号往返中':'');
+   $('strategy').textContent=(s.controlled>=0?names[s.controlled]+' · ':'')+(s.hunt?'围猎 '+s.catches:s.collect?'协作晶体 '+s.crystalCount:s.follow?'跟随 '+names[s.targetMember]:'')+(s.routeStatus?'　'+s.routeStatus:'');
+   lastStatus=now;
+  }
+  const feedback=s.rewind||now-branchTime<1250&&branchTime>0;
+  const field=$('field').checked&&s.pod&&s.targetMember>=0;
+  canvas.hidden=!feedback&&!field;
+  if(canvas.hidden)return;
+  if(canvas.width!==innerWidth||canvas.height!==innerHeight){canvas.width=innerWidth;canvas.height=innerHeight}
+  const w=canvas.width,h=canvas.height,t=now*.001;g.clearRect(0,0,w,h);
+  if(feedback&&!reduced.matches){
+   const u=(now-flashStart)/1000;
+   g.fillStyle=s.rewind?'rgba(22,72,217,.15)':'rgba(236,66,13,.10)';g.fillRect(0,0,w,h);
+   if($('photo').checked&&u<.8){g.fillStyle=u<.35?'#0008':'#fff3';g.fillRect(0,0,w,h)}
+   for(let i=-1;i<=1;i++){
+    g.strokeStyle=i===Number($('future').value)?'#aaffec':'#6699d5aa';g.lineWidth=i===Number($('future').value)?2:1;g.beginPath();
+    for(let j=0;j<100;j++){const r=j*.01;g.lineTo(w*(.5+i*.31*r*r)+13*Math.sin(5*r+t),h*(.77-.57*r))}
+    g.stroke();
+   }
+  }
+  if(field)for(const m of scene?.memberScreen()||[])if(m.index===s.targetMember){
+   g.save();g.translate(m.x,m.y);
+   for(let i=0;i<8;i++){g.rotate(Math.PI/8);g.beginPath();g.ellipse(0,0,m.r*(1.1+.2*Math.cos(t+i)),m.r*.34,0,0,Math.PI*2);g.strokeStyle=i%2?'#86f0bf76':'#b89aff90';g.stroke()}
+   g.fillStyle='#e6fff7';g.font='12px system-ui';g.fillText(names[m.index]+' · '+range(s.eco.pod[m.index]).toFixed(1)+' m',8,-m.r-8);g.restore()
+  }
+ }
+ return {update,inputs,menu,aim,begin,ready:()=>answered&&!waiting,hide(){canvas.hidden=panel.hidden=true}};
+}

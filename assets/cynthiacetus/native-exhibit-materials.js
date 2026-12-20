@@ -1,3 +1,4 @@
+import {lapisMaterial} from './stellar.js';
 import {anatomyRegion,boneRamps,fittingColours} from './ray-anatomy-palette.js';
 
 const rampSize=256;
@@ -90,6 +91,7 @@ export function createNativeExhibitMaterials(model) {
   const midline=spine?(spine.min.x+spine.max.x)*.5:0;
   const clippedSources=new Map(), anatomyFinishes=new Map(), studioMaterials=new Map();
   const uniforms={nativeSectionHeight:{value:0},nativeSectionSide:{value:0}};
+  const adaptive={value:1};
   let finish='source', section='full', request=0;
 
   function addSection(material) {
@@ -163,6 +165,14 @@ export function createNativeExhibitMaterials(model) {
       applyMaterials(true);
       scene.queueRender();
     }
+    if (value==='lapis' && !studioMaterials.has(value)) {
+      // Use the existing material class, so the light viewer does not pull in
+      // the separate path tracer or duplicate the source vertex attributes.
+      const m=(Array.isArray(source)?source[0]:source).clone();
+      m.color.set(0x659cda);m.metalness=.44;m.roughness=.24;m.side=doubleSide;
+      m.map=null;m.vertexColors=false;m.emissive?.set(0x010719);
+      studioMaterials.set(value,lapisMaterial(addSection(m),adaptive));
+    }
     if (Object.hasOwn(studioFinishes,value) && !studioMaterials.has(value)) {
       return import('./ray-engine.js?v=20261214').then(({MeshPhysicalMaterial})=>{
         if (request!==current) return;
@@ -185,7 +195,7 @@ export function createNativeExhibitMaterials(model) {
   }
 
   return {
-    setMaterial,setSection,
+    setMaterial,setSection,setAdaptive(v){adaptive.value=+v;scene.queueRender()},
     stats:{meshes:entries.length,triangles},
   };
 }
