@@ -23,6 +23,8 @@
 <link rel="icon" href="/design/megalodon/favicon.svg">
 <link rel="stylesheet" href="/design/giganimravus/atlas.css">
 <script type="module" src="/design/giganimravus/atlas.mjs"></script>
+<link rel="stylesheet" href="/design/giganimravus/assembly.css">
+<script type="module" src="/design/giganimravus/assembly.mjs"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -44,6 +46,7 @@
     <button data-val="reach" data-t="reach" aria-pressed="false">Reaching</button>
     <button data-val="leap" data-t="leap" aria-pressed="false">Leaping</button>
    </div>
+   <a id="articulateLink" href="#assembly">Articulate the skeleton ↓</a>
   </div>
   <figure class="plate">
    <button id="mainArt" class="art" data-open="body" aria-label="Enlarge skeletal plate">
@@ -59,6 +62,20 @@
    <a class="file" id="bodyFile" download href="/design/giganimravus/walk-mode1-en.png"><span data-t="original">Original plate</span> ↓ PNG</a></figcaption>
   </figure>
   <p class="note" aria-live="polite" id="bodyNote">Red marks the fictional holotype NMHJ1143. Pink and blue mark material from four other individuals. White fills in the missing bones.</p>
+ </section>
+ <section id="assembly" aria-labelledby="asTitle">
+  <div class="overline"><b>01 B</b> <span id="asTag">Articulated study</span></div>
+  <div class="strip"><h3 id="asTitle">The skeleton in motion</h3><div class="row tabs" id="asPoses"><button>Walking</button><button>Reaching</button><button>Leaping</button><button id="asPlay">▶ Cycle</button></div></div>
+  <div class="study">
+   <div id="asKeys"><div class="row"><button id="asExplode">Separate</button><button id="asTexture">Specimens</button><button id="asJoints">Pivots</button></div>
+    <label><span id="asSpan">Separation</span><input id="asSpread" type="range" min="0" max="100" value="0"></label>
+    <div class="row"><button id="asLess" aria-label="Zoom out">−</button><button id="asFit">Fit</button><button id="asMore" aria-label="Zoom in">＋</button></div>
+   </div>
+   <div class="asStage"><canvas tabindex="0" id="asPlot" aria-label="Articulated skeleton"></canvas><div><span id="asCount"></span><span id="asMarker"></span></div></div>
+   <div id="asPick"><div class="row"><button id="asBack" aria-label="Previous">←</button><select id="asWhich" aria-label="Select a bone"></select><button id="asNext" aria-label="Next">→</button></div><span aria-live="polite" id="asCaption"></span><div class="row"><button id="asAlone">Isolate</button><button id="asAll">Show all</button></div></div>
+   <p id="asError" hidden></p>
+  </div>
+  <p id="asHint"></p><details id="asMethod"><summary></summary><p></p></details>
  </section>
  <section id="skull" aria-labelledby="skullTitle">
   <h2 class="overline"><b>02</b> <span data-t="cranium">Cranial anatomy</span> <span class="slash">/</span> NMHJ1143</h2>
