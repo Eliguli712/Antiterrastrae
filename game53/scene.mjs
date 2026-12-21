@@ -547,12 +547,13 @@ export function createScene(canvas){
    obj.rotation.order='YZX';obj.rotation.set(.12*Math.sin(a*1.3),.17*Math.cos(.5*a)+.22*j,.17*Math.cos(a+1.1)+s.pitch*.35);
    const member=s.eco?.pod[j];
    if(member){
-    const dt=clamp(s.seconds-s.eco.clock,0,.10),jump=member.leap||0;
+    const dt=clamp(s.seconds-s.eco.clock,0,.10),f=member.flight;
+    const jump=f?Math.max(0,f.y+dt*(f.vy-4.905*dt)):0;
 
     obj.position.set(member.x+dt*member.vx,member.y+dt*member.vy+jump,member.z+dt*member.vz);
-    obj.rotation.y=-Math.atan2(member.vz,Math.max(1.4,s.speed+member.vx));
+    obj.rotation.y=f?-member.airYaw:-Math.atan2(member.vz,Math.max(1.4,s.speed+member.vx));
     obj.rotation.z=clamp(member.vy*.19,-.39,.39)+(member.arc||0);
-    obj.rotation.x=.07*Math.sin(a*1.3)+clamp(-member.vz*.14,-.45,.45);
+    obj.rotation.x=f?member.airRoll:.07*Math.sin(a*1.3)+clamp(-member.vz*.14,-.45,.45);
    }
   }
   const scale=Math.max(1,1.29/camera.aspect),sway=.37*Math.sin(.193*time);
@@ -574,7 +575,12 @@ export function createScene(canvas){
   }
   eye.y=Math.max(eye.y,-U.floorGap.value+1.7);
   if(view!==2)eye.y+=cross*.54;
-  if(view===0||view===3){eye.y+=air*.63;focus.y+=air*.65}
+  if(view===0||view===3){
+   // Ease out during the breach so the complete roll and surrounding pod
+   // remain legible without disturbing the first-person camera.
+   eye.lerp(focus,-.32*(1-Math.exp(-.46*air)));
+   eye.y+=air*.75;focus.y+=air*.84;
+  }
   if(view!==2&&s.follow&&school[s.targetMember]?.obj.visible)focus.lerp(school[s.targetMember].obj.position,.40);
   const inspecting=!!(s.relicFocus&&s.gates===3&&overTrench(s)&&!s.rewind);
   camera.layers.set(inspecting?1:0);

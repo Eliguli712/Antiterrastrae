@@ -90,6 +90,10 @@ Calibrated CT geometry, regional stress quantiles, and same-domain P1/P2 verific
 
 [GitHub source and data](https://github.com/Eliguli712/Antiterrastrae/tree/main/CetaceanPhylogeny)
 
+### [Antiterrastrae 0.0.6 · NYU student orca simulator](https://antiterrastrae.app/)
+
+I built an independent game in which the pod enters the Black Domain, a fictional thermocline at 800–1,000 m. A new sensory layer connects the whales to an atmospheric neural network.
+
 ### [Antiterrastrae · Volumetric Biosonar & Scientific Visualization](https://eliguli712.github.io/Antiterrastrae/?demo=1#antiterrastrae)
 
 Ongoing
@@ -108,6 +112,14 @@ Independent project in development · MNHN holotype MNHN.F.PRU10
 
 - Initiated data-access correspondence with Guillaume Billet at the Muséum national d’Histoire naturelle; availability of cranial and mandibular surface scans was confirmed, subject to a formal collections request and use conditions.
 - Developing a staged research plan linking surface morphology to CT/μCT segmentation, virtual endocast reconstruction and exploratory cranial biomechanics, according to available data and documented anatomical assumptions.
+
+### [*Livyatan melvillei* · Crown-tip stress](https://liveorca.com/#livyatan-tooth)
+
+I applied a simulated 1,000 N load to the tip of a fossil whale tooth and fixed the root end (20% of the tooth’s length). Peak von Mises stress reached 7.09 MPa in the crown tip and 17.01 MPa near the fixed boundary.
+
+I solved the model on 391,344 tetrahedra and mapped the stresses to a 200-million-triangle 3MF for display. The results depend on an assumed scale and uniform dentin-like material properties.
+
+Guillaume Duboys de Lavigerie · Museo de Historia Natural, Departamento de Paleontología de Vertebrados · MUSM:1676 · [MorphoSource 000461310](https://www.morphosource.org/concern/media/000461310)
 
 ### *Coronodon* Dental Morphology · Primary-Literature Verification
 

@@ -15,12 +15,13 @@
   <link rel="stylesheet" href="./assets/portfolio/cv-locales.css?v=20261219">
 <link rel="stylesheet" href="/assets/portfolio/penrose.css?v=5">
 <script type="module" src="/assets/portfolio/penrose.mjs?v=5"></script>
+<link rel="stylesheet" href="/assets/portfolio/livyatan.css">
 </head>
 <body>
   <main class="cv-locale">
     <nav aria-label="Sprachauswahl" class="cv-locale-actions">
       <a class="cv-game" href="https://antiterrastrae.app/" aria-label="Antiterrastrae spielen">Antiterrastrae ↗</a>
-      <a class="penrose-download" href="https://antiterrastrae.app/game53/Antiterrastrae-PC.zip" download="Antiterrastrae-0.0.5-PC.zip"><svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M9 1v10M5 7l4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Offlineversion 0.0.5 laden</a>
+      <a class="penrose-download" href="https://antiterrastrae.app/game53/Antiterrastrae-PC.zip" download="Antiterrastrae-0.0.6-PC.zip"><svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M9 1v10M5 7l4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Offlineversion 0.0.6 laden</a>
       <a href="https://liveorca.com/" lang="en" hreflang="en">English</a>
       <a href="https://liveorca.com/cv-de" lang="de" hreflang="de" aria-current="page">Deutsch</a>
       <a href="https://liveorca.com/cv-el" lang="el" hreflang="el">Ἑλληνικά</a>
@@ -63,7 +64,16 @@
       <p>Für die digitale Rekonstruktion eines Megalodon-Zahns habe ich Mikro-CT-Daten mit einer Voxelgröße von 18 µm verarbeitet. Die interaktive Galerie enthält die 3D-Oberfläche und farbcodierte Spannungsfelder aus der Finite-Elemente-Analyse.</p>
       <p class="cv-locale-actions"><a href="/design/megalodon/gallery">Megalodon-Galerie öffnen</a></p>
     </section>
-    <section id="giganimravus">
+    <section class="entry" id="livyatan-tooth">
+<h2><i>Livyatan melvillei</i> · Spannungen an der Zahnspitze</h2>
+<p>Ich simulierte eine Last von 1.000 N an der Kronenspitze und fixierte die wurzelseitigen 20 % der Zahnlänge. Die maximale von-Mises-Spannung betrug an der Spitze 7,09 MPa und am Rand der Einspannung 17,01 MPa.</p>
+<details class="livyatan-method">
+<summary>Modellannahmen und Herkunft des Scans</summary>
+<p>Für die Berechnung verwendete ich 391.344 Tetraeder. Zur Darstellung übertrug ich die Spannungen auf ein 3MF-Modell mit 200 Millionen Dreiecken. Maßstab und homogene, dentinähnliche Materialeigenschaften sind Modellannahmen.</p>
+<p class="livyatan-credit">Guillaume Duboys de Lavigerie · Museo de Historia Natural, Departamento de Paleontología de Vertebrados · MUSM:1676 · <a href="https://www.morphosource.org/concern/media/000461310" hreflang="en">MorphoSource 000461310 ↗</a></p>
+</details>
+</section>
+<section id="giganimravus">
       <h2>Entwurf eines fossilen Säugetiers</h2>
       <p><i>Giganimravus kashirhnse</i> · Ein fiktiver Beutegreifer aus dem Miozän Südamerikas. Drei Skelettansichten zeigen, wie sich seine Haltung verändert. Im Schädelatlas lassen sich einzelne Knochen erkunden.</p>
       <a href="/design/giganimravus?lang=de" aria-label="Tafeln und Texte auf Deutsch"><img src="/design/giganimravus/preview.jpg" width="1200" height="630" style="width:100%;height:auto;display:block;border-radius:4px" alt="Giganimravus kashirhnse" loading="lazy"></a>
@@ -74,7 +84,12 @@
       <p>Der Atlas Cetacean Phylogeny verbindet publizierte Stammbäume fossiler und rezenter Wale mit Fundorten und geologischen Zeitintervallen. Eine interaktive Karte zeigt rekonstruierte Paläogeographie bis vor 690 Millionen Jahren.</p>
       <p class="cv-locale-actions"><a href="/CetaceanPhylogeny/atlas?lang=de">Stammbaum der Wale öffnen</a> <a href="/CetaceanPhylogeny/paleomap?lang=de&amp;extent=deep&amp;age=690">Paläogeographische Karte öffnen</a></p>
     </section>
-    <section>
+    <section class="entry" id="orca-game">
+<h2><a href="https://antiterrastrae.app/">Antiterrastrae 0.0.6 · Mein Orca-Simulator an der NYU ↗</a></h2>
+
+<p>Dieses Spiel entstand als eigenständiges Projekt während meines Studiums. In der fiktiven Spielwelt durchquert die Gruppe in 800–1.000 m Tiefe die Sprungschicht „Black Domain“. Eine neue Wahrnehmungsebene macht dann ein neuronales Netz in der Atmosphäre sichtbar.</p>
+</section>
+<section>
       <h2>Nicht anthropozentrische und nichtmenschliche verkörperte Intelligenz</h2>
       <p>Im Prototyp Antiterrastrae untersuche ich mit akustischer Simulation, wie sich Unterwasserwahrnehmung, Körperbau und ökologische Nischen gegenseitig beeinflussen.</p>
       <p class="cv-locale-actions"><a href="/antiterrastrae?demo=1#antiterrastrae">Antiterrastrae öffnen</a></p>

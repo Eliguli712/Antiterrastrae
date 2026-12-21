@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><link rel="canonical" href="https://liveorca.com/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Eliguli Han | NYU Research CV · Cetacean Cladistics &amp; 3D Voxel Reconstruction</title><meta name="description" content="Research CV of Eliguli Han, a New York University undergraduate working on 3D voxel reconstruction from micro-CT, cetacean cladistics and non-anthropocentric intelligence."><style>
+<html lang="en"><head><link rel="canonical" href="https://liveorca.com/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Eliguli Han | NYU Research CV · Cetacean Cladistics &amp; 3D Voxel Reconstruction</title><meta name="description" content="Research CV of Eliguli Han, a New York University undergraduate working on 3D voxel reconstruction, cetacean cladistics, Livyatan tooth mechanics and Antiterrastrae, an independent NYU student orca simulator."><style>
     :root { --ink:#1d2c30; --muted:#506267; --accent:#205c61; --line:#d8e1df; --paper:#fff; --canvas:#eaf0ef; }
     * { box-sizing:border-box; }
     html { background:var(--canvas); }
@@ -476,6 +476,7 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 </script>
 <link rel="stylesheet" href="/assets/portfolio/penrose.css?v=5">
 <script type="module" src="/assets/portfolio/penrose.mjs?v=5"></script>
+<link rel="stylesheet" href="/assets/portfolio/livyatan.css">
 </head><body>
 <header class="portfolio-entry">
   <div class="penrose-atlas" id="penrose" role="region" aria-label="Penrose tiling" data-mode="relief">
@@ -510,7 +511,7 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
             <span aria-hidden="true">Enter the ocean ↗</span>
           </div>
         </a>
-        <a class="penrose-download" href="https://antiterrastrae.app/game53/Antiterrastrae-PC.zip" download="Antiterrastrae-0.0.5-PC.zip"><svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M9 1v10M5 7l4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Download 0.0.5 offline</a>
+        <a class="penrose-download" href="https://antiterrastrae.app/game53/Antiterrastrae-PC.zip" download="Antiterrastrae-0.0.6-PC.zip"><svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M9 1v10M5 7l4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Download 0.0.6 offline</a>
       </li>
       <li>
         <a class="entry-project" href="/design/megalodon/gallery#native-statistics">
@@ -581,6 +582,7 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 <a href="https://liveorca.com/faav">FAAV Assembly Lab</a>
 <a href="https://liveorca.com/aviansimulation?lang=en&amp;mode=swim">Avian Simulation</a>
 <a href="design/megalodon/gallery.html">Megalodon Gallery · Tooth CT &amp; mechanics</a>
+<a href="#livyatan-tooth" data-search-terms="Livyatan tooth stress FEA 利维坦鲸 牙齿 有限元"><i>Livyatan</i> · Tooth stress analysis</a>
 <a href="/design/giganimravus" data-search-terms="paleomammal design palaeomammal speculative anatomy Miocene feliform 巨猎猫 月神 古哺乳动物">Paleomammal design · <i>Giganimravus kashirhnse</i></a>
 <a href="cynthiacetus-body.html"><i>Cynthiacetus peruvianus</i>&nbsp; · 3D fossil whale skeleton</a>
 <a href="https://eliguli712.github.io/moling-atlas-mobile/">Open Moling Atlas</a>
@@ -733,6 +735,15 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 <section aria-labelledby="projects">
 <h2 id="projects">Selected Research &amp; Computational Projects</h2>
 
+<article class="entry" id="livyatan-tooth">
+<div class="entry-head"><h3><i>Livyatan melvillei</i> · Crown-tip stress in a fossil whale tooth</h3><span class="date">December 2026</span></div>
+<p>I applied a simulated 1,000 N load to the tip of a fossil whale tooth and fixed the root end (20% of the tooth’s length). Peak von Mises stress reached 7.09 MPa in the crown tip and 17.01 MPa near the fixed boundary.</p>
+<details class="livyatan-method">
+<summary>Model assumptions and scan credit</summary>
+<p>I solved the model on 391,344 tetrahedra and mapped the stresses to a 200-million-triangle 3MF for display. The results depend on an assumed scale and uniform dentin-like material properties.</p>
+<p class="livyatan-credit">Guillaume Duboys de Lavigerie · Museo de Historia Natural, Departamento de Paleontología de Vertebrados · MUSM:1676 · <a href="https://www.morphosource.org/concern/media/000461310" hreflang="en">MorphoSource 000461310 ↗</a></p>
+</details>
+</article>
 <article class="entry" id="cetacean-phylogeny-project">
 <div class="entry-head"><h3><a href="https://liveorca.com/CetaceanPhylogeny/atlas">CetaceanPhylogeny · Cetacean Evolution Atlas</a></h3><span class="date">2026</span></div>
 <p class="subline">Published cetacean phylogenies · English / Deutsch / Ελληνικά / 中文 · JavaScript, Canvas, Python</p>
@@ -762,6 +773,11 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 </div>
 </article>
 
+<article class="entry" id="orca-game">
+<h3><a href="https://antiterrastrae.app/">Antiterrastrae 0.0.6 · NYU student orca simulator ↗</a></h3>
+<p class="subline"><span lang="zh-Hans">NYU 虎鲸模拟器</span> · Independent game design and development</p>
+<p>I built an independent game in which the pod enters the Black Domain, a fictional thermocline at 800–1,000 m. A new sensory layer connects the whales to an atmospheric neural network.</p>
+</article>
 <article class="entry">
 <div class="entry-head"><h3><a href="https://liveorca.com/antiterrastrae">Antiterrastrae · Cetacean Biosonar and Echolocation</a></h3><span class="date">Ongoing</span></div>
 <p class="subline">Self-directed computational prototype · JavaScript, HTML/CSS, WebGL</p>

@@ -51,7 +51,7 @@ function coast(canvas){
    if(y<line+6)continue;g.fillStyle='#b0dfeb97';g.beginPath();g.ellipse(x,y,Math.max(3,pixel*.09),1.6,Math.atan2(-f.vy,f.vx),0,7);g.fill()
   }
   if(s.pod&&!s.crawling)s.eco.pod.forEach((p,j)=>{
-   const a=describe(s,j),x=cx+pixel*(p.x*.51+p.z*.12),y=Math.max(line+pixel*.61,cy-p.y*pixel*.56+p.z*pixel*.145)-p.leap*pixel*.56;
+   const a=describe(s,j),x=cx+pixel*(p.x*.51+p.z*.12),y=p.flight?line-(p.leap-s.depth+p.y)*pixel*.56:Math.max(line+pixel*.61,cy-p.y*pixel*.56+p.z*pixel*.145);
    const k=pixel*.58*a.length/7.8;whale(x,y,k,p.arc||p.vy*.09,a.fin*7.8/a.length,s,true);spots.push({x,y,index:j,r:Math.max(16,2*k)});
   });
   const a=describe(s,-1),tilt=.67*s.pitch+s.flightPitch,y=cy-s.airHeight*pixel;

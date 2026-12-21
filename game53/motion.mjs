@@ -1,5 +1,7 @@
 // Body coordinates follow Antiterrastrae applyWhaleTransform/bendY/bendZ.
 // Depth is metres below the free surface. Vertical flow is positive downward.
+import {launch,fly} from './flight.mjs';
+import {describe} from './pod.mjs';
 import {trim} from './policy.mjs';
 import {nursery,updateEcology} from './ecology.mjs';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),tau=2*Math.PI;
@@ -8,7 +10,7 @@ export function createSwimmer(){
  return {reserve:false,charge:0,burst:0,burstSpeed:0,roll:0,rollRate:0,hit:0,skin:.12,sonar:99,deep:false,pod:true,kelp:0,crystals:0,view:0,orbit:[0,0],day:.32,sun:.91,envTemp:21,depth:6,heading:0,speed:2.9,oxygen:100,pressure:1.595,phase:0,auto:false,
    turn:0,pitch:0,accel:0,breathing:false,breathTimer:0,breaths:0,
    evolved:false,breathMinutes:4,diveSeconds:0,airSeconds:240,inverted:false,
-   lastLaunch:-99,entry:0,airTrim:0,takeoff:0,flightPitch:0,breachReady:false,breachCount:0,breach:0,breachAge:-10,launchSpeed:0,airHeight:0,splash:0,breachHeld:false,
+   flight:null,airStep:null,lastArc:null,launchPower:0,elevator:0,rudder:0,dashing:false,breathRequest:false,iceBlocked:false,lastLaunch:-99,entry:0,airTrim:0,takeoff:0,flightPitch:0,breachReady:false,pilotLaunches:0,breachCount:0,breach:0,breachAge:-10,launchSpeed:0,airHeight:0,splash:0,breachHeld:false,
    eco:nursery(),hunt:false,collect:false,follow:false,controlled:-1,targetMember:-1,podRole:'scout',
    catches:0,crystalCount:0,qEpisodes:0,vent:0,singularity:0,shore:0,
    surface:false,seconds:0,decision:0,targetPitch:0,verticalFlow:0,verticalSpeed:0,
@@ -38,7 +40,7 @@ export function fitSpine(s,joints){
 }
 export function step(s,dt,input={},env={}){
  if(!(dt>0)||!Number.isFinite(dt))return s;
- const active=input.left||input.right||input.up||input.down||input.breath||input.charge||input.roll||input.breach;
+ const active=input.left||input.right||input.up||input.down||input.breath||input.charge||input.dash||input.breatheOnce||input.roll||input.breach;
  const evolved=!!(input.evolved??s.evolved);
  s.breathMinutes=evolved?clamp(Number(input.breathMinutes??(s.evolved?s.breathMinutes:19))||19,2,30):4;
  s.evolved=evolved;s.inverted=input.invert??s.inverted;
@@ -62,33 +64,46 @@ export function step(s,dt,input={},env={}){
   const reserve=6.2+path/(4.6*Math.sin(.67)-.33);
   if(s.oxygen*budget*.01<=reserve)s.reserve=true;
   if(s.oxygen>99.8&&s.breathTimer<=0)s.reserve=false;
-  s.surface=s.reserve||!!input.breath;
-  // Continuous launch, ballistic centre of mass and independently controlled attitude.
+  if(input.breatheOnce&&j===0)s.breathRequest=true;
+  if(input.down||input.dash||s.breathTimer>0||(s.oxygen>=99.8&&s.depth<=.48))s.breathRequest=false;
+  s.surface=s.reserve||!!input.breath||s.breathRequest;
+  const elevator=Number(!!input.up)-Number(!!input.down);
+  const manual=Number(!!input.right)-Number(!!input.left);
+  s.iceBlocked=!!env.iceBlocked;
+  s.dashing=!!input.dash&&!s.surface&&!s.crawling&&!s.breathing;
   s.entry=Math.max(0,s.entry-h);
-  s.breachReady=s.depth<=2.4&&s.breachAge<0&&!s.reserve&&s.oxygen>7&&s.entry<.23&&!s.crawling;
-  if(input.breach&&!s.breachHeld&&s.breachReady){
-   const power=Math.max(s.charge,s.burst>0?clamp((s.burstSpeed-13.7)/4.2,0,1):0);
-   s.launchSpeed=6.18+3.52*power;s.airTrim=0;s.entry=0;
-   s.takeoff=s.depth/s.launchSpeed;s.breachAge=0;s.lastLaunch=s.seconds+s.takeoff;
-   s.breachCount++;s.breachReady=false;s.breathTimer=0;s.breathing=false;
-   s.burst=.84+.42*power;s.burstSpeed=13.7+4.2*power;s.charge=0;
+  s.breachReady=s.depth<=2.4&&!s.flight&&!s.reserve&&s.oxygen>7&&s.entry<.23&&!s.crawling&&!s.iceBlocked;
+  const repeat=s.dashing&&elevator>0;
+  if(((input.breach&&!s.breachHeld)||repeat)&&s.breachReady){
+   const power=repeat?1:Math.max(s.charge,s.burst>0?clamp((s.burstSpeed-13.7)/4.2,0,1):0);
+   s.flight=launch(describe(s,-1),power,s.heading,s.turn);
+   s.launchPower=power;s.launchSpeed=s.flight.lift;s.airTrim=0;s.entry=0;
+   s.takeoff=s.depth/s.launchSpeed;s.breachAge=0;s.lastLaunch=s.seconds-h+s.takeoff;
+   s.breachCount++;s.pilotLaunches++;s.breachReady=false;s.breathTimer=0;s.breathing=false;s.breathRequest=false;
+   s.burst=.84+.42*power;s.burstSpeed=s.flight.speed;s.charge=0;
   }
   s.breachHeld=!!input.breach;s.splash=Math.max(0,s.splash-1.6*h);
-  if(s.breachAge>=0){
+  s.airStep=null;s.elevator=elevator;s.rudder=manual;
+  if(s.flight){
    s.breachAge+=h;
-   const a=s.breachAge-s.takeoff;
-   s.airHeight=Math.max(0,a*(s.launchSpeed-4.905*a));
-   s.breach=clamp(s.airHeight/(s.launchSpeed*s.launchSpeed/19.62),0,1);
-   if(a>=2*s.launchSpeed/9.81){
-    s.splash=1;s.breachAge=-10;s.entry=.52;s.pitch=clamp(-.46+.53*s.airTrim,-.86,-.09);
+   const a=Math.min(h,s.breachAge-s.takeoff);
+   if(a>0){
+    const prev=s.flight,f=fly(prev,a,elevator,manual);
+    s.airStep={north:f.x-prev.x,east:f.z-prev.z};
+    s.flight=f;s.heading=f.heading;s.turn=f.turn;
+    s.airHeight=f.y;s.breach=clamp(f.y/(f.lift*f.lift/19.62),0,1);
+    if(f.landed){
+     s.lastArc=f;s.flight=null;s.splash=1;s.breachAge=-10;s.entry=.52;
+     s.pitch=clamp(-.46+.53*s.airTrim,-.86,-.09);s.airHeight=0;s.breach=0;
+    }
    }
   }
-  const flying=s.breachAge>=0;
-  const elevator=Number(!!input.up)-Number(!!input.down);
-  s.airTrim=near(s.airTrim,flying?.72*elevator:0,7.8,h);
-  const pathPitch=Math.atan2(s.launchSpeed-9.81*Math.max(0,s.breachAge-s.takeoff),6.85);
+  const flying=!!s.flight;
+  s.airTrim=near(s.airTrim,flying?.57*elevator:0,9.3,h);
+  const pathPitch=flying?Math.atan2(s.flight.vy,s.flight.speed*.65):0;
   s.flightPitch=near(s.flightPitch,flying?clamp(pathPitch+s.airTrim,-1.49,1.49):0,flying?12:7.4,h);
   s.burst=Math.max(0,s.burst-h);
+  if(s.dashing&&!flying){s.burst=.16;s.burstSpeed=17.9;s.charge=0}
   if(input.charge&&!flying&&!s.surface&&!s.burst&&!s.breathing)s.charge=Math.min(1,s.charge+h/1.8);
   else if(s.charge){
     if(!s.surface){s.burst=.85+.65*s.charge;s.burstSpeed=13.7+4.2*s.charge;s.oxygen=Math.max(0,s.oxygen-2.4*s.charge)}
@@ -106,12 +121,11 @@ export function step(s,dt,input={},env={}){
   }
   s.breathing=s.breathTimer>0;
   const companion=s.follow&&s.pod?s.eco.pod[s.targetMember]:null;
-  const manual=Number(!!input.right)-Number(!!input.left);
   const turn=manual||(input.steer??(companion?clamp(.12*companion.z,-.7,.7):s.auto?
    clamp(.27*Math.sin(.13*s.seconds)+.18*Math.sin(.29*s.seconds)-.085*s.flow,-.65,.65):0));
-  s.turn=near(s.turn,turn,flying?8.3:manual?6.6:4.3,h);
-  const yawRate=s.turn*(flying?1.13:.59+.092*s.speed);
-  s.heading=(s.heading+h*yawRate+tau)%tau;
+  if(!flying&&!s.airStep)s.turn=near(s.turn,turn,manual?6.6:4.3,h);
+  const yawRate=s.turn*(flying?s.flight.agility:.59+.092*s.speed);
+  if(!flying&&!s.airStep)s.heading=(s.heading+h*yawRate+tau)%tau;
   // Lean into lateral acceleration, then damp rotation with the flippers.
   // Exact critically-damped update for a piecewise constant target bank.
   const bank=clamp(Math.atan(.76*s.speed*yawRate/9.81),-.42,.42)+.136*s.turn;
@@ -141,7 +155,7 @@ export function step(s,dt,input={},env={}){
   const effort=clamp(.42+.35*Math.abs(s.targetPitch)+.23*Math.abs(s.turn)+.055*Math.abs(s.flow),0,1);
   const targetSpeed=s.breathing?1.55:surface?4.6:1.75+2.62*effort;
   const prev=s.speed;
-  s.speed=s.burst?s.burstSpeed:s.charge?4.5+3*s.charge:near(s.speed,targetSpeed,1.5,h);
+  s.speed=flying?s.flight.speed:s.burst?s.burstSpeed:s.charge?4.5+3*s.charge:near(s.speed,targetSpeed,1.5,h);
   s.accel=near(s.accel,(s.speed-prev)/h,3.9,h);
   s.pitch=near(s.pitch,flying?0:s.depth<.08&&s.targetPitch>0?0:s.targetPitch,flying?7:elevator?5.8:3.4,h);
   const last=s.depth;

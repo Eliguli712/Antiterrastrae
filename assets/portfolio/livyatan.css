@@ -1,0 +1,9 @@
+#livyatan-tooth, #orca-game { scroll-margin-block-start: 5rem; overflow-wrap: anywhere; }
+#livyatan-tooth .livyatan-method { margin: .75em 0 .5em; padding: .55em 1em; color: inherit; background: #f5f7f7; border-inline-start: 3px solid #63938f; }
+#livyatan-tooth .livyatan-method > summary { cursor: pointer; color: #20565b; font-weight: 650; padding: .4em 0; }
+#livyatan-tooth .livyatan-method > summary:focus-visible { outline: 2px solid currentColor; outline-offset: .15em; }
+#livyatan-tooth .livyatan-method > p { margin: .5em 0; }
+#livyatan-tooth .livyatan-credit { font-size: .9em; line-height: 1.55; color: #475562; }
+#livyatan-tooth .livyatan-credit a { text-decoration: underline; }
+#orca-game h3 { margin-bottom: .45em; }
+@media print { #livyatan-tooth .livyatan-method { margin: 0; padding: 0; border: 0; } }

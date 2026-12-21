@@ -5,7 +5,8 @@ import {prepareForage} from './forage.mjs';
 export const fishCount=124;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),roles=['scout','flank','herd'];
 const origins=[[7,1.3,-7],[2,-.9,-10],[12,1.3,4],[15,.4,-4]];
-import {member,formation,sizes,regroup,profiles} from './pod.mjs';
+import {companionFlight} from './flight.mjs';
+import {member,formation,sizes,regroup,profiles,describe} from './pod.mjs';
 const dot=(x,y,z)=>Math.sqrt(x*x+y*y+z*z);
 function random(e){e.seed=(Math.imul(e.seed,1664525)+1013904223)>>>0;return e.seed/4294967296}
 export function nursery(){
@@ -271,12 +272,8 @@ function advance(s,old){
   p.vx=steer(p.vx,x-p.x);p.vz=steer(p.vz,z-p.z-.19*bearing*p.x);p.vy=steer(p.vy,y-p.y);
   p.x+=p.vx*dt;p.z+=p.vz*dt;p.y=clamp(p.y+p.vy*dt,low,highPod);
   if((p.y===highPod&&p.vy>0)||(p.y===low&&p.vy<0))p.vy=0;
-  // Staggered launches are relative to the same rewindable launch clock.
-  const elapsed=s.seconds-(s.lastLaunch??-99)-.16*(j+1);
-  const lift=s.launchSpeed*(.82+.04*(j%3));
-  p.leap=elapsed>0&&s.depth<2.5?Math.max(0,lift*elapsed-4.905*elapsed*elapsed):0;
-  p.arc=p.leap?Math.atan2(lift-9.81*elapsed,6)*Math.min(1,p.leap*1.5):0;
-  p.speed=dot(s.speed+p.vx,p.vy,p.vz);
+  companionFlight(s,p,describe(s,j),j,t,dt,x,z);
+  p.speed=p.flight?Math.hypot(p.flight.speed,p.flight.vy):dot(s.speed+p.vx,p.vy,p.vz);
   p.oxygen=clamp(p.oxygen+dt*(s.depth-p.y-p.leap<1.25?32:-(.33+.019*p.speed)*(profiles[j].age<8?1.4:1)),0,100);
   p.energy=clamp(p.energy+dt*(p.speed>6||chase?-1.4:.38),0,100);
   p.activity=p.leap?'跃出':p.oxygen<12?'待换气':s.depth-p.y<1.25?'换气':chase?'追击':hunt?'包围':s.collect?'采集':signal&&s.targetMember===j?'应答':profiles[j].age<8?'随群':'巡游';

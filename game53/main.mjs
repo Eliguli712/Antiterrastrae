@@ -1,3 +1,6 @@
+import {installNoetic} from './noetic.mjs';
+let drawNoetic;
+import {flightHud} from './flight-hud.mjs';
 import {setupEvolutionLab} from './evolution-lab.mjs';
 import {setupHistology} from './histology.mjs';
 import {installMap} from './navigation.mjs';
@@ -57,14 +60,22 @@ function ping(back=false){
 }
 function notice(t){show('memory',t);alertUntil=performance.now()+2200}
 function rewind(){active();if(!channel.ready()){notice('点击联络，等待同伴回应');return}if(voyage.rewind()){channel.begin();ping(true);notice('思 想 回 溯')}else if(!voyage.s.rewind)notice('正在形成记忆')}
+const holdThreshold=165;
+let spaceDown=-1,breatheOnce=false;
+function up(k,cancel=false){
+ if(!keys.delete(k)||k!=='Space')return;
+ if(!cancel&&spaceDown>=0&&performance.now()-spaceDown<holdThreshold&&!paused())breatheOnce=true;
+ spaceDown=-1;
+}
 function down(k){
  if(!started||paused())return;
  const t=performance.now();active();
- if(!keys.has(k)){if(t-(presses.get(k)??-999)<335){if(['KeyW','ArrowUp'].includes(k)&&voyage.s.breachReady)breach=true;else if(voyage.s.breachAge<0&&!voyage.s.entry)rewind();presses.delete(k)}else presses.set(k,t)}
+ if(k==='Space'&&!keys.has(k))spaceDown=t;
+ if(!keys.has(k)&&k!=='Space'){if(t-(presses.get(k)??-999)<335){if(['KeyW','ArrowUp'].includes(k)&&voyage.s.breachReady)breach=true;else if(voyage.s.breachAge<0&&!voyage.s.entry)rewind();presses.delete(k)}else presses.set(k,t)}
  if(!keys.has(k)){if(k==='KeyV'){channel.menu();return}if(k==='KeyF')channel.aim();else senses?.choose(k)}
  keys.add(k);
 }
-function release(){keys.clear();presses.clear()}
+function release(){keys.clear();presses.clear();spaceDown=-1;breach=false;breatheOnce=false}
 window.onkeydown=e=>{
  if($('atlas').open&&['KeyM','Escape'].includes(e.code)){e.preventDefault();$('atlas').close();return}
  if(started&&!paused()&&e.code==='KeyM'&&!e.repeat&&!e.metaKey&&!e.ctrlKey){$('mapBtn').click();return}
@@ -73,11 +84,12 @@ window.onkeydown=e=>{
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(!e.repeat)down(e.code);
 };
-window.onkeyup=e=>keys.delete(e.code);window.onblur=release;
+window.onkeyup=e=>up(e.code);window.onblur=release;
 document.addEventListener('visibilitychange',()=>{release();last=performance.now();if(ctx){if(document.hidden)ctx.suspend();else if(started)ctx.resume()}});
 for(const b of document.querySelectorAll('[data-key]')){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);down(b.dataset.key)};
- b.onpointerup=b.onlostpointercapture=b.onpointercancel=()=>keys.delete(b.dataset.key);
+ b.onpointerup=()=>up(b.dataset.key);
+ b.onlostpointercapture=b.onpointercancel=()=>up(b.dataset.key,true);
 }
 $('back').onclick=()=>{const t=performance.now();if(t-(presses.get('tap')??-999)<440)rewind();else notice('再点一次回溯');presses.set('tap',t)};
 $('sound').onclick=()=>{active();silence(!muted)};
@@ -92,10 +104,10 @@ function tick(now){
  if(!paused()&&!document.hidden){
   if(keys.size)active();
   const is=(a,b)=>keys.has(a)||keys.has(b),s=voyage.s;
-  voyage.tick(dt,{...channel.inputs(),breach,up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('Space'),charge:is('ShiftLeft','ShiftRight'),roll:Number(keys.has('KeyE'))-Number(keys.has('KeyQ')),idle:Math.max(0,(now-lastAction)/1000)});
-  breach=false;preferences();senses.update();
+  voyage.tick(dt,{...channel.inputs(),breach,up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('KeyB'),breatheOnce,dash:spaceDown>=0&&keys.has('Space')&&now-spaceDown>=holdThreshold,charge:is('ShiftLeft','ShiftRight'),roll:Number(keys.has('KeyE'))-Number(keys.has('KeyQ')),idle:Math.max(0,(now-lastAction)/1000)});
+  breach=false;breatheOnce=false;preferences();senses.update();flightHud(s);
   scene.render(s,dt,s.trail);
-  channel.update(now);
+  channel.update(now);drawNoetic?.(now);
   const lens=s.lensField;
   if(ctx&&mediumGain){
    const a=lens?.absorb||0;
@@ -106,9 +118,9 @@ function tick(now){
    const id=lens.seed+'/'+lens.episode;
    if(id!==lastEncounter){lastEncounter=id;if(Math.random()<.16+.52*lens.absorb**2)rewind()}
   }
-  if(now>alertUntil)show('memory',s.rewind?'思 想 回 溯':s.iceBlockedUntil>s.time?'冰盖封航 · 沿冰缘绕行或等待冰退':s.oxygen<20?'按住空格　上浮换气':'');
+  if(now>alertUntil)show('memory',s.rewind?'思 想 回 溯':s.iceBlockedUntil>s.time?'冰盖封航 · 沿冰缘绕行或等待冰退':s.oxygen<20?'轻按空格　上浮换气':'');
   $('sea').style.filter='blur('+(s.blur*5.3).toFixed(2)+'px) saturate('+(1+Math.min(s.idle,45)/90).toFixed(2)+')';
-  show('state',s.rewind?'回溯中':s.airHeight>0?'跃出水面':s.crawling?'岸上挪动':s.breathing?'换气中':s.auto?'自动巡游':s.surface?'上浮中':'自主游动');
+  show('state',s.rewind?'回溯中':s.airHeight>0?'跃出水面':s.crawling?'岸上挪动':s.breathing?'换气中':s.auto?'自动巡游':s.surface?'上浮中':s.dashing?'冲刺中':'自主游动');
   show('age',(s.age-(s.time%100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' 年');show('depth',s.depth.toFixed(1));
   show('head',String(Math.round(s.heading*180/Math.PI)%360).padStart(3,'0')+'°　'+['N','NE','E','SE','S','SW','W','NW'][Math.round(s.heading*4/Math.PI)%8]);
   show('oxygen',String(Math.round(s.oxygen)));show('floor',String(Math.round(s.bottom)));show('press',s.pressure.toFixed(2));show('flow',s.flow.toFixed(2));
@@ -134,6 +146,7 @@ async function init(){
  scene=await seaWindow($('sea'),voyage.s,()=>import('./scene.mjs'),notice);
  senses=perception(voyage,scene,notice,()=>[ctx,muted?null:bus],open,active);
  channel=connectPod(voyage,scene,notice,()=>[ctx,muted?null:bus],open,active,senses);
+ drawNoetic=installNoetic(voyage,open,notice,active,ping);
  $('loading').value=3;grounded=true;$('dive').disabled=false;show('enter','开始下潜');show('ready',$('sea').dataset.renderer==='2d'?'轻量游动视图 · 下潜后可重试 3D':'空格呼吸　·　方向键游动　·　联络后双击回溯');
 }
 init().catch(err=>{console.error(err);show('ready','未能加载古海地形，请检查网络后重试。');show('enter','重新加载');$('dive').disabled=false});

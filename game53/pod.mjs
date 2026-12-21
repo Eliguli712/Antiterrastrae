@@ -12,7 +12,7 @@ export const formation=profiles.map(p=>[p.x,p.y,p.z]);
 export const sizes=profiles.map(p=>p.length/7.8);
 export function member(i){
  const {x,y,z}=profiles[i];
- return {x,y,z,vx:0,vy:0,vz:0,role:['scout','flank','herd'][i%3],leap:0,oxygen:100,energy:100,prey:-1,speed:2.9,activity:'巡游'};
+ return {x,y,z,vx:0,vy:0,vz:0,role:['scout','flank','herd'][i%3],leap:0,flight:null,launches:0,jumpAt:null,oxygen:100,energy:100,prey:-1,speed:2.9,activity:'巡游'};
 }
 export function count(s){
  if(s.river||s.crawling||s.reserve||s.oxygen<15)return 6;
@@ -27,7 +27,7 @@ export function regroup(s,old){
  const n=count(s)-1;
  if(s.targetMember>=n){s.targetMember=-1;s.follow=false}
  const resting={...old.resting};
- for(let i=n;i<old.pod.length;i++)resting[i]=old.pod[i];
+ for(let i=n;i<old.pod.length;i++)resting[i]={...old.pod[i],flight:null,leap:0,arc:0,jumpAt:null};
  const pod=Array.from({length:n},(_,j)=>{
    const p=old.pod[j]||resting[j]||member(j);delete resting[j];return {...p};
  });
@@ -44,6 +44,10 @@ export function roster(s){
   const action=me?s.airHeight>0?'腾跃':s.crawling?'挪动':s.breathing?'换气':s.reserve?'紧急上浮':s.burst?'冲刺':s.charge?'蓄力':s.hunt?'围猎':s.collect?'采集':s.auto?'自动巡游':s.follow?'跟随':'巡游':p.activity;
   const z=me?s.depth:Math.max(0,s.depth-p.y-p.leap),speed=me?s.speed:p.speed;
   const stats=[me?'主控':titles[p.role],action,(me?s.oxygen:p.oxygen).toFixed(0)+'% 氧气',z.toFixed(1)+' m 深',speed.toFixed(1)+' m/s'];
+  const arc=me?s.flight:p.flight,previous=me?s.lastArc:p.lastArc;
+  stats.push('跃出 '+(me?s.pilotLaunches||0:p.launches||0)+' 次');
+  if(arc)stats.push('离水 '+arc.y.toFixed(1)+' m','航向 '+Math.round(arc.heading*180/Math.PI)%360+'°');
+  if(previous)stats.push('上次跃距 '+previous.range.toFixed(1)+' m');
   if(!me){
    stats.push('体能 '+Math.round(p.energy)+'%', '距离 '+Math.hypot(p.x,p.y,p.z).toFixed(1)+' m');
    if(s.targetMember===j)stats.push(s.follow?'跟随中':'已选定');

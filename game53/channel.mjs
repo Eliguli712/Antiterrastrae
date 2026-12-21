@@ -1,3 +1,4 @@
+import {transferFlight} from './flight.mjs';
 import {profiles,roster,describe} from './pod.mjs';
 import {createWheel} from './coda-wheel.mjs';
 import {sampleEcho,echoCard} from './directed-echo.mjs';
@@ -135,13 +136,14 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
    waiting=false;answered=!$('readCoda').checked||decode.role>=0;
    notice(answered?names[ack]+'　'+roles[decode.role]+' · 已应答，双击回溯':'无法辨认应答');
    if(answered){
-    const count=wheel.answer(ack);remember(s,ack,notice);
+    window.dispatchEvent(new CustomEvent('pod-answer',{detail:ack}));const count=wheel.answer(ack);remember(s,ack,notice);
     $('callData').textContent=$('callData').textContent.replace(/合成声谱 .+$/, '应答声谱 '+count+' 脉冲');
    }
    if(answered&&takeover===ack&&s.targetMember===ack){
     // Exchange local coordinates while retaining global chart continuity.
     const m=s.eco.pod[ack],a=s.heading,dx=m.x*Math.sin(a)+m.z*Math.cos(a),dy=m.x*Math.cos(a)-m.z*Math.sin(a);
     const pod=s.eco.pod.map((p,i)=>({...p,x:(i===ack?0:p.x)-m.x,y:(i===ack?0:p.y)-m.y,z:(i===ack?0:p.z)-m.z}));
+    transferFlight(s,m,pod,ack);
     s.eco={...s.eco,pod};s.lat=clamp(s.lat+dy/111195,-89.9,89.9);s.lon=(s.lon+dx/Math.max(100,111195*Math.cos(s.lat*Math.PI/180))+540)%360-180;
     s.depth=clamp(s.depth-m.y,0,s.bottom-1);s.controlled=s.controlled===ack?-1:ack;s.targetMember=-1;s.follow=false;takeover=-1;
    }

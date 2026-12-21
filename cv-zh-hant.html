@@ -15,12 +15,13 @@
   <link rel="stylesheet" href="./assets/portfolio/cv-locales.css?v=20261219">
 <link rel="stylesheet" href="/assets/portfolio/penrose.css?v=5">
 <script type="module" src="/assets/portfolio/penrose.mjs?v=5"></script>
+<link rel="stylesheet" href="/assets/portfolio/livyatan.css">
 </head>
 <body>
   <main class="cv-locale">
     <nav aria-label="語言" class="cv-locale-actions">
       <a class="cv-game" href="https://antiterrastrae.app/" aria-label="進入 Antiterrastrae 遊戲">Antiterrastrae ↗</a>
-      <a class="penrose-download" href="https://antiterrastrae.app/game53/Antiterrastrae-PC.zip" download="Antiterrastrae-0.0.5-PC.zip"><svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M9 1v10M5 7l4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>下載 0.0.5 離線版</a>
+      <a class="penrose-download" href="https://antiterrastrae.app/game53/Antiterrastrae-PC.zip" download="Antiterrastrae-0.0.6-PC.zip"><svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M9 1v10M5 7l4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>下載 0.0.6 離線版</a>
       <a href="https://liveorca.com/" lang="en" hreflang="en">English</a>
       <a href="https://liveorca.com/cv-de" lang="de" hreflang="de">Deutsch</a>
       <a href="https://liveorca.com/cv-el" lang="el" hreflang="el">Ἑλληνικά</a>
@@ -63,7 +64,16 @@
       <p>我使用體素尺寸為 18 µm 的顯微電腦斷層掃描資料，對一枚巨齒鯊牙齒進行數位重建。互動展廳可查看三維表面及有限元素分析所得的應力分布。</p>
       <p class="cv-locale-actions"><a href="/design/megalodon/gallery">開啟巨齒鯊展廳</a></p>
     </section>
-    <section id="giganimravus">
+    <section class="entry" id="livyatan-tooth">
+<h2><i>Livyatan melvillei</i> · 利維坦鯨牙冠尖端應力分析</h2>
+<p>我在牙冠尖端施加了 1,000 N 的模擬載荷，固定靠近牙根的 20% 長度。冠尖區域的 von Mises 應力峰值為 7.09 MPa，固定邊界附近為 17.01 MPa。</p>
+<details class="livyatan-method">
+<summary>模型假設與掃描來源</summary>
+<p>我用 391,344 個四面體元素求解，再將應力映射至含兩億個三角面的 3MF 展示模型。計算採用假定比例尺，並將整顆牙視為性質均勻的類牙本質材料。</p>
+<p class="livyatan-credit">Guillaume Duboys de Lavigerie · Museo de Historia Natural, Departamento de Paleontología de Vertebrados · MUSM:1676 · <a href="https://www.morphosource.org/concern/media/000461310" hreflang="en">MorphoSource 000461310 ↗</a></p>
+</details>
+</section>
+<section id="giganimravus">
       <h2>古哺乳動物設計 · 月神巨獵貓</h2>
       <p><i>Giganimravus kashirhnse</i> · 這是一種設定在南美洲中新世的虛構貓型類。對照三種姿態下的骨架，點選顱骨各部位，觀察巨大的犬齒與頜骨如何配合。</p>
       <a href="/design/giganimravus?lang=en" aria-label="瀏覽圖版及英德雙語文稿"><img src="/design/giganimravus/preview.jpg" width="1200" height="630" style="width:100%;height:auto;display:block;border-radius:4px" alt="Giganimravus kashirhnse" loading="lazy"></a>
@@ -74,7 +84,12 @@
       <p>Cetacean Phylogeny 圖譜匯集已發表的化石與現生鯨類系統發育樹，並將分類單元與化石產地及地質年代相連。配套地圖可瀏覽距今 6.9 億年的古地理重建。</p>
       <p class="cv-locale-actions"><a href="/CetaceanPhylogeny/atlas?lang=zh">開啟鯨類演化圖譜</a> <a href="/CetaceanPhylogeny/paleomap?lang=zh&amp;extent=deep&amp;age=690">開啟古地理地圖</a></p>
     </section>
-    <section>
+    <section class="entry" id="orca-game">
+<h2><a href="https://antiterrastrae.app/">Antiterrastrae 0.0.6 · NYU 虎鯨模擬器 ↗</a></h2>
+
+<p>這是我在紐約大學就讀期間獨立開發的遊戲。在虛構的海洋中，鯨群進入 800–1,000 公尺深的溫躍層「黑域」時，玩家可以透過新的感知層察覺大氣神經網絡。</p>
+</section>
+<section>
       <h2>非人類具身智能與非人類中心視角</h2>
       <p>在 Antiterrastrae 原型中，我以聲學模擬研究水下感知、動物形態與生態棲位之間的關係。</p>
       <p class="cv-locale-actions"><a href="/antiterrastrae?demo=1#antiterrastrae">開啟 Antiterrastrae 原型</a></p>

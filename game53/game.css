@@ -85,3 +85,20 @@
 #atlas .chartTop{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-2px;background:#06222efa;z-index:3;padding:7px 34px 7px 0}
 #atlas .chartTop h2{margin:0;font-size:clamp(16px,3vw,27px)}
 #chartReturn{padding:7px 12px;background:#b7f8ec;color:#062638;border-radius:24px;border:none;font-size:13px;white-space:nowrap}
+.byline{font:12px/1.4 system-ui;color:#b0d4db;margin:12px 0;letter-spacing:.05em}.byline a{border-bottom:1px solid #acdae26b}
+#noetic{width:min(900px,95vw);padding:clamp(16px,3.2vw,34px);background:linear-gradient(144deg,#0b2332,#020817 74%);border:1px solid #8ccfd047;border-radius:18px;scrollbar-width:thin;max-height:94dvh}
+#noetic::backdrop{background:#00091cd1;backdrop-filter:blur(7px)}#noetic small,#ncDepth,#ncLabel,#ncCaption{color:#93bdcb;font:11px/1.45 ui-monospace,monospace;letter-spacing:.08em}#noetic .x{top:12px;right:16px}
+.ncTitle,#ncRead,#ncNodes,#ncTabs,#ncColors{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#noetic h2{margin:5px 0 12px;letter-spacing:.14em;font:normal 30px/1.15 "Songti SC",serif}#ncDepth{margin-right:36px;color:#c0f8ee;white-space:pre-line;text-align:right}
+#ncTabs,#ncColors{justify-content:start;gap:6px}#noetic button:not(.x),#ncPlace{border:1px solid #8cbfce4d;border-radius:22px;padding:8px 15px;font:13px/1.3 system-ui;color:#caeaf4;background:#102939}#noetic button[aria-pressed=true],#noetic button#ncGo{background:#aff0dc;color:#032029}#noetic button:disabled{cursor:not-allowed}
+#ncStage{margin:15px 0 10px;position:relative;border-radius:10px;overflow:hidden;background:#020918;box-shadow:0 0 0 1px #6197b633}#ncField{display:block;width:100%;height:clamp(260px,46dvh,470px);touch-action:none;cursor:grab}#ncField:active{cursor:grabbing}#ncCaption{position:absolute;bottom:12px;left:15px;pointer-events:none;color:#c6eff4;text-shadow:0 1px 3px #020720}
+#ncRead{padding:6px 0 12px;line-height:1.55}#ncRead strong{display:block;font-weight:450;font-size:15px;letter-spacing:.03em}#ncNodes,#ncColors{border-top:1px solid #76b3cd35;padding-top:13px;font-size:13px}#ncPlace{margin-left:7px}#ncText{font-size:13px;color:#c8e0ea;margin:12px 0 4px}#noeticStatus{color:#cabafa}.ncVeil{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+@media(max-width:600px){#noetic button:not(.x),#ncPlace{font-size:12px;padding:8px 10px}.ncTitle{gap:0}#ncDepth{font-size:9px;margin-right:15px}#noetic small{font-size:9px}#ncRead strong{font-size:12px}#ncLabel{font-size:10px}#ncRead,#ncNodes{gap:6px}#ncField{height:clamp(235px,38dvh,365px)}.tools{gap:4px}.tools button{padding:6px 9px}#hud .time span{font-size:clamp(12px,3.75vw,18px)}#hud .time small{font-size:8px}.byline{font-size:10px}}
+@media(max-width:405px){#hud #home img{width:26px;height:26px}#hud .time{margin-left:4px}#hud .tools button{font-size:11px;padding:6px}#hud header{left:3%;right:3%}#ncDepth{margin-right:0}#noetic .ncTitle{display:block}#noetic #ncDepth{text-align:left;margin-bottom:8px;white-space:normal}}
+@media(max-height:515px){.byline{display:none}}
+#flightHud{position:absolute;bottom:14%;left:50%;translate:-50% 0;width:min(265px,50vw);padding:8px 11px 5px;pointer-events:none;background:linear-gradient(110deg,#021929d9,#041f2bc9);border:1px solid #92e3ed55;border-radius:14px;box-shadow:0 8px 32px #001d2b35;font:12px/1.4 ui-monospace,monospace;letter-spacing:.04em;color:#e0faf6;font-variant-numeric:tabular-nums}
+#flightPath{display:block;width:100%;height:auto;margin-top:2px}
+#flightReadout{text-align:center;white-space:nowrap}
+@media(max-width:760px){#flightHud{bottom:25%;width:min(220px,54vw);font-size:10px;padding:6px}}
+@media(max-height:530px){#flightHud{width:184px;bottom:4%;font-size:10px;padding:4px}}
+
+@media(max-width:600px){#hud #retry3d{right:3%;left:auto;top:11%;transform:none;font-size:10px;padding:6px 9px}#telemetry #noeticStatus{max-width:80vw}}
