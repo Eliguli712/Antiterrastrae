@@ -198,6 +198,11 @@ body.viewer-open{overflow:hidden}
 .wall-atlas .wall-index{color:#6d8377}
 .wall-atlas .wall-tags span{background:#edf3ee;border-color:#dce7de;color:#5b7465}
 .wall-cta{margin-top:22px;padding:11px 14px;display:inline-flex;align-items:center;justify-content:space-between;gap:25px;background:#344f43;color:#fff;border:1px solid #344f43;border-radius:3px;font:600 11px/1.5 Arial,sans-serif;text-decoration:none}
+#giganimravus .wall-image{background:#fff}
+#giganimravus .paleo-link{cursor:pointer}
+#giganimravus h3{font-size:clamp(24px,2.3vw,30px);overflow-wrap:anywhere}
+#giganimravus .paleo-actions{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;font-size:13px}
+#giganimravus .paleo-actions a:last-child{color:#344f43;text-decoration:underline;text-underline-offset:4px}
 .wall-cta:hover{background:#263d32;text-decoration:none}
 .wall-atlas .wall-footnote{margin-top:16px}
 .wall-footer{display:flex;justify-content:space-between;gap:18px;border-top:1px solid #ded8e3;margin-top:29px;padding-top:17px;color:#928698;font-size:9px;line-height:1.5}
@@ -469,8 +474,8 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/portfolio/penrose.css?v=4">
-<script type="module" src="/assets/portfolio/penrose.mjs?v=4"></script>
+<link rel="stylesheet" href="/assets/portfolio/penrose.css?v=5">
+<script type="module" src="/assets/portfolio/penrose.mjs?v=5"></script>
 </head><body>
 <header class="portfolio-entry">
   <div class="penrose-atlas" id="penrose" role="region" aria-label="Penrose tiling" data-mode="relief">
@@ -483,7 +488,7 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
       <div class="penrose-caption">Penrose tiling</div>
       <div class="penrose-choices" role="group" aria-label="Penrose tiling"><button type="button" data-view="plane" aria-pressed="false">Plane</button><button type="button" data-view="relief" aria-pressed="true">Relief</button><button type="button" data-view="curvature" aria-pressed="false">Curvature</button></div>
       <label class="penrose-bend">Bend <input type="range" min="0" max="100" value="66" step="1"><output>66%</output></label>
-      <p class="penrose-hint">Drag to rotate. Point to sample the surface.</p>
+      <p class="penrose-hint">Drag to rotate. Release to send a wave.</p>
       <p class="penrose-explain">Five line families generate two rhombi. Lift the vertices onto a curved surface to inspect its Gaussian curvature K and mean curvature H.</p>
     </div>
   </div>
@@ -576,6 +581,7 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 <a href="https://liveorca.com/faav">FAAV Assembly Lab</a>
 <a href="https://liveorca.com/aviansimulation?lang=en&amp;mode=swim">Avian Simulation</a>
 <a href="design/megalodon/gallery.html">Megalodon Gallery · Tooth CT &amp; mechanics</a>
+<a href="/design/giganimravus" data-search-terms="paleomammal design palaeomammal speculative anatomy Miocene feliform 巨猎猫 月神 古哺乳动物">Paleomammal design · <i>Giganimravus kashirhnse</i></a>
 <a href="cynthiacetus-body.html"><i>Cynthiacetus peruvianus</i>&nbsp; · 3D fossil whale skeleton</a>
 <a href="https://eliguli712.github.io/moling-atlas-mobile/">Open Moling Atlas</a>
 <a href="publications/open-papers.html">Papers &amp; learning visualizations</a>
@@ -909,15 +915,15 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 </details></li></ol>
 </section>
 <section class="artworks gallery-wall" id="artworks" aria-labelledby="artworks-title">
-<header class="wall-heading"><div><p class="wall-eyebrow">ELIGULI HAN / SELECTED WORKS</p><h2 id="artworks-title">Life, form &amp; visual systems.</h2><p class="wall-intro">Paleontological reconstruction, cetacean card design and interactive cartography.</p></div><a class="wall-back" href="#cv">Research CV </a></header>
+<header class="wall-heading"><div><p class="wall-eyebrow">ELIGULI HAN / SELECTED WORKS</p><h2 id="artworks-title">Life, form &amp; visual systems.</h2><p class="wall-intro">Paleontological reconstruction, fictional mammals, cetacean cards and interactive maps.</p></div><a class="wall-back" href="#cv">Research CV </a></header>
 
 <a class="research-design-entry" id="live-orca-art" href="https://liveorca.com/orca/gallery" target="_blank" rel="noopener" aria-label="Explore Orca Gallery · skeletal anatomy and measured movement"><span class="entry-label">Interactive anatomy / Movement &amp; form</span><strong><i>Orcinus orca</i> · A skeleton in motion</strong><span class="entry-description">Rotate the complete museum scan, isolate anatomical regions and replay a measured 50 Hz movement record. Surface masks and inferred soft discs reveal the structure behind the motion.</span><span class="entry-action">Explore Live Orca</span></a>
 <a class="sculpture-portal" id="megalodon-design-art" href="design/megalodon/studio.html" aria-label="Enter the Otodus megalodon independent sculpture gallery">
 <img class="megalodon-entry-cover" src="design/megalodon/assets/studio-art-r13/artist-reference.png" width="1700" height="1850" loading="lazy" decoding="async" alt="Cobalt-blue megalodon tooth on a clear lattice stand">
 <span><span class="portal-kicker">Independent gallery / Form &amp; force</span><strong><i>Otodus megalodon</i></strong><span class="portal-description">Scientific colour meets clear resin. Rotate the sculpture, compare full spectrum and pearlescent wash, and explore the construction.</span></span><span class="portal-action">Enter the gallery </span></a>
 <fieldset class="wall-filter"><legend class="wall-sr">Filter selected works</legend>
-<input type="radio" name="work-category" id="wall-all" checked><label for="wall-all">All works <span>04</span></label>
-<input type="radio" name="work-category" id="wall-reconstruction"><label for="wall-reconstruction">Reconstruction <span>01</span></label>
+<input type="radio" name="work-category" id="wall-all" checked><label for="wall-all">All works <span>05</span></label>
+<input type="radio" name="work-category" id="wall-reconstruction"><label for="wall-reconstruction">Reconstruction <span>02</span></label>
 <input type="radio" name="work-category" id="wall-cards"><label for="wall-cards">Card design <span>02</span></label>
 <input type="radio" name="work-category" id="wall-interactive"><label for="wall-interactive">Interactive systems <span>01</span></label>
 <div class="wall-grid">
@@ -925,17 +931,24 @@ model-viewer{display:block;width:100%;height:min(61dvh,650px);min-height:280px;b
 <div class="wall-image"><a class="zoom-art" href="assets/portfolio/yi-qi-reconstruction.jpg" target="_blank" rel="noopener" data-art-title="Yi qi（奇翼龙）复原 · Reconstruction"><img src="assets/portfolio/yi-qi-reconstruction.jpg" alt="Yi qi（奇翼龙）复原" width="1448" height="1086" loading="lazy" decoding="async"><span class="wall-view">View full image </span></a></div>
 <figcaption class="wall-caption"><p class="wall-index">01 / PALEONTOLOGICAL RECONSTRUCTION</p><h3><i>Yi qi</i><span lang="zh">奇翼龙复原</span></h3><p class="wall-description">Plumage, membranous wings and a feeding scene in a reconstruction of <i>Yi qi</i>.</p><div class="wall-tags"><span>Paleontological art</span><span>古生物复原</span></div><p class="wall-footnote">Original image · Full composition</p></figcaption>
 </figure>
+<article class="wall-item wall-hero" id="giganimravus" data-category="reconstruction">
+<div class="wall-image"><a class="paleo-link" href="/design/giganimravus" aria-label="Open the Giganimravus anatomy plates"><img src="/design/giganimravus/preview.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Reconstructed long-tailed feliform with bones from the fictional specimens marked in red, pink and blue"></a></div>
+<div class="wall-caption"><p class="wall-index">02 / PALEOMAMMAL DESIGN</p>
+<h3><i>Giganimravus kashirhnse</i><span lang="zh">月神 · 巨猎猫</span></h3>
+<p class="wall-description">How would a 7.2-metre predator carry its weight? Compare three poses and trace the jaw and skull of this fictional mammal from Miocene South America.</p>
+<div class="paleo-actions"><a class="wall-cta" href="/design/giganimravus">Explore the plates ↗</a><a lang="de" href="/design/giganimravus?lang=de">Deutsch</a></div></div>
+</article>
 <figure class="wall-item wall-card" data-category="cards">
 <div class="wall-image"><a class="zoom-art" data-card="zygophyseter" href="assets/portfolio/zygophyseter-card.jpg" target="_blank" rel="noopener" data-art-title="Zygophyseter varolai · Cetacean card design"><img src="assets/portfolio/zygophyseter-card.jpg" alt="Zygophyseter varolai card concept, PMO052" width="1000" height="1400" loading="lazy" decoding="async"><span class="wall-view">View full card </span></a></div>
-<figcaption class="wall-caption"><p class="wall-index">02 / CETACEAN CARD DESIGN</p><h3><i>Zygophyseter varolai</i></h3><p class="wall-description">Abyssaléo Gnáthos / Abysmal Rift</p><div class="wall-tags"><span>PMO052</span><span>Ancient whales</span></div></figcaption>
+<figcaption class="wall-caption"><p class="wall-index">03 / CETACEAN CARD DESIGN</p><h3><i>Zygophyseter varolai</i></h3><p class="wall-description">Abyssaléo Gnáthos / Abysmal Rift</p><div class="wall-tags"><span>PMO052</span><span>Ancient whales</span></div></figcaption>
 </figure>
 <figure class="wall-item wall-card" data-category="cards">
 <div class="wall-image"><a class="zoom-art" data-card="coronodon" href="assets/portfolio/coronodon-card.jpg" target="_blank" rel="noopener" data-art-title="Coronodon havensteini · Cetacean card design"><img src="assets/portfolio/coronodon-card.jpg" alt="Coronodon havensteini card concept, HCF003" width="1000" height="1400" loading="lazy" decoding="async"><span class="wall-view">View full card </span></a></div>
-<figcaption class="wall-caption"><p class="wall-index">03 / CETACEAN CARD DESIGN</p><h3><i>Coronodon havensteini</i></h3><p class="wall-description">Toothed Baleenwhale</p><div class="wall-tags"><span>HCF003</span><span>Ancient whales</span></div></figcaption>
+<figcaption class="wall-caption"><p class="wall-index">04 / CETACEAN CARD DESIGN</p><h3><i>Coronodon havensteini</i></h3><p class="wall-description">Toothed Baleenwhale</p><div class="wall-tags"><span>HCF003</span><span>Ancient whales</span></div></figcaption>
 </figure>
 <article class="wall-item wall-atlas" data-category="interactive" id="moling-project">
 <a class="wall-map-image" href="https://eliguli712.github.io/moling-atlas-mobile/" target="_blank" rel="noopener" aria-label="Open Moling Atlas interactive project"><img src="https://eliguli712.github.io/moling-atlas-mobile/capital-traffic-equivalent-v30.svg" alt="Jiankang transit topology with shared interchange nodes, version 30" width="6800" height="5000" loading="lazy" decoding="async"><span class="wall-view">Explore the atlas </span></a>
-<div class="wall-caption"><p class="wall-index">04 / INTERACTIVE CARTOGRAPHY</p><h3>Moling Atlas<span lang="zh">秣陵互动地图</span></h3><p class="wall-description">A browser-based cartographic system for historically inspired worldbuilding and transport-network design. Open the globe, compare three levels of territory, inspect source-backed historical coastlines, and explore terrain-aware transport networks.</p><div class="wall-tags"><span>Spatial visualization</span><span>Interaction design</span><span>Offline export</span></div><a class="wall-cta" href="https://eliguli712.github.io/moling-atlas-mobile/" target="_blank" rel="noopener">Open interactive project</a><p class="wall-footnote"><a href="publications/moling-transit-topology.html">Explore the actual network topology</a> · <a href="https://github.com/Eliguli712/moling-atlas-mobile">Atlas source code</a><br>Version 30 · 191 capital lines, 2,052 shared nodes and 671 transfers.</p><details class="map-downloads" id="moling-map-downloads"><summary>Download full-resolution map</summary><p><a href="downloads/moling-atlas/capital-traffic-equivalent-v30.pdf" download>PDF</a> · <a href="https://eliguli712.github.io/moling-atlas-mobile/topology-v30.html?export=1#q0000" target="_blank" rel="noopener">SVG</a> · <a href="downloads/moling-atlas/capital-traffic-equivalent-v30.png" download>PNG · 6,800 × 5,000</a> · <a href="downloads/moling-atlas/capital-traffic-equivalent-v30.jpg" download>JPEG · 6,800 × 5,000</a></p></details></div>
+<div class="wall-caption"><p class="wall-index">05 / INTERACTIVE CARTOGRAPHY</p><h3>Moling Atlas<span lang="zh">秣陵互动地图</span></h3><p class="wall-description">A browser-based cartographic system for historically inspired worldbuilding and transport-network design. Open the globe, compare three levels of territory, inspect source-backed historical coastlines, and explore terrain-aware transport networks.</p><div class="wall-tags"><span>Spatial visualization</span><span>Interaction design</span><span>Offline export</span></div><a class="wall-cta" href="https://eliguli712.github.io/moling-atlas-mobile/" target="_blank" rel="noopener">Open interactive project</a><p class="wall-footnote"><a href="publications/moling-transit-topology.html">Explore the actual network topology</a> · <a href="https://github.com/Eliguli712/moling-atlas-mobile">Atlas source code</a><br>Version 30 · 191 capital lines, 2,052 shared nodes and 671 transfers.</p><details class="map-downloads" id="moling-map-downloads"><summary>Download full-resolution map</summary><p><a href="downloads/moling-atlas/capital-traffic-equivalent-v30.pdf" download>PDF</a> · <a href="https://eliguli712.github.io/moling-atlas-mobile/topology-v30.html?export=1#q0000" target="_blank" rel="noopener">SVG</a> · <a href="downloads/moling-atlas/capital-traffic-equivalent-v30.png" download>PNG · 6,800 × 5,000</a> · <a href="downloads/moling-atlas/capital-traffic-equivalent-v30.jpg" download>JPEG · 6,800 × 5,000</a></p></details></div>
 </article>
 </div></fieldset>
 <footer class="wall-footer"><span>Selected visual &amp; interactive works</span><span>Eliguli Han · Mathematics, anatomy &amp; visualization</span></footer>

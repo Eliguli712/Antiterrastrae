@@ -107,3 +107,9 @@
 @keyframes edge-ray-left{to{transform:translateY(-11%) scaleX(.74)}}
 @keyframes edge-ray-right{to{transform:translate(10%,-10%) scale(-.8,-1)}}
 @media(max-width:660px),print{.penrose-gutter{display:none}}
+
+/* Preserve vertical scroll outside the touch rotation disc. */
+.penrose-gesture{display:none}
+@media (any-pointer:coarse){
+ .penrose-gesture{display:block;position:absolute;transform:translate(-50%,-50%);clip-path:circle(50%);touch-action:none}
+}

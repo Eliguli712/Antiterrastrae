@@ -18,27 +18,56 @@ export function jawField(host,orbit){
  const q=k=>panel.querySelector(k),g=canvas.getContext('2d'),mode=q('[data-mode]'),pause=q('[data-pause]'),flat=q('input'),spin=q('[data-orbit]');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let on=true,playing=!reduce.matches,rotating=false,active=false,archive=false,phase=.4,prior=0,frame=0;
+ let pulse=null,drag=null;
+ // Only the model canvas can launch this illustrative mode. Form controls,
+ // zoom gestures, the registration plate and measured stress stay independent.
+ host.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary){drag=null;return}
+  if(e.target.tagName==='CANVAS'&&e.target!==canvas&&e.button===0&&!archive)
+   drag={x:e.clientX,y:e.clientY,id:e.pointerId,length:0};
+ },true);
+ host.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  drag.length+=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY
+ },true);
+ host.addEventListener('pointerup',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const length=drag.length;drag=null;
+  if(length<6||!on||archive||!playing||reduce.matches)return;
+  const rect=host.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  pulse={t:0,azimuth:Math.atan2(x-width*.5,height*.465-y),power:Math.min(1,.48+length/(width*.7))};
+  host.dataset.waveReleases=String(Number(host.dataset.waveReleases||0)+1);queue()
+ },true);
+ for(const event of ['lostpointercapture','pointercancel'])host.addEventListener(event,e=>{if(drag?.id===e.pointerId)drag=null},true);
  let label=labels.en,width=0,height=0,energy=.65;
  const angular=(a,t)=>Math.sin(a*5-t)+.46*Math.sin(9*a+t*2)+.22*Math.cos(13*a-3*t);
  function paint(){
   if(!on||archive||!width||!height)return;
-  const w=width,h=height,s=Math.min(w,h),cx=.5*w,f=flat.valueAsNumber/100,cy=(.465+.298*f*f*f)*h;
-  const bend=(1-f)*Math.PI,rad=.37*s,n=w<500?232:380;
+  const swell=pulse?Math.sin(Math.PI*pulse.t/2.75)**2*pulse.power:0;
+  const w=width,h=height,s=Math.min(w,h),cx=.5*w,f=flat.valueAsNumber/100;
+  const spreadFraction=f+(1-f)*swell*.52,cy=(.465+.298*spreadFraction**3)*h;
+  const bend=(1-spreadFraction)*Math.PI,rad=.37*s,n=w<500?232:380;
   const wavePhase=phase*3,rotation=phase*.5;
   g.clearRect(0,0,w,h);g.lineJoin='round';
   // Develop a circular arc onto a straight line, keeping equal angular samples.
   // sinc and the half-angle form remain well-conditioned throughout unrolling.
   function pos(t,q){
    const a=t*bend,theta=t*Math.PI,k=Math.abs(a)<.0001?1:Math.sin(a)/a;
-   const spread=rad*(1-f)+w*.465*f/Math.PI;
+   const spread=rad*(1-spreadFraction)+w*.465*spreadFraction/Math.PI;
    // Bound the developed arc to the viewport while its ends spread laterally.
    const halfSpan=bend<.0001?spread*Math.PI:Math.PI*spread*Math.sin(Math.min(bend,Math.PI/2))/bend;
    const scale=Math.min(1,(w*.485-s*.115*(1-f*f))/halfSpan);
    const v=angular(theta,wavePhase+q*.33);
-   const delta=q*s*(.0078-.0014*f)+v*energy*s*(.017+.020*f);
+   let motion=0;
+   if(pulse){
+    const offset=theta-pulse.azimuth;
+    const d=Math.abs(Math.atan2(Math.sin(offset),Math.cos(offset)))-pulse.t*1.84+.017*q;
+    motion=.077*s*pulse.power*Math.exp(-4.8*d*d)*Math.cos(9*d)*Math.min(1,8*pulse.t);
+   }
+   const delta=motion+q*s*(.0078-.0014*f)+v*energy*s*(.017+.020*f);
    const x=t*Math.PI*spread*k*scale;
    const y=bend<.0001?0:2*Math.PI*spread*Math.sin(.5*a)**2/bend;
-   return [cx+x+delta*Math.sin(a),cy+y-rad*(1-f)-delta*Math.cos(a)];
+   return [cx+x+delta*Math.sin(a),cy+y-rad*(1-spreadFraction)-delta*Math.cos(a)];
   }
   for(let j=-10;j<=10;j++){
    g.beginPath();
@@ -74,6 +103,7 @@ export function jawField(host,orbit){
    frame=0;if(!active||archive||!playing||document.hidden)return;
    if(t-prior>32){
     const dt=prior?Math.min(.07,(t-prior)*.001):0;prior=t;phase=(phase+.82*dt)%(tau*2);
+    if(pulse&&(pulse.t+=dt)>2.75)pulse=null;
     if(rotating)orbit(dt*.27);paint()
    }
    queue()
@@ -84,7 +114,7 @@ export function jawField(host,orbit){
   const d=Math.min(2,window.devicePixelRatio||1.5);
   canvas.width=Math.round(width*d);canvas.height=Math.round(height*d);g.setTransform(d,0,0,d,0,0);paint()
  }
- mode.onclick=()=>{on=!on;sync()};
+ mode.onclick=()=>{on=!on;pulse=null;sync()};
  spin.onclick=()=>{rotating=!rotating;if(rotating)playing=true;sync()};
  pause.onclick=()=>{playing=!playing;sync()};
  flat.oninput=()=>{host.dataset.unfold=flat.value;paint()};
@@ -96,7 +126,7 @@ export function jawField(host,orbit){
  reduce.addEventListener('change',()=>{if(reduce.matches){rotating=playing=false;sync()}});
  sync();size();
  return {
-  lock(v){if(archive===v)return;archive=v;if(v)rotating=false;sync()},
+  lock(v){if(archive===v)return;archive=v;if(v){rotating=false;pulse=null;drag=null}sync()},
   stop(){rotating=false;sync()},
   energy(value){energy=.42+.42*Math.max(0,Math.min(1,value));paint()}
  };

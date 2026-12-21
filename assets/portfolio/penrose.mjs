@@ -1,3 +1,4 @@
+import {territory} from './penrose-wave.mjs';
 // Port of the artist's penrose_tiling.py. Five sets of equally spaced lines
 // are dualised to a rhombus mesh, then cropped by the centres of the tiles.
 const tau=2*Math.PI,clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
@@ -54,6 +55,11 @@ function init(root){
  const $=sel=>root.querySelector(sel),canvas=$('canvas'),g=canvas.getContext('2d',{alpha:true});
  if(!g)return;
  const mesh=pentagrid(),{vertices,triangles,rhombi}=mesh;
+ const front=territory(g,root,vertices,triangles);
+ // Catch touch rotation over the disc. Leave the surrounding page scrollable.
+ const disk=document.createElement('div');disk.className='penrose-gesture';
+ disk.setAttribute('aria-hidden','true');canvas.after(disk);
+ front.clear();
  // Two unobtrusive caustic fans occupy the gutters only. They are non-interactive
  // and never sit above controls. Real displacement is confined to the projection.
  const gutter=document.createElement('div');gutter.className='penrose-gutter';gutter.setAttribute('aria-hidden','true');
@@ -121,9 +127,12 @@ function init(root){
    cx=width*(large?.657:.718);cy=height*.492;r=Math.min(width*(large?.293:.237),height*.424);
    measure.style.removeProperty('bottom');
   }
+  disk.style.left=cx+'px';disk.style.top=cy+'px';
+  disk.style.width=disk.style.height=(r*2.35)+'px';
   backdrop(dpr);draw();
  }
  function field(){
+  front.clear();
   a=mode==='plane'?0:+slider.value*.0057;
   for(const p of vertices)p.z=differential(p.x,p.y,a).z;
   for(const t of triangles){
@@ -147,6 +156,7 @@ function init(root){
   g.clearRect(0,0,width,height);g.drawImage(sky,0,0,width,height);
   const beta=rotation+(mode==='plane'?0:.07*Math.sin(clock*.21)),c=Math.cos(beta),s=Math.sin(beta);
   const alpha=mode==='plane'?0:tilt+.032*Math.sin(clock*.27),ct=Math.cos(alpha),st=Math.sin(alpha),R=r*scale;
+  const pulse=front.advance(clock);
   const age=clock-waveStart,activeWave=age>=0&&age<1.65&&mode!=='plane';
   const beam=cx+waveFrom*r*(1.4-age*1.55);
   if(activeWave){
@@ -163,7 +173,16 @@ function init(root){
     p.X+=displacement;p.Y+=.46*displacement*Math.cos(4*y);
    }
   };
-  for(const p of vertices)project(p);
+  for(let i=0;i<vertices.length;i++){
+   const p=vertices[i];project(p);
+   if(pulse&&mode==='relief'&&run){
+    const u=pulse.head-pulse.dist[i];
+    // A damped transverse displacement in projection only. The analytic
+    // surface and its K/H sample remain in undeformed material coordinates.
+    if(u>0&&u<.58)p.Y-=R*.022*pulse.energy*Math.sin(24*u)*Math.exp(-5.8*u);
+   }
+  }
+  if(pulse)front.unfold(pulse,cx,cy,R,width,height);
   const lx=lightX+.28*Math.cos(clock*.61),ly=lightY+.17*Math.sin(clock*.72),lz=.8,ln=Math.hypot(lx,ly,lz);
   const X=lx/ln,Y=ly/ln,Z=lz/ln;
   for(const t of triangles)t.depth=vertices[t.u].depth+vertices[t.v].depth+vertices[t.w].depth;
@@ -194,6 +213,7 @@ function init(root){
    const th=j*tau/5-.2+clock*.071,xx=cx+1.155*r*Math.cos(th),yy=cy+1.155*r*Math.sin(th);
    star(g,xx,yy,3.3+j%3,'#ffdf97');
   }
+  if(pulse)front.surface(pulse,R,mode!=='relief');
   const anchor={...picked,z:differential(picked.x,picked.y,a).z};project(anchor);
   g.strokeStyle='#071c33';g.lineWidth=2;g.beginPath();g.arc(anchor.X,anchor.Y,4.8,0,tau);g.stroke();
   g.strokeStyle='#fff2bd';g.lineWidth=1.2;g.beginPath();g.arc(anchor.X,anchor.Y,4.8,0,tau);g.stroke();star(g,anchor.X,anchor.Y,2.2,'#fffcdd');
@@ -221,15 +241,52 @@ function init(root){
  }
  for(const b of modeButtons)b.onclick=()=>{refract(0);choose(b.dataset.view)};
  slider.oninput=()=>{field();draw()};
- canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;down={x:e.clientX,y:e.clientY,rotation,tilt,id:e.pointerId};canvas.setPointerCapture(e.pointerId);refract((e.clientX-canvas.getBoundingClientRect().left)/width);sample(e);draw()});
- canvas.addEventListener('pointermove',e=>{
+ function pointer(e){
+  const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+  return {x,y,angle:Math.atan2(cy-y,x-cx),radius:Math.hypot(x-cx,y-cy)};
+ }
+ function release(x,y,turn){
+  const src=front.launch(x,y,clock,turn,run);
+  picked={x:src.x,y:src.y};reflect();draw();schedule();
+ }
+ root.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||down||!(e.target===canvas||e.target===disk))return;
+  const p=pointer(e);
+  down={...p,lastX:p.x,lastY:p.y,angle:p.angle,turn:0,motion:0,rotation,tilt,id:e.pointerId,ring:p.radius>.56*r*scale&&p.radius<1.32*r*scale};
+  canvas.setPointerCapture(e.pointerId);sample(e);draw();
+ });
+ root.addEventListener('pointermove',e=>{
+  if(!e.isPrimary||!(e.target===canvas||e.target===disk))return;
   if(down&&e.pointerId===down.id){
-   rotation=down.rotation+(e.clientX-down.x)*.009;tilt=clamp(down.tilt+(e.clientY-down.y)*.006,-1.19,1.19);
+   const p=pointer(e);
+   down.motion+=Math.hypot(p.x-down.lastX,p.y-down.lastY);
+   down.lastX=p.x;down.lastY=p.y;
+   if(down.ring){
+    const d=p.angle-down.angle;
+    // Unwrap at ±π, keeping full turns and either direction of travel.
+    if(p.radius>.15*r)down.turn+=Math.atan2(Math.sin(d),Math.cos(d));
+    rotation=down.rotation+down.turn;down.angle=p.angle;
+    tilt=clamp(down.tilt+(down.radius-p.radius)*.003,-1.19,1.19);
+   }else{
+    rotation=down.rotation+(p.x-down.x)*.009;tilt=clamp(down.tilt+(p.y-down.y)*.006,-1.19,1.19);
+   }
   }
   sample(e);draw();
  });
- for(const k of ['pointerup','lostpointercapture','pointercancel'])canvas.addEventListener(k,()=>{down=null});
+ canvas.addEventListener('pointerup',e=>{
+  if(!down||e.pointerId!==down.id)return;
+  const drag=down,p=pointer(e);down=null;
+  if(drag.motion>=6||Math.hypot(p.x-drag.x,p.y-drag.y)>=6)release(p.x,p.y,rotation-drag.rotation);
+  else {sample(e);draw()}
+ });
+ for(const k of ['lostpointercapture','pointercancel'])canvas.addEventListener(k,e=>{if(down?.id===e.pointerId)down=null});
+ window.addEventListener('blur',()=>{down=null});
  canvas.onkeydown=e=>{
+  if(e.key==='Enter'||e.key===' '){
+   e.preventDefault();if(e.repeat)return;
+   const p=vertices.reduce((best,v)=>Math.hypot(v.x-picked.x,v.y-picked.y)<Math.hypot(best.x-picked.x,best.y-picked.y)?v:best);
+   release(p.X,p.Y,1);return;
+  }
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','0'].includes(e.key))return;
   e.preventDefault();
   if(e.key==='0')return reset.click();
@@ -238,15 +295,15 @@ function init(root){
   else if(e.key.startsWith('Arrow'))tilt=clamp(tilt+(e.key==='ArrowUp'?-.095:.095),-1.19,1.19);
   draw();
  };
- reset.onclick=()=>{clock=0;waveStart=-10;rotation=-.11;tilt=.29;lightX=.29;lightY=-.48;scale=1;picked={x:.12,y:-.22};slider.value=66;choose('relief')};
+ reset.onclick=()=>{down=null;clock=0;waveStart=-10;rotation=-.11;tilt=.29;lightX=.29;lightY=-.48;scale=1;picked={x:.12,y:-.22};slider.value=66;choose('relief')};
  function label(el,isOn,active,inactive){el.title=isOn?el.dataset.on:el.dataset.off;el.setAttribute('aria-label',el.title);el.innerHTML=isOn?active:inactive}
  function animate(now){
   scheduled=0;if(!visible||!run||document.hidden)return;
-  if(now-last>=1000/20){clock+=Math.min(.09,(now-last)/1000);last=now;if(!down)draw()}
+  if(now-last>=1000/(root.dataset.wave==='idle'?24:45)){if(!down){clock+=Math.min(.09,(now-last)/1000);draw()}last=now}
   schedule();
  }
  function schedule(){if(!scheduled&&visible&&run&&!document.hidden)scheduled=requestAnimationFrame(animate)}
- function playback(yes){run=yes;gutter.classList.toggle('is-quiet',!yes);label(paused,!run,playIcon,pauseIcon);schedule()}
+ function playback(yes){run=yes;last=performance.now();gutter.classList.toggle('is-quiet',!yes);label(paused,!run,playIcon,pauseIcon);schedule()}
  paused.onclick=()=>playback(!run);
  reduce.addEventListener?.('change',e=>playback(!e.matches));
  document.addEventListener('visibilitychange',schedule);

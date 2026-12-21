@@ -176,6 +176,14 @@
     "cat": "PALEOBIOLOGY"
   },
   {
+    "file": "design/giganimravus.html",
+    "route": "/design/giganimravus",
+    "title": "Giganimravus kashirhnse · Paleomammal design | Eliguli Han",
+    "description": "Explore a fictional South American predator of the Miocene through three skeletal poses, a skull atlas and illustrated papers in English and German.",
+    "key": "giganimravus",
+    "cat": "PALEOMAMMAL DESIGN"
+  },
+  {
     "file": "design/megalodon/gallery.html",
     "route": "/design/megalodon/gallery",
     "title": "Otodus megalodon · Form & Force · Eliguli Han",

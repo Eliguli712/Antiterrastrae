@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
-const required = ['cv.html', 'index.html', 'orca', 'game53', 'play.html', 'chart.html', 'story.html', 'field-guide.html', 'game-sitemap.xml', 'game-robots.txt', 'cv-de.html', 'cv-el.html', 'cv-zh.html', 'cv-zh-hant.html', 'assets', 'publications', 'cv.pdf', 'cv.docx', 'cv.md', 'fea_research', 'downloads', 'neuroscience.html', 'cynthiacetus.html', 'cynthiacetus-body.html', 'cynthiacetus-body-de.html', 'cynthiacetus-body-el.html', 'cynthiacetus-body-zh.html', 'cynthiacetus-legacy-opal.html', 'design/megalodon', 'special-projects', 'CetaceanPhylogeny', 'robots.txt', 'sitemap.xml', 'indexnow-verification.txt'];
+const required = ['cv.html', 'index.html', 'orca', 'game53', 'play.html', 'chart.html', 'story.html', 'field-guide.html', 'game-sitemap.xml', 'game-robots.txt', 'cv-de.html', 'cv-el.html', 'cv-zh.html', 'cv-zh-hant.html', 'assets', 'publications', 'cv.pdf', 'cv.docx', 'cv.md', 'fea_research', 'downloads', 'neuroscience.html', 'cynthiacetus.html', 'cynthiacetus-body.html', 'cynthiacetus-body-de.html', 'cynthiacetus-body-el.html', 'cynthiacetus-body-zh.html', 'cynthiacetus-legacy-opal.html', 'design/megalodon', 'design/giganimravus', 'special-projects', 'CetaceanPhylogeny', 'robots.txt', 'sitemap.xml', 'indexnow-verification.txt'];
 for (const name of required) {
   if (!existsSync(join(root, name))) throw new Error('Missing source: ' + name);
 }
@@ -20,6 +20,12 @@ writeFileSync(join(out, researchDirectory, 'archive.html'), readFileSync(join(ro
 // A file-style URL keeps the gallery's relative media and module scope on Vercel.
 const galleryDirectory = 'design/megalodon';
 writeFileSync(join(out, galleryDirectory, 'gallery.html'), readFileSync(join(root, galleryDirectory, 'index.html')));
+// Keep the English and German plates on one canonical, slashless route.
+const catStudy = 'design/giganimravus';
+const catIndex = join(out, catStudy, 'index.html');
+writeFileSync(join(out,catStudy+'.html'),readFileSync(catIndex));
+rmSync(catIndex);
+cpSync(join(out,catStudy,'preview.jpg'),join(out,'assets/previews','giganimravus.jpg'));
 // Static files win over host rewrites. Keep both domain roots virtual.
 for(const name of ['robots.txt','sitemap.xml']){
  writeFileSync(join(out,'live-'+name),readFileSync(join(out,name)));

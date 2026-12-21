@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giganimravus kashirhnse · Fictional Miocene feliform | LiveOrca</title>
+<meta name="description" content="Explore Eliguli Han’s fictional Miocene feliform Giganimravus kashirhnse through three skeletal poses, an interactive skull atlas and an illustrated paper in English and German.">
+<meta name="theme-color" content="#102939">
+<link rel="canonical" href="https://liveorca.com/design/giganimravus">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LiveOrca">
+<meta property="og:title" content="Giganimravus kashirhnse · A fictional Miocene feliform">
+<meta property="og:description" content="A study in speculative anatomy by Eliguli Han. Explore three skeletal poses, a skull atlas and a model of bite force.">
+<meta property="og:url" content="https://liveorca.com/design/giganimravus">
+<meta property="og:image" content="https://liveorca.com/design/giganimravus/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Colour-coded walking skeleton of the fictional feliform Giganimravus kashirhnse">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Giganimravus kashirhnse · A fictional Miocene feliform">
+<meta name="twitter:description" content="A fictional species explored through illustrated anatomy by Eliguli Han.">
+<meta name="twitter:image" content="https://liveorca.com/design/giganimravus/preview.jpg">
+<link rel="icon" href="/design/megalodon/favicon.svg">
+<link rel="stylesheet" href="/design/giganimravus/atlas.css">
+<script type="module" src="/design/giganimravus/atlas.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="wordmark back" href="/#giganimravus"><svg width="28" height="28" viewBox="-15 -15 30 30" fill="none" stroke="currentColor" stroke-width=".95" aria-hidden="true"><path d="M0-14 3.8-5.2 13.3-4.3 6.1 2 8.2 11.3 0 6.4-8.2 11.3-6.1 2-13.3-4.3-3.8-5.2Z M0-14V6.4M-13.3-4.3 6.1 2M13.3-4.3-6.1 2M-8.2 11.3 3.8-5.2M8.2 11.3-3.8-5.2"/></svg> LIVEORCA</a>
+ <nav><a href="#plates" data-t="plates">Skeleton</a><a href="#skull" data-t="skull">Skull</a><a href="#mechanics" data-t="bite">Bite</a><a href="#papers" data-t="papers">Papers</a></nav>
+ <div id="language" class="row" role="group" aria-label="Language / Sprache"><a lang="en" href="?lang=en" aria-current="true">EN</a><a lang="de" href="?lang=de">DE</a></div>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <div><div class="overline"><span class="dot"></span><span data-t="series">Paleomammal design</span><span class="slash">/</span><span data-t="fiction">Speculative anatomy</span></div>
+  <h1><i>Giganimravus<br>kashirhnse</i></h1></div>
+  <div class="intro-copy"><div class="cn" lang="zh-Hans">月神 · 巨猎猫</div><p data-t="intro">Eliguli Han imagined a giant feliform roaming the lowlands of Miocene South America. The fictional animal measures 7.2 metres from nose to tail. More than half of that length is tail.</p><a class="paperLink" id="read" href="/design/giganimravus/Giganimravus_kashirhnse_EN.pdf"><span data-t="read">Read the paper</span> <span aria-hidden="true">↗</span></a></div>
+ </div>
+ <section id="plates" aria-labelledby="skeletonTitle">
+  <div class="strip">
+   <h2 class="overline" id="skeletonTitle"><b>01</b> <span data-t="body">Skeletal reconstruction</span></h2>
+   <div class="row tabs" id="pose" role="group" aria-labelledby="skeletonTitle">
+    <button data-val="walk" data-t="walk" aria-pressed="true">Walking</button>
+    <button data-val="reach" data-t="reach" aria-pressed="false">Reaching</button>
+    <button data-val="leap" data-t="leap" aria-pressed="false">Leaping</button>
+   </div>
+  </div>
+  <figure class="plate">
+   <button id="mainArt" class="art" data-open="body" aria-label="Enlarge skeletal plate">
+    <img id="skeleton" fetchpriority="high" src="/design/giganimravus/screen/walk-mode1-en.webp" alt="Walking reconstruction with the holotype in red and referred material in blue." width="6085" height="2744">
+    <span class="enlarge" aria-hidden="true">⤢</span>
+   </button>
+   <figcaption><div class="row" id="renderings" role="group" aria-label="Plate type">
+    <button data-val="mode1" data-t="mode1" aria-pressed="true">Specimens</button>
+    <button data-val="mode2" data-t="mode2" aria-pressed="false">Missing bones</button>
+    <button data-val="mode3" data-t="mode3" aria-pressed="false">Skeleton</button>
+    <button data-val="silhouette" data-t="silhouette" aria-pressed="false">Silhouette</button>
+   </div>
+   <a class="file" id="bodyFile" download href="/design/giganimravus/walk-mode1-en.png"><span data-t="original">Original plate</span> ↓ PNG</a></figcaption>
+  </figure>
+  <p class="note" aria-live="polite" id="bodyNote">Red marks the fictional holotype NMHJ1143. Pink and blue mark material from four other individuals. White fills in the missing bones.</p>
+ </section>
+ <section id="skull" aria-labelledby="skullTitle">
+  <h2 class="overline"><b>02</b> <span data-t="cranium">Cranial anatomy</span> <span class="slash">/</span> NMHJ1143</h2>
+  <div class="spread">
+   <div class="copy"><h3 id="skullTitle" data-t="skullTitle">A skull, bone by bone</h3>
+    <p data-t="skullNote">Select a colour on the skull or a name in the key. Solid lines follow sutures in the original drawing. Dashed lines mark inferred sutures.</p>
+    <div id="legend"></div>
+    <button id="clear" data-t="clear">Show all bones</button>
+   </div>
+   <figure class="plate">
+    <div class="strip"><div class="row tabs" id="bones" role="group" aria-labelledby="skullTitle"><button data-val="flat" data-t="flat" aria-pressed="true">Assembled</button><button data-val="exploded" data-t="exploded" aria-pressed="false">Exploded</button></div><button data-open="vector" class="focusArt" data-t="zoom">Enlarge</button></div>
+    <div id="anatomy"><img loading="lazy" alt="Skull of NMHJ1143" src="/design/giganimravus/skull-flat-en.svg"></div>
+    <figcaption><output id="selection">NMHJ1143</output><a id="vectorFile" class="file" href="/design/giganimravus/skull-flat-en.svg" download>↓ SVG</a></figcaption>
+   </figure>
+  </div>
+ </section>
+ <section id="mechanics" aria-labelledby="jawTitle">
+  <h2 class="overline"><b>03</b> <span data-t="mechanics">Growth and jaw mechanics</span></h2>
+  <div class="spread">
+   <div class="copy"><h3 id="jawTitle" data-t="jawTitle">How wide is a powerful bite?</h3>
+   <p data-t="jawText">The model predicts a peak canine bite of 2.57 kN at 32°. Move the slider to compare canine and carnassial forces as the jaw opens.</p>
+   <div class="scale"><label for="gape" data-t="gape">Jaw opening</label><output id="angle" for="gape">33°</output></div>
+   <input type="range" id="gape" min="0" max="66" step="1" value="33">
+   <div class="stats"><div><span data-t="canine">Canine</span><output id="canine" for="gape"></output></div><div><span data-t="molar">Carnassial</span><output id="molar" for="gape"></output></div></div>
+   <p class="small" data-t="model">Forces in kilonewtons, both sides combined. These are estimates for a fictional skull.</p>
+   </div>
+   <figure class="plate">
+    <div id="studies" class="row tabs" role="group" aria-labelledby="jawTitle"><button data-val="fig_gape" data-t="gapeView" aria-pressed="true">Gape</button><button data-val="fig_partition" data-t="dentition" aria-pressed="false">Dentition</button><button data-val="skull" data-t="growth" aria-pressed="false">Growth</button></div>
+    <button class="art" data-open="study" aria-label="Enlarge study" id="chartArt"><img id="chart" loading="lazy" src="/design/giganimravus/screen/fig_gape_en.webp" alt="The model at four jaw angles"><span class="enlarge" aria-hidden="true">⤢</span></button>
+    <figcaption><span id="chartCaption"></span><a id="studyFile" class="file" href="/design/giganimravus/fig_gape_en.png" download>↓ PNG</a></figcaption>
+   </figure>
+  </div>
+ </section>
+ <section id="papers" aria-labelledby="paperTitle"><h2 class="overline"><b>04</b> <span data-t="library">Reading room</span></h2>
+  <h3 id="paperTitle" data-t="paperTitle">Paper and supplementary data</h3>
+  <p class="note" data-t="sources">The species, specimens and history of discovery are fictional. The paper distinguishes the author’s setting from anatomical assumptions, calculations and published comparisons. Section 9 discusses conflicts with the fossil record.</p>
+  <div class="papers">
+   <article lang="en"><h4>English</h4><a href="/design/giganimravus/Giganimravus_kashirhnse_EN.pdf">Illustrated paper <small>12 pp · PDF ↗</small></a><a href="/design/giganimravus/Giganimravus_kashirhnse_EN_Supplementary_Data_1.pdf">Supplementary Data 1 <small>17 pp · PDF ↗</small></a></article>
+   <article lang="de"><h4>Deutsch</h4><a href="/design/giganimravus/Giganimravus_kashirhnse_DE.pdf">Illustrierter Artikel <small>12 S. · PDF ↗</small></a><a href="/design/giganimravus/Giganimravus_kashirhnse_DE_Ergaenzende_Daten_1.pdf">Ergänzende Daten 1 <small>17 S. · PDF ↗</small></a></article>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><p data-t="credit">Concept and original drawings by Eliguli Han. Claude assisted with compilation, figures, translation and quantitative checks.</p><a class="back" data-t="back" href="/#giganimravus">← Back to LiveOrca</a></div></footer>
+<dialog id="viewer" aria-labelledby="viewerTitle"><div class="tools"><strong id="viewerTitle"></strong><button id="less" aria-label="Zoom out">−</button><button id="reset">100%</button><button id="more" aria-label="Zoom in">+</button><a href="" download id="download" aria-label="Download">↓</a><button id="close" aria-label="Close">×</button></div><div class="scroller" tabindex="0"><img id="large" alt="" draggable="false"></div></dialog>
+</body></html>
