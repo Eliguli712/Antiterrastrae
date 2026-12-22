@@ -24,7 +24,10 @@ const hindStrike=[77,40,64,180];
 // Resolve forelimb angles into the rigid thorax frame before applying FK.
 const local=(a,x)=>a.map((v,i)=>v-x[i]);
 const strike={nf:local([203,224,238,222],[27,21,18,18]),ff:local([214,240,252,236],[24,23,22,22]),nh:hindStrike};
-const target={nf:[264,531],ff:[200,513],nh:[634,523],fh:[825,517]};
+// Targets are distal joints, not deformed contours. The limb plane uses
+// the forward (cranial) knee and the opposite elbow branch at all times.
+const walkTarget={nf:[386,479],ff:[210,440],nh:[671,481],fh:[865,460]};
+const reachTarget={nf:[319,482],ff:[237,457],nh:[704,481],fh:[860,457]};
 const blade={nf:[20,38],ff:[16,44]};
 function chain(P,name,from,angles,T){
  let pivot=from;
@@ -59,10 +62,16 @@ export function makeRig(data){
  const plant=chain(data.legs.nh,'nh',L.hip.point(data.legs.nh[0]),hindStrike,{});
  for(const [key,P] of Object.entries(data.legs)){
   const initial=P.slice(1).map((p,j)=>angle(sub(p,P[j])));
-  const shift=key==='ff'?-18:0;
-  const reach=solve(P,first(R,key).point(P[0]),target[key],key[1]==='f'?-1:1,initial[2]+shift,initial[3]+shift);
+  function stance(t,goal,shift){
+   const [m,z]=[initial[2]+shift,initial[3]+shift];
+   const tip=plus(plus(goal,dir(m,mag(sub(P[3],P[2])))),dir(z,mag(sub(P[4],P[3]))));
+   return solve(P,first(t,key).point(P[0]),tip,key[1]==='f'?-1:1,m,z);
+  }
+  const rest={};body(data,0,0,rest);
+  const walk=stance(rest,walkTarget[key],0);
+  const reach=stance(R,reachTarget[key],key==='ff'?-18:0);
   const leap=strike[key]||solve(P,L.hip.point(P[0]),[plant[0]-44,plant[1]],1,initial[2]-10,initial[3]+4);
-  configs[key]=initial.map((a,j)=>[a,wrap(reach[j]-a),wrap(leap[j]-a)]);
+  configs[key]=walk.map((a,j)=>[a,wrap(reach[j]-a),wrap(leap[j]-a)]);
  }
  return (r,l)=>{
   const T={};body(data,r,l,T);

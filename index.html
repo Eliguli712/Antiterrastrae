@@ -25,7 +25,7 @@ html,body{height:100%;background:var(--void);color:var(--ink);font-family:"IBM P
 .panel{position:fixed;bottom:0;left:0;right:0;z-index:10;background:linear-gradient(to top,rgba(3,6,11,.985) 62%,rgba(3,6,11,.80) 88%,rgba(3,6,11,0));padding:20px 0 40px;overflow:hidden;transition:transform .4s ease;will-change:transform;transform:translateZ(0);backface-visibility:hidden;contain:layout paint}
 .pages{display:flex;width:500%;transition:transform .38s cubic-bezier(.22,.9,.3,1);will-change:transform}
 .pages.drag{transition:none}
-.ppage{width:20%;padding:0 15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:11px 14px;align-items:end;max-height:44vh;overflow-y:auto;overscroll-behavior:contain}
+.ppage{width:20%;padding:0 15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:11px 14px;align-items:end;max-height:max(70px,calc(45dvh - 60px));overflow-y:auto;overscroll-behavior:contain}
 .ppage::-webkit-scrollbar{width:3px}
 .ppage::-webkit-scrollbar-thumb{background:rgba(40,87,110,.7);border-radius:2px}
 .ptitle{grid-column:1/-1;font-family:Georgia,serif;font-style:italic;font-size:10px;color:#4b7f96;letter-spacing:.14em;padding-bottom:2px;border-bottom:1px solid rgba(40,87,110,.35)}
@@ -135,7 +135,7 @@ z-index:3;touch-action:none;
 background:linear-gradient(135deg,transparent 48%,rgba(111,227,255,.45) 50%,transparent 52%,
 transparent 62%,rgba(111,227,255,.30) 64%,transparent 66%)}
 .auxbar{position:fixed;left:14px;top:96px;z-index:12;display:flex;flex-direction:column;gap:5px}
-@media (max-height:500px){.auxbar{display:grid;grid-template-columns:auto auto;top:64px}}
+@media (max-width:600px),(max-height:500px){.auxbar{display:grid;grid-template-columns:auto auto;top:76px}}
 .auxbar button s{display:block;text-decoration:none;font-style:normal;font-size:7px;color:#3f7f96;letter-spacing:.06em}
 .auxbar button{font-family:Georgia,serif;font-style:italic;font-size:8.5px;letter-spacing:.03em;color:#4b7f96;background:rgba(4,10,16,.7);border:1px solid rgba(40,87,110,.55);border-radius:3px;padding:3px 8px;cursor:pointer;transition:all .25s}
 .auxbar button.on{color:#9fd8ee;border-color:rgba(111,227,255,.6);box-shadow:0 0 8px rgba(111,227,255,.18)}
@@ -433,7 +433,7 @@ input[type=range]{animation:none}
 <div id="overveil"></div>
 <div id="fstick"><div id="fknob"></div></div>
 <div id="mini"><canvas id="miniCv"></canvas><div id="miniLb">海底高程 BATHYMETRIA</div></div>
-<canvas id="stage"></canvas>
+<canvas id="stage" aria-label="Tap the center or the blowhole to breathe. Tap elsewhere to send sonar."></canvas><output id="airCue" hidden aria-live="polite" style="pointer-events:none;position:fixed;z-index:52;left:50%;top:61%;transform:translateX(-50%);font:14px Georgia,serif;letter-spacing:.12em;color:#defbf7;background:#031a28cc;border:1px solid #a3ddd644;border-radius:22px;padding:9px 17px;white-space:nowrap"></output>
 <canvas id="echo"></canvas>
 <svg aria-hidden="true" height="0" style="position:absolute" width="0">
 <filter color-interpolation-filters="sRGB" id="gammaFilter">
@@ -447,7 +447,7 @@ input[type=range]{animation:none}
 <div class="plate"><div class="t">Antiterrastrae</div><div class="s">il biosonarus volumetricus · 三维生物声呐</div></div>
 <div class="hud" id="hud"></div>
 <div class="prompt" id="prompt">
-<div class="k">点击发声 · 单指环视 · 双指平移缩放</div>
+<div class="k">点中央或呼吸孔换气 · 点其他区域发声 · 单指环视 · 双指平移缩放</div>
 <div class="d">tapens: clickent · unus fingerus: lookent<br/>ie fingerie: uangent, aoomgent<br/>持续鸣唱以维持世界</div>
 </div>
 <div class="stick hidden" id="stick"><div class="ring"></div><div class="knob" id="knob"></div></div>
@@ -600,7 +600,7 @@ input[type=range]{animation:none}
 <button id="cuneBtn">ea cuneias</button>
 <button id="stickBtn">lo stickus</button>
 <button id="slowBtn">lentent</button>
-<button id="ctrBtn">ea contourias 🔒</button>
+<button id="ctrBtn">ea contourias [locked] </button>
 <button id="miniBtn">il viewus alterus</button>
 <button id="clearBtn">silentunt</button>
 <button id="meshBtn">exportent<s>导出网格</s></button>
@@ -640,20 +640,20 @@ input[type=range]{animation:none}
 <div class="xnote">探索度 EXPLORATIO <b id="expPct" style="color:#9fd8ee">0.0%</b> · 地区 <b id="expReg" style="color:#9fd8ee">0</b></div>
 <div class="xbar"><div class="f" id="expBar" style="width:0%"></div></div>
 <div class="acts">
-<button id="upBtn">transmittent 🔒</button>
-<button id="jumpBtn">migrent 🔒</button>
+<button id="upBtn">transmittent [locked] </button>
+<button id="jumpBtn">migrent [locked] </button>
 <button id="optBtn">optiment</button>
 </div>
 <div class="xnote">transmittent:满意识上传海床地形 · migrent:满回忆/满意识迁移地区(扣半)<br/>optiment:迭代 40 次重建地图,保留评分最高者并归档导出</div>
 <div class="xnote" id="optOut" style="color:#9fd8ee"></div>
 </div>
 <div class="ppage" id="pageCrypt"><div class="ptitle">V · ea cryptias — 加密控制台</div>
-<div class="xnote" id="cryptNote">🔒 血寒度首次达到 1.00 时激活</div>
+<div class="xnote" id="cryptNote">[locked]  血寒度首次达到 1.00 时激活</div>
 <div class="crypt locked" data-word="il receptaculus incorporeus nictitent"><span class="ct">·▒·▒·▒·▒·▒·</span><div class="cb"><i></i></div></div>
 <div class="crypt locked" data-word="ea reminiscentias marcescentias ascendunt"><span class="ct">·▒·▒·▒·▒·▒·</span><div class="cb"><i></i></div></div>
 <div class="crypt locked" data-word="quantum plus migrent, tantum minus effulgent"><span class="ct">·▒·▒·▒·▒·▒·</span><div class="cb"><i></i></div></div>
 <div class="crypt locked" data-word="il silentium ultimus appropriund"><span class="ct">·▒·▒·▒·▒·▒·</span><div class="cb"><i></i></div></div>
-<div class="acts"><button id="animaBtn">transmittent il animus 🔒1.50</button></div>
+<div class="acts"><button id="animaBtn">transmittent il animus [locked] 1.50</button></div>
 <div class="xnote">过载(冷血&gt;1)中长按屏幕召出自由摇杆 · 解译每行 +0.06 回忆 · 冷血 ≥1.50 可上传意识(JSON+实时截图)</div>
 </div>
 </div>
@@ -686,7 +686,7 @@ input[type=range]{animation:none}
 <h1>Antiterrastrae</h1>
 <p class="discipline">An interactive 3D cetacean biosonar prototype by Eliguli Han</p>
 <p class="summary">Toothed whales such as sperm whales and dolphins use echolocation to sense their surroundings. Antiterrastrae lets you send a simulated sonar pulse through an underwater scene, rotate the view and inspect changes in the echoes as shape and water conditions vary.</p>
-<p class="summary">Select Start simulation to send the first pulse. Tap the scene to send another pulse or drag to rotate the view.</p>
+<p class="summary">Select Start simulation to send the first pulse. Tap the center or the blowhole to breathe. Tap elsewhere to send sonar, or drag to rotate the view.</p>
 <section aria-labelledby="related-research">
 <h2 id="related-research">Cetacean evolution and sound</h2>
 <p><a href="https://liveorca.com/CetaceanPhylogeny/atlas">CetaceanPhylogeny · Cetacean evolution atlas</a> traces fossil and living whale lineages using published trees. Its <a href="https://liveorca.com/CetaceanPhylogeny/sonification">Evolution in Sound</a> score maps branch positions and fossil ages onto a musical timeline.</p>
@@ -3383,6 +3383,10 @@ const rr2=Math.hypot(pos[0],pos[2]);
 const wr2=wallR(Math.atan2(pos[2],pos[0]))*0.9;
 if(rr2>wr2){ pos[0]*=wr2/rr2; pos[2]*=wr2/rr2; helmOffH*=0.4; }
 }
+// Lift the tracked body with its blowhole, leaving the underlying path intact.
+const liftGoal=breathPhase==='none'?0:Math.max(0,seaSurfaceY()-pos[1]-(blowLocal?.[1]||0)+.12);
+breathingLift+=Math.max(-3.5*dt,Math.min(6*dt,liftGoal-breathingLift));
+pos[1]+=breathingLift;ahead[1]+=breathingLift;
 track.prev=[track.pos[0],track.pos[1],track.pos[2]];
 track.pos=pos;
 track.vel=[(pos[0]-track.prev[0])/Math.max(dt,1e-3),
@@ -5810,13 +5814,18 @@ sctx.stroke();
 }
 }
 let bubbles=[], blowT=5.5, blowLocal=null;
-function spawnBlow(){
-if(!blowLocal) return;
+function poreWorld(){
+if(!blowLocal)return null;
 const R=track.R, T=(P.trk==='off')?track.rest:track.pos;
 const L2=blowLocal;
 const wx=R[0][0]*L2[0]+R[0][1]*L2[1]+R[0][2]*L2[2]+T[0];
 const wy=R[1][0]*L2[0]+R[1][1]*L2[1]+R[1][2]*L2[2]+T[1];
 const wz=R[2][0]*L2[0]+R[2][1]*L2[1]+R[2][2]*L2[2]+T[2];
+return [wx,wy,wz];
+}
+function spawnBlow(){
+const world=poreWorld();if(!world)return;
+const [wx,wy,wz]=world;
 const n2=26+((Math.random()*16)|0);
 for(let i=0;i<n2;i++){
 bubbles.push({p:[wx+(Math.random()-0.5)*0.35, wy+Math.random()*0.2, wz+(Math.random()-0.5)*0.35],
@@ -8060,7 +8069,7 @@ if(am) am.classList.toggle('on',P.mini);
 if(as) as.classList.toggle('on',P.spec);
 }
 const mbn=document.getElementById('miniBtn');
-if(mbn && !P.mini) setLabel(mbn,(consc>=0.5)?'il viewus alterus':'il viewus alterus 🔒'+consc.toFixed(2));
+if(mbn && !P.mini) setLabel(mbn,(consc>=0.5)?'il viewus alterus':'il viewus alterus [locked] '+consc.toFixed(2));
 if(frameNo%6===0){
 computeExpPct();
 const ep=document.getElementById('expPct');
@@ -8068,15 +8077,15 @@ if(ep){ ep.textContent=(expPct*100).toFixed(1)+'%';
 document.getElementById('expBar').style.width=(expPct*100).toFixed(1)+'%';
 document.getElementById('expReg').textContent=regionN; }
 const ub=document.getElementById('upBtn'), jb=document.getElementById('jumpBtn');
-if(ub) setLabel(ub,consc>=0.995?'transmittent':'transmittent 🔒'+consc.toFixed(2));
-if(jb) setLabel(jb,(memory>=0.995||consc>=0.995)?'migrent':'migrent 🔒');
+if(ub) setLabel(ub,consc>=0.995?'transmittent':'transmittent [locked] '+consc.toFixed(2));
+if(jb) setLabel(jb,(memory>=0.995||consc>=0.995)?'migrent':'migrent [locked] ');
 const ab=document.getElementById('animaBtn');
-if(ab) setLabel(ab,coldIdx>=1.5?'transmittent il animus':'transmittent il animus 🔒'+coldIdx.toFixed(2)+'/1.50');
+if(ab) setLabel(ab,coldIdx>=1.5?'transmittent il animus':'transmittent il animus [locked] '+coldIdx.toFixed(2)+'/1.50');
 }
 const cb=document.getElementById('ctrBtn');
 if(cb){ const unl=consc>=CONTOUR_UNLOCK;
 cb.style.opacity=unl?1:0.45;
-setLabel(cb,unl?'ea contourias':'ea contourias 🔒'+consc.toFixed(2)); }
+setLabel(cb,unl?'ea contourias':'ea contourias [locked] '+consc.toFixed(2)); }
 const cEl=document.getElementById('vConsc');
 if(cEl){ cEl.textContent=consc.toFixed(2);
 document.getElementById('cFill').style.width=(consc*100).toFixed(0)+'%'; }
@@ -8197,17 +8206,38 @@ document.getElementById('vDist').textContent=P.dist.toFixed(0);
 }
 updateCam();
 }
-let lastTapT=0, swipeStart=null;
+function airTarget(x,y){
+const box=stage.getBoundingClientRect();
+if(Math.hypot(x-box.left-box.width/2,y-box.top-box.height/2)<=Math.max(31,Math.min(66,Math.min(box.width,box.height)*.083)))return 'center';
+const w=poreWorld(),pos=w&&project(w,[]);
+if(pos&&Math.hypot(x-box.left-pos[0]*box.width/W,y-box.top-pos[1]*box.height/H)<36)return 'pore';
+return '';
+}
+let lastTapT=0, swipeStart=null,airTap=null;
+function manualAir(target){
+if(paused)return;
+if(breathPhase==='none'){
+ breathPhase=P.trk==='off'?'breathe':'ascend';breathT=0;behState='cruise';
+ if(breathPhase==='breathe'){breathT=2.8;spawnBlow()}
+}
+stage.dataset.airTap=target;
+const cue=document.getElementById('airCue');cue.hidden=false;
+cue.textContent=breathPhase==='ascend'?'上浮换气 · Ascending':'换气中 · Breathing';
+clearTimeout(manualAir.timer);manualAir.timer=setTimeout(()=>cue.hidden=true,2200);
+}
+
 stage.addEventListener('pointerdown',function(e){
 const nowT=performance.now();
-if(nowT-lastTapT<340 && ptrs.size===0){
+airTap=ptrs.size===0&&e.button===0?airTarget(e.clientX,e.clientY):'';
+if(airTap)lastTapT=0;
+else if(nowT-lastTapT<340 && ptrs.size===0){
 const hid=panel.classList.toggle('hidden');
 tb.textContent=hid?'explicent ▴':'plicent ▾';
 lastTapT=0;
 uiEase=performance.now()+460;      // 面板过渡期:主循环降载,避免与合成争抢
 } else lastTapT=nowT;
 gazeG=null;
-for(const G of glyphs){
+if(!airTap)for(const G of glyphs){
 if(!G._ok||G.done) continue;
 if(Math.hypot(e.clientX-G._sx, e.clientY-G._sy)<48){ gazeG=G; break; }
 }
@@ -8280,6 +8310,7 @@ const pLim=(P.view==='first')?1.2:1.30, pLo=(P.view==='first')?-1.2:-1.15;
 cam.pitch=Math.max(pLo,Math.min(pLim,cam.pitch+dy*0.005));
 });
 function endPtr(e){
+if(!ptrs.has(e.pointerId))return;
 clearTimeout(lpTO); lpInfo=null;
 if(ptrs.size<=1) tri3=null;
 if(e.pointerId===fsPtr){
@@ -8304,7 +8335,10 @@ if(ptrs.size===1){
 const a=[]; ptrs.forEach(function(v){a.push(v);});
 lx=a[0].x; ly=a[0].y; drag=true; lastCent=null;
 } else if(ptrs.size===0){
-if(drag && !multi && moved<6) emit();
+if(drag&&!multi&&moved<6&&e.type==='pointerup'&&e.button===0){
+ if(airTap)manualAir(airTap);else emit();
+}
+airTap=null;
 drag=false; multi=false; lastCent=null;
 stage.classList.remove('dragging');
 }
@@ -8348,7 +8382,7 @@ P.inner=b.dataset.inner;
 [].slice.call(document.querySelectorAll('[data-inner]')).forEach(function(x){x.classList.toggle('on',x===b);});
 });});
 document.getElementById('ctrBtn').addEventListener('click',function(){
-if(consc<CONTOUR_UNLOCK){ this.textContent='ea contourias 🔒'+consc.toFixed(2); setTimeout(function(){},0); return; }
+if(consc<CONTOUR_UNLOCK){ this.textContent='ea contourias [locked] '+consc.toFixed(2); setTimeout(function(){},0); return; }
 P.contour=!P.contour; this.classList.toggle('on',P.contour);
 });
 let miniAuto=false;
@@ -8359,7 +8393,7 @@ if(on) miniInit();
 }
 document.getElementById('miniBtn').addEventListener('click',function(){
 if(P.mini){ setMini(false); return; }
-if(consc<0.5){ this.textContent='il viewus alterus 🔒'+consc.toFixed(2); return; }
+if(consc<0.5){ this.textContent='il viewus alterus [locked] '+consc.toFixed(2); return; }
 phiApply('carta');
 reopens++; lastTouch=performance.now();
 setMini(true);
@@ -8891,18 +8925,18 @@ const _bc3=[0,0,0];
 // 意识越高 → 驻留越频繁、越久、发声越密(有意识的审视);意识低 → 近乎盲目巡游
 let behState='cruise', behT=0, probeGain=1, probeScan=0;
 // 换气:氧储耗尽后必须上浮呼吸(真实鲸类的强制行为)
+let breathingLift=0;
 let oxy=1.0, breathPhase='none', breathT=0;
 let coastSide=1, gazeAz=0, gazeEl=0, gazeKind='terra', dorsalTrim=0, spyRise=0;
 function updateBehavior(dt,now){
-  const yNow=(P.view==='first')?FP_POS[1]:listener.p[1];
-  const dep=realDepth(yNow);
+  const dep=realDepth(poreWorld()?.[1]??track.pos[1]);
   if(breathPhase==='none'){
     oxy-=dt*(0.0062+0.0035*Math.min(1,Math.hypot(track.vel[0],track.vel[1],track.vel[2])/6));
     if(oxy<=0.12){ breathPhase='ascend'; breathT=0; }
   } else if(breathPhase==='ascend'){
     breathT+=dt;                                     // 上浮计时
     // 抵达浅水,或上浮超时(被地形困住/路径不通)后仍强制呼吸,避免永久卡在上浮态
-    if(dep<26 || breathT>18){
+    if(P.trk==='off'||dep<26 || breathT>18){
       breathPhase='breathe'; breathT=2.2+Math.random()*2.4; spawnBlow();
     }
   } else if(breathPhase==='breathe'){
@@ -9233,6 +9267,7 @@ sctx.restore();
 // 血氧饱和度:氧储降低时肌红蛋白先释放,SaO₂ 随后才下降(鲸类的储氧策略)
 let sat=0.98, helmV=0, helmH=0, helmAuto=true, helmOffH=0, helmOffV=0;
 function updateVitals(dt){
+if(stage.dataset.airPhase!==breathPhase)stage.dataset.airPhase=breathPhase;
 const tgt=Math.max(0.42, 1-Math.pow(Math.max(0,0.55-oxy)/0.55,1.6)*0.58);
 sat+=(tgt-sat)*Math.min(1,dt*0.55);
 if(frameNo%12!==0) return;

@@ -11,3 +11,16 @@ body:has(dialog[open]){overflow:hidden}dialog{padding:0;border:0;border-radius:6
 @media(max-width:735px){.intro,.spread,.papers{grid-template-columns:1fr}.bar{flex-wrap:wrap;padding:16px 0 12px}.bar nav{order:3;flex:1 0 100%;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}.wordmark{font-size:14px}.overline{font-size:10px;gap:7px;letter-spacing:.1em}.intro{gap:22px}.cn{font-size:17px;margin-bottom:8px}.intro-copy{max-width:unset}.intro-copy p{font-size:18px}h1{font-size:clamp(45px,12vw,73px);margin-top:15px}h1 br{display:block}.paperLink{margin-top:10px}.strip{gap:10px}.enlarge{width:28px;height:28px;font-size:20px;right:5px;top:5px}.plate figcaption{padding:10px 12px;gap:8px}.row button,.focusArt{padding:9px 8px}.plate>.tabs,.plate .strip{padding:6px}.note{font-size:14px}#legend{grid-template-columns:1fr 1fr;gap:2px 4px}#legend button{min-height:36px;font-size:13px}.spread{margin-top:20px}.spread .art{min-height:160px}.tools{flex-wrap:wrap;gap:5px;padding:8px}.tools strong{flex-basis:100%;font-size:14px}h3{margin-bottom:14px}.stats output{font-size:27px}.paperLink{font-size:14px}#mainArt{min-height:154px}.art img{max-height:460px}#anatomy{padding:6px}.papers{gap:23px}.art .enlarge{background:#fff9}}
 @media(max-width:365px){#legend button{padding-inline:1px;font-size:12px}.row button,.focusArt{font-size:12px}.cn{letter-spacing:.12em}.overline{font-size:9px}.tools{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#edition[hidden],#compareFile[hidden],.originalOnly[hidden]{display:none}
+#edition{border:1px solid var(--line);padding:2px;gap:1px;border-radius:6px}
+#edition button[aria-pressed=true]{background:var(--sea)}
+.originalOnly{font-size:13px;color:var(--soft);font-style:italic}
+.plateNotes{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px 22px;margin-top:17px}
+.plateNotes .note{margin:0;flex:1 1 420px}
+#compareFile{font-size:14px;border-bottom:1px solid #71958e;white-space:nowrap}
+#compareFile:hover{text-decoration:none;border-bottom-color:currentColor}
+@media(max-width:820px){#plates figcaption{gap:10px 16px}#renderings{flex:1 0 100%}#edition button{padding-block:7px}#bodyFile{padding-block:8px}.plateNotes{margin-top:13px}}
+@media(max-width:475px){#renderings{display:grid;grid-template-columns:auto auto;gap:2px}#renderings button{min-height:38px}#edition button{font-size:12px;padding:8px}#plates figcaption{gap:6px 8px}#bodyFile{font-size:12px}}
+/* Reserve the header and scale of the plate for its printed annotations. */
+#mainArt .enlarge{top:54%;right:1%;transform:translateY(-50%)}

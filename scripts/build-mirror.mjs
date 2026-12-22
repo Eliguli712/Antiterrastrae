@@ -60,3 +60,6 @@ releaseWeights(out);
 instrumentPages(out);
 const {discover}=await import('./discover.mjs');
 discover(out);
+
+const {ledger}=await import('./release-ledger.mjs');
+ledger(out);

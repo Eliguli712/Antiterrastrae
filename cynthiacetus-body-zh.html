@@ -22,6 +22,7 @@
 <meta property="og:url" content="https://liveorca.com/cynthiacetus-body-zh">
 <meta property="og:image" content="https://liveorca.com/assets/cynthiacetus/v4-assembly-poster.webp">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Cynthiacetus peruvianus 始新世古鲸三维骨架", "url": "https://liveorca.com/cynthiacetus-body-zh", "description": "交互查看 Cynthiacetus peruvianus 的三维骨架。V4 以 1:10 比例呈现始新世古鲸标本 MNHN.F.PRU10 的装配，并按解剖区域着色。通过解剖配色和水平剖切查看颅骨、脊柱、肋骨与四肢。", "isPartOf": {"@id": "https://liveorca.com/#website"}, "about": {"@type": "Thing", "name": "Cynthiacetus peruvianus · MNHN.F.PRU10"}}</script>
+<link rel="stylesheet" href="./assets/cynthiacetus/section-lab.css">
 </head>
 <body>
 <header class="top"><div class="wrap top-inner"><nav class="versions">
@@ -50,6 +51,9 @@
 </div>
 <p class="interaction">拖动旋转 · 滚轮或双指缩放 · 按 Shift 拖动平移</p>
 </details>
+<details class="ray-archive" id="section-lab"><summary>实时剖切 · 头骨与胸廓</summary>
+<div class="section-lab"></div>
+</details>
 <details class="ray-archive"><summary>光线追踪材质预览</summary>
 <div data-ray-v4 data-ray-poster="./assets/cynthiacetus/v4-assembly-poster.webp"></div>
 <p class="interaction"><a href="./assets/cynthiacetus/ray-assembly.json">渲染网格来源</a></p>
@@ -62,6 +66,7 @@
 </section>
 </main>
 <script id="body-v4-text" type="application/json">{"fetch": "正在下载并校验 V4 装配…", "opening": "正在打开已校验的 GLB…", "ready": "原始 V4 装配已就绪。", "fail": "无法载入 V4 模型。请重试或使用下方下载链接。", "retry": "重试", "play": "播放", "pause": "暂停", "checking": "正在检查已预处理的 V4 模型…", "verify": "正在校验原始 GLB…", "saving": "正在保存已校验的 V4 装配，供下次访问…", "counts": "{triangles} 个三角形 · {parts} 个独立部件", "cached": "已从本地校验副本载入", "saved": "已保存校验装配，供下次访问", "session": "本次访问已载入校验装配"}</script>
-<script type="module" src="./assets/cynthiacetus/body-v4.js?v=7"></script>
+<script type="module" src="./assets/cynthiacetus/body-v4.js?v=8"></script>
+<script type="module" src="./assets/cynthiacetus/section-lab.mjs"></script>
 </body>
 </html>

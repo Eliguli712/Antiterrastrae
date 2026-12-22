@@ -1,0 +1,92 @@
+﻿group,measurement,测量项,direction,value,unit,basis,依据
+H-element,"central element, preserved length",中央头甲 保存长,sag.,63.0,mm,paper,论文实测
+H-element,"central element, maximum width incl. lateral extensions",中央头甲 最大宽（含后侧延伸）,tr.,34.0,mm,paper,论文实测
+H-element,"anterior sagittal spine, preserved length (1/4 of 63 mm)",前矢状刺 保存长（63 mm 的 1/4）,sag.,15.75,mm,paper ratio,论文比例
+H-element,"anterior sagittal spine, restored length (2 x preserved, upper bound)",前矢状刺 复原长（保存长 ×2，上限）,sag.,31.5,mm,restored,复原
+H-element,"anterior sagittal spine, basal width (1/3 main region width)",前矢状刺 基部宽（主区宽 1/3）,tr.,5.73,mm,paper ratio,论文比例
+H-element,main region length (0.6 of 63 mm),主区 长（63 mm 的 0.6）,sag.,37.8,mm,paper ratio,论文比例
+H-element,main region width (length / 2.2),主区 宽（长 ÷ 2.2）,tr.,17.18,mm,paper ratio,论文比例
+H-element,nuchal region length (0.15 of 63 mm),颈区 长（63 mm 的 0.15）,sag.,9.45,mm,paper ratio,论文比例
+H-element,nuchal region width (measured on Fig. 1A3; text: < 2/3 of main width),颈区 宽（图 1A3 量得；正文只说不足主区 2/3）,tr.,8.08,mm,figure measurement,论文图 1A3 量取
+H-element,"central element, restored total length",中央头甲 复原全长,sag.,78.75,mm,restored,复原
+H-element,"nuchal region, medial indentation depth (Fig. 1A3)",颈区 中凹深（图 1A3）,sag.,6.5,mm,figure measurement,论文图 1A3 量取
+H-element,"posterior paired spines, width across tips (Fig. 1A3)",后缘一对尖刺 刺尖间宽（图 1A3）,tr.,9.8,mm,figure measurement,论文图 1A3 量取
+H-element,"lateral extension tip, flattened fossil: distance behind preserved spine tip / half-width (Fig. 1A3)",后侧延伸刺尖 化石（压扁）：距保存刺尖 / 半宽（图 1A3）,-,53.2 / 17.3,mm,figure measurement,论文图 1A3 量取
+H-element,"lateral extension tip, model life pose: s / half-width (swept back, V)",后侧延伸刺尖 复原生活姿态：s / 半宽（后掠，V 形）,-,81.0 / 17.1,mm,restored,复原
+H-element,"central element, model maximum width incl. swept extensions",中央头甲 模型最大宽（含后掠延伸）,tr.,34.15,mm,model choice,模型取值
+body,total body length (H-element x 2.2; Hurdia range 1.5-2.5),全长（头甲 ×2.2；Hurdia 为 1.5–2.5 倍）,sag.,173.25,mm,inferred,推断
+body,"frontal appendage, length along the curve",前附肢 沿弧线长,exsag.,24.0,mm,inferred,推断
+body,"frontal appendage, podomeres",前附肢 肢节数,-,11,,inferred,推断
+body,"frontal appendage, endites (longest to shortest)",前附肢 内叶长（由长到短）,-,6.6 / 6.05 / 5.5 / 4.95 / 4.4,mm,inferred,推断
+body,"oral cone, outer diameter",口锥 外径,-,8.6,mm,inferred,推断
+body,oral cone plates (4 enlarged at right angles),口锥 板片数（4 块大板呈直角排列）,-,32,,literature (Peytoia/Hurdia type),文献（Peytoia/Hurdia 型）
+body,"eye, long axis",复眼 长轴,-,4.9,mm,inferred,推断
+body,caudal blades,尾叶,-,2 pairs: 13.5 / 9.0,mm,image (count: literature range 1-4),参考图（对数按文献 1–4 对）
+body,P-element attachment: short anterior neck below the base of the anterior spine (s),P 元素接合点：前刺基部下方的短颈（位置 s）,-,34.5,mm,inferred,推断
+trunk segment 1 (neck),length,第 1 体节（颈节）体节长,sag.,4.5,mm,inferred,推断
+trunk segment 1 (neck),width,第 1 体节（颈节）体节宽,tr.,10.27,mm,inferred,推断
+trunk segment 1 (neck),height,第 1 体节（颈节）体节高,-,9.07,mm,inferred,推断
+trunk segment 1 (neck),ventral flap span,第 1 体节（颈节）腹侧桨叶展长,tr.,4.59,mm,inferred,推断
+trunk segment 1 (neck),dorsal flap span,第 1 体节（颈节）背侧桨叶展长,tr.,5.02,mm,inferred,推断
+trunk segment 1 (neck),setal blades per side,第 1 体节（颈节）每侧刚毛片数,-,7,,inferred,推断
+trunk segment 2 (neck),length,第 2 体节（颈节）体节长,sag.,4.5,mm,inferred,推断
+trunk segment 2 (neck),width,第 2 体节（颈节）体节宽,tr.,10.19,mm,inferred,推断
+trunk segment 2 (neck),height,第 2 体节（颈节）体节高,-,8.87,mm,inferred,推断
+trunk segment 2 (neck),ventral flap span,第 2 体节（颈节）腹侧桨叶展长,tr.,4.56,mm,inferred,推断
+trunk segment 2 (neck),dorsal flap span,第 2 体节（颈节）背侧桨叶展长,tr.,5.0,mm,inferred,推断
+trunk segment 2 (neck),setal blades per side,第 2 体节（颈节）每侧刚毛片数,-,7,,inferred,推断
+trunk segment 3 (neck),length,第 3 体节（颈节）体节长,sag.,4.5,mm,inferred,推断
+trunk segment 3 (neck),width,第 3 体节（颈节）体节宽,tr.,10.11,mm,inferred,推断
+trunk segment 3 (neck),height,第 3 体节（颈节）体节高,-,8.66,mm,inferred,推断
+trunk segment 3 (neck),ventral flap span,第 3 体节（颈节）腹侧桨叶展长,tr.,4.53,mm,inferred,推断
+trunk segment 3 (neck),dorsal flap span,第 3 体节（颈节）背侧桨叶展长,tr.,4.99,mm,inferred,推断
+trunk segment 3 (neck),setal blades per side,第 3 体节（颈节）每侧刚毛片数,-,7,,inferred,推断
+trunk segment 4 (mesotrunk),length,第 4 体节（中段）体节长,sag.,8.5,mm,inferred,推断
+trunk segment 4 (mesotrunk),width,第 4 体节（中段）体节宽,tr.,12.05,mm,inferred,推断
+trunk segment 4 (mesotrunk),height,第 4 体节（中段）体节高,-,8.42,mm,inferred,推断
+trunk segment 4 (mesotrunk),ventral flap span,第 4 体节（中段）腹侧桨叶展长,tr.,8.55,mm,inferred,推断
+trunk segment 4 (mesotrunk),dorsal flap span,第 4 体节（中段）背侧桨叶展长,tr.,10.0,mm,inferred,推断
+trunk segment 4 (mesotrunk),setal blades per side,第 4 体节（中段）每侧刚毛片数,-,13,,inferred,推断
+trunk segment 5 (mesotrunk),length,第 5 体节（中段）体节长,sag.,8.5,mm,inferred,推断
+trunk segment 5 (mesotrunk),width,第 5 体节（中段）体节宽,tr.,15.23,mm,inferred,推断
+trunk segment 5 (mesotrunk),height,第 5 体节（中段）体节高,-,8.13,mm,inferred,推断
+trunk segment 5 (mesotrunk),ventral flap span,第 5 体节（中段）腹侧桨叶展长,tr.,10.58,mm,inferred,推断
+trunk segment 5 (mesotrunk),dorsal flap span,第 5 体节（中段）背侧桨叶展长,tr.,10.51,mm,inferred,推断
+trunk segment 5 (mesotrunk),setal blades per side,第 5 体节（中段）每侧刚毛片数,-,13,,inferred,推断
+trunk segment 6 (mesotrunk),length,第 6 体节（中段）体节长,sag.,8.5,mm,inferred,推断
+trunk segment 6 (mesotrunk),width,第 6 体节（中段）体节宽,tr.,15.64,mm,inferred,推断
+trunk segment 6 (mesotrunk),height,第 6 体节（中段）体节高,-,7.84,mm,inferred,推断
+trunk segment 6 (mesotrunk),ventral flap span,第 6 体节（中段）腹侧桨叶展长,tr.,10.63,mm,inferred,推断
+trunk segment 6 (mesotrunk),dorsal flap span,第 6 体节（中段）背侧桨叶展长,tr.,10.58,mm,inferred,推断
+trunk segment 6 (mesotrunk),setal blades per side,第 6 体节（中段）每侧刚毛片数,-,13,,inferred,推断
+trunk segment 7 (mesotrunk),length,第 7 体节（中段）体节长,sag.,8.5,mm,inferred,推断
+trunk segment 7 (mesotrunk),width,第 7 体节（中段）体节宽,tr.,13.54,mm,inferred,推断
+trunk segment 7 (mesotrunk),height,第 7 体节（中段）体节高,-,6.96,mm,inferred,推断
+trunk segment 7 (mesotrunk),ventral flap span,第 7 体节（中段）腹侧桨叶展长,tr.,9.01,mm,inferred,推断
+trunk segment 7 (mesotrunk),dorsal flap span,第 7 体节（中段）背侧桨叶展长,tr.,10.24,mm,inferred,推断
+trunk segment 7 (mesotrunk),setal blades per side,第 7 体节（中段）每侧刚毛片数,-,13,,inferred,推断
+trunk segment 8 (mesotrunk),length,第 8 体节（中段）体节长,sag.,8.5,mm,inferred,推断
+trunk segment 8 (mesotrunk),width,第 8 体节（中段）体节宽,tr.,11.45,mm,inferred,推断
+trunk segment 8 (mesotrunk),height,第 8 体节（中段）体节高,-,6.08,mm,inferred,推断
+trunk segment 8 (mesotrunk),ventral flap span,第 8 体节（中段）腹侧桨叶展长,tr.,7.44,mm,inferred,推断
+trunk segment 8 (mesotrunk),dorsal flap span,第 8 体节（中段）背侧桨叶展长,tr.,9.91,mm,inferred,推断
+trunk segment 8 (mesotrunk),setal blades per side,第 8 体节（中段）每侧刚毛片数,-,13,,inferred,推断
+trunk segment 9 (mesotrunk),length,第 9 体节（中段）体节长,sag.,8.5,mm,inferred,推断
+trunk segment 9 (mesotrunk),width,第 9 体节（中段）体节宽,tr.,9.35,mm,inferred,推断
+trunk segment 9 (mesotrunk),height,第 9 体节（中段）体节高,-,5.19,mm,inferred,推断
+trunk segment 9 (mesotrunk),ventral flap span,第 9 体节（中段）腹侧桨叶展长,tr.,5.94,mm,inferred,推断
+trunk segment 9 (mesotrunk),dorsal flap span,第 9 体节（中段）背侧桨叶展长,tr.,9.57,mm,inferred,推断
+trunk segment 9 (mesotrunk),setal blades per side,第 9 体节（中段）每侧刚毛片数,-,13,,inferred,推断
+trunk segment 10 (mesotrunk),length,第 10 体节（中段）体节长,sag.,8.5,mm,inferred,推断
+trunk segment 10 (mesotrunk),width,第 10 体节（中段）体节宽,tr.,7.26,mm,inferred,推断
+trunk segment 10 (mesotrunk),height,第 10 体节（中段）体节高,-,4.31,mm,inferred,推断
+trunk segment 10 (mesotrunk),ventral flap span,第 10 体节（中段）腹侧桨叶展长,tr.,4.5,mm,inferred,推断
+trunk segment 10 (mesotrunk),dorsal flap span,第 10 体节（中段）背侧桨叶展长,tr.,9.24,mm,inferred,推断
+trunk segment 10 (mesotrunk),setal blades per side,第 10 体节（中段）每侧刚毛片数,-,13,,inferred,推断
+trunk segment 11 (mesotrunk),length,第 11 体节（中段）体节长,sag.,8.5,mm,inferred,推断
+trunk segment 11 (mesotrunk),width,第 11 体节（中段）体节宽,tr.,5.16,mm,inferred,推断
+trunk segment 11 (mesotrunk),height,第 11 体节（中段）体节高,-,3.43,mm,inferred,推断
+trunk segment 11 (mesotrunk),ventral flap span,第 11 体节（中段）腹侧桨叶展长,tr.,3.12,mm,inferred,推断
+trunk segment 11 (mesotrunk),dorsal flap span,第 11 体节（中段）背侧桨叶展长,tr.,8.9,mm,inferred,推断
+trunk segment 11 (mesotrunk),setal blades per side,第 11 体节（中段）每侧刚毛片数,-,13,,inferred,推断
+scale bar,"standard scale bar: ten 1 mm alternating black/white divisions, ticks at 0 / 5 / 10 mm",标准比例尺：十个 1 mm 黑白分格，0 / 5 / 10 mm 刻度,-,10,mm,glTF node scale_bar_10mm,glTF 节点 scale_bar_10mm

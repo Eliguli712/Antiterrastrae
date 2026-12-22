@@ -23,6 +23,7 @@
     ['.exhibit-shortcuts a', 'Exhibit or resource'],
     ['.section-nav a[href^="#"]', 'Portfolio section'],
     ['.research-pub-list a', 'Research'],
+    ['#bone-study a', 'Topology optimization'],
     ['#saveCvMenu [download]', 'CV download'],
   ]) {
     for (const link of document.querySelectorAll(selector)) {

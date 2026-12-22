@@ -1,3 +1,4 @@
+import {settings} from './penrose-echo.mjs';
 import {territory} from './penrose-wave.mjs';
 // Port of the artist's penrose_tiling.py. Five sets of equally spaced lines
 // are dualised to a rhombus mesh, then cropped by the centres of the tiles.
@@ -55,7 +56,8 @@ function init(root){
  const $=sel=>root.querySelector(sel),canvas=$('canvas'),g=canvas.getContext('2d',{alpha:true});
  if(!g)return;
  const mesh=pentagrid(),{vertices,triangles,rhombi}=mesh;
- const front=territory(g,root,vertices,triangles);
+ const options={plate:true,back:true,speed:1,sustain:.65,strength:1,color:0};
+ const front=territory(g,root,vertices,triangles,options);
  // Catch touch rotation over the disc. Leave the surrounding page scrollable.
  const disk=document.createElement('div');disk.className='penrose-gesture';
  disk.setAttribute('aria-hidden','true');canvas.after(disk);
@@ -159,7 +161,7 @@ function init(root){
   const pulse=front.advance(clock);
   const age=clock-waveStart,activeWave=age>=0&&age<1.65&&mode!=='plane';
   const beam=cx+waveFrom*r*(1.4-age*1.55);
-  if(activeWave){
+  if(activeWave&&options.back){
    const glow=g.createLinearGradient(beam-r*.33,0,beam+r*.33,0);
    glow.addColorStop(0,'#6df6ed00');glow.addColorStop(.5,'rgba(109,246,237,'+(.13*Math.sin(Math.PI*age/1.65))+')');glow.addColorStop(1,'#6df6ed00');
    g.fillStyle=glow;g.fillRect(beam-r*.33,0,r*.66,height);
@@ -175,7 +177,8 @@ function init(root){
   };
   for(let i=0;i<vertices.length;i++){
    const p=vertices[i];project(p);
-   if(pulse&&mode==='relief'&&run){
+   if(pulse&&options.plate&&mode==='relief'&&run){
+    p.Y-=R*.026*Math.tanh(pulse.h[i]*2)*pulse.envelope*options.strength;
     const u=pulse.head-pulse.dist[i];
     // A damped transverse displacement in projection only. The analytic
     // surface and its K/H sample remain in undeformed material coordinates.
@@ -277,7 +280,7 @@ function init(root){
   if(!down||e.pointerId!==down.id)return;
   const drag=down,p=pointer(e);down=null;
   if(drag.motion>=6||Math.hypot(p.x-drag.x,p.y-drag.y)>=6)release(p.x,p.y,rotation-drag.rotation);
-  else {sample(e);draw()}
+  else {sample(e);release(p.x,p.y,.65)}
  });
  for(const k of ['lostpointercapture','pointercancel'])canvas.addEventListener(k,e=>{if(down?.id===e.pointerId)down=null});
  window.addEventListener('blur',()=>{down=null});
@@ -295,7 +298,11 @@ function init(root){
   else if(e.key.startsWith('Arrow'))tilt=clamp(tilt+(e.key==='ArrowUp'?-.095:.095),-1.19,1.19);
   draw();
  };
- reset.onclick=()=>{down=null;clock=0;waveStart=-10;rotation=-.11;tilt=.29;lightX=.29;lightY=-.48;scale=1;picked={x:.12,y:-.22};slider.value=66;choose('relief')};
+ const resetEcho=settings(root,options,()=>{
+  const p=vertices.reduce((best,v)=>Math.hypot(v.x-picked.x,v.y-picked.y)<Math.hypot(best.x-picked.x,best.y-picked.y)?v:best);
+  release(p.X,p.Y,1.3)
+ },draw);
+ reset.onclick=()=>{resetEcho();down=null;clock=0;waveStart=-10;rotation=-.11;tilt=.29;lightX=.29;lightY=-.48;scale=1;picked={x:.12,y:-.22};slider.value=66;choose('relief')};
  function label(el,isOn,active,inactive){el.title=isOn?el.dataset.on:el.dataset.off;el.setAttribute('aria-label',el.title);el.innerHTML=isOn?active:inactive}
  function animate(now){
   scheduled=0;if(!visible||!run||document.hidden)return;
@@ -322,7 +329,7 @@ function init(root){
  document.addEventListener('keydown',e=>{
   if(!large)return;
   if(e.key==='Escape'){e.preventDefault();zoom.click()}
-  if(e.key==='Tab'){const order=[canvas,...modeButtons,...(slider.disabled?[]:[slider]),paused,reset,zoom],i=order.indexOf(document.activeElement);
+  if(e.key==='Tab'){const order=[canvas,...modeButtons,...(slider.disabled?[]:[slider]),...root.querySelectorAll('.echo-tools button'),paused,reset,zoom,...root.querySelectorAll('.echo-panel:not([hidden]) :is(button,input,select)')],i=order.indexOf(document.activeElement);
    if(i<0||(!e.shiftKey&&i===order.length-1)||(e.shiftKey&&i===0)){e.preventDefault();order[e.shiftKey?order.length-1:0].focus()}}
  });
  field();size();playback(run);

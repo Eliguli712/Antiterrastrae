@@ -1,0 +1,637 @@
+{
+  "source": "Cynthiacetus_v4_assembly.glb",
+  "sourceSha256": "d8aab8e2ceeaeb6bc3d682ed0e4e64743e26c5b8226645eebd52d39fabfdaaa2",
+  "previewSha256": "1afdab788198184cd9e3b15163b3a87572e54c0f3dbfe811634637c7b74a0671",
+  "units": "m • 1:10 CAD coordinates",
+  "method": "Native unaltered triangle indices and float32 positions for all planes and chord readings. Optional preview LOD from ray-assembly.glb. Excludes separate pins, sockets, labels, mandible, non-thoracic elements. Closure requires two opposite incidences for each indexed edge. Measurements are transverse X chords of CAD solids, not cortical thickness or CT acquisition.",
+  "regions": {
+    "skull": {
+      "file": "section-skull.bin",
+      "bytes": 4116318,
+      "sha256": "62500dc613505701408033e63a5ff0f7c0fc0dc8ccad4596093d9b598ccc16d0",
+      "decodedBytes": 7675296,
+      "parts": [
+        {
+          "name": "B099_Skull",
+          "closed": true,
+          "v": 208745,
+          "f": 417502,
+          "pv": 6674,
+          "pf": 13360
+        }
+      ],
+      "nativeFaces": 417502,
+      "previewFaces": 13360
+    },
+    "thorax": {
+      "file": "section-thorax.bin",
+      "bytes": 17686687,
+      "sha256": "b5ac27349b588adb948857db7fe8f274266bfa1f75b54290ab0750f1120fcc05",
+      "decodedBytes": 24625760,
+      "parts": [
+        {
+          "name": "B017_T1",
+          "closed": true,
+          "v": 11694,
+          "f": 23388,
+          "pv": 374,
+          "pf": 748
+        },
+        {
+          "name": "B018_T2",
+          "closed": true,
+          "v": 16577,
+          "f": 33154,
+          "pv": 530,
+          "pf": 1060
+        },
+        {
+          "name": "B019_T3",
+          "closed": true,
+          "v": 16788,
+          "f": 33576,
+          "pv": 537,
+          "pf": 1074
+        },
+        {
+          "name": "B020_T4",
+          "closed": true,
+          "v": 11359,
+          "f": 22718,
+          "pv": 363,
+          "pf": 726
+        },
+        {
+          "name": "B021_T5",
+          "closed": true,
+          "v": 15999,
+          "f": 31998,
+          "pv": 512,
+          "pf": 1024
+        },
+        {
+          "name": "B022_T6",
+          "closed": true,
+          "v": 23792,
+          "f": 47588,
+          "pv": 761,
+          "pf": 1522
+        },
+        {
+          "name": "B023_T7",
+          "closed": true,
+          "v": 22407,
+          "f": 44814,
+          "pv": 717,
+          "pf": 1434
+        },
+        {
+          "name": "B024_T8",
+          "closed": true,
+          "v": 19486,
+          "f": 38976,
+          "pv": 624,
+          "pf": 1246
+        },
+        {
+          "name": "B025_T9",
+          "closed": true,
+          "v": 16921,
+          "f": 33846,
+          "pv": 540,
+          "pf": 1082
+        },
+        {
+          "name": "B026_T10",
+          "closed": true,
+          "v": 17214,
+          "f": 34440,
+          "pv": 550,
+          "pf": 1102
+        },
+        {
+          "name": "B027_T11",
+          "closed": true,
+          "v": 20168,
+          "f": 40336,
+          "pv": 645,
+          "pf": 1290
+        },
+        {
+          "name": "B028_T12",
+          "closed": true,
+          "v": 19296,
+          "f": 38592,
+          "pv": 617,
+          "pf": 1234
+        },
+        {
+          "name": "B029_T13",
+          "closed": true,
+          "v": 20811,
+          "f": 41622,
+          "pv": 666,
+          "pf": 1332
+        },
+        {
+          "name": "B030_T14",
+          "closed": true,
+          "v": 23357,
+          "f": 46714,
+          "pv": 747,
+          "pf": 1494
+        },
+        {
+          "name": "B031_T15",
+          "closed": true,
+          "v": 17941,
+          "f": 35882,
+          "pv": 574,
+          "pf": 1148
+        },
+        {
+          "name": "B032_T16",
+          "closed": true,
+          "v": 18311,
+          "f": 36622,
+          "pv": 586,
+          "pf": 1172
+        },
+        {
+          "name": "B033_T17",
+          "closed": true,
+          "v": 17513,
+          "f": 35026,
+          "pv": 560,
+          "pf": 1120
+        },
+        {
+          "name": "B034_T18",
+          "closed": true,
+          "v": 21349,
+          "f": 42698,
+          "pv": 683,
+          "pf": 1366
+        },
+        {
+          "name": "B035_T19",
+          "closed": true,
+          "v": 20928,
+          "f": 41856,
+          "pv": 669,
+          "pf": 1338
+        },
+        {
+          "name": "B036_T20",
+          "closed": true,
+          "v": 42124,
+          "f": 84248,
+          "pv": 1348,
+          "pf": 2696
+        },
+        {
+          "name": "B037_Rib_20_L",
+          "closed": true,
+          "v": 6607,
+          "f": 13210,
+          "pv": 213,
+          "pf": 422
+        },
+        {
+          "name": "B038_Rib_20_R",
+          "closed": true,
+          "v": 7886,
+          "f": 15772,
+          "pv": 254,
+          "pf": 504
+        },
+        {
+          "name": "B039_Rib_19_R",
+          "closed": true,
+          "v": 10183,
+          "f": 20362,
+          "pv": 328,
+          "pf": 652
+        },
+        {
+          "name": "B040_Rib_19_L",
+          "closed": true,
+          "v": 10406,
+          "f": 20808,
+          "pv": 335,
+          "pf": 666
+        },
+        {
+          "name": "B041_Rib_18_R",
+          "closed": true,
+          "v": 7710,
+          "f": 15416,
+          "pv": 248,
+          "pf": 492
+        },
+        {
+          "name": "B042_Rib_18_L",
+          "closed": true,
+          "v": 8528,
+          "f": 17056,
+          "pv": 275,
+          "pf": 546
+        },
+        {
+          "name": "B043_Rib_17_R",
+          "closed": true,
+          "v": 9391,
+          "f": 18778,
+          "pv": 302,
+          "pf": 600
+        },
+        {
+          "name": "B044_Rib_17_L",
+          "closed": true,
+          "v": 9973,
+          "f": 19942,
+          "pv": 321,
+          "pf": 638
+        },
+        {
+          "name": "B045_Rib_16_L",
+          "closed": true,
+          "v": 11673,
+          "f": 23350,
+          "pv": 374,
+          "pf": 746
+        },
+        {
+          "name": "B046_Rib_16_R",
+          "closed": true,
+          "v": 11014,
+          "f": 22024,
+          "pv": 354,
+          "pf": 704
+        },
+        {
+          "name": "B047_Rib_15_R",
+          "closed": true,
+          "v": 10073,
+          "f": 20146,
+          "pv": 324,
+          "pf": 644
+        },
+        {
+          "name": "B048_Rib_15_L",
+          "closed": true,
+          "v": 12284,
+          "f": 24564,
+          "pv": 395,
+          "pf": 786
+        },
+        {
+          "name": "B049_Rib_14_R",
+          "closed": true,
+          "v": 10946,
+          "f": 21888,
+          "pv": 352,
+          "pf": 700
+        },
+        {
+          "name": "B050_Rib_14_L",
+          "closed": true,
+          "v": 8332,
+          "f": 16660,
+          "pv": 268,
+          "pf": 532
+        },
+        {
+          "name": "B051_Rib_13_R",
+          "closed": true,
+          "v": 9767,
+          "f": 19534,
+          "pv": 314,
+          "pf": 624
+        },
+        {
+          "name": "B052_Rib_13_L",
+          "closed": true,
+          "v": 9006,
+          "f": 18008,
+          "pv": 290,
+          "pf": 576
+        },
+        {
+          "name": "B053_Rib_12_R",
+          "closed": true,
+          "v": 7582,
+          "f": 15160,
+          "pv": 244,
+          "pf": 484
+        },
+        {
+          "name": "B054_Rib_12_L",
+          "closed": true,
+          "v": 9538,
+          "f": 19072,
+          "pv": 307,
+          "pf": 610
+        },
+        {
+          "name": "B055_Rib_11_R",
+          "closed": true,
+          "v": 7872,
+          "f": 15740,
+          "pv": 254,
+          "pf": 504
+        },
+        {
+          "name": "B056_Rib_11_L",
+          "closed": true,
+          "v": 7717,
+          "f": 15430,
+          "pv": 249,
+          "pf": 494
+        },
+        {
+          "name": "B057_Rib_10_L",
+          "closed": true,
+          "v": 21537,
+          "f": 43074,
+          "pv": 691,
+          "pf": 1378
+        },
+        {
+          "name": "B058_Rib_10_R",
+          "closed": true,
+          "v": 10959,
+          "f": 21914,
+          "pv": 352,
+          "pf": 700
+        },
+        {
+          "name": "B059_Rib_9_R",
+          "closed": true,
+          "v": 11374,
+          "f": 22744,
+          "pv": 366,
+          "pf": 728
+        },
+        {
+          "name": "B060_Rib_9_L",
+          "closed": true,
+          "v": 14260,
+          "f": 28516,
+          "pv": 458,
+          "pf": 912
+        },
+        {
+          "name": "B061_Rib_8_R",
+          "closed": true,
+          "v": 13370,
+          "f": 26736,
+          "pv": 429,
+          "pf": 854
+        },
+        {
+          "name": "B062_Rib_8_L",
+          "closed": true,
+          "v": 14465,
+          "f": 28926,
+          "pv": 465,
+          "pf": 926
+        },
+        {
+          "name": "B063_Rib_7_R",
+          "closed": true,
+          "v": 9152,
+          "f": 18304,
+          "pv": 295,
+          "pf": 586
+        },
+        {
+          "name": "B064_Rib_7_L",
+          "closed": true,
+          "v": 10423,
+          "f": 20842,
+          "pv": 335,
+          "pf": 666
+        },
+        {
+          "name": "B065_Rib_6_L",
+          "closed": true,
+          "v": 14260,
+          "f": 28524,
+          "pv": 458,
+          "pf": 912
+        },
+        {
+          "name": "B066_Rib_6_R",
+          "closed": true,
+          "v": 15064,
+          "f": 30124,
+          "pv": 484,
+          "pf": 964
+        },
+        {
+          "name": "B067_Rib_5_L",
+          "closed": true,
+          "v": 18826,
+          "f": 37660,
+          "pv": 604,
+          "pf": 1204
+        },
+        {
+          "name": "B068_Rib_5_R",
+          "closed": true,
+          "v": 24420,
+          "f": 48836,
+          "pv": 783,
+          "pf": 1562
+        },
+        {
+          "name": "B069_Rib_4_R",
+          "closed": true,
+          "v": 16116,
+          "f": 32228,
+          "pv": 517,
+          "pf": 1030
+        },
+        {
+          "name": "B070_Rib_4_L",
+          "closed": true,
+          "v": 22566,
+          "f": 45128,
+          "pv": 724,
+          "pf": 1444
+        },
+        {
+          "name": "B071_Rib_3_L",
+          "closed": true,
+          "v": 16301,
+          "f": 32598,
+          "pv": 523,
+          "pf": 1042
+        },
+        {
+          "name": "B072_Rib_3_R",
+          "closed": true,
+          "v": 16166,
+          "f": 32328,
+          "pv": 519,
+          "pf": 1034
+        },
+        {
+          "name": "B073_Rib_2_R",
+          "closed": true,
+          "v": 12838,
+          "f": 25672,
+          "pv": 413,
+          "pf": 822
+        },
+        {
+          "name": "B074_Rib_2_L",
+          "closed": true,
+          "v": 15909,
+          "f": 31814,
+          "pv": 511,
+          "pf": 1018
+        },
+        {
+          "name": "B075_Rib_1_L",
+          "closed": true,
+          "v": 14072,
+          "f": 28140,
+          "pv": 452,
+          "pf": 900
+        },
+        {
+          "name": "B076_Rib_1_R",
+          "closed": true,
+          "v": 16263,
+          "f": 32550,
+          "pv": 520,
+          "pf": 1040
+        },
+        {
+          "name": "B077_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 7189,
+          "f": 14374,
+          "pv": 234,
+          "pf": 458
+        },
+        {
+          "name": "B078_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 5789,
+          "f": 11574,
+          "pv": 187,
+          "pf": 370
+        },
+        {
+          "name": "B079_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 5926,
+          "f": 11848,
+          "pv": 191,
+          "pf": 378
+        },
+        {
+          "name": "B080_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 6511,
+          "f": 13018,
+          "pv": 210,
+          "pf": 416
+        },
+        {
+          "name": "B081_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 7778,
+          "f": 15552,
+          "pv": 251,
+          "pf": 498
+        },
+        {
+          "name": "B082_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 11856,
+          "f": 23712,
+          "pv": 382,
+          "pf": 758
+        },
+        {
+          "name": "B083_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 8281,
+          "f": 16558,
+          "pv": 267,
+          "pf": 530
+        },
+        {
+          "name": "B084_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 5326,
+          "f": 10648,
+          "pv": 172,
+          "pf": 340
+        },
+        {
+          "name": "B085_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 8774,
+          "f": 17544,
+          "pv": 282,
+          "pf": 560
+        },
+        {
+          "name": "B086_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 6508,
+          "f": 13012,
+          "pv": 210,
+          "pf": 416
+        },
+        {
+          "name": "B087_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 5168,
+          "f": 10332,
+          "pv": 167,
+          "pf": 330
+        },
+        {
+          "name": "B088_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 6899,
+          "f": 13794,
+          "pv": 222,
+          "pf": 440
+        },
+        {
+          "name": "B089_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 3829,
+          "f": 7654,
+          "pv": 124,
+          "pf": 244
+        },
+        {
+          "name": "B090_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 6263,
+          "f": 12522,
+          "pv": 203,
+          "pf": 400
+        },
+        {
+          "name": "B091_Ventral_Thorax_Element",
+          "closed": true,
+          "v": 9052,
+          "f": 18100,
+          "pv": 298,
+          "pf": 578
+        }
+      ],
+      "nativeFaces": 1987914,
+      "previewFaces": 63570
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {plateEcho,nova} from './penrose-echo.mjs';
 // Travel time on the lifted Penrose triangulation. The release is attached to
 // a material vertex, so further view rotation never detaches the wave front.
 const tau=2*Math.PI, clamp=x=>Math.max(0,Math.min(1,x));
@@ -29,31 +30,36 @@ export function waveMesh(vertices,triangles){
  }
  return {rim,arrival};
 }
-export function territory(g,root,vertices,triangles){
+export function territory(g,root,vertices,triangles,options){
+ const echo=plateEcho(vertices,triangles,options);
  const {rim,arrival}=waveMesh(vertices,triangles);
  let wave=null,serial=0;
- function clear(){wave=null;root.dataset.wave='idle'}
+ function clear(){echo.clear();wave=null;root.dataset.wave='idle'}
  function launch(x,y,clock,turn,animated){
   let origin=0,best=Infinity;
   vertices.forEach((p,i)=>{const d=(p.X-x)**2+(p.Y-y)**2;if(d<best){best=d;origin=i}});
   const dist=arrival(origin),span=Math.max(...dist);
-  const speed=1.32,energy=.66+.34*clamp(Math.abs(turn)/1.25);
-  wave={origin,dist,span,speed,energy,hand:Math.sign(turn)||1,start:clock-(animated?0:.34*span/speed)};
+  echo.excite(origin);const speed=1.32*options.speed,energy=.66+.34*clamp(Math.abs(turn)/1.25);
+  wave={origin,dist,span,speed,energy,head:animated?0:.34*span,last:clock,hand:Math.sign(turn)||1,start:clock-(animated?0:.34*span/speed)};
   root.dataset.release=String(++serial);
   root.dataset.source=String(origin);
   return vertices[origin];
  }
  function advance(t){
   if(!wave)return;
-  const w=wave,head=(t-w.start)*w.speed;
-  if(head>w.span+1.65){clear();return}
-  w.head=head;w.fade=w.energy*clamp((w.span+1.65-head)/1.25);
-  root.dataset.wave=head<=w.span?'surface':'field';
+  const w=wave,head=w.head+Math.max(0,t-w.last)*1.32*options.speed;w.last=t;
+  const end=w.span+1.65+4.5*options.sustain;
+  if(head>end){clear();return}
+  echo.advance(head);w.envelope=clamp((end-head)/1.35)*w.energy;w.h=echo.h;
+  w.head=head;w.fade=Math.min(1,w.energy*options.strength)*clamp((w.span+1.65-head)/1.25);
+  root.dataset.wave=head<=w.span?'surface':options.plate?'echo':'field';
   return w;
  }
  // After reaching the rim, every ray continues into its own angular sector.
  // The radius depends on local arrival time and the handedness of the drag.
  function unfold(w,cx,cy,R,width,height){
+  if(!options.back)return;
+  nova(g,w,cx,cy,R,options);if(!w.fade)return;
   g.save();g.globalCompositeOperation='lighter';
   const wide=width>660,veil=g.createLinearGradient(0,0,wide?width:0,wide?0:height);
   if(wide){veil.addColorStop(.31,'#6accc900');veil.addColorStop(.52,'#58c7ce');veil.addColorStop(1,'#8bd3e6')}
@@ -83,6 +89,9 @@ export function territory(g,root,vertices,triangles){
   g.restore()
  }
  function surface(w,R,plane){
+  if(!options.plate)return;
+  echo.paint(g,w,R,root.dataset.mode);
+  if(!w.fade)return;
   g.save();g.globalCompositeOperation='lighter';
   // Isochrones intersect the individual triangles at interpolated edge points.
   // On curvature view we draw lines only, preserving the signed colour scale.

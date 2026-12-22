@@ -477,6 +477,6 @@ document.querySelector('#model-fullscreen').addEventListener('click',()=>{
   else if (region.requestFullscreen) void region.requestFullscreen().catch(error=>console.info(error.message));
 });
 
-const firstMode=modeButtons.has(requestedView)?requestedView:modestDevice?'compact':'mesh';
+const firstMode=modeButtons.has(requestedView)?requestedView:(modestDevice || location.hash==='#section-lab')?'compact':'mesh';
 for (const [key,button] of modeButtons) button.setAttribute('aria-pressed',String(firstMode===key));
 idle(()=>{ if (!modeToken) activate(firstMode,false); });

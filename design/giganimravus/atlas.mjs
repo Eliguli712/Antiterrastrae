@@ -6,8 +6,10 @@ let lang=(url.searchParams.get('lang')||saved||navigator.language).toLowerCase()
 const de={
  plates:'Skelett',skull:'Schädel',bite:'Biss',papers:'Publikationen',series:'Fossile Säugetiere',fiction:'Spekulative Anatomie',
  intro:'Eliguli Han erdachte ein riesiges katzenartiges Raubtier, das im Miozän durch das Tiefland Südamerikas streift. Das fiktive Tier misst von der Nase bis zur Schwanzspitze 7,2 Meter. Mehr als die Hälfte davon entfällt auf den Schwanz.',
- read:'Artikel lesen',body:'Skelettrekonstruktion',walk:'Schritt',reach:'Vorgreifen',leap:'Sprung',
- mode1:'Exemplare',mode2:'Fehlende Knochen',mode3:'Skelett',silhouette:'Silhouette',original:'Originaltafel',
+ read:'Überarbeiteten Artikel lesen',body:'Skelettrekonstruktion',walk:'Schritt',reach:'Vorgreifen',leap:'Sprung',
+ mode1:'Exemplare',mode2:'Fehlende Knochen',mode3:'Skelett',silhouette:'Silhouette',original:'Original',revised:'Überarbeitet',
+ originalOnly:'Nur Original',full:'Volle Auflösung',compare:'Skelette vergleichen',
+ appendix:'Abbildung 3 zeigt die ursprünglichen Haltungen. Auf den Seiten 13 und 14 sind die überarbeiteten Skelette im Schritt und beim Vorgreifen im gleichen Maßstab dargestellt.',
  cranium:'Schädelanatomie',skullTitle:'Knochen für Knochen',skullNote:'Wähle eine Farbe am Schädel oder einen Namen in der Legende. Durchgezogene Linien zeigen die Nähte der Originalzeichnung. Gestrichelte Linien markieren ergänzte Nähte.',
  clear:'Alle Knochen zeigen',flat:'Zusammengesetzt',exploded:'Einzelteile',zoom:'Vergrößern',
  mechanics:'Wachstum und Kiefermechanik',jawTitle:'Bei welchem Winkel ist der Biss am stärksten?',jawText:'Im Modell erreicht die Beißkraft am Eckzahn bei 32° rund 2,57 kN. Vergleiche mit dem Regler die Kräfte an Eckzahn und Reißzahn bei verschiedenen Öffnungswinkeln.',
@@ -17,11 +19,19 @@ const de={
  credit:'Konzept und Originalzeichnungen von Eliguli Han. Claude unterstützte die Zusammenstellung, Abbildungen, Übersetzung und quantitativen Prüfungen.',back:'← Zurück zu LiveOrca'
 };
 const english=Object.fromEntries(all('[data-t]').map(n=>[n.dataset.t,n.textContent])),t=k=>(lang==='de'?de:english)[k],tr=(en,german)=>lang==='de'?german:en;
-const state={pose:'walk',renderings:'mode1',bones:'flat',studies:'fig_gape'};
+const state={pose:'walk',renderings:'mode1',edition:'revised',bones:'flat',studies:'fig_gape'};
 let selection=null,loadTicket=0;
 const file=(name)=>root+name,body=$('#skeleton'),chart=$('#chart'),anatomy=$('#anatomy'),legend=$('#legend');
 function plates(){
- const {pose,renderings,studies}=state;
+ const {pose,renderings,studies,edition}=state;
+ const hasRevision=pose!=='leap'&&renderings!=='mode2';
+ const revised=hasRevision&&edition==='revised';
+ $('#edition').hidden=!hasRevision;
+ $('.originalOnly').hidden=hasRevision;
+ const comparison=$('#compareFile');
+ comparison.hidden=pose==='leap';
+ if(comparison.hidden)comparison.removeAttribute('href');
+ else comparison.href=file('revision/'+pose+'-comparison-'+lang+'.png');
  const base=pose+'-'+renderings+'-'+lang,chartName=studies+(studies==='skull'?'-':'_')+lang;
  const notes={
   mode1:tr('Red marks the fictional holotype NMHJ1143. Pink and blue mark material from four other individuals. White fills in the missing bones.','Rot kennzeichnet den fiktiven Holotypus NMHJ1143, Rosa und Blau das Material vier weiterer Individuen. Weiß ergänzt die fehlenden Knochen.'),
@@ -34,9 +44,15 @@ function plates(){
   fig_partition:tr('Tooth positions and regions of the mandible.','Zahnpositionen und Regionen des Unterkiefers.'),
   skull:tr('Five proposed growth stages at the same scale.','Fünf angenommene Wachstumsstadien im gleichen Maßstab.')
  };
- if(pose==='reach')notes[renderings]+=tr(' This drawing follows the arched 5.1 m body axis in Figure 3B. The walking and leaping poses measure 7.2 m.',' Die gekrümmte Körperachse in Abb. 3B misst 5,1 m. Im Schritt und im Sprung sind es 7,2 m.');
- body.src=file('screen/'+base+'.webp');body.alt=t(pose)+' · '+t(renderings)+'. '+notes[renderings];
- $('#bodyNote').textContent=notes[renderings];$('#bodyFile').href=file(base+'.png');
+ if(revised){
+  if(renderings==='mode1')notes.mode1=tr('Red marks the holotype, pink the skull roof and blue the other referred material. Darker colours indicate the far side.','Rot zeigt den Holotypus, Rosa das Schädeldach und Blau das übrige zugeordnete Material. Dunklere Farben kennzeichnen die abgewandte Seite.');
+  if(renderings==='mode3')notes.mode3=tr('Both knees bend towards the head. Gold circles mark the reconstructed calcaneal tubers at the heels.','Beide Knie weisen nach vorn zum Kopf. Goldene Kreise markieren die rekonstruierten Fersenhöcker.');
+  notes[renderings]+=tr(' The walking and reaching poses use the same 7.2 m adult model.',' Schritt und Vorgreifen beruhen auf demselben 7,2 m langen Modell eines erwachsenen Tieres.');
+ }else if(pose==='reach')notes[renderings]+=tr(' The original drawing in Figure 3B follows a 5.1 m body axis. The revised plates use the same 7.2 m adult in both poses.',' Die Körperachse der Originalzeichnung in Abb. 3B misst 5,1 m. Die neuen Tafeln zeigen in beiden Haltungen dasselbe 7,2 m lange Tier.');
+ const version=t(revised?'revised':'original');
+ body.src=file((revised?'revision/':'screen/')+base+'.webp');
+ body.alt=[t(pose),t(renderings),version].join(' · ')+'. '+notes[renderings];
+ $('#bodyNote').textContent=notes[renderings];$('#bodyFile').href=file((revised?'revision/':'')+base+'.png');
  chart.src=file('screen/'+chartName+'.webp');chart.alt=captions[studies];$('#chartCaption').textContent=chart.alt;$('#studyFile').href=file(chartName+'.png');
  $('#mainArt').setAttribute('aria-label',t('zoom')+' · '+body.alt);$('#chartArt').setAttribute('aria-label',t('zoom')+' · '+chart.alt);
 }
@@ -119,8 +135,8 @@ function language(){
  for(const link of all('#language a')){
   if(link.lang===lang)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');
  }
- $('#read').href=file('Giganimravus_kashirhnse_'+lang.toUpperCase()+'.pdf');
- for(const [selector,en,german] of [['#renderings','Plate type','Tafeltyp'],['#less','Zoom out','Verkleinern'],['#more','Zoom in','Vergrößern'],['#close','Close','Schließen'],['#download','Download','Herunterladen'],['#reset','Fit to window','An Fenster anpassen']])$(selector).setAttribute('aria-label',tr(en,german));
+ $('#read').href=file('Giganimravus_kashirhnse_'+lang.toUpperCase()+'_revised.pdf');
+ for(const [selector,en,german] of [['#edition','Plate version','Fassung der Tafel'],['#renderings','Plate type','Tafeltyp'],['#less','Zoom out','Verkleinern'],['#more','Zoom in','Vergrößern'],['#close','Close','Schließen'],['#download','Download','Herunterladen'],['#reset','Fit to window','An Fenster anpassen']])$(selector).setAttribute('aria-label',tr(en,german));
  plates();values();skull();
 }
 for(const link of all('#language a'))link.onclick=e=>{
@@ -142,11 +158,13 @@ function zoom(to,x=scroll.clientWidth/2,y=scroll.clientHeight/2){
  $('#less').disabled=factor<=1;$('#more').disabled=factor>=10;$('#reset').textContent=Math.round(factor*100)+'%';
  scroll.scrollLeft=u*large.clientWidth-x;scroll.scrollTop=v*large.clientHeight-y;
 }
-for(const el of all('[data-open]'))el.onclick=async()=>{
+for(const el of all('[data-open]'))el.onclick=async e=>{
+ if(el.tagName==='A'&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button))return;
+ e.preventDefault();
  const id=el.dataset.open,token=++serial,src=$('#'+id+'File').href;
- const label=id==='body'?t(state.pose)+' · '+t(state.renderings):id==='study'?t('mechanics'):t('skullTitle');
+ const label=id==='body'?body.alt.split('. ')[0]:id==='compare'?t(state.pose)+' · '+t('compare'):id==='study'?t('mechanics'):t('skullTitle');
  $('#viewerTitle').textContent=label;$('#download').href=src;
- large.alt=label;large.style.visibility='hidden';large.src=src;
+ large.alt=id==='compare'?label+tr('. Original above, revised below at the same scale.','. Oben das Original, unten die überarbeitete Fassung im gleichen Maßstab.'):label;large.style.visibility='hidden';large.src=src;
  dialog.showModal();
  try{await large.decode()}catch{
   if(token!==serial)return;

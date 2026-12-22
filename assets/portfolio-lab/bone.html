@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>骨组织拓扑优化 · Bone architecture | LiveOrca</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{background:#f1f4f1;color:#1b3b42;margin:0;font:15px/1.6 system-ui}main{max-width:1120px;margin:auto;padding:32px 5vw 60px}nav{display:flex;justify-content:space-between;letter-spacing:.11em;font-size:11px}h1{font:normal clamp(35px,5.4vw,68px)/1.1 Georgia;margin:.6em 0 .2em;letter-spacing:-.05em}small,aside{color:#4a6667}a{color:#155763}section{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:25px;margin:29px 0}figure{margin:0;min-width:0}canvas{display:block;width:100%;background:#071d29;border-radius:14px}label,select,button,input{display:block;width:100%;font:inherit}label{margin-bottom:13px;font-size:13px}select,button{border:1px solid #a8bbb7;color:inherit;border-radius:6px;background:transparent;padding:8px 10px;cursor:pointer}button{margin:10px 0}input{accent-color:#1d7775}button.primary{background:#125951;color:#fff}#numbers{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;font:13px/1.5 ui-monospace,monospace;margin:15px 0}b{font-size:19px;font-weight:500}#progress{width:100%;margin:16px 0}aside{border-top:1px solid #b1bfbc;padding-top:20px;font-size:13px}output{float:right}button:disabled{opacity:.5}#status{min-height:24px}#load{color:#98522a}@media(max-width:680px){section{grid-template-columns:1fr;gap:12px}nav{letter-spacing:.04em}}
+</style><main><nav><a href="/cv#bone-study">LIVEORCA</a><span>STRUCTURAL MECHANICS　/　01</span></nav>
+<h1>Bone architecture</h1><p>给定外边界，在有限材料下寻找承受载荷的内部支撑路径。</p>
+<section><figure><canvas width="1120" height="624" aria-label="二维有限元密度场"></canvas><div id="numbers"></div>
+<label>迭代回放 <output id="step">0 / 42</output><input id="history" type="range" min="0" max="0" value="0"></label>
+<div id="status" role="status"></div><small>青色为固定端，金色箭头为载荷。网格外不参与求解。</small></figure>
+<div><label>外边界<select id="shape"><option>长骨纵截面示意</option><option>弯曲梁</option><option>矩形对照</option><option>自定义剪影</option></select></label>
+<label id="upload" hidden>深色实心区域，浅色或透明背景<input type="file" id="mask" accept="image/png,image/jpeg,image/webp"></label>
+<label>材料占比 <output></output><input id="volume" type="range" min="25" max="80" value="42"></label>
+<label>载荷与垂直方向夹角 <output></output><input id="angle" type="range" min="-60" max="60" value="10" step="5"></label>
+<label>相对弹性模量 <output></output><input id="modulus" type="range" min="1" max="24" value="12"></label>
+<label>可视化<select id="mode"><option>相对材料密度</option><option>单元应变能贡献</option></select></label>
+<button class="primary" id="run">重新优化</button><button id="save" disabled>导出当前网格 CSV</button></div></section>
+<aside><strong>计算实验 · 方法与边界</strong><p>40 × 20 等边方格，平面应力，四节点双线性单元，泊松比 0.30。左侧两列节点固支，右端均分单位力。材料刚度按相对密度的三次方插值，残余刚度为 0.1%。每轮以预条件共轭梯度求平衡，再用灵敏度过滤和最优性准则更新材料分布。柔度越低，模型在该载荷下越刚。灵敏度和柔度均采用一致的无量纲单位。</p>
+<p>这里只预测理想化边界下的支撑分布。迭代序列记录优化过程，不能据此推断真实组织学、古生物演化年代或打印强度。自定义剪影在本机处理。</p>
+<a href="https://www.topopt.mek.dtu.dk/-/media/subsites/topopt/apps/dokumenter-og-filer-til-apps/topopt88.pdf">Andreassen et al. · Efficient topology optimization</a></aside></main><script type="module" src="bone.mjs"></script></html>

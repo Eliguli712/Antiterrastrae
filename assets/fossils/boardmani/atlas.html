@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博氏棘帕温特虾 3D 复原</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050e14;--deep:#071822;--card:#0a1f2b;--ink:#e6f1f3;--mute:#9db7be;--silver:#c3e3ea;--line:#1a3b49;--accent:#ff5a6e;--gold:#e2b04a;--teal:#5fb3b0;--pink:#e07aa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.15;margin:0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:14px}
+i{font-style:italic}
+a{color:var(--silver)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 16px}
+section.wrap{padding:40px 16px 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><nav style="padding:14px 5%;font:13px system-ui;letter-spacing:.04em"><a href="/cv#fossils">LiveOrca / Fossil collection</a> &nbsp; · &nbsp; <a download href="./models/Acanthopahvantia_boardmani_v3.glb">GLB · 6.5 MiB</a></nav>
+
+<style>
+header{padding:22px 0 14px}
+header .eyebrow{font-size:13px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;margin-bottom:6px}
+header h1{font-size:clamp(32px,5.6vw,52px);letter-spacing:.02em}
+header .lat{font:italic 500 clamp(17px,2.4vw,21px)/1.3 Georgia,"Times New Roman",serif;color:var(--silver);margin-top:6px}
+header .sub{color:var(--mute);font-size:15px;margin-top:8px;max-width:78ch}
+</style>
+<header class="wrap">
+  <div class="eyebrow">Wheeler Formation · Drumian · 约 5.07 亿年前</div>
+  <h1>博氏棘帕温特虾</h1>
+  <div class="lat">Acanthopahvantia boardmani Lerosey-Aubril &amp; Ortega-Hernández, 2026</div>
+  <div class="sub">正模只有一块中央头甲（MCZ.IP.206009）。头甲按论文给出的比例和图 1A3 的标本轮廓建模；躯干、口锥和前附肢按赫德虾类文献推断；海底是同一地层出土的动物，按真实大小摆放。另有一个可直接打印的水密实体。</div>
+</header>
+
+<style>
+#stage{position:relative;background:#03111a}
+#view{position:relative;height:clamp(440px,72vh,780px);touch-action:none;overflow:hidden}
+#view canvas{display:block;width:100%;height:100%}
+#status{position:absolute;inset:auto 0 46% 0;text-align:center;color:var(--silver);font-size:15px;pointer-events:none;padding:0 16px}
+.lbl{font-size:13px;line-height:1.3;color:#fff;background:rgba(3,14,20,.72);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:3px 8px;white-space:nowrap;pointer-events:none}
+.lbl.f{border-color:var(--gold)}.lbl.i{border-color:var(--teal)}.lbl.m{border-color:var(--pink)}.lbl.d{border-color:#ffd36a;color:#ffe7a8}
+.lbl.ms{border-color:#fff;background:rgba(0,0,0,.8);font-weight:600}
+.hud{position:absolute;pointer-events:none;font-size:13px;color:#dcebee;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+#tl{left:16px;top:14px;max-width:min(72%,440px)}
+#plate .sp{font:italic 400 clamp(17px,2.3vw,22px)/1.2 Georgia,"Times New Roman",serif;color:#f4f8f9;letter-spacing:.005em}
+#plate .cap{font-size:12.5px;line-height:1.35;color:#b3c7cc;margin-top:2px}
+#hint{font-size:12.5px;line-height:1.45;color:#d3e3e7;margin-top:8px;max-width:400px}
+#scalebar{right:16px;bottom:12px;text-shadow:none;filter:drop-shadow(0 0 1.2px rgba(0,0,0,.9)) drop-shadow(0 0 3px rgba(0,0,0,.5))}
+#scalebar svg{display:block;overflow:visible}
+#scalebar text{font:11px system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;fill:#f2f6f7}
+#scalebar .note{font-size:10.5px;color:#c3d3d7;text-align:right;line-height:1.2;margin-top:1px}
+#readout{left:16px;bottom:14px;text-align:left;max-width:52%;background:rgba(3,14,20,.6);padding:6px 10px;border-radius:8px}
+.lbl.z{background:none;border:0;padding:0;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.7)}
+.lbl.z i{display:block;font:italic 13px/1.2 Georgia,"Times New Roman",serif;color:#fff}
+.lbl.z span{display:block;font-size:11px;color:#d0dcdf}
+.lbl.tk{background:none;border:0;padding:0;font:11px system-ui,-apple-system,sans-serif;color:#f2f6f7;text-shadow:0 0 2px #000,0 0 3px #000}
+#readout:empty,#hint:empty{display:none}
+#scalebar{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px 16px;max-width:1240px;margin:0 auto}
+.seg{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.seg button,.tg,.vw,.btn{font:inherit;font-size:15px;color:var(--ink);background:rgba(10,31,43,.9);border:0;min-height:44px;padding:0 13px;cursor:pointer}
+.seg button+button{border-left:1px solid rgba(255,255,255,.16)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.tg,.vw,.btn{border:1px solid rgba(255,255,255,.25);border-radius:10px}
+.tg[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.group{display:flex;gap:8px;flex-wrap:wrap}
+.views{margin-left:auto}
+.vw{padding:0 11px}
+@media(max-width:700px){.views{margin-left:0}.seg button{padding:0 11px}}
+</style>
+<section id="stage" aria-label="3D 模型">
+  <div id="view">
+    <div id="status">正在载入模型……</div>
+    <div id="tl" class="hud"><div id="plate"><div class="sp"><i>Acanthopahvantia boardmani</i></div><div class="cap" id="plate-cap">生活复原，游泳；成体，全长约 173 mm（推算）</div></div><div id="hint"></div></div>
+    <div id="scalebar" class="hud" aria-hidden="true"></div>
+    <div id="readout" class="hud" aria-live="polite"></div>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="显示风格">
+      <button id="m-real" aria-pressed="true">写实</button>
+      <button id="m-toon" aria-pressed="false">插画</button>
+      <button id="m-sonar" aria-pressed="false">声呐</button>
+      <button id="m-evid" aria-pressed="false">依据</button>
+      <button id="m-print" aria-pressed="false">打印体</button>
+    </div>
+    <div class="group">
+      <button class="tg" id="t-swim" aria-pressed="true">游动</button>
+      <button class="tg" id="t-fauna" aria-pressed="true">同层生物</button>
+      <button class="tg" id="t-dims" aria-pressed="false">尺寸</button>
+      <button class="tg" id="t-measure" aria-pressed="false">测量</button>
+      <button class="tg" id="t-ortho" aria-pressed="false">正交</button>
+      <button class="tg" id="t-hq" aria-pressed="true">高画质</button>
+      <button class="tg" id="t-labels" aria-pressed="true">物种标签</button>
+      <button class="tg" id="t-scale" aria-pressed="true">标尺</button>
+    </div>
+    <div class="group views" role="group" aria-label="视角">
+      <button class="vw" data-v="obl">斜视</button>
+      <button class="vw" data-v="side">侧视</button>
+      <button class="vw" data-v="top">背视</button>
+      <button class="vw" data-v="bot">腹视</button>
+      <button class="vw" data-v="front">正面</button>
+    </div>
+  </div>
+</section>
+
+<style>
+#hsvg{width:100%;height:auto;display:block;background:var(--deep);border-radius:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);font-size:14px;margin:10px 0 0}
+.legend b{display:inline-block;width:22px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num.long{white-space:normal;min-width:7em}
+#tbl-s{min-width:640px}
+.tag{display:inline-block;font-size:12.5px;padding:0 7px;border-radius:5px;border:1px solid var(--gold);color:#f3d58f;white-space:nowrap}
+.tag.c{border-color:var(--teal);color:#9fdbd8}.tag.r{border-color:var(--pink);color:#f1b3cf}.tag.g{border-color:#ffd36a;color:#ffe7a8}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}td:first-child{min-width:7.5em}.tag{white-space:normal}}
+</style>
+<section id="h" class="wrap">
+  <h2>头甲：标本轮廓与复原姿态</h2>
+  <p class="lead">金色是从论文图 1A3 描下的标本轮廓，按图中 10 mm 比例尺换算；描出来的最大宽是 33.9 mm，与正文给的 34 mm 一致。白线是模型的背视轮廓。按标本改了两处：颈区宽 8.0 mm（上一版 10.7 mm），后缘中凹深 6.5 mm，后端是一对向外分开的尖刺，呈 Y 形。</p>
+  <p class="lead">后侧延伸在压扁的化石上指向外后方，与体轴约成 45–50°，刺尖大致在颈区前缘的高度。活体时延伸可能向后下方弯，压实会把它压得更朝外，所以复原姿态把延伸向后掠到头甲末端之后，形成 V 形，最大宽仍保持 34 mm。两种位置都标在图上。</p>
+  <p class="lead">头甲两侧边缘不做接合痕。后侧延伸和主区是同一块骨片，所以延伸从边缘直接展开，中间没有缝。两块 P 元素在赫德虾类里只在前端相接：Titanokorys 的 P 元素由一段很短的前颈连在一起，接点在中央头甲前刺基部的下方；同地层的 Pahvantia 三块骨片也只在前端保持接触。模型因此只在前刺基部下方做了一个小接点：P 元素前端的钩状突起汇成短颈，再由一对小突起连到头甲腹面。这个种只有中央头甲，它和 P 元素实际怎么连接仍是推断。</p>
+  <svg id="hsvg" viewBox="-3 -40 100 71.5" role="img" aria-label="中央头甲背视：标本轮廓与模型轮廓对比，单位毫米">
+    <defs>
+      <pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" stroke="#f2fbff" stroke-width="0.5"/></pattern>
+      <clipPath id="restored"><rect x="-3" y="-40" width="18.75" height="72"/></clipPath>
+    </defs>
+    <text x="-1" y="-35.2" font-size="3.6" font-style="italic" font-family="Georgia,'Times New Roman',serif" fill="#f4f8f9">Acanthopahvantia boardmani</text>
+    <text x="-1" y="-32" font-size="2" font-family="system-ui,sans-serif" fill="#b3c7cc">中央头甲，背视；金色为正模 MCZ.IP.206009 的轮廓（图 1A3 描摹），白线为复原模型</text>
+    <path d="M78.59 4.55 L78.50 4.06 L77.32 3.47 L76.73 3.47 L75.36 2.69 L74.97 2.69 L74.87 2.39 L75.36 2.29 L75.46 1.80 L72.91 0.24 L73.40 -0.65 L73.99 -0.84 L74.57 -1.43 L75.65 -1.92 L75.65 -2.31 L75.06 -2.51 L75.36 -2.80 L76.53 -3.59 L77.32 -3.98 L77.71 -3.98 L78.30 -4.37 L78.59 -4.67 L78.59 -5.06 L77.51 -5.16 L77.32 -4.96 L76.73 -4.96 L76.34 -4.57 L73.99 -4.37 L73.79 -4.18 L72.61 -4.18 L72.42 -3.98 L71.24 -3.98 L69.87 -4.57 L68.79 -5.65 L68.59 -6.43 L67.91 -7.12 L66.93 -7.51 L66.63 -8.00 L66.63 -8.39 L67.61 -9.57 L67.61 -9.96 L67.12 -10.06 L66.53 -9.67 L66.44 -10.55 L67.42 -12.12 L68.59 -13.49 L68.59 -14.08 L69.57 -15.65 L69.57 -16.04 L69.77 -16.24 L69.67 -16.73 L69.28 -16.73 L65.55 -13.78 L61.44 -11.04 L59.87 -9.47 L58.10 -8.29 L57.51 -8.29 L57.32 -8.49 L53.20 -8.49 L53.00 -8.29 L50.85 -8.29 L50.65 -8.10 L48.30 -8.10 L47.71 -7.71 L47.51 -7.90 L46.93 -7.90 L46.83 -7.41 L46.53 -7.12 L46.14 -7.31 L45.36 -7.31 L44.97 -7.12 L44.87 -7.61 L44.57 -7.90 L43.00 -7.71 L42.81 -7.51 L41.63 -7.51 L41.44 -7.31 L40.85 -7.31 L39.67 -6.73 L39.28 -6.73 L36.34 -5.16 L35.95 -5.16 L34.77 -4.37 L34.18 -4.37 L31.24 -2.80 L29.87 -2.80 L29.67 -2.61 L28.30 -2.41 L28.10 -2.22 L27.91 -2.41 L24.97 -2.22 L24.77 -2.02 L23.20 -1.82 L23.00 -1.63 L22.22 -1.63 L22.02 -1.43 L20.65 -1.43 L19.67 -0.25 L19.18 -0.35 L19.18 -0.94 L18.89 -1.24 L16.34 -1.24 L15.65 -0.35 L15.65 0.63 L15.95 1.12 L17.91 1.12 L18.30 0.92 L18.50 0.53 L18.89 1.12 L19.87 1.12 L20.06 1.31 L20.85 1.31 L21.04 1.51 L22.42 1.51 L22.61 1.71 L23.59 1.71 L23.89 1.41 L23.99 0.92 L25.55 0.14 L25.85 0.43 L25.85 0.82 L26.14 1.12 L26.53 1.12 L26.83 1.80 L27.32 2.29 L28.69 2.29 L29.28 2.69 L29.87 2.69 L30.46 3.08 L33.99 4.06 L34.77 4.65 L35.75 5.04 L36.14 5.43 L36.53 5.43 L36.73 5.63 L37.71 5.63 L37.91 6.02 L39.28 6.02 L39.48 5.82 L39.67 6.02 L40.46 6.02 L40.46 5.24 L40.85 5.43 L41.63 5.43 L41.93 6.51 L42.22 6.61 L42.61 7.20 L43.00 7.20 L43.50 6.31 L43.79 6.22 L44.18 6.80 L44.77 6.80 L44.97 6.61 L46.14 7.59 L46.73 7.59 L46.93 7.78 L47.51 7.78 L47.71 7.00 L48.10 7.20 L48.89 7.20 L49.08 7.39 L50.06 7.39 L50.46 7.20 L50.65 6.80 L50.85 6.80 L51.14 7.10 L50.95 7.29 L50.95 7.69 L51.63 7.98 L53.00 7.98 L53.20 8.18 L55.55 8.18 L55.75 7.98 L56.14 7.98 L58.10 8.96 L58.20 9.25 L58.69 9.55 L60.95 11.80 L61.04 12.10 L61.63 12.29 L62.81 13.47 L63.40 13.67 L64.97 15.04 L65.75 15.43 L66.04 15.92 L67.51 17.20 L68.00 17.10 L68.00 16.31 L65.65 11.41 L65.65 10.24 L67.02 10.04 L67.02 9.65 L66.44 8.86 L66.44 7.69 L66.73 7.59 L68.00 6.31 L68.20 5.73 L69.08 4.84 L70.65 4.06 L73.40 4.06 L73.59 4.25 L76.73 4.45 L76.93 4.65 L78.59 4.55 Z" fill="#e2b04a" fill-opacity=".30" stroke="#e2b04a" stroke-width=".35" stroke-linejoin="round"/>
+    <path d="M82.00 17.08 L80.00 16.38 L77.65 16.02 L73.65 15.12 L69.45 13.83 L67.85 13.08 L66.15 12.43 L64.05 11.38 L62.00 10.18 L59.45 8.43 L56.25 8.58 L52.25 8.58 L48.50 8.28 L45.00 7.73 L41.05 6.78 L38.10 5.83 L35.30 4.73 L31.30 2.83 L20.90 2.08 L6.80 0.88 L0.65 0.23 L0.00 0.12 L-0.02 -0.10 L3.25 -0.52 L10.10 -1.18 L23.45 -2.27 L31.30 -2.82 L35.30 -4.72 L38.10 -5.82 L41.05 -6.77 L45.00 -7.72 L48.50 -8.27 L52.25 -8.57 L56.25 -8.57 L59.45 -8.42 L62.00 -10.17 L64.05 -11.38 L66.15 -12.43 L67.85 -13.07 L69.45 -13.82 L73.65 -15.12 L77.65 -16.02 L80.00 -16.38 L82.00 -17.07 L82.03 -16.95 L81.90 -16.82 L80.62 -15.75 L79.88 -14.20 L78.83 -12.45 L77.73 -10.90 L76.43 -9.35 L74.95 -7.88 L73.85 -6.97 L73.58 -6.70 L73.67 -6.50 L72.05 -5.02 L71.80 -5.02 L71.50 -5.32 L69.78 -4.25 L69.95 -4.07 L70.20 -4.02 L71.80 -4.02 L72.65 -4.12 L73.70 -5.32 L73.78 -5.20 L73.53 -4.50 L73.65 -4.27 L77.55 -4.77 L78.45 -4.67 L78.62 -4.50 L78.68 -4.15 L78.55 -4.02 L76.85 -2.97 L75.30 -2.18 L72.28 -0.05 L72.28 0.05 L72.80 0.48 L75.30 2.18 L76.85 2.98 L78.55 4.03 L78.68 4.15 L78.68 4.35 L78.45 4.68 L77.55 4.78 L73.65 4.28 L73.53 4.50 L73.78 5.20 L73.70 5.33 L72.65 4.12 L71.80 4.03 L70.20 4.03 L69.95 4.08 L69.78 4.25 L71.50 5.33 L71.80 5.03 L72.05 5.03 L73.67 6.50 L73.58 6.70 L73.85 6.98 L74.95 7.88 L76.43 9.35 L77.73 10.90 L78.83 12.45 L79.88 14.20 L80.62 15.75 L81.90 16.83 L82.03 16.95 L82.00 17.08 Z" fill="url(#hatch)" fill-opacity=".55" clip-path="url(#restored)"/>
+    <path d="M82.00 17.08 L80.00 16.38 L77.65 16.02 L73.65 15.12 L69.45 13.83 L67.85 13.08 L66.15 12.43 L64.05 11.38 L62.00 10.18 L59.45 8.43 L56.25 8.58 L52.25 8.58 L48.50 8.28 L45.00 7.73 L41.05 6.78 L38.10 5.83 L35.30 4.73 L31.30 2.83 L20.90 2.08 L6.80 0.88 L0.65 0.23 L0.00 0.12 L-0.02 -0.10 L3.25 -0.52 L10.10 -1.18 L23.45 -2.27 L31.30 -2.82 L35.30 -4.72 L38.10 -5.82 L41.05 -6.77 L45.00 -7.72 L48.50 -8.27 L52.25 -8.57 L56.25 -8.57 L59.45 -8.42 L62.00 -10.17 L64.05 -11.38 L66.15 -12.43 L67.85 -13.07 L69.45 -13.82 L73.65 -15.12 L77.65 -16.02 L80.00 -16.38 L82.00 -17.07 L82.03 -16.95 L81.90 -16.82 L80.62 -15.75 L79.88 -14.20 L78.83 -12.45 L77.73 -10.90 L76.43 -9.35 L74.95 -7.88 L73.85 -6.97 L73.58 -6.70 L73.67 -6.50 L72.05 -5.02 L71.80 -5.02 L71.50 -5.32 L69.78 -4.25 L69.95 -4.07 L70.20 -4.02 L71.80 -4.02 L72.65 -4.12 L73.70 -5.32 L73.78 -5.20 L73.53 -4.50 L73.65 -4.27 L77.55 -4.77 L78.45 -4.67 L78.62 -4.50 L78.68 -4.15 L78.55 -4.02 L76.85 -2.97 L75.30 -2.18 L72.28 -0.05 L72.28 0.05 L72.80 0.48 L75.30 2.18 L76.85 2.98 L78.55 4.03 L78.68 4.15 L78.68 4.35 L78.45 4.68 L77.55 4.78 L73.65 4.28 L73.53 4.50 L73.78 5.20 L73.70 5.33 L72.65 4.12 L71.80 4.03 L70.20 4.03 L69.95 4.08 L69.78 4.25 L71.50 5.33 L71.80 5.03 L72.05 5.03 L73.67 6.50 L73.58 6.70 L73.85 6.98 L74.95 7.88 L76.43 9.35 L77.73 10.90 L78.83 12.45 L79.88 14.20 L80.62 15.75 L81.90 16.83 L82.03 16.95 L82.00 17.08 Z" fill="none" stroke="#f2fbff" stroke-width=".32" stroke-linejoin="round"/>
+    <line x1="15.75" y1="-19" x2="15.75" y2="19" stroke="#fff" stroke-width="0.2" stroke-dasharray="0.8 0.8"/>
+    <g fill="#e2b04a"><circle cx="68.95" cy="17.3" r=".7"/><circle cx="68.95" cy="-17.3" r=".7"/></g>
+    <g fill="#fff"><circle cx="82" cy="17.07" r=".7"/><circle cx="82" cy="-17.07" r=".7"/></g>
+    <g stroke="#ffd36a" stroke-width="0.22" fill="none">
+      <path d="M0 -21 H78.75 M0 -22 V-20 M78.75 -22 V-20"/>
+      <path d="M15.75 -24.5 H78.75 M15.75 -25.5 V-23.5 M78.75 -25.5 V-23.5"/>
+      <path d="M88.5 -17.07 V17.07 M87.5 -17.07 H89.5 M87.5 17.07 H89.5"/>
+      <path d="M72.25 0 H78.75 M72.25 -0.8 V0.8 M78.75 -0.8 V0.8"/>
+    </g>
+    <g fill="#ffe7a8" font-size="2.5" font-family="system-ui,sans-serif">
+      <text x="47" y="-25.3" text-anchor="middle">保存长 63</text>
+      <text x="38" y="-21.6" text-anchor="middle">复原长 78.8</text>
+      <text x="91.6" y="1" text-anchor="middle" transform="rotate(90 91.6 0)">最大宽 34</text>
+      <text x="80" y="0.75" font-size="2">中凹 6.5</text>
+      <text x="7.5" y="5.2" text-anchor="middle" fill="#f2fbff">复原段</text>
+      <text x="62.5" y="20.3" text-anchor="middle" fill="#e2b04a">化石刺尖</text>
+      <text x="82" y="20.3" text-anchor="middle" fill="#fff">复原刺尖</text>
+    </g>
+    <g transform="translate(81 25.5)" font-family="system-ui,sans-serif" font-size="2.1" fill="#f2f6f7">
+      <rect x="0" y="0" width="1" height="0.9" fill="#111"/><rect x="1" y="0" width="1" height="0.9" fill="#fff"/><rect x="2" y="0" width="1" height="0.9" fill="#111"/><rect x="3" y="0" width="1" height="0.9" fill="#fff"/><rect x="4" y="0" width="1" height="0.9" fill="#111"/><rect x="5" y="0" width="1" height="0.9" fill="#fff"/><rect x="6" y="0" width="1" height="0.9" fill="#111"/><rect x="7" y="0" width="1" height="0.9" fill="#fff"/><rect x="8" y="0" width="1" height="0.9" fill="#111"/><rect x="9" y="0" width="1" height="0.9" fill="#fff"/>
+      <rect x="0" y="0" width="10" height="0.9" fill="none" stroke="#f2f6f7" stroke-width=".13"/>
+      <path d="M0 0.9 V1.9 M5 0.9 V1.9 M10 0.9 V1.9" stroke="#f2f6f7" stroke-width=".13"/>
+      <text x="0" y="4.2" text-anchor="middle">0</text><text x="5" y="4.2" text-anchor="middle">5</text><text x="10" y="4.2" text-anchor="middle">10</text><text x="11.9" y="4.2">mm</text>
+    </g>
+  </svg>
+  <div class="legend"><span><b style="background:#e2b04a;opacity:.8"></b>标本轮廓（图 1A3 描摹）</span><span><b style="border:2px solid #f2fbff"></b>模型轮廓</span><span><b style="background:repeating-linear-gradient(45deg,#f2fbff 0 2px,transparent 2px 4px)"></b>前刺复原段</span><span>比例尺：10 mm，1 mm 黑白分格，刻度 0 / 5 / 10 mm</span></div>
+  <div class="scroll"><table id="tbl-h"><thead><tr><th>项目</th><th>方向</th><th>数值（mm）</th><th>依据</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<style>
+.conv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:6px 0 4px}
+.conv div{background:var(--card);border-radius:10px;padding:12px 14px}
+.conv b{display:block;font-family:Georgia,serif;font-size:18px;color:var(--silver)}
+.conv span{color:var(--mute);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{text-decoration:none;display:inline-flex;align-items:center}
+#copied{color:var(--teal);font-size:14px;align-self:center}
+</style>
+<section id="data" class="wrap">
+  <h2>测量数据与标准</h2>
+  <p class="lead">网页、数据文件和 3D 文件用同一套约定：单位毫米；测量方向按古生物学惯例标注；位置用 s 表示，即到复原前刺尖端的距离。3D 文件里带一根标准比例尺（节点名 scale_bar_10mm），在“尺寸”或“依据”模式下显示；画面右下角的比例尺随缩放变化，切到“正交”视图后全画面比例一致。“标尺”按钮关掉所有比例尺，“物种标签”按钮关掉物种名和海底生物的标签。</p>
+  <div class="conv">
+    <div><b>sag.</b><span>矢向：沿体轴中线测量</span></div>
+    <div><b>exsag.</b><span>外矢向：平行体轴、不在中线上</span></div>
+    <div><b>tr.</b><span>横向：垂直体轴测量</span></div>
+    <div><b><svg viewBox="-4 0 130 22" width="152" height="26" role="img" aria-label="比例尺示例：10 mm" style="display:block;margin:4px 0 2px">
+      <g fill="#111"><rect x="0" y="2" width="10" height="6"/><rect x="20" y="2" width="10" height="6"/><rect x="40" y="2" width="10" height="6"/><rect x="60" y="2" width="10" height="6"/><rect x="80" y="2" width="10" height="6"/></g>
+      <g fill="#fff"><rect x="10" y="2" width="10" height="6"/><rect x="30" y="2" width="10" height="6"/><rect x="50" y="2" width="10" height="6"/><rect x="70" y="2" width="10" height="6"/><rect x="90" y="2" width="10" height="6"/></g>
+      <rect x="0" y="2" width="100" height="6" fill="none" stroke="#f2f6f7" stroke-width="1"/>
+      <path d="M0 8 V12 M50 8 V12 M100 8 V12" stroke="#f2f6f7" stroke-width="1"/>
+      <g font-size="10" font-family="system-ui,sans-serif" fill="#e6f1f3" text-anchor="middle"><text x="0" y="21">0</text><text x="50" y="21">5</text><text x="100" y="21">10</text></g><text x="109" y="21" font-size="10" font-family="system-ui,sans-serif" fill="#e6f1f3">mm</text></svg></b><span>比例尺：十个 1 mm 黑白分格，0 / 5 / 10 mm 刻度，单位只写在最后</span></div>
+  </div>
+  <div class="scroll"><table id="tbl-b"><thead><tr><th>项目</th><th>方向</th><th>数值</th><th>依据</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll"><table id="tbl-s"><thead><tr><th>体节</th><th>起止 s</th><th>长 sag.</th><th>宽 tr.</th><th>高</th><th>腹侧桨叶展长</th><th>背侧桨叶展长</th><th>每侧刚毛片</th></tr></thead><tbody></tbody></table></div>
+  <div class="btns">
+    <button class="btn" id="b-copy">复制 CSV</button>
+    <a class="btn" href="./measurements.csv" data-dl="measurements.csv" download>下载 CSV</a>
+    <a class="btn" href="./measurements.json" data-dl="measurements.json" download>下载 JSON</a>
+    <span id="copied" aria-live="polite"></span>
+  </div>
+</section>
+
+<style>
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center}
+.track{position:relative;height:26px;background:rgba(255,255,255,.06);border-radius:6px}
+.fill{position:absolute;top:0;bottom:0;border-radius:6px}
+.val{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding-left:8px;font-size:14px;color:#fff;white-space:nowrap}
+.key{font-size:15px}
+.key small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="size" class="wrap">
+  <h2>全身长度只能按比例推</h2>
+  <p class="lead">这个种没有躯干化石。Hurdia victoria 的全长约为头甲长的 1.5–2.5 倍，模型在这个范围内取 2.2 倍，头甲约占全长 45%。</p>
+  <div class="rows" id="bars"></div>
+</section>
+
+<style>
+.strip{display:flex;gap:3px;align-items:stretch;height:58px;margin:6px 0 4px}
+.strip div{border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#06202b;font-weight:600}
+.strip .n{background:#8fc9c7}.strip .m{background:var(--teal)}.strip .t{background:var(--pink);color:#fff}
+.stripkey{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;flex-wrap:wrap;gap:8px}
+.facts{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.facts li{background:var(--card);border-radius:10px;padding:12px 16px;border-left:4px solid var(--teal)}
+.facts b{display:block;margin-bottom:2px}
+.facts span{color:var(--mute);font-size:14px}
+</style>
+<section id="trunk" class="wrap">
+  <h2>躯干：分节、桨叶和刚毛片</h2>
+  <p class="lead">这块标本没有躯干，下面每一项都取自近缘类群。躯干分颈部、中段、尾叶三段，每节背腹各一对桨叶。</p>
+  <div class="strip" id="strip"></div>
+  <div class="stripkey"><span>颈节 1–3：桨叶很小</span><span>中段 4–11：桨叶前大后小</span><span>尾叶 2 对</span></div>
+  <ul class="facts">
+    <li><b>3 个颈节，桨叶很小</b><span>放射齿类躯干一般分三段：颈部 3–6 节、桨叶较小（Moysiuk &amp; Caron 2025）。Mosura 为 4 节。</span></li>
+    <li><b>8 个中段体节，桨叶前大后小</b><span>中段一般 7–14 节；Hurdia 记为 7–9 节，模型取 8。桨叶最长约为躯干宽的 60%，按 Mosura 中段的比例。</span></li>
+    <li><b>体节呈覆瓦状</b><span>每节向后缘逐渐鼓起，再在节间膜处收窄成沟，桨叶基部的侧壁略隆起。这是按节肢动物体节的一般形态做的，文献没有给出这个种的数据。</span></li>
+    <li><b>每节背、腹两对桨叶</b><span>Aegirocassis 每个躯干节都有分开的背侧和腹侧桨叶（Van Roy et al. 2015）。桨叶截面前缘厚、后缘薄，边缘为圆角。</span></li>
+    <li><b>刚毛片长在背侧桨叶基部</b><span>按 Aegirocassis 成排排列：中段每侧 13 片，颈节 7 片，片间相互叠压，截面呈拱形，从一条附着带上长出。也有人认为 Stanleycaris 和 Mosura 的鳃片在腹侧，这一点仍有争议。</span></li>
+    <li><b>末端 2 对尾叶</b><span>末段通常有 1–4 对叶状或丝状结构；Stanleycaris 是 2 对（Moysiuk &amp; Caron 2022）。叶片中间加了一条中肋。</span></li>
+  </ul>
+</section>
+
+<section id="mouth" class="wrap">
+  <h2>口锥与前附肢</h2>
+  <ul class="facts">
+    <li><b>口锥：32 块板，4 块大板呈直角排列</b><span>Peytoia 和 Hurdia 的口锥外圈由 32 块板组成，其中 4 块大板互成直角，之间夹着小板；Hurdia 在主口锥内侧还有几圈小刺（Daley &amp; Bergström 2012）。模型每块板是带弧度的独立鳞片，板缘带齿，内侧加了两圈小刺。</span></li>
+    <li><b>前附肢：11 个肢节，5 根长内叶</b><span>按 Hurdia 型：肢节间有节间膜收窄，远端几节背侧有短刺。第 3–7 节各有一根扁而弯的内叶，内叶前缘排着一列辅助刺，网页版每根 9 枚、打印版 5 枚，末端一根端刺。</span></li>
+    <li><b>复眼</b><span>柄眼从头甲后侧下方伸出，眼柄基部加粗，眼球略呈肾形，表面做了小眼面的凹凸。眼的位置和大小是推断。</span></li>
+    <li><b>表面质感是艺术处理</b><span>论文没有描述头甲上有脊或纹饰。模型表面的细颗粒、躯干的细褶、桨叶的加强脉都只是质感，和斑驳的配色、背深腹浅的反荫蔽色一样，不是化石证据。</span></li>
+  </ul>
+</section>
+
+<style>
+.fauna{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.fcard{background:var(--card);border-radius:12px;padding:14px 16px;border-top:3px solid #b59c7c}
+.fcard h3{font:italic 600 18px/1.3 Georgia,serif;color:#f1e6d4}
+.fcard .zh{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.fcard p{margin:0;font-size:14px;color:var(--ink)}
+.fcard .sz{display:inline-block;margin-top:8px;font-size:13px;color:#f3d58f;border:1px solid rgba(226,176,74,.6);border-radius:5px;padding:0 7px}
+</style>
+<section id="faunasec" class="wrap">
+  <h2>同一地层的动物</h2>
+  <p class="lead">惠勒组是深水的泥质海底，含氧，常有浊流沉积。海底摆的四类动物都出自惠勒组，按标本大小建模，和主体同一比例。上方切到“声呐”，它们同样只在波阵扫过时显出轮廓。</p>
+  <div class="fauna">
+    <div class="fcard"><h3>Elrathia kingii</h3><div class="zh">三叶虫，惠勒组最常见的化石</div><p>壳近卵形，表面光滑，胸部通常 13 节，尾甲小、轴部 4 环。模型放了 5 只，体长 18–39 mm。</p><span class="sz">成体 16–40 mm</span></div>
+    <div class="fcard"><h3>Itagnostus (Peronopsis) interstrictus</h3><div class="zh">球接子类，盲眼的小型节肢动物</div><p>头甲和尾甲大小相近，中间只有 2 个胸节。一块岩板上 129 个标本的测量显示，头甲长 0.6–3.6 mm、尾甲长 0.7–3.5 mm。模型放了 7 只，体长 5–8 mm。</p><span class="sz">5–8 mm</span></div>
+    <div class="fcard"><h3>Choia</h3><div class="zh">寻常海绵</div><p>扁锥形的身体，边缘放射出长骨针。平均直径约 28 mm。传统上认为它直接摊在海底，骨针像帐篷的拉绳；摩洛哥奥陶纪的标本显示它也可能靠骨针撑离海底。模型用的是前一种。</p><span class="sz">体盘约 28 mm</span></div>
+    <div class="fcard"><h3>Gogia spiralis</h3><div class="zh">始海百合，早期棘皮动物</div><p>瓶形的萼由不规则骨板拼成，下端是短的固着部，直接附着在泥上；腕枝紧密螺旋，种名即来源于此。成体腕枝数为奇数，模型取 5 根。</p><span class="sz">约 3–4 cm（标本商标注）</span></div>
+  </div>
+  <p class="lead" style="margin-top:14px">同地层还有其他放射齿类：Peytoia nathorsti、Pahvantia hastata、Stanleycaris、Caryosyntrips。这里没有放进场景。</p>
+</section>
+
+<style>
+.ptable td:first-child{white-space:nowrap}
+</style>
+<section id="print" class="wrap">
+  <h2>3D 打印版：一个水密实体</h2>
+  <p class="lead">桨叶、刚毛片和尾叶都是有厚度的封闭实体，设计最薄 1.0 mm。所有部件在 0.2 mm 体素网格里合并成一个实体，再提取表面、做 30 轮 Taubin 平滑。下表是导出的 STL 和 3MF 重新读回后检查的结果。上方切到“打印体”可以看这个实体的简化预览。</p>
+  <div class="scroll"><table class="ptable">
+    <thead><tr><th>检查项</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>外壳数</td><td>1</td></tr>
+      <tr><td>边界边（开口）</td><td>0</td></tr>
+      <tr><td>非流形边（3 个以上面共用）</td><td>0</td></tr>
+      <tr><td>非流形顶点</td><td>0</td></tr>
+      <tr><td>方向不一致的边（回边）</td><td>0，法向全部朝外</td></tr>
+      <tr><td>自相交的三角形对</td><td>0</td></tr>
+      <tr><td>最小三角形面积</td><td>0.00011 mm²，没有退化面</td></tr>
+      <tr><td>尺寸（1:1）</td><td>173.8 × 34.9 × 28.2 mm（最薄处加厚到 1 mm，比网页模型略宽）</td></tr>
+      <tr><td>体积</td><td>13.9 cm³</td></tr>
+      <tr><td>三角面</td><td>84.9 万</td></tr>
+      <tr><td>壁厚中位数</td><td>1.36 mm</td></tr>
+      <tr><td>薄于 0.7 mm 的表面</td><td>0.30%，散在刺尖、辅助刺和板缘的转角</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="margin-top:14px">打印建议：背朝上放，腹侧桨叶、前附肢、口锥和后掠的延伸下面加树状支撑。FDM 用 0.4 mm 喷嘴，层高 0.12–0.16 mm；光固化可以直接按 1:1 打印。可以放大打印，不建议缩小：缩到 1:1 以下，最薄处会低于 1 mm。</p>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:16px 18px;border-top:4px solid var(--c)}
+.card h3{margin:0 0 8px;font-size:18px}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:4px 0}
+.card p{margin:8px 0 0;color:var(--mute);font-size:14px}
+</style>
+<section id="parts" class="wrap">
+  <h2>每个部分从哪里来</h2>
+  <div class="cols">
+    <div class="card" style="--c:var(--gold)"><h3>标本实测</h3>
+      <ul><li>中央头甲：尖拱形主区、颈区宽度</li><li>前矢状刺（保存段）</li><li>后侧延伸的位置、大小和最大宽</li><li>颈区后缘：中凹和一对分开的尖刺</li><li>第 1、2 缘刺</li></ul>
+      <p>“依据”模式下显示为金色，前刺复原段为斜线。</p></div>
+    <div class="card" style="--c:var(--teal)"><h3>推断与复原</h3>
+      <ul><li>后侧延伸向后掠的角度（生活姿态）</li><li>一对 P 元素和前端的短颈接点</li><li>柄眼、口锥</li><li>Hurdia 型前附肢</li><li>躯干 11 节，背腹两对桨叶、刚毛片</li><li>末端 2 对尾叶的对数</li></ul></div>
+    <div class="card" style="--c:var(--pink)"><h3>按你给的参考图</h3>
+      <ul><li>腹侧桨叶外缘的褶边</li><li>尾叶做成刀形叶片、呈 V 形张开</li><li>写实的银蓝深水色；插画的蓝紫渐变、黑白相间的刺和红眼</li></ul>
+      <p>尾叶的对数有文献依据，叶片形状没有。</p></div>
+  </div>
+</section>
+
+<style>
+footer{padding:40px 0 56px;color:var(--mute);font-size:14px}
+footer ol{padding-left:1.3em;margin:8px 0 0}
+footer li{margin:6px 0}
+</style>
+<footer class="wrap">
+  <h2 style="font-size:22px;color:var(--ink)">资料</h2>
+  <ol>
+    <li>Lerosey-Aubril, R. &amp; Ortega-Hernández, J. 2026. A new hurdiid radiodont with a uniquely spinose carapace from the middle Cambrian Wheeler Formation of Utah, USA. <i>Acta Palaeontologica Polonica</i> 71(4): 697–703（头甲比例；图 1A3、1A4 的轮廓与缘刺）。<a href="https://www.app.pan.pl/article/item/app014062026.html">doi:10.4202/app.01406.2026</a></li>
+    <li>Lerosey-Aubril, R. &amp; Pates, S. 2018. <i>Nature Communications</i> 9: 3774（Pahvantia hastata 的头甲形态、三块骨片前端相接、体长估计）。<a href="https://www.nature.com/articles/s41467-018-06229-7">doi:10.1038/s41467-018-06229-7</a></li>
+    <li>Van Roy, P., Daley, A. C. &amp; Briggs, D. E. G. 2015. <i>Nature</i> 522: 77–80（Aegirocassis：背腹两对桨叶、刚毛片位置）。<a href="https://doi.org/10.1038/nature14256">doi:10.1038/nature14256</a></li>
+    <li>Moysiuk, J. &amp; Caron, J.-B. 2022. <i>Current Biology</i> 32: 3302（Stanleycaris：躯干节数、2 对尾叶）。<a href="https://ui.adsabs.harvard.edu/abs/2022CBio...32E3302M">ADS 2022CBio...32E3302M</a></li>
+    <li>Moysiuk, J. &amp; Caron, J.-B. 2025. Mosura fentoni 的描述与放射齿类躯干分段综述。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12076883">PMC12076883</a></li>
+    <li>Pates, S., Daley, A. C. &amp; Lieberman, B. S. 2018. <i>Journal of Paleontology</i>（犹他州的赫德虾类；Hurdia 躯干 7–9 节）。<a href="https://www.cambridge.org/core/product/identifier/S0022336017000117/type/journal_article">Cambridge Core</a></li>
+    <li>Caron, J.-B. &amp; Moysiuk, J. 2021. A giant nektobenthic radiodont from the Burgess Shale and the significance of hurdiid carapace diversity. <i>Royal Society Open Science</i> 8: 210664（P 元素前端的短颈与接点位置）。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8424305">doi:10.1098/rsos.210664</a></li>
+    <li>Daley, A. C. &amp; Bergström, J. 2012. The oral cone of <i>Anomalocaris</i> is not a classic “peytoia”. <i>Naturwissenschaften</i> 99: 501–504（Peytoia 与 Hurdia 的口锥构造）。<a href="https://doi.org/10.1007/s00114-012-0910-8">doi:10.1007/s00114-012-0910-8</a></li>
+    <li>林珈右 2022.《美國猶他州中寒武紀 Wheeler Formation 球接子蟲 Peronopsis interstricta 的個體發育》. 國立臺灣大學地質科學研究所碩士論文（129 个标本的头甲、尾甲测量）。<a href="https://tdr.lib.ntu.edu.tw/jspui/bitstream/123456789/86052/1/U0001-1309202220254200.pdf">doi:10.6342/NTU202203370</a></li>
+    <li>UCMP Berkeley：Eocrinoidea（Gogia 的螺旋腕枝与固着部）。<a href="https://ucmp.berkeley.edu/echinodermata/eocrinoidea.html">ucmp.berkeley.edu</a></li>
+    <li>维基百科：<a href="https://en.wikipedia.org/wiki/Wheeler_Shale">Wheeler Shale</a>（动物名单与沉积环境）、<a href="https://en.wikipedia.org/wiki/Elrathia">Elrathia</a>（胸节数与体长范围）、<a href="https://en.wikipedia.org/wiki/Choia">Choia</a>（平均直径与两种生活姿态），均为二手汇编。</li>
+    <li>Hurdia victoria 全长与头甲长之比：<a href="https://commons.wikimedia.org/wiki/File:20210208_Radiodonta_size_comparison_complete_specimens.png">Wikimedia Commons 放射齿类体型比较图</a>，属二手汇编。</li>
+  </ol>
+  <p>网页模型共 43 个部件、约 42 万个三角面，坐标单位为米，前方为 +X，位置量化为 16 位整数（KHR_mesh_quantization）。打印文件是另外合并的单一实体（STL / 3MF，单位毫米）。网页用 three.js 0.170 渲染。</p>
+</footer>
+
+<script type="application/json" id="mdata">{"taxon": "Acanthopahvantia boardmani Lerosey-Aubril & Ortega-Hernandez, 2026", "holotype": "MCZ.IP.206009 (isolated central carapace element), Wheeler Formation, Drumian, Utah", "units": "mm", "conventions": {"sag.": "sagittal, measured along the body axis", "exsag.": "exsagittal, parallel to the axis but off the midline", "tr.": "transverse, measured across the body", "s": "distance behind the tip of the restored anterior spine", "axes_model": "y dorsal-up, z right; glTF file: +X anterior, +Y up, metres"}, "scale_bar": {"length_mm": 10, "divisions_mm": 1, "major_ticks_mm": [0, 5, 10], "style": "ten alternating black/white divisions with a thin frame; ticks below the bar at 0, 5 and 10 mm; labels 0 / 5 / 10 mm (unit on the last label only)", "glTF_node": "scale_bar_10mm", "note_zh": "标准古生物比例尺：10 mm，十个 1 mm 黑白相间分格，细边框；0、5、10 mm 处向下刻度，标注 0 / 5 / 10 mm（单位只写在最后一个）。glTF 节点名 scale_bar_10mm"}, "h_element": [{"measurement": "central element, preserved length", "direction": "sag.", "value_mm": 63.0, "basis": "paper", "measurement_zh": "中央头甲 保存长", "basis_zh": "论文实测"}, {"measurement": "central element, maximum width incl. lateral extensions", "direction": "tr.", "value_mm": 34.0, "basis": "paper", "measurement_zh": "中央头甲 最大宽（含后侧延伸）", "basis_zh": "论文实测"}, {"measurement": "anterior sagittal spine, preserved length (1/4 of 63 mm)", "direction": "sag.", "value_mm": 15.75, "basis": "paper ratio", "measurement_zh": "前矢状刺 保存长（63 mm 的 1/4）", "basis_zh": "论文比例"}, {"measurement": "anterior sagittal spine, restored length (2 x preserved, upper bound)", "direction": "sag.", "value_mm": 31.5, "basis": "restored", "measurement_zh": "前矢状刺 复原长（保存长 ×2，上限）", "basis_zh": "复原"}, {"measurement": "anterior sagittal spine, basal width (1/3 main region width)", "direction": "tr.", "value_mm": 5.73, "basis": "paper ratio", "measurement_zh": "前矢状刺 基部宽（主区宽 1/3）", "basis_zh": "论文比例"}, {"measurement": "main region length (0.6 of 63 mm)", "direction": "sag.", "value_mm": 37.8, "basis": "paper ratio", "measurement_zh": "主区 长（63 mm 的 0.6）", "basis_zh": "论文比例"}, {"measurement": "main region width (length / 2.2)", "direction": "tr.", "value_mm": 17.18, "basis": "paper ratio", "measurement_zh": "主区 宽（长 ÷ 2.2）", "basis_zh": "论文比例"}, {"measurement": "nuchal region length (0.15 of 63 mm)", "direction": "sag.", "value_mm": 9.45, "basis": "paper ratio", "measurement_zh": "颈区 长（63 mm 的 0.15）", "basis_zh": "论文比例"}, {"measurement": "nuchal region width (measured on Fig. 1A3; text: < 2/3 of main width)", "direction": "tr.", "value_mm": 8.08, "basis": "figure measurement", "measurement_zh": "颈区 宽（图 1A3 量得；正文只说不足主区 2/3）", "basis_zh": "论文图 1A3 量取"}, {"measurement": "central element, restored total length", "direction": "sag.", "value_mm": 78.75, "basis": "restored", "measurement_zh": "中央头甲 复原全长", "basis_zh": "复原"}, {"measurement": "nuchal region, medial indentation depth (Fig. 1A3)", "direction": "sag.", "value_mm": 6.5, "basis": "figure measurement", "measurement_zh": "颈区 中凹深（图 1A3）", "basis_zh": "论文图 1A3 量取"}, {"measurement": "posterior paired spines, width across tips (Fig. 1A3)", "direction": "tr.", "value_mm": 9.8, "basis": "figure measurement", "measurement_zh": "后缘一对尖刺 刺尖间宽（图 1A3）", "basis_zh": "论文图 1A3 量取"}, {"measurement": "lateral extension tip, flattened fossil: distance behind preserved spine tip / half-width (Fig. 1A3)", "direction": "-", "value_mm": "53.2 / 17.3", "basis": "figure measurement", "measurement_zh": "后侧延伸刺尖 化石（压扁）：距保存刺尖 / 半宽（图 1A3）", "basis_zh": "论文图 1A3 量取"}, {"measurement": "lateral extension tip, model life pose: s / half-width (swept back, V)", "direction": "-", "value_mm": "81.0 / 17.1", "basis": "restored", "measurement_zh": "后侧延伸刺尖 复原生活姿态：s / 半宽（后掠，V 形）", "basis_zh": "复原"}, {"measurement": "central element, model maximum width incl. swept extensions", "direction": "tr.", "value_mm": 34.15, "basis": "model choice", "measurement_zh": "中央头甲 模型最大宽（含后掠延伸）", "basis_zh": "模型取值"}], "body": [{"measurement": "total body length (H-element x 2.2; Hurdia range 1.5-2.5)", "direction": "sag.", "value": 173.25, "basis": "inferred", "measurement_zh": "全长（头甲 ×2.2；Hurdia 为 1.5–2.5 倍）", "basis_zh": "推断"}, {"measurement": "frontal appendage, length along the curve", "direction": "exsag.", "value": 24.0, "basis": "inferred", "measurement_zh": "前附肢 沿弧线长", "basis_zh": "推断"}, {"measurement": "frontal appendage, podomeres", "direction": "-", "value": 11, "basis": "inferred", "measurement_zh": "前附肢 肢节数", "basis_zh": "推断"}, {"measurement": "frontal appendage, endites (longest to shortest)", "direction": "-", "value": "6.6 / 6.05 / 5.5 / 4.95 / 4.4", "basis": "inferred", "measurement_zh": "前附肢 内叶长（由长到短）", "basis_zh": "推断"}, {"measurement": "oral cone, outer diameter", "direction": "-", "value": 8.6, "basis": "inferred", "measurement_zh": "口锥 外径", "basis_zh": "推断"}, {"measurement": "oral cone plates (4 enlarged at right angles)", "direction": "-", "value": 32, "basis": "literature (Peytoia/Hurdia type)", "measurement_zh": "口锥 板片数（4 块大板呈直角排列）", "basis_zh": "文献（Peytoia/Hurdia 型）"}, {"measurement": "eye, long axis", "direction": "-", "value": 4.9, "basis": "inferred", "measurement_zh": "复眼 长轴", "basis_zh": "推断"}, {"measurement": "caudal blades", "direction": "-", "value": "2 pairs: 13.5 / 9.0", "basis": "image (count: literature range 1-4)", "measurement_zh": "尾叶", "basis_zh": "参考图（对数按文献 1–4 对）"}, {"measurement": "P-element attachment: short anterior neck below the base of the anterior spine (s)", "direction": "-", "value": 34.5, "basis": "inferred", "measurement_zh": "P 元素接合点：前刺基部下方的短颈（位置 s）", "basis_zh": "推断"}], "trunk_segments": [{"segment": 1, "region": "neck", "s_start_mm": 79.75, "s_end_mm": 84.25, "length_sag_mm": 4.5, "width_tr_mm": 10.27, "height_mm": 9.07, "ventral_flap_span_tr_mm": 4.59, "dorsal_flap_span_tr_mm": 5.02, "setal_blades_per_side": 7, "basis": "inferred", "region_zh": "颈节"}, {"segment": 2, "region": "neck", "s_start_mm": 84.25, "s_end_mm": 88.75, "length_sag_mm": 4.5, "width_tr_mm": 10.19, "height_mm": 8.87, "ventral_flap_span_tr_mm": 4.56, "dorsal_flap_span_tr_mm": 5.0, "setal_blades_per_side": 7, "basis": "inferred", "region_zh": "颈节"}, {"segment": 3, "region": "neck", "s_start_mm": 88.75, "s_end_mm": 93.25, "length_sag_mm": 4.5, "width_tr_mm": 10.11, "height_mm": 8.66, "ventral_flap_span_tr_mm": 4.53, "dorsal_flap_span_tr_mm": 4.99, "setal_blades_per_side": 7, "basis": "inferred", "region_zh": "颈节"}, {"segment": 4, "region": "mesotrunk", "s_start_mm": 93.25, "s_end_mm": 101.75, "length_sag_mm": 8.5, "width_tr_mm": 12.05, "height_mm": 8.42, "ventral_flap_span_tr_mm": 8.55, "dorsal_flap_span_tr_mm": 10.0, "setal_blades_per_side": 13, "basis": "inferred", "region_zh": "中段"}, {"segment": 5, "region": "mesotrunk", "s_start_mm": 101.75, "s_end_mm": 110.25, "length_sag_mm": 8.5, "width_tr_mm": 15.23, "height_mm": 8.13, "ventral_flap_span_tr_mm": 10.58, "dorsal_flap_span_tr_mm": 10.51, "setal_blades_per_side": 13, "basis": "inferred", "region_zh": "中段"}, {"segment": 6, "region": "mesotrunk", "s_start_mm": 110.25, "s_end_mm": 118.75, "length_sag_mm": 8.5, "width_tr_mm": 15.64, "height_mm": 7.84, "ventral_flap_span_tr_mm": 10.63, "dorsal_flap_span_tr_mm": 10.58, "setal_blades_per_side": 13, "basis": "inferred", "region_zh": "中段"}, {"segment": 7, "region": "mesotrunk", "s_start_mm": 118.75, "s_end_mm": 127.25, "length_sag_mm": 8.5, "width_tr_mm": 13.54, "height_mm": 6.96, "ventral_flap_span_tr_mm": 9.01, "dorsal_flap_span_tr_mm": 10.24, "setal_blades_per_side": 13, "basis": "inferred", "region_zh": "中段"}, {"segment": 8, "region": "mesotrunk", "s_start_mm": 127.25, "s_end_mm": 135.75, "length_sag_mm": 8.5, "width_tr_mm": 11.45, "height_mm": 6.08, "ventral_flap_span_tr_mm": 7.44, "dorsal_flap_span_tr_mm": 9.91, "setal_blades_per_side": 13, "basis": "inferred", "region_zh": "中段"}, {"segment": 9, "region": "mesotrunk", "s_start_mm": 135.75, "s_end_mm": 144.25, "length_sag_mm": 8.5, "width_tr_mm": 9.35, "height_mm": 5.19, "ventral_flap_span_tr_mm": 5.94, "dorsal_flap_span_tr_mm": 9.57, "setal_blades_per_side": 13, "basis": "inferred", "region_zh": "中段"}, {"segment": 10, "region": "mesotrunk", "s_start_mm": 144.25, "s_end_mm": 152.75, "length_sag_mm": 8.5, "width_tr_mm": 7.26, "height_mm": 4.31, "ventral_flap_span_tr_mm": 4.5, "dorsal_flap_span_tr_mm": 9.24, "setal_blades_per_side": 13, "basis": "inferred", "region_zh": "中段"}, {"segment": 11, "region": "mesotrunk", "s_start_mm": 152.75, "s_end_mm": 161.25, "length_sag_mm": 8.5, "width_tr_mm": 5.16, "height_mm": 3.43, "ventral_flap_span_tr_mm": 3.12, "dorsal_flap_span_tr_mm": 8.9, "setal_blades_per_side": 13, "basis": "inferred", "region_zh": "中段"}], "figure_source": "Lerosey-Aubril & Ortega-Hernandez 2026, APP 71(4), Fig. 1A3 (interpretive drawing of holotype), 10 mm scale bar = 51 px; outline traced by image segmentation", "conventions_zh": {"sag.": "矢向：沿体轴中线测量", "exsag.": "外矢向：平行体轴、不在中线上", "tr.": "横向：垂直体轴测量", "s": "到复原前刺尖端的距离"}, "print_check": {"file": "Acanthopahvantia_boardmani_v3_1to1.stl / .3mf", "units": "mm", "shells": 1, "boundary_edges": 0, "nonmanifold_edges": 0, "nonmanifold_vertices": 0, "inconsistent_edges": 0, "self_intersecting_pairs": 0, "faces": 849228, "volume_mm3": 13874.8, "size_mm": [173.8, 34.9, 28.2], "wall_thickness_median_mm": 1.36, "area_thinner_than_0.7mm_pct": 0.3, "min_face_area_mm2": 0.00011}}</script>
+<script>
+{
+  const M = JSON.parse(document.getElementById('mdata').textContent);
+  const tag = b => {
+    const cls = {paper:'', 'paper ratio':'', 'figure measurement':'g', restored:'r', 'model choice':'r', inferred:'c'}[b];
+    return `<span class="tag ${cls ?? 'c'}">${M.h_element.concat(M.body).find(r => r.basis === b)?.basis_zh ?? b}</span>`;
+  };
+  const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  document.querySelector('#tbl-h tbody').innerHTML = M.h_element.map(r =>
+    `<tr><td>${esc(r.measurement_zh)}</td><td>${r.direction}</td><td class="num${String(r.value_mm).length > 9 ? ' long' : ''}">${esc(r.value_mm)}</td><td>${tag(r.basis)}</td></tr>`).join('');
+  document.querySelector('#tbl-b tbody').innerHTML = M.body.map(r =>
+    `<tr><td>${esc(r.measurement_zh)}</td><td>${r.direction}</td><td class="num${String(r.value).length > 9 ? ' long' : ''}">${esc(r.value)}</td><td>${tag(r.basis)}</td></tr>`).join('');
+  document.querySelector('#tbl-s tbody').innerHTML = M.trunk_segments.map(r =>
+    `<tr><td>${r.segment}（${r.region_zh}）</td><td class="num">${r.s_start_mm}–${r.s_end_mm}</td><td class="num">${r.length_sag_mm}</td><td class="num">${r.width_tr_mm}</td><td class="num">${r.height_mm}</td><td class="num">${r.ventral_flap_span_tr_mm}</td><td class="num">${r.dorsal_flap_span_tr_mm}</td><td class="num">${r.setal_blades_per_side}</td></tr>`).join('');
+  const csv = () => {
+    const q = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+    const rows = [['group','measurement','测量项','direction','value','unit','basis']];
+    M.h_element.forEach(r => rows.push(['H-element', r.measurement, r.measurement_zh, r.direction, r.value_mm, 'mm', r.basis]));
+    M.body.forEach(r => rows.push(['body', r.measurement, r.measurement_zh, r.direction, r.value, '', r.basis]));
+    M.trunk_segments.forEach(r => rows.push(['trunk segment ' + r.segment, 'length / width / height', '长 / 宽 / 高', 'sag. / tr. / -', `${r.length_sag_mm} / ${r.width_tr_mm} / ${r.height_mm}`, 'mm', 'inferred']));
+    rows.push(['scale bar', 'standard scale bar, 1 mm divisions', '标准比例尺', '-', 10, 'mm', '']);
+    return rows.map(r => r.map(q).join(',')).join('\n');
+  };
+  document.getElementById('b-copy').onclick = async () => {
+    const out = document.getElementById('copied');
+    try { await navigator.clipboard.writeText(csv()); out.textContent = '已复制。'; }
+    catch (e) { out.textContent = '浏览器不允许复制，请用下载。'; }
+  };
+  const max = 250;
+  const rows = [
+    {k:'头甲（复原）', n:'前刺按 2 倍复原', a:0, b:78.75, c:'var(--gold)', t:'78.8 mm'},
+    {k:'本模型全长', n:'头甲 × 2.2', a:0, b:173.25, c:'var(--accent)', t:'约 173 mm'},
+    {k:'按 Hurdia 比例', n:'头甲 × 1.5–2.5', a:118.1, b:196.9, c:'var(--teal)', t:'118–197 mm'},
+    {k:'Pahvantia hastata', n:'2018 年的体长估计', a:144, b:240, c:'var(--silver)', t:'144–240 mm'},
+    {k:'Elrathia kingii', n:'同层三叶虫成体', a:16, b:40, c:'#b59c7c', t:'16–40 mm'}
+  ];
+  document.getElementById('bars').innerHTML = rows.map(r =>
+    `<div class="row"><div class="key">${r.k}<small>${r.n}</small></div><div class="track"><div class="fill" style="left:${r.a/max*100}%;width:${(r.b-r.a)/max*100}%;background:${r.c};opacity:.85"></div><div class="val" style="left:${r.a/max*100}%">${r.t}</div></div></div>`).join('');
+  document.getElementById('strip').innerHTML = M.trunk_segments.map((r, i) => `<div class="${i < 3 ? 'n' : 'm'}" style="flex:${r.length_sag_mm}">${i + 1}</div>`).join('') + '<div class="t" style="flex:9">尾叶</div>';
+  setTimeout(() => { const s = document.getElementById('status'); if (s && s.textContent.startsWith('正在载入模型')) s.textContent = '3D 脚本库没能载入，请检查网络后刷新。'; }, 25000);
+}
+</script>
+
+<script type="module" src="./atlas-bundle.mjs"></script>
+</body>
+</html>

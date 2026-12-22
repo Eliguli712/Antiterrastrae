@@ -1,0 +1,27 @@
+#fossils,#changes,#bone-study{scroll-margin-top:3rem}
+#fossils .spec-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:18px 0 12px}
+#fossils .spec-pair article{margin:0;min-width:0}
+#fossils .spec-pair img{width:100%;height:auto;aspect-ratio:1.74;object-fit:contain;background:#fff;display:block;border-radius:8px;border:1px solid #25474b24;transition:filter .25s}
+#fossils a:hover img{filter:brightness(1.07)}
+#fossils .spec-pair h3{font:italic clamp(19px,2.2vw,25px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:7px 0 9px;overflow-wrap:anywhere;text-transform:none}
+#fossils .spec-pair p{font-size:13px;line-height:1.55;margin:7px 0}
+#fossils .spec-pair small,.fc-index{display:block;color:#536a75;font:11px/1.6 ui-monospace,monospace;letter-spacing:.055em;margin:12px 0 5px}
+#fossils .spec-pair a,#bone-study a{color:#145e62;text-decoration:underline;text-underline-offset:3px}
+#fossils .fc-index{border-top:1px solid #d9dce1;padding-top:11px}
+#changes{font:14px/1.45 system-ui;color:#1c3641;margin:22px 0 26px;border-block:1px solid #1a444938}
+#changes summary{padding:12px 0;cursor:pointer;font-weight:550;letter-spacing:.02em}
+#changes .unread,.new-label{border-radius:16px;padding:3px 8px;background:#d0efe7;color:#104942;font:600 10px/1.5 ui-monospace,monospace;letter-spacing:.08em;vertical-align:middle;margin-left:6px}
+#changes [hidden]{display:none!important}
+#changes .changes-list a{display:flex;align-items:center;justify-content:space-between;padding:8px 0;color:#1a4951;border-top:1px solid #284a571f;text-decoration:none}
+#changes a:hover{text-decoration:underline}
+#changes .wire{background:#0a2027;color:#bee8d9;border-radius:10px;padding:10px 15px;margin:12px 0 16px;font:12px/1.5 ui-monospace,monospace}
+#changes .wire a{color:#d7eddf;overflow-wrap:anywhere}
+#changes .wire code{display:block;color:#ffde9b;word-break:break-all;font:12px/1.4 ui-monospace,monospace;background:none;padding:7px 0}
+#changes .wire button,#changes .wire select{font:inherit;max-width:100%;cursor:pointer;color:#fff;background:#123641;border:1px solid #54807f;border-radius:4px;padding:6px;margin:4px 4px 4px 0}
+#changes .wire select{display:block;width:100%}
+#changes .morse{height:20px;display:block;overflow:hidden;white-space:nowrap;letter-spacing:1.5px;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+#changes .morse b{display:inline-block;color:#8ce6c9;font:14px/1.35 ui-monospace,monospace;animation:wire 65s linear infinite}
+@keyframes wire{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#changes .morse b{animation:none}}
+@media(max-width:650px){#fossils .spec-pair{grid-template-columns:1fr;gap:21px}}
+@media print{#changes{display:none}#fossils .spec-pair{break-inside:avoid}}

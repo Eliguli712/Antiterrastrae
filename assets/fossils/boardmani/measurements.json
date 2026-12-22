@@ -1,0 +1,403 @@
+{
+ "taxon": "Acanthopahvantia boardmani Lerosey-Aubril & Ortega-Hernandez, 2026",
+ "holotype": "MCZ.IP.206009 (isolated central carapace element), Wheeler Formation, Drumian, Utah",
+ "units": "mm",
+ "conventions": {
+  "sag.": "sagittal, measured along the body axis",
+  "exsag.": "exsagittal, parallel to the axis but off the midline",
+  "tr.": "transverse, measured across the body",
+  "s": "distance behind the tip of the restored anterior spine",
+  "axes_model": "y dorsal-up, z right; glTF file: +X anterior, +Y up, metres"
+ },
+ "scale_bar": {
+  "length_mm": 10,
+  "divisions_mm": 1,
+  "major_ticks_mm": [
+   0,
+   5,
+   10
+  ],
+  "style": "ten alternating black/white divisions with a thin frame; ticks below the bar at 0, 5 and 10 mm; labels 0 / 5 / 10 mm (unit on the last label only)",
+  "glTF_node": "scale_bar_10mm",
+  "note_zh": "标准古生物比例尺：10 mm，十个 1 mm 黑白相间分格，细边框；0、5、10 mm 处向下刻度，标注 0 / 5 / 10 mm（单位只写在最后一个）。glTF 节点名 scale_bar_10mm"
+ },
+ "h_element": [
+  {
+   "measurement": "central element, preserved length",
+   "direction": "sag.",
+   "value_mm": 63.0,
+   "basis": "paper",
+   "measurement_zh": "中央头甲 保存长",
+   "basis_zh": "论文实测"
+  },
+  {
+   "measurement": "central element, maximum width incl. lateral extensions",
+   "direction": "tr.",
+   "value_mm": 34.0,
+   "basis": "paper",
+   "measurement_zh": "中央头甲 最大宽（含后侧延伸）",
+   "basis_zh": "论文实测"
+  },
+  {
+   "measurement": "anterior sagittal spine, preserved length (1/4 of 63 mm)",
+   "direction": "sag.",
+   "value_mm": 15.75,
+   "basis": "paper ratio",
+   "measurement_zh": "前矢状刺 保存长（63 mm 的 1/4）",
+   "basis_zh": "论文比例"
+  },
+  {
+   "measurement": "anterior sagittal spine, restored length (2 x preserved, upper bound)",
+   "direction": "sag.",
+   "value_mm": 31.5,
+   "basis": "restored",
+   "measurement_zh": "前矢状刺 复原长（保存长 ×2，上限）",
+   "basis_zh": "复原"
+  },
+  {
+   "measurement": "anterior sagittal spine, basal width (1/3 main region width)",
+   "direction": "tr.",
+   "value_mm": 5.73,
+   "basis": "paper ratio",
+   "measurement_zh": "前矢状刺 基部宽（主区宽 1/3）",
+   "basis_zh": "论文比例"
+  },
+  {
+   "measurement": "main region length (0.6 of 63 mm)",
+   "direction": "sag.",
+   "value_mm": 37.8,
+   "basis": "paper ratio",
+   "measurement_zh": "主区 长（63 mm 的 0.6）",
+   "basis_zh": "论文比例"
+  },
+  {
+   "measurement": "main region width (length / 2.2)",
+   "direction": "tr.",
+   "value_mm": 17.18,
+   "basis": "paper ratio",
+   "measurement_zh": "主区 宽（长 ÷ 2.2）",
+   "basis_zh": "论文比例"
+  },
+  {
+   "measurement": "nuchal region length (0.15 of 63 mm)",
+   "direction": "sag.",
+   "value_mm": 9.45,
+   "basis": "paper ratio",
+   "measurement_zh": "颈区 长（63 mm 的 0.15）",
+   "basis_zh": "论文比例"
+  },
+  {
+   "measurement": "nuchal region width (measured on Fig. 1A3; text: < 2/3 of main width)",
+   "direction": "tr.",
+   "value_mm": 8.08,
+   "basis": "figure measurement",
+   "measurement_zh": "颈区 宽（图 1A3 量得；正文只说不足主区 2/3）",
+   "basis_zh": "论文图 1A3 量取"
+  },
+  {
+   "measurement": "central element, restored total length",
+   "direction": "sag.",
+   "value_mm": 78.75,
+   "basis": "restored",
+   "measurement_zh": "中央头甲 复原全长",
+   "basis_zh": "复原"
+  },
+  {
+   "measurement": "nuchal region, medial indentation depth (Fig. 1A3)",
+   "direction": "sag.",
+   "value_mm": 6.5,
+   "basis": "figure measurement",
+   "measurement_zh": "颈区 中凹深（图 1A3）",
+   "basis_zh": "论文图 1A3 量取"
+  },
+  {
+   "measurement": "posterior paired spines, width across tips (Fig. 1A3)",
+   "direction": "tr.",
+   "value_mm": 9.8,
+   "basis": "figure measurement",
+   "measurement_zh": "后缘一对尖刺 刺尖间宽（图 1A3）",
+   "basis_zh": "论文图 1A3 量取"
+  },
+  {
+   "measurement": "lateral extension tip, flattened fossil: distance behind preserved spine tip / half-width (Fig. 1A3)",
+   "direction": "-",
+   "value_mm": "53.2 / 17.3",
+   "basis": "figure measurement",
+   "measurement_zh": "后侧延伸刺尖 化石（压扁）：距保存刺尖 / 半宽（图 1A3）",
+   "basis_zh": "论文图 1A3 量取"
+  },
+  {
+   "measurement": "lateral extension tip, model life pose: s / half-width (swept back, V)",
+   "direction": "-",
+   "value_mm": "81.0 / 17.1",
+   "basis": "restored",
+   "measurement_zh": "后侧延伸刺尖 复原生活姿态：s / 半宽（后掠，V 形）",
+   "basis_zh": "复原"
+  },
+  {
+   "measurement": "central element, model maximum width incl. swept extensions",
+   "direction": "tr.",
+   "value_mm": 34.15,
+   "basis": "model choice",
+   "measurement_zh": "中央头甲 模型最大宽（含后掠延伸）",
+   "basis_zh": "模型取值"
+  }
+ ],
+ "body": [
+  {
+   "measurement": "total body length (H-element x 2.2; Hurdia range 1.5-2.5)",
+   "direction": "sag.",
+   "value": 173.25,
+   "basis": "inferred",
+   "measurement_zh": "全长（头甲 ×2.2；Hurdia 为 1.5–2.5 倍）",
+   "basis_zh": "推断"
+  },
+  {
+   "measurement": "frontal appendage, length along the curve",
+   "direction": "exsag.",
+   "value": 24.0,
+   "basis": "inferred",
+   "measurement_zh": "前附肢 沿弧线长",
+   "basis_zh": "推断"
+  },
+  {
+   "measurement": "frontal appendage, podomeres",
+   "direction": "-",
+   "value": 11,
+   "basis": "inferred",
+   "measurement_zh": "前附肢 肢节数",
+   "basis_zh": "推断"
+  },
+  {
+   "measurement": "frontal appendage, endites (longest to shortest)",
+   "direction": "-",
+   "value": "6.6 / 6.05 / 5.5 / 4.95 / 4.4",
+   "basis": "inferred",
+   "measurement_zh": "前附肢 内叶长（由长到短）",
+   "basis_zh": "推断"
+  },
+  {
+   "measurement": "oral cone, outer diameter",
+   "direction": "-",
+   "value": 8.6,
+   "basis": "inferred",
+   "measurement_zh": "口锥 外径",
+   "basis_zh": "推断"
+  },
+  {
+   "measurement": "oral cone plates (4 enlarged at right angles)",
+   "direction": "-",
+   "value": 32,
+   "basis": "literature (Peytoia/Hurdia type)",
+   "measurement_zh": "口锥 板片数（4 块大板呈直角排列）",
+   "basis_zh": "文献（Peytoia/Hurdia 型）"
+  },
+  {
+   "measurement": "eye, long axis",
+   "direction": "-",
+   "value": 4.9,
+   "basis": "inferred",
+   "measurement_zh": "复眼 长轴",
+   "basis_zh": "推断"
+  },
+  {
+   "measurement": "caudal blades",
+   "direction": "-",
+   "value": "2 pairs: 13.5 / 9.0",
+   "basis": "image (count: literature range 1-4)",
+   "measurement_zh": "尾叶",
+   "basis_zh": "参考图（对数按文献 1–4 对）"
+  },
+  {
+   "measurement": "P-element attachment: short anterior neck below the base of the anterior spine (s)",
+   "direction": "-",
+   "value": 34.5,
+   "basis": "inferred",
+   "measurement_zh": "P 元素接合点：前刺基部下方的短颈（位置 s）",
+   "basis_zh": "推断"
+  }
+ ],
+ "trunk_segments": [
+  {
+   "segment": 1,
+   "region": "neck",
+   "s_start_mm": 79.75,
+   "s_end_mm": 84.25,
+   "length_sag_mm": 4.5,
+   "width_tr_mm": 10.27,
+   "height_mm": 9.07,
+   "ventral_flap_span_tr_mm": 4.59,
+   "dorsal_flap_span_tr_mm": 5.02,
+   "setal_blades_per_side": 7,
+   "basis": "inferred",
+   "region_zh": "颈节"
+  },
+  {
+   "segment": 2,
+   "region": "neck",
+   "s_start_mm": 84.25,
+   "s_end_mm": 88.75,
+   "length_sag_mm": 4.5,
+   "width_tr_mm": 10.19,
+   "height_mm": 8.87,
+   "ventral_flap_span_tr_mm": 4.56,
+   "dorsal_flap_span_tr_mm": 5.0,
+   "setal_blades_per_side": 7,
+   "basis": "inferred",
+   "region_zh": "颈节"
+  },
+  {
+   "segment": 3,
+   "region": "neck",
+   "s_start_mm": 88.75,
+   "s_end_mm": 93.25,
+   "length_sag_mm": 4.5,
+   "width_tr_mm": 10.11,
+   "height_mm": 8.66,
+   "ventral_flap_span_tr_mm": 4.53,
+   "dorsal_flap_span_tr_mm": 4.99,
+   "setal_blades_per_side": 7,
+   "basis": "inferred",
+   "region_zh": "颈节"
+  },
+  {
+   "segment": 4,
+   "region": "mesotrunk",
+   "s_start_mm": 93.25,
+   "s_end_mm": 101.75,
+   "length_sag_mm": 8.5,
+   "width_tr_mm": 12.05,
+   "height_mm": 8.42,
+   "ventral_flap_span_tr_mm": 8.55,
+   "dorsal_flap_span_tr_mm": 10.0,
+   "setal_blades_per_side": 13,
+   "basis": "inferred",
+   "region_zh": "中段"
+  },
+  {
+   "segment": 5,
+   "region": "mesotrunk",
+   "s_start_mm": 101.75,
+   "s_end_mm": 110.25,
+   "length_sag_mm": 8.5,
+   "width_tr_mm": 15.23,
+   "height_mm": 8.13,
+   "ventral_flap_span_tr_mm": 10.58,
+   "dorsal_flap_span_tr_mm": 10.51,
+   "setal_blades_per_side": 13,
+   "basis": "inferred",
+   "region_zh": "中段"
+  },
+  {
+   "segment": 6,
+   "region": "mesotrunk",
+   "s_start_mm": 110.25,
+   "s_end_mm": 118.75,
+   "length_sag_mm": 8.5,
+   "width_tr_mm": 15.64,
+   "height_mm": 7.84,
+   "ventral_flap_span_tr_mm": 10.63,
+   "dorsal_flap_span_tr_mm": 10.58,
+   "setal_blades_per_side": 13,
+   "basis": "inferred",
+   "region_zh": "中段"
+  },
+  {
+   "segment": 7,
+   "region": "mesotrunk",
+   "s_start_mm": 118.75,
+   "s_end_mm": 127.25,
+   "length_sag_mm": 8.5,
+   "width_tr_mm": 13.54,
+   "height_mm": 6.96,
+   "ventral_flap_span_tr_mm": 9.01,
+   "dorsal_flap_span_tr_mm": 10.24,
+   "setal_blades_per_side": 13,
+   "basis": "inferred",
+   "region_zh": "中段"
+  },
+  {
+   "segment": 8,
+   "region": "mesotrunk",
+   "s_start_mm": 127.25,
+   "s_end_mm": 135.75,
+   "length_sag_mm": 8.5,
+   "width_tr_mm": 11.45,
+   "height_mm": 6.08,
+   "ventral_flap_span_tr_mm": 7.44,
+   "dorsal_flap_span_tr_mm": 9.91,
+   "setal_blades_per_side": 13,
+   "basis": "inferred",
+   "region_zh": "中段"
+  },
+  {
+   "segment": 9,
+   "region": "mesotrunk",
+   "s_start_mm": 135.75,
+   "s_end_mm": 144.25,
+   "length_sag_mm": 8.5,
+   "width_tr_mm": 9.35,
+   "height_mm": 5.19,
+   "ventral_flap_span_tr_mm": 5.94,
+   "dorsal_flap_span_tr_mm": 9.57,
+   "setal_blades_per_side": 13,
+   "basis": "inferred",
+   "region_zh": "中段"
+  },
+  {
+   "segment": 10,
+   "region": "mesotrunk",
+   "s_start_mm": 144.25,
+   "s_end_mm": 152.75,
+   "length_sag_mm": 8.5,
+   "width_tr_mm": 7.26,
+   "height_mm": 4.31,
+   "ventral_flap_span_tr_mm": 4.5,
+   "dorsal_flap_span_tr_mm": 9.24,
+   "setal_blades_per_side": 13,
+   "basis": "inferred",
+   "region_zh": "中段"
+  },
+  {
+   "segment": 11,
+   "region": "mesotrunk",
+   "s_start_mm": 152.75,
+   "s_end_mm": 161.25,
+   "length_sag_mm": 8.5,
+   "width_tr_mm": 5.16,
+   "height_mm": 3.43,
+   "ventral_flap_span_tr_mm": 3.12,
+   "dorsal_flap_span_tr_mm": 8.9,
+   "setal_blades_per_side": 13,
+   "basis": "inferred",
+   "region_zh": "中段"
+  }
+ ],
+ "figure_source": "Lerosey-Aubril & Ortega-Hernandez 2026, APP 71(4), Fig. 1A3 (interpretive drawing of holotype), 10 mm scale bar = 51 px; outline traced by image segmentation",
+ "conventions_zh": {
+  "sag.": "矢向：沿体轴中线测量",
+  "exsag.": "外矢向：平行体轴、不在中线上",
+  "tr.": "横向：垂直体轴测量",
+  "s": "到复原前刺尖端的距离"
+ },
+ "print_check": {
+  "file": "Acanthopahvantia_boardmani_v3_1to1.stl / .3mf",
+  "units": "mm",
+  "shells": 1,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "nonmanifold_vertices": 0,
+  "inconsistent_edges": 0,
+  "self_intersecting_pairs": 0,
+  "faces": 849228,
+  "volume_mm3": 13874.8,
+  "size_mm": [
+   173.8,
+   34.9,
+   28.2
+  ],
+  "wall_thickness_median_mm": 1.36,
+  "area_thinner_than_0.7mm_pct": 0.3,
+  "min_face_area_mm2": 0.00011
+ }
+}

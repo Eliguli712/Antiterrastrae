@@ -13,9 +13,11 @@
   <link rel="alternate" hreflang="zh-Hant" href="https://liveorca.com/cv-zh-hant">
   <link rel="alternate" hreflang="x-default" href="https://liveorca.com/">
   <link rel="stylesheet" href="./assets/portfolio/cv-locales.css?v=20261219">
-<link rel="stylesheet" href="/assets/portfolio/penrose.css?v=5">
-<script type="module" src="/assets/portfolio/penrose.mjs?v=5"></script>
+<link rel="stylesheet" href="/assets/portfolio/penrose.css?v=6">
+<script type="module" src="/assets/portfolio/penrose.mjs?v=6"></script>
 <link rel="stylesheet" href="/assets/portfolio/livyatan.css">
+<link rel="stylesheet" href="/assets/portfolio-lab/ledger.css">
+<script type="module" src="/assets/portfolio-lab/ledger.mjs"></script>
 </head>
 <body>
   <main class="cv-locale">
@@ -59,12 +61,32 @@
         <a href="./cv.md" hreflang="en" download>Markdown</a>
       </p>
     </header>
+<details id="changes"><summary>Neuigkeiten und Prüfsummen <span class="unread" hidden></span></summary><div class="changes-list"></div><details class="wire"></details></details>
     <section>
       <h2>3D-Voxelrekonstruktion in der Paläontologie</h2>
       <p>Für die digitale Rekonstruktion eines Megalodon-Zahns habe ich Mikro-CT-Daten mit einer Voxelgröße von 18 µm verarbeitet. Die interaktive Galerie enthält die 3D-Oberfläche und farbcodierte Spannungsfelder aus der Finite-Elemente-Analyse.</p>
       <p class="cv-locale-actions"><a href="/design/megalodon/gallery">Megalodon-Galerie öffnen</a></p>
     </section>
-    <section class="entry" id="livyatan-tooth">
+    <section id="fossils" aria-labelledby="fc-title">
+<h2 id="fc-title">Fossiliensammlung</h2>
+<p>Kambrium · Frühe Gliederfüßer</p>
+<div class="spec-pair">
+<article class="entry" id="acanthopahvantia">
+<a href="/assets/fossils/boardmani/atlas.html"><img loading="lazy" width="1072" height="580" src="/assets/fossils/boardmani-preview.jpg" alt="Acanthopahvantia boardmani · 3D"></a>
+<small>01　/　Radiodonta · Hurdiidae</small>
+<h3><i>Acanthopahvantia boardmani</i></h3>
+<p>Die Stacheln am Kopfschild stammen aus der Wheeler-Formation. Körper und Gliedmaßen sind nach verwandten Hurdiiden rekonstruiert.</p><p><a href="/assets/fossils/boardmani/atlas.html">3D-Rekonstruktion öffnen</a>　<a href="/assets/fossils/boardmani/models/Acanthopahvantia_boardmani_v3.glb" download>GLB</a></p>
+</article>
+<article class="entry" id="habelia">
+<a href="/assets/fossils/habelia.jpg"><img loading="lazy" width="2880" height="1716" src="/assets/fossils/habelia.jpg" alt="Habelia optata"></a>
+<small>02　/　Burgess-Schiefer · Habeliida</small>
+<h3><i>Habelia optata</i></h3>
+<p>Die Illustration zeigt den Übergang von den Mundwerkzeugen am Kopfschild zu den Laufbeinen.</p><p><a href="/assets/fossils/habelia.jpg">Originalillustration ansehen</a></p>
+</article></div>
+<p class="fc-index">Sammlungsgebiete　/　Dinocaridida · Radiodonta (Anomalocarididae, Hurdiidae) · Megacheira · Habeliida · Lobopodia</p>
+</section>
+<article class="entry" id="bone-study"><h3>Knochenarchitektur</h3><p>Bei fester Außenkontur verändern Last und Materialbudget die innere Tragstruktur eines zweidimensionalen Modells.</p><p><a href="/assets/portfolio-lab/bone.html">Topologielabor öffnen</a></p></article>
+<section class="entry" id="livyatan-tooth">
 <h2><i>Livyatan melvillei</i> · Spannungen an der Zahnspitze</h2>
 <p>Ich simulierte eine Last von 1.000 N an der Kronenspitze und fixierte die wurzelseitigen 20 % der Zahnlänge. Die maximale von-Mises-Spannung betrug an der Spitze 7,09 MPa und am Rand der Einspannung 17,01 MPa.</p>
 <details class="livyatan-method">

@@ -13,9 +13,11 @@
   <link rel="alternate" hreflang="zh-Hant" href="https://liveorca.com/cv-zh-hant">
   <link rel="alternate" hreflang="x-default" href="https://liveorca.com/">
   <link rel="stylesheet" href="./assets/portfolio/cv-locales.css?v=20261219">
-<link rel="stylesheet" href="/assets/portfolio/penrose.css?v=5">
-<script type="module" src="/assets/portfolio/penrose.mjs?v=5"></script>
+<link rel="stylesheet" href="/assets/portfolio/penrose.css?v=6">
+<script type="module" src="/assets/portfolio/penrose.mjs?v=6"></script>
 <link rel="stylesheet" href="/assets/portfolio/livyatan.css">
+<link rel="stylesheet" href="/assets/portfolio-lab/ledger.css">
+<script type="module" src="/assets/portfolio-lab/ledger.mjs"></script>
 </head>
 <body>
   <main class="cv-locale">
@@ -59,12 +61,32 @@
         <a href="./cv.md" hreflang="en" download>Markdown</a>
       </p>
     </header>
+<details id="changes"><summary>更新與檔案校驗 <span class="unread" hidden></span></summary><div class="changes-list"></div><details class="wire"></details></details>
     <section>
       <h2>古生物三維體素重建</h2>
       <p>我使用體素尺寸為 18 µm 的顯微電腦斷層掃描資料，對一枚巨齒鯊牙齒進行數位重建。互動展廳可查看三維表面及有限元素分析所得的應力分布。</p>
       <p class="cv-locale-actions"><a href="/design/megalodon/gallery">開啟巨齒鯊展廳</a></p>
     </section>
-    <section class="entry" id="livyatan-tooth">
+    <section id="fossils" aria-labelledby="fc-title">
+<h2 id="fc-title">化石收藏</h2>
+<p>寒武紀 · 早期節肢動物譜系</p>
+<div class="spec-pair">
+<article class="entry" id="acanthopahvantia">
+<a href="/assets/fossils/boardmani/atlas.html"><img loading="lazy" width="1072" height="580" src="/assets/fossils/boardmani-preview.jpg" alt="Acanthopahvantia boardmani · 3D"></a>
+<small>01　/　Radiodonta · Hurdiidae</small>
+<h3><i>Acanthopahvantia boardmani</i></h3>
+<p>旋轉觀察惠勒組頭甲的前刺和側刺。軀幹與附肢參照近緣赫德蝦類復原。</p><p><a href="/assets/fossils/boardmani/atlas.html">開啟三維復原</a>　<a href="/assets/fossils/boardmani/models/Acanthopahvantia_boardmani_v3.glb" download>GLB</a></p>
+</article>
+<article class="entry" id="habelia">
+<a href="/assets/fossils/habelia.jpg"><img loading="lazy" width="2880" height="1716" src="/assets/fossils/habelia.jpg" alt="Habelia optata"></a>
+<small>02　/　伯吉斯頁岩 · Habeliida</small>
+<h3><i>Habelia optata</i></h3>
+<p>沿頭甲邊緣觀察攝食附肢與步足的分化。此圖為復原插畫。</p><p><a href="/assets/fossils/habelia.jpg">查看原圖</a></p>
+</article></div>
+<p class="fc-index">收藏範圍　/　Dinocaridida · Radiodonta (Anomalocarididae, Hurdiidae) · Megacheira · Habeliida · Lobopodia</p>
+</section>
+<article class="entry" id="bone-study"><h3>骨組織與材料力學</h3><p>固定外輪廓，改變載荷和可用材料比例，觀察二維模型內部支撐結構的演化。</p><p><a href="/assets/portfolio-lab/bone.html">開啟拓撲最佳化實驗</a></p></article>
+<section class="entry" id="livyatan-tooth">
 <h2><i>Livyatan melvillei</i> · 利維坦鯨牙冠尖端應力分析</h2>
 <p>我在牙冠尖端施加了 1,000 N 的模擬載荷，固定靠近牙根的 20% 長度。冠尖區域的 von Mises 應力峰值為 7.09 MPa，固定邊界附近為 17.01 MPa。</p>
 <details class="livyatan-method">
@@ -85,7 +107,7 @@
       <p class="cv-locale-actions"><a href="/CetaceanPhylogeny/atlas?lang=zh">開啟鯨類演化圖譜</a> <a href="/CetaceanPhylogeny/paleomap?lang=zh&amp;extent=deep&amp;age=690">開啟古地理地圖</a></p>
     </section>
     <section class="entry" id="orca-game">
-<h2><a href="https://antiterrastrae.app/">Antiterrastrae 0.0.6 · NYU 虎鯨模擬器 ↗</a></h2>
+<h2><a href="https://antiterrastrae.app/">泛地引航 · Antiterrastrae 0.0.6 · NYU 虎鯨模擬器 ↗</a></h2>
 
 <p>這是我在紐約大學就讀期間獨立開發的遊戲。在虛構的海洋中，鯨群進入 800–1,000 公尺深的溫躍層「黑域」時，玩家可以透過新的感知層察覺大氣神經網絡。</p>
 </section>

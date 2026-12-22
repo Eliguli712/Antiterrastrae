@@ -31,33 +31,41 @@ function language(){
  tabs.forEach((b,i)=>b.textContent=source[i].textContent);
  label('asWhich','Bone or region','Knochen oder Bereich');label('asBack','Previous region','Voriger Bereich');label('asNext','Next region','Nächster Bereich');label('asMore','Zoom in','Vergrößern');label('asLess','Zoom out','Verkleinern');label('asPlot','Articulated skeleton. Use left and right to select, Enter to isolate.','Skelett. Pfeiltasten wählen einen Bereich, Eingabe stellt ihn frei.');
  $('asMethod').querySelector('summary').textContent=txt('How the joints were reconstructed','Zur Rekonstruktion der Gelenke');
- $('asMethod').querySelector('p').textContent=txt('This 2D study uses visible regions of the original 7.2 m walking plate. Each segment keeps its length as the spine bends, the shoulder blade pivots and the jaw opens. Angles follow the artist’s pose scripts. Joint centres and boundaries are estimates for a fictional animal. Overlapping bones and parts of the paws are grouped. The separate 5.1 m reaching plate above retains its own proportions.','Diese 2D-Studie verwendet die sichtbaren Bereiche der 7,2 m langen Gehfigur. Beim Beugen der Wirbelsäule, Drehen des Schulterblatts und Öffnen des Kiefers bleiben die Segmentlängen erhalten. Die Winkel folgen den Skripten des Entwurfs. Gelenkzentren und Grenzen sind für ein fiktives Tier geschätzt. Überlagerte Knochen und Teile der Pfoten sind gruppiert. Die separate 5,1-m-Tafel oben behält ihre Proportionen.');
+ $('asMethod').querySelector('p').textContent=txt('This 2D study uses visible regions of the original 7.2 m walking plate. Each segment keeps its length as the spine bends, the shoulder blade pivots and the jaw opens. The revised hindlimbs flex toward the head. Joint centres and boundaries are estimates for a fictional animal. Overlapping bones and parts of the paws are grouped. Only the original reaching plate retains the separate 5.1 m scale.','Diese 2D-Studie verwendet die sichtbaren Bereiche der 7,2 m langen Gehfigur. Beim Beugen der Wirbelsäule, Drehen des Schulterblatts und Öffnen des Kiefers bleiben die Segmentlängen erhalten. Die korrigierten Knie beugen sich kopfwärts. Gelenkzentren und Grenzen sind für ein fiktives Tier geschätzt. Überlagerte Knochen und Teile der Pfoten sind gruppiert. Nur die ursprüngliche Strecktafel verwendet die separate 5,1-m-Skala.');
  $('asWhich').replaceChildren(new Option(txt('Whole skeleton','Gesamtes Skelett'),-1),...parts.map((p,i)=>new Option(String(i+1).padStart(3,'0')+'   '+name(p),i)));
  status()
 }
 new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 function request(){if(visible&&!frameId)frameId=requestAnimationFrame(draw)}
 async function texture(){
- const token=++serial,m=new Image();m.decoding='async';m.src=root+'walk-'+(specimen?'mode1':'mode3')+'-en.png';await m.decode();if(token!==serial)return;
- // Masks contain source runs, never painted or invented hidden anatomy.
+ const token=++serial,m=new Image();m.decoding='async';m.src=root+'bind-'+(specimen?'mode1':'mode3')+'.png';await m.decode();if(token!==serial)return;
+ // Calibrated positions in plate space and packed texture offsets are distinct.
+ const spans=[];
  for(const p of parts){
   const c=p.c??document.createElement('canvas');c.width=p.w;c.height=p.h;
-  const b=c.getContext('2d');b.fillStyle='#fff';
-  for(let j=p.i;j<p.end;j+=3)b.fillRect(rows[j]-p.x,rows[j+1]-p.y,rows[j+2],1);
-  b.globalCompositeOperation='source-in';b.drawImage(m,p.x,p.y,p.w,p.h,0,0,p.w,p.h);p.c=c;
+  const b=c.getContext('2d');b.drawImage(m,p.X,p.Y,p.w,p.h,0,0,p.w,p.h);p.c=c;
+  const rgba=b.getImageData(0,0,p.w,p.h).data;
+  p.i=spans.length;
+  for(let y=0;y<p.h;y++){
+   let start=-1;
+   for(let x=0;x<=p.w;x++){
+    if(x<p.w&&rgba[4*(p.w*y+x)+3]>12){if(start<0)start=x}
+    else if(start>=0){spans.push(p.x+start,p.y+y,x-start);start=-1}
+   }
+  }
+  p.end=spans.length;
  }
+ rows=new Int32Array(spans);
  art=true;status();request()
 }
 async function start(){
  if(loading||art)return;loading=true;
  try{
-  const files=await Promise.all(['joints.json','regions.bin'].map(async n=>{const r=await fetch(root+n);if(!r.ok)throw Error(n);return r}));
-  data=await files[0].json();rig=makeRig(data);rows=new Uint16Array(await files[1].arrayBuffer());
-  let i=0;parts=data.parts.map(([en,de,key,x,y,w,h,count],id)=>{
-   const p={id,en,de,key,x,y,w,h,i,end:i+count*3,cx:(x+w/2)/data.scale,cy:(y+h/2)/data.scale};i=p.end;return p
-  });
+  const r=await fetch(root+'bind.json');if(!r.ok)throw Error('bind.json');
+  data=await r.json();rig=makeRig(data);
+  parts=data.parts.map(([en,de,key,x,y,w,h,X,Y],id)=>({id,en,de,key,x,y,w,h,X,Y,cx:(x+w/2)/data.scale,cy:(y+h/2)/data.scale}));
   const layer=p=>p.key[0]==='f'?0:p.key[0]==='n'?2:1;drawOrder=[...parts].sort((a,b)=>layer(a)-layer(b));
-  if(i!==rows.length)throw Error('Incomplete region table');
+
   await texture();language();canvas.dataset.ready=String(parts.length);$('asError').hidden=true
  }catch(e){$('asError').hidden=false;$('asError').textContent=txt('Could not load the study. Select Fit to retry.','Die Studie konnte nicht geladen werden. Mit Einpassen erneut versuchen.');console.error(e)}
  finally{loading=false}
