@@ -1,3 +1,4 @@
+import {jawPaperLegend} from './great-white-jaw-palette.js';
 import {contactEstimate,fixedContactResponse} from './great-white-jaw-contact.js';
 import {preloadJawReference,preloadJawTooth} from './great-white-jaw-assets.js';
 
@@ -15,6 +16,7 @@ const insertionOutput = section.querySelector('[data-jaw-insertion-output]');
 const display = section.querySelector('[data-jaw-display]');
 const field = section.querySelector('[data-jaw-stress]');
 const scale = section.querySelector('[data-jaw-scale]');
+field.style.setProperty('--jaw-paper-gradient',jawPaperLegend);
 const forceOutput = section.querySelector('[data-jaw-force]');
 const pick=name=>section.querySelector('[data-jaw-'+name+']');
 const camera=pick('camera'),detail=pick('detail'),input=pick('import'),unit=pick('unit'),alignment=pick('alignment');
@@ -185,7 +187,7 @@ async function initialize() {
  }
  const initialStress=display.value==='motion'?null:loadArchiveStress().catch(()=>null);
  const [{ default:createViewer },referenceBuffer,initialSamples] = await Promise.all([
-  import('./great-white-jaw-viewer.js'),preloadJawReference(),initialStress,
+  import('./great-white-jaw-viewer.js?v=paper-log-1'),preloadJawReference(),initialStress,
  ]);
  const viewer = createViewer(model,referenceBuffer);
  let startFrame=0,startProgress=0,animationFrame;
@@ -384,7 +386,7 @@ async function initialize() {
    viewer.showStress(metric,data);
    viewer.view(false,camera.value);
    field.dataset.measure=metric;
-   scale.value=metric==='s22'?'−22 · −4 · 0 · 4 · 22 MPa':'0 · 0.1 · 2 · 20 MPa';
+   scale.value=metric==='s22'?'−22 · −4 · 0 · 4 · 22 MPa':'0.001 · 0.01 · 0.1 · 1 · 10 · 100 MPa · logarithmic';
    field.hidden=false;
    loadState='ready';status.hidden=true;syncLabels();
   }catch(error){

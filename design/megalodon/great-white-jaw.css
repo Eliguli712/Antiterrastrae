@@ -25,7 +25,7 @@
 
 .great-white-jaw-stress{padding:.65rem;border:1px solid #37515c;border-radius:.4rem}
 .great-white-jaw-stress p{margin:0 0 .5rem}
-.jaw-stress-colors{height:.62rem;border-radius:3px;background:linear-gradient(90deg,#201a49,#3869be,#16b6a5,#ffd454)}
+.jaw-stress-colors{height:.62rem;border-radius:3px;background:var(--jaw-paper-gradient)}
 .great-white-jaw-stress[data-measure="s22"] .jaw-stress-colors{background:linear-gradient(90deg,#143875,#639bc4,#f1e9da,#f39a67,#9a251e)}
 
 .jaw-control-grid,.jaw-contact-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem .9rem}

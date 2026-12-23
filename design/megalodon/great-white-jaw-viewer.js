@@ -1,3 +1,4 @@
+import {jawPaperPalette,jawPaperStressBin} from './great-white-jaw-palette.js';
 import {jawField} from './great-white-jaw-field.js';
 import {sites as cusp,insertionAxis,installBoundaryStudy} from './great-white-jaw-fit.js';
 import * as THREE from './vendor/three.module.js';
@@ -344,14 +345,12 @@ export default function createViewer(host,buffer) {
  }
 
  let stressMesh;
- const stressStyles={
-  vonMises:{anchors:[0,.1,2,20],palette:[0x201a49,0x3869be,0x16b6a5,0xffd454]},
-  s22:{anchors:[-22,-4,0,4,22],palette:[0x143875,0x639bc4,0xf1e9da,0xf39a67,0x9a251e]},
- };
+ const signedAnchors=[-22,-4,0,4,22];
+ const signedColors=[0x143875,0x639bc4,0xf1e9da,0xf39a67,0x9a251e].map(hex=>new THREE.Color(hex));
+ const paperColors=jawPaperPalette.map(hex=>new THREE.Color(hex));
  function showStress(metric,samples){
   const stressMode=metric!=='motion';field.lock(stressMode||registrationMode);
   if(stressMode){
-   const {anchors,palette}=stressStyles[metric];
    const count=jawGeometry.index.count/3;
    if(samples.length!==count*2)throw new Error('Stress and boundary face counts differ');
    if(!stressMesh){
@@ -364,15 +363,17 @@ export default function createViewer(host,buffer) {
     scene.add(stressMesh);
    }
    const attr=stressMesh.geometry.getAttribute('color');
-   const colors=palette.map(hex=>new THREE.Color(hex));
    const color=new THREE.Color();
    const offset=metric==='s22'?count:0;
    for(let face=0;face<count;face++){
     const value=samples[offset+face];
-    const index=anchors.findIndex((bound,i)=>i&&value<=bound);
-    const high=index<0?anchors.length-1:index;
-    const proportion=THREE.MathUtils.clamp((value-anchors[high-1])/(anchors[high]-anchors[high-1]),0,1);
-    color.copy(colors[high-1]).lerp(colors[high],proportion);
+    if(metric==='vonMises') color.copy(paperColors[jawPaperStressBin(value)]);
+    else {
+     const next=signedAnchors.findIndex((bound,i)=>i&&value<=bound);
+     const high=next<0?signedAnchors.length-1:next;
+     const proportion=THREE.MathUtils.clamp((value-signedAnchors[high-1])/(signedAnchors[high]-signedAnchors[high-1]),0,1);
+     color.copy(signedColors[high-1]).lerp(signedColors[high],proportion);
+    }
     for(let i=0;i<3;i++)attr.setXYZ(3*face+i,color.r,color.g,color.b);
    }
    attr.needsUpdate=true;
