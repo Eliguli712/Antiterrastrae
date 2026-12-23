@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Megalodon · Native 3D mechanics</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="sitebar"><div class="identity"><span class="mark" aria-hidden="true"></span><span>LIVEORCA <i></i> MEGALODON</span></div><a href="https://liveorca.com/design/megalodon/gallery" target="_blank" rel="noreferrer">Original gallery ↗</a></header>
+<main>
+  <section class="masthead">
+    <div><h1>Native 3D mechanics</h1><p><em>Otodus megalodon</em> · Registered 18 µm micro-CT and whole-tooth ParOSol</p></div>
+    <dl class="metrics"><div><dt>Material voxels</dt><dd>967,429,317</dd></div><div><dt>Surface triangles</dt><dd>74,293,846</dd></div><div><dt>Displacement DOFs</dt><dd>2,947,655,649</dd></div></dl>
+  </section>
+  <section class="explorer" aria-label="Interactive specimen explorer">
+    <nav class="layers" aria-label="Model layers"><h2>Layers</h2>
+      <button type="button" data-layer="stress" aria-pressed="true"><i class="layer-dot stress"></i>Von Mises stress</button>
+      <button type="button" data-layer="boundary" aria-pressed="false"><i class="layer-dot boundary"></i>Boundary conditions</button>
+      <button type="button" data-layer="void" aria-pressed="false"><i class="layer-dot void"></i>Internal structures</button>
+      <button type="button" data-layer="tetra" aria-pressed="false"><i class="layer-dot tetra"></i>Voxel tetrahedra</button>
+      <button type="button" data-layer="triangles" aria-pressed="false"><i class="layer-dot triangles"></i>Surface triangles</button>
+      <button type="button" data-layer="dof" aria-pressed="false"><i class="layer-dot dof"></i>Degrees of freedom</button>
+      <p class="dataset" id="dataset">Reading native CT and Torch results…</p>
+    </nav>
+    <div class="scene">
+      <div id="viewport" role="application" aria-label="Rotatable three-dimensional megalodon specimen"></div>
+      <div class="scene-header"><span id="scene-label">Whole tooth</span><div class="view-buttons"><button type="button" id="front">Front</button><button type="button" id="side">Side</button><button type="button" id="reset">Fit</button></div></div>
+      <div class="scene-footer"><span id="scene-note">Drag to rotate · scroll to zoom</span><span id="axis-note">X / Y / Z · mm</span></div>
+      <p id="scene-error" class="scene-error" hidden></p>
+    </div>
+    <aside class="inspector" aria-label="Layer inspector">
+      <h2 id="layer-title">Von Mises stress</h2><p id="layer-description">Element stress on the registered porous tooth.</p>
+      <section id="legend" class="legend"><h3 id="legend-title">Stress (MPa)</h3><div id="legend-gradient"></div><div id="legend-ticks" class="ticks"></div></section>
+      <div id="slice-controls" class="controls">
+        <label class="check"><input type="checkbox" id="clipped"> Clip overview</label>
+        <label for="cut-axis">Cut plane</label><select id="cut-axis"><option value="x">X · sagittal</option><option value="y">Y · coronal</option><option value="z">Z · axial</option></select>
+        <div class="axis-value"><label for="cut-pos">Native voxel index</label><output id="cut-label" for="cut-pos">317</output></div><input type="range" id="cut-pos" min="0" max="746" value="317">
+      </div>
+      <label class="check path-control" id="path-controls" hidden><input type="checkbox" id="show-paths" checked> Show registered CT traces</label>
+      <div id="crop-controls" class="controls" hidden>
+        <label for="crop-x">Native crop origin (voxel indices)</label>
+        <div class="three-fields"><label>X<input type="number" id="crop-x" value="307" min="0"></label><label>Y<input type="number" id="crop-y" value="1120" min="0"></label><label>Z<input type="number" id="crop-z" value="1184" min="0"></label></div>
+        <div class="inline"><label for="crop-size">Side (voxels)</label><select id="crop-size"><option>8</option><option selected>16</option><option>24</option><option>32</option></select></div>
+        <button type="button" id="load-crop">Open exact crop</button><button type="button" id="save-crop" disabled>Download crop geometry</button>
+        <button type="button" id="back-whole" hidden>Show whole tooth</button>
+      </div>
+      <div id="triangle-controls" class="controls" hidden>
+        <label for="surface-file">Original surface bundle</label><select id="surface-file"></select>
+        <label for="surface-color">Surface color</label><select id="surface-color"><option value="50">Gallery archive · 5 cm</option><option value="100">Gallery archive · 10 cm</option><option id="surface-torch" value="stress" disabled>Torch block stress (MPa)</option></select>
+        <button type="button" id="load-all-triangles">Load all original triangles</button>
+        <button type="button" id="load-triangles">Load selected bundle</button>
+        <button type="button" id="release-triangles" hidden>Return to whole-tooth overview</button>
+        <progress id="surface-progress" max="74293846" value="0" aria-label="Original surface triangles loaded" hidden></progress>
+      </div>
+      <div id="selection" class="selection" aria-live="polite"></div>
+    </aside>
+  </section>
+  <section class="source-footer"><h2>Data and coordinate frame</h2><p id="source-info">Voxel coordinates use the registered solver frame in millimetres. Each occupied voxel can be drawn as six tetrahedra. The verified mechanics field uses the original Q1 hexahedral elements.</p><div class="downloads" id="downloads"></div><p class="credit">CT-derived archive and gallery reference colors by Eliguli Han · <a href="https://liveorca.com/design/megalodon/gallery#model-licence">CC BY 4.0 and source credits</a></p></section>
+</main>
+<script type="module" src="viewer.js"></script>
+</body></html>

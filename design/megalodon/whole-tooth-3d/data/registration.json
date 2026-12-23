@@ -1,0 +1,50 @@
+{
+  "distance_mm_quantiles": [
+    0.023520170241934608,
+    0.05710654706940571,
+    0.07177198643757608,
+    0.1686049241385622
+  ],
+  "source_force_N": [
+    -454.872000000204,
+    -109.65090194945725,
+    -13.381870660906026
+  ],
+  "source_moment_Nmm_at_origin": [
+    2268.149965242157,
+    -10276.851908959261,
+    7546.349974628378
+  ],
+  "projected_moment_Nmm_at_origin": [
+    2268.156407944947,
+    -10276.81186315114,
+    7546.237910113104
+  ],
+  "status": "registration_checked",
+  "force_moment_error_normalized_by_force_span": 4.901159460895979e-06,
+  "frozen_l0_cap_rules_reproduce_exact_a3_support": true,
+  "native_mask_sha256": "8a68259cc4c079eaef5ec604e60bea2de6bf8bf4ebb7d9499347651676e19bce",
+  "native_center_index_origin_xyz_mm": [
+    7.055999999999999,
+    1.3679999999999999,
+    1.3679999999999986
+  ],
+  "archive_cavity_shell_count": 803442,
+  "registered_traction_nodes": 127387,
+  "pressure_quadrature_samples": 37758,
+  "pressure_reference_area_mm2": 483.2867217011759,
+  "fixed_nodes": 5085108,
+  "fixed_nodes_by_lobe": [
+    2782595,
+    2302513
+  ],
+  "rigid_mode_constraint_rank": 6,
+  "source_a3_sha256": "87293337ca3bc929661b61a4053a0649cc84a8d48af43053dc379bf1f0f57016",
+  "source_l0_sha256": "eadff84cb332b2d099697b43fa54b5662c0f8e4218fdcab95954327b17e0b9ed",
+  "acceptance_limits_mm_q95_and_max": [
+    0.25,
+    0.75
+  ],
+  "acceptance_normalized_moment_error": 0.005,
+  "scope": "Prescribed A3 traction quadrature projected to exterior, axis-visible native Q1 faces with conservative tangential weights. Cut faces, enclosed voids and ray-occluded channel walls are excluded. The 1 MPa nominal pressure is defined on the frozen A3 patch."
+}

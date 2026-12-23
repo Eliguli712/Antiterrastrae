@@ -252,8 +252,8 @@ function updateDomain(){
   if(Number.isFinite(nativeHeight))note.textContent=`Native apicobasal tooth height ${nativeHeight.toFixed(2)} mm · ${Number(state.size.toFixed(3))} mm display model. The 1 mm ruler ticks start at zero on the intact tooth’s projected basal edge.`;
  }
  qa('[data-domain-size]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.domainSize)===state.size)));
- const status=q('#domainStatus');if(status)status.textContent='Awaiting solution · whole native porous tooth. Completed native tetrahedra: 0. Boundary displacement DOF lower bound: 113,855,097. Current stress colours are projections from the closed-solid proxy.';
- const dl=q('#nativeDomainNumbers');if(dl)dl.innerHTML=[['Selected height',state.size+' mm'],['Native faces','74,293,846'],['Native boundary vertices','37,951,699'],['Original material voxels','967,429,317'],['Closed native surface components','803,442'],['Boundary displacement DOFs · lower bound','≥113,855,097'],['Completed native tets','0']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+ const status=q('#domainStatus');if(status)status.textContent='The whole native porous tooth was solved on 967,429,317 Q1 hexahedra. Open the whole-tooth 3D viewer for that stress field. These archival stress colours are projections from the closed-solid A3 calculation.';
+ const dl=q('#nativeDomainNumbers');if(dl)dl.innerHTML=[['Selected height',state.size+' mm'],['Native faces','74,293,846'],['Native boundary vertices','37,951,699'],['Original material voxels','967,429,317'],['Closed native surface components','803,442'],['Total displacement DOFs · Q1','2,947,655,649'],['Free displacement DOFs · Q1','2,932,400,325']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 }
 const hasVoxelPlane=axis=>axis==='native'||axis==='oblique'||axis.startsWith('pca');
 function updatePlaneToggle(entry){

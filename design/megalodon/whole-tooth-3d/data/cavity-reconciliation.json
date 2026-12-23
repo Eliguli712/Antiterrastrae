@@ -1,0 +1,16 @@
+{
+  "status": "geometry_incidence_audited",
+  "voxel_inner_6_components": 930788,
+  "negative_3mf_shells": 803442,
+  "shell_minus_voxel_count": -127346,
+  "native_negative_shell_volume_mm3": 12.93686753400009,
+  "negative_shells_linked_to_multiple_6_components": 65486,
+  "negative_shells_with_closed_voxel_evidence": 803442,
+  "closed_6_components_linked_to_multiple_negative_shells": 0,
+  "closed_6_components_linked_to_any_negative_shell": 904531,
+  "closed_6_components_touching_outer_shell_count": 26257,
+  "negative_shells_touching_exterior_voxel_label": 0,
+  "non_native_edge_vertices_skipped": 386851,
+  "native_edge_vertices_without_two_sample_evidence": 0,
+  "convention": "Voxel air joins across faces. Rigid CT registration maps exact 0.5 isosurface-edge vertices to their adjacent solid and void samples. Skipped non-edge vertices are reported."
+}

@@ -204,7 +204,7 @@ if (hash === '#study' || fullGalleryEntry) {
 }
 
 // Keep the entry dialog responsive even while downloading the 3D module and its dependencies.
-import('./native-app-r15.js?v=40').then(() => {
+import('./native-app-r15.js?v=41').then(() => {
   if (!dialog.open && studyAnchors.has(location.hash)) {
     document.querySelector(location.hash)?.scrollIntoView({block: 'start'});
   }

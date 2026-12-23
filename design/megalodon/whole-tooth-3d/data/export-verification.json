@@ -1,0 +1,37 @@
+{
+  "verified_solver_job": 27659146,
+  "verified_export_job": 27713154,
+  "export_state": "27713154|COMPLETED|00:05:04|0:0",
+  "transport_archives": {
+    "preview": {
+      "sha256": "d6d7291b733a17d75312e3ff45e81586082c594f6a3d91149cee7756cc4950d3",
+      "bytes": 5896778
+    },
+    "full": {
+      "sha256": "d8be1a25d14b980ddb1559806963ec01c5c1406c98bcaed96a17c575a2a983c3",
+      "bytes": 1064808
+    }
+  },
+  "filled_blocks": 35922,
+  "block_width_voxels": 32,
+  "counts": {
+    "occupied_voxels": 967429317,
+    "nodes": 982551883,
+    "active_dofs": 2947655649,
+    "free_dofs": 2932400325,
+    "loaded_dofs": 382161,
+    "constrained_dofs": 15255324,
+    "visual_tetrahedra": 5804575902,
+    "voxel_boundary_triangles": 75129696
+  },
+  "original_surface_triangles": 74293846,
+  "original_surface_bundles": 75,
+  "verified_ct_path_samples": 41936,
+  "fixed_and_loaded_slabs_verified": 109,
+  "maximum_von_mises_MPa": 4361.26060543006,
+  "applied_resultant_N": [
+    -454.8719998506051,
+    -109.65090191197795,
+    -13.381870675997416
+  ]
+}

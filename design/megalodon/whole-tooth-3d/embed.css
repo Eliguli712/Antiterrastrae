@@ -1,0 +1,17 @@
+.whole-tooth-launch summary {
+  cursor: pointer;
+  font-weight: 700;
+  width: fit-content;
+  padding: .5rem 0;
+}
+.whole-tooth-launch iframe {
+  display: block;
+  width: 100%;
+  height: clamp(720px, 90vh, 970px);
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  background: #f5f2e9;
+}
+.whole-tooth-launch iframe[hidden] {
+  display: none;
+}
