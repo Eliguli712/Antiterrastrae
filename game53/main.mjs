@@ -1,10 +1,14 @@
+import {installHuntCoach} from './hunt-coach.mjs';
+let coach;
+import {installMusic} from './music.mjs';
+import './identity.mjs';
 import {installNoetic} from './noetic.mjs';
 let drawNoetic;
 import {flightHud} from './flight-hud.mjs';
 import {setupEvolutionLab} from './evolution-lab.mjs';
 import {setupHistology} from './histology.mjs';
 import {installMap} from './navigation.mjs';
-import {installForage} from './forage.mjs';
+
 import {connectPod} from './channel.mjs';
 import {perception} from './perception.mjs';
 let senses,channel,breach=false,mediumFilter,mediumGain,lastEncounter;
@@ -27,11 +31,13 @@ function silence(next){
  try{localStorage.setItem('pelagic.quiet',String(next))}catch{}
  preferences();sound()
 }
+const updateMusic=installMusic();
 for(const id of ['silent','silentLaunch'])$(id).onchange=e=>silence(e.target.checked);
 try{silence(localStorage.getItem('pelagic.quiet')==='true')}catch{}
 function sound(){
  if(!started||muted){
   if(bus){bus.gain.cancelScheduledValues(ctx.currentTime);bus.gain.setValueAtTime(0,ctx.currentTime)}
+  updateMusic(ctx,bus,voyage?.s,false);
   return;
  }
  if(!window.AudioContext)return;
@@ -48,6 +54,7 @@ function sound(){
   }
  }
  ctx.resume().catch(()=>{});bus.gain.setTargetAtTime(muted||!started?0:.31,ctx.currentTime,.42);
+ updateMusic(ctx,bus,voyage?.s,started&&!muted);
 }
 function ping(back=false){
  if(!ctx||muted)return;
@@ -72,7 +79,7 @@ function down(k){
  const t=performance.now();active();
  if(k==='Space'&&!keys.has(k))spaceDown=t;
  if(!keys.has(k)&&k!=='Space'){if(t-(presses.get(k)??-999)<335){if(['KeyW','ArrowUp'].includes(k)&&voyage.s.breachReady)breach=true;else if(voyage.s.breachAge<0&&!voyage.s.entry)rewind();presses.delete(k)}else presses.set(k,t)}
- if(!keys.has(k)){if(k==='KeyV'){channel.menu();return}if(k==='KeyF')channel.aim();else senses?.choose(k)}
+ if(!keys.has(k)){if(k==='KeyV'){channel.menu();return}if(k==='KeyR'){coach?.lift();return}if(k==='KeyF')channel.aim();else senses?.choose(k)}
  keys.add(k);
 }
 function release(){keys.clear();presses.clear();spaceDown=-1;breach=false;breatheOnce=false}
@@ -104,10 +111,10 @@ function tick(now){
  if(!paused()&&!document.hidden){
   if(keys.size)active();
   const is=(a,b)=>keys.has(a)||keys.has(b),s=voyage.s;
-  voyage.tick(dt,{...channel.inputs(),breach,up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('KeyB'),breatheOnce,dash:spaceDown>=0&&keys.has('Space')&&now-spaceDown>=holdThreshold,charge:is('ShiftLeft','ShiftRight'),roll:Number(keys.has('KeyE'))-Number(keys.has('KeyQ')),idle:Math.max(0,(now-lastAction)/1000)});
+  voyage.tick(dt,{...channel.inputs(),breach,up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('KeyH'),breatheOnce,dash:spaceDown>=0&&keys.has('Space')&&now-spaceDown>=holdThreshold,charge:is('ShiftLeft','ShiftRight'),roll:Number(keys.has('KeyE'))-Number(keys.has('KeyQ')),idle:Math.max(0,(now-lastAction)/1000)});
   breach=false;breatheOnce=false;preferences();senses.update();flightHud(s);
   scene.render(s,dt,s.trail);
-  channel.update(now);drawNoetic?.(now);
+  channel.update(now);coach.tick();updateMusic(ctx,bus,s,!muted);drawNoetic?.(now);
   const lens=s.lensField;
   if(ctx&&mediumGain){
    const a=lens?.absorb||0;
@@ -139,13 +146,18 @@ $('dive').onclick=()=>{
 async function init(){
  setupEvolutionLab();setupHistology();
  const ocean=loadOcean();
- await ocean;$('loading').value=1;show('ready','已载入 6,485,401 个古地形节点');voyage=createVoyage();installForage(voyage,notice,active,installMap(voyage,open,notice,ping));
+ await ocean;$('loading').value=1;show('ready','已载入 6,485,401 个古地形节点');voyage=createVoyage();installMap(voyage,open,notice,ping);
  preferences();$('loading').value=2;show('enter','准备下潜');
  const q=new URLSearchParams(location.search);
  if(q.has('lon')&&q.has('lat'))voyage.navigate(+q.get('lon'),+q.get('lat'));
  scene=await seaWindow($('sea'),voyage.s,()=>import('./scene.mjs'),notice);
  senses=perception(voyage,scene,notice,()=>[ctx,muted?null:bus],open,active);
- channel=connectPod(voyage,scene,notice,()=>[ctx,muted?null:bus],open,active,senses);
+ channel=connectPod(voyage,scene,notice,()=>[ctx,muted?null:bus],open,active,senses,source=>{
+  if(!started||paused()||voyage.s.rewind)return;
+  active();breatheOnce=true;$('sea').dataset.airTap=source;
+  notice(voyage.s.depth>.48?'上浮换气':'换气中')
+ });
+ coach=installHuntCoach(voyage.s,channel,active);
  drawNoetic=installNoetic(voyage,open,notice,active,ping);
  $('loading').value=3;grounded=true;$('dive').disabled=false;show('enter','开始下潜');show('ready',$('sea').dataset.renderer==='2d'?'轻量游动视图 · 下潜后可重试 3D':'空格呼吸　·　方向键游动　·　联络后双击回溯');
 }

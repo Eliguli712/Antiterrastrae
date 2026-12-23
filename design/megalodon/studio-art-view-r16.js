@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import {ModelViewer} from './viewer.js';
+import {ModelViewer} from './viewer.js?v=matrix1';
+import {supportMaterials} from './studio-matrix.js';
 import {cadRuler} from './cad-palaeo-ruler-r14.js?v=1';
 import {isStudioStressFinish,loadStudioFinish} from './studio-stress-finish.js?v=2';
 
-const modelURL='https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/5d5316eba77b04e9cea85228a942224c0d087960/assets/model.json';
+const modelURL=new URL('./assets/model.json',import.meta.url);
 const rulerURL='https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/37ea516b75facd7dacbaacb332c4b5c522d15ad1/assets/palaeo-ruler-r14/Palaeontological_Ruler_50mm.json';
 async function getJSON(url){
  const response=await fetch(url);
@@ -62,6 +63,7 @@ export async function mountStudioArt(container,{onCapMove=()=>{}}={}){
  });
  viewer.main.material=viewer.cap.material=glass;
  viewer.clear.dispose();
+ const selectSupport=supportMaterials(THREE,viewer.main,viewer.cap,glass);
  viewer.scene.traverse(object=>{
   if(object.isMesh&&object.geometry.type==='PlaneGeometry')object.visible=false;
   if(object.isLight)object.intensity=object.isHemisphereLight?.35:.95;
@@ -243,6 +245,7 @@ export async function mountStudioArt(container,{onCapMove=()=>{}}={}){
    else stopCapDrag();
   },
   reset,
+  setSupportFinish(mode){selectSupport(mode);invalidate()},
   setCapMode,
   resetCap,
   setCap:setCapDistance,

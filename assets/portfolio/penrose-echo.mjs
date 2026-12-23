@@ -103,19 +103,21 @@ export function settings(root,options,fire,refresh){
  root.querySelector('.penrose-control').insertBefore(bar,root.querySelector('.penrose-hint'));
  const panel=document.createElement('div');panel.className='echo-panel';panel.id='wave-controls';panel.hidden=true;
  panel.innerHTML='<div><strong>'+t[2]+'</strong><button type="button" data-close aria-label="'+t[12]+'">×</button></div><label><input type="checkbox" name="plate">'+t[3]+'</label><label><input type="checkbox" name="back">'+t[4]+'</label>'+['speed','sustain','strength'].map((k,i)=>'<label class="echo-knob">'+t[5+i]+'<output></output><input name="'+k+'" type="range" min="'+[.45,0,.15][i]+'" max="'+[2.4,1,1.5][i]+'" step=".05"></label>').join('')+'<label>'+t[8]+'<select name="color">'+t.slice(9,12).map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></label><button data-pulse type="button">'+t[1]+'</button>';
+ const geo={en:['Tile density','Coarse','Classic','Fine','Spin'],zh:['铺砌密度','疏','标准','密','自转'],de:['Kacheldichte','Grob','Standard','Fein','Drehung'],el:['Πυκνότητα','Αραιή','Κλασική','Πυκνή','Περιστροφή']}[document.documentElement.lang.slice(0,2)]||['Tile density','Coarse','Classic','Fine','Spin'];
+ panel.querySelector('[data-pulse]').insertAdjacentHTML('beforebegin','<label>'+geo[0]+'<select name="detail">'+geo.slice(1,4).map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label><label class="echo-knob">'+geo[4]+'<output></output><input name="spin" type="range" min="-18" max="18" step="1"></label>');
  root.append(panel);
  const trigger=bar.querySelector('[data-waves]'),close=panel.querySelector('[data-close]'),fields=[...panel.querySelectorAll('input,select')];
  const key='liveorca.penrose.v2',defaults={...options};
  function toggle(open){panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(open)close.focus({preventScroll:true});else trigger.focus({preventScroll:true})}
  const sync=()=>{for(const el of fields){
   if(el.type==='checkbox')el.checked=options[el.name];else el.value=options[el.name];
-  if(el.type==='range')el.previousElementSibling.value=el.name==='speed'?Number(el.value).toFixed(2)+'×':Math.round(100*el.value)+'%'
+  if(el.type==='range')el.previousElementSibling.value=el.name==='spin'?el.value+'°/s':el.name==='speed'?Number(el.value).toFixed(2)+'×':Math.round(100*el.value)+'%'
  }root.dataset.plate=options.plate?'on':'off';root.dataset.background=options.back?'on':'off'};
  function save(){sync();try{localStorage.setItem(key,JSON.stringify(options))}catch{}}
  try{const stored=JSON.parse(localStorage.getItem(key));if(stored)for(const el of fields){
   const v=stored[el.name];if(el.type==='checkbox'&&typeof v==='boolean')options[el.name]=v;
   else if(el.type==='range'&&Number.isFinite(v))options[el.name]=Math.max(+el.min,Math.min(+el.max,v));
-  else if(el.name==='color'&&[0,1,2].includes(v))options.color=v
+  else if((el.name==='color'||el.name==='detail')&&[0,1,2].includes(v))options[el.name]=v
  }}catch{}
  if(!options.plate&&!options.back)options.plate=true;sync();
  trigger.onclick=()=>toggle(panel.hidden);close.onclick=()=>toggle(false);bar.querySelector('[data-fire]').onclick=fire;

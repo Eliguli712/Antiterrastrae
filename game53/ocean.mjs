@@ -1,6 +1,7 @@
 // 15 Ma · PALEOMAP, Scotese & Wright (2018), CC BY 4.0. See ocean-data/source.json.
 const width=3601,height=1801;
 let dem, pending;
+export const oceanReady=()=>!!dem;
 export const wrapLon=x=>x-360*Math.floor((x+180)/360);
 export function loadOcean(){
   if(dem)return Promise.resolve(dem);

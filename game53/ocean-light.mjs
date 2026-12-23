@@ -5,6 +5,18 @@ function weatherUniforms(U){
  U.weatherFront??={value:new T.Vector4()};
  U.weatherSky??={value:new T.Vector4(0,0,1,1)};
 }
+// Three dispersive wave trains in the swimmer's horizontal frame. Reflect
+// from the analytic slope and fade sub-pixel wave trains towards the horizon.
+const waveShader=`
+ vec3 wavesAt(vec2 pos,float range){
+  vec2 d=windSea.xy,b=vec2(-d.y,d.x);
+  vec2 k=d*.273182,k2=(d*.889+b*.458)*.537024,k3=(d*.62-b*.785)*1.532484;
+  vec3 f=vec3(dot(pos,k),dot(pos,k2)+.83,dot(pos,k3)+4.12)-swellPhases;
+  vec3 A=vec3(.61,.25,.098)*windSea.w*(1.-smoothstep(vec3(72.,44.,17.),vec3(168.,111.,63.),vec3(range)));
+  vec3 C=A*cos(f);
+  return vec3(dot(A,sin(f)),k*C.x+k2*C.y+k3*C.z);
+ }
+`;
 const quad=`varying vec2 q;
 void main(){q=uv;gl_Position=vec4(position.xy,1.,1.);}`;
 export function atmosphere(U,common){
@@ -14,6 +26,7 @@ export function atmosphere(U,common){
  uniform float aspect,angle,crossing,waterline;
  uniform mat3 basis;
  ${skyShader}
+ ${waveShader}
  float stars(vec2 p,float layer){
   vec2 a=p*vec2(118.,90.)*layer;
   vec2 cell=floor(a);
@@ -83,6 +96,13 @@ export function atmosphere(U,common){
   band=mix(band,band*(.42+tex*.94)+vec3(.63,.87,.80)*reflection*(.58+glow),surface);
   float fold=1.-smoothstep(.0,.073,abs(tex-.56));
   band+=surface*fold*fold*vec3(.33,.40,.37)*(.45+.65*glow);
+  if(D.y>.018&&depth<76.){
+   float reach=max(.1,depth-cameraPosition.y)/D.y;
+   vec3 sw=wavesAt(cameraPosition.xz+D.xz*reach+vec2(travel,0.)-waterDrift.xy,reach);
+   float focusing=smoothstep(.015,.29,dot(D.xz,sw.yz));
+   band*=1.+(.36*focusing-.095*sw.x)*surface;
+  }
+  band*=1.-(.26*weatherFront.y+.15*stormBand.w)*exp(-depth/74.);
   vec3 c=band*shade+vec3(.003,.012,.031)*night;
   c=mix(c,c*vec3(.69,.82,1.36),night*.85);
   // Above the water the sun and stars replace the underwater scattering field.
@@ -95,7 +115,14 @@ export function atmosphere(U,common){
    float sunDisk=length((uv-vec2(light.x,min(1.14,airHorizon+.159)))*vec2(aspect,1.));
    airSky+=vec3(1.,.78,.37)*(.82*exp(-sunDisk*10.)+.85*(1.-smoothstep(.025,.029,sunDisk)));
    vec2 cloudplane=vec2(uv.x*2.85+.017*t+angle*.6,height*9.2+1.33);
+   cloudplane+=windSea.xy*(.015+.034*windSea.z)*t;
    float vapour=cloud(cloudplane+vec2(.15*noise(cloudplane*2.3),.21*noise(cloudplane+t*.012)));
+   if(abs(stormBand.z)>.02){
+    vec2 dome=D.xz/max(.12,D.y+.38)-stormBand.xy*.84;
+    float phase=atan(dome.y,dome.x)+sign(stormBand.z)*(3.4*log(1.+length(dome))-.11*t);
+    float spiral=pow(.5+.5*cos(3.*phase+2.*vapour),3.);
+    vapour=mix(vapour,.30+.54*vapour+.29*spiral,abs(stormBand.z));
+   }
    float cloudEdge=smoothstep(.52,.63,vapour)*smoothstep(.021,.10,height);
    airSky=mix(airSky,vec3(.13,.29,.38)+vec3(.91,.72,.54)*(1.-smoothstep(.59,.82,vapour)),.64*cloudEdge);
    airSky+=vec3(.98,.63,.29)*exp(-sunDisk*4.)*max(0.,.56-vapour);
@@ -110,7 +137,9 @@ export function atmosphere(U,common){
    airSky=mix(dark,airSky,sun);
    vec3 rainCloud=mix(vec3(.029,.055,.09),vec3(.23,.32,.41),sun)
      *(.65+.98*(1.-vapour)+.49*exp(-height*11.));
+   rainCloud*=1.-.34*stormBand.w-.23*abs(stormBand.z);
    airSky=mix(airSky,rainCloud,.94*overcast);
+   airSky+=vec3(.18,.25,.27)*stormBand.w*exp(-height*8.);
    float below=max(.002,horizon-y);
    vec2 wavefield=vec2(d.x*.56/below+travel*.43,t*.36+.67/below);
    float water=cloud(wavefield+noise(wavefield*.41+t*.25));
@@ -157,6 +186,7 @@ export function refraction(U,renderer,common){
  uniform mat3 basis;
  uniform sampler2D linearDepth,historyLight;
  ${rainShader}
+ ${waveShader}
  float distanceAt(vec2 point){
   float z=texture2D(linearDepth,point).r;
   return 9./max(.05,180.-z*179.95);
@@ -252,17 +282,28 @@ export function refraction(U,renderer,common){
    float delta=horizon-q.y;
    vec3 cameraRay=basis*vec3((uv-.5)*vec2(aspect,1.)*optic.y,-1.);
    float surfaceAt=optic.x/max(.0001,-cameraRay.y);
+   vec2 seaOrigin=cameraPosition.xz+vec2(travel,0.)-waterDrift.xy;
+   vec3 waveSlope=vec3(0.);
+   if(cameraRay.y<-.0001&&optic.x>0.){
+    // One predictor and a corrected intersection, bounded near grazing rays.
+    waveSlope=wavesAt(seaOrigin+cameraRay.xz*min(180.,surfaceAt),surfaceAt);
+    surfaceAt=max(.05,optic.x-waveSlope.x)/(-cameraRay.y);
+    waveSlope=wavesAt(seaOrigin+cameraRay.xz*min(180.,surfaceAt),surfaceAt);
+    surfaceAt=max(.05,optic.x-waveSlope.x)/(-cameraRay.y);
+   }
    float eyeZ=distanceAt(uv);
    float underwater=smoothstep(-.10,.09,(eyeZ-surfaceAt)*max(.01,-cameraRay.y));
    float wetRay=step(.0,optic.x)*step(cameraRay.y,-.0001)*underwater;
    float skyOffset=max(.01,-cameraRay.y);
    vec2 swells=cameraRay.xz*min(180.,max(.2,surfaceAt));
-   swells+=vec2(travel*.51,t*.52);
+   swells+=seaOrigin-windSea.xy*t*.29;
    float distant=smoothstep(16.,96.,surfaceAt);
    float chopA=noise(swells*vec2(.61,.92)+vec2(t*.69,0.));
    float chopB=noise(swells*vec2(2.17,3.9)+chopA*1.67+vec2(-t*.38,t*.61));
    chopA=mix(chopA,.52,.78*distant);chopB=mix(chopB,.5,.82*distant);
-   vec3 waveN=normalize(vec3((chopA-.5)*.22,1.,(chopB-.5)*.14));
+   vec2 capillary=(vec2(chopA,chopB)-.5)*vec2(.23,.17)*(.64+windSea.z*1.63);
+   vec2 normalXZ=capillary-waveSlope.yz;
+   vec3 waveN=normalize(vec3(normalXZ.x,1.,normalXZ.y));
    vec3 mirrorRay=reflect(normalize(cameraRay),waveN);
    float sunx=.64+.197*sin(angle+.2)+.017*sin(t*.075);
    float shine=exp(-abs(uv.x-sunx)*aspect*10.)*sun;
@@ -275,7 +316,18 @@ export function refraction(U,renderer,common){
    float spark=smoothstep(.46,.80,chopB*.55+.45*chopA);
    tide+=vec3(.94,.68,.41)*shine*(.096+spark*(.63+thinBand));
    tide+=vec3(.59,.80,.84)*smoothstep(.72,.92,chopB*.72+chopA*.28)*.38;
-   tide*=1.-.40*weatherFront.y;
+   // Whitecaps concentrate at steep wind-facing crests, especially over
+   // shallows. Blue-green light penetrates the thin crest before it breaks.
+   float steep=length(waveSlope.yz);
+   float crestLight=smoothstep(.07,.55,waveSlope.x+.17*steep);
+   float foamMask=crestLight*smoothstep(.39,.84,.41*chopA+.49*chopB+.46*steep+.16*waterDrift.z);
+   float scatterBlue=clamp(.29-.5*dot(waveN,normalize(-cameraRay)),.0,.8);
+   tide*=1.-.49*weatherFront.y;
+   tide+=vec3(.018,.16,.13)*crestLight*(.32+.68*sun);
+   tide+=vec3(.041,.075,.06)*waterDrift.z*(1.-distant);
+   tide+=vec3(.14,.27,.31)*scatterBlue;
+   tide+=vec3(.84,.94,.99)*foamMask*(.28+.54*windSea.z)*(.26+.74*sun);
+   tide+=vec3(.99,.89,.71)*pow(max(.0,mirrorRay.y),10.)*.12*sun;
    if(weatherFront.z>.001){
     // The narrow reflected band breaks across each wave normal.
     float shimmer=exp(-abs(mirrorRay.y-.16)*8.)*(.25+.75*chopB);

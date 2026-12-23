@@ -180,6 +180,7 @@ function discMap(canvas,lon,lat,heading,trail,o){
  const disc=()=>{ctx.beginPath();ctx.arc(ox,oy,radius*f,0,Math.PI*2)};
  disc();ctx.strokeStyle='#9cffee';ctx.lineWidth=1.4;ctx.shadowBlur=14;ctx.shadowColor='#61ceff';ctx.stroke();ctx.shadowBlur=0;ctx.clip();
  ctx.drawImage(cache.disc,0,0,cw,ch);
+ if(o.circulation&&f===1)o.circulation(ctx,point,geographic,cw,ch);
  function curve(coords,color,width){
   let prev;ctx.beginPath();
   for(const [a,b] of coords){const xy=point(a,b);
@@ -243,6 +244,7 @@ export function drawMap(canvas,lon,lat,heading=0,trail=[],options={}){
  }else g.drawImage(state.grid,left,top,2*scale,scale);
  const point=(l,p)=>{const [x,y]=project(l,p,central);return [ox+x*scale/(2*root),oy-y*scale/(2*root)]};
  const geographic=(x,y)=>unproject((x-ox)*2*root/scale,(oy-y)*2*root/scale,central);
+ if(options.circulation)options.circulation(g,point,geographic,cw,ch);
  if(zoom>1.35&&options.detail){
   const delta=zoom<3?15:zoom<7?10:zoom<14?5:2;
   g.beginPath();

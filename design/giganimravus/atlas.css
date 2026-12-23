@@ -24,3 +24,5 @@ body:has(dialog[open]){overflow:hidden}dialog{padding:0;border:0;border-radius:6
 @media(max-width:475px){#renderings{display:grid;grid-template-columns:auto auto;gap:2px}#renderings button{min-height:38px}#edition button{font-size:12px;padding:8px}#plates figcaption{gap:6px 8px}#bodyFile{font-size:12px}}
 /* Reserve the header and scale of the plate for its printed annotations. */
 #mainArt .enlarge{top:54%;right:1%;transform:translateY(-50%)}
+
+#coat[hidden]{display:none}#coat button[aria-pressed=true]{background:#102734;color:#fff}#coat button{min-height:40px}

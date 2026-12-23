@@ -29,7 +29,17 @@ const translations = {
   studioStressSource: ['Field provenance', 'Herkunft des Feldes', 'Προέλευση πεδίου'],
   studioStressLoading: ['Loading the stress field…', 'Archiviertes Spannungsfeld wird geladen…', 'Φόρτωση του πεδίου τάσεων…'],
   studioStressUnavailable: ['The stress field could not load. Select Von Mises cloud to retry.', 'Das Spannungsfeld konnte nicht geladen werden. Wählen Sie das Von-Mises-Feld erneut.', 'Το πεδίο τάσεων δεν φορτώθηκε. Επιλέξτε ξανά το πεδίο von Mises.'],
-  studioFinishHelp: ['Changes the tooth appearance. The stand and cap keep their original materials.', 'Ändert das Aussehen des Zahns. Ständer und Kappe behalten ihre Originalmaterialien.', 'Αλλάζει την εμφάνιση του δοντιού. Η βάση και το κάλυμμα διατηρούν τα αρχικά υλικά τους.'],
+  studioFinishHelp:['Changes only the tooth finish.','Ändert nur die Oberfläche des Zahns.','Αλλάζει μόνο το φινίρισμα του δοντιού.'],
+  studioMatrix:['Support finish','Oberfläche des Ständers','Υλικό βάσης'],
+  studioGlass:['Clear resin','Klares Harz','Διαφανής ρητίνη'],
+  studioRockCap:['Rock · cap only','Gestein · nur Kappe','Πέτρα · μόνο κάλυμμα'],
+  studioRockSocket:['Rock · rim and cap','Gestein · Rand und Kappe','Πέτρα · χείλος και κάλυμμα'],
+  studioRockAll:['Rock · entire stand','Gestein · ganzer Ständer','Πέτρα · όλη η βάση'],
+  studioRockDescription:[
+    'This finish evokes the phosphate grains, sand and carbonate beds of the Pungo River Formation. The CAD and print files stay unchanged.',
+    'Die Textur greift Phosphatkörner, Sand und Karbonatlagen der Pungo-River-Formation auf. CAD- und Druckdateien bleiben unverändert.',
+    'Η υφή παραπέμπει στους φωσφορικούς κόκκους, την άμμο και τις ανθρακικές στρώσεις του σχηματισμού Pungo River. Τα αρχεία CAD και εκτύπωσης παραμένουν ίδια.'
+  ],
   studioLiftMeasure: ['Lift cap', 'Kappe anheben', 'Ανύψωση καλύμματος'],
   studioRailMeasure: ['Withdraw cap', 'Kappe ausziehen', 'Απόσυρση καλύμματος'],
   studioVerticalHelp: ['Lift the cap straight up from 0 to 40 mm.', 'Kappe von 0 bis 40 mm senkrecht anheben.', 'Ανύψωση του καλύμματος κατακόρυφα από 0 έως 40 mm.'],
@@ -88,6 +98,19 @@ if (root.dataset.studioDisplay === 'workbench') {
   const capMode=element('studioArtCapMode'),capSlider=element('studioArtCapSlide');
   const capPosition=element('studioArtCapPosition'),capHelp=element('studioArtCapHelp');
   const toothFinish=element('studioArtToothFinish');
+  const supportFinish=element('studioSupportFinish'),rockNote=element('studioRockNote');
+  const initialSupport=new URLSearchParams(location.search).get('support');
+  if([...supportFinish.options].some(o=>o.value===initialSupport))supportFinish.value=initialSupport;
+  function chooseSupport(){
+    const finish=supportFinish.value;
+    viewer?.setSupportFinish(finish);
+    canvas.dataset.supportFinish=finish;
+    rockNote.hidden=!viewer||mode!=='interactive'||finish==='glass';
+    const pop=art.querySelector('.studio-pop-out');
+    if(pop){
+      const u=new URL(pop.href);u.searchParams.set('support',finish);pop.href=u.href;
+    }
+  }
   const query=new URLSearchParams(location.search).get('finish');
   if([...toothFinish.options].some(option=>option.value===query))toothFinish.value=query;
   const stressLegend=element('studioStressLegend'),stressStatus=element('studioStressStatus');
@@ -174,6 +197,7 @@ if (root.dataset.studioDisplay === 'workbench') {
     photo.hidden=live;
     navigation.hidden=!live;
     capControls.hidden=!live;
+    rockNote.hidden=!live||supportFinish.value==='glass';
     interactive.setAttribute('aria-pressed',String(mode==='interactive'));
     reference.setAttribute('aria-pressed',String(mode==='reference'));
     status.textContent=live?`Drag to rotate. Right-drag or use two fingers to pan. Scroll or pinch to zoom.${compatibility?' Using the lightweight 3D preview.':''}`:
@@ -189,16 +213,17 @@ if (root.dataset.studioDisplay === 'workbench') {
     const options={onCapMove:paintCapPosition};
     const fallback=async()=>{
       canvas.replaceChildren();
-      const {mountStudioMeshPreview}=await import('./studio-mesh-preview.js?v=3');
+      const {mountStudioMeshPreview}=await import('./studio-mesh-preview.js?v=4');
       const view=await mountStudioMeshPreview(canvas,options);
       compatibility=true;
       return view;
     };
-    loading=(fallbackOnly?fallback():import('./studio-art-view-r16.js?v=5')
+    loading=(fallbackOnly?fallback():import('./studio-art-view-r16.js?v=6')
       .then(({mountStudioArt})=>mountStudioArt(canvas,options)).catch(fallback))
       .then(view=>{
         viewer=view;
         viewer.setCapMode(capMode.value);
+        chooseSupport();
         void selectFinish();
         stage.dataset.art3d='ready';
         canvas.dataset.renderMode=compatibility?'canvas':'webgl';
@@ -233,6 +258,12 @@ if (root.dataset.studioDisplay === 'workbench') {
   cap.addEventListener('input',()=>viewer?.setCap(Number(cap.value)));
   element('studioArtCapReset').addEventListener('click',()=>viewer?.resetCap());
   toothFinish.addEventListener('change',selectFinish);
+  supportFinish.addEventListener('change',()=>{
+    chooseSupport();
+    const url=new URL(location.href);
+    url.searchParams.set('support',supportFinish.value);
+    history.replaceState(history.state,'',url);
+  });
   window.addEventListener('design-language-changed',()=>{paintCapMode();paintStress();});
   paintCapMode();
   paint();

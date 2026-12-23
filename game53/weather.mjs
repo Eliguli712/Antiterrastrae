@@ -1,3 +1,4 @@
+import {circulation} from './ocean-circulation.mjs';
 // Simulated fronts moving over the game's spherical ocean. No live forecast or
 // magnetic observations are implied. Inputs are in degrees and simulation seconds.
 const unit=x=>Math.max(0,Math.min(1,x));
@@ -10,18 +11,22 @@ export function weatherAt(s){
  // Use Cartesian coordinates across the date line and poles. The slower
  // pressure pattern regulates coverage. Small cells produce intermittent showers.
  const front=.50+.27*Math.sin(6*x-3*y+.031*t)+.18*Math.cos(7*z+5*y-.049*t)+.11*Math.sin(13*z+9*x+.079*t);
- const wet=front+.09*Math.cos(15*y-11*x+.17*t);
+ const c=s.oceanState||circulation(s);
+ const wet=front+.09*Math.cos(15*y-11*x+.17*t)+.31*Math.max(0,c.monsoon);
+ const squall=unit(c.wall+.91*c.bands),tropical=unit(.92*Math.abs(c.spin)+.25*c.bands);
  const clear=s.weatherMode==='clear',rainy=s.weatherMode==='rain';
- const rain=clear?0:rainy?.80+.17*Math.sin(t*.074+4*x):smooth(.62,.94,wet);
- const cloud=clear?0:rainy?.92:Math.max(.84*rain,smooth(.26,.86,front));
- const wind=.09+.17*Math.sin(3*x+2*y-.034*t)+.09*Math.cos(5*z+.115*t);
+ const rain=clear?0:rainy?.80+.17*Math.sin(t*.074+4*x):Math.max(smooth(.62,.94,wet),squall)*(1-c.eye);
+ const cloud=clear?0:rainy?.92:Math.max(.84*rain,smooth(.26,.86,front+.22*Math.max(0,c.monsoon)),tropical)*(1-.79*c.eye);
+ const direction=s.heading??0;
+ const crossWind=c.we*Math.cos(direction)-c.wn*Math.sin(direction);
+ const wind=.63*Math.tanh(crossWind/15)+.055*Math.cos(5*z+.115*t);
  // A migrating high-latitude oval, weaker towards the centre of each cap.
  // Activity shifts its equatorward boundary. Bright daylight masks the glow.
  const activity=.5+.31*Math.cos(.061*t)+.19*Math.sin(.132*t+.46);
  const a=Math.abs(lat),oval=smooth(61-8*activity,71-5*activity,a)*(1-.48*smooth(77,90,a));
  const night=1-smooth(.015,.42,unit(s.sun??.98));
  const aurora=s.auroraEnabled===false?0:oval*night*(.46+.66*activity);
- return {rain,cloud,wind,aurora:unit(aurora)};
+ return {rain,cloud,wind,aurora:unit(aurora),ocean:c};
 }
 
 export function createWeather(front,sky){
@@ -35,7 +40,7 @@ export function createWeather(front,sky){
    const seconds=key==='wind'?4:key==='cloud'?(rising?1.75:6.8):(rising?4.1:1.9);
    previous[key]+=(target[key]-previous[key])*(-Math.expm1(-h/seconds));
   }
-  previous.aurora=target.aurora;
+  previous.aurora=target.aurora;previous.ocean=target.ocean;
   const {rain,cloud,aurora,wind}=previous;
   const sign=s.rewind?-1:1;
   down+=sign*h*(reduced?.32:1);across+=sign*h*wind*(reduced?.32:1);

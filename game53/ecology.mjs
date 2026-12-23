@@ -1,7 +1,7 @@
 // Animals inhabit a small player-centred volume, in metres. The voyage stores
 // immutable versions at 10 Hz. Restoring a snapshot also restores the policy
 // and random stream, so predictions from the abandoned future cannot leak in.
-import {prepareForage} from './forage.mjs';
+import {prepareForage,fishKind} from './forage.mjs';
 export const fishCount=124;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),roles=['scout','flank','herd'];
 const origins=[[7,1.3,-7],[2,-.9,-10],[12,1.3,4],[15,.4,-4]];
@@ -102,9 +102,10 @@ function mouths(s,e){
 // Read only the preceding tick, so a startle cannot cross a school instantly.
 function schoolStep(s,old,e,hunt,helpers){
  const w=fishWater(s),dt=substep,t=e.clock;
+ const response=hunt?[.53,.84,1.16][s.huntTier]??1:1;
  const jaws=mouths(s,e),near=new Int16Array(7),dist=new Float32Array(7);
  const live=Array.from({length:old.absent.length},(_,i)=>fishPose(old,i,w));
- const canTake=w.wet&&hunt&&helpers>=2&&e.foodDelay<=0&&!(s.airHeight>0);
+ const canTake=w.wet&&hunt&&t>=(s.encircleUntil||0)&&helpers>=2&&e.foodDelay<=0&&!(s.airHeight>0);
  let prey=-1,assailant=-1,closest=Infinity;
  for(let i=0;i<old.absent.length;i++){
   const a=i*6,k=i%4,f=live[i];
@@ -153,7 +154,7 @@ function schoolStep(s,old,e,hunt,helpers){
    const dx=x-jaw.x,dy=y-jaw.y,dz=z-jaw.z,d=Math.hypot(dx,dy,dz);
    const intensity=clamp(1-d/3.2,0,1);
    signal=Math.max(signal,intensity);
-   const flee=(hunt?5.4:3.7)*intensity*intensity/(d+.12);
+   const flee=(hunt?5.4*response:3.7)*intensity*intensity/(d+.12);
    ax+=dx*flee;ay+=dy*flee;az+=dz*flee;
   }
   const radius=dot(x-2.61,y-.24,z);
@@ -169,15 +170,15 @@ function schoolStep(s,old,e,hunt,helpers){
   az+=seek*(tz-z)-.18*(s.turn||0)*x+.16*Math.cos(i*3.1+t*.81);
   ay+=.42*(ty-y)-.16*(s.verticalFlow||0)-signal*(action===2?1.3:.4);
   ay+=2.8*Math.max(0,.38+w.low-y)-3.8*Math.max(0,y-w.high+.45);
-  const cruise=.74+signal*1.83;
+  const cruise=.74+signal*1.83*response;
   const thrust=1.52*(cruise-speed)/Math.max(speed,.15);
   vx+=dt*(ax+vx*thrust);vy+=dt*(ay+vy*(thrust-.53));vz+=dt*(az+vz*thrust);
-  const cap=Math.min(1,(1.61+1.66*signal)/Math.max(.01,Math.hypot(vx,vy,vz)));
+  const cap=Math.min(1,(1.61+1.66*signal*response)/Math.max(.01,Math.hypot(vx,vy,vz)));
   vx*=cap;vy*=cap;vz*=cap;
   const moved=confine({x:x+vx*dt,y:y+vy*dt,z:z+vz*dt,vx,vy,vz},w);
   e.fish.set([moved.x,moved.y,moved.z,moved.vx,moved.vy,moved.vz],a);
   e.beat[i]=(old.beat[i]+dt*(7.4+4.5*speed))%(2*Math.PI);
-  if(canTake)for(const jaw of jaws){
+  if(canTake&&(s.preyKind==null||s.preyKind<0||fishKind(i,s)===s.preyKind))for(const jaw of jaws){
    const d=dot(moved.x-jaw.x,moved.y-jaw.y,moved.z-jaw.z);
    if(d<closest&&d<.86*(jaw.id<0?1:podScale[jaw.id])+.15){
     closest=d;prey=i;assailant=jaw.id;
@@ -186,7 +187,7 @@ function schoolStep(s,old,e,hunt,helpers){
  }
  if(prey>=0){
   e.absent[prey]=7+3*random(e);e.contact=.95;e.foodDelay=1.65;s.catches++;
-  e.lastCaught={id:prey,by:assailant,distance:closest,clock:t};
+  e.lastCaught={id:prey,by:assailant,distance:closest,clock:t,helpers,kind:fishKind(prey,s)};
  }
  return prey;
 }
@@ -200,10 +201,47 @@ function advance(s,old){
  // A short, acknowledged coda can override the autonomous hunting order.
  // Follow the live subgroup, never the frozen detection coordinates.
  const order=e.order&&e.pod[e.order.member]&&e.order.until>t&&e.order.task===(s.hunt?1:s.collect?2:0)?e.order:null;
- const focus=order&&s.hunt?order.group:0;
+ let focus=order&&s.hunt?order.group:0,selected=null;
+ if(s.hunt&&s.fishScan){
+  const wet=fishWater(s),groups=[[],[],[],[]];
+  for(const hit of s.fishScan.hits){
+   if(s.preyKind>=0&&fishKind(hit.id,s)!==s.preyKind)continue;
+   const f=fishPose(old,hit.id,wet);if(!f)continue;
+   groups[hit.group].push(f)
+  }
+  if(!order||!groups[focus].length){
+   let best=-Infinity;
+   for(let k=0;k<4;k++)if(groups[k].length){
+    const mass=groups[k].length,reach=dot(c[k][0]-2.6,c[k][1],c[k][2]);
+    const score=mass/(2+reach)*(k===old.focus?1.14:1);
+    if(score>best){best=score;focus=k}
+   }
+  }
+  e.focus=focus;selected=groups[focus];
+  if(selected.length){for(const [i,axis] of ['x','y','z'].entries())c[focus][i]=selected.reduce((v,f)=>v+f[axis],0)/selected.length}
+ }
  const highPod=Math.max(low,high-.18),target=s.collect?e.crystal:{x:c[focus][0],y:c[focus][1],z:c[focus][2]};
  const hunt=s.hunt&&!s.collect,bearing=s.turn||0;
  const range=dot(target.x-2.7,target.y,target.z);
+ // A first hunt gets a patient lead whale and flanking adults. Intercept the
+ // moving subgroup, keep the lead while in pursuit, rotate when it tires.
+ const ease=hunt&&s.huntTier===0,expert=hunt&&s.huntTier===2;
+ const locked=old.lead,retained=old.pod[locked]?.prey;
+ let lead=order?.member??Math.floor(t/6)%3;
+ if(hunt&&!order){
+  let best=Infinity;
+  for(let j=0;j<Math.min(5,e.pod.length);j++){
+   const p=e.pod[j];if(profiles[j].age<8||p.leap>0||p.oxygen<8)continue;
+   const dx=target.x-p.x-2.59*podScale[j],dy=target.y-p.y,dz=target.z-p.z;
+   const d=dot(dx,dy,dz);
+   const projected=(dx*p.vx+dy*p.vy+dz*p.vz)/Math.max(.1,d);
+   const fatigue=Math.max(0,40-p.energy)/7;
+   const score=d-.48*projected+fatigue-(j===locked&&retained>=0?2.6:0);
+   if(score<best){best=score;lead=j}
+  }
+ }
+ e.lead=hunt?lead:-1;
+ e.intercept=hunt?{x:target.x,y:target.y,z:target.z,group:focus}:null;
  const choice=t>=e.nextChoice;
  const pulse=s.sonar>=0&&s.sonar<1.4?1-s.sonar/1.4:0;
  const elapsed=t-(s.signalAt??-999),signal=elapsed>=0&&elapsed<2;
@@ -223,7 +261,7 @@ function advance(s,old){
   let [x,y,z]=formation[j];
   x+=1.25*Math.cos(t*.19+j);y+=.97*Math.sin(.41*t+j);z+=1.16*Math.sin(t*.21+j);
   if(hunt||s.collect){
-   const radius=s.collect?1.12+role*.52:2.7+role*.52;
+   const radius=s.collect?1.12+role*.52:2.7+role*.52+.77*Math.sin(t*.52+j*1.37);
    x=target.x+radius*Math.cos(offset)+(role===0?.83:-.48);
    z=target.z+radius*Math.sin(offset)+.48*side;y=target.y+1.27*Math.sin(offset+.82);
   }else if(signal&&j===s.targetMember){
@@ -241,15 +279,21 @@ function advance(s,old){
     y=target.y+.56*(wing===1?1:-1);
    }else if(j===lead){x=4.8+1.55*(1-Math.abs(wedge));z=wedge*4.5;y=-.27}
   }
-  if(j>=3&&j!==order?.member&&(s.collect||hunt)){
+  if(j>=(ease?5:3)&&j!==(hunt?lead:order?.member)&&(s.collect||hunt)){
    const radius=profiles[j].age<8?13:6.5+2.6*(j%2),a=(j-3)*2.39996+.21*t+(order?order.action-1:0);
    x=target.x+radius*Math.cos(a);z=target.z+radius*Math.sin(a);y=target.y+.72*Math.sin(2*a);
   }
-  const chase=hunt&&j===(order?order.member:Math.floor(t/6)%3)&&e.foodDelay<=0;
+  const chase=hunt&&j===lead&&e.foodDelay<=0;
+  if(hunt&&!chase&&profiles[j].age>=8&&(j<3||ease&&j<5)){
+   // Predict the shoal drift. Leave the lead a lane through the centre.
+   const horizon=ease?.78:.45;
+   x+=horizon*c[focus][3];z+=horizon*c[focus][5];y+=.3*c[focus][4];
+  }
   if(chase){
    const w=fishWater(s);
    let best=Infinity,prey;
    for(let i=focus;i<old.absent.length;i+=4){
+    if(selected&&!selected.some(f=>f.id===i)||s.preyKind>=0&&fishKind(i,s)!==s.preyKind)continue;
     const f=fishPose(old,i,w);if(!f)continue;
     const d=dot(f.x-p.x-2.59*podScale[j],f.y-p.y,f.z-p.z);
     const bias=order?.prey===i?-2.2:p.prey===i?-.85:0;
@@ -257,7 +301,7 @@ function advance(s,old){
    }
    if(prey){
     p.prey=prey.id;
-    x=prey.x+.51*prey.vx-2.5*podScale[j];
+    x=prey.x+(ease?.33:.51)*prey.vx-2.5*podScale[j];
     y=prey.y+.4*prey.vy+.11;
     z=prey.z+.32*prey.vz;
    }
@@ -268,7 +312,8 @@ function advance(s,old){
    if(d<gap){x+=(gap-d)*dx/(.1+d);z+=(gap-d)*dz/(.1+d)}
   }
   if(s.river)z=clamp(z,-4.9,4.9);
-  const steer=(v,delta)=>v+dt*(chase?clamp(5.2*delta-3.2*v,-7.3,7.3):clamp(1.5*delta-1.87*v,-5.2,5.2));
+  const cap=ease?10:expert?6.9:7.3;
+  const steer=(v,delta)=>v+dt*(chase?clamp((ease?7:5.2)*delta-(ease?3.9:3.2)*v,-cap,cap):clamp(1.5*delta-1.87*v,-5.2,5.2));
   p.vx=steer(p.vx,x-p.x);p.vz=steer(p.vz,z-p.z-.19*bearing*p.x);p.vy=steer(p.vy,y-p.y);
   p.x+=p.vx*dt;p.z+=p.vz*dt;p.y=clamp(p.y+p.vy*dt,low,highPod);
   if((p.y===highPod&&p.vy>0)||(p.y===low&&p.vy<0))p.vy=0;

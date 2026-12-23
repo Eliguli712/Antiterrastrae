@@ -2,38 +2,45 @@
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google-site-verification" content="TdM0DvQDzTxWhcsDiU9ri9iJgl61Ari4_EbOP1yH8VY">
-<title>Antiterrastrae · NYU 虎鲸模拟器 | NYU student orca simulator</title>
-<meta name="description" content="NYU 学生 Eliguli Han 独立制作的虎鲸模拟器。在中新世海洋跃出水面、声呐围猎，或进入温跃层的黑域。Antiterrastrae is a free NYU student orca simulator about non-anthropocentric intelligence and a cetacean civilisation.">
+<title>Antiterrastrae 泛地引航 · 中新世古鲸 | Miocene whales</title>
+<meta name="description" content="在《泛地引航》中，以鲸群的听觉探索中新世古鲸世界，用回声寻找猎物，进入温跃层黑域 Schwarzschielde。Antiterrastrae is an NYU student orca simulator set in a fictional ocean of Miocene whales.">
 <meta name="theme-color" content="#021521"><meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://antiterrastrae.app/">
 <meta property="og:url" content="https://antiterrastrae.app/"><meta property="og:type" content="website">
-<meta property="og:title" content="Antiterrastrae · NYU 虎鲸模拟器 | NYU student orca simulator"><meta property="og:image" content="https://antiterrastrae.app/game53/awakening.jpg">
-<meta property="og:description" content="在古海中游动、呼吸，联络鲸群后双击回到上一段记忆。">
+<meta property="og:title" content="Antiterrastrae 泛地引航 · 中新世古鲸 | Miocene whales"><meta property="og:image" content="https://antiterrastrae.app/game53/awakening.jpg">
+<meta property="og:description" content="在《泛地引航》中，以鲸群的听觉探索中新世古鲸世界，用回声寻找猎物，进入温跃层黑域 Schwarzschielde。Antiterrastrae is an NYU student orca simulator set in a fictional ocean of Miocene whales.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://antiterrastrae.app/game53/awakening.jpg">
-<link rel="preload" href="/game53/awakening.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/game53/game.css"><link rel="icon" href="/game53/mark.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Antiterrastrae", "softwareVersion": "0.0.6", "url": "https://antiterrastrae.app/", "image": "https://antiterrastrae.app/game53/awakening.jpg", "genre": ["Narrative adventure", "Ocean exploration"], "gamePlatform": ["Web browser", "Windows", "macOS"], "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": true, "description": "An independent orca simulator by NYU student Eliguli Han. Follow an orca pod through a Miocene ocean and a fictional neural network in the thermocline.", "@id": "https://antiterrastrae.app/#game", "subjectOf": {"@type": "Article", "url": "https://antiterrastrae.app/story"}, "inLanguage": "zh-Hans", "downloadUrl": "https://antiterrastrae.app/game53/Antiterrastrae-PC.zip", "author": {"@type": "Person", "name": "Eliguli Han", "url": "https://liveorca.com/cv", "affiliation": {"@type": "CollegeOrUniversity", "name": "New York University"}}, "alternateName": ["NYU student orca simulator", "NYU 虎鲸模拟器"]}</script>
+<link rel="stylesheet" href="/game53/game.css"><link rel="stylesheet" href="/game53/identity.css">
+<link rel="icon" href="/game53/identity-mark.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Antiterrastrae", "softwareVersion": "0.0.6", "url": "https://antiterrastrae.app/", "image": "https://antiterrastrae.app/game53/awakening.jpg", "genre": ["Narrative adventure", "Ocean exploration"], "gamePlatform": ["Web browser", "Windows", "macOS"], "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": true, "description": "Explore a fictional ocean of Miocene whales through echolocation, cooperative hunting and shared perception. This NYU student orca simulator takes the pod into Schwarzschielde, a fictional layer in the thermocline.", "@id": "https://antiterrastrae.app/#game", "subjectOf": {"@type": "Article", "url": "https://antiterrastrae.app/story"}, "inLanguage": ["zh-Hans", "en", "de", "el", "art-x-nomoi"], "downloadUrl": "https://antiterrastrae.app/game53/Antiterrastrae-PC.zip", "author": {"@type": "Person", "name": "Eliguli Han", "url": "https://liveorca.com/cv", "affiliation": {"@type": "CollegeOrUniversity", "name": "New York University"}}, "alternateName": ["泛地引航", "NYU student orca simulator", "NYU 虎鲸模拟器"], "about": [{"@type": "Thing", "name": "Miocene whales"}, {"@type": "Thing", "name": "中新世古鲸"}, {"@type": "Thing", "name": "Embodied intelligence"}, {"@type": "Thing", "name": "Cetacean echolocation"}]}</script>
 </head>
 <body><canvas id="sea" aria-label="中新世海洋中的虎鲸"></canvas><div id="veil"></div><canvas id="senses" aria-hidden="true" hidden></canvas>
 <main id="opening">
-<img class="cover" src="/game53/awakening.webp" fetchpriority="high" alt="一头虎鲸穿过海崖，银色鱼群在光柱间环绕">
-<div class="mast"><img alt="" src="/game53/mark.svg" width="46" height="46"><span>PELAGIC MEMORY</span><i></i><small>0.0.6</small></div>
+<canvas id="veilCv" aria-hidden="true"></canvas>
+<div class="mast"><div class="edition"><a href="https://liveorca.com/cv">Eliguli Han</a><i></i><small>0.0.6</small></div>
+<label class="language"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+<select id="language" aria-label="语言" translate="no"><option value="zh" lang="zh-Hans">简体中文</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="el" lang="el">Ελληνικά</option><option value="nomoi" lang="art-x-nomoi">Aainaea Nomoi</option></select></label></div>
 <section id="gate">
-<div class="era">MIOCENE <b>·</b> 15 MA</div>
-<h1>Antiterrastrae</h1>
-<div class="poem">海水记得，陆地曾在何处。</div>
-<div class="byline"><a href="https://liveorca.com/cv">Eliguli Han</a>　·　NYU 学生独立开发的虎鲸模拟器</div>
-<div class="action"><button id="dive" disabled><span id="enter">载入古海地形</span><span aria-hidden="true">⟶</span></button>
-<button id="how" class="ghost">操作指南</button></div>
-<label class="quietLaunch"><input type="checkbox" id="silentLaunch"> 静默下潜</label>
-<progress id="loading" max="3" value=".2" aria-label="加载海洋"></progress><div id="ready" role="status">正在展开全球海图…</div>
+<div class="prism"><img alt="" src="/game53/identity-mark.svg" width="142" height="142" fetchpriority="high"></div>
+<h1><span>泛地引航</span><b>Antiterrastrae</b></h1>
+<div class="invocation"><span>Arcaniaei Aaineae</span><span lang="grc">ἀ γλῶσσα ἀ Ἀαιαναία · ἐν Antiterrastrais</span></div>
+<div id="proem" lang="art-x-nomoi">
+<p>Anemo. Cuius huius multiversi ea multias antiquatias suspensias.</p>
+<p>Ex ubi le frontieroie di le gorgioie euggunt, atretchgent ab il centralum stratum di i suppressi montie,</p>
+<p>le rovesciatoie fortressoie irafiqugens sibilantuns,</p>
+<p>donec quando ie stainaie glassie di la turris — il recessus di Suus nido — appropriund.</p>
+</div>
+<div class="action"><button id="dive" disabled><span id="enter">载入古海地形</span><span class="diveArrow" aria-hidden="true">⟶</span></button></div>
+<progress id="loading" max="3" value=".2" aria-label="加载海洋"></progress>
+<div id="ready" role="status">正在展开全球海图…</div>
+<div class="preferences"><button id="how" class="ghost">操作指南</button><label class="quietLaunch"><input type="checkbox" id="silentLaunch"> 静默下潜</label></div>
 </section>
-<footer><a href="/story" lang="en">Story · EN</a><a href="/game53/Antiterrastrae-PC.zip" download>下载 0.0.6 PC 离线版 ↓</a><a href="/chart">全球海图 ↗</a><a href="https://liveorca.com/antiterrastrae?demo=1">原版实验室 ↗</a><span>15,000,000 YEARS BEFORE PRESENT</span></footer>
+<footer><a href="/story">故事 ↗</a><a href="/chart">全球海图 ↗</a><a href="https://liveorca.com/antiterrastrae?demo=1">原版实验室 ↗</a><a href="/game53/Antiterrastrae-PC.zip" download>下载 0.0.6 PC 离线版 ↓</a></footer>
 </main>
 <section id="hud" hidden>
-<header><button id="home" aria-label="返回主画面"><img alt="" src="/game53/mark.svg" width="39" height="39"></button>
+<header><button id="home" aria-label="返回主画面"><img alt="" src="/game53/identity-mark.svg" width="39" height="39"></button>
 <div class="time"><small>中新世　·　距今</small><span id="age"></span></div>
-<div class="tools"><button id="sound" aria-label="切换海声">海声 开</button><button id="noeticOpen" title="B · 温跃层与神经环流">黑域</button><button id="mapBtn">海图</button><button id="help" aria-label="操作指南">?</button></div></header>
+<div class="tools"><button id="sound" aria-label="切换海声">海声 开</button><button id="noeticOpen" title="B · 黑域 · Schwarzschielde" aria-label="黑域 · Schwarzschielde">黑域</button><button id="mapBtn">海图</button><button id="help" aria-label="操作指南">?</button></div></header>
 <div class="north"><span id="head"></span><div></div></div>
 <div id="telemetry"><span id="position"></span><span id="loop"></span><span id="reserveClock"></span><span id="strategy"></span><span id="noeticStatus" hidden></span></div>
 <div class="verbs">
@@ -44,7 +51,7 @@
 <div class="foot"><div class="o2"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="39"/><circle id="arc" cx="45" cy="45" r="39" pathLength="100"/></svg><div><strong id="oxygen">100</strong><small>血氧 %</small></div></div>
 <div class="depth"><div id="state">自主游动</div><div><b id="depth">6.0</b> m</div></div>
 <div class="instruments"><div><small>流速　m/s</small><b id="flow"></b></div><div><small>水压　atm</small><b id="press"></b></div><div><small>海底　m</small><b id="floor"></b></div></div></div>
-<button id="retry3d" hidden>轻量视图 · 重试 3D</button><button id="relic" hidden></button><aside id="flightHud" hidden><div id="flightReadout"></div><canvas id="flightPath" width="492" height="154" aria-label="预计离水轨迹与落点，右图北朝上"></canvas></aside><div id="keys">WASD 游动　 轻按空格换气 · 长按冲刺　 ↑ + 空格 连跃　 Q / E 横滚　 F 声呐　 C 视角</div>
+<button id="retry3d" hidden>轻量视图 · 重试 3D</button><button id="relic" hidden></button><aside id="flightHud" hidden><div id="flightReadout"></div><canvas id="flightPath" width="492" height="154" aria-label="预计离水轨迹与落点，右图北朝上"></canvas></aside><div id="keys">WASD 游动　点中央或呼吸孔换气　空格轻按换气 · 长按冲刺　↑ + 空格 连跃　Q / E 横滚　F 声呐　C 视角</div>
 <div id="touch"><div><button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button></div><button data-key="Space" title="轻点换气，长按冲刺，配合 ↑ 连跃">冲刺</button><button id="back">回溯</button></div>
 </section>
 <canvas id="pathLight" hidden></canvas>
@@ -62,6 +69,8 @@
 <label><input id="upside" type="checkbox"> 翻转背泳</label>
 <label><input id="readCoda" type="checkbox" checked> 以 STFT 分析节奏</label>
 <label><input id="silent" type="checkbox"> 静默模式</label>
+<label><input id="scoreEnabled" type="checkbox" checked> 管风琴与鲸歌 · 7/24</label>
+<label>配乐音量 <input id="scoreLevel" type="range" min="0" max="100" value="68"></label>
 <label>波形<select id="waveMode"><option value="normal">声场波纹</option><option value="cynthia">Cynthiacetus · 轮廓波</option></select></label>
 <label>天气<select id="weatherMode"><option value="auto">自动气候</option><option value="rain">降雨</option><option value="clear">晴朗</option></select></label>
 <label>眼睛<select id="emotion"><option value="auto">随状态变化</option><option value="rose">玫瑰粉</option><option value="alert">警觉红</option><option value="off">自然</option></select></label>
@@ -73,7 +82,7 @@
 <label>声腔尺度 <output id="relativeSize">1.0×</output><input id="roomScale" type="range" min=".5" max="2" step=".1" value="1"></label>
 <label>感知融化 <output id="meltValue">自动</output><input id="melt" type="range" min="-1" max="100" value="-1"></label>
 <label><input id="field" type="checkbox" checked> 偏振与电磁场示意</label>
-<label><input id="nomoi" type="checkbox"> Aaineae · Nomoi</label>
+<label><input id="nomoi" type="checkbox"> Aainaea Nomoi · 原文</label>
 <label>聚焦 <input type="range" id="magnify" min=".72" max="2.8" step=".02" value="1"></label>
 <label>回溯分支<select id="future"><option value="0">延续方向</option><option value="-1">向左偏航</option><option value="1">向右偏航</option></select></label></div>
 <p id="evoNote">完成一次换气后可自调锁存时长。关闭时为 4 分钟。</p>
@@ -83,29 +92,30 @@
 <label><input type="checkbox" id="aa"> Arcaniaei Aaineae · 世纪跃迁原文</label><br>
 <label><input type="checkbox" id="photo"> 回溯后单次明暗渐变与点线</label><p>光敏感时请保持关闭。系统减少动态效果时停用此项。</p></dialog>
 <dialog id="guide"><button class="x" aria-label="关闭">×</button><div class="era">FIELD NOTES　 /　 01</div><h2>呼吸与回溯</h2>
-<dl><dt>W / S　↑ / ↓</dt><dd>上浮或下潜。虎鲸会持续向前游。</dd><dt>A / D　← / →</dt><dd>向左或向右弯曲脊柱，改变航向。</dd><dt>空格 · 换气与冲刺</dt><dd>轻按空格或按住 B 上浮换气，长按空格持续冲刺。血氧过低时会自动上浮。触屏轻点「冲刺」换气。</dd>
+<label class="language guideLanguage"><span>语言</span><select id="guideLanguage" translate="no" aria-label="语言"></select></label>
+<dl><dt>轻点换气</dt><dd>点中央或呼吸孔换气。定向声呐开启时，点按选择探测位置。</dd><dt>管风琴与鲸歌</dt><dd>超过 780 米时，低音与碎拍进入。静默模式同时关闭海声和配乐。</dd><dt>W / S　↑ / ↓</dt><dd>上浮或下潜。虎鲸会持续向前游。</dd><dt>A / D　← / →</dt><dd>向左或向右弯曲脊柱，改变航向。</dd><dt>空格 · 换气与冲刺</dt><dd>轻点画面中央或虎鲸的呼吸孔即可上浮换气。也可轻按空格、按住 H 或轻点「冲刺」。长按空格持续冲刺。血氧过低时会自动上浮。</dd>
 <dt>W / ↑ + 长按空格</dt><dd>从水下加速上浮，持续按住即可连续跃出。触屏同时长按 ↑ 和「冲刺」。同伴依次起跳，各自控制转向和落水。冰盖边缘禁止起跃。</dd>
-<dt>空中操纵</dt><dd>W / ↑ 延长滞空，S / ↓ 加速入水，A / D 或 ← / → 转向，Q / E 翻滚。预测图左侧显示高度，右侧俯视图北朝上，金点为落点。预计跃距为起跳到落点的水平直线距离，时间为离水后剩余秒数，随操纵更新。</dd><dt>双击任意键</dt><dd>先点「联络」选择鲸群个体。收到应答后，双击同一按键即可回溯最近十秒。水面双击 W 或 ↑ 优先跃出，按住 Shift 可蓄力。腾空时 W / S 控制俯仰，A / D 调整航向，按住 Q / E 连续翻滚。触水瞬间按 S 俯冲或 W 续跃。</dd><dt>停留 45 秒</dt><dd>自动游动并换气。再次操作即可接管。</dd><dt>B · 黑域</dt><dd>在感知室查看鲸体、同伴和大气层的颜色。联络同伴让神经分支生长。沿 800–1,000 米的虚构温跃层传递意识，点选海洋节点可前往另一片深水。</dd><dt>N · 演化</dt><dd>打开虎鲸第一腰椎的两处组织切片和骨细胞图版，或进入牙颌与微结构拓扑试验。切片与计算结果分别显示。</dd>
+<dt>空中操纵</dt><dd>W / ↑ 延长滞空，S / ↓ 加速入水，A / D 或 ← / → 转向，Q / E 翻滚。预测图左侧显示高度，右侧俯视图北朝上，金点为落点。预计跃距为起跳到落点的水平直线距离，时间为离水后剩余秒数，随操纵更新。</dd><dt>双击任意键</dt><dd>先点「联络」选择鲸群个体。收到应答后，双击同一按键即可回溯最近十秒。水面双击 W 或 ↑ 优先跃出，按住 Shift 可蓄力。腾空时 W / S 控制俯仰，A / D 调整航向，按住 Q / E 连续翻滚。触水瞬间按 S 俯冲或 W 续跃。</dd><dt>停留 45 秒</dt><dd>自动游动并换气。再次操作即可接管。</dd><dt>B · 黑域 · Schwarzschielde</dt><dd>在感知室查看鲸体、同伴和大气层的颜色。联络同伴让神经分支生长。沿 800–1,000 米的虚构温跃层传递意识，点选海洋节点可前往另一片深水。</dd><dt>N · 演化</dt><dd>打开虎鲸第一腰椎的两处组织切片和骨细胞图版，或进入牙颌与微结构拓扑试验。切片与计算结果分别显示。</dd>
 <dt>定向回声</dt><dd>点击声呐，再点海域。读出声束方位、往返时间和模拟反射强度。探测到量程边界时，距离只代表探测范围。</dd>
-<dt>鱼群</dt><dd>在浅海按 V 选择围猎。观察鱼群边缘的个体先转向，邻鱼再散开。双击 W 跃出水面，潜回海中可继续追踪鱼群。</dd>
+<dt>鱼群</dt><dd>按 F 或点「声呐」，再点水域发出声束。按 V 或点「联络」，在鱼群回波图查看最近距离、相对方位和每个扇区的平均尾数。选择鱼类后点「围猎」。</dd>
 <dt>热泉回声</dt><dd>在 2,300 米以下的热泉遗址，联络三名不同的同伴。每次听到应答再发下一束，三次后点亮化石，点名称聚焦或返回。发光孔洞随热流而显隐，吸收声光时可能触发已联络的记忆。</dd>
 <dt>感知</dt><dd>按 V 切换持续光迹、内部振荡和模态混响。X、Y、Z 轴表示回声的方向分量。色彩与声爆是艺术映射，声腔尺寸改变可听驻波。</dd>
-<dt>海图</dt><dd>点击海水即可迁移。外海默认以 3,600 倍速横向移动。热泉区会减速，便于定位回声。</dd><dt>Shift · Q / E</dt><dd>按住蓄力至 4.5–7.5 m/s，松开冲击至 13.7–17.9 m/s。Q、E 向两侧横滚。</dd>
+<dt>海图</dt><dd>点击海水即可迁移。外海默认以 3,600 倍速横向移动。热泉区会减速，便于定位回声。陆架可沿等深线巡游，左右转向可接管。三条河道为虚构，按左键返航。</dd><dt>Shift · Q / E</dt><dd>按住蓄力至 4.5–7.5 m/s，松开冲击至 13.7–17.9 m/s。Q、E 向两侧横滚。</dd>
 <dt>V · 联络</dt><dd>选择一名同伴，或点其轮廓发出定向信号。分析应答节奏后可跟随、围猎、接管或采集。按 F 后点水域选择探测点。拖动画面改变视角，滚轮缩放。780 米自动打开声谱。</dd><dt>F · C · N</dt><dd>发出定向声呐，切换四种视角，探索演化分支。环视可拖动。700 米以下自动回声扫描。模拟中心频率为 50 / 15 kHz，播放时已降频。</dd>
 <dt>G · X</dt><dd>呼唤鲸群。在海图选择巨藻林，约每两秒按 G 传环一次，按 X 将两枚晶体加工为透光薄膜。</dd>
-<dt>B · 黑域</dt><dd>在感知室查看鲸体、同伴和大气层的颜色。联络同伴让神经分支生长。沿 800–1,000 米的虚构温跃层传递意识，点选海洋节点可前往另一片深水。</dd><dt>N · 演化</dt><dd>打开虎鲸第一腰椎的两处组织切片和骨细胞图版，或进入牙颌与微结构拓扑试验。切片与计算结果分别显示。</dd>
-<dt>定向回声</dt><dd>点击声呐，再点海域。读出声束方位、往返时间和模拟反射强度。探测到量程边界时，距离只代表探测范围。</dd>
-<dt>鱼群</dt><dd>在浅海按 V 选择围猎。观察鱼群边缘的个体先转向，邻鱼再散开。双击 W 跃出水面，潜回海中可继续追踪鱼群。</dd>
-<dt>热泉回声</dt><dd>在 2,300 米以下的热泉遗址，联络三名不同的同伴。每次听到应答再发下一束，三次后点亮化石，点名称聚焦或返回。发光孔洞随热流而显隐，吸收声光时可能触发已联络的记忆。</dd>
-<dt>感知</dt><dd>按 V 切换持续光迹、内部振荡和模态混响。X、Y、Z 轴表示回声的方向分量。色彩与声爆是艺术映射，声腔尺寸改变可听驻波。</dd>
-<dt>海图</dt><dd>陆架自动沿等深线巡游，左右转向可接管。三条河道沿现代地理位置虚构，默认溯流，按左键返航。可随时在海图选择外海。</dd></dl>
-<p>时间与路程已压缩。速度、血氧、深潜、河道和鲸群游戏属于叙事设定。</p><p><a href="/story">Story in English ↗</a>　<a href="/field-guide" lang="en">Pelagic field guide ↗</a>　<a href="/game53/Antiterrastrae-PC.zip" download>下载 0.0.6 PC 离线版 ↓</a></p>
+
+
+
+
+
+</dl>
+<p>时间与路程已压缩。速度、血氧、深潜、河道和鲸群游戏属于叙事设定。</p><p><a href="/story">故事（英文）↗</a>　<a href="/field-guide">海洋图鉴（英文）↗</a>　<a href="/game53/Antiterrastrae-PC.zip" download>下载 0.0.6 PC 离线版 ↓</a></p>
 <p>海底高程来自约 1,500 万年前的重建。百年跳动的时间、洋流、血氧和虎鲸穿越古海的故事均为游戏设定。</p>
 <a href="https://doi.org/10.5281/zenodo.5460860" target="_blank" rel="noopener">PALEOMAP 15 Ma · Scotese &amp; Wright (2018) · CC BY 4.0 ↗</a><p class="provenance">MSNUP C-301 · Natural History Museum, University of Pisa. Scan Gaia Caneve &amp; Marco Merella, editing Marco Merella, published by SimoneFarina77, LiveOrca preview by Eliguli Han. Adapted for movement · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://live-orca.vercel.app/">LiveOrca</a>.</p></dialog>
 <dialog id="atlas"><button class="x" aria-label="关闭">×</button><div class="era">PALEOCEAN　 /　 15 MA</div><div class="chartTop"><h2>中新世海图</h2><button id="chartReturn">↩ 返回游动</button></div><canvas id="map" width="1440" height="720" aria-label="中新世海图，可切换球面和等面积投影"></canvas><div id="location"></div><p id="nav">点击海水迁移。等深线标出 200 米与整千米，陆地每 500 米一条。</p><div class="routes"><button data-zone="sea">外海</button><button data-zone="arctic">北极冰缘</button><button data-zone="antarctic">南极冰架</button><button data-zone="shelf">陆架 · 巨藻林</button><button data-zone="deep">深潜 · 728 m</button><button data-zone="vent">热泉 · 2,530 m</button><button data-zone="amazon">亚马孙河</button><button data-zone="yangtze">长江</button><button data-zone="nile">尼罗河</button></div><p>河道为虚构的记忆航路，不改变中新世高程数据。</p><a href="/chart" target="_blank" rel="noopener">打开独立海图 ↗</a></dialog>
 <dialog id="noetic" aria-labelledby="noeticTitle">
 <button class="x" aria-label="返回游动">×</button>
-<div class="ncTitle"><div><small>NOETIC OCEAN　/　鲸类血肉科技</small><h2 id="noeticTitle">黑域</h2></div><div id="ncDepth"></div></div>
+<div class="ncTitle"><div><small>NOETIC OCEAN　/　鲸类血肉科技</small><h2 id="noeticTitle">黑域 · Schwarzschielde</h2></div><div id="ncDepth"></div></div>
 <div id="ncTabs"><button aria-pressed="true">意识环流</button><button aria-pressed="false">感知室</button><button aria-pressed="false">神经演化</button></div>
 <div id="ncStage"><canvas id="ncField" aria-label="可旋转的中新世地球、黑域环流和鲸群神经图"></canvas><div id="ncCaption"></div></div>
 <div id="ncRead"><div><span id="ncLabel"></span><strong id="ncData"></strong></div><button id="ncShare" aria-pressed="false">超频共享　关</button></div>

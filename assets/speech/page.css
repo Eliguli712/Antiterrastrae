@@ -63,3 +63,11 @@ html:not(:lang(zh)) .switch input{flex-shrink:0}
 @media(max-width:920px){.nav nav{gap:16px}.site{display:none}.nav{height:auto;min-height:64px;flex-wrap:wrap;padding-block:10px}.uiTools{margin-left:auto}}
 @media(max-width:690px){.nav nav{order:3;flex:1 0 100%;justify-content:space-between;gap:7px}.nav{row-gap:7px}.nav a{overflow-wrap:anywhere}.nav .brand{flex:none}.nav nav a{font-size:13px}.uiTools{flex:none}.stylepanel{padding-inline:16px}.editor .actions button{height:auto;min-height:52px}.editor .actions{flex-wrap:wrap}.search{flex-wrap:wrap}.search input{min-width:0;flex-basis:100%}#version{max-width:48%}#series{flex:1}.pages{gap:5px}.pages button{padding:7px 9px}.output .help,.help{flex-wrap:wrap;gap:4px}.help span:last-child{max-width:100%;white-space:normal}.metric span{overflow-wrap:anywhere}.studio h2,.sectiontitle h2{overflow-wrap:anywhere}.p54-row,.p54-tools{flex-wrap:wrap}}
 @media(max-width:420px){html:not(:lang(zh)) .selections{grid-template-columns:1fr}html:not(:lang(zh)) .fade select{width:100%}.caption{flex-wrap:wrap}.nav .brand{font-size:19px}.pages{flex-wrap:wrap}.slider{font-size:13px}}
+
+#relay{margin:14px 0 0;padding:13px 0 0;border-top:1px solid #7885ad38;font:14px/1.5 system-ui}
+#relay summary{cursor:pointer;font-weight:600}
+#relay .actions{display:flex;gap:9px;flex-wrap:wrap}
+#relay button{border:1px solid #8494af66;padding:8px 15px;border-radius:18px;color:inherit;background:transparent;font-size:13px}
+#relay output{display:block;margin:9px 0;overflow-wrap:anywhere}
+#relay [hidden]{display:none!important}
+#relay p{font-size:13px;margin:10px 0}

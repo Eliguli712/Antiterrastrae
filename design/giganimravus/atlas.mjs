@@ -7,7 +7,7 @@ const de={
  plates:'Skelett',skull:'Schädel',bite:'Biss',papers:'Publikationen',series:'Fossile Säugetiere',fiction:'Spekulative Anatomie',
  intro:'Eliguli Han erdachte ein riesiges katzenartiges Raubtier, das im Miozän durch das Tiefland Südamerikas streift. Das fiktive Tier misst von der Nase bis zur Schwanzspitze 7,2 Meter. Mehr als die Hälfte davon entfällt auf den Schwanz.',
  read:'Überarbeiteten Artikel lesen',body:'Skelettrekonstruktion',walk:'Schritt',reach:'Vorgreifen',leap:'Sprung',
- mode1:'Exemplare',mode2:'Fehlende Knochen',mode3:'Skelett',silhouette:'Silhouette',original:'Original',revised:'Überarbeitet',
+ fur:'Fell',plain:'Einfarbig',mode1:'Exemplare',mode2:'Fehlende Knochen',mode3:'Skelett',silhouette:'Silhouette',original:'Original',revised:'Überarbeitet',
  originalOnly:'Nur Original',full:'Volle Auflösung',compare:'Skelette vergleichen',
  appendix:'Abbildung 3 zeigt die ursprünglichen Haltungen. Auf den Seiten 13 und 14 sind die überarbeiteten Skelette im Schritt und beim Vorgreifen im gleichen Maßstab dargestellt.',
  cranium:'Schädelanatomie',skullTitle:'Knochen für Knochen',skullNote:'Wähle eine Farbe am Schädel oder einen Namen in der Legende. Durchgezogene Linien zeigen die Nähte der Originalzeichnung. Gestrichelte Linien markieren ergänzte Nähte.',
@@ -19,20 +19,23 @@ const de={
  credit:'Konzept und Originalzeichnungen von Eliguli Han. Claude unterstützte die Zusammenstellung, Abbildungen, Übersetzung und quantitativen Prüfungen.',back:'← Zurück zu LiveOrca'
 };
 const english=Object.fromEntries(all('[data-t]').map(n=>[n.dataset.t,n.textContent])),t=k=>(lang==='de'?de:english)[k],tr=(en,german)=>lang==='de'?german:en;
-const state={pose:'walk',renderings:'mode1',edition:'revised',bones:'flat',studies:'fig_gape'};
+const state={pose:'walk',renderings:'mode1',edition:'revised',coat:'fur',bones:'flat',studies:'fig_gape'};
 let selection=null,loadTicket=0;
 const file=(name)=>root+name,body=$('#skeleton'),chart=$('#chart'),anatomy=$('#anatomy'),legend=$('#legend');
 function plates(){
  const {pose,renderings,studies,edition}=state;
- const hasRevision=pose!=='leap'&&renderings!=='mode2';
+ const hasRevision=renderings==='silhouette'||(pose!=='leap'&&renderings!=='mode2');
  const revised=hasRevision&&edition==='revised';
+ const fur=revised&&renderings==='silhouette'&&state.coat==='fur';
+ $('#coat').hidden=!(revised&&renderings==='silhouette');
+ $('#coat').setAttribute('aria-label',tr('Coat texture','Fellstruktur'));
  $('#edition').hidden=!hasRevision;
  $('.originalOnly').hidden=hasRevision;
  const comparison=$('#compareFile');
  comparison.hidden=pose==='leap';
  if(comparison.hidden)comparison.removeAttribute('href');
  else comparison.href=file('revision/'+pose+'-comparison-'+lang+'.png');
- const base=pose+'-'+renderings+'-'+lang,chartName=studies+(studies==='skull'?'-':'_')+lang;
+ const base=pose+'-'+(fur?'fur':renderings)+'-'+lang,chartName=studies+(studies==='skull'?'-':'_')+lang;
  const notes={
   mode1:tr('Red marks the fictional holotype NMHJ1143. Pink and blue mark material from four other individuals. White fills in the missing bones.','Rot kennzeichnet den fiktiven Holotypus NMHJ1143, Rosa und Blau das Material vier weiterer Individuen. Weiß ergänzt die fehlenden Knochen.'),
   mode2:tr('White marks elements described as preserved in the story. Pink fills the gaps. Follow the fine lines to the individual bones.','Weiß zeigt die in der Geschichte erhaltenen Elemente, Rosa die Ergänzungen. Die Linien führen zu den einzelnen Knochen.'),
@@ -47,7 +50,8 @@ function plates(){
  if(revised){
   if(renderings==='mode1')notes.mode1=tr('Red marks the holotype, pink the skull roof and blue the other referred material. Darker colours indicate the far side.','Rot zeigt den Holotypus, Rosa das Schädeldach und Blau das übrige zugeordnete Material. Dunklere Farben kennzeichnen die abgewandte Seite.');
   if(renderings==='mode3')notes.mode3=tr('Both knees bend towards the head. Gold circles mark the reconstructed calcaneal tubers at the heels.','Beide Knie weisen nach vorn zum Kopf. Goldene Kreise markieren die rekonstruierten Fersenhöcker.');
-  notes[renderings]+=tr(' The walking and reaching poses use the same 7.2 m adult model.',' Schritt und Vorgreifen beruhen auf demselben 7,2 m langen Modell eines erwachsenen Tieres.');
+  if(fur)notes.silhouette=tr('Fine black hairs follow the back, legs and tail. Choose Solid to see the smooth outline.','Feine schwarze Haare folgen Rücken, Beinen und Schwanz. Einfarbig zeigt die glatte Kontur.');
+  if(pose!=='leap')notes[renderings]+=tr(' The walking and reaching poses use the same 7.2 m adult model.',' Schritt und Vorgreifen beruhen auf demselben 7,2 m langen Modell eines erwachsenen Tieres.');
  }else if(pose==='reach')notes[renderings]+=tr(' The original drawing in Figure 3B follows a 5.1 m body axis. The revised plates use the same 7.2 m adult in both poses.',' Die Körperachse der Originalzeichnung in Abb. 3B misst 5,1 m. Die neuen Tafeln zeigen in beiden Haltungen dasselbe 7,2 m lange Tier.');
  const version=t(revised?'revised':'original');
  body.src=file((revised?'revision/':'screen/')+base+'.webp');
@@ -144,6 +148,12 @@ for(const link of all('#language a'))link.onclick=e=>{
  e.preventDefault();lang=link.lang;const next=new URL(location.href);next.searchParams.set('lang',lang);
  history.replaceState(null,'',next);try{localStorage.setItem('liveorca.giganimravus',lang)}catch{}language();
 };
+if(url.searchParams.get('view')==='silhouette'){
+ for(const [id,k] of [['pose','pose'],['renderings','view'],['coat','coat']]){
+  const item=[...$('#'+id).children].find(b=>b.dataset.val===url.searchParams.get(k));
+  if(item)item.click();
+ }
+}
 language();
 const dialog=$('#viewer'),large=$('#large'),scroll=$('.scroller');
 let factor=1,drag=null,serial=0;

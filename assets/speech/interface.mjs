@@ -10,6 +10,12 @@ function add(rows){
  }
 }
 add(`
+朗读与转交|Read and send|Vorlesen und übergeben|Lettura e invio|Чтение и передача|Ανάγνωση και αποστολή|Lectio et traditio
+按 Ctrl / ⌘ + Enter 生成并朗读。分享时可选择接收应用。|Press Ctrl / ⌘ + Enter to generate and play. Choose a receiving app when sharing.|Mit Strg / ⌘ + Eingabe erzeugen und abspielen. Wähle beim Teilen die Ziel-App.|Premi Ctrl / ⌘ + Invio per generare e ascoltare. Scegli l’app quando condividi.|Нажмите Ctrl / ⌘ + Enter для синтеза и воспроизведения. При отправке выберите приложение.|Πατήστε Ctrl / ⌘ + Enter για σύνθεση και ακρόαση. Επιλέξτε εφαρμογή κατά την κοινοποίηση.|Preme Ctrl / ⌘ + Enter ut vocem generes et audias. Elige programma cui mittas.
+分享当前 WAV|Share current WAV|WAV teilen|Condividi WAV|Поделиться WAV|Κοινοποίηση WAV|Communica WAV
+选择输出文件夹|Choose output folder|Ausgabeordner wählen|Scegli la cartella|Выбрать папку|Επιλογή φακέλου|Elige directorium
+本次自动保存新生成的语音|Auto-save new speech this session|Neue Aufnahmen in dieser Sitzung automatisch sichern|Salva le nuove sintesi in questa sessione|Автосохранение новой речи в этом сеансе|Αυτόματη αποθήκευση νέας ομιλίας σε αυτή τη συνεδρία|Serva novas voces sponte hac sessione
+下载 macOS 语音转交窗口|Download Voice Relay for macOS|Voice Relay für macOS laden|Scarica Voice Relay per macOS|Скачать Voice Relay для macOS|Λήψη Voice Relay για macOS|Recipe Voice Relay pro macOS
 界面语言|Interface language|Anzeigesprache|Lingua dell’interfaccia|Язык интерфейса|Γλώσσα διεπαφής|Lingua paginae
 LiveOrca 首页|LiveOrca home|LiveOrca-Startseite|Home LiveOrca|Главная LiveOrca|Αρχική LiveOrca|Pagina prima LiveOrca
 合成|Studio|Studio|Studio|Студия|Στούντιο|Officina

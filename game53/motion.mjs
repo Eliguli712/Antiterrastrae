@@ -7,7 +7,7 @@ import {nursery,updateEcology} from './ecology.mjs';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),tau=2*Math.PI;
 const near=(x,y,k,h)=>x+(y-x)*(-Math.expm1(-k*h));
 export function createSwimmer(){
- return {reserve:false,charge:0,burst:0,burstSpeed:0,roll:0,rollRate:0,hit:0,skin:.12,sonar:99,deep:false,pod:true,kelp:0,crystals:0,view:0,orbit:[0,0],day:.32,sun:.91,envTemp:21,depth:6,heading:0,speed:2.9,oxygen:100,pressure:1.595,phase:0,auto:false,
+ return {flowCloak:0,liftTime:0,liftRest:0,steadyTime:0,flowArmed:false,flowAllowed:false,huntTier:1,fishScan:null,preyKind:-1,reserve:false,charge:0,burst:0,burstSpeed:0,roll:0,rollRate:0,hit:0,skin:.12,sonar:99,deep:false,pod:true,kelp:0,crystals:0,view:0,orbit:[0,0],day:.32,sun:.91,envTemp:21,depth:6,heading:0,speed:2.9,oxygen:100,pressure:1.595,phase:0,auto:false,
    turn:0,pitch:0,accel:0,breathing:false,breathTimer:0,breaths:0,
    evolved:false,breathMinutes:4,diveSeconds:0,airSeconds:240,inverted:false,
    flight:null,airStep:null,lastArc:null,launchPower:0,elevator:0,rudder:0,dashing:false,breathRequest:false,iceBlocked:false,lastLaunch:-99,entry:0,airTrim:0,takeoff:0,flightPitch:0,breachReady:false,pilotLaunches:0,breachCount:0,breach:0,breachAge:-10,launchSpeed:0,airHeight:0,splash:0,breachHeld:false,
@@ -40,7 +40,7 @@ export function fitSpine(s,joints){
 }
 export function step(s,dt,input={},env={}){
  if(!(dt>0)||!Number.isFinite(dt))return s;
- const active=input.left||input.right||input.up||input.down||input.breath||input.charge||input.dash||input.breatheOnce||input.roll||input.breach;
+ const active=input.left||input.right||input.up||input.down||input.breath||input.charge||input.dash||input.breatheOnce||input.roll||input.breach||s.flowArmed;
  const evolved=!!(input.evolved??s.evolved);
  s.breathMinutes=evolved?clamp(Number(input.breathMinutes??(s.evolved?s.breathMinutes:19))||19,2,30):4;
  s.evolved=evolved;s.inverted=input.invert??s.inverted;
@@ -158,8 +158,28 @@ export function step(s,dt,input={},env={}){
   s.speed=flying?s.flight.speed:s.burst?s.burstSpeed:s.charge?4.5+3*s.charge:near(s.speed,targetSpeed,1.5,h);
   s.accel=near(s.accel,(s.speed-prev)/h,3.9,h);
   s.pitch=near(s.pitch,flying?0:s.depth<.08&&s.targetPitch>0?0:s.targetPitch,flying?7:elevator?5.8:3.4,h);
+  // A learned, fictional hydrodynamic move. Wind up in level trim, then
+  // sustain a finite up-current. It cannot launch, bypass ice or refill O2.
+  s.liftRest=Math.max(0,s.liftRest-h);
+  const immersed=!s.crawling&&!flying&&!surface&&!s.airStep&&!s.iceBlocked&&s.depth>1.1;
+  const balanced=immersed&&!s.burst&&s.speed>=2.35&&s.speed<5&&Math.abs(s.pitch)<.15&&
+   Math.abs(s.turn)<.22&&Math.abs(Math.sin(s.roll*.5))<.17&&!input.roll&&!elevator&&!manual;
+  if(!s.flowAllowed||!immersed||s.liftRest>0||input.down||input.dash)s.flowArmed=false;
+  if(s.flowArmed&&s.liftTime<=0){
+   s.steadyTime=clamp(s.steadyTime+h*(balanced?1:-2),0,2.4);
+   if(s.steadyTime>=2.4)s.liftTime=6;
+  }
+  if(s.liftTime>0){
+   s.liftTime=s.flowArmed?Math.max(0,s.liftTime-h):0;
+   if(!s.liftTime){s.flowArmed=false;s.liftRest=9}
+  }
+  if(!s.flowArmed)s.steadyTime=0;
+  const envelope=s.liftTime?Math.min(1,s.liftTime/.55):.35*s.steadyTime/2.4;
+  s.flowCloak=immersed?near(s.flowCloak,envelope,5,h):0;
+  if(s.flowCloak<.001&&!s.flowArmed)s.flowCloak=0;
+  const lift=s.liftTime>0?s.flowCloak*(1.14+.12*Math.min(3,Math.abs(s.flow))):0;
   const last=s.depth;
-  s.depth=flying?Math.max(0,(s.takeoff-s.breachAge)*s.launchSpeed):s.breathing?0:clamp(last+h*(current-s.speed*Math.sin(s.pitch)*(1+9*clamp(last/45,0,1))),0,bottom);
+  s.depth=flying?Math.max(0,(s.takeoff-s.breachAge)*s.launchSpeed):s.breathing?0:clamp(last+h*(current-lift-s.speed*Math.sin(s.pitch)*(1+9*clamp(last/45,0,1))),0,bottom);
   s.deep=s.depth>=700;
   s.vent=clamp((s.depth-2300)/180,0,1);
   s.singularity=s.vent*clamp(.56+.31*Math.sin(.34*s.seconds)+.23*s.hit,0,1);

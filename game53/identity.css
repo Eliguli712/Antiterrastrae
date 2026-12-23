@@ -1,0 +1,151 @@
+/* The score and controls remain available during the entrance sequence. */
+#opening {
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;
+ padding:max(17px,env(safe-area-inset-top)) clamp(17px,4vw,68px) max(19px,env(safe-area-inset-bottom));
+ background:radial-gradient(ellipse at 48% 39%,#092433 0%,#04121e 42%,#02070e 81%);
+ overflow:auto;overscroll-behavior:contain;cursor:pointer;
+}
+#opening:before {display:none}
+#veilCv {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#opening .mast,#opening footer {position:static;width:100%;display:flex;align-items:center;justify-content:space-between;cursor:default;gap:12px}
+#opening .mast {letter-spacing:.12em;font:12px ui-monospace,monospace;color:#b4dae1}
+.edition,.language,.preferences {display:inline-flex;align-items:center;gap:12px}
+.edition small {font:11px ui-monospace,monospace;color:#7fabb9}
+.edition i {width:26px;border-top:1px solid #77adba62}
+.language {gap:7px;color:#bddef0;font:13px system-ui,sans-serif}
+.language select {border:none;color:inherit;background:transparent;cursor:pointer;font:inherit;padding:8px 2px;max-width:100%}
+.language option {background:#0a2533;color:#d4f6fd}
+.language select:focus-visible {outline:2px solid #9ef7e5;outline-offset:2px}
+.guideLanguage {display:flex;justify-content:space-between;padding:4px 10px;border-block:1px solid #a7eaf836;margin-bottom:21px}
+#gate {align-self:center;text-align:center;padding:clamp(18px,3vh,40px) 0;max-width:100%;min-width:0;width:min(900px,100%)}
+.prism {position:relative;isolation:isolate;display:block;margin:auto;width:clamp(94px,16dvh,177px);aspect-ratio:1}
+.prism img {width:100%;height:100%;display:block;filter:drop-shadow(0 0 7px #76eeff65) drop-shadow(1px 3px 28px #a884e73d)}
+.prism:before,.prism:after {content:"";position:absolute;inset:0;pointer-events:none}
+.prism:before {inset:-13%;z-index:-1;border-radius:50%;background:repeating-radial-gradient(circle,#79d3ee36 0 1px,transparent 1px 5%);mask-image:radial-gradient(closest-side,transparent 54%,#000 67%,transparent 98%)}
+.prism:after {background:linear-gradient(125deg,transparent 36%,#fff 45%,#f2d8ff 48%,transparent 57%) 150% 50%/340% 100% no-repeat;mask:url('/game53/identity-mark.svg') center/contain no-repeat;mix-blend-mode:screen;animation:prism 8s ease-in-out infinite}
+@keyframes prism {0%,12%{background-position:146% 50%}52%,100%{background-position:-44% 50%}}
+#gate h1 {margin:clamp(8px,1.8vh,22px) auto 0;color:#def6ff;text-shadow:0 0 40px #67c8ec3d;letter-spacing:.025em;font-size:clamp(40px,6vw,78px);line-height:1.08}
+#gate h1 b {display:block;font-weight:400}
+#gate h1 span {display:none}
+html:lang(zh) #gate h1 span {display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(40px,6.5dvh,68px);letter-spacing:.28em;text-indent:.28em}
+html:lang(zh) #gate h1 b {margin-top:.65em;font-size:clamp(14px,2dvh,20px);text-transform:uppercase;letter-spacing:.35em;text-indent:.35em;color:#9acbde}
+.invocation {margin:clamp(17px,3dvh,36px) auto 11px;color:#89b6cb;font:11px/1.6 Georgia,serif;letter-spacing:.12em}
+.invocation span:first-child {display:inline-block;font:10px/1.7 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.32em;color:#91d0da}
+.invocation span+span:before {content:" / ";margin-inline:8px;color:#487985}
+#proem {max-width:830px;margin:0 auto;line-height:1.82;color:#dbedf4;text-wrap:balance;text-shadow:0 2px 4px #020814,0 0 24px #61b7ea33}
+#proem p {margin:0;font:italic clamp(15px,1.34vw,20px)/1.8 Georgia,"Times New Roman",serif;letter-spacing:.018em;animation:verse 1.65s both}
+#proem p:first-child {color:#cbecff}
+#proem p:nth-child(2) {animation-delay:.48s}
+#proem p:nth-child(3) {animation-delay:.96s}
+#proem p:nth-child(4) {animation-delay:1.44s}
+@keyframes verse {from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#gate .action {justify-content:center;margin:clamp(18px,3.5dvh,38px) auto 0}
+#gate #dive {justify-content:center;gap:20px;min-width:174px;padding:10px 22px;border:1px solid #a6e9f686;color:#d4faff;background:linear-gradient(120deg,#17445377,#15283e5e);border-radius:3px;font-size:15px;letter-spacing:.13em;box-shadow:0 0 24px #61bbe719}
+#gate #dive:hover {background:#2652677d;box-shadow:0 0 30px #72d1ff35}
+#gate .diveArrow {font:20px Georgia,serif}
+#gate #loading {margin:7px auto 0;width:158px}
+#gate #loading[value="3"] {visibility:hidden}
+#gate #ready {display:block;margin:5px auto 0;font:12px/1.5 system-ui,sans-serif;letter-spacing:.04em;color:#94b5c4;max-width:92%}
+.preferences {margin:12px auto 0;justify-content:center;gap:18px}
+#gate .quietLaunch,#gate #how {margin:0;font:13px system-ui;letter-spacing:.04em;color:#bedae1;padding:6px 0}
+#gate #how:hover {color:white}
+#gate .quietLaunch {padding-left:18px;border-left:1px solid #94bfd13f}
+#gate input {margin:0}
+#opening footer {justify-content:center;flex-wrap:wrap;gap:7px clamp(15px,2.8vw,45px);font:12px/1.5 system-ui;letter-spacing:.035em;color:#86adbd}
+#opening footer a {padding:3px 0}
+#guide {width:min(720px,94vw)}
+#guide dl {grid-template-columns:minmax(90px,1fr) 2.65fr;gap:18px 22px}
+#guide dd,#guide dt {line-height:1.65;overflow-wrap:anywhere}
+html:not(:lang(zh)) :is(#keys,#state,#memory,#telemetry,.time small,.instruments small,.o2 small,#noetic h2,dialog h2) {letter-spacing:0}
+html:not(:lang(zh)) #memory {font-size:clamp(13px,1.6vw,19px);padding-inline:5%;line-height:1.35}
+html:not(:lang(zh)) .relic-view #hud::after {content:'Cynthiacetus peruvianus   /   ↔'}
+html:not(:lang(zh)) #telemetry {max-width:66vw}
+html:not(:lang(zh)) .members button {overflow-wrap:anywhere;line-height:1.4}
+html:not(:lang(zh)) #channel .set label {overflow-wrap:anywhere}
+#flightReadout {white-space:normal}
+@media(max-width:850px) {
+ #gate h1 {font-size:clamp(32px,9.1vw,58px)}
+ .prism {width:clamp(78px,13dvh,134px)}
+ #proem p {font-size:clamp(13px,3.49vw,17px);line-height:1.6}
+ #proem p+p {margin-top:.24em}
+ #opening footer {font-size:11px;letter-spacing:0}
+ .invocation span {display:block}
+ .invocation span+span:before {display:none}
+ .invocation {font-size:10px}
+ html:not(:lang(zh)) #hud header {gap:4px;left:2%;right:2%}
+ html:not(:lang(zh)) #hud .tools button {font-size:11px;padding:7px}
+ html:not(:lang(zh)) .verbs button {padding:6px 8px}
+ html:not(:lang(zh)) .instruments {gap:2vw}
+ html:not(:lang(zh)) .instruments small {display:block;max-width:14vw;line-height:1.2}
+ html:not(:lang(zh)) #hud #age {font:14px Georgia,serif}
+ html:not(:lang(zh)) .time {margin-left:0;max-width:30%;line-height:1.18}
+ html:not(:lang(zh)) #relic {white-space:normal;width:max-content;max-width:70vw}
+}
+@media(max-width:530px) {
+ #guide dl {display:block}#guide dd {margin:.25em 0 1.35em}
+ .edition {gap:6px}.edition i {width:11px}.language {gap:3px}
+ .preferences {margin-top:8px}
+ #gate #ready {font-size:11px;letter-spacing:0}
+ #gate #dive {font-size:14px;padding:9px 17px}
+ #gate {padding:14px 0}
+ .invocation {margin-top:15px}
+ .edition small {letter-spacing:0}
+ html:not(:lang(zh)) #hud .time small {white-space:normal}
+ html:not(:lang(zh)) #hud .tools {gap:3px}
+ html:not(:lang(zh)) #hud .tools button {font-size:10px;padding:6px 5px}
+ html:not(:lang(zh)) .o2 small {font-size:8px}
+ html:not(:lang(zh)) #touch {gap:4px;left:2%;right:2%}
+ html:not(:lang(zh)) #touch button {font-size:12px;padding-inline:5px}
+ html:not(:lang(zh)) #touch div button {font-size:16px}
+ html:not(:lang(zh)) .instruments b {font-size:14px}
+}
+@media(max-height:670px) {
+ #opening {padding-block:8px}
+ .prism {width:72px}
+ #gate {padding:9px 0}
+ #gate h1,html:lang(zh) #gate h1 span {font-size:36px}
+ html:lang(zh) #gate h1 b {font-size:12px}
+ .invocation {margin:12px auto 6px}
+ #proem p {line-height:1.43;font-size:13px}
+ #gate .action {margin-top:14px}
+ .preferences {margin-top:5px}
+ #opening footer {row-gap:0}
+}
+@media(max-height:480px) and (min-width:540px) {
+ #gate {display:grid;grid-template-columns:30% minmax(0,1fr);gap:5px 20px;align-items:center}
+ #gate .prism {grid-area:1/1/3;width:72px}
+ #gate h1 {grid-area:3/1/5;font-size:clamp(20px,3vw,34px)}
+ #gate .invocation {grid-area:1/2;margin-top:0}
+ #proem {grid-area:2/2}
+ #gate .action {grid-area:3/2;margin-top:6px}
+ #gate #loading {grid-area:4/2;margin-top:0}
+ #gate #ready {display:none}
+ #gate .preferences {grid-area:5/2;margin:0}
+ #opening footer {font-size:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+ #opening *,#opening *:after {animation:none!important}
+}
+@media(max-width:370px) {
+ html:not(:lang(zh)) #hud #age {font-size:12px;white-space:nowrap}
+ html:not(:lang(zh)) #hud .time {margin-left:0;max-width:29%}
+ html:not(:lang(zh)) #hud .tools button {padding-inline:4px;font-size:9px}
+ html:not(:lang(zh)) #hud .verbs {grid-template-columns:1fr;max-height:51dvh;right:2%;overflow-y:auto;scrollbar-width:none}
+ html:not(:lang(zh)) #hud .verbs button {padding:5px 7px;font-size:10px}
+}
+
+/* The proper name stays whole even beside a narrow depth readout. */
+#noetic #noeticTitle {letter-spacing:.015em;font-size:clamp(21px,4.5vw,30px);text-wrap:balance}
+@media(max-width:540px){
+  #noetic .ncTitle>div:first-child{max-width:calc(100% - 35px)}
+  #noetic .ncTitle{gap:4px}
+  #noetic #ncDepth{white-space:pre-line;text-align:start}
+  html:not(:lang(zh)) #hud .tools #noeticOpen {letter-spacing:-.025em}
+}
+@media(max-width:410px){
+  html:not(:lang(zh)) #hud .tools{display:grid;grid-template-columns:auto auto;gap:3px}
+  html:not(:lang(zh)) #hud .tools button{font-size:10px;padding:5px 6px;line-height:1.25}
+  html:not(:lang(zh)) #hud .tools #noeticOpen{grid-column:1;grid-row:2}
+  html:not(:lang(zh)) #hud .tools #mapBtn{grid-column:2;grid-row:1}
+  html:not(:lang(zh)) #hud header{gap:5px}
+}

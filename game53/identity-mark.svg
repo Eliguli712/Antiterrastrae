@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 58 58" fill="none">
+ <!-- Extracted from the application's original 52 × 52 compass and fluke. -->
+ <defs>
+  <linearGradient id="nacre" gradientUnits="userSpaceOnUse" x1="2" y1="9" x2="48" y2="43">
+   <stop stop-color="#60bcd0"/><stop offset=".19" stop-color="#b0fff1"/><stop offset=".30" stop-color="#ffffff"/>
+   <stop offset=".39" stop-color="#86e7ee"/><stop offset=".56" stop-color="#aff1ff"/><stop offset=".68" stop-color="#c8b7ff"/>
+   <stop offset=".77" stop-color="#ffcff0"/><stop offset=".85" stop-color="#fffbff"/><stop offset="1" stop-color="#8ad7e8"/>
+  </linearGradient>
+  <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="14" y1="15" x2="20" y2="39">
+   <stop stop-color="#5ce4e4" stop-opacity=".15"/><stop offset=".41" stop-color="#adffff" stop-opacity=".5"/>
+   <stop offset=".5" stop-color="#dafaff" stop-opacity=".8"/><stop offset=".71" stop-color="#7ba8e2" stop-opacity=".27"/>
+   <stop offset="1" stop-color="#dc96df" stop-opacity=".58"/>
+  </linearGradient>
+  <path id="glint" d="M0-4Q.23-.35 3 0Q.25.25 0 4Q-.25.25-3 0Q-.25-.25 0-4Z"/>
+ </defs>
+ <g stroke="url(#nacre)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="26" cy="26" r="21" stroke-opacity=".8"/>
+  <path d="M26 0v9m0 34v9M0 26h9m34 0h9"/>
+  <path d="M6 19q16-1 20 10 4-11 20-10-11 5-13 12l-7 8-7-8Q17 24 6 19Z" fill="url(#foil)"/>
+  <path d="M13 13q10 4 13 11 3-7 13-11"/>
+ </g>
+ <path d="M8 15.1A21 21 0 0 1 14.7 8.3M40 41.7A21 21 0 0 1 35.1 45" stroke="#fff" stroke-linecap="round" stroke-width=".8"/>
+ <g fill="#f5ffff"><use href="#glint" transform="translate(12.2 10.1)"/><use href="#glint" transform="translate(41.6 39.9) scale(.78)"/><use href="#glint" transform="translate(35.1 20.7) scale(.63)"/></g>
+</svg>

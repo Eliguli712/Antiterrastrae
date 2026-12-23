@@ -21,8 +21,42 @@ a{color:var(--silver)}
 section.wrap{padding:40px 16px 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<meta name="description" content="Acanthopahvantia boardmani in 3D. Compare the fossil shield with a reconstruction, observe a filter-feeding hypothesis and inspect the measurements.">
+<meta property="og:image" content="https://liveorca.com/assets/fossils/boardmani/feeding.jpg">
+<style>
+.atlas-nav{max-width:1240px;padding:12px 16px;margin:auto;display:flex;gap:12px 20px;align-items:center;border-bottom:1px solid #1c3947;font-size:14px;flex-wrap:wrap}
+.atlas-nav a{display:inline-flex;align-items:center;min-height:42px;text-decoration:none;color:#a9e6d6}
+#atlas-gallery:before{content:'';width:8px;height:8px;transform:rotate(-45deg);border:solid currentColor;border-width:1px 0 0 1px;margin:0 6px 0 3px}
+.atlas-nav a:hover{text-decoration:underline}
+#atlas-download{margin-left:auto;color:#cfdee8}
+.atlas-nav select{min-height:40px;background:#0b2330;border:1px solid #315464;border-radius:10px;color:#d9edeb;font:inherit;padding:0 10px;cursor:pointer}
+html:not(:lang(zh)) header h1{font:italic 500 clamp(26px,5.2vw,56px)/1.12 Georgia,serif;overflow-wrap:anywhere}
+html:not(:lang(zh)) header .lat{font:14px/1.5 system-ui,sans-serif;color:#a9cece}
+#stage .seg{flex-wrap:wrap;max-width:100%;border:0;gap:1px;border-radius:8px}
+#stage .seg button{flex:1 1 auto;border:1px solid #304f5d;border-radius:6px}
+#stage .seg button[aria-pressed=true]{background:#a9e6d6;color:#06222b}
+#stage .tg[aria-pressed=true]{color:#b1ecde;box-shadow:none;border-color:#74bdae}
+#stage .lbl:not(.z){max-width:min(186px,43vw);white-space:normal;line-height:1.25}
+@media(max-width:560px){
+ .atlas-nav{font-size:12px;padding:8px 11px;gap:4px 9px}
+ .atlas-nav select{padding:0 5px}
+ #stage .lbl{font-size:11px}
+ #stage .seg button,#stage .tg,#stage .vw{font-size:13px;padding:4px 9px}
+ #stage #tl{max-width:88%}
+ #stage #hint{max-height:4.5em;overflow:auto;pointer-events:auto}
+ #stage #scalebar{max-width:42%;right:8px}
+}
+</style>
 </head>
-<body><nav style="padding:14px 5%;font:13px system-ui;letter-spacing:.04em"><a href="/cv#fossils">LiveOrca / Fossil collection</a> &nbsp; · &nbsp; <a download href="./models/Acanthopahvantia_boardmani_v3.glb">GLB · 6.5 MiB</a></nav>
+<body>
+<nav class="atlas-nav">
+  <a id="atlas-gallery" href="../gallery.html?lang=zh">图集</a>
+  <a id="atlas-download" download href="./models/Acanthopahvantia_boardmani_v3.glb">下载 GLB · 6.5 MiB</a>
+  <select id="atlas-lang" aria-label="语言">
+    <option value="zh">中文</option><option value="en">English</option><option value="de">Deutsch</option>
+    <option value="it">Italiano</option><option value="el">Ελληνικά</option>
+  </select>
+</nav>
 
 <style>
 header{padding:22px 0 14px}
@@ -246,7 +280,7 @@ td.num.long{white-space:normal;min-width:7em}
   <h2>口锥与前附肢</h2>
   <ul class="facts">
     <li><b>口锥：32 块板，4 块大板呈直角排列</b><span>Peytoia 和 Hurdia 的口锥外圈由 32 块板组成，其中 4 块大板互成直角，之间夹着小板；Hurdia 在主口锥内侧还有几圈小刺（Daley &amp; Bergström 2012）。模型每块板是带弧度的独立鳞片，板缘带齿，内侧加了两圈小刺。</span></li>
-    <li><b>前附肢：11 个肢节，5 根长内叶</b><span>按 Hurdia 型：肢节间有节间膜收窄，远端几节背侧有短刺。第 3–7 节各有一根扁而弯的内叶，内叶前缘排着一列辅助刺，网页版每根 9 枚、打印版 5 枚，末端一根端刺。</span></li>
+    <li><b>前附肢：11 个肢节，5 根长内叶</b><span>按 Hurdia 型：肢节间有节间膜收窄，远端几节背侧有短刺。第 3–7 节各有一根扁而弯的内叶，内叶前缘排着一列辅助刺，原始网页版每根 9 枚、打印版 5 枚，末端一根端刺。动态滤食版另以 Pahvantia 为参照，在内叶前缘布置双排刚毛。</span></li>
     <li><b>复眼</b><span>柄眼从头甲后侧下方伸出，眼柄基部加粗，眼球略呈肾形，表面做了小眼面的凹凸。眼的位置和大小是推断。</span></li>
     <li><b>表面质感是艺术处理</b><span>论文没有描述头甲上有脊或纹饰。模型表面的细颗粒、躯干的细褶、桨叶的加强脉都只是质感，和斑驳的配色、背深腹浅的反荫蔽色一样，不是化石证据。</span></li>
   </ul>
@@ -384,10 +418,16 @@ footer li{margin:6px 0}
   document.getElementById('bars').innerHTML = rows.map(r =>
     `<div class="row"><div class="key">${r.k}<small>${r.n}</small></div><div class="track"><div class="fill" style="left:${r.a/max*100}%;width:${(r.b-r.a)/max*100}%;background:${r.c};opacity:.85"></div><div class="val" style="left:${r.a/max*100}%">${r.t}</div></div></div>`).join('');
   document.getElementById('strip').innerHTML = M.trunk_segments.map((r, i) => `<div class="${i < 3 ? 'n' : 'm'}" style="flex:${r.length_sag_mm}">${i + 1}</div>`).join('') + '<div class="t" style="flex:9">尾叶</div>';
-  setTimeout(() => { const s = document.getElementById('status'); if (s && s.textContent.startsWith('正在载入模型')) s.textContent = '3D 脚本库没能载入，请检查网络后刷新。'; }, 25000);
+
 }
 </script>
 
+<script type="module">
+ import {header,lang} from './atlas-ui.mjs';
+ import {reading} from './atlas-reading.mjs';
+ header();
+ reading(lang);
+</script>
 <script type="module" src="./atlas-bundle.mjs"></script>
 </body>
 </html>

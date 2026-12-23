@@ -203,3 +203,9 @@ html[data-studio-embed] .studio-feature-section video { max-height: none; }
   font-variant-numeric: tabular-nums;
 }
 .studio-stress-scale i { height: .65rem; }
+
+.studio-cap-controls label,.studio-cap-controls select{max-width:100%;min-width:0}
+#studioRockNote{font: .94rem/1.5 StudioSerif,Georgia,serif;max-width:76ch;color:#cadadd;margin:.6rem 0 1rem}
+#studioRockNote strong{color:#dfc099;padding-right:.45em}
+#studioRockNote a{color:#addbcc;text-underline-offset:.18em;white-space:nowrap}
+#studioRockNote[hidden]{display:none}

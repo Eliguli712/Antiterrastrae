@@ -92,7 +92,7 @@ Calibrated CT geometry, regional stress quantiles, and same-domain P1/P2 verific
 
 ### [Antiterrastrae 0.0.6 · NYU student orca simulator](https://antiterrastrae.app/)
 
-I built an independent game in which the pod enters the Black Domain, a fictional thermocline at 800–1,000 m. A new sensory layer connects the whales to an atmospheric neural network.
+I built an independent game in which the pod enters Schwarzschielde, a fictional thermocline at 800–1,000 m. A new sensory layer connects the whales to an atmospheric neural network.
 
 ### [Antiterrastrae · Volumetric Biosonar & Scientific Visualization](https://eliguli712.github.io/Antiterrastrae/?demo=1#antiterrastrae)
 

@@ -2,7 +2,8 @@ import { TouchNavigation, panFocus } from './touch-navigation.js';
 import {fieldColor} from './stress-palette.js';
 import {isStudioStressFinish,loadStudioFinish} from './studio-stress-finish.js?v=2';
 
-const source = 'https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/5d5316eba77b04e9cea85228a942224c0d087960/assets/';
+import {faceStone, finishes as supportFinishes} from './studio-matrix.js';
+const source = new URL('./assets/',import.meta.url).href;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const finishes = {
   resin: [50, 126, 168],
@@ -47,7 +48,7 @@ function createPreview(host, meshes, {
   let yaw, pitch, zoom, focus;
   let visible = false, frame = 0, capMode = 'vertical', capDrag = null;
   let projectedCap = [], offset = [0, 0, 0], finish = 'resin';
-  let requestedFinish='resin',stressColours;
+  let requestedFinish='resin',stressColours,supportMode='glass';
   const stressPalettes=new Map();
   const tooth=meshes.find(mesh=>mesh.name==='tooth');
   let showRuler = false, showWire = false;
@@ -124,8 +125,9 @@ function createPreview(host, meshes, {
           colour = [185, 167, 223].map(channel => Math.round(channel * brightness));
           opacity = 1;
         } else {
-          colour = [187, 215, 224].map(channel => Math.round(channel * brightness));
-          opacity = cap ? .26 : .19;
+          const stone=faceStone(name,supportMode,points,stride,index,i);
+          colour = (stone||[187, 215, 224]).map(channel => Math.round(channel * brightness));
+          opacity = stone ? 1 : cap ? .26 : .19;
         }
         faces.push({ coordinates: [a, b, c], depth: a[2] + b[2] + c[2], colour, opacity, cap });
       }
@@ -274,6 +276,7 @@ function createPreview(host, meshes, {
       if (next === 'free') setOffset(offset);
     },
     resetCap() { setOffset([0, 0, 0]); },
+    setSupportFinish(mode){if(supportFinishes.includes(mode)){supportMode=mode;invalidate()}},
     async setToothFinish(next) {
       if (!Object.hasOwn(finishes,next)&&!isStudioStressFinish(next)) return;
       requestedFinish=next;

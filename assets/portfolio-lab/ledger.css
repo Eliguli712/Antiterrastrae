@@ -25,3 +25,12 @@
 @media(prefers-reduced-motion:reduce){#changes .morse b{animation:none}}
 @media(max-width:650px){#fossils .spec-pair{grid-template-columns:1fr;gap:21px}}
 @media print{#changes{display:none}#fossils .spec-pair{break-inside:avoid}}
+
+#tooth-scale{border-left:3px solid #29837a;padding:3px 0 4px 16px;margin:17px 0 23px;scroll-margin-top:4rem;line-height:1.55}
+#tooth-scale h3{font:600 16px/1.3 system-ui;letter-spacing:0;margin:0 0 9px;text-transform:none}
+#tooth-scale p{font-size:13px;margin:7px 0;color:#344e51}
+#tooth-scale strong{color:#135f60}
+#tooth-scale a,#fossils .collection-links a{color:#115e5a;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#fossils .collection-links{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#fossils .collection-links a:first-child{padding:9px 15px;border-radius:6px;background:#114e51;color:#f0f8f4;text-decoration:none;font-weight:600}
+#fossils .collection-links a:first-child:hover{background:#246b68}

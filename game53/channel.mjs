@@ -1,3 +1,4 @@
+import {installDensity} from './density.mjs';
 import {transferFlight} from './flight.mjs';
 import {profiles,roster,describe} from './pod.mjs';
 import {createWheel} from './coda-wheel.mjs';
@@ -9,7 +10,7 @@ const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const roles=['前探','侧翼','合围'],code=['scout','flank','herd'],names=profiles.map(p=>p.name);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const timeLeft=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
-export function connectPod(voyage,scene,notice,audio,open,active,senses){
+export function connectPod(voyage,scene,notice,audio,open,active,senses,requestAir){
  const s=voyage.s,sea=$('sea'),panel=$('acoustics'),canvas=$('pathLight'),g=canvas.getContext('2d');
  let waiting=false,answered=false,due=0,zoom=1,aimed=false,drag=null,wasDeep=false,wasBack=false,branchTime=-10,flashStart=-10;
  let unlocked=false,lastStatus=0,takeover=-1,ack=-1,decode=null,autoLayer=true;
@@ -23,6 +24,7 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
   $('sense').setAttribute('aria-pressed',String(value));
  }
  arm(false);
+ const readShoal=installDensity(s,active);
  function probe(x,y){
   if(s.rewind||s.relicFocus||!scene)return;
   const echo=sampleEcho(s,scene,x,y);
@@ -36,7 +38,7 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
   }
   s.directedEcho=echo;
   try{senses.pulse()}finally{delete s.directedEcho}
-  arm(false);active();card.show(echo,x,y);
+  arm(false);active();card.show(echo,x,y);readShoal(scene.emitter(),echo);
   const contact=wheel.directed(echo);if(contact)$('echo-card').dataset.contact=contact;else delete $('echo-card').dataset.contact;
   notice(contact);
  }
@@ -81,7 +83,7 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
   senses.pulse();if(!s.silent)soundCall(audio,sample,r,((m||point).z-origin.z)/Math.max(.1,r),s.lensField?.shift||0);
   const c=waterProfile(s).speed;
   $('beamName').textContent=(m?names[index]+' / '+roles[role]:'额隆 / 目标')+'　'+r.toFixed(1)+' m　'+(2*r/c*1000).toFixed(1)+' ms';
-  $('callData').textContent=(s.deep?'15':'50')+' kHz 模拟载频　·　'+Math.round(c)+' m/s　·　合成声谱 '+a.starts.length+' 脉冲';
+  $('callData').textContent=$('callData').dataset.source=(s.deep?'15':'50')+' kHz 模拟载频　·　'+Math.round(c)+' m/s　·　合成声谱 '+a.starts.length+' 脉冲';
   display($('bands'),a);panel.hidden=!$('readCoda').checked&&s.depth<780;
   if(m)arm(false);active();
  }
@@ -107,9 +109,10 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
  $('melt').oninput=e=>{s.melt=Number(e.target.value)<0?undefined:Number(e.target.value)/100;$('meltValue').textContent=s.melt==null?'自动':Math.round(s.melt*100)+'%'};
  $('roomScale').oninput=e=>$('relativeSize').textContent=(+e.target.value).toFixed(1)+'×';
  sea.addEventListener('wheel',e=>{if(!$('hud').hidden){e.preventDefault();chooseZoom(zoom*Math.exp(-e.deltaY*.001))}},{passive:false});
- sea.addEventListener('pointerdown',e=>{if($('hud').hidden)return;drag=[e.clientX,e.clientY,...(s.relicFocus?s.relicOrbit:s.orbit),s.view];sea.setPointerCapture(e.pointerId)});
+ sea.addEventListener('pointerdown',e=>{if($('hud').hidden||!e.isPrimary||e.button!==0){drag=null;return}drag=[e.clientX,e.clientY,...(s.relicFocus?s.relicOrbit:s.orbit),s.view,e.pointerId,scene?.poreScreen?.()];sea.setPointerCapture(e.pointerId)});
  sea.addEventListener('pointermove',e=>{
   if(!drag)return;
+  if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>7)drag[7]=true;
   if(s.relicFocus){
    s.relicOrbit=[drag[2]+(e.clientX-drag[0])*.009,clamp(drag[3]+(e.clientY-drag[1])*.007,-1.4,1.4)];
    active();return
@@ -120,6 +123,11 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
  });
  sea.addEventListener('pointerup',e=>{
   const start=drag;drag=null;if(s.relicFocus||!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>8||!scene)return;
+  if(start[5]!==e.pointerId||start[7]||document.querySelector('dialog[open]'))return;
+  const r=sea.getBoundingClientRect(),p=start[6];
+  const pore=p&&Math.hypot(start[0]-p.x,start[1]-p.y)<=34;
+  const center=Math.hypot(start[0]-r.left-r.width/2,start[1]-r.top-r.height/2)<=clamp(Math.min(r.width,r.height)*.083,31,66);
+  if(!aimed&&(center||pore)&&requestAir){requestAir(pore?'pore':'center');return}
   const near=scene.memberScreen().map(m=>({...m,d:Math.hypot(m.x-e.clientX,m.y-e.clientY)})).sort((a,b)=>a.d-b.d)[0];
   if(near&&near.d<near.r)signal(near.index);
   else if(aimed)probe(e.clientX,e.clientY);
@@ -137,7 +145,7 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
    notice(answered?names[ack]+'　'+roles[decode.role]+' · 已应答，双击回溯':'无法辨认应答');
    if(answered){
     window.dispatchEvent(new CustomEvent('pod-answer',{detail:ack}));const count=wheel.answer(ack);remember(s,ack,notice);
-    $('callData').textContent=$('callData').textContent.replace(/合成声谱 .+$/, '应答声谱 '+count+' 脉冲');
+    $('callData').textContent=$('callData').dataset.source.replace(/合成声谱 .+$/, '应答声谱 '+count+' 脉冲');
    }
    if(answered&&takeover===ack&&s.targetMember===ack){
     // Exchange local coordinates while retaining global chart continuity.
@@ -190,5 +198,5 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses){
    g.fillStyle='#e6fff7';g.font='12px system-ui';g.fillText(names[m.index]+' · '+range(s.eco.pod[m.index]).toFixed(1)+' m',8,-m.r-8);g.restore()
   }
  }
- return {update,inputs,menu,aim,begin,ready:()=>answered&&!waiting,hide(){arm(false);card.clear();canvas.hidden=panel.hidden=true}};
+ return {update,inputs,menu,aim,probe,begin,ready:()=>answered&&!waiting,hide(){arm(false);card.clear();canvas.hidden=panel.hidden=true}};
 }

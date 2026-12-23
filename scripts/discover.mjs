@@ -4,7 +4,7 @@ import { join } from 'node:path';
 const host='https://liveorca.com';
 const pages=JSON.parse(readFileSync(new URL('pages.json',import.meta.url),'utf8'));
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const game=[{title:'Antiterrastrae 0.0.6 · NYU 虎鲸模拟器 · NYU student orca simulator · 中新世之海',url:'https://antiterrastrae.app/',image:'https://antiterrastrae.app/game53/awakening.jpg',cat:'GAME'},{title:'中新世全球海图 · Miocene ocean chart',url:'https://antiterrastrae.app/chart',image:'https://antiterrastrae.app/game53/chart.jpg',cat:'GAME'}];
+const game=[{title:'Antiterrastrae 泛地引航 · 中新世古鲸 | Miocene whales',url:'https://antiterrastrae.app/',image:'https://antiterrastrae.app/game53/awakening.jpg',cat:'GAME'},{title:'中新世全球海图 · Miocene ocean chart',url:'https://antiterrastrae.app/chart',image:'https://antiterrastrae.app/game53/chart.jpg',cat:'GAME'}];
 game.push({title:'Antiterrastrae · Non-anthropocentric intelligence and cetacean civilisation',url:'https://antiterrastrae.app/story',image:'https://antiterrastrae.app/game53/inner-sea.jpg',cat:'GAME'});
 game.push({title:'Antiterrastrae · Pelagic field guide',url:'https://antiterrastrae.app/field-guide',image:'https://antiterrastrae.app/game53/pelagic.jpg',cat:'GAME'});
 const titleCount=new Map();

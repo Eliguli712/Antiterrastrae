@@ -55,9 +55,9 @@ function star(g,x,y,r,col){
 function init(root){
  const $=sel=>root.querySelector(sel),canvas=$('canvas'),g=canvas.getContext('2d',{alpha:true});
  if(!g)return;
- const mesh=pentagrid(),{vertices,triangles,rhombi}=mesh;
- const options={plate:true,back:true,speed:1,sustain:.65,strength:1,color:0};
- const front=territory(g,root,vertices,triangles,options);
+ let {vertices,triangles,rhombi}=pentagrid(),detail=1;
+ const options={plate:true,back:true,speed:1,sustain:.65,strength:1,color:0,detail:1,spin:0};
+ let front=territory(g,root,vertices,triangles,options);
  // Catch touch rotation over the disc. Leave the surrounding page scrollable.
  const disk=document.createElement('div');disk.className='penrose-gesture';
  disk.setAttribute('aria-hidden','true');canvas.after(disk);
@@ -134,6 +134,12 @@ function init(root){
   backdrop(dpr);draw();
  }
  function field(){
+  if(detail!==options.detail){
+   detail=options.detail;
+   ({vertices,triangles,rhombi}=pentagrid([.95,1.36,1.78][detail]));
+   front=territory(g,root,vertices,triangles,options);
+   root.dataset.tiles=rhombi.length;root.dataset.triangles=triangles.length
+  }
   front.clear();
   a=mode==='plane'?0:+slider.value*.0057;
   for(const p of vertices)p.z=differential(p.x,p.y,a).z;
@@ -301,12 +307,12 @@ function init(root){
  const resetEcho=settings(root,options,()=>{
   const p=vertices.reduce((best,v)=>Math.hypot(v.x-picked.x,v.y-picked.y)<Math.hypot(best.x-picked.x,best.y-picked.y)?v:best);
   release(p.X,p.Y,1.3)
- },draw);
+ },()=>{if(detail!==options.detail)field();draw()});
  reset.onclick=()=>{resetEcho();down=null;clock=0;waveStart=-10;rotation=-.11;tilt=.29;lightX=.29;lightY=-.48;scale=1;picked={x:.12,y:-.22};slider.value=66;choose('relief')};
  function label(el,isOn,active,inactive){el.title=isOn?el.dataset.on:el.dataset.off;el.setAttribute('aria-label',el.title);el.innerHTML=isOn?active:inactive}
  function animate(now){
   scheduled=0;if(!visible||!run||document.hidden)return;
-  if(now-last>=1000/(root.dataset.wave==='idle'?24:45)){if(!down){clock+=Math.min(.09,(now-last)/1000);draw()}last=now}
+  if(now-last>=1000/(root.dataset.wave==='idle'?24:45)){if(!down){const dt=Math.min(.09,(now-last)/1000);clock+=dt;rotation+=options.spin*dt*Math.PI/180;draw()}last=now}
   schedule();
  }
  function schedule(){if(!scheduled&&visible&&run&&!document.hidden)scheduled=requestAnimationFrame(animate)}

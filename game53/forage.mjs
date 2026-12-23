@@ -11,7 +11,7 @@ export const layers=[
  {depth:1610,title:'深海鳕 · 长尾鳕',label:'深层'},
  {depth:4100,title:'长尾鳕 · 深海鳗形鱼',label:'深渊'}
 ];
-const zone=d=>d<200?0:d<1000?1:d<4000?2:3;
+export const zone=d=>d<200?0:d<1000?1:d<4000?2:3;
 function key(x,y,b){
  const i=Math.round((wrapLon(x)+180)/step),j=Math.round((y+90)/step);
  let h=Math.imul(i+100*j+5003*b+13,0x45d9f3b);
@@ -67,9 +67,10 @@ export function prepareForage(s,old){
 // Morphology varies by stable identity. The enlarged meshes use the same
 // bounded pose as sonar/capture. A conservative enclosing radius leaves the
 // forked tail within water even at its maximum stroke and pitch.
+export function fishKind(n,s){const b=zone(s.depth),large=n%11===0||n>=core&&n%6===0;return s.river?0:b===0?(large?1:0):b===1?(n%3===0?3:2):b===2?(n%3===0?4:5):(n%4===0?6:5);}
 export function fishTraits(f,s,w){
  const n=f.id,b=zone(s.depth),large=n%11===0||n>=core&&n%6===0;
- const kind=s.river?0:b===0?(large?1:0):b===1?(n%3===0?3:2):b===2?(n%3===0?4:5):(n%4===0?6:5);
+ const kind=fishKind(n,s);
  const grown=[1,2.48,1.19,1.46,2.26,2.57,2.84][kind]*(large&&b>0?1.42:1);
  const zLimit=w.shore?10.55+f.z:20;
  const safe=Math.min((s.depth??0)-.11-f.y,f.y-w.low+.34,zLimit,17-f.x,17+f.x,w.river?.44:3);

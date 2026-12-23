@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cambrian gallery · LiveOrca</title>
+<meta name="description" content="Explore a swimming Acanthopahvantia boardmani and a detailed Habelia optata illustration. Compare fossil evidence and reconstruction in a multilingual Cambrian gallery.">
+<meta property="og:image" content="https://liveorca.com/assets/fossils/boardmani/life.jpg">
+<link rel="stylesheet" href="./collection.css"><script type="module" src="./collection.mjs"></script>
+</head>
+<body class="collection">
+<nav class="arc-nav"><a data-home href="/cv#fossils">LiveOrca</a><label><span data-word="lang">Language</span><select id="language"></select></label></nav>
+<main>
+<div id="chooser">
+<header><div class="folio" data-word="era">Cambrian · Arthropods</div><h1 data-word="gallery">Fossil gallery</h1><p data-word="choose">Choose a reconstruction to explore.</p></header>
+<div class="sheets">
+<a class="sheet" id="a" href="./boardmani/atlas.html"><div class="window"><img src="./boardmani/life.jpg" width="1600" height="891" alt="Acanthopahvantia boardmani"></div>
+<div class="caption"><small data-word="aLoc">01 / Wheeler Formation · Utah</small><h2>Acanthopahvantia boardmani</h2><p data-word="aText">See how a spiny head shield inspired a swimming reconstruction.</p><strong data-word="aOpen">Explore in 3D</strong></div></a>
+<a class="sheet" id="h" href="#habelia"><div class="window ivory"><img src="./habelia.jpg" width="2880" height="1716" alt="Habelia optata"></div>
+<div class="caption"><small data-word="hLoc">02 / Burgess Shale · Canada</small><h2>Habelia optata</h2><p data-word="hText">Trace the appendages and tail in the original illustration.</p><strong data-word="hOpen">Examine illustration</strong></div></a>
+</div>
+</div>
+<article id="specimen" hidden>
+<a href="#collection" class="index" data-word="back">All animals</a>
+<header><div class="folio" data-word="hLoc"></div><h1 tabindex="-1">Habelia optata</h1></header>
+<div class="lightbox"><div id="sheet" tabindex="0" role="group" aria-describedby="context"><img draggable="false" src="./habelia.jpg" alt="Habelia optata" width="2880" height="1716"></div>
+<div id="pan"><button data-step="-1" aria-label="Zoom out">−</button><output id="zoom">1×</output><button data-step="1" aria-label="Zoom in">+</button></div></div>
+<div class="tabs"><button data-view="0" data-word="whole"></button><button data-view="1" data-word="head"></button><button data-view="2" data-word="legs"></button><button data-view="3" data-word="tail"></button></div>
+<p id="context" aria-live="polite"></p>
+<div class="further"><a href="./habelia.jpg" data-word="full"></a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5738823/">Aria &amp; Caron · 2017</a><a id="next" href="./boardmani/atlas.html">Acanthopahvantia boardmani</a></div>
+</article>
+</main></body></html>

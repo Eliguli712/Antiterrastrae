@@ -1,5 +1,6 @@
 // Navigation uses the 15 Ma surface. Currents and the century jumps are
 // simulated for play, not reconstructions of individual historical events.
+import {advanceOcean} from './ocean-circulation.mjs';
 import {elevation,wrapLon} from './ocean.mjs';
 import {iceGap,iceEdge} from './ice.mjs';
 import {resetFlights} from './flight.mjs';
@@ -75,15 +76,6 @@ function advance(s,bearing,metres){
   return true;
 }
 
-function currents(s){
-  const x=s.lon*rad,y=s.lat*rad,t=s.time;
-  const shelf=1/(1+s.bottom/500);
-  const east=(.75*Math.cos(5*y)-.32*Math.sin(4*x+.017*t)+.21*Math.cos(8*y-.09*t))*Math.cos(y);
-  const north=.34*Math.sin(3*x-2*y+.027*t)+.18*Math.sin(t*.113+y*9);
-  const scale=(1+.7*shelf)*Math.exp(-s.depth/450);
-  return [east*scale,north*scale,.11*Math.sin(x*7+y*4+t*.21)*scale];
-}
-
 function jump(s){
   // Store the generator in each frame so replaying a branch reproduces its dates.
   const random=()=>((s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0)/4294967296);
@@ -96,6 +88,7 @@ function jump(s){
 
 export function createVoyage(){
   const s=Object.assign(createSwimmer(),{
+    oceanState:null,stormAnchor:null,swellPhase0:0,swellPhase1:0,swellPhase2:0,driftAlong:0,driftAcross:0,
     relicMask:0,gates:0,lastGate:-10,relicFocus:false,lon:-145,lat:-6,bottom:water(-145,-6),time:0,age:15000000,
     river:false,riverIndex:0,riverT:0,shelf:false,distance:0,travelScale:3600,rewind:false,trail:[[-145,-6]],
     seed:0x15a3,lastAge:15000000,nextJump:6.4,course:null,routeStatus:'',iceBlockedUntil:-1,polarNightStart:-999,crawling:false,terrainHeight:0,landTravelM:0,
@@ -108,7 +101,7 @@ export function createVoyage(){
     if(iceGap(lon,lat,s.time)<=0){iceWarning(s);return false}
     const bottom=water(lon,lat);
     if(bottom<2)return false;
-    s.river=false;s.shelf=false;s.crawling=false;s.course=null;s.routeStatus='';s.terrainHeight=0;
+    s.river=false;s.shelf=false;s.crawling=false;s.course=null;s.routeStatus='';s.terrainHeight=0;s.oceanState=null;s.stormAnchor=null;
     s.relicFocus=false;s.iceBlockedUntil=-1;s.polarNightStart=-999;s.travelScale=3600;s.lon=wrapLon(lon);s.lat=lat;s.bottom=bottom;
     resetFlights(s);
     s.depth=Math.min(s.depth,bottom-1);s.pressure=pressure(s.depth);
@@ -157,7 +150,7 @@ export function createVoyage(){
     const n=Math.ceil(dt/.05),h=dt/n;
     for(let j=0;j<n;j++){
       driftOffIce(s,s.seconds+h);
-      const [east,north,verticalFlow]=currents(s);
+      const [east,north,verticalFlow]=advanceOcean(s,h);
       let steer;
       if(input.left||input.right){s.shelf=false;s.course=null;s.routeStatus=''}
       if(s.shelf){

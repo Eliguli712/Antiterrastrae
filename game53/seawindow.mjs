@@ -6,7 +6,7 @@ import {spine} from './motion.mjs';
 function coast(canvas){
  const c=document.createElement('canvas');canvas.after(c);c.id='coast';c.setAttribute('aria-hidden','true');
  const g=c.getContext('2d'),fish=[],spots=[];
- let zoom=1,pixel=1,cx,cy,origin,t=0;
+ let zoom=1,pixel=1,cx,cy,origin,pore,t=0;
  const stroke=(color,w)=>{g.lineWidth=w;g.strokeStyle=color;g.stroke()};
  function whale(x,y,k,a,fin,s,far){
   g.save();g.translate(x,y);g.scale(k,k);g.rotate(-a);
@@ -56,11 +56,13 @@ function coast(canvas){
   });
   const a=describe(s,-1),tilt=.67*s.pitch+s.flightPitch,y=cy-s.airHeight*pixel;
   whale(cx,y,pixel*a.length/7.8,tilt,a.fin*7.8/a.length,s,false);
+  const k=pixel*a.length/7.8;
+  pore={x:cx+k*(1.8*Math.cos(tilt)-.72*Math.sin(tilt)),y:y-k*(1.8*Math.sin(tilt)+.72*Math.cos(tilt))};
   origin={x:2.61*Math.cos(tilt),y:s.airHeight+.24+2.61*Math.sin(tilt),z:0};
   if(s.sonar<2.3){g.beginPath();g.arc(cx+origin.x*pixel,cy-origin.y*pixel,s.sonar*pixel*4,0,7);stroke('#a7fff7aa',1.7)}
   canvas.dataset.pod=String(1+s.eco.pod.length);
  }
- return {fish,render,memberScreen:()=>spots,emitter:()=>origin,setZoom:v=>zoom=v,
+ return {fish,render,poreScreen:()=>pore,memberScreen:()=>spots,emitter:()=>origin,setZoom:v=>zoom=v,
   screenPoint:(x,y,r)=>({x:(x-cx)/pixel*r/10,y:(cy-y)/pixel*r/10,z:10-r}),dispose:()=>c.remove()};
 }
 export async function seaWindow(canvas,s,load,notice){
@@ -85,5 +87,5 @@ export async function seaWindow(canvas,s,load,notice){
  canvas.addEventListener('webglcontextrestored',()=>{if(!retry.hidden)requestAnimationFrame(resume)});
  await resume();
  return {get fish(){return current.fish},render(...a){try{current.render(...a)}catch(e){fallback(e)}},
-  setZoom:v=>current.setZoom(zoom=v),memberScreen:()=>current.memberScreen(),emitter:()=>current.emitter(),screenPoint:(...a)=>current.screenPoint(...a)};
+  setZoom:v=>current.setZoom(zoom=v),poreScreen:()=>current.poreScreen?.(),memberScreen:()=>current.memberScreen(),emitter:()=>current.emitter(),screenPoint:(...a)=>current.screenPoint(...a)};
 }

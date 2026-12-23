@@ -1,3 +1,4 @@
+import {chartClimate,chartPlaces} from './ocean-chart.mjs';
 import {iceAt} from './ice.mjs';
 import {describe} from './pod.mjs';
 import {places,drawMap,elevation,distanceKm} from './map.mjs';
@@ -24,6 +25,7 @@ export function installMap(voyage,open,notice,ping){
  get('nav').setAttribute('role','status');
  const v={projection:'globe',zoom:1,x:0,y:0,detail:true,markers:places},pointers=new Map();
  let frame,selected=null,drag=null,pinch=0,refine,raf=0;
+ const climate=chartClimate(controls,map,s,draw);
  const size=()=>[map.clientWidth,map.clientHeight];
  // Follow the selected, still-present individual. Never silently substitute
  // the first whale when the pod changed size while the player was travelling.
@@ -45,6 +47,8 @@ export function installMap(voyage,open,notice,ping){
   const [w,h]=size(),scale=Math.min(w/2,h)*.96*v.zoom;
   v.x=clamp(v.x,-scale+.14*w,scale-.14*w);v.y=clamp(v.y,-scale*.5+.14*h,scale*.5-.14*h);
   v.destination=selected||s.course;v.iceTime=s.time;
+  v.markers=chartPlaces(places);
+  v.circulation=v.detail?climate(selected):null;
   frame=drawMap(map,s.lon,s.lat,s.heading,s.trail,v);
   get('location').textContent=coord(s.lon,s.lat)+'　·　'+(s.crawling?'潮间带 '+s.landTravelM.toFixed(1)+' m':'海底 '+Math.round(s.bottom)+' m')+'　·　邻域海洋 '+Math.round(100*frame.waterFraction)+'% · '+iceAt(s.lon,s.lat,s.time).label;
   get('mapRatio').textContent=v.zoom.toFixed(1)+'×';get('mapScale').value=v.zoom;

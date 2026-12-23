@@ -1,3 +1,4 @@
+import './relay.mjs';
 import {mountInterface} from './interface.mjs';
 import {mountPrediction} from './predict54.mjs';
 import {reader} from './reader.mjs';
@@ -144,6 +145,7 @@ $('speak').onclick=()=>{
    busy(false);
    const name=fitted(engine)?[...new Set(m.data.map(d=>d.model&&d.model!==engine?d.model:engine.toUpperCase()))].join(' + '):'eSpeak';
    setSound(m.y,caption,name,(reused?'本次缓存 · ':'刚刚生成 · ')+(name.length>30?engine.toUpperCase()+' · 多语混读':name),m.hz);
+   window.dispatchEvent(new CustomEvent('liveorca-audio-ready',{detail:{url:link,name:$('wavefile').download}}));
    $('pron').textContent=m.data.map(d=>d.lang+' · '+d.model+' · '+({memory:'回想',contrast:'转折',question:'疑问',plain:'平叙',uncertain:'犹豫',joy:'喜悦'}[d.mood]||'原速')+'   '+d.phon).join(' / ');
    message((reused?'已复用':'已生成')+' '+m.data.length+' 段。可调整音色、试听或下载 WAV。');play();
  }

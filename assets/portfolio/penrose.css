@@ -130,3 +130,7 @@
 .echo-panel button[data-pulse]{width:100%}
 .penrose-atlas[data-background=off]::before{opacity:0}
 @container (max-width:660px){.echo-panel{left:50%;transform:translateX(-50%);bottom:12px}.echo-tools{justify-content:center}}
+.echo-panel{max-height:calc(100% - 28px);bottom:14px;padding-block:12px;scrollbar-width:thin}
+.echo-panel>div,.echo-panel label{margin-bottom:6px}
+.echo-panel label.echo-knob input{height:19px}
+@media(max-width:660px){.echo-panel{max-height:calc(100% - 20px);bottom:10px}}

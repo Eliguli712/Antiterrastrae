@@ -31,7 +31,14 @@
 <label class="switch" id="poemLabel">《鏡塔残響》囁者<select id="poemReading"><option value="she">作品读法 · shè</option><option value="nie">普通话 · niè</option></select></label>
 <div class="actions"><button class="primary" id="speak"><span aria-hidden="true">◖))</span> 生成并朗读</button><button class="cancel" id="cancel" hidden>停止</button></div>
 <div id="load" role="progressbar" aria-label="合成进度" hidden><div></div></div>
-<p id="msg" class="hint" role="status" aria-live="polite"></p></div>
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+<details id="relay"><summary>朗读与转交</summary>
+<p>按 Ctrl / ⌘ + Enter 生成并朗读。分享时可选择接收应用。</p>
+<div class="actions"><button type="button" id="shareSound">分享当前 WAV</button><button type="button" id="pickFolder" hidden>选择输出文件夹</button></div>
+<label class="switch" id="dirLabel" hidden><input type="checkbox" id="autoExport">本次自动保存新生成的语音</label>
+<output id="relayStatus" role="status"></output>
+<p><a href="/assets/speech/Voice-Relay.zip" download>下载 macOS 语音转交窗口</a></p>
+</details></div>
 <div class="output">
 <div class="monitor">
  <div class="row"><span class="source" id="source">鏡塔残響 · V55</span><span class="mono" id="rate">24 kHz</span></div>
