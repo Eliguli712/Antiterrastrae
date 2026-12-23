@@ -10,7 +10,7 @@ if (archived) {
   plate.querySelector('strong').textContent = 'Original fossil · 1:1';
   plate.querySelector('figcaption span').textContent = 'Archived von Mises · 0.056766–0.326888 MPa · ';
   reference.textContent = 'Figure 1(c)';
-  reference.href = '../../publications/megalodon-current-preprint.pdf#page=2';
+  reference.href = 'assets/archive-von-mises-r30/front.webp';
 }
 const meter = dialog.querySelector('progress');
 const cacheMeter = dialog.querySelector('#study-entry-cache-progress');
@@ -20,7 +20,7 @@ const enter = dialog.querySelector('.study-entry-enter');
 const preview = dialog.querySelector('.study-entry-preview');
 const retry = dialog.querySelector('.study-entry-retry');
 const format = new Intl.NumberFormat();
-const target = '#native-statistics';
+const target = '#whole-tooth-3d';
 const studyAnchors = new Set([target, '#native-study-statistics']);
 let monitor;
 let pendingEntry;

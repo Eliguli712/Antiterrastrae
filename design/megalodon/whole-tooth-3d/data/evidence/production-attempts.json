@@ -1,0 +1,102 @@
+{
+  "first_production": {
+    "job_id": 27486919,
+    "state": "FAILED",
+    "started_eastern": "2026-12-21T14:06:57-05:00",
+    "ended_eastern": "2026-12-21T22:07:34-05:00",
+    "elapsed": "08:00:37",
+    "limit": "12:00:00",
+    "exit": "77:0",
+    "final_reported_iteration": 883,
+    "final_reported_relative_residual": 8.827983e-12,
+    "rank_exit_files": 480,
+    "mpi_ranks": 512,
+    "verified_field_available": false
+  },
+  "ucx_four_node_trial": {
+    "job_id": 27652994,
+    "state": "COMPLETED",
+    "mpi_ranks": 32,
+    "wall_elapsed_s": 74,
+    "parosol_runtime_s": 56.26165,
+    "baseline_four_node_runtime_s": 70.80444,
+    "total_dofs": 50917395,
+    "saved_field_relative_residual": 9.440856e-14,
+    "versus_two_node_reference": {
+      "strain_energy_relative_difference": 5.749531401827846e-12,
+      "reaction_difference_N": 4.240596214999637e-12,
+      "stress_histogram_cdf_max_difference": 0.0
+    }
+  },
+  "checkpointed_retry": {
+    "verification_job_id": 27657798,
+    "production_job_id": 27657799,
+    "solver_wall_limit": "14:00:00",
+    "mpi_ranks": 512,
+    "nodes": 16,
+    "checkpoint_interval_iterations": 80,
+    "stress_export_interval_iterations": 240,
+    "execution_dependency": "afterok:27657798",
+    "verification_outcome": "3-iteration solve, HDF5 stress and checkpoint saved. The validation script rejected the zero-padded iteration prefix and the dependent production job did not start.",
+    "production_state": "CANCELLED before execution"
+  },
+  "resumed_verification": {
+    "verification_job_id": 27659141,
+    "production_job_id": 27659146,
+    "restart_at_iteration": 3,
+    "execution_dependency": "afterok:27659141",
+    "checkpoint_interval_iterations": 80,
+    "stress_export_interval_iterations": 240,
+    "verification_state": "COMPLETED",
+    "production_state": "COMPLETED",
+    "previous_stress_cells": 16731726,
+    "previous_stress_relative_residual": 2.139578e-07,
+    "first_stress_snapshot_size_reported": "105M",
+    "scheduler_estimate_eastern": "2026-12-22T21:00:00-05:00",
+    "pending_reason": "Priority",
+    "torch_side_push_watcher": "running",
+    "production_started_eastern": "2026-12-22T18:06:18-05:00",
+    "checkpoints_verified": {
+      "cumulative_iteration": 1133,
+      "ranks": 512,
+      "shards": 512,
+      "observed_eastern": "2026-12-23T02:06:25-05:00"
+    },
+    "first_production_stress_snapshot": {
+      "iteration": 240,
+      "number_of_cells": 967429317,
+      "dtype": "float64",
+      "size_displayed": "6.4 GiB",
+      "relative_residual": 4.819133e-05
+    },
+    "automatic_recovery_monitor": {
+      "state": "original job completed successfully",
+      "max_automatic_retries": 2,
+      "original_job_untouched": true
+    },
+    "production_ended_eastern": "2026-12-23T01:58:59-05:00",
+    "slurm_elapsed": "07:52:41",
+    "slurm_exit": "0:0",
+    "total_iterations": 1133,
+    "relative_residual": 9.569843e-13,
+    "iteration_480": {
+      "stress_file": "iteration-480-N9ijtyPw.h5",
+      "stress_cells": 967429317,
+      "dtype": "float64",
+      "relative_residual": 1.235036e-07,
+      "checkpoint_resume_confirmed_in_next_segment": true
+    },
+    "intermediate_stress_iterations": [
+      240,
+      480,
+      720,
+      960
+    ],
+    "local_download": {
+      "archive": "torch-native-results-27659146.tar.gz",
+      "bytes": 12630752,
+      "sha256": "9aa0671153d9d580050335dd3ddfede8acd11662af36d85b53a39ea052b947e9",
+      "delivery_push_acknowledged": true
+    }
+  }
+}

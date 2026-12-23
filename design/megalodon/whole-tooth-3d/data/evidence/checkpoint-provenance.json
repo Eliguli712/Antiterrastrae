@@ -1,0 +1,34 @@
+{
+  "solver_job": 27659146,
+  "snapshots": [
+    {
+      "cumulative_iteration": 240,
+      "cells": 967429317,
+      "relative_residual": 4.81913e-05,
+      "observed_utc": "2026-12-23T01:05:05.853617+00:00",
+      "stored_on": "Torch"
+    },
+    {
+      "cumulative_iteration": 480,
+      "cells": 967429317,
+      "relative_residual": 1.23504e-07,
+      "observed_utc": "2026-12-23T02:15:20.811200+00:00",
+      "stored_on": "Torch"
+    },
+    {
+      "cumulative_iteration": 720,
+      "cells": 967429317,
+      "relative_residual": 2.25324e-09,
+      "observed_utc": "2026-12-23T03:56:40.926936+00:00",
+      "stored_on": "Torch"
+    },
+    {
+      "cumulative_iteration": 960,
+      "cells": 967429317,
+      "relative_residual": 1.62294e-11,
+      "observed_utc": "2026-12-23T07:06:18.911041+00:00",
+      "stored_on": "Torch"
+    }
+  ],
+  "access": "Full checkpoint fields are retained on Torch."
+}

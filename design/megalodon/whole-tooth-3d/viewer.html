@@ -38,8 +38,11 @@
         <div class="axis-value"><label for="cut-pos">Native voxel index</label><output id="cut-label" for="cut-pos">317</output></div><input type="range" id="cut-pos" min="0" max="746" value="317">
       </div>
       <div id="stress-slice-controls" class="controls" hidden>
-        <label for="stress-slice-index">Native axial slice (Z index)</label>
-        <div class="inline"><input id="stress-slice-index" type="number" min="0" max="2885" value="1194"><button id="load-stress-slice" type="button">Open stress slice</button></div>
+        <label for="stress-slice-axis">Native stress cut plane</label>
+        <select id="stress-slice-axis"><option value="x">X · sagittal</option><option value="y">Y · coronal</option><option value="z" selected>Z · axial</option></select>
+        <div class="axis-value"><label for="stress-slice-index">Voxel index</label><output id="stress-cut-position" for="stress-slice-index stress-slice-slide">21.501 mm</output></div>
+        <input id="stress-slice-slide" type="range" min="0" max="2885" value="1194" aria-label="Stress cut index">
+        <div class="inline"><input id="stress-slice-index" type="number" min="0" max="2885" value="1194"><button id="load-stress-slice" type="button">Open stress cut</button></div>
       </div>
       <label class="check path-control" id="path-controls" hidden><input type="checkbox" id="show-paths" checked> Show registered CT traces</label>
       <div id="crop-controls" class="controls" hidden>
@@ -62,5 +65,5 @@
   </section>
   <section class="source-footer"><h2>Data and coordinate frame</h2><p id="source-info">Voxel coordinates use the registered solver frame in millimetres. Each occupied voxel can be drawn as six tetrahedra. The verified mechanics field uses the original Q1 hexahedral elements.</p><div class="downloads" id="downloads"></div><p class="credit">CT-derived archive and gallery reference colors by Eliguli Han · <a href="https://liveorca.com/design/megalodon/gallery#model-licence">CC BY 4.0 and source credits</a></p></section>
 </main>
-<script type="module" src="viewer.js?v=voxel-stress-1"></script>
+<script type="module" src="viewer.js?v=voxel-stress-cuts-1"></script>
 </body></html>

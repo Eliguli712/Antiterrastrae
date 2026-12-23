@@ -1,0 +1,25 @@
+{
+  "manifest_sha256": "8cb2b60cb570e4b2b7ce6728cd1e4fbfce6c4cc4826620e45a655b4ac690530c",
+  "source_job": 27659146,
+  "source_lattice_sha256": "4344b0211ff166b9c9fac29f137ee94870bbba0f080baa85d8eb44cd7bf432bb",
+  "axes": {
+    "x": {
+      "source_order_sha256": "4344b0211ff166b9c9fac29f137ee94870bbba0f080baa85d8eb44cd7bf432bb",
+      "occupied_voxels": 967429317,
+      "lattice_samples": 4097075268,
+      "bytes": 196505058,
+      "tiles": 373,
+      "max_tile_raw_bytes": 10984116,
+      "max_tile_bytes": 1065936
+    },
+    "y": {
+      "source_order_sha256": "4344b0211ff166b9c9fac29f137ee94870bbba0f080baa85d8eb44cd7bf432bb",
+      "occupied_voxels": 967429317,
+      "lattice_samples": 4097075268,
+      "bytes": 215413042,
+      "tiles": 476,
+      "max_tile_raw_bytes": 8611824,
+      "max_tile_bytes": 871025
+    }
+  }
+}

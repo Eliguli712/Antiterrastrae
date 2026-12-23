@@ -1,0 +1,13 @@
+{
+  "solver_job": 27659146,
+  "occupied_voxels_checked_against_native_ct": 967429317,
+  "occupied_samples_checked_against_original_solver_sections": [
+    435459,
+    607425,
+    2328615
+  ],
+  "native_stress_slabs": 181,
+  "overview_triangles": 90604,
+  "compressed_tile_bytes": 189178034,
+  "manifest_sha256": "492fda19d56ede0371b78647537dc69a9564bbcd4bf6e0ab638a5f3deab846f9"
+}

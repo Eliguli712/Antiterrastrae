@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { readSurfaceBundle, SOLVER_ORIGIN_XYZ } from './surface-bundles.js';
-import { readAxialStress, readCropStress, readStressSurface, validateStressManifest } from './stress-voxels.js';
+import { readStressPlane, readCropStress, readStressSurface, validateStressCuts, validateStressManifest } from './stress-voxels.js';
 import { CORNERS, TETRAHEDRA, cropNodes, makeVTK, readOccupancy } from './voxels.js';
 
 const $ = id => document.getElementById(id);
@@ -9,6 +9,13 @@ const pitch = 0.018;
 const gridXYZ = [746, 1903, 2886];
 const bounds = new THREE.Vector3(...gridXYZ.map(n => n * pitch));
 const center = bounds.clone().multiplyScalar(0.5);
+const stressAxes = {
+  x: {normal:0,u:1,v:2,side:1,name:'sagittal'},
+  y: {normal:1,u:0,v:2,side:-1,name:'coronal'},
+  z: {normal:2,u:0,v:1,side:1,name:'axial'},
+};
+const sliceIndices={x:317,y:951,z:1194};
+let sliceTimer;
 const palette = await fetchJSON('assets/palette.json');
 const names = Intl.NumberFormat('en-US');
 const layers = {
@@ -21,7 +28,7 @@ const layers = {
 };
 const state = { layer: 'stress', mode: 'whole', geometry: null, overview: null, manifest: null,
   boundaries: null, presets: null, sections: null, paths: null, surface: null, crop: null, cropBC: null,
-  voxelStress: null, surfaceStress: null, cropStress: null, axialStress: null, stressError: null,
+  voxelStress: null, surfaceStress: null, cropStress: null, cutStress: null, stressSlice: null, stressError: null,
   exactFaces: 0, exactBundles: 0, exactIsFull: false, loadingSurface: false, abort: null };
 
 async function fetchJSON(path, optional = false) {
@@ -126,11 +133,13 @@ function dispose(group) {
 }
 function fit(which = 'fit') {
   if (state.mode==='slice') {
-    const z=(state.axialStress.z+0.5)*pitch;
-    const span=Math.max(bounds.x/camera.aspect,bounds.y);
-    camera.up.set(0,1,0);
-    camera.position.set(bounds.x/2,bounds.y/2,z+span*1.80);
-    controls.target.set(bounds.x/2,bounds.y/2,z);
+    const {axis,index}=state.stressSlice;
+    const {normal,u,v,side}=stressAxes[axis];
+    const planeCenter=center.clone().setComponent(normal,(index+0.5)*pitch);
+    const span=Math.max(bounds.getComponent(u)/camera.aspect,bounds.getComponent(v));
+    camera.up.set(0,0,0).setComponent(v,1);
+    camera.position.copy(planeCenter).setComponent(normal,(index+0.5)*pitch+side*span*1.80);
+    controls.target.copy(planeCenter);
     controls.update();
     needsRender=true;
     return;
@@ -249,13 +258,13 @@ function drawStress() {
     drawStressCrop(state.crop,state.cropStress);
     return;
   }
-  if (state.mode==='slice' && state.axialStress) {
+  if (state.mode==='slice' && state.stressSlice) {
     drawStressSlice();
     return;
   }
   if (state.surfaceStress) {
     sceneInfo('Whole tooth · native voxel stress','0.5–500 MPa logarithmic gallery palette');
-    $('layer-description').textContent='The whole-tooth surface samples the nearest occupied native voxel. Open a slice or crop to see per-voxel stress from the same accepted field.';
+    $('layer-description').textContent='The whole-tooth surface samples the nearest occupied native voxel. Open a native X, Y or Z cut or crop to inspect individual voxels.';
     const geometry=shell.geometry.toNonIndexed();
     const colors=new Float32Array(geometry.attributes.position.count*3);
     state.surfaceStress.forEach((code,i)=>{
@@ -424,29 +433,50 @@ function drawStressCrop(crop,values) {
 }
 
 function drawStressSlice() {
-  const {z,values}=state.axialStress;
-  const [nx,ny]=gridXYZ;
-  const rgba=new Uint8Array(values.length*4);
-  let count=0;
-  values.forEach((code,i)=>{
-    if (!code) return;
-    rgba.set(palette.rgb[code],4*i);
-    rgba[4*i+3]=255;
-    count++;
-  });
-  const map=new THREE.DataTexture(rgba,nx,ny);
-  map.colorSpace=THREE.SRGBColorSpace;
-  map.needsUpdate=true;
-  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(nx*pitch,ny*pitch),new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:0.5,side:THREE.DoubleSide}));
-  mesh.position.set(bounds.x/2,bounds.y/2,(z+0.5)*pitch);
-  mesh.userData.describe=(_,point)=>{
-    const x=Math.floor(point.x/pitch),y=Math.floor(point.y/pitch);
-    const code=x>=0&&x<nx&&y>=0&&y<ny ? values[y*nx+x] : 0;
-    return code ? `Native voxel [${x}, ${y}, ${z}] · ${displayStress(code)}` : 'Void or exterior';
+  const {axis,index,values}=state.stressSlice;
+  const {normal,u,v,side,name}=stressAxes[axis];
+  const width=gridXYZ[u],height=gridXYZ[v];
+  const describe=(_,point)=>{
+    const col=Math.floor(point.getComponent(u)/pitch);
+    const row=Math.floor(point.getComponent(v)/pitch);
+    const code=col>=0&&col<width&&row>=0&&row<height ? values[row*width+col] : 0;
+    const xyz=[0,0,0];
+    xyz[normal]=index; xyz[u]=col; xyz[v]=row;
+    return code ? `Native voxel [${xyz.join(', ')}] · ${displayStress(code)}` : 'Void or exterior';
   };
-  layer.add(mesh);
-  sceneInfo(`Native axial stress · Z=${z}`,'Every colored cell is one 18 µm voxel');
-  writeSelection(`${number(count)} material voxels on this plane at ${((z+0.5)*pitch).toFixed(3)} mm. Void and exterior are transparent.`);
+  const transform=new THREE.Matrix4().makeBasis(
+    new THREE.Vector3().setComponent(u,1),
+    new THREE.Vector3().setComponent(v,1),
+    new THREE.Vector3().setComponent(normal,side),
+  );
+  const limit=renderer.capabilities.maxTextureSize;
+  let count=0;
+  for (let row=0;row<height;row+=limit) {
+    const h=Math.min(limit,height-row);
+    for (let col=0;col<width;col+=limit) {
+      const w=Math.min(limit,width-col);
+      const rgba=new Uint8Array(w*h*4);
+      for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+        const code=values[(row+y)*width+col+x];
+        if (!code) continue;
+        const i=(y*w+x)*4;
+        rgba.set(palette.rgb[code],i);
+        rgba[i+3]=255;
+        count++;
+      }
+      const map=new THREE.DataTexture(rgba,w,h);
+      map.colorSpace=THREE.SRGBColorSpace;
+      map.magFilter=map.minFilter=THREE.NearestFilter;
+      map.needsUpdate=true;
+      const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w*pitch,h*pitch),new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:0.5,side:THREE.DoubleSide}));
+      mesh.quaternion.setFromRotationMatrix(transform);
+      mesh.position.setComponent(normal,(index+0.5)*pitch).setComponent(u,(col+w/2)*pitch).setComponent(v,(row+h/2)*pitch);
+      mesh.userData.describe=describe;
+      layer.add(mesh);
+    }
+  }
+  sceneInfo(`Native ${name} stress · ${axis.toUpperCase()}=${index}`,'One color per 18 µm voxel · click to inspect');
+  writeSelection(`${number(count)} material voxels on this plane at ${((index+0.5)*pitch).toFixed(3)} mm. Void and exterior are transparent.`);
 }
 const edgePairs = [...new Set(TETRAHEDRA.flatMap(t=>t.flatMap((v,i)=>t.slice(i+1).map(w=>Math.min(v,w)*8+Math.max(v,w)))))]
   .map(code=>[Math.floor(code/8),code%8]);
@@ -582,7 +612,7 @@ function renderLayer() {
   $('layer-title').textContent=layers[state.layer][0];
   $('layer-description').textContent=layers[state.layer][1];
   $('triangle-controls').hidden=state.layer!=='triangles';
-  $('slice-controls').hidden=['tetra','triangles'].includes(state.layer)||!whole;
+  $('slice-controls').hidden=['tetra','triangles'].includes(state.layer)||!whole||voxelStressLayer;
   $('stress-slice-controls').hidden=!voxelStressLayer;
   $('front').hidden=state.mode==='slice';
   $('side').hidden=state.mode==='slice';
@@ -595,6 +625,7 @@ function renderLayer() {
   setClip();
 }
 async function selectLayer(mode) {
+  clearTimeout(sliceTimer);
   if (state.layer==='triangles' && mode!==state.layer) {
     state.abort?.abort();
     clearExactSurface();
@@ -652,6 +683,7 @@ async function readBoundary(crop,signal) {
   return answer;
 }
 async function loadCrop() {
+  clearTimeout(sliceTimer);
   state.abort?.abort();
   $('load-stress-slice').disabled=false;
   const abort = new AbortController();
@@ -684,6 +716,7 @@ async function loadCrop() {
   }
 }
 async function loadStressSlice() {
+  clearTimeout(sliceTimer);
   state.abort?.abort();
   const controller=new AbortController();
   state.abort=controller;
@@ -692,18 +725,41 @@ async function loadStressSlice() {
   button.disabled=true;
   writeSelection('Reading the registered native stress slab…');
   try {
-    const z=$('stress-slice-index').valueAsNumber;
-    const values=await readAxialStress(state.voxelStress,z,controller.signal);
+    const axis=$('stress-slice-axis').value;
+    const index=$('stress-slice-index').valueAsNumber;
+    const values=await readStressPlane(state.voxelStress,state.cutStress,axis,index,controller.signal);
     controller.signal.throwIfAborted();
-    state.axialStress={z,values};
+    const prior=state.mode==='slice' && state.stressSlice;
+    state.stressSlice={axis,index,values};
     state.mode='slice';
     renderLayer();
-    fit();
+    if (prior?.axis===axis) {
+      const normal=stressAxes[axis].normal;
+      const offset=(index-prior.index)*pitch;
+      camera.position.setComponent(normal,camera.position.getComponent(normal)+offset);
+      controls.target.setComponent(normal,controls.target.getComponent(normal)+offset);
+      controls.update();
+    } else fit();
   } catch(error) {
     if (!controller.signal.aborted) writeSelection(error.message);
   } finally {
     if (state.abort===controller || state.layer!=='stress') button.disabled=false;
   }
+}
+function updateSliceInputs(axis,index) {
+  const max=gridXYZ[stressAxes[axis].normal]-1;
+  const bounded=Math.max(0,Math.min(max,index));
+  sliceIndices[axis]=bounded;
+  $('stress-slice-index').max=$('stress-slice-slide').max=max;
+  $('stress-slice-index').value=$('stress-slice-slide').value=bounded;
+  $('stress-cut-position').textContent=`${((bounded+0.5)*pitch).toFixed(3)} mm`;
+}
+
+function queueStressSlice() {
+  if (state.mode!=='slice' && !$('load-stress-slice').disabled) return;
+  state.abort?.abort();
+  clearTimeout(sliceTimer);
+  sliceTimer=setTimeout(loadStressSlice,140);
 }
 async function loadTriangles(all) {
   state.abort?.abort();
@@ -762,7 +818,19 @@ $('save-crop').addEventListener('click',()=>{
 });
 $('load-crop').addEventListener('click',loadCrop);
 $('load-stress-slice').addEventListener('click',loadStressSlice);
-$('stress-slice-index').addEventListener('change',()=>{ if (state.mode==='slice') loadStressSlice(); });
+$('stress-slice-axis').addEventListener('change',e=>{
+  updateSliceInputs(e.target.value,sliceIndices[e.target.value]);
+  queueStressSlice();
+});
+$('stress-slice-slide').addEventListener('input',e=>{
+  updateSliceInputs($('stress-slice-axis').value,e.target.valueAsNumber);
+  queueStressSlice();
+});
+$('stress-slice-index').addEventListener('change',e=>{
+  if (!Number.isInteger(e.target.valueAsNumber)) return;
+  updateSliceInputs($('stress-slice-axis').value,e.target.valueAsNumber);
+  queueStressSlice();
+});
 $('show-paths').addEventListener('change',renderLayer);
 $('load-triangles').addEventListener('click',()=>loadTriangles(false));
 $('load-all-triangles').addEventListener('click',()=>loadTriangles(true));
@@ -776,7 +844,7 @@ function releaseExact() {
 $('release-triangles').addEventListener('click',releaseExact);
 $('surface-file').addEventListener('change',releaseExact);
 $('surface-color').addEventListener('change',releaseExact);
-$('back-whole').addEventListener('click',()=>{state.abort?.abort(); $('load-stress-slice').disabled=false; $('load-crop').disabled=false; state.mode='whole'; state.axialStress=null; renderLayer(); fit();});
+$('back-whole').addEventListener('click',()=>{clearTimeout(sliceTimer); state.abort?.abort(); $('load-stress-slice').disabled=false; $('load-crop').disabled=false; state.mode='whole'; state.stressSlice=null; renderLayer(); fit();});
 for (const button of document.querySelectorAll('[data-layer]')) button.addEventListener('click',()=>selectLayer(button.dataset.layer));
 for (const id of ['clipped','cut-axis','cut-pos']) $(id).addEventListener('input',setClip);
 for (const id of ['front','side','reset']) $(id).addEventListener('click',()=>fit(id));
@@ -798,11 +866,11 @@ try {
     geometryBytes=await response.arrayBuffer();
     return JSON.parse(new TextDecoder().decode(geometryBytes));
   });
-  let volumeManifest;
-  [state.geometry,state.manifest,state.surface,state.paths,volumeManifest] = await Promise.all([
+  let volumeManifest,cutManifest;
+  [state.geometry,state.manifest,state.surface,state.paths,volumeManifest,cutManifest] = await Promise.all([
     geometryRequest,fetchJSON('data/mask-manifest.json'),fetchJSON('data/gallery-surface.json'),
     fetchJSON('data/gallery-paths.json',true),
-    fetchJSON('data/stress-voxels/manifest.json',true)]);
+    fetchJSON('data/stress-voxels/manifest.json',true),fetchJSON('data/stress-voxels/cuts.json',true)]);
   if (volumeManifest) {
     try {
       state.voxelStress=validateStressManifest(volumeManifest,gridXYZ,state.manifest.occupied_voxels);
@@ -811,6 +879,12 @@ try {
       state.stressError=error.message;
     }
   }
+  if (state.voxelStress && cutManifest) {
+    try { state.cutStress=validateStressCuts(cutManifest,state.voxelStress); }
+    catch (error) { state.stressError=error.message; }
+  }
+  for (const option of $('stress-slice-axis').options) option.disabled=option.value!=='z'&&!state.cutStress;
+  updateSliceInputs('z',sliceIndices.z);
   if (state.manifest.occupied_voxels!==967429317||state.surface.triangles!==74293846) throw new Error('Archive geometry does not match the verified specimen');
   const [full,preview] = await Promise.all([fetchJSON('data/torch-full/overview.json',true),fetchJSON('data/torch-preview/overview.json',true)]);
   state.overview=full??preview;
@@ -837,6 +911,12 @@ try {
   announce(state.stressError|| (state.voxelStress?'Native voxel stress ready. Exact slices and crops load on demand.':full?.stress_available?'Whole-tooth stress and geometry overview loaded. Native detail is available on demand.':preview?'Exact CT and boundary records loaded. Torch stress overview is pending.':'Exact CT geometry and three accepted Torch stress sections.'));
   const downloads=[['Verified result data','data/whole-tooth.json'],['Exact voxel manifest','data/mask-manifest.json'],['Original surface manifest','data/gallery-surface.json'],['Original 74M 3MF','https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/Megalodon_FullCT_Native_Internal_74M_18um.3mf'],['Source and method','README.md']];
   if(state.voxelStress) downloads.push(['Native voxel stress tile manifest','data/stress-voxels/manifest.json']);
+  downloads.push(['Whole-tooth export verification','data/export-verification.json'],
+    ['Registered supports and traction','data/registration.json'],['Cavity reconciliation','data/cavity-reconciliation.json'],
+    ['Recovered stress sections (NPZ)','data/evidence/whole-tooth-sections.npz'],
+    ['Full front stress image','../assets/torch-native/front.webp'],
+    ['Verified data and records','../gallery#whole-tooth-data']);
+  if(state.cutStress) downloads.push(['X/Y stress cut tile manifest','data/stress-voxels/cuts.json']);
   if(state.paths) downloads.push(['Registered candidate CT traces','data/gallery-paths.json']);
   if(full) downloads.push(['Whole-tooth stress and DOF blocks','data/torch-full/overview.json']);
   if(preview) downloads.push(['Exact boundary component manifest','data/torch-preview/manifest.json']);

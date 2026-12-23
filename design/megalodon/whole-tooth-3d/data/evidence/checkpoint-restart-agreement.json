@@ -1,0 +1,30 @@
+{
+  "status": "larger_native_multinode_gate_passed",
+  "nodes": 16972465,
+  "elements": 16731726,
+  "total_dofs": 50917395,
+  "free_dofs": 49738173,
+  "scope": "Archived slice1194 affine displacement, extended to all six cut planes of the centered cube",
+  "relative_discrepancies": {
+    "integrated_strain_energy_J": 2.8386172589460797e-11,
+    "max_displacement_mm": 0.0
+  },
+  "absolute_reaction_difference_N": 1.3655887681129763e-08,
+  "maximum_histogram_cdf_difference": 0.0,
+  "performance": [
+    {
+      "mpi_nodes": 2,
+      "mpi_ranks": 16,
+      "runtime_s": 137.7142,
+      "maximum_rank_rss_kib": 386484,
+      "max_node_sum_of_rank_peak_rss_kib": 2997376
+    },
+    {
+      "mpi_nodes": 4,
+      "mpi_ranks": 32,
+      "runtime_s": 48.85387,
+      "maximum_rank_rss_kib": 321404,
+      "max_node_sum_of_rank_peak_rss_kib": 2454372
+    }
+  ]
+}

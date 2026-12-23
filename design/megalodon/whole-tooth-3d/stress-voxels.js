@@ -47,8 +47,34 @@ export function validateStressManifest(manifest, shapeXYZ, occupied) {
   return manifest;
 }
 
-async function readSlab(manifest, z, signal) {
-  const record = manifest.slabs[Math.floor(z/manifest.slab_depth)];
+export function validateStressCuts(cuts, native) {
+  const [nz,ny,nx] = native.shape_zyx;
+  if (cuts.schema !== 1 || cuts.encoding !== 'uint8-turbo-log-mpa-orthogonal-z-index-width-gzip' ||
+      cuts.source_job !== native.source_job ||
+      (native.source_manifest_sha256 && cuts.source_manifest_sha256 !== native.source_manifest_sha256) || cuts.shape_zyx.join(',') !== native.shape_zyx.join(',') ||
+      cuts.occupied_voxels !== native.occupied_voxels || cuts.range_MPa.join(',') !== native.range_MPa.join(',') ||
+      (cuts.asset_commit && !/^[a-f0-9]{40}$/.test(cuts.asset_commit))) {
+    throw new Error('Orthogonal stress cuts disagree with the accepted Torch field');
+  }
+  for (const [axis,width,extent] of [['x',ny,nx],['y',nx,ny]]) {
+    const spec=cuts.axes[axis];
+    if (spec.width!==width || spec.height!==nz || !Number.isInteger(spec.tile_depth) || spec.tile_depth<1 ||
+        spec.tiles.length!==Math.ceil(extent/spec.tile_depth)) throw new Error('Invalid stress cut tiling');
+    let occupied=0;
+    for (const [i,record] of spec.tiles.entries()) {
+      const start=i*spec.tile_depth;
+      const stop=Math.min(extent,start+spec.tile_depth);
+      if (record.start!==start || record.stop!==stop || record.raw_bytes!==(stop-start)*width*nz ||
+          !Number.isSafeInteger(record.occupied_voxels) || record.occupied_voxels<0 ||
+          record.occupied_voxels>record.raw_bytes) throw new Error('Incomplete native stress cut stack');
+      occupied+=record.occupied_voxels;
+    }
+    if (occupied!==native.occupied_voxels) throw new Error('Orthogonal stress occupancy count mismatch');
+  }
+  return cuts;
+}
+
+async function readCached(manifest,record,signal) {
   const key = record.sha256;
   let values = cache.get(key);
   if (values) cache.delete(key);
@@ -56,15 +82,34 @@ async function readSlab(manifest, z, signal) {
   signal?.throwIfAborted();
   cache.set(key,values);
   if (cache.size > cacheSize) cache.delete(cache.keys().next().value);
-  return {record,values};
+  return values;
 }
 
 export async function readAxialStress(manifest,z,signal) {
   const [nz,ny,nx] = manifest.shape_zyx;
   if (!Number.isInteger(z) || z<0 || z>=nz) throw new Error('Select a valid native axial index');
-  const {record,values} = await readSlab(manifest,z,signal);
+  const record=manifest.slabs[Math.floor(z/manifest.slab_depth)];
+  const values=await readCached(manifest,record,signal);
   const offset = (z-record.z_start)*nx*ny;
   return values.subarray(offset,offset+nx*ny);
+}
+
+export async function readStressPlane(manifest,cuts,axis,index,signal) {
+  if (axis==='z') return readAxialStress(manifest,index,signal);
+  const spec=cuts?.axes[axis];
+  if (!spec) throw new Error('The requested native stress axis is unavailable');
+  const extent=manifest.shape_zyx[axis==='x'?2:1];
+  if (!Number.isInteger(index) || index<0 || index>=extent) throw new Error('Select a valid native cut index');
+  const record=spec.tiles[Math.floor(index/spec.tile_depth)];
+  const tile=await readCached(cuts,record,signal);
+  const {width,height}=spec;
+  const depth=record.stop-record.start;
+  const result=new Uint8Array(width*height);
+  for (let row=0;row<height;row++) {
+    const first=(row*depth+index-record.start)*width;
+    result.set(tile.subarray(first,first+width),row*width);
+  }
+  return result;
 }
 
 export async function readCropStress(manifest,crop,signal) {

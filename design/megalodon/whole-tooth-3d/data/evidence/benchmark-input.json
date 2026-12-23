@@ -1,0 +1,17 @@
+{
+  "status": "native_benchmark_ready",
+  "crop_start_zyx": [
+    1066,
+    999,
+    190
+  ],
+  "width_voxels": 256,
+  "pitch_mm": 0.018,
+  "occupied_cells": 16731726,
+  "active_nodes": 16972465,
+  "fixed_dofs": 1179222,
+  "free_dofs": 49738173,
+  "native_mask_sha256": "8a68259cc4c079eaef5ec604e60bea2de6bf8bf4ebb7d9499347651676e19bce",
+  "nested_archive_mask_sha256": "62f2feb0322cb83a9019f5480d7be972f2a784663174cf0e5237b98528010d93",
+  "load": "Archived slice1194 affine displacement, extended to all six cut planes of the centered cube"
+}

@@ -3,6 +3,10 @@
 <html data-native-shared-r15="true" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#071318" name="theme-color"/><meta content="Eliguli Han" name="author"/><link href="https://liveorca.com/design/megalodon/gallery" rel="canonical"/><title>Otodus megalodon · Form &amp; Force · Eliguli Han</title><meta content="Explore a 74,293,846-face micro-CT reconstruction of an Otodus megalodon tooth, its internal cavities, the specimen-scale archival stress field and the accompanying biomechanics preprint." name="description"/><link href="favicon.svg" rel="icon"/><link href="exhibition.css" rel="stylesheet"/><link href="exhibition-r8.css?v=r10-1" rel="stylesheet"/><link href="exhibition-r10.css?v=r10-1" rel="stylesheet"/><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script><link href="exhibition-ct-r11.css" rel="stylesheet"/><link href="exhibition-r12.css?v=r12-1" rel="stylesheet"/><link href="native-batch-r14.css?v=1" rel="stylesheet"/><link href="native-workbench-r13.css?v=crown-root-2" rel="stylesheet"/><link href="native-shared-r15.css?v=11" rel="stylesheet"/><link href="inline-video-controls-r17.css?v=3" rel="stylesheet"/><link href="native-study-gateway.css?v=5" rel="stylesheet"/><link href="image-download.css?v=1" rel="stylesheet"/><link rel="stylesheet" href="plane-strain-series.css?v=1"/><link href="research-gallery-r26.css?v=1" rel="stylesheet"/><link href="research-gallery-r27.css?v=4" rel="stylesheet"/><link rel="stylesheet" href="native-local-player-r28.css?v=2"/>
 <link rel="stylesheet" href="native-chinese-poster.css"/>
 <link rel="stylesheet" href="whole-tooth-3d/embed.css"/>
+<link rel="stylesheet" href="whole-tooth-3d/mpi-benchmark.css"/>
+<link rel="stylesheet" href="great-white-jaw-evidence.css"/>
+<script type="module" src="whole-tooth-3d/mpi-benchmark.js"></script>
+<script type="module" src="great-white-jaw-evidence.js"></script>
 <script type="module" src="whole-tooth-3d/embed.js"></script>
 <link rel="stylesheet" href="great-white-jaw.css"/>
 <link rel="stylesheet" href="compact-obj-downloads.css?v=1"/>
@@ -20,19 +24,38 @@
 </aside>
 <section id="whole-tooth-3d" class="native-evidence-note" aria-labelledby="whole-tooth-3d-title">
   <h2 id="whole-tooth-3d-title">Whole-tooth 3D mechanics</h2>
-  <p>Rotate the complete CT reconstruction and inspect stress, supports, applied traction, internal structures, voxel tetrahedra, surface triangles and displacement degrees of freedom. Each occupied 18 µm voxel is colored directly from its solved von Mises stress on a 0.5–500 MPa logarithmic Turbo scale. Open an axial slice or exact crop to inspect individual voxels. The full surface overview samples the nearest solved voxel at each displayed triangle.</p>
+  <p>Inspect the solved stress of every occupied 18 µm voxel along interactive X, Y and Z cut planes. The palette follows the 0.5–500 MPa logarithmic Turbo scale. The whole-tooth 3D overview samples the nearest solved voxel at each displayed triangle.</p>
   <details class="whole-tooth-launch">
     <summary>Load interactive 3D viewer</summary>
     <iframe title="Whole-tooth 3D mechanics" data-src="./whole-tooth-3d/viewer.html" width="1280" height="970" hidden></iframe>
   </details>
   <p class="batch-downloads">
     <a href="./whole-tooth-3d/viewer.html">Open full-screen viewer</a>
-    <a href="../../publications/megalodon-current-preprint.pdf#page=12">Paper figures</a>
+    <a href="assets/paper-figures/figure-11.webp">Native stress sections · Figure 11</a>
     <a href="../../publications/megalodon-current-preprint.pdf" download>PDF</a>
     <a href="../../publications/megalodon-current-preprint.tex" download>LaTeX</a>
-    <a href="../../publications/megalodon-current-preprint-source.zip" download>Complete LaTeX source</a>
+    <a href="../../publications/megalodon-2026-12-23-native-porous-source.zip" download>Complete LaTeX source</a>
   </p>
 </section>
+<section id="whole-tooth-data" class="native-evidence-note" aria-labelledby="whole-tooth-data-title">
+  <h2 id="whole-tooth-data-title">Whole-tooth data and verification</h2>
+  <ul>
+    <li><strong>Stress.</strong> 967,429,317 occupied voxels matched to the accepted Q1 hexahedral solution. The export includes 35,922 whole-tooth stress blocks and complete X, Y and Z stress cuts. <a href="whole-tooth-3d/data/whole-tooth.json">Accepted solve</a> · <a href="whole-tooth-3d/data/export-verification.json">Export audit</a> · <a href="whole-tooth-3d/data/torch-full/overview.json">Block data</a></li>
+    <li><strong>Boundary conditions and degrees of freedom.</strong> The registered supports and applied loads occupy 15,255,324 fixed and 382,161 loaded components. The system has 2,947,655,649 total and 2,932,400,325 free displacement components. Native crops show the individual constraints and loads. <a href="whole-tooth-3d/data/registration.json">Registration</a> · <a href="whole-tooth-3d/data/torch-preview/manifest.json">Boundary slabs</a></li>
+    <li><strong>Internal structures.</strong> Native solid–void interfaces and 3,541 registered candidate CT traces over 41,936 verified void sample positions. <a href="whole-tooth-3d/data/gallery-paths.json">Traces</a> · <a href="whole-tooth-3d/data/cavity-reconciliation.json">Cavity reconciliation</a></li>
+    <li><strong>Geometry.</strong> The mask defines 5,804,575,902 display tetrahedra, exportable as VTK from a native crop. The separate CT isosurface contains 74,293,846 original triangles streamed in 75 verified bundles. <a href="whole-tooth-3d/data/mask-manifest.json">Voxel mask</a> · <a href="whole-tooth-3d/data/gallery-surface.json">Original triangle bundles</a></li>
+  </ul>
+  <p class="batch-downloads"><a href="whole-tooth-3d/data/stress-voxels/manifest.json">Axial stress data</a> <a href="whole-tooth-3d/data/stress-voxels/cuts.json">X/Y stress data</a> <a href="whole-tooth-3d/data/evidence/orthogonal-cut-audit.json">Cut validation</a> <a href="whole-tooth-3d/data/evidence/whole-tooth-sections.npz" download>Recovered numerical sections · NPZ</a> <a href="assets/a3-von-mises/manifest.json">Turbo color reference</a></p>
+  <p class="batch-downloads"><a href="whole-tooth-3d/data/evidence/voxel-export-audit.json">Native stress audit</a> <a href="whole-tooth-3d/data/evidence/checkpoint-restart-agreement.json">Restart agreement</a> <a href="whole-tooth-3d/data/evidence/checkpoint-provenance.json">Checkpoint records</a> <a href="whole-tooth-3d/data/evidence/production-attempts.json">Production run records</a> <a href="../../publications/papers/megalodon-current-preprint">Version 3 record</a></p>
+</section>
+<section id="mpi-benchmark" class="native-evidence-note" data-mpi-benchmark></section>
+<section id="solver-comparison" class="native-evidence-note" aria-labelledby="solver-comparison-title">
+  <h2 id="solver-comparison-title">Matched solver comparison</h2>
+  <p>NativeModule and MFEM P1 were evaluated on the same registered porous Rcr geometry. The mesh preserves all 1,627 occupied voxels as 9,762 conforming tetrahedra on 2,152 vertices, with zero displacement of the exterior walls during conversion. The relative L2 discrepancy in the non-affine displacement field is 4.33 × 10<sup>−9</sup>. Von Mises stress across the same 244 cavity collar voxels differs by 2.54 × 10<sup>−10</sup> in relative L2 norm.</p>
+  <p>The LANL SM-FMM tetrahedral VTK and FastBEM B2 triangular boundary inputs preserve the matched geometry in a round-trip check. The download includes both inputs. Comparable stress and displacement runs are pending verification of the porous free-surface conditions.</p>
+  <p class="batch-downloads"><a href="whole-tooth-3d/data/evidence/native-module-mfem-rcr.json">Geometry, stress and displacement agreement · JSON</a> <a href="whole-tooth-3d/data/evidence/native-module-mfem-rcr-replay.zip" download>Geometry adapters and replay</a></p>
+</section>
+
 
 <section aria-label="Current native CT geometry and proxy field" class="native-batch" id="native74-batch">
 <p>Full-resolution static plates and 3MF downloads are available in the original archive. <a href="#files">Go to files</a>.</p>
@@ -68,15 +91,15 @@
  <h2 id="paper-stress-title">Finite-element results from the preprint</h2>
  <div class="batch-captions paper-stress-grid">
   <figure>
-   <a href="assets/study-entry/paper-2026-11-30-fig4c.webp"><img alt="Figure 4(c). A3 tooth equivalent stress, in MPa, on the native surface with the black cervical trace." width="576" height="667" src="assets/study-entry/paper-2026-11-30-fig4c.webp" loading="lazy" decoding="async"></a>
-   <figcaption><strong>Figure 4(c) · A3 tooth</strong><br>Equivalent stress from the closed-solid model, displayed on the native tooth surface. <a href="../../publications/megalodon-current-preprint.pdf#page=6">Open paper figure</a></figcaption>
+   <a href="assets/torch-native/front.webp"><img alt="Front view of the full tooth showing the accepted Torch voxel stress field." width="2049" height="3032" src="assets/torch-native/front.webp" loading="lazy" decoding="async"></a>
+   <figcaption><strong>Whole-tooth Torch stress · Version 3</strong><br>Front view at native 18 µm sampling, colored on the 0.5–500 MPa log scale. <a href="assets/torch-native/front.webp">Open full-resolution image</a> · <a href="assets/study-entry/paper-2026-11-30-fig4c.webp">Earlier A3 Figure 4(c)</a></figcaption>
   </figure>
   <figure>
    <a href="assets/study-entry/paper-2026-11-30-fig1f.webp"><img alt="Figure 1(f). Wide-band finite-element stress result for the reference white shark jaw under 10 kPa traction." width="469" height="785" src="assets/study-entry/paper-2026-11-30-fig1f.webp" loading="lazy" decoding="async"></a>
-   <figcaption><strong>Figure 1(f) · White shark jaw</strong><br>Wide-band sensitivity case under 10 kPa traction. <a href="../../publications/megalodon-current-preprint.pdf#page=2">Open paper figure</a> · <a href="../../publications/megalodon-current-preprint.pdf#page=7">Figure 5 materials comparison</a></figcaption>
+   <figcaption><strong>Figure 1(f) · White shark jaw</strong><br>Wide-band sensitivity case under 10 kPa traction. <a href="assets/study-entry/paper-2026-11-30-fig1f.webp">Open Figure 1(f) image</a> · <a href="assets/great-white-jaw/figure-5-stress-and-strain.webp">Figure 5 materials comparison</a></figcaption>
   </figure>
  </div>
- <p class="batch-downloads"><a href="../../publications/megalodon-current-preprint.pdf#page=10">Figure 8 · Conditional tooth–jaw load transfer</a> <a href="../../publications/megalodon-current-preprint.pdf#page=11">Figure 10 · Registered axial stress</a> <a href="assets/study-entry/paper-2026-11-30-panels.json">Source record</a></p>
+ <p class="batch-downloads"><a href="assets/paper-figures/figure-8.webp">Figure 8 · Conditional tooth–jaw load transfer</a> <a href="assets/paper-figures/figure-10.webp">Figure 10 · Registered axial stress</a> <a href="assets/paper-figures/figure-11.webp">Figure 11 · Native stress sections</a> <a href="assets/paper-figures/figure-12.webp">Figure 12 · Published benchmark</a> <a href="../../publications/megalodon-current-preprint.pdf">Read the preprint</a></p>
  <p><a href="#great-white-jaw" data-jaw-copy="jump">Explore the great white shark jaw in 3D</a></p>
 </section>
 <section class="native-evidence-note great-white-jaw" id="great-white-jaw" aria-labelledby="great-white-jaw-title">
@@ -168,9 +191,51 @@
  <p class="caption" data-jaw-copy="seatModel">Two modeled support layers bridge the measured spacing from fossil root to jaw surface in Figure 8. The visible notch separates the two root lobes. The tooth and jaw use the original scanned geometry.</p>
  <p><a data-jaw-copy="nativeMeshLink" href="./assets/great-white-jaw/megalodon-exterior.json">High-resolution tooth mesh provenance and error</a></p>
  <p class="batch-downloads"><a href="https://doi.org/10.1002/jmor.1052260304" rel="noopener" target="_blank" data-jaw-copy="geometryPaper">White shark tooth positions · Powlik (1995)</a> <a href="https://doi.org/10.1111/joa.13145" rel="noopener" target="_blank" data-jaw-copy="tissuePaper">Root attachment · Jambura et al. (2020)</a></p>
- <p class="batch-downloads"><a href="https://sketchfab.com/3d-models/white-shark-jaw-a74fb3f4ea3c494db02617dab5fbd3ef" rel="noopener" target="_blank" data-jaw-copy="source">White Shark Jaw · Auckland Museum (2016)</a> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a> <a href="../../publications/megalodon-current-preprint.pdf#page=10" data-jaw-copy="preprint">Tooth registration · Figure 8</a> <a href="https://doi.org/10.1111/j.1469-7998.2008.00494.x" rel="noopener" target="_blank" data-jaw-copy="paper">Published bite force · Wroe et al. (2008)</a> <a href="https://doi.org/10.1016/j.jbiomech.2010.09.028" rel="noopener" target="_blank" data-jaw-copy="gapePaper">Gape response · Ferrara et al. (2011)</a> <a href="https://doi.org/10.1016/j.ijsolstr.2010.05.017" rel="noopener" target="_blank" data-jaw-copy="dispPaper">Tangential loading · Eriten et al. (2010)</a> <a href="https://doi.org/10.1115/1.3625051" rel="noopener" target="_blank" data-jaw-copy="edgePaper">Contact-edge stress · Hamilton and Goodman (1966)</a></p>
+ <p class="batch-downloads"><a href="https://sketchfab.com/3d-models/white-shark-jaw-a74fb3f4ea3c494db02617dab5fbd3ef" rel="noopener" target="_blank" data-jaw-copy="source">White Shark Jaw · Auckland Museum (2016)</a> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a> <a href="assets/paper-figures/figure-8.webp" data-jaw-copy="preprint">Tooth registration · Figure 8</a> <a href="https://doi.org/10.1111/j.1469-7998.2008.00494.x" rel="noopener" target="_blank" data-jaw-copy="paper">Published bite force · Wroe et al. (2008)</a> <a href="https://doi.org/10.1016/j.jbiomech.2010.09.028" rel="noopener" target="_blank" data-jaw-copy="gapePaper">Gape response · Ferrara et al. (2011)</a> <a href="https://doi.org/10.1016/j.ijsolstr.2010.05.017" rel="noopener" target="_blank" data-jaw-copy="dispPaper">Tangential loading · Eriten et al. (2010)</a> <a href="https://doi.org/10.1115/1.3625051" rel="noopener" target="_blank" data-jaw-copy="edgePaper">Contact-edge stress · Hamilton and Goodman (1966)</a></p>
  <script type="module" src="great-white-jaw.js"></script>
 </section>
+<section class="native-evidence-note jaw-evidence" id="jaw-force-and-stress" data-jaw-evidence aria-labelledby="jaw-evidence-title">
+  <h2 id="jaw-evidence-title">Great white shark bite force and jaw stress</h2>
+  <p>Gape-specific closing-force capacity uses the six published Ferrara et al. cases and Wroe et al.’s anterior and posterior 35° references. The curves interpolate those cases with shape-preserving cubics and use the mass and muscle response selected in the jaw controls.</p>
+  <div class="jaw-evidence-plots">
+    <figure>
+      <figcaption><strong>Closing-force capacity</strong></figcaption>
+      <canvas data-evidence-force role="img" aria-label="Anterior and posterior closing-force capacity in newtons by gape angle"></canvas>
+      <div class="jaw-evidence-key"><span style="--jaw-key:#ffba72">Anterior</span><span style="--jaw-key:#76decb">Posterior</span></div>
+    </figure>
+    <figure>
+      <figcaption><strong>Bite force quotient relative to 35°</strong></figcaption>
+      <canvas data-evidence-quotient role="img" aria-label="Within-model bite force quotient relative to the matched 35 degree capacity by gape angle"></canvas>
+      <div class="jaw-evidence-key"><span style="--jaw-key:#d5bdff">BFQ₃₅ · shared gape response</span></div>
+    </figure>
+  </div>
+  <div class="jaw-evidence-angle">
+    <label for="jaw-evidence-gape">Inspect gape</label>
+    <input type="range" id="jaw-evidence-gape" data-evidence-angle min="5" max="55" value="35" step="1">
+    <output for="jaw-evidence-gape" data-evidence-angle-value>35°</output>
+  </div>
+  <p data-evidence-readout aria-live="polite"></p>
+  <p>BFQ₃₅ is 100 times the fitted force divided by the same bite site’s 35° force at the selected mass. It is a within-model gape quotient. The two sites share the same relative gape response.</p>
+  <details class="jaw-evidence-data">
+    <summary>View the six source-model gape cases</summary>
+    <table>
+      <thead><tr><th scope="col">Gape</th><th scope="col">Anterior (N)</th><th scope="col">Posterior (N)</th><th scope="col">BFQ₃₅</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+  <p class="batch-downloads"><a href="https://doi.org/10.1016/j.jbiomech.2010.09.028" rel="noopener">Ferrara et al. 2011 · Table 1</a> <a href="https://doi.org/10.1111/j.1469-7998.2008.00494.x" rel="noopener">Wroe et al. 2008 · 35° reference</a></p>
+  <div class="jaw-evidence-stress">
+    <h3>10 kPa traction · von Mises stress</h3>
+    <p>The jaw solves use the 589,700-element L2 reference mesh with assumed <i>E</i> = 150 MPa and ν = 0.30. The upper and lower 12% source-Y bands define the load and support. The stress maps describe this static finite-element test. A matched Torch replay was submitted as job 27722375.</p>
+    <button type="button" data-evidence-open-stress disabled>View archived 10 kPa von Mises field in 3D</button>
+    <figure>
+      <a href="assets/great-white-jaw/figure-5-stress-and-strain.webp"><img src="assets/great-white-jaw/figure-5-stress-and-strain.webp" alt="Paper Figure 5. Whole-surface von Mises stress and equivalent strain for linear, narrow StVK band, and full neo-Hookean 10 kPa jaw cases." loading="lazy" decoding="async"></a>
+      <figcaption>Figure 5. Full reference-surface stress and strain for the paper’s three 10 kPa cases. The 3D mode shows the separate wide-band case from Figure 1(f).</figcaption>
+    </figure>
+    <p class="batch-downloads"><a href="assets/great-white-jaw/figure-5-stress-and-strain.webp">Open Figure 5 image</a> <a href="../../publications/megalodon-current-preprint.pdf">Read the preprint</a> <a href="https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Jaw_Objective_10kPa_NH_2026-11-23.zip">Download the full 10 kPa neo-Hookean archive</a></p>
+  </div>
+</section>
+
 <nav aria-label="Support edition" class="edition-switch"><a aria-current="page" href="./">Current native explorer</a><a href="archive-r14.html">Earlier pressure / support study</a><a href="legacy.html">Legacy</a></nav>
 <section class="print-height-section" id="print-height"><div class="section-heading"><p class="eyebrow">PRINT AXIS / COMPLETE SPHERE</p><h2 id="printHeightTitle">A lower build. Every direction.</h2><p id="printHeightIntro"></p></div><div aria-live="polite" class="print-height-cards" id="printHeightCards">Loading complete-surface orientation results…</div><p class="caption" id="printHeightMethod"></p><p class="caption" id="printHeightLimits"></p><div class="study-links"><a id="printHeightKit">All orientations &amp; source · ZIP</a><a href="https://cgm.cs.mcgill.ca/~godfried/publications/width.pdf" rel="noopener" target="_blank">Houle &amp; Toussaint · original width theorem</a></div></section><section class="art-section" id="art"><div class="section-heading"><p class="eyebrow">MATERIAL / LIGHT / PROCESS</p><h2 data-t="artTitle">Light, inside the native form.</h2><p data-t="artIntro">A glass-and-opal edition alongside the original Source to Sculpture posters.</p></div><div class="art-layout"><figure class="art-reference">
 <iframe class="native-art-studio" title="Astraeus Krystallisia · Art Display" src="studio.html?lang=en&amp;appearance=art&amp;embed=1&amp;motion=1" loading="lazy" width="760" height="900"></iframe>
@@ -437,7 +502,7 @@
    <button type="button" class="study-entry-close" aria-label="Close loading screen">×</button>
   </div>
   <div class="study-entry-plates">
-   <figure id="study-entry-fea"><img alt="Native tooth with the verified A3 von Mises field from Figure 4(c)" decoding="async" src="assets/a3-von-mises/front.webp"/><figcaption><strong>Megalodon · A3 finite-element analysis</strong><span>Equivalent stress · logarithmic MPa scale · </span><a href="../../publications/megalodon-current-preprint.pdf#page=6">Figure 4(c)</a></figcaption></figure>
+   <figure id="study-entry-fea"><img alt="Full native tooth colored by the accepted Torch whole-tooth stress field" decoding="async" src="assets/torch-native/front.webp"/><figcaption><strong>Megalodon · whole-tooth Torch solution</strong><span>Native 18 µm stress · logarithmic MPa scale · </span><a href="assets/torch-native/front.webp">Open full-resolution image</a></figcaption></figure>
    <figure><img alt="Figure 1(f), wide-band finite-element result on the juvenile white shark jaw under 10 kPa traction" decoding="async" src="assets/study-entry/paper-2026-11-30-fig1f.webp"/><figcaption><strong>White shark jaw · Figure 1(f)</strong>Wide-band sensitivity · <a href="assets/study-entry/paper-2026-11-30-fig1f.webp">Open panel</a> · <a href="https://sketchfab.com/3d-models/white-shark-jaw-a74fb3f4ea3c494db02617dab5fbd3ef">Auckland Museum geometry</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
    <figure><img alt="Figure 1(e1), the full body form of Otodus megalodon with signed curvature difference and 1 m and 10 m scale bars" decoding="async" src="assets/study-entry/paper-2026-11-30-fig1e1.webp"/><figcaption><strong>Body-form context · Figure 1(e1)</strong>Notebook curvature difference on the full body. <a href="assets/study-entry/paper-2026-11-30-fig1e1.webp">Open panel</a> · <a href="assets/study-entry/shimada-body-gaussian-curvature.webp">Gaussian curvature map</a> · <a href="https://doi.org/10.26879/1502">Shimada et al.</a></figcaption></figure>
   </div>
@@ -461,6 +526,6 @@
   </div>
  </div>
 </dialog>
-<script src="native-study-gateway.js?v=22" type="module"></script>
+<script src="native-study-gateway.js?v=23" type="module"></script>
 <script src="image-download.js?v=1" type="module"></script>
 <script src="plane-strain-series.js?v=2" type="module"></script></body></html>

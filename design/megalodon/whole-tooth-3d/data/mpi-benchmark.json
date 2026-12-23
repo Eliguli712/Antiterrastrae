@@ -1,0 +1,231 @@
+{
+  "domain": {
+    "description": "Fixed 256\u00b3 native voxel subdomain",
+    "width_voxels": 256,
+    "start_zyx": [
+      1066,
+      999,
+      190
+    ],
+    "pitch_mm": 0.018,
+    "occupied_voxels": 16731726,
+    "total_dofs": 50917395,
+    "free_dofs": 49738173,
+    "load": "Archived slice1194 affine displacement, extended to all six cut planes of the centered cube",
+    "native_mask_sha256": "8a68259cc4c079eaef5ec604e60bea2de6bf8bf4ebb7d9499347651676e19bce"
+  },
+  "protocol": {
+    "start": "Cold",
+    "rank_per_node": 8,
+    "transport": "Open MPI OB1/TCP",
+    "solver": "ParOSol Q1 hexahedra",
+    "tolerance": 1e-12,
+    "runtime_scope": "ParOSol solver elapsed seconds",
+    "benchmark_strain_energy_relative_difference": 5.75e-12,
+    "benchmark_histogram_cdf_maximum_difference": 0.0
+  },
+  "torch": {
+    "cpu_only_nodes": 194,
+    "all_listed_nodes": 378,
+    "hardware_reference": "https://services.rt.nyu.edu/docs/hpc/spec_sheet/",
+    "scheduling_reference": "https://services.rt.nyu.edu/docs/hpc/submitting_jobs/slurm_submitting_jobs/",
+    "benchmark_partition": "cs",
+    "benchmark_qos": "cpu48"
+  },
+  "levels": [
+    {
+      "n": 1,
+      "nodes": 2,
+      "ranks": 16,
+      "measurement": {
+        "runtime_s": 137.7142,
+        "job_id": 27486636
+      }
+    },
+    {
+      "n": 2,
+      "nodes": 4,
+      "ranks": 32,
+      "measurement": {
+        "runtime_s": 70.80444,
+        "job_id": 27486637
+      }
+    },
+    {
+      "n": 3,
+      "nodes": 8,
+      "ranks": 64,
+      "measurement": {
+        "job_id": 27722402,
+        "runtime_s": 49.92905,
+        "solver_relative_residual": 9.440856e-14,
+        "saved_field_free_force_normalized": 4.938571796276519e-09,
+        "integrated_strain_energy_J": 1.844104184561962e-06,
+        "comparison": "larger_native_multinode_gate_passed",
+        "cold": true
+      }
+    },
+    {
+      "n": 4,
+      "nodes": 16,
+      "ranks": 128,
+      "measurement": {
+        "job_id": 27722403,
+        "runtime_s": 60.1931,
+        "solver_relative_residual": 9.440856e-14,
+        "saved_field_free_force_normalized": 4.938565125726048e-09,
+        "integrated_strain_energy_J": 1.8441041845419783e-06,
+        "comparison": "larger_native_multinode_gate_passed",
+        "cold": true
+      }
+    },
+    {
+      "n": 5,
+      "nodes": 32,
+      "ranks": 256,
+      "measurement": null,
+      "queued_job_id": 27722706
+    },
+    {
+      "n": 6,
+      "nodes": 64,
+      "ranks": 512,
+      "measurement": null,
+      "queued_job_id": 27722737,
+      "after_job_id": 27722706
+    },
+    {
+      "n": 7,
+      "nodes": 128,
+      "ranks": 1024,
+      "measurement": null,
+      "scheduler_rejected": "The 128-node CPU request was rejected in the original cs/cpu48 configuration."
+    },
+    {
+      "n": 8,
+      "nodes": 256,
+      "ranks": 2048,
+      "measurement": null
+    },
+    {
+      "n": 9,
+      "nodes": 512,
+      "ranks": 4096,
+      "measurement": null
+    },
+    {
+      "n": 10,
+      "nodes": 1024,
+      "ranks": 8192,
+      "measurement": null
+    },
+    {
+      "n": 11,
+      "nodes": 2048,
+      "ranks": 16384,
+      "measurement": null
+    },
+    {
+      "n": 12,
+      "nodes": 4096,
+      "ranks": 32768,
+      "measurement": null
+    },
+    {
+      "n": 13,
+      "nodes": 8192,
+      "ranks": 65536,
+      "measurement": null
+    },
+    {
+      "n": 14,
+      "nodes": 16384,
+      "ranks": 131072,
+      "measurement": null
+    },
+    {
+      "n": 15,
+      "nodes": 32768,
+      "ranks": 262144,
+      "measurement": null
+    },
+    {
+      "n": 16,
+      "nodes": 65536,
+      "ranks": 524288,
+      "measurement": null
+    },
+    {
+      "n": 17,
+      "nodes": 131072,
+      "ranks": 1048576,
+      "measurement": null
+    },
+    {
+      "n": 18,
+      "nodes": 262144,
+      "ranks": 2097152,
+      "measurement": null
+    },
+    {
+      "n": 19,
+      "nodes": 524288,
+      "ranks": 4194304,
+      "measurement": null
+    },
+    {
+      "n": 20,
+      "nodes": 1048576,
+      "ranks": 8388608,
+      "measurement": null
+    },
+    {
+      "n": 21,
+      "nodes": 2097152,
+      "ranks": 16777216,
+      "measurement": null
+    },
+    {
+      "n": 22,
+      "nodes": 4194304,
+      "ranks": 33554432,
+      "measurement": null
+    },
+    {
+      "n": 23,
+      "nodes": 8388608,
+      "ranks": 67108864,
+      "measurement": null
+    },
+    {
+      "n": 24,
+      "nodes": 16777216,
+      "ranks": 134217728,
+      "measurement": null
+    }
+  ],
+  "separate_evidence": [
+    {
+      "job_id": 27652994,
+      "experiment": "Same subdomain, UCX transport",
+      "nodes": 4,
+      "ranks": 32,
+      "solver_runtime_s": 56.26165
+    },
+    {
+      "job_id": 27659141,
+      "experiment": "Same subdomain, checkpoint restart",
+      "nodes": 4,
+      "ranks": 32,
+      "solver_runtime_s": 48.85387,
+      "starts_at_iteration": 3
+    },
+    {
+      "job_id": 27659146,
+      "experiment": "Whole-tooth production solution",
+      "nodes": 16,
+      "ranks": 512,
+      "slurm_elapsed": "07:52:41"
+    }
+  ]
+}

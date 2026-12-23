@@ -1,0 +1,18 @@
+{
+  "source_job": 27659146,
+  "occupied_voxels": 967429317,
+  "voxel_pitch_mm": 0.018,
+  "range_MPa": [
+    0.5,
+    500.0
+  ],
+  "projection": "Orthographic X rays use the first occupied native cell and its saved color code.",
+  "view_from": "-X",
+  "row_order": "ascending Z",
+  "column_order": "ascending Y",
+  "archived_front_normalized_mask_iou": 0.8596313592594124,
+  "visible_columns": 3329379,
+  "width": 2049,
+  "height": 3032,
+  "sha256": "44440c6c492347321047c00504c7ff42a9c6808a59db64e86d15f160f15d6bdd"
+}

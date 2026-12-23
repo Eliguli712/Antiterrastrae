@@ -1,0 +1,64 @@
+.jaw-evidence-plots {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1rem;
+}
+.jaw-evidence-plots figure {
+  margin: 0;
+  min-width: 0;
+  padding: .9rem;
+  border: 1px solid #62909975;
+  border-radius: .35rem;
+  background: #0b202a;
+}
+.jaw-evidence-plots canvas {
+  width: 100%;
+  height: 230px;
+  display: block;
+}
+.jaw-evidence-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.2rem;
+  padding: 0 0 .2rem;
+  color: #e0eaed;
+  font-family: system-ui,sans-serif;
+  font-size: .9rem;
+}
+.jaw-evidence-key span::before {
+  content: "";
+  display: inline-block;
+  width: .8em;
+  height: .16em;
+  vertical-align: middle;
+  margin-right: .35em;
+  background: var(--jaw-key);
+}
+.jaw-evidence-angle {
+  display: flex;
+  gap: .7rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: .9rem 0;
+}
+.jaw-evidence-angle input { flex: 1; min-width: 7rem; accent-color: #79dfcc }
+.jaw-evidence-angle output { min-width: 3ch }
+.jaw-evidence-data { margin: .85rem 0 1.6rem }
+.jaw-evidence-data table { width: 100%; margin-top: .55rem; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.jaw-evidence-data td,.jaw-evidence-data th { padding: .45rem; border-bottom: 1px solid #64909e64; text-align: right }
+.jaw-evidence-data th:first-child { text-align: left }
+.jaw-evidence-stress figure { margin: 1rem 0 }
+.jaw-evidence-stress img { width: 100%; height: auto; display: block; background: white }
+.jaw-evidence-stress button {
+  border: 1px solid #76a5a9;
+  border-radius: .35rem;
+  color: #dff4f1;
+  background: #1a404b;
+  padding: .64em .9em;
+  font: inherit;
+  cursor: pointer;
+}
+.jaw-evidence-stress button:disabled { opacity: .6; cursor: default }
+@media(max-width:700px) {
+  .jaw-evidence-plots { grid-template-columns: 1fr }
+}

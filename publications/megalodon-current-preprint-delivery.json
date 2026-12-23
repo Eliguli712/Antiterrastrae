@@ -15,6 +15,16 @@
     "figures/whole-tooth-cold-mpi-comparison.pdf"
   ],
   "whole_tooth_job": 27659146,
+  "whole_tooth_result": {
+    "kind": "verified numerical simulation",
+    "solver": "ParOSol native Q1 hexahedral elasticity",
+    "occupied_voxels": 967429317,
+    "total_displacement_dofs": 2947655649,
+    "free_displacement_dofs": 2932400325,
+    "fixed_displacement_dofs": 15255324,
+    "numerical_summary_url": "https://liveorca.com/design/megalodon/whole-tooth-3d/data/whole-tooth.json",
+    "interactive_viewer_url": "https://liveorca.com/design/megalodon/gallery#whole-tooth-3d"
+  },
   "whole_tooth_section_color": {
     "figure": 11,
     "page": 12,
