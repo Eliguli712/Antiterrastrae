@@ -388,6 +388,8 @@ function drawTriangles() {
 
 function clearExactSurface() {
   dispose(exactSurface);
+  if (state.mode === 'whole' && state.layer === 'triangles' && shell) shell.visible=true;
+  needsRender=true;
   state.exactFaces=0;
   state.exactBundles=0;
   state.exactIsFull=false;
