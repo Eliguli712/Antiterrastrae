@@ -39,11 +39,39 @@ host.addEventListener('click',e=>{
  else if(b.classList.contains('start3d'))select(active);
  else if(b.dataset.orbit)viewer?.aim(b.dataset.orbit);
 });
+// Reserve the full viewport for the actual specimen on short screens.
+// A late font or the older viewer above can change the anchor location.
+// Stop correcting as soon as the visitor chooses a scroll or control.
+const targets={'#cranial':'skull','#skeleton-3d':'whole'};
+let anchor;
 function deepLink(){
- if(location.hash==='#cranial'||location.hash==='#skeleton-3d'){
-  const target=location.hash==='#cranial'?'skull':'whole';
-  if(frame.dataset.active!==target)select(target);
-  requestAnimationFrame(()=>host.scrollIntoView({block:'start'}))
- }
+ anchor?.abort();
+ const hash=location.hash,target=targets[hash];
+ if(!target&&hash!=='#print')return;
+ const controller=anchor=new AbortController(),{signal}=controller;
+ const end=()=>controller.abort();
+ const focus=()=>{
+  if(signal.aborted||location.hash!==hash)return;
+  const panel=target?host:document.getElementById('print');
+  const top=panel.getBoundingClientRect().top;
+  const gap=target?Math.min(22,innerHeight-(frame.getBoundingClientRect().bottom-top)-10):20;
+  const adjustment=target?Math.max(gap,20-(host.querySelector('.bone-options').getBoundingClientRect().top-top)):gap;
+  if(Math.abs(top-adjustment)>2)scrollBy({top:top-adjustment,behavior:'instant'});
+ };
+ for(const type of ['pointerdown','wheel','touchstart','keydown'])addEventListener(type,end,{once:true,passive:true,signal});
+ const loaded=target&&frame.dataset.active!==target?select(target):null;
+ requestAnimationFrame(focus);
+ if(loaded)loaded.then(focus);
+ if(document.readyState!=='complete')addEventListener('load',focus,{once:true,signal});
+ document.fonts?.ready.then(focus);
+ const observer=new ResizeObserver(focus);
+ observer.observe(document.body);
+ signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
+ setTimeout(end,6500);
 }
-addEventListener('hashchange',deepLink);deepLink();
+addEventListener('hashchange',deepLink);
+document.querySelector('.c301-shortcuts')?.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(a&&a.hash===location.hash&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();deepLink()}
+});
+deepLink();

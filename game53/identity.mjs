@@ -8,7 +8,8 @@ import {guide} from './identity-guide.mjs';
 
 const languages=['zh','en','de','el','nomoi'];
 const tags=['zh-Hans','en','de','el','art-x-nomoi'];
-const titles=['泛地引航 · Antiterrastrae','Antiterrastrae · Orca simulator','Antiterrastrae · Orca-Simulator','Antiterrastrae · Προσομοίωση όρκας','Antiterrastrae · Il biosonarus volumetricus'];
+const epochs=['中新世古鲸','Miocene whales','Wale des Miozäns','Φάλαινες του Μειόκαινου','Le cetacee Miocenae'];
+const titles=['Antiterrastrae 泛地引航 · 中新世古鲸 | Miocene whales','Antiterrastrae · Miocene whales | Orca simulator','Antiterrastrae · Wale des Miozäns | Orca-Simulator','Antiterrastrae · Φάλαινες του Μειόκαινου | Προσομοίωση όρκας','Antiterrastrae · Le cetacee Miocenae'];
 const verses=[
  null,
  ['Wind. Of this multiverse, the many ancient things held in suspense.',
@@ -102,6 +103,7 @@ selectors[1].replaceChildren(...Array.from(selectors[0].options,option=>option.c
 function setLanguage(value,remember=false){
  index=Math.max(0,languages.indexOf(value));
  const tag=tags[index];document.documentElement.lang=tag;document.title=titles[index];
+ if($('epochName'))$('epochName').textContent=epochs[index];
  for(const selector of selectors)selector.value=languages[index];
  const lines=verses[index]||sourceLines;
  $('proem').lang=verses[index]?tag:tags[4];
