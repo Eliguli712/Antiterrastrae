@@ -1,13 +1,13 @@
 {
-  "source_commit": "ee61c345886f2dcfec2128a391b56d91521a21ee",
-  "verified_at": "2026-12-23T08:03:53.511778+00:00",
+  "source_commit": "2b766e1baf1f805f9bfae488a7abf996513a2fab",
+  "verified_at": "2026-12-23T08:10:54.956126+00:00",
   "execution": "GitHub Actions",
-  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/51280889882",
+  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/51282661188",
   "sites": {
     "github_pages": {
       "url": "https://eliguli712.github.io/Antiterrastrae/",
       "http": "failed",
-      "error": "The complete supplied works index is missing entries",
+      "error": "Published file differs: publications/catalog.json; expected SHA-256 d3637edcb9c68a432bf46e095a71e8ed20c673873a4b21d316bdd4db3b505596, observed ce8939b6bdae3c20d999ee921e145cf4dc267c0d963b68ab112370d3b6e8daad",
       "attempts": 4
     },
     "vercel": {
