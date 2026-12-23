@@ -313,6 +313,7 @@ export function foldSections(engine){
  },true);
  document.querySelectorAll('.native-view-card').forEach(e=>fold(e,e.querySelector('.native-view-heading h3'),'native-view-fold'));
  document.querySelectorAll('.native-axis-movie:not(.ct-movie-grid .native-axis-movie),.native-slice-panel').forEach(e=>fold(e,e.querySelector('h4'),'native-small-fold'));
- document.querySelectorAll('main>section:not(.introduction)').forEach(e=>fold(e,e.querySelector('h2'),'native-major-fold'));
+ // Moving the initialized whole-tooth iframe would restart its WebGL session.
+ document.querySelectorAll('main>section:not(.introduction, #whole-tooth-3d)').forEach(e=>fold(e,e.querySelector('h2'),'native-major-fold'));
  document.querySelectorAll('.batch-analysis,.native-filter-note,.native-axis-movies:not(.ct-movie-grid .native-axis-movies),.native-archive-note').forEach(e=>fold(e,e.querySelector('h3'),'native-small-fold'));
 }
