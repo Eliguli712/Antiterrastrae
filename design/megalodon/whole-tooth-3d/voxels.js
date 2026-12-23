@@ -1,3 +1,4 @@
+import { readVerifiedAsset } from './asset-cache.js';
 const DATA_ROOT = new URL('./data/', import.meta.url);
 const SHA256 = /^[a-f0-9]{64}$/;
 const CACHE_SIZE = 4;
@@ -56,14 +57,7 @@ async function readSlab(slab, decodedSize, signal) {
     slabCache.set(key, cached);
     return cached;
   }
-  const response = await fetch(new URL(slab.path, DATA_ROOT), { signal });
-  if (!response.ok) throw new Error(`Native occupancy slab HTTP ${response.status}`);
-  const bytes = await response.arrayBuffer();
-  if (bytes.byteLength !== slab.bytes) throw new Error('Compressed native occupancy slab size mismatch');
-  const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
-  const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
-  if (hash !== slab.sha256) throw new Error('Native occupancy slab SHA-256 mismatch');
-  signal?.throwIfAborted();
+  const bytes=await readVerifiedAsset(new URL(slab.path,DATA_ROOT).href,slab,signal);
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'), { signal });
   const decoded = new Uint8Array(await new Response(stream).arrayBuffer());
   if (decoded.length !== decodedSize) throw new Error('Decoded native occupancy slab size mismatch');

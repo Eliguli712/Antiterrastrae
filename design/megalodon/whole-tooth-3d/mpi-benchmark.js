@@ -22,6 +22,7 @@ function configuration(level) {
 
 function status(level, torch) {
   if (level.measurement) return 'Verified cold run';
+  if (level.failed_job_id) return `Failed · job ${level.failed_job_id}`;
   if (level.scheduler_rejected) return 'Rejected by scheduler';
   if (level.queued_job_id) return `Submitted · job ${level.queued_job_id}`;
   if (level.nodes > torch.all_listed_nodes) return 'Exceeds Torch capacity';
@@ -128,6 +129,8 @@ function render(container, data) {
       const reference = level === baseline ? 'Reference run.' :
         `${speedup.toFixed(2)}× speedup and ${(100 * efficiency).toFixed(1)}% parallel efficiency relative to n = ${baseline.n}.`;
       selection.textContent = `${description}${duration.format(result.runtime_s)} s solver time (Torch job ${result.job_id}). ${reference}`;
+    } else if (level.failed_job_id) {
+      selection.textContent = `${description}Torch job ${level.failed_job_id}. ${level.failure_detail}`;
     } else if (level.scheduler_rejected) {
       selection.textContent = description + level.scheduler_rejected;
     } else if (level.queued_job_id) {
@@ -162,7 +165,8 @@ function render(container, data) {
     link('Torch scheduling and allocation', data.torch.scheduling_reference),
   );
   container.append(sources);
-  select(measured[measured.length - 1] || data.levels[0]);
+  const fastest=measured.reduce((best,level)=>!best||level.measurement.runtime_s<best.measurement.runtime_s?level:best,null);
+  select(fastest || data.levels[0]);
 }
 
 if (elements.length) {

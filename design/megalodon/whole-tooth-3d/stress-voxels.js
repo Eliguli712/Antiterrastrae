@@ -1,3 +1,4 @@
+import { readVerifiedAsset } from './asset-cache.js';
 const root = new URL('./data/stress-voxels/', import.meta.url);
 const cache = new Map();
 const cacheSize = 2;
@@ -7,16 +8,15 @@ async function sha256(bytes) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-async function readChecked(manifest, record, signal) {
-  const base = manifest.asset_commit
+export function stressAssetURL(manifest,path) {
+  const base=manifest.asset_commit
     ? new URL(`https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/${manifest.asset_commit}/`)
     : root;
-  const response = await fetch(new URL(record.path, base), {signal});
-  if (!response.ok) throw new Error(`Native stress data: HTTP ${response.status}`);
-  const bytes = await response.arrayBuffer();
-  if (bytes.byteLength !== record.bytes || await sha256(bytes) !== record.sha256) {
-    throw new Error('Native stress asset failed its size or digest check');
-  }
+  return new URL(path,base).href;
+}
+
+async function readChecked(manifest, record, signal) {
+  const bytes=await readVerifiedAsset(stressAssetURL(manifest,record.path),record,signal);
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'), {signal});
   const values = new Uint8Array(await new Response(stream).arrayBuffer());
   if (values.length !== record.raw_bytes) throw new Error('Incorrect native stress asset length');

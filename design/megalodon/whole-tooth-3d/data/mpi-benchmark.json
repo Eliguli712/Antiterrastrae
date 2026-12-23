@@ -84,15 +84,16 @@
       "nodes": 32,
       "ranks": 256,
       "measurement": null,
-      "queued_job_id": 27722706
+      "failed_job_id": 27722706,
+      "failure_detail": "The MPI step exhausted its requested node memory. The run produced no accepted timing."
     },
     {
       "n": 6,
       "nodes": 64,
       "ranks": 512,
       "measurement": null,
-      "queued_job_id": 27722737,
-      "after_job_id": 27722706
+      "failed_job_id": 27722737,
+      "failure_detail": "The MPI step was cancelled. Slurm recorded the per-user memory QoS limit, and no accepted timing was produced."
     },
     {
       "n": 7,

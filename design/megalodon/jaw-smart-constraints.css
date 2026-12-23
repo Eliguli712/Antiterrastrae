@@ -1,0 +1,16 @@
+.smart-jaw-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(17rem,1fr);gap:1rem;align-items:start}
+.smart-jaw-canvas{width:100%;height:clamp(250px,34vw,480px);display:block;background:#09202a;border:1px solid #476671;border-radius:.6rem;touch-action:none}
+.smart-jaw-controls{display:grid;gap:.62rem}
+.smart-jaw-controls label:not(.smart-jaw-confirm){display:grid;gap:.28rem}
+.smart-jaw-controls :is(select,input[type=number],input[type=file]){max-width:100%;min-width:0}
+.smart-jaw-controls :is(button,select,input[type=number]){font:inherit;color:inherit;background:#173740;border:1px solid #55727b;border-radius:.4rem;padding:.42rem .56rem}
+.smart-jaw-controls button:disabled{opacity:.55}
+.smart-jaw-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.smart-jaw-confirm{display:flex;align-items:start;gap:.5rem}
+.smart-jaw-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.smart-jaw-controls [data-smart-patches]{margin:0;padding-inline-start:1.35rem}
+.smart-jaw-controls [data-smart-patches] li:nth-child(1)::marker{color:#ffb45f}
+.smart-jaw-controls [data-smart-patches] li:nth-child(2)::marker{color:#76decb}
+.smart-jaw-controls [data-smart-patches] li:nth-child(3)::marker{color:#c5a7ff}
+.smart-jaw-controls [data-smart-patches] li:nth-child(4)::marker{color:#6eb7ff}
+@media(max-width:52rem){.smart-jaw-grid{grid-template-columns:1fr}}

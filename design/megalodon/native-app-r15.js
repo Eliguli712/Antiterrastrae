@@ -3,7 +3,7 @@ import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedCon
 import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=27';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
-import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=7';
+import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=8';
 import{decodedBytes}from'./native-store-r15.js?v=2';
 import{layoutCadScale}from'./cad-palaeo-ruler-r14.js?v=2';
 async function get(url){
@@ -27,7 +27,7 @@ const stressMode=0, fossilMode=9, archiveMode=12;
 const parameters=new URLSearchParams(location.search);
 const historicalField=parameters.get('fea')==='archived';
 const printAnchor = hash => ['#compact-obj-downloads', '#r12-assembly'].includes(hash);
-const previewOnly=parameters.get('mesh')==='preview'||printAnchor(location.hash)||location.hash==='#native-microtubes';
+const previewOnly=document.documentElement.dataset.nativeLegacyPreview==='true'||parameters.get('mesh')==='preview'||printAnchor(location.hash)||location.hash==='#native-microtubes';
 state.paper2x=parameters.get('fea')==='paper2x';
 const defaultSize=historicalField?'native':state.paper2x?'paper100':'50';
 const fieldKey=()=>state.size===100&&!state.paper2x?100:50;

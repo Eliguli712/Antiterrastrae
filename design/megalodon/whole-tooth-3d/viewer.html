@@ -13,6 +13,17 @@
     <div><h1>Native 3D mechanics</h1><p><em>Otodus megalodon</em> · Registered 18 µm micro-CT and whole-tooth ParOSol</p></div>
     <dl class="metrics"><div><dt>Material voxels</dt><dd>967,429,317</dd></div><div><dt>Surface triangles</dt><dd>74,293,846</dd></div><div><dt>Displacement DOFs</dt><dd>2,947,655,649</dd></div></dl>
   </section>
+  <dialog id="viewer-preload" class="viewer-preload" aria-labelledby="viewer-preload-title">
+    <h2 id="viewer-preload-title">Prepare whole-tooth 3D</h2>
+    <p id="preload-status" role="status">Reading the verified surface and solver manifests…</p>
+    <progress id="preload-progress" aria-label="Preparing the native dataset" max="1" value="0"></progress>
+    <p id="preload-storage">The first load stores checked assets on this device for reuse.</p>
+    <div class="preload-actions">
+      <button type="button" id="preload-retry" hidden>Retry full preparation</button>
+      <button type="button" id="preload-session">Load for this session</button>
+      <button type="button" id="preload-preview">Open lightweight overview</button>
+    </div>
+  </dialog>
   <section class="explorer" aria-label="Interactive specimen explorer">
     <nav class="layers" aria-label="Model layers"><h2>Layers</h2>
       <button type="button" data-layer="stress" aria-pressed="true"><i class="layer-dot stress"></i>Von Mises stress</button>
@@ -54,16 +65,21 @@
       </div>
       <div id="triangle-controls" class="controls" hidden>
         <label for="surface-file">Original surface bundle</label><select id="surface-file"></select>
-        <label for="surface-color">Surface color</label><select id="surface-color"><option value="50">Gallery archive · 5 cm</option><option value="100">Gallery archive · 10 cm</option><option id="surface-torch" value="stress" disabled>Torch block stress (MPa)</option></select>
-        <button type="button" id="load-all-triangles">Load all original triangles</button>
-        <button type="button" id="load-triangles">Load selected bundle</button>
-        <button type="button" id="release-triangles" hidden>Return to whole-tooth overview</button>
+        <label for="surface-color">Surface display</label><select id="surface-color"><option value="stress" selected>Native von Mises stress</option><option value="neutral">Uncolored original geometry</option></select>
+        <button type="button" id="load-all-triangles">Show all original triangles</button>
+        <button type="button" id="load-triangles">Show selected bundle</button>
+        <a href="../gallery#native-statistics" target="_top">Earlier gallery color fields</a>
         <progress id="surface-progress" max="74293846" value="0" aria-label="Original surface triangles loaded" hidden></progress>
+      </div>
+      <div id="surface-blend-controls" class="controls" hidden>
+        <div class="axis-value"><label for="surface-blend">Surface edge blending</label><output id="surface-blend-value" for="surface-blend">35%</output></div>
+        <input id="surface-blend" type="range" min="0" max="100" value="35">
+        <button type="button" id="crop-at-selection" disabled>Open exact crop at selected point</button>
       </div>
       <div id="selection" class="selection" aria-live="polite"></div>
     </aside>
   </section>
   <section class="source-footer"><h2>Data and coordinate frame</h2><p id="source-info">Voxel coordinates use the registered solver frame in millimetres. Each occupied voxel can be drawn as six tetrahedra. The verified mechanics field uses the original Q1 hexahedral elements.</p><div class="downloads" id="downloads"></div><p class="credit">CT-derived archive and gallery reference colors by Eliguli Han · <a href="https://liveorca.com/design/megalodon/gallery#model-licence">CC BY 4.0 and source credits</a></p></section>
 </main>
-<script type="module" src="viewer.js?v=voxel-stress-cuts-1"></script>
+<script type="module" src="viewer.js?v=native-surface-preload-1"></script>
 </body></html>

@@ -39,6 +39,7 @@ function setProgress(progress, value, max = progress.max) {
 }
 
 function goToStudy() {
+  if(loadingNative) bootLegacy();
   if (dialog.open) dialog.close();
   if (location.hash !== target) history[automaticEntry?'replaceState':'pushState'](null, '', target);
   const section = document.querySelector(target) || document.querySelector('#native74-batch');
@@ -75,7 +76,7 @@ function requestCache(engine) {
 }
 
 function checkViewer() {
-  if (!dialog.open) return;
+  if (!dialog.open || loadingNative) return;
   const engine = window.__nativeSharedR15?.engine;
   const now = performance.now();
   if (!engine) {
@@ -138,9 +139,64 @@ function checkViewer() {
   }
 }
 
+const legacyEntry=archived||['#native-statistics','#native-study-statistics'].includes(location.hash);
+const frame=document.querySelector('#whole-tooth-3d .whole-tooth-launch iframe');
+let nativeState=null;
+let loadingNative=false;
+let legacyApp;
+function bootLegacy() {
+  document.documentElement.dataset.nativeLegacyPreview=String(!legacyEntry);
+  legacyApp??=import('./native-app-r15.js?v=42').catch(error=>{
+    console.error('Legacy study initialization failed',error);
+    bootstrapError=error.message;
+    if (!loadingNative) checkViewer();
+  });
+}
+function openNativeStudy() {
+  loadingNative=true;
+  preview.hidden=false;
+  preview.textContent='Open lightweight overview';
+  cacheStatus.textContent='Verified data is reused from this device when available.';
+  showState('loading','Preparing the complete original tooth surface…');
+  dialog.showModal();
+  if (nativeState?.phase==='ready' && !nativeState.preview) {
+    showState('ready',nativeState.status);
+    preview.hidden=true;
+    return;
+  }
+  frame.closest('details').open=true;
+  if (!frame.hasAttribute('src')) {
+    const url=new URL(frame.dataset.src,location.href);
+    if(parameters.get('storage')==='session') url.searchParams.set('storage','session');
+    frame.src=url.href;
+  }
+  else if(nativeState?.preview) frame.contentWindow.postMessage({type:'whole-tooth-prepare'},location.origin);
+  frame.hidden=false;
+}
+window.addEventListener('message',event=>{
+  if (event.origin!==location.origin||event.source!==frame?.contentWindow||event.data?.type!=='whole-tooth-preload') return;
+  const message=event.data;
+  nativeState=message;
+  if(!loadingNative||!dialog.open)return;
+  setProgress(meter,message.done,Math.max(1,message.total));
+  const label=document.querySelector('label[for="study-entry-progress"]');
+  if(label) label.textContent='Whole-tooth asset and surface preparation';
+  if(message.phase==='error') showState('paused',message.status,'Retry full preparation');
+  else if(message.phase==='ready') {
+    setProgress(cacheMeter,1,1);
+    cacheStatus.textContent=message.status;
+    showState('ready',message.preview?'Lightweight overview ready.':'Whole-tooth viewer ready.');
+    preview.hidden=true;
+  } else showState('loading',message.status);
+});
+
 function openStudy(automatic = false) {
   if (dialog.open) return;
   automaticEntry = automatic;
+  if (!legacyEntry && frame && dialog.showModal) {
+    openNativeStudy();
+    return;
+  }
   const engine = window.__nativeSharedR15?.engine;
   if (!dialog.showModal || (engine?.ready && !engine.failed && !engine.lost)) {
     goToStudy();
@@ -172,8 +228,17 @@ for (const link of document.querySelectorAll('[data-native-study-entry]')) {
   });
 }
 enter.addEventListener('click', goToStudy);
-preview.addEventListener('click', goToStudy);
+preview.addEventListener('click',()=>{
+  if(loadingNative) frame?.contentWindow.postMessage({type:'whole-tooth-preview'},location.origin);
+  goToStudy();
+});
 retry.addEventListener('click', () => {
+  if(loadingNative && frame) {
+    nativeState=null;
+    showState('loading','Reusing all verified assets and retrying missing bundles…');
+    frame.src=frame.src;
+    return;
+  }
   const engine = window.__nativeSharedR15?.engine;
   if (retry.textContent === 'Retry source cache' && engine?.worker) {
     requestCache(engine);
@@ -184,7 +249,11 @@ retry.addEventListener('click', () => {
   history.replaceState(null, '', '#study');
   location.reload();
 });
-dialog.querySelector('.study-entry-close').addEventListener('click', () => dialog.close());
+dialog.querySelector('.study-entry-close').addEventListener('click', () => {
+  if(loadingNative && nativeState?.phase!=='ready') frame?.contentWindow.postMessage({type:'whole-tooth-preview'},location.origin);
+  dialog.close();
+  bootLegacy();
+});
 dialog.addEventListener('close', () => {
   if (dialog.open) return;
   clearInterval(monitor);
@@ -203,13 +272,5 @@ if (hash === '#study' || fullGalleryEntry) {
   openStudy(true);
 }
 
-// Keep the entry dialog responsive even while downloading the 3D module and its dependencies.
-import('./native-app-r15.js?v=41').then(() => {
-  if (!dialog.open && studyAnchors.has(location.hash)) {
-    document.querySelector(location.hash)?.scrollIntoView({block: 'start'});
-  }
-}).catch(error => {
-  console.error('Native study viewer startup failed:', error);
-  bootstrapError ||= 'The 3D viewer module could not load. Check the connection and retry.';
-  checkViewer();
-});
+// Deep links to the jaw and legacy results stay usable without importing the full tooth.
+if (legacyEntry || !loadingNative) bootLegacy();

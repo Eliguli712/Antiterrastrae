@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { readSurfaceBundle, SOLVER_ORIGIN_XYZ } from './surface-bundles.js';
+import { readVerifiedAsset, preloadVerifiedAssets, useSessionAssets } from './asset-cache.js';
+import { preloadInventory, readViewerCatalogue, readViewerJSON } from './viewer-data.js';
+import { readSurfaceStress, validateSurfaceStress } from './surface-stress.js';
 import { readStressPlane, readCropStress, readStressSurface, validateStressCuts, validateStressManifest } from './stress-voxels.js';
 import { CORNERS, TETRAHEDRA, cropNodes, makeVTK, readOccupancy } from './voxels.js';
 
@@ -16,26 +19,38 @@ const stressAxes = {
 };
 const sliceIndices={x:317,y:951,z:1194};
 let sliceTimer;
-const palette = await fetchJSON('assets/palette.json');
+let catalogue;
+let sessionOnly=new URLSearchParams(location.search).get('storage')==='session';
+if(sessionOnly) useSessionAssets();
+const palette = await fetchJSON('assets/palette.json').catch(failStartup);
 const names = Intl.NumberFormat('en-US');
 const layers = {
   stress: ['Von Mises stress', 'The accepted ParOSol field uses native Q1 hexahedral voxels.'],
   boundary: ['Boundary conditions', 'Blue spheres mark prescribed displacement. Gold arrows show the resultant applied load.'],
   void: ['Internal structures', 'Open a native crop to inspect exact solid–void interfaces. The CT census found 930,788 enclosed six-connected components.'],
   tetra: ['Voxel tetrahedra', 'Six conforming geometric tetrahedra per material voxel. The whole mask defines 5,804,575,902 tetrahedra for viewing and export.'],
-  triangles: ['Surface triangles', 'The complete tooth is visible immediately. Load all 74,293,846 original faces on demand, or inspect a verified bundle.'],
+  triangles: ['Surface triangles', 'Inspect all 74,293,846 original faces or isolate a verified bundle.'],
   dof: ['Degrees of freedom', 'The accepted model has three displacement components per active corner. Fixed components reduce the free count to 2,932,400,325.'],
 };
 const state = { layer: 'stress', mode: 'whole', geometry: null, overview: null, manifest: null,
   boundaries: null, presets: null, sections: null, paths: null, surface: null, crop: null, cropBC: null,
   voxelStress: null, surfaceStress: null, cropStress: null, cutStress: null, stressSlice: null, stressError: null,
-  exactFaces: 0, exactBundles: 0, exactIsFull: false, loadingSurface: false, abort: null };
+  exactFaces: 0, exactBundles: 0, mappedStress: null, visibleBundle: null, pick: null, abort: null };
 
 async function fetchJSON(path, optional = false) {
-  const response = await fetch(path, {cache: optional ? 'no-cache' : 'default'});
-  if (optional && response.status === 404) return null;
-  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
-  return response.json();
+  catalogue ??= await readViewerCatalogue() ?? {};
+  return readViewerJSON(path,catalogue,optional);
+}
+function failStartup(error) {
+  const dialog=$('viewer-preload');
+  if(!dialog.open) dialog.showModal();
+  $('preload-status').textContent=error.message;
+  $('preload-retry').hidden=false;
+  $('preload-session').hidden=true;
+  $('preload-preview').hidden=true;
+  $('preload-retry').addEventListener('click',()=>location.reload(),{once:true});
+  notifyParent('error',error.message);
+  throw error;
 }
 function f32(b64) { return new Float32Array(Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer); }
 function u32(b64) { return new Uint32Array(Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer); }
@@ -61,7 +76,7 @@ try {
 } catch (_) {
   $('scene-error').hidden = false;
   $('scene-error').textContent = 'WebGL 2 is unavailable. Open this viewer on a browser with hardware acceleration.';
-  throw new Error('WebGL 2 initialization failed');
+  failStartup(new Error($('scene-error').textContent));
 }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
 renderer.localClippingEnabled = true;
@@ -77,7 +92,10 @@ controls.minDistance = 0.02;
 controls.maxDistance = 380;
 const base = new THREE.Group();
 const layer = new THREE.Group();
-const exactSurface = new THREE.Group();
+let exactSurface = new THREE.Group();
+const pickMarker=new THREE.Mesh(new THREE.SphereGeometry(0.18,12,8),new THREE.MeshBasicMaterial({color:0xffffff}));
+pickMarker.visible=false;
+scene.add(pickMarker);
 exactSurface.visible=false;
 scene.add(base, layer, exactSurface);
 scene.add(new THREE.HemisphereLight(0xccebf0, 0x5c6875, 2.15));
@@ -150,7 +168,17 @@ function fit(which = 'fit') {
     : center;
   const span = state.mode === 'crop' ? Math.max(...state.crop.shapeXYZ)*pitch : 56;
   const direction = which === 'front' ? [1,0,0.08] : which === 'side' ? [0,-1,0.13] : [1,-0.55,0.22];
-  camera.position.copy(c).add(new THREE.Vector3(...direction).normalize().multiplyScalar(span*1.86));
+  const view=new THREE.Vector3(...direction).normalize();
+  const right=camera.up.clone().cross(view).normalize();
+  const up=view.clone().cross(right);
+  const fov=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*0.86;
+  const half=state.mode==='crop' ? new THREE.Vector3(span/2,span/2,span/2) : bounds.clone().multiplyScalar(0.5);
+  let distance=0;
+  for(const i of [-1,1]) for(const j of [-1,1]) for(const k of [-1,1]){
+    const offset=new THREE.Vector3(i*half.x,j*half.y,k*half.z);
+    distance=Math.max(distance,offset.dot(view)+Math.max(Math.abs(offset.dot(right))/(fov*camera.aspect),Math.abs(offset.dot(up))/fov));
+  }
+  camera.position.copy(c).addScaledVector(view,distance);
   controls.target.copy(c);
   controls.update();
   needsRender=true;
@@ -260,6 +288,13 @@ function drawStress() {
   }
   if (state.mode==='slice' && state.stressSlice) {
     drawStressSlice();
+    return;
+  }
+  if (hasExactSurface() && state.mappedStress) {
+    sceneInfo('Whole tooth · remapped native stress','0.5–500 MPa logarithmic Turbo');
+    $('layer-description').textContent='All original CT faces carry the native solved stress. Edge blending changes the surface display. X, Y and Z cuts preserve the original voxel values.';
+    shell.visible=false;
+    writeSelection('74,293,846 original faces. Select a surface point to inspect stress.');
     return;
   }
   if (state.surfaceStress) {
@@ -501,97 +536,206 @@ function drawTetra() {
   sceneInfo('Exact native tetrahedral split','Six conforming tetrahedra per occupied voxel');
   writeSelection(`${number(crop.cells*6)} geometric tetrahedra in ${number(crop.cells)} material voxels. VTK export preserves the native mm coordinates.`);
 }
+function hasExactSurface() {
+  return state.exactFaces===state.surface?.triangles;
+}
+
 function drawTriangles() {
-  const selection=+$('surface-file').value;
-  const chunk=state.surface.chunks[selection];
-  const color=$('surface-color').value;
-  setLegend('von Mises (MPa) · block means',['0.5','5','50','500'],color==='stress');
-  const complete=state.exactFaces===state.surface.triangles;
-  if (complete) {
-    sceneInfo('Complete original surface','74,293,846 original faces · native archive geometry');
-    writeSelection('All 75 original bundles verified and loaded.');
-  } else if (state.exactIsFull && state.loadingSurface) {
-    sceneInfo('Whole tooth · loading original faces','The complete overview remains visible during streaming');
-    writeSelection(`${number(state.exactFaces)} of ${number(state.surface.triangles)} original faces · ${state.exactBundles} / ${state.surface.chunks.length} bundles`);
-  } else if (state.exactIsFull && state.exactFaces) {
-    sceneInfo('Whole tooth · original data loading paused','The complete overview shows the entire specimen');
-    writeSelection(`${number(state.exactFaces)} verified original faces loaded alongside the whole-tooth overview.`);
-  } else if (state.exactFaces) {
-    sceneInfo('Whole tooth · original bundle overlay','The selected exact bundle overlays the complete overview');
-    writeSelection(`${number(state.exactFaces)} verified original faces in the selected bundle. Load all original triangles for exact whole-tooth coverage.`);
-  } else {
-    sceneInfo('Complete tooth overview','Load original faces from the gallery archive on demand');
-    writeSelection(`Selected bundle covers original faces ${number(chunk.source_first_face+1)}–${number(chunk.source_first_face+chunk.triangles)}.`);
+  const isMapped=$('surface-color').value==='stress'&&state.mappedStress;
+  setLegend('von Mises stress (MPa) · log scale',['0.5','5','50','500'],Boolean(isMapped));
+  if (!hasExactSurface()) {
+    sceneInfo('Complete tooth overview','Prepare the full surface to inspect original triangles.');
+    writeSelection('The full geometry has not been loaded in this viewer.');
+    return;
+  }
+  const chunk=state.surface.chunks[state.visibleBundle];
+  sceneInfo(chunk?'Selected original bundle':'Complete original surface','Native archive geometry');
+  writeSelection(chunk
+    ? `Faces ${number(chunk.source_first_face+1)}–${number(chunk.source_first_face+chunk.triangles)} in this bundle.`
+    : 'All 75 verified bundles · 74,293,846 original faces.');
+}
+
+const blendUniform={value:0.35};
+const gradientPixels=new Uint8Array(palette.rgb.flatMap(rgb=>[...rgb,255]));
+const stressPalette=new THREE.DataTexture(gradientPixels,256,1);
+stressPalette.colorSpace=THREE.SRGBColorSpace;
+stressPalette.magFilter=stressPalette.minFilter=THREE.LinearFilter;
+stressPalette.needsUpdate=true;
+const plainSurface=new THREE.MeshBasicMaterial({color:0x83a6b4,side:THREE.DoubleSide});
+const mappedSurface=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
+mappedSurface.customProgramCacheKey=()=>'whole-tooth-log-stress-q8';
+mappedSurface.onBeforeCompile=shader=>{
+  shader.uniforms.stressBlend=blendUniform;
+  shader.uniforms.stressPalette={value:stressPalette};
+  shader.vertexShader=`attribute float sourceStress;
+attribute float blendedStress;
+varying float vStressCode;
+uniform float stressBlend;
+${shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+vStressCode=mix(sourceStress,blendedStress,stressBlend);`)}`;
+  shader.fragmentShader=`uniform sampler2D stressPalette;
+varying float vStressCode;
+${shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+diffuseColor.rgb *= texture2D(stressPalette,vec2((vStressCode*255.0+0.5)/256.0,0.5)).rgb;`)}`;
+};
+
+function originalMesh(part,scalars,bundle) {
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.BufferAttribute(part.grid,3));
+  geometry.setIndex(new THREE.BufferAttribute(part.indices,1));
+  geometry.computeBoundingBox();
+  geometry.boundingSphere=geometry.boundingBox.getBoundingSphere(new THREE.Sphere());
+  if (scalars) {
+    geometry.setAttribute('sourceStress',new THREE.BufferAttribute(scalars.raw,1,true));
+    geometry.setAttribute('blendedStress',new THREE.BufferAttribute(scalars.blended,1,true));
+  }
+  const mesh=new THREE.Mesh(geometry,scalars?mappedSurface:plainSurface);
+  mesh.position.set(...SOLVER_ORIGIN_XYZ.map(value=>-value));
+  mesh.scale.setScalar(0.009);
+  mesh.userData.bundle=bundle;
+  return mesh;
+}
+
+function setOriginalVisibility(visible) {
+  exactSurface.visible=visible;
+  pickMarker.visible=visible && Boolean(state.pick);
+  const filtered=state.layer==='triangles' && state.visibleBundle!==null;
+  const showStress=state.mappedStress && (state.layer==='stress'||$('surface-color').value==='stress');
+  for(const mesh of exactSurface.children){
+    mesh.visible=!filtered||mesh.userData.bundle===state.visibleBundle;
+    mesh.material=showStress?mappedSurface:plainSurface;
   }
 }
 
-function clearExactSurface() {
-  dispose(exactSurface);
-  if (state.mode === 'whole' && state.layer === 'triangles' && shell) shell.visible=true;
-  needsRender=true;
-  state.exactFaces=0;
-  state.exactBundles=0;
-  state.exactIsFull=false;
-  state.loadingSurface=false;
-  $('surface-progress').hidden=true;
-  $('surface-progress').value=0;
-  $('release-triangles').hidden=true;
-}
+async function buildExactSurface(signal,onProgress) {
+  if(hasExactSurface() && !renderer.getContext().isContextLost()) return;
+  const staging=new THREE.Group();
+  let faces=0;
+  try {
+    for (const [bundle,chunk] of state.surface.chunks.entries()) {
+      const parts=await readSurfaceBundle(chunk,signal,'geometry');
+      const field=state.mappedStress?await readSurfaceStress(state.mappedStress,chunk,parts,{signal,load:readVerifiedAsset}):null;
+      signal.throwIfAborted();
+      parts.forEach((part,i)=>staging.add(originalMesh(part,field?.[i],bundle)));
+      faces+=chunk.triangles;
+      onProgress(faces);
+    }
+    if (faces!==state.surface.triangles) throw new Error('Original triangle coverage is incomplete');
+    signal.throwIfAborted();
 
-function nativeSurfaceMaterial() {
-  const material=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
-  material.onBeforeCompile=shader=>{
-    const offset=SOLVER_ORIGIN_XYZ.map(x=>x.toFixed(3)).join(',');
-    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
-      `vec3 transformed=position*0.009-vec3(${offset});`);
-    shader.vertexShader=shader.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
-      #ifdef USE_COLOR
-      vColor.rgb=mix(vColor.rgb/12.92,pow((vColor.rgb+0.055)/1.055,vec3(2.4)),step(vec3(0.04045),vColor.rgb));
-      #endif`);
-  };
-  return material;
-}
-
-function blockColors() {
-  if (!state.overview?.stress_available) return null;
-  const [nz,ny,nx]=state.overview.block_shape_zyx;
-  const data=new Uint8Array(nx*ny*nz);
-  for (const r of state.overview.blocks) if (Number.isFinite(r[4])) {
-    data[(r[2]*ny+r[1])*nx+r[0]]=Math.round(1+254*fraction(Math.log10(Math.max(0.5,r[4])/0.5)/3));
+    const previous=exactSurface;
+    const previousFaces=state.exactFaces;
+    const previousBundles=state.exactBundles;
+    exactSurface=staging;
+    scene.add(exactSurface);
+    scene.remove(previous);
+    try {
+      state.exactFaces=faces;
+      state.exactBundles=state.surface.chunks.length;
+      renderLayer();
+      fit();
+      renderer.render(scene,camera);
+      if (renderer.getContext().isContextLost()) throw new Error('The graphics device could not retain the full mesh');
+    } catch (error) {
+      scene.remove(staging);
+      exactSurface=previous;
+      scene.add(previous);
+      state.exactFaces=previousFaces;
+      state.exactBundles=previousBundles;
+      renderLayer();
+      throw error;
+    }
+    for (const child of previous.children) child.geometry.dispose();
+  } catch(error) {
+    if (exactSurface!==staging) for(const child of staging.children) child.geometry.dispose();
+    throw error;
   }
-  return { data,shape:[nx,ny,nz], step:state.overview.block_width_voxels*pitch };
 }
 
-function addCompactBundle(parts, sampled) {
-  const material=nativeSurfaceMaterial();
-  for (const part of parts) {
-    const g=new THREE.BufferGeometry();
-    const grid=part.grid;
-    g.setAttribute('position',new THREE.BufferAttribute(grid,3));
-    g.setIndex(new THREE.BufferAttribute(part.indices,1));
-    const box=new THREE.Box3();
-    const rgb=part.rgb ?? new Uint8Array(grid.length);
-    const voxel=new THREE.Vector3();
-    for (let i=0;i<grid.length;i+=3) {
-      const x=grid[i]*0.009-SOLVER_ORIGIN_XYZ[0],y=grid[i+1]*0.009-SOLVER_ORIGIN_XYZ[1],z=grid[i+2]*0.009-SOLVER_ORIGIN_XYZ[2];
-      box.expandByPoint(voxel.set(x,y,z));
-      if (sampled) {
-        const [nx,ny,nz]=sampled.shape;
-        const ix=Math.floor(x/sampled.step),iy=Math.floor(y/sampled.step),iz=Math.floor(z/sampled.step);
-        const q=ix>=0&&ix<nx&&iy>=0&&iy<ny&&iz>=0&&iz<nz?sampled.data[(iz*ny+iy)*nx+ix]:0;
-        rgb.set(palette.rgb[q],i);
+const preloadDialog=$('viewer-preload');
+let prepController;
+let dataReady=false;
+let previewRequested=false;
+function notifyParent(phase,status,done=0,total=1,preview=false) {
+  if(window.parent!==window) window.parent.postMessage({type:'whole-tooth-preload',phase,status,done,total,preview},location.origin);
+}
+function closePreload(status,preview) {
+  if(preloadDialog.open) preloadDialog.close();
+  notifyParent('ready',status,1,1,preview);
+}
+function progress(status,done,total) {
+  $('preload-status').textContent=status;
+  $('preload-progress').max=Math.max(total,1);
+  $('preload-progress').value=done;
+  notifyParent('loading',status,done,total);
+}
+function preloadError(error) {
+  $('preload-status').textContent=error.message;
+  $('preload-retry').hidden=false;
+  notifyParent('error',error.message);
+}
+async function prepareFullViewer() {
+  if (!dataReady) return;
+  if (!preloadDialog.open) preloadDialog.showModal();
+  prepController?.abort();
+  const request=new AbortController();
+  prepController=request;
+  const signal=request.signal;
+  $('preload-retry').hidden=true;
+  let persistent=false;
+  try {
+    progress('Checking the complete on-device dataset…',0,1);
+    if(!state.mappedStress||!state.cutStress||!state.boundaries) throw new Error('Some verified layer manifests could not be prepared. Retry or open the lightweight overview.');
+    if(!sessionOnly) {
+      const assets=preloadInventory(state,catalogue);
+      try {
+        const result=await preloadVerifiedAssets(assets,{signal,concurrency:3,requireStorage:true,onProgress:info=>{
+          progress(`Verified ${number(info.done)} / ${number(info.total)} data assets · ${number(Math.round(info.cachedBytes/1048576))} MiB reused`,info.done,info.total);
+        }});
+        persistent=result.persistent;
+      } catch (error) {
+        if(error.name!=='AssetStorageError') throw error;
+        sessionOnly=true;
+        useSessionAssets();
       }
     }
-    g.boundingSphere=box.getBoundingSphere(new THREE.Sphere());
-    g.setAttribute('color',new THREE.BufferAttribute(rgb,3,true));
-    exactSurface.add(new THREE.Mesh(g,material));
-    state.exactFaces+=part.indices.length/3;
+    if(sessionOnly) $('preload-storage').textContent='The original surface will load for this session. Exact cuts will stream as needed.';
+    progress('Preparing the original mesh and solver colors…',0,state.surface.triangles);
+    await buildExactSurface(signal,faces=>progress(`Preparing original geometry · ${number(faces)} of ${number(state.surface.triangles)} faces`,faces,state.surface.triangles));
+    const mapped=state.mappedStress?'Original geometry and remapped stress verified. ':'Original geometry verified. Remapped stress is unavailable. ';
+    const report=mapped+(persistent?'Complete dataset saved on this device.':'Exact cuts may stream for this session.');
+    announce(report);
+    closePreload(report,false);
+  } catch(error) {
+    if(!signal.aborted) preloadError(error);
   }
-  state.exactBundles++;
-  $('surface-progress').value=state.exactFaces;
-  needsRender=true;
 }
-
+$('preload-retry').addEventListener('click',()=>{
+  if(!dataReady || renderer.getContext().isContextLost()) location.reload();
+  else prepareFullViewer();
+});
+$('preload-session').addEventListener('click',()=>{
+  sessionOnly=true;
+  useSessionAssets();
+  if(dataReady) prepareFullViewer();
+});
+function chooseOverview(){
+  previewRequested=true;
+  prepController?.abort();
+  if(dataReady) closePreload('Lightweight overview selected.',true);
+  else progress('Preparing the lightweight overview…',0,1);
+}
+$('preload-preview').addEventListener('click',chooseOverview);
+window.addEventListener('message',event=>{
+  if(event.origin!==location.origin||event.source!==window.parent) return;
+  if(event.data?.type==='whole-tooth-preview') chooseOverview();
+  if(event.data?.type==='whole-tooth-prepare') {
+    previewRequested=false;
+    prepareFullViewer();
+  }
+});
+preloadDialog.addEventListener('cancel',event=>event.preventDefault());
+if(!preloadDialog.open) preloadDialog.showModal();
 const drawers={stress:drawStress,boundary:drawBoundary,void:drawVoid,tetra:drawTetra,triangles:drawTriangles,dof:drawDOF};
 function renderLayer() {
   if (!state.geometry || !shell) return;
@@ -600,9 +744,11 @@ function renderLayer() {
   const whole = state.mode === 'whole';
   const surfaceLayer=state.layer==='triangles';
   const voxelStressLayer=state.layer==='stress' && state.voxelStress;
-  const exactComplete=surfaceLayer && state.exactFaces===state.surface?.triangles;
-  shell.visible=whole&&!exactComplete;
-  exactSurface.visible=whole&&surfaceLayer;
+  const exactVisible=whole && hasExactSurface() && (surfaceLayer||(state.layer==='stress'&&state.mappedStress));
+  shell.visible=whole&&!exactVisible;
+  setOriginalVisibility(exactVisible);
+  $('surface-blend-controls').hidden=!exactVisible||!state.mappedStress||
+    (surfaceLayer && $('surface-color').value!=='stress');
   floor.visible=whole;
   shell.material.opacity=state.layer==='tetra'||surfaceLayer ? 0.76 : 0.35;
   if (state.layer==='void'||state.layer==='boundary') shell.material.opacity=0.49;
@@ -626,12 +772,7 @@ function renderLayer() {
 }
 async function selectLayer(mode) {
   clearTimeout(sliceTimer);
-  if (state.layer==='triangles' && mode!==state.layer) {
-    state.abort?.abort();
-    clearExactSurface();
-    $('load-triangles').disabled=false;
-    $('load-all-triangles').disabled=false;
-  } else state.abort?.abort();
+  state.abort?.abort();
   state.layer=mode;
   $('load-stress-slice').disabled=false;
   $('load-crop').disabled=false;
@@ -653,11 +794,7 @@ async function selectLayer(mode) {
   }
 }
 async function checkedBoundaryFile(record, signal) {
-  const response=await fetch(`data/torch-preview/${record.path}`,{signal});
-  if(!response.ok) throw new Error(`Native boundary block HTTP ${response.status}`);
-  const data=await response.arrayBuffer();
-  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
-  if(data.byteLength!==record.bytes||hash!==record.sha256) throw new Error('Native boundary block hash mismatch');
+  const data=await readVerifiedAsset(new URL(`data/torch-preview/${record.path}`,import.meta.url).href,record,signal);
   const raw=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   if(raw.byteLength!==12*record.records) throw new Error('Native boundary block size mismatch');
   return new DataView(raw);
@@ -761,49 +898,13 @@ function queueStressSlice() {
   clearTimeout(sliceTimer);
   sliceTimer=setTimeout(loadStressSlice,140);
 }
-async function loadTriangles(all) {
-  state.abort?.abort();
-  clearExactSurface();
-  const abort=new AbortController(); state.abort=abort;
-  state.exactIsFull=all;
-  state.loadingSurface=true;
-  $('load-triangles').disabled=true;
-  $('load-all-triangles').disabled=true;
-  $('release-triangles').hidden=false;
-  $('surface-progress').hidden=!all;
-  const requested=$('surface-color').value;
-  const sampled=requested==='stress'?blockColors():null;
-  const color=sampled?'stress':requested==='100'?'100':'50';
-  const selected=state.surface.chunks[+$('surface-file').value];
-  const queue=all?state.surface.chunks:[selected];
-  try {
-    drawTriangles();
-    if (!all) writeSelection('Fetching and verifying original surface bundle…');
-    for (const chunk of queue) {
-      const parts=await readSurfaceBundle(chunk,abort.signal,color);
-      abort.signal.throwIfAborted();
-      addCompactBundle(parts,sampled);
-      drawTriangles();
-      exactSurface.visible=true;
-    }
-    if (all && state.exactFaces!==state.surface.triangles) throw new Error('The original face sequence is incomplete.');
-    if (all && state.exactFaces===state.surface.triangles) shell.visible=false;
-    needsRender=true;
-    if (all) writeSelection(`All ${state.exactBundles} original bundles verified · ${number(state.exactFaces)} original faces loaded.`);
-  } catch(error) {
-    if (!abort.signal.aborted) {
-      state.loadingSurface=false;
-      drawTriangles();
-      writeSelection(`${$('selection').textContent}
-${error.message}`);
-    }
-  } finally {
-    if(state.abort===abort) {
-      state.loadingSurface=false;
-      $('load-triangles').disabled=false;
-      $('load-all-triangles').disabled=false;
-    }
+function showTriangles(all) {
+  if (!hasExactSurface()) {
+    prepareFullViewer();
+    return;
   }
+  state.visibleBundle=all?null:+$('surface-file').value;
+  renderLayer();
 }
 
 function download(text,name,type) {
@@ -832,18 +933,23 @@ $('stress-slice-index').addEventListener('change',e=>{
   queueStressSlice();
 });
 $('show-paths').addEventListener('change',renderLayer);
-$('load-triangles').addEventListener('click',()=>loadTriangles(false));
-$('load-all-triangles').addEventListener('click',()=>loadTriangles(true));
-function releaseExact() {
-  state.abort?.abort();
-  clearExactSurface();
-  $('load-triangles').disabled=false;
-  $('load-all-triangles').disabled=false;
-  renderLayer();
-}
-$('release-triangles').addEventListener('click',releaseExact);
-$('surface-file').addEventListener('change',releaseExact);
-$('surface-color').addEventListener('change',releaseExact);
+$('load-triangles').addEventListener('click',()=>showTriangles(false));
+$('load-all-triangles').addEventListener('click',()=>showTriangles(true));
+$('surface-color').addEventListener('change',renderLayer);
+$('surface-blend').addEventListener('input',e=>{
+  blendUniform.value=e.target.valueAsNumber/100;
+  $('surface-blend-value').textContent=`${e.target.value}%`;
+  needsRender=true;
+});
+$('crop-at-selection').addEventListener('click',async()=>{
+  if(!state.pick) return;
+  const side=$('crop-size').valueAsNumber || +$('crop-size').value;
+  ['x','y','z'].forEach((axis,i)=>{
+    $(`crop-${axis}`).value=Math.min(gridXYZ[i]-side,Math.max(0,Math.floor(state.pick.getComponent(i)/pitch)-Math.floor(side/2)));
+  });
+  if(state.layer!=='stress') await selectLayer('stress');
+  await loadCrop();
+});
 $('back-whole').addEventListener('click',()=>{clearTimeout(sliceTimer); state.abort?.abort(); $('load-stress-slice').disabled=false; $('load-crop').disabled=false; state.mode='whole'; state.stressSlice=null; renderLayer(); fit();});
 for (const button of document.querySelectorAll('[data-layer]')) button.addEventListener('click',()=>selectLayer(button.dataset.layer));
 for (const id of ['clipped','cut-axis','cut-pos']) $(id).addEventListener('input',setClip);
@@ -856,21 +962,46 @@ renderer.domElement.addEventListener('pointerup',e=>{
   ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera);
   const hit = ray.intersectObjects(layer.children.filter(x=>x.userData.describe))
     .find(x=>!$('clipped').checked || state.mode!=='whole' || clipping.distanceToPoint(x.point)>=0);
-  if(hit) writeSelection(hit.object.userData.describe(hit.instanceId ?? hit.index ?? hit.faceIndex,hit.point));
+  if(hit) {
+    writeSelection(hit.object.userData.describe(hit.instanceId ?? hit.index ?? hit.faceIndex,hit.point));
+    return;
+  }
+  if (!exactSurface.visible) return;
+  const surfaceHit=ray.intersectObjects(exactSurface.children.filter(mesh=>mesh.visible),false)[0];
+  if(!surfaceHit) return;
+  state.pick=surfaceHit.point.clone();
+  pickMarker.position.copy(state.pick);
+  pickMarker.visible=true;
+  $('crop-at-selection').disabled=!state.mappedStress;
+  const {object,face,barycoord}=surfaceHit;
+  const attribute=object.geometry.getAttribute('sourceStress');
+  const code=attribute?Math.round(255*(
+    attribute.getX(face.a)*(barycoord?.x??1/3)+attribute.getX(face.b)*(barycoord?.y??1/3)+attribute.getX(face.c)*(barycoord?.z??1/3)
+  )):null;
+  const point=state.pick.toArray().map(value=>value.toFixed(3)).join(', ');
+  writeSelection(`Original surface [${point}] mm${code?' · sampled native stress '+displayStress(code):''}`);
+  needsRender=true;
+
 });
 
 try {
   let geometryBytes;
-  const geometryRequest=fetch('data/geometry-overview.json').then(async response=>{
-    if (!response.ok) throw new Error(`Tooth geometry: HTTP ${response.status}`);
-    geometryBytes=await response.arrayBuffer();
+  const geometryPath='data/geometry-overview.json';
+  const geometryURL=new URL(geometryPath,import.meta.url).href;
+  const geometryRequest=(async()=>{
+    if(catalogue[geometryPath]) geometryBytes=await readVerifiedAsset(geometryURL,catalogue[geometryPath]);
+    else {
+      const response=await fetch(geometryURL);
+      if(!response.ok) throw new Error(`Tooth geometry: HTTP ${response.status}`);
+      geometryBytes=await response.arrayBuffer();
+    }
     return JSON.parse(new TextDecoder().decode(geometryBytes));
-  });
-  let volumeManifest,cutManifest;
-  [state.geometry,state.manifest,state.surface,state.paths,volumeManifest,cutManifest] = await Promise.all([
+  })();
+  let volumeManifest,cutManifest,mapManifest;
+  [state.geometry,state.manifest,state.surface,state.paths,volumeManifest,cutManifest,mapManifest] = await Promise.all([
     geometryRequest,fetchJSON('data/mask-manifest.json'),fetchJSON('data/gallery-surface.json'),
     fetchJSON('data/gallery-paths.json',true),
-    fetchJSON('data/stress-voxels/manifest.json',true),fetchJSON('data/stress-voxels/cuts.json',true)]);
+    fetchJSON('data/stress-voxels/manifest.json',true),fetchJSON('data/stress-voxels/cuts.json',true),fetchJSON('data/stress-voxels/surface.json',true)]);
   if (volumeManifest) {
     try {
       state.voxelStress=validateStressManifest(volumeManifest,gridXYZ,state.manifest.occupied_voxels);
@@ -878,6 +1009,10 @@ try {
     } catch (error) {
       state.stressError=error.message;
     }
+  }
+  if(state.voxelStress && mapManifest) {
+    try { state.mappedStress=validateSurfaceStress(mapManifest,state.surface,state.voxelStress); }
+    catch (error) { state.stressError=error.message; }
   }
   if (state.voxelStress && cutManifest) {
     try { state.cutStress=validateStressCuts(cutManifest,state.voxelStress); }
@@ -903,28 +1038,30 @@ try {
       $('crop-controls').append(b);
     }
   }
-  $('surface-torch').disabled=Boolean(state.voxelStress)||!full?.stress_available;
-  $('surface-torch').hidden=Boolean(state.voxelStress);
+  $('surface-color').options[0].disabled=!state.mappedStress;
+  if (!state.mappedStress) $('surface-color').value='neutral';
   const sel=$('surface-file');
   state.surface.chunks.forEach((v,i)=>sel.append(new Option(`${String(i+1).padStart(2,'0')} · faces ${number(v.source_first_face+1)}–${number(v.source_first_face+v.triangles)}`,i)));
   sel.value='37';
   announce(state.stressError|| (state.voxelStress?'Native voxel stress ready. Exact slices and crops load on demand.':full?.stress_available?'Whole-tooth stress and geometry overview loaded. Native detail is available on demand.':preview?'Exact CT and boundary records loaded. Torch stress overview is pending.':'Exact CT geometry and three accepted Torch stress sections.'));
   const downloads=[['Verified result data','data/whole-tooth.json'],['Exact voxel manifest','data/mask-manifest.json'],['Original surface manifest','data/gallery-surface.json'],['Original 74M 3MF','https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/Megalodon_FullCT_Native_Internal_74M_18um.3mf'],['Source and method','README.md']];
   if(state.voxelStress) downloads.push(['Native voxel stress tile manifest','data/stress-voxels/manifest.json']);
-  downloads.push(['Whole-tooth export verification','data/export-verification.json'],
-    ['Registered supports and traction','data/registration.json'],['Cavity reconciliation','data/cavity-reconciliation.json'],
-    ['Recovered stress sections (NPZ)','data/evidence/whole-tooth-sections.npz'],
-    ['Full front stress image','../assets/torch-native/front.webp'],
-    ['Verified data and records','../gallery#whole-tooth-data']);
   if(state.cutStress) downloads.push(['X/Y stress cut tile manifest','data/stress-voxels/cuts.json']);
   if(state.paths) downloads.push(['Registered candidate CT traces','data/gallery-paths.json']);
   if(full) downloads.push(['Whole-tooth stress and DOF blocks','data/torch-full/overview.json']);
   if(preview) downloads.push(['Exact boundary component manifest','data/torch-preview/manifest.json']);
+  if(state.mappedStress) downloads.push(['Original surface stress remap audit','data/surface-stress-audit.json']);
+  if(full) downloads.push(['Whole-tooth export verification','data/export-verification.json'],['Registered supports and traction','data/registration.json'],['Cavity reconciliation','data/cavity-reconciliation.json']);
+  if(location.pathname.startsWith('/design/megalodon/')) downloads.push(['Recovered stress sections (NPZ)','data/evidence/whole-tooth-sections.npz'],['Full front stress image','../assets/torch-native/front.webp'],['Verified data and records','../gallery#whole-tooth-data']);
   for(const [title,href] of downloads) $('downloads').append(Object.assign(document.createElement('a'),{href,textContent:title}));
   buildShell(); renderLayer(); fit();
+  dataReady=true;
+  if(previewRequested) closePreload('Lightweight overview selected.',true);
+  else prepareFullViewer();
 } catch(error) {
   $('scene-error').hidden=false;
   $('scene-error').textContent=error.message;
   announce('Native viewer failed to load.');
+  preloadError(error);
   throw error;
 }

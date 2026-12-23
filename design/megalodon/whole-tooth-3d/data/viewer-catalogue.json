@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "assets": {
+    "assets/palette.json": {
+      "bytes": 3342,
+      "sha256": "93bc8609ed47261ea98ecb18e2d01c980a8d72ce2fd6849c8d8cb2bf2896d7ff"
+    },
+    "data/geometry-overview.json": {
+      "bytes": 6463969,
+      "sha256": "5b107000cb0eb9d820da42bbd96f6e98dd76e9c36d831246a352fc7aa778fc02"
+    },
+    "data/mask-manifest.json": {
+      "bytes": 27222,
+      "sha256": "1f20fd46388a735d70eaec534f95cf99aa41f691d0d3ca8a5ef51764f4264a98"
+    },
+    "data/gallery-surface.json": {
+      "bytes": 28429,
+      "sha256": "c3aec2989f89a4f431116f9482cbe0ec9d4e2a85340145aebfdcc23c9632b836"
+    },
+    "data/gallery-paths.json": {
+      "bytes": 927840,
+      "sha256": "183fe9f65b44c955bb2c72190477773862f611f81ddb7b0d43c67c18d9aeffe1"
+    },
+    "data/stress-voxels/manifest.json": {
+      "bytes": 37295,
+      "sha256": "5de8e043a2261ed0f86bcbf21edc1952891f4b0e5ae1d69c1dc1876959fd02d1"
+    },
+    "data/stress-voxels/cuts.json": {
+      "bytes": 163241,
+      "sha256": "8f55be76fdd0256a576fe6339a72635dc17ef31954c41eb36c9119d54b1f5271"
+    },
+    "data/stress-voxels/surface.json": {
+      "bytes": 43719,
+      "sha256": "281a02bc4a4be243a9a1184932e9cc901aced2c795492eed57be3e386d41d467"
+    },
+    "data/torch-full/overview.json": {
+      "bytes": 2923264,
+      "sha256": "aeaf7acb9ace46b2b3e890aaad14ce422057df4d3fbdf1b7dbbb78b30eb6b2ac"
+    },
+    "data/torch-preview/manifest.json": {
+      "bytes": 19251,
+      "sha256": "205b6980740de3bce2874edeb7d2ce625c3c3ec78f8e40ebb4e1a6e97d496b28"
+    },
+    "data/torch-preview/overview.json": {
+      "bytes": 1958529,
+      "sha256": "7ae098f8912eed7fc482f5c4098ebe07896c8bd5e5ec050ce7cfcd25313cee30"
+    },
+    "data/torch-preview/support.json": {
+      "bytes": 227357,
+      "sha256": "8683f51019db5e3c2c6d33c4fd084e8fb0aa9bcfdfc44d937d199c5ee03e5af5"
+    },
+    "data/torch-preview/load.json": {
+      "bytes": 26015,
+      "sha256": "c6472044106801e602a071eeee089410cc4a43ae03ab104a57c9ad35c16b4eae"
+    },
+    "data/torch-preview/cavity.json": {
+      "bytes": 17902,
+      "sha256": "fb4edcb1d6554d10abab7a79539dd3b50c14edb1ed1ec1617b2308fbd76e3268"
+    },
+    "data/stress-sections.json": {
+      "bytes": 2877052,
+      "sha256": "e3cb03caf7279498547e9969e05fd64e058a0bfd6e4aef7c462f55a06dcbaba9"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "manifest_sha256": "bdd0314feb040ec9e46f3ae8c69ed8280fc8d8533cbc652218a374c220033376",
+  "torch_job": 27659146,
+  "triangles": 74293846,
+  "vertices": 54213483,
+  "compressed_bytes": 88022701,
+  "filtered_vertices": 29946448,
+  "nearest_max_mm": 0.015588457268119894,
+  "inverted_void_or_unassigned_vertices": 0,
+  "total_bundles": 75,
+  "independent_sampled_bundles": [
+    {
+      "bundle": 0,
+      "vertices": 1024
+    },
+    {
+      "bundle": 28,
+      "vertices": 1024
+    },
+    {
+      "bundle": 37,
+      "vertices": 1024
+    },
+    {
+      "bundle": 38,
+      "vertices": 1024
+    },
+    {
+      "bundle": 74,
+      "vertices": 1024
+    }
+  ],
+  "seam_identical_duplicate_vertex_pairs": 643063
+}

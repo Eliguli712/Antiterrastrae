@@ -5,8 +5,11 @@
 <link rel="stylesheet" href="whole-tooth-3d/embed.css"/>
 <link rel="stylesheet" href="whole-tooth-3d/mpi-benchmark.css"/>
 <link rel="stylesheet" href="great-white-jaw-evidence.css"/>
-<script type="module" src="whole-tooth-3d/mpi-benchmark.js"></script>
+<link rel="stylesheet" href="astraeus-plates.css"/>
+<link rel="stylesheet" href="jaw-smart-constraints.css"/>
+<script type="module" src="whole-tooth-3d/mpi-benchmark.js?v=2"></script>
 <script type="module" src="great-white-jaw-evidence.js?v=2"></script>
+<script type="module" src="jaw-smart-constraints.js"></script>
 <script type="module" src="whole-tooth-3d/embed.js"></script>
 <link rel="stylesheet" href="great-white-jaw.css"/>
 <link rel="stylesheet" href="compact-obj-downloads.css?v=1"/>
@@ -24,7 +27,7 @@
 </aside>
 <section id="whole-tooth-3d" class="native-evidence-note" aria-labelledby="whole-tooth-3d-title">
   <h2 id="whole-tooth-3d-title">Whole-tooth 3D mechanics</h2>
-  <p>Inspect the solved stress of every occupied 18 µm voxel along interactive X, Y and Z cut planes. The palette follows the 0.5–500 MPa logarithmic Turbo scale. The whole-tooth 3D overview samples the nearest solved voxel at each displayed triangle.</p>
+  <p>Inspect the solved stress of every occupied 18 µm voxel along interactive X, Y and Z cut planes. The palette follows the 0.5–500 MPa logarithmic Turbo scale. All 74,293,846 original faces carry stress sampled from the registered native solve. The first full visit prepares the data for all six layers.</p>
   <details class="whole-tooth-launch">
     <summary>Load interactive 3D viewer</summary>
     <iframe title="Whole-tooth 3D mechanics" data-src="./whole-tooth-3d/viewer.html" width="1280" height="970" hidden></iframe>
@@ -120,7 +123,7 @@
    </div>
    <label><span data-jaw-copy="display">Display</span><select data-jaw-display disabled>
     <option value="motion" data-jaw-copy="motion">Seating and bite tests</option>
-    <option value="vonMises" data-jaw-copy="vonMises">10 kPa · von Mises stress</option>
+    <option value="vonMises" data-jaw-copy="vonMises" selected>10 kPa · von Mises stress</option>
     <option value="s22" data-jaw-copy="s22">10 kPa · signed S22</option>
    </select></label>
    <div class="great-white-jaw-stress" data-jaw-stress hidden>
@@ -192,7 +195,7 @@
  <p><a data-jaw-copy="nativeMeshLink" href="./assets/great-white-jaw/megalodon-exterior.json">High-resolution tooth mesh provenance and error</a></p>
  <p class="batch-downloads"><a href="https://doi.org/10.1002/jmor.1052260304" rel="noopener" target="_blank" data-jaw-copy="geometryPaper">White shark tooth positions · Powlik (1995)</a> <a href="https://doi.org/10.1111/joa.13145" rel="noopener" target="_blank" data-jaw-copy="tissuePaper">Root attachment · Jambura et al. (2020)</a></p>
  <p class="batch-downloads"><a href="https://sketchfab.com/3d-models/white-shark-jaw-a74fb3f4ea3c494db02617dab5fbd3ef" rel="noopener" target="_blank" data-jaw-copy="source">White Shark Jaw · Auckland Museum (2016)</a> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a> <a href="assets/paper-figures/figure-8.webp" data-jaw-copy="preprint">Tooth registration · Figure 8</a> <a href="https://doi.org/10.1111/j.1469-7998.2008.00494.x" rel="noopener" target="_blank" data-jaw-copy="paper">Published bite force · Wroe et al. (2008)</a> <a href="https://doi.org/10.1016/j.jbiomech.2010.09.028" rel="noopener" target="_blank" data-jaw-copy="gapePaper">Gape response · Ferrara et al. (2011)</a> <a href="https://doi.org/10.1016/j.ijsolstr.2010.05.017" rel="noopener" target="_blank" data-jaw-copy="dispPaper">Tangential loading · Eriten et al. (2010)</a> <a href="https://doi.org/10.1115/1.3625051" rel="noopener" target="_blank" data-jaw-copy="edgePaper">Contact-edge stress · Hamilton and Goodman (1966)</a></p>
- <script type="module" src="great-white-jaw.js"></script>
+ <script type="module" src="great-white-jaw.js?v=stress-default-1"></script>
 </section>
 <section class="native-evidence-note jaw-evidence" id="jaw-force-and-stress" data-jaw-evidence aria-labelledby="jaw-evidence-title">
   <h2 id="jaw-evidence-title">Great white shark bite force and jaw stress</h2>
@@ -235,6 +238,45 @@
     <p class="batch-downloads"><a href="assets/great-white-jaw/figure-5-stress-and-strain.webp">Open Figure 5 image</a> <a href="../../publications/megalodon-current-preprint.pdf">Read the preprint</a> <a href="https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Jaw_Objective_10kPa_NH_2026-11-23.zip">Download the full 10 kPa neo-Hookean archive</a> <a href="whole-tooth-3d/data/evidence/jaw-10kpa-torch-replay.json">Verified Torch replay · JSON</a></p>
   </div>
 </section>
+<section class="native-evidence-note smart-jaw" id="jaw-smart-constraints" data-jaw-smart aria-labelledby="smart-jaw-title">
+ <h2 id="smart-jaw-title">SmartConstraints · prepare a jaw case</h2>
+ <p>Open a 3MF, OBJ or STL locally. Pick both tooth-contact surfaces and the two supports. Each proposed patch follows connected triangles near the clicked seed and stops at sharp changes of surface direction.</p>
+ <div class="smart-jaw-grid">
+  <canvas class="smart-jaw-canvas" data-smart-canvas aria-label="Imported jaw and selected surface regions"></canvas>
+  <div class="smart-jaw-controls">
+   <label>Source unit
+    <select data-smart-unit>
+     <option value="">Select a unit</option>
+     <option value="auto">Use declared 3MF unit</option>
+     <option value="mm">Millimetres</option>
+     <option value="cm">Centimetres</option>
+     <option value="m">Metres</option>
+     <option value="in">Inches</option>
+    </select>
+   </label>
+   <label>Jaw surface <input type="file" accept=".3mf,.obj,.stl" data-smart-file></label>
+   <label>Region
+    <select data-smart-region>
+     <option value="upper-contact">Upper contact</option>
+     <option value="lower-contact">Lower contact</option>
+     <option value="left-support">Left joint or support</option>
+     <option value="right-support">Right joint or support</option>
+    </select>
+   </label>
+   <div class="smart-jaw-numbers">
+    <label>Patch radius (mm) <input type="number" data-smart-radius min=".01" max="250" step=".01" value="2"></label>
+    <label>Reference gape (°) <input type="number" data-smart-gape min="0" max="180" step=".5" value="35"></label>
+   </div>
+   <ul data-smart-patches aria-label="Selected regions"></ul>
+   <label class="smart-jaw-confirm"><input type="checkbox" data-smart-confirm> I checked the anatomy and all four regions.</label>
+   <div class="smart-jaw-actions"><button type="button" data-smart-download disabled>Download Torch case packet</button> <button type="button" data-smart-clear disabled>Clear model</button></div>
+  </div>
+ </div>
+ <p data-smart-status role="status">Select a source unit and open a jaw surface.</p>
+ <p>The packet includes the original model, the indexed surface in metres and the reviewed face selections. A bite-force solve also needs a volume mesh, specimen-specific material and muscle loads, and contact constraints. The paper's 10 kPa field describes its fixed reference case.</p>
+ <p class="batch-downloads"><a href="jaw-smart-constraints/README.md">Torch handoff instructions</a> <a href="https://ood.torch.hpc.nyu.edu/pun/sys/files" rel="noopener">Sign in to NYU Torch Files</a> <a href="jaw-smart-constraints/torch_preflight.py" download>Download the packet validator</a></p>
+</section>
+
 
 <nav aria-label="Support edition" class="edition-switch"><a aria-current="page" href="./">Current native explorer</a><a href="archive-r14.html">Earlier pressure / support study</a><a href="legacy.html">Legacy</a></nav>
 <section class="print-height-section" id="print-height"><div class="section-heading"><p class="eyebrow">PRINT AXIS / COMPLETE SPHERE</p><h2 id="printHeightTitle">A lower build. Every direction.</h2><p id="printHeightIntro"></p></div><div aria-live="polite" class="print-height-cards" id="printHeightCards">Loading complete-surface orientation results…</div><p class="caption" id="printHeightMethod"></p><p class="caption" id="printHeightLimits"></p><div class="study-links"><a id="printHeightKit">All orientations &amp; source · ZIP</a><a href="https://cgm.cs.mcgill.ca/~godfried/publications/width.pdf" rel="noopener" target="_blank">Houle &amp; Toussaint · original width theorem</a></div></section><section class="art-section" id="art"><div class="section-heading"><p class="eyebrow">MATERIAL / LIGHT / PROCESS</p><h2 data-t="artTitle">Light, inside the native form.</h2><p data-t="artIntro">A glass-and-opal edition alongside the original Source to Sculpture posters.</p></div><div class="art-layout"><figure class="art-reference">
@@ -495,7 +537,7 @@
 <footer><span>VRONTIKI SYNAISTHESMA · ELIGULI HAN</span><a data-t="portfolio" href="../../cv.html">Research &amp; visual art portfolio</a></footer>
 <dialog id="posterDialog"><div class="dialog-toolbar"><span id="dialogPosterTitle">Source to Sculpture</span><button data-t="close" id="posterClose">Close</button></div><img alt="Full-size Source to Sculpture art poster" id="posterFull"/><div class="dialog-controls"><button data-t="previous" id="posterPrev">Previous</button><span id="dialogPage"></span><button data-t="next" id="posterNext">Next</button></div></dialog>
 <noscript><p>Download the complete <a href="https://github.com/Eliguli712/Antiterrastrae/releases/tag/megalodon-ct-18um">native CT model</a> and <a href="https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/defa54fdf8ec93392453c5a90b6562b77cbbb299/assets/posters-r8/en/source.pdf">Source to Sculpture art edition</a>.</p></noscript>
-<dialog class="poster-download-dialog" id="posterDownloadsDialog"><div class="dialog-toolbar"><strong data-r10-t="posterDownloads">Poster downloads · PDF / LaTeX</strong><button data-r10-t="close" id="posterDownloadsClose">Close</button></div><div class="poster-download-content"><label><span data-r10-t="posterEdition">Poster edition</span><select id="posterDownloadEdition"><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label><div class="poster-download-links"><a data-r10-t="openPDF" download="" id="posterPdfLink">Download original poster · PDF</a><a data-r10-t="openLatex" download="" id="posterLatexLink">Download LaTeX source · ZIP</a></div><div class="poster-qr-preview"><img alt="Scannable QR code with the original purple Kakeya mark in the centre" height="212" id="posterQrPreview" width="212"/><p data-r10-t="qrNote"></p></div><p data-r10-t="latexNote"></p><details><summary>SHA-256</summary><pre id="posterFileChecksums"></pre><a data-r10-t="audit" id="posterDownloadAudit">Compilation &amp; QR audit</a></details></div></dialog><script src="manufacturing-r12.js?v=r12-3" type="module"></script><script src="native-media-r14.js?v=4" type="module"></script><link href="native-app-r15.js?v=41" rel="modulepreload"/><dialog id="native-study-gateway" class="native-study-gateway" aria-labelledby="study-entry-title">
+<dialog class="poster-download-dialog" id="posterDownloadsDialog"><div class="dialog-toolbar"><strong data-r10-t="posterDownloads">Poster downloads · PDF / LaTeX</strong><button data-r10-t="close" id="posterDownloadsClose">Close</button></div><div class="poster-download-content"><label><span data-r10-t="posterEdition">Poster edition</span><select id="posterDownloadEdition"><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label><div class="poster-download-links"><a data-r10-t="openPDF" download="" id="posterPdfLink">Download original poster · PDF</a><a data-r10-t="openLatex" download="" id="posterLatexLink">Download LaTeX source · ZIP</a></div><div class="poster-qr-preview"><img alt="Scannable QR code with the original purple Kakeya mark in the centre" height="212" id="posterQrPreview" width="212"/><p data-r10-t="qrNote"></p></div><p data-r10-t="latexNote"></p><details><summary>SHA-256</summary><pre id="posterFileChecksums"></pre><a data-r10-t="audit" id="posterDownloadAudit">Compilation &amp; QR audit</a></details></div></dialog><script src="manufacturing-r12.js?v=r12-3" type="module"></script><script src="native-media-r14.js?v=4" type="module"></script><link href="native-app-r15.js?v=42" rel="modulepreload"/><dialog id="native-study-gateway" class="native-study-gateway" aria-labelledby="study-entry-title">
  <div class="study-entry-content">
   <div class="study-entry-heading">
    <div><p class="eyebrow">Native 18 µm CT</p><h2 id="study-entry-title">Enter the native study</h2></div>
@@ -526,6 +568,6 @@
   </div>
  </div>
 </dialog>
-<script src="native-study-gateway.js?v=23" type="module"></script>
+<script src="native-study-gateway.js?v=24" type="module"></script>
 <script src="image-download.js?v=1" type="module"></script>
 <script src="plane-strain-series.js?v=2" type="module"></script></body></html>

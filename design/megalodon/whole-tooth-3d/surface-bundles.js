@@ -1,3 +1,4 @@
+import { readVerifiedAsset } from './asset-cache.js';
 export const SURFACE_BASE = 'https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/6b67de5136e47d080e7828d1d8d70e13c2e41181/assets/native-interactive-r15/';
 export const SURFACE_MANIFEST_URL = `${SURFACE_BASE}compact-native.json`;
 
@@ -46,12 +47,7 @@ export async function readSurfaceBundle(chunk, signal, compactColor = null) {
     throw new Error('Invalid original-surface bundle manifest entry');
   }
 
-  const response = await fetch(new URL(chunk.url, SURFACE_BASE), { signal });
-  if (!response.ok) throw new Error(`Original surface bundle HTTP ${response.status}`);
-  const compressed = await response.arrayBuffer();
-  if (compressed.byteLength !== chunk.bytes) throw new Error('Compressed surface bundle size mismatch');
-  await checkedDigest(compressed, chunk.sha256, 'Compressed surface bundle');
-  signal?.throwIfAborted();
+  const compressed=await readVerifiedAsset(new URL(chunk.url,SURFACE_BASE).href,chunk,signal);
   const decoded = await new Response(new Blob([compressed]).stream()
     .pipeThrough(new DecompressionStream('gzip'), { signal })).arrayBuffer();
   if (decoded.byteLength !== chunk.decoded_bytes) throw new Error('Decoded surface bundle size mismatch');

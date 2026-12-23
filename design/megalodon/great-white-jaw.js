@@ -176,8 +176,16 @@ syncLabels();
 new MutationObserver(syncLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
 async function initialize() {
- const [{ default:createViewer },referenceBuffer] = await Promise.all([
-  import('./great-white-jaw-viewer.js'),preloadJawReference(),
+ let stressRequest;
+ function loadArchiveStress(){
+  return stressRequest??=fetch(new URL('./great-white-jaw-stress.f32',import.meta.url))
+   .then(response=>{if(!response.ok)throw Error(String(response.status));return response.arrayBuffer();})
+   .then(buffer=>new Float32Array(buffer))
+   .catch(error=>{stressRequest=null;throw error;});
+ }
+ const initialStress=display.value==='motion'?null:loadArchiveStress().catch(()=>null);
+ const [{ default:createViewer },referenceBuffer,initialSamples] = await Promise.all([
+  import('./great-white-jaw-viewer.js'),preloadJawReference(),initialStress,
  ]);
  const viewer = createViewer(model,referenceBuffer);
  let startFrame=0,startProgress=0,animationFrame;
@@ -292,7 +300,12 @@ async function initialize() {
  for(const control of [mass,density,modulus,radius,slide,friction])control.addEventListener('input',updateCustom);
  for(const control of [alignment,curve])control.addEventListener('change',updateCustom);
  camera.addEventListener('change',()=>viewer.view(false,camera.value));
- detail.addEventListener('change',()=>viewer.setDetail(detail.value));
+ let motionDetail=detail.value;
+ detail.addEventListener('change',()=>{
+  if(display.value!=='motion')return;
+  motionDetail=detail.value;
+  viewer.setDetail(motionDetail);
+ });
  async function importMesh(){
   const file=input.files?.[0];
   if(!file)return;
@@ -321,6 +334,10 @@ async function initialize() {
  seat.addEventListener('click',()=>viewer.view(true,camera.value));
  registration.addEventListener('click',()=>{
   stop();
+  if(display.value!=='motion'){
+   display.value='motion';
+   void applyDisplay();
+  }
   const active=section.dataset.loadMode!=='registration';
   section.dataset.loadMode=active?'registration':'motion';
   registration.setAttribute('aria-pressed',String(active));
@@ -344,27 +361,25 @@ async function initialize() {
   syncLabels();
   animationFrame=requestAnimationFrame(animate);
  });
- const motionControls=[preset,opening,insertion,load,play,seat,registration,autoTest,detail,input,unit,alignment,mass,density,modulus,radius,curve,slide,friction,clear];
- let request,viewVersion=0;
- display.addEventListener('change',async()=>{
+ const motionControls=[preset,opening,insertion,load,play,seat,autoTest,detail,input,unit,alignment,mass,density,modulus,radius,curve,slide,friction,clear];
+ let viewVersion=0;
+ async function applyDisplay(initialData){
   const version=++viewVersion,metric=display.value,stressMode=metric!=='motion';
   section.dataset.loadMode=stressMode?'archive':'motion';
   registration.setAttribute('aria-pressed','false');
   stop();
   for(const control of motionControls)control.disabled=stressMode;
   field.hidden=true;
+  detail.value=stressMode?'native':motionDetail;
   if(!stressMode){
    viewer.showStress('motion');viewer.view(false,camera.value);update();
+   void viewer.setDetail(motionDetail);
    loadState='ready';status.hidden=true;syncLabels();
    return;
   }
   loadState='stressLoading';status.hidden=false;syncLabels();
   try {
-   request??=fetch(new URL('./great-white-jaw-stress.f32',import.meta.url))
-    .then(response=>{if(!response.ok)throw Error(String(response.status));return response.arrayBuffer();})
-    .then(buffer=>new Float32Array(buffer))
-    .catch(error=>{request=null;throw error;});
-   const data=await request;
+   const data=initialData??await loadArchiveStress();
    if(version!==viewVersion)return;
    viewer.showStress(metric,data);
    viewer.view(false,camera.value);
@@ -377,12 +392,11 @@ async function initialize() {
    console.warn('Great white shark FEA',error);
    loadState='stressError';syncLabels();
   }
- });
- for(const control of [...motionControls,camera,reset,display])control.disabled=false;
+ }
+ display.addEventListener('change',()=>{void applyDisplay();});
+ for(const control of [...motionControls,camera,reset,registration,display])control.disabled=false;
  usePreset();
- requestAnimationFrame(()=>viewer.setDetail(detail.value));
- loadState='ready';
- status.hidden=true;
+ void applyDisplay(initialSamples);
  void preloadJawTooth().then(specimen=>{
   if(!specimen)return;
   viewer.setSpecimen(specimen);

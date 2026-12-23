@@ -1,0 +1,78 @@
+.astraeus-plate {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 1px solid #314854;
+  background: #ebf2f7;
+  cursor: zoom-in;
+}
+.astraeus-plate img { display: block; inline-size: 100%; block-size: auto; }
+.astraeus-scale {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  color: #142e3b;
+  font: 600 clamp(.625rem, 1.05vw, .875rem)/1.2 system-ui,sans-serif;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.astraeus-plate .astraeus-scale { inline-size: 6.222222%; inset: 77.7% auto auto 5%; }
+.astraeus-scale::after {
+  content: '';
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: .375rem;
+  margin-top: .2rem;
+  border: 1px solid currentColor;
+  background: repeating-linear-gradient(to right,#142e3b 0 20%,#fff 20% 40%);
+}
+.astraeus-zoom {
+  box-sizing: border-box;
+  inline-size: min(96vw, 108rem);
+  max-inline-size: none;
+  padding: .875rem;
+  border: 1px solid #34515e;
+  border-radius: .5rem;
+  background: #0d2029;
+  color: #e4f1f6;
+}
+.astraeus-zoom::backdrop { background: #07141cdd; }
+.astraeus-tools,.astraeus-caption {
+  display: flex;
+  align-items: center;
+  gap: .5rem 1.2rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.astraeus-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
+.astraeus-actions button {
+  border: 1px solid #51717e;
+  border-radius: .25rem;
+  padding: .4rem .7rem;
+  color: inherit;
+  background: #16323f;
+  cursor: pointer;
+}
+.astraeus-stage {
+  position: relative;
+  margin-block: .7rem;
+  background: #ebf2f7;
+}
+.astraeus-stage canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: min(70dvh,70rem);
+  cursor: grab;
+  touch-action: none;
+}
+.astraeus-stage canvas:active { cursor: grabbing; }
+.astraeus-stage .astraeus-scale {
+  left: 1rem;
+  bottom: 1rem;
+  color: #142e3b;
+  filter: drop-shadow(0 0 2px #fff);
+}
+.astraeus-stage .astraeus-scale span { background: #ebf2f7; padding-inline: .2rem; }
+.astraeus-caption { font: .875rem/1.35 system-ui,sans-serif; }
+.astraeus-caption a { color: inherit; }
