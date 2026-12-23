@@ -289,7 +289,9 @@ function drawVoid() {
   }
 }
 function drawDOF() {
-  setLegend(state.mode==='crop'?'Active components per corner':'Active components per block',state.mode==='crop'?['1','2','3']:['Low','High']);
+  const exact = state.mode === 'crop';
+  const cornerLegend = state.cropBC ? 'Free components per corner' : 'Active components per corner';
+  setLegend(exact ? cornerLegend : 'Active components per block', exact ? ['0','1','2','3'] : ['Low','High']);
   sceneInfo('Active displacement DOFs','XYZ components on native voxel corners');
   if (state.mode === 'crop') {
     const n=cropNodes(state.crop), xyz=new Float32Array(n.positions.length), values=new Float32Array(n.count).fill(3);
@@ -517,15 +519,18 @@ async function checkedBoundaryFile(record, signal) {
 async function readBoundary(crop,signal) {
   if(!state.boundaries) return null;
   const answer={fixed:[],loaded:[]};
+  const {nodeId}=cropNodes(crop);
+  const [lowX,lowY,lowZ]=crop.originXYZ;
+  const [highX,highY,highZ]=crop.shapeXYZ.map((n,i)=>n+crop.originXYZ[i]);
   for (const kind of Object.keys(answer)) {
-    const [lowX,lowY,lowZ]=crop.originXYZ;
-    const [highX,highY,highZ]=crop.shapeXYZ.map((n,i)=>n+crop.originXYZ[i]);
     for (const b of state.boundaries.boundary[kind]) {
       if (b.z_stop<=lowZ || b.z_start>highZ) continue;
       const d=await checkedBoundaryFile(b,signal);
       for(let i=0;i<d.byteLength;i+=12) {
         const z=d.getUint16(i,true), y=d.getUint16(i+2,true),x=d.getUint16(i+4,true);
-        if(x>=lowX&&x<=highX&&y>=lowY&&y<=highY&&z>=lowZ&&z<=highZ) answer[kind].push([z,y,x,d.getUint16(i+6,true),d.getFloat32(i+8,true)]);
+        if(x>=lowX&&x<=highX&&y>=lowY&&y<=highY&&z>=lowZ&&z<=highZ && nodeId(x-lowX,y-lowY,z-lowZ)>=0) {
+          answer[kind].push([z,y,x,d.getUint16(i+6,true),d.getFloat32(i+8,true)]);
+        }
       }
     }
   }
