@@ -1,0 +1,17 @@
+{
+  "status": "verified",
+  "slurm_job_id": 27722375,
+  "slurm_elapsed": "00:09:48",
+  "slurm_exit_code": "0:0",
+  "case": "L2 full log-volume neo-Hookean, 10 kPa dead traction",
+  "applied_traction_Pa": 10000,
+  "tetrahedra": 589700,
+  "nodes": 169396,
+  "independent_free_residual": 1.9091884236739554e-07,
+  "J_min": 0.6811730980519811,
+  "vm_q95_mpa": 11.536552130203496,
+  "archived_vm_q95_mpa": 11.536552130204498,
+  "q95_relative_difference": 8.681944052568724e-14,
+  "field_sha256": "0dbcf436f43f256d5bc56c7516d2905f8d7e96f8dd0aa581c3fcc8db31c1f77d",
+  "archived_input": "https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Jaw_Objective_10kPa_NH_2026-11-23.zip"
+}
