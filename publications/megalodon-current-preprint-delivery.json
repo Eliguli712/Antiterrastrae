@@ -1,18 +1,30 @@
 {
   "document": "megalodon-current-preprint.pdf",
   "date": "23 December 2026",
-  "bytes": 58504770,
-  "sha256": "7f02390783f73c22ff53a77cded58dc378aa6ebacbe631e5b99523d2368e3edc",
+  "bytes": 59968290,
+  "sha256": "207c17faeb5cdebf3f4e9ada4437ac9fbae9f38cf1c684bc698c19285ea41f91",
   "pages": 13,
   "source": "megalodon-current-preprint.tex",
-  "source_sha256": "957f12027231d87d5bb071f11dd8f13ffedd1a0be0d099e8559360f4fe4913af",
+  "source_sha256": "61b2df63e91a92d3bbab81032260fed71d953d15824ff56ba185746d55a22d3a",
   "source_archive": "megalodon-2026-12-23-native-porous-source.zip",
-  "source_archive_sha256": "f8d955e4c95ddc52102ca834bd193527f8a2aedd82f08f59db36ae20d16b8d01",
+  "source_archive_sha256": "f1a7ee5d2fb5b476b054ef0b49fa0f93d0309830f29e8956fd3f081dcdbfc62d",
   "included_plate": "figures/native_cavity_spatial_atlas_2026-12-07.pdf",
   "previous_edition": "https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/224186dd939fbb49bc0f8e3b6e734424a5fb8369/publications/megalodon-current-preprint.pdf",
   "added_figures": [
     "figures/whole-tooth-sections.pdf",
     "figures/whole-tooth-cold-mpi-comparison.pdf"
   ],
-  "whole_tooth_job": 27659146
+  "whole_tooth_job": 27659146,
+  "whole_tooth_section_color": {
+    "figure": 11,
+    "page": 12,
+    "scale": "log10",
+    "range_mpa": [
+      0.5,
+      500
+    ],
+    "palette": "LiveOrca Turbo",
+    "native_pitch_mm": 0.018,
+    "section_data_sha256": "2723d3bccc9d1c049cdbf92ed4dcf6f3f907f5f4d2d36398a9d0c8c813c91ec2"
+  }
 }
