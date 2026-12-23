@@ -1,12 +1,12 @@
 const node=document.querySelector('#changes'),$=s=>node.querySelector(s),cn=document.documentElement.lang.startsWith('zh');
 const locale=document.documentElement.lang.slice(0,2);
 const titles={
- en:['Cambrian fossil collection','Giganimravus · revised plates and motion','Volumetric biosonar · tap to breathe','Cynthiacetus · section viewer','Bone architecture · topology lab','Speech · reading and transfer','Antiterrastrae · 泛地引航','Research CV'],
- zh:['寒武纪化石收藏','Giganimravus · 修订图版与骨架运动','容积声呐 · 点击换气','辛西娅鲸 · 实时剖面','骨组织 · 拓扑优化','语音 · 朗读与转交','泛地引航 · Antiterrastrae','研究简历'],
- de:['Kambrische Fossilien','Giganimravus · Tafeln und Bewegung','Biosonar · Atmung','Cynthiacetus · Schnitte','Knochenarchitektur · Topologie','Sprache · Vorlesen und Teilen','Antiterrastrae · 泛地引航','Forschungslebenslauf'],
- el:['Απολιθώματα Καμβρίου','Giganimravus · Πίνακες και κίνηση','Βιοσόναρ · Αναπνοή','Cynthiacetus · Τομές','Οστική αρχιτεκτονική','Φωνή και κοινοποίηση','Antiterrastrae · 泛地引航','Βιογραφικό']
+ en:['Cambrian fossil collection','Giganimravus · revised plates and motion','Volumetric biosonar · tap to breathe','Cynthiacetus · section viewer','Bone architecture · topology lab','Speech · reading and transfer','Antiterrastrae · 泛地引航','Orca Gallery · 15 print files','Research CV'],
+ zh:['寒武纪化石收藏','Giganimravus · 修订图版与骨架运动','容积声呐 · 点击换气','辛西娅鲸 · 实时剖面','骨组织 · 拓扑优化','语音 · 朗读与转交','泛地引航 · Antiterrastrae','虎鲸骨架 · 全套 15 份打印文件','研究简历'],
+ de:['Kambrische Fossilien','Giganimravus · Tafeln und Bewegung','Biosonar · Atmung','Cynthiacetus · Schnitte','Knochenarchitektur · Topologie','Sprache · Vorlesen und Teilen','Antiterrastrae · 泛地引航','Orca-Galerie · 15 Druckdateien','Forschungslebenslauf'],
+ el:['Απολιθώματα Καμβρίου','Giganimravus · Πίνακες και κίνηση','Βιοσόναρ · Αναπνοή','Cynthiacetus · Τομές','Οστική αρχιτεκτονική','Φωνή και κοινοποίηση','Antiterrastrae · 泛地引航','Όρκα · 15 αρχεία εκτύπωσης','Βιογραφικό']
 };
-const keys=['fossils','rig','breath','whale','bone','voice','game','cv'];
+const keys=['fossils','rig','breath','whale','bone','voice','game','print','cv'];
 const tr=(en,zh)=>cn?zh:en;
 async function setup(){
  const res=await fetch('/assets/portfolio-lab/releases.json',{cache:'no-cache'});if(!res.ok)throw Error();

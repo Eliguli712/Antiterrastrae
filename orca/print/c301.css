@@ -15,3 +15,11 @@
 #print a.c301-file small{font:12px/1.6 ui-monospace,monospace;color:inherit}#print .c301-foot{font-size:14px;overflow-wrap:anywhere}
 #print .c301-foot a,#conservator a{text-decoration:underline;text-underline-offset:4px;color:#b1e6d0}#print .c301-foot strong{color:#f2f2e9}#print .c301-notes{padding-top:18px;border-top:1px solid #38505a}
 @media(max-width:785px){#conservator,#print .c301-piece{grid-template-columns:minmax(0,1fr)}#conservator .c301-art{max-width:500px;margin:auto}#print .c301-piece{gap:12px;padding:18px 0}#print a.c301-file{font-size:14px}#print .c301-links{gap:6px}#print a.c301-file small{font-size:11px}#print .c301-name p{font-size:12px}}
+#print #print-kit{padding-top:6px;min-width:0}
+#print #print-kit .c301-all{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#b1e6d0;color:#08272b;border-radius:7px;padding:15px 19px;line-height:1.35;text-decoration:none}
+#print #print-kit .c301-all:hover,#print #print-kit .c301-all:focus-visible{background:#e1faee;outline-offset:4px}
+#print #print-kit .c301-all strong{color:inherit;font:600 17px/1.35 system-ui,sans-serif}
+#print #print-kit .c301-all small{display:block;margin-top:5px;color:inherit;font:12px/1.4 ui-monospace,monospace}
+#print #print-kit p{font-size:14px;line-height:1.6}#print-kit .c301-audit{display:flex;gap:6px 21px;flex-wrap:wrap;font:14px/1.6 system-ui}
+#print #print-kit details{border:none;margin:12px 0;padding:0;font:12px/1.6 ui-monospace,monospace;color:#b3ced1}
+#print #print-kit summary{cursor:pointer}#print #print-kit code{display:block;white-space:normal;overflow-wrap:anywhere;max-width:100%;user-select:all}

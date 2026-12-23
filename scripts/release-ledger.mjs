@@ -10,9 +10,10 @@ const pages=[
  ['bone','/assets/portfolio-lab/bone.html','assets/portfolio-lab/bone*'],
  ['voice','/special-projects/speech','special-projects/speech.html','assets/speech/*.mjs','assets/speech/Voice-Relay.zip'],
  ['game','https://antiterrastrae.app/','play.html','game53'],
+ ['print','/orca/gallery#print','orca/print'],
  ['cv','#cv','cv*.html','assets/portfolio-lab/ledger*','assets/portfolio/penrose*']
 ];
-const files=['assets/fossils/boardmani/models/Acanthopahvantia_boardmani_v3.glb','assets/fossils/habelia.jpg','design/giganimravus/Giganimravus_kashirhnse_EN_revised.pdf','design/giganimravus/Giganimravus_kashirhnse_DE_revised.pdf','design/giganimravus/revision/audit.json','assets/cynthiacetus/section-skull.bin','assets/cynthiacetus/section-thorax.bin','game53/Antiterrastrae-PC.zip','game53/field-guide.pdf','game53/score.pdf','assets/speech/Voice-Relay.zip'];
+const files=['assets/fossils/boardmani/models/Acanthopahvantia_boardmani_v3.glb','assets/fossils/habelia.jpg','design/giganimravus/Giganimravus_kashirhnse_EN_revised.pdf','design/giganimravus/Giganimravus_kashirhnse_DE_revised.pdf','design/giganimravus/revision/audit.json','assets/cynthiacetus/section-skull.bin','assets/cynthiacetus/section-thorax.bin','game53/Antiterrastrae-PC.zip','game53/field-guide.pdf','game53/score.pdf','assets/speech/Voice-Relay.zip','orca/print/orca-printfiles.zip'];
 export function ledger(out){
  const items=[],cache=new Map();
  const digest=key=>{
