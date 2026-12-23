@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="whole-tooth-3d/mpi-benchmark.css"/>
 <link rel="stylesheet" href="great-white-jaw-evidence.css"/>
 <script type="module" src="whole-tooth-3d/mpi-benchmark.js"></script>
-<script type="module" src="great-white-jaw-evidence.js"></script>
+<script type="module" src="great-white-jaw-evidence.js?v=2"></script>
 <script type="module" src="whole-tooth-3d/embed.js"></script>
 <link rel="stylesheet" href="great-white-jaw.css"/>
 <link rel="stylesheet" href="compact-obj-downloads.css?v=1"/>
@@ -52,8 +52,8 @@
 <section id="solver-comparison" class="native-evidence-note" aria-labelledby="solver-comparison-title">
   <h2 id="solver-comparison-title">Matched solver comparison</h2>
   <p>NativeModule and MFEM P1 were evaluated on the same registered porous Rcr geometry. The mesh preserves all 1,627 occupied voxels as 9,762 conforming tetrahedra on 2,152 vertices, with zero displacement of the exterior walls during conversion. The relative L2 discrepancy in the non-affine displacement field is 4.33 × 10<sup>−9</sup>. Von Mises stress across the same 244 cavity collar voxels differs by 2.54 × 10<sup>−10</sup> in relative L2 norm.</p>
-  <p>The LANL SM-FMM tetrahedral VTK and FastBEM B2 triangular boundary inputs preserve the matched geometry in a round-trip check. The download includes both inputs. Comparable stress and displacement runs are pending verification of the porous free-surface conditions.</p>
-  <p class="batch-downloads"><a href="whole-tooth-3d/data/evidence/native-module-mfem-rcr.json">Geometry, stress and displacement agreement · JSON</a> <a href="whole-tooth-3d/data/evidence/native-module-mfem-rcr-replay.zip" download>Geometry adapters and replay</a></p>
+  <p>The LANL SM-FMM and FastBEM B2 inputs preserve the same physical cavity walls. LANL’s field leaves 1.86 MPa RMS traction on those walls, so it fails the traction-free gate. FastBEM’s FMM run converged with face-constant prescribed displacements. Its total pore displacement differed by 4.68% from the P1 reference. That comparison includes the change in boundary discretization.</p>
+  <p class="batch-downloads"><a href="whole-tooth-3d/data/evidence/native-module-mfem-rcr.json">Geometry, stress and displacement agreement · JSON</a> <a href="whole-tooth-3d/data/evidence/native-module-mfem-rcr-replay.zip" download>Geometry adapters and replay</a> <a href="whole-tooth-3d/data/evidence/backend-candidate-comparison.json">LANL and FastBEM readbacks · JSON</a> <a href="whole-tooth-3d/data/evidence/backend-candidate-replay.zip" download>Backend inputs and replay checks</a></p>
 </section>
 
 

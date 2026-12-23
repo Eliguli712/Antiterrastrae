@@ -113,18 +113,22 @@ if(panel){
   }));
  }
  const stressButton=panel.querySelector('[data-evidence-open-stress]');
- stressButton.disabled=display().disabled;
- stressButton.addEventListener('click',()=>{
+ let stressRequested=false;
+ function activateStress() {
   const select=display();
-  if(select.disabled)return;
+  if(!stressRequested||select.disabled)return;
+  stressRequested=false;
   select.value='vonMises';
   select.dispatchEvent(new Event('change',{bubbles:true}));
-  document.querySelector('#great-white-jaw').scrollIntoView({block:'start'});
   select.focus({preventScroll:true});
+ }
+ stressButton.disabled=false;
+ stressButton.addEventListener('click',()=>{
+  stressRequested=true;
+  document.querySelector('#great-white-jaw').scrollIntoView({block:'start'});
+  activateStress();
  });
- const waitForViewer=new MutationObserver(()=>{
-  stressButton.disabled=display().disabled;
- });
+ const waitForViewer=new MutationObserver(activateStress);
  waitForViewer.observe(display(),{attributes:true,attributeFilter:['disabled']});
  for(const control of [slider,massInput,curveInput])control.addEventListener('input',draw);
  new ResizeObserver(draw).observe(panel.querySelector('.jaw-evidence-plots'));

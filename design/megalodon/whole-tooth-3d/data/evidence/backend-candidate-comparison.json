@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "status": "matched_local_rcr_p1_passed",
+  "scope": "Registered Rcr crop with native voids. Exact six-tet subdivision per occupied voxel, shared P1 elements, prescribed exterior affine displacement, traction-free pore walls and isotropic linear elasticity. Both runs are local serial comparisons. The NativeModule entry uses its actual stiffness and stress kernels with SciPy sparse solve.",
+  "whole_tooth_reference": {
+    "backend": "ParOSol Q1",
+    "torch_job": 27659146,
+    "occupied_voxels": 967429317,
+    "total_displacement_dofs": 2947655649,
+    "free_displacement_dofs": 2932400325,
+    "scope": "Separate accepted whole-tooth calculation with different boundary conditions. The Rcr comparison does not establish whole-tooth intersolver accuracy."
+  },
+  "material_assumptions": {
+    "young_modulus_Pa": 20000000000.0,
+    "poisson_ratio": 0.28
+  },
+  "geometry": {
+    "axis_aligned_crop_width_voxels": 12,
+    "archive_crop_start_xyz": [
+      491,
+      491,
+      1968
+    ],
+    "voxel_pitch_um": 18.0,
+    "occupied_voxels": 1627,
+    "void_voxels_all": 101,
+    "selected_cavity_voxels": 93,
+    "native_vertices": 2152,
+    "shared_linear_tetrahedra": 9762,
+    "boundary_voxel_faces": 982,
+    "boundary_triangles": 1964,
+    "six_prescribed_exterior_boundary_triangles": 1594,
+    "traction_free_boundary_triangles": 370,
+    "displacement_dofs": 6456,
+    "fixed_displacement_dofs": 2514,
+    "material_volume_mm3": 0.009488664000000003,
+    "boundary_area_mm2": 0.31816800000000006,
+    "occupied_voxel_mask_zyx_sha256": "03cead9e369a6d2dee9546d82d82339af037fac1c1dfb53b03846ae15d3256f7",
+    "source_hex_mesh_sha256": "4507205d27a93c5122359984a9fe2e8bb3925d27d8e9e04d3094a801687eddbe",
+    "shared_tetra_mesh_sha256": "2b10a9f22a5ce902dd35875a55f390b9d20c12f9cbfe747796da70e3f3511c22",
+    "source_mask_cells_filled_or_removed": 0,
+    "source_boundary_position_shift_mm": 0.0
+  },
+  "identical_collar_voxels": 244,
+  "results": {
+    "native_module_serial_p1_kernel": {
+      "strain_energy_J": 3.1516709590333144e-09,
+      "normalized_free_equilibrium_residual": 2.3946411753943945e-15,
+      "fixed_displacement_dofs": 2514,
+      "physical_material_volume_m3": 9.488664e-12,
+      "collar_volume_averaged_stress_q95_MPa": 4.5816131823038955
+    },
+    "mfem_serial_p1": {
+      "version": "MFEM v4.10.0 (release)",
+      "strain_energy_J": 3.151670959011265e-09,
+      "normalized_free_equilibrium_residual": 3.1979547462350358e-12,
+      "collar_volume_averaged_stress_q95_MPa": 4.581613181659784
+    },
+    "agreement": {
+      "nodal_nonaffine_displacement_relative_l2": 4.3313150433482e-09,
+      "max_nodal_displacement_vector_difference_m": 9.054836045938347e-18,
+      "collar_volume_averaged_stress_relative_l2": 2.5440896772523017e-10,
+      "strain_energy_relative_difference": 6.996070389675424e-12
+    }
+  },
+  "geometry_ingest_controls": {
+    "lanl_sm_fmm": {
+      "status": "geometry_readback_verified",
+      "asset": "rcr-native-smfmm.vtk",
+      "sha256": "7999fe18a33b2883ad0889cafadf4106b772d43cd5686ce1dff1d2d5f4845840",
+      "input_coordinate_scale_m": 0.000216,
+      "tetrahedra_read_back": 9762,
+      "max_coordinate_roundtrip_error_m": 0.0,
+      "solver_executed": false
+    },
+    "fastbem_b2": {
+      "status": "geometry_and_bc_readback_verified",
+      "asset": "input.dat",
+      "sha256": "0a4272862249708aeda045572db752db92251efe232546ee6eb0b50b4a7ae67f",
+      "boundary_triangles_read_back": 1964,
+      "prescribed_displacement_triangles": 1594,
+      "traction_free_triangles": 370,
+      "max_coordinate_roundtrip_error_m": 0.0,
+      "displacement_representation": "Piecewise-constant BC values sampled from the same affine field at triangle centroids.",
+      "solver_executed": false
+    }
+  },
+  "other_backends": [
+    {
+      "backend": "LANL SM-FMM",
+      "status": "computed_but_not_traction_free_on_the_rcr_pores",
+      "source": "https://github.com/lanl/SM-FMM",
+      "required": "Demonstrate that the free native pore-wall traction vanishes before comparing volumetric stress."
+    },
+    {
+      "backend": "FastBEM B2",
+      "status": "computed_boundary_field_for_discretization_comparison",
+      "source": "https://yijunliu.com/Software/",
+      "required": "Refine the boundary sampling and compare convergence before drawing a geometric or stress accuracy ranking."
+    }
+  ],
+  "sources": {
+    "native_module_archive": "https://eliguli712.github.io/Antiterrastrae/design/megalodon/assets/native-domain-r13/Native_Domain_Module_and_74M_Workbench.zip",
+    "native_module_archive_sha256": "6b0950f10a51ee86d2cdb2c6d37de789064e14db9054403f63cf70cbedf7080a",
+    "elasticity_kernel_sha256": "2e37bb934a889ec0241c28a49b28fa31628756af3611ea089bab6241574bb01a"
+  },
+  "candidate_backend_readbacks": {
+    "lanl_sm_fmm": {
+      "status": "computed_but_not_traction_free_on_the_rcr_pores",
+      "source_commit": "962486bdd7ae921533866bf9a91b4acd9cc699f4",
+      "solver_configuration": "Unmodified source, local ARM64 OpenMP, nonperiodic run, isotropic material. Same CT occupancy and boundary triangles. Interior-conical tetrahedra avoid duplicate Cartesian samples on the six-tet interfaces. Prescribed far-field symmetric strain is the symmetric component of the common affine boundary gradient.",
+      "exported_tetrahedra": 19524,
+      "max_recovered_vertex_position_difference_m": 7.451755591054574e-12,
+      "free_wall_triangles_compared": 370,
+      "free_pore_wall_traction_RMS_MPa": 1.86340308874813,
+      "free_pore_wall_traction_max_MPa": 2.275487974597046,
+      "returned_von_mises_stress_min_MPa": 3.9810132070584063,
+      "returned_von_mises_stress_max_MPa": 3.9810132070584063,
+      "pore_traction_to_typical_vm_ratio": 0.46807257143590575,
+      "scope": "The executable returned a field, but adjacent-element stress produces nonzero traction on the explicitly free native pore faces. Excluded from the accepted matched solver comparison.",
+      "output_field_sha256": "0c0a91afb527b7708d3c535060820b9b30b395b92c15d634f9dc8548872fd1aa"
+    },
+    "fastbem_b2_direct": {
+      "status": "failed_unknown_response_readback",
+      "version": "FastBEM Elastostatics 2.1",
+      "solver_mode": "direct",
+      "rigid_rotation_removed_from_boundary_and_reference": false,
+      "environment": "Windows x86-64 executable in local CrossOver, 2 threads",
+      "boundary_triangles": 1964,
+      "free_pore_wall_triangles": 370,
+      "free_pore_wall_nonzero_displacement_triangles": 0,
+      "fixed_exterior_nonzero_traction_triangles": 0,
+      "max_reported_prescribed_displacement_readback_error_m": 6.446249940305514e-12,
+      "max_reported_pore_traction_Pa": 0.0,
+      "normalized_global_force_imbalance": null,
+      "scope": "The same oriented porous boundary with constant-per-triangle displacement samples on the exterior.",
+      "output_table_sha256": "f8d3c9c8cb7eb62bc31576186efbf080041b531d4875fa7190cc4215ab1682a1"
+    },
+    "fastbem_b2_fmm": {
+      "status": "computed_boundary_field_for_discretization_comparison",
+      "version": "FastBEM Elastostatics 2.1",
+      "solver_mode": "fmm",
+      "rigid_rotation_removed_from_boundary_and_reference": false,
+      "environment": "Windows x86-64 executable in local CrossOver, 2 threads",
+      "boundary_triangles": 1964,
+      "free_pore_wall_triangles": 370,
+      "free_pore_wall_nonzero_displacement_triangles": 370,
+      "fixed_exterior_nonzero_traction_triangles": 1594,
+      "max_reported_prescribed_displacement_readback_error_m": 6.446249940305514e-12,
+      "max_reported_pore_traction_Pa": 0.0,
+      "normalized_global_force_imbalance": 0.00010574017260447885,
+      "scope": "The same oriented porous boundary with constant-per-triangle displacement samples on the exterior.",
+      "output_table_sha256": "ad9386ae7252edda1871c36f39b87c574218abaed25885eb232ae71fcabe6e29",
+      "reported_gmres_iterations": 17,
+      "reported_gmres_final_residual": 6.981e-05,
+      "free_pore_wall_displacement_total_relative_l2_vs_tetra_p1": 0.04682823583133775,
+      "free_pore_wall_displacement_nonaffine_relative_l2_vs_tetra_p1": 27.753069382380264
+    }
+  }
+}
