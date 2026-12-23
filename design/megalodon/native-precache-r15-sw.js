@@ -97,6 +97,7 @@ self.addEventListener('fetch',e=>{
  const local=u.origin===location.origin&&u.pathname.startsWith(new URL('./',location.href).pathname);if(u.pathname.endsWith('.mp4')&&((raw&&u.pathname.includes('/native-interactive-r15/'))||(local&&u.pathname.includes('/assets/native-cut-playback/')))){e.respondWith(movieResponse(e.request));return;}
  const staticArtwork=raw&&/\/(native74-paper-mr5|palaeo-ruler-r14)\/[^/]+\.png$/.test(u.pathname);
  if(!local&&!(raw&&u.pathname.endsWith('.json'))&&!staticArtwork)return;
- if(u.pathname.includes('/.native-source-r15/'))return;
- e.respondWith((async()=>{const cache=await caches.open(SHELL);if(raw){const old=await cache.match(e.request);if(old)return old;}try{const response=await fetch(e.request);if(response.ok&&(raw||e.request.mode==='navigate'||/\.(js|css|json|svg)$/.test(u.pathname)))await cache.put(e.request,response.clone());return response;}catch(error){const cached=await cache.match(e.request);if(cached)return cached;if(e.request.mode==='navigate'){const page=await cache.match('./');if(page)return page;}throw error;}})());
+ // The whole-tooth viewer manages its own verified cache and storage fallback.
+ if(u.pathname.includes('/.native-source-r15/')||u.pathname.includes('/whole-tooth-3d/')||u.pathname.includes('/assets/astraeus-plates/'))return;
+ e.respondWith((async()=>{const cache=await caches.open(SHELL);if(raw){const old=await cache.match(e.request);if(old)return old;}try{const response=await fetch(e.request);if(response.ok&&(raw||e.request.mode==='navigate'||/\.(js|css|json|svg)$/.test(u.pathname)))await cache.put(e.request,response.clone()).catch(()=>{});return response;}catch(error){const cached=await cache.match(e.request);if(cached)return cached;if(e.request.mode==='navigate'){const page=await cache.match('./');if(page)return page;}throw error;}})());
 });

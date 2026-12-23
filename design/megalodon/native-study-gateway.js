@@ -146,7 +146,7 @@ let loadingNative=false;
 let legacyApp;
 function bootLegacy() {
   document.documentElement.dataset.nativeLegacyPreview=String(!legacyEntry);
-  legacyApp??=import('./native-app-r15.js?v=43').catch(error=>{
+  legacyApp??=import('./native-app-r15.js?v=44').catch(error=>{
     console.error('Legacy study initialization failed',error);
     bootstrapError=error.message;
     if (!loadingNative) checkViewer();
@@ -154,6 +154,7 @@ function bootLegacy() {
 }
 function openNativeStudy() {
   loadingNative=true;
+  navigator.serviceWorker?.getRegistration().then(registration=>registration?.update()).catch(()=>{});
   preview.hidden=false;
   preview.textContent='Open lightweight overview';
   cacheStatus.textContent='Verified data is reused from this device when available.';

@@ -43,8 +43,8 @@ async function openCache() {
   }
 }
 
-async function matches(blob, record) {
-  return blob.size === record.bytes && await digest(await blob.arrayBuffer()) === record.sha256;
+async function matches(bytes, record) {
+  return bytes.byteLength === record.bytes && await digest(bytes) === record.sha256;
 }
 
 async function loadObject(url, record, signal) {
@@ -53,23 +53,30 @@ async function loadObject(url, record, signal) {
     const cache = await openCache();
     const key = cache && objectKey(record);
     if (cache) {
-      let blob;
+      let bytes;
       try {
         const saved = await cache.match(key);
-        if (saved) blob = await saved.blob();
+        if (saved) bytes = await saved.arrayBuffer();
       } catch {
         // Storage can become inaccessible while an earlier version is in use.
       }
-      if (blob && await matches(blob, record)) {
+      if (bytes && await matches(bytes, record)) {
         signal.throwIfAborted();
-        return { blob, fromCache: true, stored: true };
+        return { bytes, fromCache: true, stored: true };
       }
     }
 
-    const response = await fetch(url, { signal, cache: 'no-store' });
-    if (!response.ok) throw new Error(`Verified asset HTTP ${response.status}`);
-    const blob = await response.blob();
-    if (!await matches(blob, record)) throw new Error('Verified asset size or SHA-256 mismatch');
+    const path=new URL(url,location.href).pathname;
+    let bytes;
+    try {
+      const response=await fetch(url,{signal,cache:'no-store'});
+      if(!response.ok) throw new Error(`HTTP ${response.status}`);
+      bytes=await response.arrayBuffer();
+    } catch(error) {
+      signal.throwIfAborted();
+      throw new Error(`Could not read ${path}. ${error.message}`,{cause:error});
+    }
+    if (!await matches(bytes, record)) throw new Error(`Verified asset size or SHA-256 mismatch for ${path}`);
     signal.throwIfAborted();
 
     let stored = false;
@@ -77,7 +84,7 @@ async function loadObject(url, record, signal) {
       try {
         // CacheStorage publishes the replacement only after the whole body has been written.
         const headers = { 'Content-Type': 'application/octet-stream', 'x-native-source-sha256': record.sha256 };
-        await cache.put(key, new Response(blob, { headers }));
+        await cache.put(key, new Response(bytes, { headers }));
         stored = true;
       } catch {
         // Stop retrying writes in this session. Existing objects remain readable.
@@ -85,7 +92,7 @@ async function loadObject(url, record, signal) {
       }
     }
     signal.throwIfAborted();
-    return { blob, fromCache: false, stored };
+    return { bytes, fromCache: false, stored };
   };
   return globalThis.navigator?.locks
     ? navigator.locks.request(`native-r15:${record.sha256}`, { signal }, load)
@@ -137,13 +144,11 @@ async function sharedObject(url, record, signal) {
   }
 }
 
-/** Return a private buffer. Shared requests and CacheStorage retain only immutable blobs. */
+/** Return a private copy of the verified buffer held by the shared request. */
 export async function readVerifiedAsset(url, record, signal) {
-  const { blob } = await sharedObject(url, descriptor(record), signal);
+  const { bytes } = await sharedObject(url, descriptor(record), signal);
   signal?.throwIfAborted();
-  const bytes = await blob.arrayBuffer();
-  signal?.throwIfAborted();
-  return bytes;
+  return bytes.slice(0);
 }
 
 /**
