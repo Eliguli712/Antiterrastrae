@@ -1,0 +1,114 @@
+{
+  "kind": "archived_fixed_traction_coordinate_objectivity_and_viewer_warp_audit",
+  "field_sha256": "0dbcf436f43f256d5bc56c7516d2905f8d7e96f8dd0aa581c3fcc8db31c1f77d",
+  "reference_traction_Pa": 10000,
+  "nodes": 169396,
+  "tetrahedra": 589700,
+  "rigid_frame_checks": [
+    {
+      "rigid_frame_rotation_deg": 0.0,
+      "free_residual_relative": 1.9091884360202277e-07,
+      "force_balance_relative": 7.127259771179225e-15,
+      "current_moment_balance_relative": 3.55824814022486e-15,
+      "cauchy_volume_weighted_relative_error": 1.2501511349071356e-14,
+      "minimum_jacobian": 0.6811730980519811,
+      "volume_weighted_q95_von_mises_MPa": 11.536552130203498,
+      "support_reaction_resultant_N": 576.2384157008447
+    },
+    {
+      "rigid_frame_rotation_deg": 5.0,
+      "free_residual_relative": 5.04060671697387e-07,
+      "force_balance_relative": 2.5070378528475085e-14,
+      "current_moment_balance_relative": 3.2687363080542046e-15,
+      "cauchy_volume_weighted_relative_error": 1.1821097528675817e-12,
+      "minimum_jacobian": 0.6811730980519618,
+      "volume_weighted_q95_von_mises_MPa": 11.536552130202924,
+      "support_reaction_resultant_N": 576.238415700839
+    },
+    {
+      "rigid_frame_rotation_deg": 15.0,
+      "free_residual_relative": 2.3864043087180156e-07,
+      "force_balance_relative": 2.312168567467149e-14,
+      "current_moment_balance_relative": 5.2344985270335915e-15,
+      "cauchy_volume_weighted_relative_error": 8.992714254568153e-13,
+      "minimum_jacobian": 0.6811730980519647,
+      "volume_weighted_q95_von_mises_MPa": 11.53655213020365,
+      "support_reaction_resultant_N": 576.2384157008408
+    },
+    {
+      "rigid_frame_rotation_deg": 25.0,
+      "free_residual_relative": 2.7784516317810725e-07,
+      "force_balance_relative": 3.0889951296478456e-14,
+      "current_moment_balance_relative": 1.658586935482432e-15,
+      "cauchy_volume_weighted_relative_error": 1.039588100553497e-12,
+      "minimum_jacobian": 0.6811730980520005,
+      "volume_weighted_q95_von_mises_MPa": 11.536552130204138,
+      "support_reaction_resultant_N": 576.2384157008551
+    },
+    {
+      "rigid_frame_rotation_deg": 35.0,
+      "free_residual_relative": 3.397309584391519e-07,
+      "force_balance_relative": 1.5824677263975808e-14,
+      "current_moment_balance_relative": 3.4178368609244406e-15,
+      "cauchy_volume_weighted_relative_error": 1.0735493434527455e-12,
+      "minimum_jacobian": 0.6811730980519586,
+      "volume_weighted_q95_von_mises_MPa": 11.536552130203525,
+      "support_reaction_resultant_N": 576.238415700848
+    },
+    {
+      "rigid_frame_rotation_deg": 45.0,
+      "free_residual_relative": 3.1172607988917576e-07,
+      "force_balance_relative": 1.6087498566922415e-14,
+      "current_moment_balance_relative": 4.148159148948788e-15,
+      "cauchy_volume_weighted_relative_error": 1.046559397021279e-12,
+      "minimum_jacobian": 0.6811730980519893,
+      "volume_weighted_q95_von_mises_MPa": 11.536552130203573,
+      "support_reaction_resultant_N": 576.2384157008362
+    },
+    {
+      "rigid_frame_rotation_deg": 55.0,
+      "free_residual_relative": 2.545219303482199e-07,
+      "force_balance_relative": 1.7556288667909402e-14,
+      "current_moment_balance_relative": 1.3835501400630362e-15,
+      "cauchy_volume_weighted_relative_error": 1.0923314619127437e-12,
+      "minimum_jacobian": 0.6811730980519977,
+      "volume_weighted_q95_von_mises_MPa": 11.53655213020348,
+      "support_reaction_resultant_N": 576.2384157008531
+    }
+  ],
+  "display_warp_quality_only": [
+    {
+      "illustrative_ui_gape_deg": 5.0,
+      "nonpositive_cells_under_web_display_map": 9104,
+      "minimum_jacobian_under_web_display_map": -60.00681726599374
+    },
+    {
+      "illustrative_ui_gape_deg": 15.0,
+      "nonpositive_cells_under_web_display_map": 7894,
+      "minimum_jacobian_under_web_display_map": -54.97111748706656
+    },
+    {
+      "illustrative_ui_gape_deg": 25.0,
+      "nonpositive_cells_under_web_display_map": 6401,
+      "minimum_jacobian_under_web_display_map": -49.09994100897696
+    },
+    {
+      "illustrative_ui_gape_deg": 35.0,
+      "nonpositive_cells_under_web_display_map": 4675,
+      "minimum_jacobian_under_web_display_map": -42.64053526156827
+    },
+    {
+      "illustrative_ui_gape_deg": 45.0,
+      "nonpositive_cells_under_web_display_map": 2954,
+      "minimum_jacobian_under_web_display_map": -35.84015143243296
+    },
+    {
+      "illustrative_ui_gape_deg": 55.0,
+      "nonpositive_cells_under_web_display_map": 1198,
+      "minimum_jacobian_under_web_display_map": -28.946042887022166
+    }
+  ],
+  "bite_force_N": null,
+  "bite_force_quotient": null,
+  "interpretation": "The 10 kPa equilibrium has no contact. Rotated frames preserve the same loading and shape. The web fold changes geometry for display and has no solver results."
+}

@@ -223,6 +223,7 @@
   <section class="jaw-evidence-stress jaw-fem-inline" id="white-shark-jaw-fem" aria-labelledby="white-shark-jaw-fem-title">
     <h3 id="white-shark-jaw-fem-title">Great white shark jaw FEM · 10 kPa</h3>
     <p>The jaw solves use the 589,700-element L2 reference mesh with assumed <i>E</i> = 150 MPa and ν = 0.30. The upper and lower 12% source-Y bands define the load and support. The stress maps describe this static finite-element test. The independently verified Torch replay (job 27722375) returned von Mises Q95 of 11.53655 MPa for the full neo-Hookean case, with a normalized free-force residual of 1.91 × 10<sup>−7</sup>.</p>
+    <p>Torch job 27730081 reproduced the fixed 10 kPa field under seven rigid rotations of the solver frame. The interactive gape deformation inverted 1,198–9,104 tetrahedra across the six tested angles. The gape plots therefore use the published closing-force fits. <a href="jaw-smart-constraints/jaw-frame-audit-27730081.json">Download the Torch audit (JSON)</a></p>
     <button type="button" data-evidence-open-stress disabled>View archived 10 kPa von Mises field in 3D</button>
     <div class="jaw-fem-figures">
     <figure>
