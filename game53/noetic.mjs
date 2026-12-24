@@ -70,7 +70,7 @@ export function installNoetic(voyage,open,notice,active,ping){
  place.onchange=focus;
  tabs.forEach((b,i)=>b.onclick=()=>{tab=i;stamp=-1;sync()});
  colors.forEach(b=>b.onclick=()=>{hue=+b.dataset.h;stamp=-1;sync();ping()});
- share.onclick=()=>{shared=!shared;stamp=-1;sync();ping(shared)};
+ share.onclick=()=>{shared=!shared;s.sharing=shared;if(shared)s.pod=true;stamp=-1;sync();ping(shared)};
  $('ncGo').onclick=()=>{
   const d=stations[+place.value];
   if(!voyage.relay(d.lon,d.lat,d.depth)){$('ncText').textContent='节点暂时不可达。请等回溯结束，或选择另一个海域。';return}
@@ -202,7 +202,14 @@ export function installNoetic(voyage,open,notice,active,ping){
   if(shared){
    halo(g,w*.52,h*.87,w*.43,hue,.22);
    list.forEach((m,i)=>{
-    const a=Math.atan2(m.z,m.x),x=w*(.5+.39*sin(a)),y=h*(.53-.33*cos(a)),c=m.oxygen<25?354:hue+24*sin(i);
+    const a=Math.atan2(m.z,m.x),range=Math.min(1,Math.hypot(m.x,m.z)/21);
+    const x=w*(.5+(.18+.21*range)*sin(a)),y=h*(.51-(.16+.17*range)*cos(a)-.017*m.y);
+    const c=m.oxygen<25?354:m.flight?52:m.prey>=0?25:m.role==='scout'?181:m.role==='flank'?258:133;
+    const next=list[(i+1)%list.length],u=Math.atan2(next.z,next.x),d=Math.min(1,Math.hypot(next.x,next.z)/21);
+    ray(g,[x,y],[w*(.5+(.18+.21*d)*sin(u)),h*(.51-(.16+.17*d)*cos(u)-.017*next.y)],22*cos(i+t*.2),t*.39+i*.087,c,.57);
+    const who=describe(s,i);
+    g.font='11px system-ui';g.fillStyle=colour(c,78,.94);g.textAlign='center';
+    g.fillText(who.name+' · '+Math.round(m.oxygen)+'% · '+(m.leapChoice||m.role),x,y-9);
     ray(g,[w*.5,h*.64],[x,y],h*.13,t*.29+i*.143,c,.76);halo(g,x,y,11,c,.74)
    })
   }

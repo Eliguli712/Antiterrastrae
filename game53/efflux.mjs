@@ -1,9 +1,10 @@
+import {jaws} from './echo-body.mjs';
 import * as T from '../design/megalodon/vendor/three.module.js';
 import {sonar,bodySamples,appendages} from './anatomy.mjs';
 const tau=2*Math.PI,limit=x=>Math.max(0,Math.min(1,x));
 // Two sheared, counter-rotating vortex sheets shed by the animated trailing
 // edges. Each seed is sampled on the actual pectoral loft, in the animal frame.
-export function wakeAndEcho(U,animal,paddle,curve){
+export function wakeAndEcho(U,animal,paddle,curve,dorsal){
  const group=new T.Group(),twin=new T.Group(),bloom=new T.Group();
  group.add(twin,bloom);
  const values=[],origins=[];
@@ -15,29 +16,42 @@ export function wakeAndEcho(U,animal,paddle,curve){
    origins.push(x-r,y,side*(.455+1.513*u));
   }
  }
+ for(let i=0;i<42;i++){
+  const u=.10+.86*i/42,[x,r]=curve(dorsal,u);
+  for(let j=0;j<65;j++)for(let k=0;k<2;k++){
+   values.push((j+k)/65,0,i/42);
+   origins.push(x-r,.595+1.47*u,0);
+  }
+ }
  const geometry=new T.BufferGeometry();
  geometry.setAttribute('position',new T.Float32BufferAttribute(origins,3));
  geometry.setAttribute('param',new T.Float32BufferAttribute(values,3));
- const v={...U,dye:{value:new T.Vector4()},event:{value:new T.Vector4()},front:{value:new T.Vector4()}};
+ const v={...U,wakeOptions:{value:new T.Vector3()},dye:{value:new T.Vector4()},event:{value:new T.Vector4()},front:{value:new T.Vector4()}};
  const trace=new T.LineSegments(geometry,new T.ShaderMaterial({uniforms:v,depthWrite:false,transparent:true,blending:T.AdditiveBlending,
- vertexShader:`attribute vec3 param;uniform vec4 dye;uniform float phase,turn,flipper,t,depth;uniform vec3 bones[44];varying vec4 tint;
+ vertexShader:`attribute vec3 param;uniform vec3 wakeOptions;uniform vec4 dye;uniform float phase,turn,flipper,t,depth;uniform vec3 bones[44];varying vec4 tint;
  void main(){
   float u=param.x,b=param.y,k=param.z;
-  vec3 p=position;
+  vec3 p=position; if(b==0.)p.z+=.053*smoothstep(.68,2.1,p.y)*(sin(phase-.56)-turn*1.8);
   float tip=smoothstep(.71,1.97,abs(p.z));
   float lag=phase-u*3.;
   p.y+=tip*(.12*sin(lag-.64+p.z*.23)+flipper*b*.28+turn*.17*p.z);
   p.x+=tip*(.088*cos(lag-.62)-.22*abs(turn));
   float f=clamp((3.35-position.x)/7.8*43.,0.,42.99);
   p+=mix(bones[int(f)],bones[int(f)+1],fract(f));
+  if((b==0.?wakeOptions.x:wakeOptions.y)<.5){gl_Position=vec4(2.,2.,2.,1.);return;}
   float x=u*(3.8+5.1*dye.x);
-  float theta=6.283185*k+b*(x*1.77+sin(t*2.-x)+turn*1.1);
-  float r=u*(.31+.38*dye.z+.32*abs(turn));
-  float a=theta+.74*sin(theta*2.+t-x);
-  p+=vec3(-x,r*cos(a)+u*(.78+.32*sin(lag)),r*sin(a)+b*u*.29);
+  float sense=b==0.?sign(k-.49):b;float theta=6.283185*k+sense*(x*1.77+sin(t*2.-x)+turn*1.1);
+  float r=mix(.05,1.,wakeOptions.z)*u*(.31+.38*dye.z+.32*abs(turn));
+  float a=theta+.55*sin(theta*2.+t-x)+turn*x*(.45+.24*sense);
+  // Streaklines follow the past arc of the turn. Outside vortices stretch,
+  // then diffuse as the shear layers shed alternating eddies.
+  p.z+=turn*x*u*(.32+.07*sense)+u*u*.23*sin(2.5*t-.9*x);
+  r*=1.+.38*turn*sense+.14*sin(x*2.3-t*4.);
+  if(b==0.)r*=.54;
+  p+=vec3(-x,r*cos(a)+u*(b==0.?.10:(.78+.32*sin(lag))),r*sin(a)+b*u*.29);
   float streak=pow(.5+.5*cos(6.*x-7.*t+5.*k),3.);
   float hot=mix(dye.x,dye.y,.55)*exp(-u*1.25)+.17*streak;
-  float hue=(dye.w==1.?dye.x*(1.-u*.7):dye.w==2.?dye.y*(1.-u):dye.w==3.?dye.z*u:k*.61+u*.37)+hot*.34;
+  float hue=(dye.w==1.?dye.x*(1.-u*.7):dye.w==2.?dye.y*(1.-u):dye.w==3.?dye.z*u:k*.47+u*.36+.19*sense*turn)+hot*.34;
   vec3 palette=.54+.46*cos(6.283*(vec3(.54,.29,.08)+hue*.89+.035*sin(lag)));
   tint=vec4(palette*(.86+hot),(.37+.62*streak)*(1.-u)*(.37+.74*dye.x)*smoothstep(.0,.048,u));
   vec4 w=modelMatrix*vec4(p,1.);
@@ -45,7 +59,7 @@ export function wakeAndEcho(U,animal,paddle,curve){
   gl_Position=projectionMatrix*viewMatrix*w;
  }`,fragmentShader:`varying vec4 tint;void main(){gl_FragColor=tint;}`}));
  trace.frustumCulled=false;animal.add(trace);
- let ready=false,actor,orb,duelSkin,dist=0;
+ let opponentMouth,mirror,ready=false,actor,orb,duelSkin,dist=0;
  function points(g,mode,order=2){
   const mat=new T.ShaderMaterial({uniforms:{...v,mode:{value:mode}},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
   vertexShader:`uniform float pixel,t,mode,phase;uniform vec4 event,front;uniform vec3 bones[44];varying vec4 tint;
@@ -63,6 +77,8 @@ export function wakeAndEcho(U,animal,paddle,curve){
      p+=mix(bones[int(f)],bones[int(f)+1],fract(f));
      p+=d*(.009+.087*strike);
     }else if(mode==2.){
+     float bite=smoothstep(.47,.78,event.x)*(1.-smoothstep(.79,.9,event.x));
+     p.y-=bite*.46*max(p.x-1.92,0.)*(1.-smoothstep(-.25,-.041,p.y));
      p.y+=.55*sin(2.2*t+p.x*1.03)*smoothstep(0.,4.4,-p.x);
      float swirl=1.95*k+t*.87+.48*p.x;
      float phi=6.283*k+t*.34;
@@ -82,7 +98,7 @@ export function wakeAndEcho(U,animal,paddle,curve){
      alpha=strike*.87;
     }else{
      float player=step(4.5,mode);
-     float q=mix(event.x,front.y,player);
+     float q=mode>5.5?fract(t*.66):mix(event.x,front.y,player);
      float radius=(.31+2.32*q)*(.82+.18*k);
      p=vec3(mix(1.,-1.,player)*.27*k,radius*p.y,radius*p.z);
      col=mix(vec3(1.,.34,.52),vec3(.04,.94,1.),player);
@@ -95,7 +111,7 @@ export function wakeAndEcho(U,animal,paddle,curve){
    }`,fragmentShader:`varying vec4 tint;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(tint.rgb,tint.a*(exp(-d*d*26.)+.11*(1.-smoothstep(.15,.5,d))));}`});
   const o=new T.Points(g,mat);o.frustumCulled=false;o.renderOrder=order;return o
  }
- let incoming,outgoing;
+ let incoming,outgoing;const support=[];
  function build(){
   const zygo=sonar(1),scale=zygo.userData.originalLength/7.8;
   const surface=new T.Mesh(zygo);surface.material.uniforms={part:{value:1}};
@@ -107,6 +123,8 @@ export function wakeAndEcho(U,animal,paddle,curve){
   for(const part of parts.children){part.material.dispose();part.geometry.dispose()}
   actor=points(sampled,2);actor.scale.setScalar(scale);actor.rotation.y=Math.PI;
   actor.name='ZYGO · '+(scale*7.8).toFixed(2)+' m';twin.add(actor);
+  opponentMouth=jaws();actor.add(opponentMouth.rig);
+  mirror=points(bodySamples(animal),2);twin.add(mirror);
   duelSkin=points(bodySamples(animal),1);animal.add(duelSkin);
   const cloud=[],hoop=[];
   for(let j=0;j<3700;j++){
@@ -118,30 +136,45 @@ export function wakeAndEcho(U,animal,paddle,curve){
   orb=points(make(cloud),3,6);bloom.add(orb);
   const circle=make(hoop);
   incoming=points(circle,4);outgoing=points(circle,5);twin.add(incoming,outgoing);
+  for(let j=0;j<2;j++){const o=points(circle,6);twin.add(o);support.push(o)}
   ready=true
  }
  function update(s,head,dt){
   const b=s.encounter,active=!!b&&!b.result;
-  trace.visible=!s.crawling&&!s.airHeight&&!s.layer&&s.depth>.24&&(s.finWake!==false||!!s.flowView||active);
+  trace.visible=s.finActive===true;
+  v.wakeOptions.value.set(+(s.dorsalTrace!==false),+(s.pectoralTrace!==false),+(s.turbulent!==false));
   const a=s.oceanState||{},rel=Math.hypot(s.speed-(a.east||0)*Math.sin(s.heading)-(a.north||0)*Math.cos(s.heading),a.vertical||0);
   v.dye.value.set(Math.min(1,rel/8),Math.min(1,.5125*rel*rel/31),s.shearProxy||0,s.flowView||0);
   group.visible=active;
   if(duelSkin)duelSkin.visible=active;
   if(!active)return;
   if(!ready)build();
-  const x=9.8+Math.cos(b.time*.63)*.72,y=.55+.89*Math.sin(b.time*.77),z=-2.44;
+  const {x,y,z}=b;
+  actor.rotation.set(.18*Math.sin(b.time),Math.PI-Math.atan2(z,x),.19*Math.cos(b.time*.84));
   actor.position.set(x,y,z);
-  dist+=(Math.min(1,b.stage)-dist)*(1-Math.exp(-dt*3.8));
+  actor.visible=b.foe!==2;mirror.visible=!actor.visible;
+  mirror.position.copy(actor.position);mirror.rotation.copy(actor.rotation);
+  dist+=((b.foe===1||b.foe===4?.97:.09*b.stage)-dist)*(1-Math.exp(-dt*3.8));
   const q=b.cycle/b.period,shot=limit((b.time-b.shot)/b.period);
   const impact=Math.exp(-Math.max(0,b.time-b.impact)*2.66);
+  const bite=limit((q-.47)/.31)*limit((.90-q)/.11);
+  opponentMouth.set(bite*(1-dist),bite);
   v.event.value.set(q,impact,b.load,dist);
   v.front.value.set(0,shot,0,0);
-  const target=new T.Vector3(x-5.54+dist*3.9,y,z);
+  actor.updateMatrix();const target=new T.Vector3(3.14,0,0).applyMatrix4(actor.matrix);
+  for(let j=0;j<2;j++){
+    const p=s.eco.pod[j],o=support[j];
+    o.visible=!!p&&b.guard>.04&&(!b.answer||b.contact>0);
+    if(o.visible){
+     o.position.set(p.x+1.92,p.y,p.z).lerp(target,((b.time-b.rally)*.66+j*.19)%1);
+     o.rotation.y=-Math.atan2(target.z-p.z,target.x-p.x);o.scale.setScalar(.36+.81*b.guard)
+    }
+  }
   incoming.rotation.y=-.59;outgoing.rotation.y=.59;
   incoming.position.copy(target).lerp(head,q);outgoing.position.copy(head).lerp(target,shot);
   incoming.visible=!b.answer||b.contact>0;outgoing.visible=shot<.54&&(!b.answer||b.contact>0);
   orb.visible=impact>.022;orb.position.copy(incoming.position);
-  if(b.answer)orb.position.lerp(outgoing.position,.5)
+  if(b.hit)orb.position.fromArray(b.hit)
  }
  return {group,update}
 }

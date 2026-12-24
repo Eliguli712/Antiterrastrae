@@ -1,19 +1,32 @@
-// All encounter state is copy-on-write so ten seconds of voyage history
-// retain the opponent, moving fronts, and the precise timing of each input.
+// Echo timing is stretched into playable phrases. Positions are in metres,
+// relative to the player's local forward, up and starboard axes.
 const clamp=x=>Math.max(0,Math.min(1,x));
 export function startDuel(s){
- s.encounter={time:0,cycle:0,period:5.2,health:1,locks:0,stage:0,age:s.age,
-  shot:-10,contact:-10,answer:false,impact:-10,load:.25,result:'',last:0};
- s.epochShift=0;s.orbit=[0,.12];s.view=3;s.pod=false;s.hunt=false;s.collect=false;s.follow=false;s.layer=0;s.species=0;
+ const rank=s.rank||0, trial=s.trial||0;
+ const foe=rank<3?0:(rank-3)%4+1,style=s.spirit||0;
+ s.encounter={rank,trial,foe,style,opponent:['Zygophyseter','Schwarzschielde','Orcinus · Echo','Zygophyseter','Styx'][foe],goal:rank<3?3+rank:6,time:0,cycle:0,period:5.2-.2*Math.min(rank,6),health:1,locks:0,stage:0,age:s.age,
+  shot:-10,contact:-10,answer:false,impact:-10,load:.25,result:'',last:0,
+  rally:-10,chain:0,evaded:0,heading:s.heading,x:13,y:1,z:-3,order:0,guard:0,flank:0,turn:0,hit:null};
+ Object.assign(s,{epochShift:0,orbit:[0,.12],view:3,pod:true,hunt:false,collect:false,
+  follow:false,layer:0,species:s.spiritRig||0,travelScale:1,jellyShow:false,solo:false,surface:false,
+  breathRequest:false,auto:false,targetDepth:s.depth,routeStatus:'',lensDistance:11});
+}
+export function flank(s){
+ const b=s.encounter;
+ if(!b||b.result||s.rewind||b.answer||b.time-b.rally<(b.style===2?4:5.6)||b.cycle>.69*b.period||s.eco.pod.length<2)return false;
+ s.encounter={...b,rally:b.time,order:1,flank:Math.sign(b.z)||1};s.sonar=0;return true
+}
+export function windowAt(b){
+ const assist=b.guard>.28;
+ const learned=.022*Math.min(4,b.rank)+(b.style===1?.026:0),delta=.045*Math.sin(b.trial*3.1+b.locks*2.1);
+ return [assist?.32-learned:.49+.045*b.stage+delta-learned,assist?.925:.87-.04*b.stage+delta+learned]
 }
 export function fire(s){
  const b=s.encounter;
- if(!b||b.result||s.rewind||b.time-b.shot<.78||b.answer)return false;
- // A returning pulse must meet the inward-moving front before it reaches
- // the rostrum. The moving target changes the interception point.
- const phase=b.cycle/b.period,contact=phase>=.49&&phase<=.87;
+ if(!b||b.result||s.rewind||b.time-b.shot<.52||b.answer)return false;
+ const phase=b.cycle/b.period,[a,z]=windowAt(b),contact=phase>=a&&phase<=z;
  s.encounter={...b,shot:b.time,answer:contact,contact:contact?b.time+(1-phase)*b.period*.5:-10,
-  health:clamp(b.health-(contact?0:.045)),last:contact?1:-1};
+  health:clamp(b.health-(contact?0:.035)),last:contact?1:-1};
  s.sonar=0;return true
 }
 export function encounterStep(s,h){
@@ -21,17 +34,31 @@ export function encounterStep(s,h){
  if(!old||old.result)return;
  const b={...old};s.encounter=b;
  b.time+=h;b.cycle+=h;
- b.load=clamp(.14+.32*Math.min(1,s.pressure/200)+.26*(s.oceanState?.rough||0)+.16*b.stage+.11*(1-b.health));
+ const t=b.time,q=b.cycle/b.period;
+ b.load=clamp((b.foe===1?.32:.14)+.32*Math.min(1,s.pressure/415)+.26*(s.oceanState?.rough||0)+.16*b.stage+.11*(1-b.health));
+ b.guard=b.order?clamp((t-b.rally)*(b.style===2?3.6:2.2)):0;
+ b.turn=.78*Math.sin(.84*t)+.22*Math.sin(1.31*t)+.23*Math.sin(b.heading-s.heading);
+ b.x=12.8+1.57*Math.cos(t*1.34)-1.65*Math.sin(q*Math.PI)**4-1.2*Number(!!s.dashing)+.9*b.guard;
+ b.y=1.6*Math.sin(.92*t)-1.5*s.pitch+.48;
+ b.z=(b.foe===2?-3.2*s.turn:b.foe===4?2*Math.sin(t*2.1):-2.1)+4.5*b.turn-1.3*b.flank*b.guard;
+ if(q>.65&&q<1&&!b.answer){
+  const flee=s.dashing&&(Math.abs(s.turn)>.34||Math.abs(s.pitch)>.23||Math.abs(s.rollRate)>1.55);
+  if(flee)b.evaded=clamp(b.evaded+h*(b.style===3?4.6:3.4));
+ }
  if(b.answer&&b.contact>=0&&b.time>=b.contact){
-  b.impact=b.time;b.contact=-10;b.locks++;b.health=clamp(b.health+.09);
-  if(b.locks>=6){b.result='won';b.health=1}
+  b.impact=b.time;b.contact=-10;b.chain++;b.locks++;b.health=clamp(b.health+.058+.06*b.guard);
+  b.hit=[2.61+(b.x-5.8)*(1-q),b.y*(1-q),b.z*(1-q)];
+  if(b.locks>=b.goal){b.result='won';b.health=1}
  }
  if(b.cycle>=b.period&&!b.result){
-  if(!b.answer){b.health=clamp(b.health-.23-.105*b.load);b.last=-2;b.impact=b.time}
-  b.stage=Math.min(2,Math.floor(b.locks/2));b.cycle-=b.period;b.answer=false;b.last=0;
-  b.period=5.2-.59*b.stage-.36*b.load;
-  // Alternate large epoch excursions with short ones. The underlying
-  // palaeogeographic raster is always the same 15 Ma reference.
+  if(!b.answer){
+   b.chain=0;b.last=b.evaded>=.86?2:-2;b.impact=b.time;b.hit=[2.61,0,0];
+   b.health=clamp(b.health-(.23+.105*b.load)*(1-b.evaded)*(1-(b.style===4?.75:.52)*b.guard))
+  }else b.last=0;
+  b.stage=Math.min(2,Math.floor(b.locks/2)+Math.floor(b.rank/3));b.cycle-=b.period;b.answer=false;
+  if(b.rank>2&&!b.order)b.health=clamp(b.health-(b.foe===1?.055:.018));
+  b.guard=0;b.order=0;b.evaded=0;b.period=5.2-.59*b.stage-.36*b.load-.14*Math.min(b.rank,7)+.19*Math.sin(b.locks*2.2+b.trial);
+
   const span=b.stage===2?1000000:100000;
   const delta=(s.age>=16400000||s.age>13500000&&Math.sin(b.time*.49)<0?-1:1)*span;
   s.age+=delta;s.lastAge=s.age;s.epochShift=(s.age-b.age)/100000;

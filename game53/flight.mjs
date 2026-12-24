@@ -44,8 +44,14 @@ export function companionFlight(s,p,animal,j,t,dt,slotX,slotZ){
  if(s.crawling||s.iceBlocked||s.reserve||s.depth>4||p.oxygen<7){
   p.seenLaunch=s.breachCount;p.jumpAt=null;
  }else if(s.breachCount&&(p.seenLaunch??0)<s.breachCount&&s.seconds-s.lastLaunch<1.8){
-  p.seenLaunch=s.breachCount;p.jumpAt=s.lastLaunch+.115*(j+1)+.035*(animal.age%3);
-  p.power=s.launchPower;
+  p.seenLaunch=s.breachCount;
+  const range=Math.hypot(p.x,p.z),tick=Math.sin((j+7)*12.13+s.breachCount*5.01);
+  const readiness=.42*p.oxygen/100+.37*p.energy/100+.27*Math.exp(-range/12)
+    +.16*tick-.18*(animal.age<8)-.18*(p.prey>=0)+.12*(s.targetMember===j);
+  const ready=readiness>.65&&s.depth-p.y<3.6&&!p.flight&&t>=(p.restUntil||0)&&!s.encounter;
+  p.leapChoice=ready?(readiness>.88?'sync':'follow'):'hold';
+  p.jumpAt=ready?s.lastLaunch+(readiness>.88?0:.16+.036*range+.04*(j%3)):null;
+  p.power=clamp(s.launchPower*(.74+.26*readiness),0,1);
  }
  if(!p.flight&&p.jumpAt!=null&&t>=p.jumpAt&&t>=(p.restUntil||0)){
   const bearing=s.heading+Math.atan2(p.vz,Math.max(6,s.speed+p.vx));

@@ -1,3 +1,6 @@
+import {deltaField} from './river-network.mjs';
+import {arbors,oculus,shoalDream} from './memory-sea.mjs';
+import {finDecision} from './fin-policy.mjs';
 import {wakeAndEcho} from './efflux.mjs';
 import {createBiome} from './biome.mjs';
 import {createIce} from './ice-mesh.mjs';
@@ -6,6 +9,8 @@ import {outlineWaves,livingLight} from './ocean-life.mjs';
 // Antiterrastrae • pelagic scene. Geometry and surface patterns are generated locally.
 import {echoWorld,overTrench} from './ossuary.mjs';
 import * as T from '../design/megalodon/vendor/three.module.js';
+import {grove} from './banks.mjs';
+import {grade,jaws} from './echo-body.mjs';
 import {createVentField,waterProfile} from './vent-field.mjs';
 import {atmosphere,refraction} from './ocean-light.mjs';
 import {createGarden,createShoal,ancestralShoal,traces} from './life.mjs';
@@ -99,7 +104,7 @@ const fluke=[[0,-3.916,.276,.080,0],[.045,-4.028,.406,.093,-.001],[.13,-4.035,.4
  [.84,-4.487,.176,.045,-.044],[.94,-4.636,.086,.024,.003],[.989,-4.71,.024,.009,.062],[1,-4.704,.001,.001,.076]];
 const whaleVert=`
  // The cross-section basis follows the 44 arclength-constrained centres.
- uniform vec3 bones[44];uniform float t,phase,part,turn,skin,flipper,drive;
+ uniform vec3 bones[44];uniform float t,phase,part,turn,skin,flipper,drive,gape;
  varying vec3 p,n,w;
  vec3 bend(float u){
   float x=clamp(u*43.,0.,42.9999);
@@ -122,6 +127,7 @@ const whaleVert=`
   float cf=cos(feather),sf=sin(feather);
   mat3 frame=mat3(cf*tangent+sf*up,cf*up-sf*tangent,side);
   vec3 local=vec3(p.x-x0,p.yz),norm=normal;
+  if(part<.5)local.y-=gape*.46*max(p.x-1.92,0.)*(1.-smoothstep(-.25,-.041,p.y));
   float flank=smoothstep(.14,.44,rest)*(1.-smoothstep(.60,.96,rest));
   local.yz*=1.+(.005*sin(1.8*t+rest*5.)+.012*skin)*flank;
   if(part>.5&&part<1.5&&abs(p.z)<.30){
@@ -140,7 +146,14 @@ const whaleVert=`
   gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
  }`;
 const whaleFrag=common+`
- uniform float part,skin,crossing,podFade;varying vec3 p,n,w;
+ uniform float portrait,part,skin,crossing,podFade,ancient,echoReveal;
+ vec2 gradAt(vec2 q){float a=hash(q)*6.2831853;return vec2(cos(a),sin(a));}
+ float perlin(vec2 q){
+  vec2 a=floor(q),b=fract(q),w=b*b*b*(b*(6.*b-15.)+10.);
+  vec2 i=vec2(1.,0.),j=i.yx;
+  return mix(mix(dot(gradAt(a),b),dot(gradAt(a+i),b-i),w.x),mix(dot(gradAt(a+j),b-j),dot(gradAt(a+1.),b-1.),w.x),w.y);
+ }
+varying vec3 p,n,w;
  float ovoid(vec2 q,vec2 radius,float angle){
   float c=cos(angle),s=sin(angle);
   vec2 a=mat2(c,-s,s,c)*q/radius;
@@ -150,14 +163,18 @@ const whaleFrag=common+`
   vec3 N=normalize(n)*(gl_FrontFacing?1.:-1.);
   vec3 V=normalize(cameraPosition-w),L=normalize(vec3(.51,.92,-.27));
   float x=p.x,y=p.y,z=abs(p.z);
+  if(echoReveal>.01&&part<.5&&hash(floor(gl_FragCoord.xy))<echoReveal*smoothstep(-1.1,1.9,x))discard;
   float pale=0.,saddle=0.,iris=0.;
+  vec2 stroke=vec2(x+.24*z,y+.31*z);
+  float grain=.64*perlin(stroke*3.1)+.27*perlin(stroke*11.6)+.09*perlin(stroke*48.);
+  y+=grain*(.035+.055*ancient);
   if(part<.5){
    // Postocular marking, countershading, thoracic inset and upswept flank.
    float ey=ovoid(vec2(x-2.048,y-.209+.023*sin(6.*x)),vec2(.469,.168),-.31);
    float chin=-.161-.033*(3.35-x)-.41*smoothstep(.86,1.79,3.35-x);
    chin+=.19*smoothstep(1.61,2.32,3.35-x)+.28*smoothstep(1.,3.6,-x);
    float rump=ovoid(vec2(x+1.245,y+.30),vec2(.825,.172),-.39);
-   pale=max(ey,max((1.-smoothstep(chin-.009,chin+.009,y))*smoothstep(-3.36,-2.89,x),rump));
+   pale=max(ey,max((1.-smoothstep(chin-.034,chin+.034,y))*smoothstep(-3.36,-2.89,x),rump));
    saddle=ovoid(vec2(x+1.105,y-.438),vec2(.654,.229),-.41)
           *(1.-ovoid(vec2(x+.724,y-.291),vec2(.562,.207),-.28));
    // Dark jawline wraps around the rostrum, tapering under the eye.
@@ -178,6 +195,19 @@ const whaleFrag=common+`
   float striae=noise(vec2(x*6.8,(p.y+.34*z+.09*sin(x*2.))*88.));
   vec3 c=mix(dark,vec3(.345,.512,.546),saddle*(.62+.24*striae));
   c=mix(c,mix(vec3(.325,.574,.631),vec3(.965,.995,.963),.31*lit+.69*top),pale);
+  vec3 chilled=vec3(.51,.77,.98);
+  float rear=smoothstep(.6,4.,-x);
+  if(ancient>.0){
+   float sideBand=smoothstep(-.12,.14,y+.21+.18*cos(1.94*x)-.35*grain);
+   float cap=smoothstep(.29,.71,y+.14*grain);
+   float ivory=max(pale,saddle*.95);
+   if(part>.5&&y>.9)ivory=max(ivory,ovoid(vec2(x+.47,y-1.37),vec2(.17,.25),.52));
+   vec3 old=mix(vec3(.52,.29,.15),vec3(.038,.032,.044),sideBand);
+   old=mix(old,vec3(.51,.306,.169),cap*.83);
+   old=mix(old,vec3(1.,.858,.592),ivory);
+   c=mix(c,old*(.47+lit*.57+.43*grain+.18*striae)+.07*environment(reflect(-V,N),shafts),ancient);
+  }
+  c+=.084*grain*(.5+lit)+chilled*rear*(.18+.31*rim+.19*top);
   c+=vec3(.16,.30,.34)*pow(top,6.)*(.35+.57*shafts);
   c+=vec3(.54,.8,.86)*(.34*highlight+.20*rim+.12*caustic(w.xz*.49+w.y*.23)*top*top);
   // Wavelength-dependent caustics in body space and in water space.
@@ -225,6 +255,17 @@ const whaleFrag=common+`
   c=mix(c,water(w.y*.16),podFade);
 
   c+=echo*vec3(.67,.39,.16)*(.12+rim);
+  if(portrait>.0){
+   float contour=pow(1.-abs(dot(N,V)),2.);
+   float thread=.32*sin(1.6*x+t*.82)+.16*cos(z*3.2-t*1.31)+y*3.6;
+   float path=abs(sin(thread+.01*sin(x*13.)+.14*sin(t+x*3.)));
+   float streak=1.-smoothstep(.006,.029+fwidth(path),path);
+   vec3 silver=vec3(.011,.019,.026)+vec3(.29,.43,.48)*(pale*.91+saddle*.41+.34*top*top);
+   silver+=vec3(.29,.48,.55)*max(0.,N.y)*.24+vec3(.16,.44,.46)*contour;
+   if(part>.5)silver+=vec3(.09,.18,.19)*lit;
+   silver+=vec3(.5,1.,1.)*(smoothstep(.51,.85,contour)*1.6+streak*(.61+.14*sin(t+x))+.82*pow(contour,.9));
+   c=mix(c,silver,portrait);
+  }
   gl_FragColor=vec4(c,1.);
  }`;
 function makeOrca(uniforms){
@@ -260,7 +301,8 @@ function makeReef(U){
  }
  const bathy=new T.BufferAttribute(new Float32Array(g.attributes.position.count),1);g.setAttribute('bathy',bathy);
  const material=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:common+`
- attribute float bathy;uniform float floorGap,river;varying vec3 w;varying float pores;
+ ${deltaField}
+ uniform vec4 bankZone;attribute float bathy;uniform float floorGap,river;varying vec3 w;varying float pores;
  void main(){
   w=position;vec2 q=vec2(w.x+travel,w.z);
   float ridges=cloud(q*.072+31.);float rocks=cloud(q*.41);
@@ -273,14 +315,25 @@ function makeReef(U){
   pores=clamp(throat*(.43+.57*fault),0.,1.);
   float speedBend=clamp((oceanProfile.x-1450.)*.011+.8*abs(oceanProfile.y),.28,1.12);
   w.y+=(1.-smoothstep(21.,59.,length(w.xz)))*((.37-pores)*(.87+1.15*rift)+pow(fault,5.)*(.63+1.31*rift)*speedBend);
+  float platform=min(length(w.xz-vec2(-5.8,-4.5)),min(length(w.xz-vec2(4.7,-5.1)),length(w.xz-vec2(10.2,-12.4))));
+  w.y=mix(w.y,-floorGap+.075*(rocks-.5),rift*(1.-smoothstep(3.2,5.2,platform)));
   // A continuous wet corridor for the local shoal, including the outermost fins.
   w.y=min(w.y,-2.1+far*6.*smoothstep(18.,29.,length(w.xz)));
-  float bank=smoothstep(10.,18.,abs(w.z+1.9*sin(q.x*.092)));
-  w.y=mix(w.y,mix(-4.6+1.53*rocks,1.+depth+.68*rocks,bank),river);
-  w.y=min(w.y,mix(depth-.24,depth+1.5,river));
-  w.y=mix(w.y,max(w.y,depth+.21+2.21*rocks),shore*(1.-river)*smoothstep(11.,24.,-w.z));
+  float bankD=abs(w.z+1.9*sin(q.x*.092));
+  float bank=smoothstep(halfChannel*.77,halfChannel,bankD);
+  float chute=river>.5?creek(q):0.;
+  float scarp=mix(smoothstep(26.,54.,abs(w.z)),smoothstep(halfChannel+8.,halfChannel+28.,bankD),river);
+  float crags=1.-abs(2.*cloud(q*.087+1.39*rocks)-1.);
+  float ridge=pow(crags,2.)*(6.+15.*ridges)+3.2*rocks;
+  float floodplain=depth+.67+.65*rocks-.43*bankZone.y;
+  float rise=scarp*mix(1.8,ridge,bankZone.w*(bankZone.x==2.?.14:1.));
+  float channelBed=-floorGap+.28*(rocks-.5)+.08*sin(q.x*.51+q.y*.3);
+  float wetMargin=mix(floodplain+rise,depth-2.6,chute);
+  w.y=mix(w.y,mix(channelBed,wetMargin,bank),river);
+  w.y=min(w.y,mix(depth-.24,depth+1.5+rise,river));
+  w.y=mix(w.y,max(w.y,depth+.21+2.21*rocks+scarp*ridge),shore*(1.-river)*smoothstep(11.,24.,-w.z));
   // The intertidal bank rises behind the player. Keep the spine parallel to the sand.
-  w.y=mix(w.y,-.84-.066*w.z+.17*(rocks-.5)+smoothstep(3.,24.,-w.z)*1.23*rocks,crawl);
+  w.y=mix(w.y,-.84-.066*w.z+.17*(rocks-.5)+smoothstep(3.,24.,-w.z)*1.23*rocks+ridge*scarp*smoothstep(18.,31.,-w.z),crawl);
   gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
  }`,fragmentShader:common+`
  varying vec3 w;varying float pores;
@@ -319,6 +372,7 @@ function makeReef(U){
  const mesh=new T.Mesh(g,material);mesh.frustumCulled=false;
  let loc=[1e4,1e4],yaw=-1;
  return {mesh,update(s){
+  if(s.river)return;
   if(Math.abs(s.lon-loc[0])+Math.abs(s.lat-loc[1])<.06&&Math.abs(s.heading-yaw)<.13)return;
   loc=[s.lon,s.lat];yaw=s.heading;
   const c=Math.cos(yaw),si=Math.sin(yaw),z0=elevation(...loc),k=.017/Math.max(.28,Math.cos(s.lat*Math.PI/180));
@@ -331,7 +385,7 @@ function makeReef(U){
  }};
 }
 function particles(U,random){
- const count=matchMedia('(pointer:coarse)').matches?3900:6900,geo=new T.BufferGeometry(),a=[];
+ const count=matchMedia('(pointer:coarse)').matches?5200:10240,geo=new T.BufferGeometry(),a=[];
  for(let i=0;i<count;i++)a.push(random(),random(),random());
  geo.setAttribute('position',new T.Float32BufferAttribute(a,3));
  // Hardware bilinear filtering is linear in the two bytes of each component.
@@ -341,7 +395,7 @@ function particles(U,random){
  U.wakeField={value:atlas};U.wakeSize={value:v3(flow.width,flow.height,flow.frames)};
  U.wakeScale={value:flow.scale};U.flukeBasis={value:new T.Matrix3()};U.wakePower={value:0};
  const m=new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:common+`
- uniform float pixel,breath,crossing,floorGap,cloak;uniform vec3 bones[44];varying float alpha,glow,kind,twist;
+ uniform vec4 spray;uniform float pixel,breath,crossing,floorGap,cloak;uniform vec3 bones[44];varying float alpha,glow,kind,twist;varying vec3 mist;
  uniform vec3 tail,wakeSize,vent;uniform mat3 flukeBasis;
  uniform float wakeScale,wakePower;uniform sampler2D wakeField;
  vec2 readWake(vec2 pos,float layer){
@@ -362,7 +416,7 @@ function particles(U,random){
   return delta;
  }
  void main(){
-  vec3 seed=position;float r=hash(seed.xy);
+  mist=vec3(0.);vec3 seed=position;float r=hash(seed.xy);
   // Marine snow settles slowly. Bubbles rise and sediment entrained near
   // the floor is most visible on a shelf. Drift is integrated, never v(t)*t.
   kind=r>.78?1.:r<.22?2.:0.;
@@ -389,11 +443,20 @@ function particles(U,random){
   }
   glow=step(.88,r);
   if(seed.y>.92){
-   kind=1.;
-   float u=fract(seed.x+t*(.44+.34*r));
-   float bloom=sin(1.57*u);
-   p=vent+vec3(-.69*u*u+(r-.5)*bloom*1.24,2.27*(u*1.96-1.21*u*u),1.37*(seed.z-.5)*bloom);
-   alpha=breath*(1.-u)*.88;glow=1.;
+   kind=4.;
+   float drop=smoothstep(.59,.91,r);
+   float u=fract(seed.x+t*(.55+.22*r+.16*drop));
+   float theta=6.283185*seed.z+2.*u+.74*sin(6.*u+t);
+   float spread=pow(u,.81)*(.34+1.14*r+.41*spray.z);
+   p=vent+vec3(cos(theta)*spread-.45*u*u,u*(5.13-3.22*u-2.09*u*drop),sin(theta)*spread);
+   p.xz+=windSea.xy*u*u*(.6+3.5*spray.z);
+   p.y+=u*.24*sin(theta*4.+t*3.);
+   float a=dot(normalize(p-cameraPosition),normalize(vec3(-.52,-.18-.83*sun,.47)));
+   float arc=exp(-pow(abs(a-.744)*20.,2.))*sun*(1.-.88*spray.y);
+   vec3 spec=.54+.46*cos(6.283*(vec3(.0,.67,.34)+clamp((a-.693)*9.,0.,1.)));
+   mist=mix(vec3(.68,.83,.93),1.8*spec,arc);
+   alpha=breath*(1.-u)*(.39+.14*spray.x+.14*(1.-spray.w)+.31*drop)*smoothstep(depth-.05,depth+.12,p.y);
+   glow=.84;
   }else if(seed.y>.865&&crossing>.01){
    kind=1.;float age=fract(seed.x+t*(.49+r*.17));
    float side=seed.z<.5?-1.:1.;
@@ -441,12 +504,13 @@ function particles(U,random){
   vec4 view=modelViewMatrix*vec4(p,1.);
   alpha*=smoothstep(.33,1.80,-view.z)*exp(.023*view.z);
   gl_Position=projectionMatrix*view;
-  gl_PointSize=pixel*clamp((1.+r*2.7+glow*2.8)*11./max(.3,-view.z),.85,10.5);
+  gl_PointSize=(kind==4.?mix(4.6,.85,smoothstep(.55,.88,r)):1.)*pixel*clamp((1.+r*2.7+glow*2.8)*11./max(.3,-view.z),.85,10.5);
  }`,fragmentShader:`
- varying float alpha,glow,kind,twist;
+ varying float alpha,glow,kind,twist;varying vec3 mist;
  void main(){vec2 v=gl_PointCoord-.5;float f=length(v);float kernel=(1.-smoothstep(.015,.29,f))+.22*(1.-smoothstep(.1,.5,f));
   vec3 tint=mix(vec3(.43,.76,.81),vec3(.75,.93,.92),glow);
-  if(kind==1.){
+  if(kind==4.){tint=mist;kernel=.4*exp(-17.*f*f);}
+  else if(kind==1.){
    float rim=exp(-72.*abs(f-.294));
    kernel=.18*kernel+rim*.66+exp(-178.*dot(v+vec2(.091,.13),v+vec2(.091,.13)));
   }else if(kind==3.){
@@ -463,16 +527,16 @@ function particles(U,random){
  const obj=new T.Points(geo,m);obj.frustumCulled=false;return obj;
 }
 function poseUniforms(base,fade=0){
- return {...base,bones:{value:Array.from({length:44},()=>v3())},drive:{value:1},turn:{value:0},flipper:{value:0},phase:{value:0},skin:{value:0},podFade:{value:fade}};
+ return {...base,gape:{value:0},echoReveal:{value:0},bones:{value:Array.from({length:44},()=>v3())},drive:{value:1},turn:{value:0},flipper:{value:0},phase:{value:0},skin:{value:0},podFade:{value:fade}};
 }
 const neutral=v3(0,1,0);
-export function createScene(canvas){
+export function createScene(canvas,{master=false}={}){
  const options={antialias:false,alpha:false,powerPreference:'high-performance'};
  const context=canvas.getContext('webgl2',options);
  if(!context||context.isContextLost())throw new Error('WebGL2 unavailable');
  const renderer=new T.WebGLRenderer({canvas,context,...options});
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.05,180);
- const U={focusDistance:{value:0},edgeBloom:{value:0},airHeight:{value:0},optic:{value:new T.Vector2()},oceanProfile:{value:new T.Vector4()},aperture:{value:new T.Vector4(-3,-3,.05,0)},disk:{value:new T.Vector4()},currentLocal:{value:v3()},melt:{value:0},emerge:{value:0},basis:{value:new T.Matrix3()},tail:{value:v3()},vent:{value:v3()},hull:{value:new T.Vector2()},spout:{value:new T.Vector2()}};
+ const U={halfChannel:{value:24},bankZone:{value:new T.Vector4()},ancient:{value:0},spray:{value:new T.Vector4()},portrait:{value:0},focusDistance:{value:0},edgeBloom:{value:0},airHeight:{value:0},optic:{value:new T.Vector2()},oceanProfile:{value:new T.Vector4()},aperture:{value:new T.Vector4(-3,-3,.05,0)},disk:{value:new T.Vector4()},currentLocal:{value:v3()},melt:{value:0},emerge:{value:0},basis:{value:new T.Matrix3()},tail:{value:v3()},vent:{value:v3()},hull:{value:new T.Vector2()},spout:{value:new T.Vector2()}};
  for(const k of ['t','travel','depth','echo','drift','shade','aspect','angle','pixel','breath','floorGap','sun','ping','hit','deep','kelp','turn','flipper','river','crystals','crossing','viewAngle','waterline','rift','gravity','shore','splash'])U[k]={value:0};
  U.windSea={value:new T.Vector4(1,0,.12,.24)};
  U.stormBand={value:new T.Vector4()};U.waterDrift={value:new T.Vector4()};
@@ -482,7 +546,8 @@ export function createScene(canvas){
  const animal=makeOrca(U),reef=makeReef(U),shoal=createShoal(U,random,common),forest=createGarden(U,random,common),past=ancestralShoal(U,common),wake=traces(U,common);
  const lens=refraction(U,renderer,common),updateLens=createVentField(U);
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
- scene.add(atmosphere(U,common),reef.mesh,shoal.mesh,animal,particles(U,random),forest,past.group,wake);
+ const snow=particles(U,random);let density=1;
+ scene.add(atmosphere(U,common),reef.mesh,shoal.mesh,animal,snow,forest,past.group,wake);
  // Geometry is shared across the pod, with independent skinning transforms for each whale.
  const ice=createIce(scene),originalFin=animal.children[1].geometry;
  const fins=profiles.map(profile=>{
@@ -502,7 +567,10 @@ export function createScene(canvas){
   const local=poseUniforms(U,.27+.042*j),obj=animal.clone();
   obj.traverse(o=>{if(o.material?.isShaderMaterial){const src=o.material;o.material=new T.ShaderMaterial({
    uniforms:{...local,part:src.uniforms.part},side:T.DoubleSide,vertexShader:src.vertexShader,fragmentShader:src.fragmentShader})}});
-  identity(obj,j);scene.add(obj);return {obj,local};
+  const pupils=obj.children.filter(m=>m.name==='iris');
+  pupils.forEach(m=>m.material=m.material.clone());
+  const pulse=oculus(obj,pupils,local);
+  identity(obj,j);scene.add(obj);return {obj,local,pupils,pulse};
  });
  const shell=[...animal.children],ribbon=nerveRibbon(U,common),world=pelagic(U,common),head=v3();
  animal.add(ribbon);scene.add(world.group);
@@ -510,11 +578,26 @@ export function createScene(canvas){
  const waves=outlineWaves(renderer,scene,camera,canvas,shell);
  U.stir={value:0};
 
+ const banks=grove(U);scene.add(banks.group);
  const biome=createBiome(U,common);scene.add(biome.group);
  const plankton=livingLight(U,random);scene.add(plankton);
- const efflux=wakeAndEcho(U,animal,paddle,curve);scene.add(efflux.group);
+ const efflux=wakeAndEcho(U,animal,paddle,curve,dorsal);scene.add(efflux.group);
 
  const eyes=shell.filter(obj=>obj.name==='iris'),glints=shell.filter(obj=>obj.name==='glint');
+ const glimmer=oculus(animal,eyes,U);
+ const mouth=jaws();animal.add(mouth.rig);
+ const web=arbors();scene.add(web.root);
+ let memory,recallAge=0;
+ function dream(){
+  const set=new T.Scene(),herd=[],swarm=shoalDream();
+  set.add(swarm.g);
+  for(let i=0;i<2;i++){
+   const local=poseUniforms(U),obj=makeOrca(local);
+   herd.push({obj,local});set.add(obj);
+   if(!i)oculus(obj,obj.children.filter(m=>m.name==='iris'),local)({sonar:0},1,canvas.height);
+  }
+  return {set,swarm,herd};
+ }
  const nightEye=new T.Color(0x197ca4),darkEye=new T.Color(0x010b11),redEye=new T.Color(0xff1239),roseEye=new T.Color(0xff69be);
  for(const iris of eyes){iris.material=iris.material.clone();iris.userData.rim=Math.abs(iris.position.z)}
  let eyeHeat=0;
@@ -532,12 +615,32 @@ export function createScene(canvas){
   if(w!==width||h!==height){
    width=w;height=h;
    const budget=w<630?1120000:2310000;
-   const pixel=Math.min(window.devicePixelRatio||1,1.76,Math.sqrt(budget/(w*h)));
+   const pixel=master?1:Math.min(window.devicePixelRatio||1,1.76,Math.sqrt(budget/(w*h)));
    renderer.setPixelRatio(pixel);renderer.setSize(w,h,false);lens.resize(canvas.width,canvas.height);
    camera.aspect=w/h;camera.updateProjectionMatrix();U.aspect.value=camera.aspect;U.pixel.value=pixel;
   }
   const time=s.time??s.seconds,turn=s.turn||0,roll=Number.isFinite(s.roll)?s.roll:0;
   const sun=clamp(s.sun??.98,0,1),cross=1-clamp((s.depth-.055)/1.71,0,1);
+  canvas.dataset.rollAngle=roll.toFixed(3);
+  U.portrait.value=0;
+  if(s.memoryShot!=null){
+   if(!memory)memory=dream();
+   const {set,swarm,herd}=memory,t=s.memoryShot;
+   U.t.value=t;U.portrait.value=1;U.shade.value=.36;U.ping.value=99;
+   swarm.U.clock.value=t;swarm.U.ratio.value=w/h;swarm.U.px.value=h/780;
+   const yaw=-.58+.065*t;
+   camera.position.set(.16+8.87*Math.sin(yaw),.59+.28*Math.sin(t),8.87*Math.cos(yaw));
+   camera.lookAt(.18+.094*t,.14+.05*Math.sin(t),0);
+   for(let i=0;i<2;i++){
+    const {local,obj}=herd[i],phase=2.07*t+1.01+i*2.;
+    local.phase.value=phase;local.drive.value=.88;
+    fitSpine({...s,phase,turn:.18*Math.sin(t*.8+i),amplitude:.049},local.bones.value);
+    obj.rotation.set(.03+.094*Math.sin(.74*t+i),-.13*i,.042*Math.cos(t+i));
+    obj.position.set(i?4.36+.4*t:0,i?1.88+.24*Math.sin(t):-.07+.072*Math.sin(t*1.2),i?-1.2:0);
+    obj.scale.setScalar(i?.414:1);
+   }
+   renderer.setRenderTarget(null);renderer.render(set,camera);return
+  }
   const profile=waterProfile(s);
   U.oceanProfile.value.set(profile.speed,profile.gradient,profile.density,profile.silt);
   U.currentLocal.value.set((s.lon||0)*.004,(s.lat||0)*.006,s.flow||0);
@@ -550,7 +653,7 @@ export function createScene(canvas){
   U.drift.value=s.flow||0;U.breath.value=s.breathing?Math.sin(Math.PI*clamp((s.breathTimer??1.2)/2.4,0,1)):0;
   U.ping.value=(s.sonar>=0&&s.sonar<3.1)?s.sonar:99;
   U.hit.value=clamp(s.hit||0,0,1);U.deep.value=s.deep||s.depth>=700?1:0;
-  U.rift.value=clamp((s.depth-2300)/180,0,1);
+  U.rift.value=(s.bottom-s.depth<=65&&!s.river)?clamp((s.depth-2300)/180,0,1):0;
   U.gravity.value=s.singularity??U.rift.value;
   U.splash.value=s.splash||0;U.shore.value=s.river?1:(s.shore||0);
   U.crawl.value=s.crawling?1:0;
@@ -559,7 +662,8 @@ export function createScene(canvas){
   U.crystals.value=clamp(s.crystals||0,0,1);U.river.value=s.river?1:0;
   mode+=(+!!s.rewind-mode)*(1-Math.exp(-dt*6));U.echo.value=mode;
   U.floorGap.value=clamp(3.7+1.12*Math.log1p(Math.max(0,(s.bottom??80)-s.depth)),3.8,12.9);
-  if(s.river)U.floorGap.value=4.4;
+  U.halfChannel.value=s.channelHalf||24;
+  if(s.river)U.floorGap.value=Math.max(1,s.bottom-s.depth);
   U.drive.value=clamp(s.amplitude/.058,.25,1.45);fitSpine(s,U.bones.value);
   reef.update(s);shoal.update(s);past.update(s);forest.visible=U.kelp.value>.045&&!s.deep;
   const view=Number(s.view)||0;
@@ -568,13 +672,14 @@ export function createScene(canvas){
   U.stir.value=Math.min(4,.51+s.speed*.22+(s.hit||0));
   const duel=!!s.encounter&&!s.encounter.result;
   const urgent=duel||s.emotion==='alert'||s.emotion!=='rose'&&(s.burst>0||s.charge>0||s.airHeight>.01||s.oxygen<20||s.hit>.25||s.hunt);
-  const vivid=s.emotion==='rose'||s.evolved||s.auto;
-  const eyeTarget=s.emotion==='off'?0:urgent?1:vivid?.92:0;
+  const vivid=s.emotion==='rose';
+  grade(s,dt);U.ancient.value=s.ancientSkin?1:0;
+  const eyeTarget=s.emotion==='off'?0:vivid?.92:1;
   eyeHeat+=(eyeTarget-eyeHeat)*(1-Math.exp(-dt*(eyeTarget>eyeHeat?11:3)));
   const aperture=clamp(.33+.62*(1-U.shade.value)+.06*Math.sin(time*1.7),.27,1);
   const blink=reduced.matches?1:1-.88*Math.pow(Math.max(0,Math.sin(time*.87)),135);
   for(const iris of eyes){
-   iris.material.color.copy(darkEye).lerp(urgent?redEye:roseEye,eyeHeat);
+   iris.material.color.copy(darkEye).lerp(vivid?roseEye:redEye.fromArray(s.readings[0].rgb),eyeHeat);
    iris.scale.set(1.2+eyeHeat*.45,(.63+.57*aperture)*blink,.79+.24*eyeHeat);
    if(!eyeTarget)iris.material.color.lerp(nightEye,aperture*.82);
    iris.position.y=.014+U.bones.value[4].y;
@@ -583,12 +688,20 @@ export function createScene(canvas){
   for(const g of glints){
    g.position.y=.026+U.bones.value[4].y;g.position.z=Math.sign(g.position.z)*g.userData.rim+U.bones.value[4].z;g.scale.setScalar(blink);
   }
-  canvas.dataset.iris=eyeTarget?(urgent?'red':'pink'):s.depth>180?'dark':'natural';
+  canvas.dataset.iris=eyeTarget?(vivid?'pink':s.readings[0].red<34?'blue':s.readings[0].red<67?'violet':'red'):'off';
   s.irisState=blink<.46?0:urgent?3:s.depth>180?2:1;s.pupil=aperture*blink;
-  const inspect=s.layer>0||s.species>0;
-  if(inspect)needAnatomy();
-  for(const obj of shell)obj.visible=!(anatomy&&inspect);
-  if(anatomy){anatomy.group.visible=inspect;if(inspect)anatomy.update(s)}
+  glimmer(s,blink,canvas.height,s.readings[0].rgb);
+  const b=s.encounter,contact=s.eco.lastCaught;
+  const since=Math.min(time-(s.xrayAt??-10),s.hunt&&s.fishScan?.hits?.length&&s.time-s.fishScan.time<1.58?s.time-s.fishScan.time:10,contact?.by===-1?time-contact.clock:10,duel?b.time-b.shot:10);
+  const flash=since>=0&&since<1.58?Math.min(1,since*7,(1.58-since)*2.4):0;
+  const bite=flash*Math.min(1,Math.max(0,(since-.12)*2.35),Math.max(0,(.81-since)*14));
+  U.echoReveal.value=flash;U.gape.value=bite;
+  mouth.rig.position.y=-.093+U.bones.value[4].y;mouth.rig.position.z=U.bones.value[4].z;
+  mouth.set(flash,bite);canvas.dataset.jaw=bite>.5?'open':flash?'scan':'rest';
+  const inspect=s.layer>0||s.species>0||flash>0;
+  if(inspect||duel||s.hunt)needAnatomy();
+  for(const obj of shell)obj.visible=!(anatomy&&inspect)||!!(flash&&!s.layer&&!s.species);
+  if(anatomy){anatomy.group.visible=inspect;if(inspect)anatomy.update(flash?{...s,layer:2}:s)}
   ribbon.visible=mode>.01||s.deep||s.hit>.05;
   animal.rotation.order='YZX';
   const breath=s.breathing?Math.sin(Math.PI*clamp((s.breathTimer??0)/2.4,0,1)):0;
@@ -607,6 +720,9 @@ export function createScene(canvas){
   for(let j=0;j<school.length;j++){
    const {obj,local}=school[j];obj.visible=!!s.pod&&!s.crawling&&!!s.eco?.pod[j];identity(obj,s.controlled===j?-1:j);
    if(!obj.visible)continue;
+   const rgb=s.readings[j+1].rgb;
+   for(const eye of school[j].pupils)eye.material.color.fromArray(s.emotion==='off'?[.002,.01,.024]:s.emotion==='rose'?[1,.18,.5]:rgb);
+   school[j].pulse({emotion:s.emotion},.89,canvas.height*.63,rgb);
    const phase=s.phase-time*.23+j*1.538+Math.sin(time*.43+j)*1.1;
    local.phase.value=phase;local.skin.value=U.skin.value*.6;
    const pose={...s,phase,amplitude:s.amplitude*(.87+.05*(j%4)),turn:.36*Math.sin(.4*time+j)};
@@ -654,9 +770,9 @@ export function createScene(canvas){
   if(view!==2&&s.follow&&school[s.targetMember]?.obj.visible)focus.lerp(school[s.targetMember].obj.position,.40);
   if(duel&&view!==2){
    const az=s.orbit?.[0]||0,el=clamp(s.orbit?.[1]||.08,-.3,.75);
-   const dist=Math.max(15,34/camera.aspect);
+   const dist=Math.max(17.9,40/camera.aspect)*(1+.04*Math.sin(time*1.4));
    const mix=s.encounterBlend??1;
-   const centre=v3(5.72,.12,-1.05);
+   const centre=v3(s.encounter.x*.51,.46+.25*s.encounter.y,.41*s.encounter.z);
    focus.lerp(centre,mix);
    eye.lerp(v3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(dist).add(centre),mix);
   }
@@ -668,6 +784,7 @@ export function createScene(canvas){
    eye.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(dist).add(focus);
    camera.up.set(0,1,0);
   }
+  if(s.cameraFrame){eye.fromArray(s.cameraFrame.eye);focus.fromArray(s.cameraFrame.focus);}
   camera.position.copy(eye);camera.lookAt(focus);camera.updateMatrixWorld();
   U.basis.value.setFromMatrix4(camera.matrixWorld);
   U.optic.value.set(eye.y-(s.depth+.16),2./camera.projectionMatrix.elements[5]);
@@ -691,6 +808,10 @@ export function createScene(canvas){
   U.melt.value=dissolve*(reduced.matches?.36:1.);
   if(inspecting){U.melt.value=0;U.aperture.value.w=0}
   const climate=lens.weather(s,dt,reduced.matches);
+  density=master?1:clamp(density+(dt>0.034?-.016:dt<.021?.006:0),.48,1);
+  const count=Math.floor(density*snow.geometry.attributes.position.count);
+  snow.geometry.setDrawRange(0,count);canvas.dataset.particles=count;
+  U.spray.value.set(climate.rain||0,climate.cloud||0,clamp(climate.ocean.wind/24,0,1),Math.max(0,s.envTemp??14)/30);
   const c=climate.ocean,si=Math.sin(s.heading||0),co=Math.cos(s.heading||0);
   const speed=Math.max(.001,c.wind);
   U.windSea.value.set((si*c.we+co*c.wn)/speed,(co*c.we-si*c.wn)/speed,c.rough,Math.min(1.35,c.height*.26)*(reduced.matches?.45:1));
@@ -702,7 +823,13 @@ export function createScene(canvas){
   canvas.dataset.flowCloak=U.cloak.value>.05?'active':'off';
   canvas.dataset.aurora=climate.aurora>.04?'visible':'quiet';
   waves.draw(s,dt,reduced.matches,inspecting);
-  ice.update(s);biome.update(s);efflux.update(s,head,dt);
+  s.finActive=finDecision(s);canvas.dataset.finWake=s.finActive?[s.dorsalTrace!==false?'dorsal':'',s.pectoralTrace!==false?'pectoral':''].filter(Boolean).join('+'):'off';
+  recallAge=s.rewind?recallAge+dt:0;
+  const duelAge=duel?s.encounter.time-s.encounter.impact:20;
+  const neural=s.flashback??Math.max(mode*(.68+.27*Math.sin(1.33*recallAge)),duel&&duelAge>=0?Math.exp(-1.5*duelAge):0);
+  web.run(neural*(reduced.matches?.16:1),s.filmtime??(s.rewind?recallAge*2.2:time),duel?4.15:1.,.23,canvas.height);
+  canvas.dataset.neural=web.root.visible?'echo':'idle';
+  ice.update(s);banks.update(s);biome.update(s);efflux.update(s,head,dt);
   if(duel)past.group.visible=false;
   U.edgeBloom.value=reduced.matches?0:duel?.82:s.dashing?.65:s.flowView?.52:.12;
   U.focusDistance.value=s.focalMetres||0;
@@ -734,5 +861,5 @@ export function createScene(canvas){
  }
  function setZoom(value){camera.zoom=clamp(Number(value)||1,.72,2.8);camera.updateProjectionMatrix();return camera.zoom}
  return {render,fish:shoal.school,memberScreen,poreScreen,setZoom,screenPoint,emitter:()=>({x:head.x,y:head.y,z:head.z}),
-  dispose(){closed=true;waves.dispose();scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});U.wakeField.value.dispose();lens.dispose();renderer.dispose()}};
+  dispose(){closed=true;memory?.set.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});waves.dispose();scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});U.wakeField.value.dispose();lens.dispose();renderer.dispose()}};
 }

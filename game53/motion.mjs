@@ -136,8 +136,8 @@ export function step(s,dt,input={},env={}){
   // Exact critically-damped update for a piecewise constant target bank.
   const bank=clamp(Math.atan(.76*s.speed*yawRate/9.81),-.42,.42)+.136*s.turn;
   const target=(s.inverted?Math.PI:0)+clamp(1.38*(input.roll||0)+bank+(s.burst?.145*Math.sin(2*s.phase):0),-1.64,1.64);
-  if(flying){
-   const desired=(input.roll||0)*5.3+.68*s.turn;
+  if(flying||input.continuous){
+   const desired=(input.roll||0)*(flying?5.3:3.25)+.68*s.turn;
    const prev=s.rollRate;s.rollRate=near(prev,desired,10,h);
    s.roll+=(prev+s.rollRate)*.5*h;
   }else{

@@ -44,6 +44,8 @@ export function roster(s){
   const action=me?s.airHeight>0?'腾跃':s.crawling?'挪动':s.breathing?'换气':s.reserve?'紧急上浮':s.burst?'冲刺':s.charge?'蓄力':s.hunt?'围猎':s.collect?'采集':s.auto?'自动巡游':s.follow?'跟随':'巡游':p.activity;
   const z=me?s.depth:Math.max(0,s.depth-p.y-p.leap),speed=me?s.speed:p.speed;
   const stats=[me?'主控':titles[p.role],action,(me?s.oxygen:p.oxygen).toFixed(0)+'% 氧气',z.toFixed(1)+' m 深',speed.toFixed(1)+' m/s'];
+  if(s.readings?.[j+1])stats.push('R '+s.readings[j+1].red+' / 100');
+  if(p?.leapChoice)stats.push(p.leapChoice);
   const arc=me?s.flight:p.flight,previous=me?s.lastArc:p.lastArc;
   stats.push('跃出 '+(me?s.pilotLaunches||0:p.launches||0)+' 次');
   if(arc)stats.push('离水 '+arc.y.toFixed(1)+' m','航向 '+Math.round(arc.heading*180/Math.PI)%360+'°');

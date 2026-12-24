@@ -1,5 +1,7 @@
 import {acousticOutput} from './soundscape.mjs';
-import {fire} from './confrontation.mjs';
+import {installArch} from './lineage.mjs';
+let arch;
+import {fire,flank} from './confrontation.mjs';
 let monitorSea;
 import {installSchool} from './sea-school.mjs';
 let fieldSchool;
@@ -76,6 +78,40 @@ function up(k,cancel=false){
  if(!cancel&&spaceDown>=0&&performance.now()-spaceDown<holdThreshold&&!paused())breatheOnce=true;
  spaceDown=-1;
 }
+let spin=0,arc=null;
+function barrel(dir){
+ active();spin=spin?0:dir;$('sea').dataset.roll=String(spin);
+ notice(spin?'K  ·  '+(spin<0?'↺':'↻')+'  ∞':'K  ·  —');
+}
+const seaGesture=$('sea');
+seaGesture.addEventListener('pointerdown',e=>{
+ arc=started&&!paused()&&e.isPrimary&&e.pointerType==='touch'?
+ {id:e.pointerId,start:performance.now(),points:[[e.clientX,e.clientY]],orbit:voyage.s.orbit?.slice(),view:voyage.s.view}:null;
+},true);
+seaGesture.addEventListener('pointermove',e=>{
+ if(!arc||arc.id!==e.pointerId)return;
+ const a=arc.points,[x,y]=a.at(-1);
+ if(Math.hypot(x-e.clientX,y-e.clientY)>3)a.push([e.clientX,e.clientY]);
+},true);
+seaGesture.addEventListener('pointercancel',()=>arc=null,true);
+seaGesture.addEventListener('pointerup',e=>{
+ const track=arc;arc=null;
+ if(!track||e.pointerId!==track.id||paused()||performance.now()-track.start>2400)return;
+ const a=track.points;if(a.length<11)return;
+ const X=a.map(p=>p[0]),Y=a.map(p=>p[1]);
+ const w=Math.max(...X)-Math.min(...X),h=Math.max(...Y)-Math.min(...Y);
+ if(Math.min(w,h)<52||Math.min(w,h)/Math.max(w,h)<.47)return;
+ const x=Math.min(...X)+w/2,y=Math.min(...Y)+h/2;
+ let turn=0,total=0,prev=null;
+ for(const [u,v] of a){
+  const d=Math.atan2(v-y,u-x);
+  if(prev!==null){const angle=Math.atan2(Math.sin(d-prev),Math.cos(d-prev));turn+=angle;total+=Math.abs(angle)}
+  prev=d;
+ }
+ if(Math.abs(turn)>5.3&&Math.abs(turn)>.84*total){
+  barrel(Math.sign(turn));if(track.orbit)voyage.s.orbit=track.orbit;voyage.s.view=track.view;
+ }
+},true);
 function down(k){
  if(!started||paused())return;
  const t=performance.now();active();
@@ -92,10 +128,12 @@ window.onkeydown=e=>{
  if(paused()||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
  if(!started){if(e.code==='Enter'&&!e.repeat&&document.activeElement===document.body)$('dive').click();return}
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
+ if(e.code==='KeyK'){e.preventDefault();if(!e.repeat)barrel(e.shiftKey?-1:1);return}
+ if(e.code==='KeyX'&&voyage.s.encounter){if(!e.repeat)$('flank').click();return}
  if(e.code==='KeyZ'&&voyage.s.encounter){if(!e.repeat)$('counter').click();return}
  if(!e.repeat)down(e.code);
 };
-window.onkeyup=e=>up(e.code);window.onblur=release;
+window.onkeyup=e=>up(e.code);window.onblur=()=>{release();spin=0;seaGesture.dataset.roll='0';arc=null};
 document.addEventListener('visibilitychange',()=>{release();last=performance.now();if(ctx){if(document.hidden)ctx.suspend();else if(started)ctx.resume()}});
 for(const b of document.querySelectorAll('[data-key]')){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);down(b.dataset.key)};
@@ -115,11 +153,11 @@ function tick(now){
  if(!paused()&&!document.hidden){
   if(keys.size)active();
   const is=(a,b)=>keys.has(a)||keys.has(b),s=voyage.s;
-  voyage.tick(dt,{...channel.inputs(),breach,up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('KeyH'),breatheOnce,dash:spaceDown>=0&&keys.has('Space')&&now-spaceDown>=holdThreshold,charge:is('ShiftLeft','ShiftRight'),roll:Number(keys.has('KeyE'))-Number(keys.has('KeyQ')),idle:Math.max(0,(now-lastAction)/1000)});
+  voyage.tick(dt,{...channel.inputs(),breach,up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('KeyH'),breatheOnce,dash:spaceDown>=0&&keys.has('Space')&&now-spaceDown>=holdThreshold,charge:is('ShiftLeft','ShiftRight'),continuous:spin,roll:spin||(Number(keys.has('KeyE'))-Number(keys.has('KeyQ'))),idle:Math.max(0,(now-lastAction)/1000)});
   breach=false;breatheOnce=false;preferences();senses.update();flightHud(s);
   scene.render(s,dt,s.trail);
   if(!muted)monitorSea?.(s);
-  fieldSchool(now);channel.update(now);coach.tick();updateMusic(ctx,bus,s,!muted);drawNoetic?.(now);
+  fieldSchool(now);arch.tick(now);channel.update(now);coach.tick();updateMusic(ctx,bus,s,!muted);drawNoetic?.(now);
   const lens=s.lensField;
   if(ctx&&mediumGain){
    const a=lens?.absorb||0;
@@ -143,7 +181,7 @@ function tick(now){
 $('home').onclick=()=>{started=false;release();channel.hide();$('senses').hidden=true;$('opening').hidden=false;$('hud').hidden=true;$('opening').classList.remove('leaving');show('enter','继续游动');sound()};
 $('dive').onclick=()=>{
  if(!grounded){location.reload();return}
- if(started)return;started=true;$('senses').hidden=false;active();last=lastAction;
+ if(started)return;started=true;arch.enter();$('senses').hidden=false;active();last=lastAction;
  $('dive').blur();$('opening').classList.add('leaving');$('hud').hidden=false;
  setTimeout(()=>{if(started)$('opening').hidden=true},1100);requestAnimationFrame(tick);
  try{sound();ping()}catch{muted=true;show('sound','海声 关')}
@@ -151,12 +189,14 @@ $('dive').onclick=()=>{
 async function init(){
  setupEvolutionLab();setupHistology();
  const ocean=loadOcean();
- await ocean;$('loading').value=1;show('ready','已载入 6,485,401 个古地形节点');voyage=createVoyage();fieldSchool=installSchool(voyage,open);
+ await ocean;$('loading').value=1;show('ready','已载入 6,485,401 个古地形节点');voyage=createVoyage();fieldSchool=installSchool(voyage,open);arch=installArch(voyage,open);
+ $('flank').onclick=()=>{if(started&&!paused()&&flank(voyage.s)){active();senses.pulse()}};
+
  $('counter').onclick=()=>{
   if(!started||paused())return;
   active();
   const s=voyage.s;
-  if(s.encounter?.result){s.encounter=null;s.epochShift=0;s.nextJump=s.time+6;return}
+  if(s.encounter?.result){arch.finish();return}
   if(fire(s))senses.pulse()
  };installMap(voyage,open,notice,ping);
  preferences();$('loading').value=2;show('enter','准备下潜');

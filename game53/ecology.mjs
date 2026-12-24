@@ -1,7 +1,7 @@
 // Animals inhabit a small player-centred volume, in metres. The voyage stores
 // immutable versions at 10 Hz. Restoring a snapshot also restores the policy
 // and random stream, so predictions from the abandoned future cannot leak in.
-import {prepareForage,fishKind} from './forage.mjs';
+import {prepareForage,fishKind,riverHabitat} from './forage.mjs';
 export const fishCount=124;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),roles=['scout','flank','herd'];
 const origins=[[7,1.3,-7],[2,-.9,-10],[12,1.3,4],[15,.4,-4]];
@@ -47,13 +47,14 @@ function centres({fish,absent}){
 }
 // Keep the full fish (including a rotating forked tail) in the wet volume.
 // Local coordinates are referenced to the sea, never to the airborne animal.
-// The central reef is capped at -2.1 m in scene.mjs and river banks start
-// 5 m from this same winding centreline. Larger fish also check their full body radius in fishTraits.
+// Stay inside the central river channel before its shallows start. The bed
+// follows true depth, with room for relief and for a turning tail.
 export function fishWater(s){
  const travel=(s.distance??(s.time??s.seconds??0)*(s.speed||0))/(s.travelScale||1);
  const bottom=s.bottom??4000,depth=s.depth??0;
- const high=Math.min(7,depth-.75),low=Math.max(s.river?-2.62:-1.67,depth-bottom+.52);
- return {travel,low,high,wet:!s.crawling&&high>low+.08,river:s.river,shore:s.shore>0};
+ const high=Math.min(7,depth-.75),low=s.river?Math.max(-8,depth-bottom+1.1):Math.max(-1.67,depth-bottom+.52);
+ const margin=Math.min(16.5,.62*(s.channelHalf??28));
+ return {travel,low,high,margin,wet:!s.crawling&&high>low+.08,river:s.river,shore:!s.river&&s.shore>0};
 }
 function confine(f,w){
  const r=Math.hypot(f.x,f.z);
@@ -64,7 +65,7 @@ function confine(f,w){
  let zMin=w.shore?-10.2:-16.5,zMax=16.5;
  if(w.river){
   const centre=-1.9*Math.sin((f.x+w.travel)*.092);
-  zMin=centre-4.25;zMax=centre+4.25;
+  zMin=centre-w.margin;zMax=centre+w.margin;
  }
  if(f.z<zMin){f.z=zMin;f.vz=.33*Math.abs(f.vz)}
  if(f.z>zMax){f.z=zMax;f.vz=-.33*Math.abs(f.vz)}
@@ -102,13 +103,19 @@ function mouths(s,e){
 // Read only the preceding tick, so a startle cannot cross a school instantly.
 function schoolStep(s,old,e,hunt,helpers){
  const w=fishWater(s),dt=substep,t=e.clock;
+ const active=e.habitat?Math.round(e.habitat.resident):old.absent.length;
  const response=hunt?[.53,.84,1.16][s.huntTier]??1:1;
  const jaws=mouths(s,e),near=new Int16Array(7),dist=new Float32Array(7);
- const live=Array.from({length:old.absent.length},(_,i)=>fishPose(old,i,w));
+ const live=Array.from({length:active},(_,i)=>fishPose(old,i,w));
  const canTake=w.wet&&hunt&&t>=(s.encircleUntil||0)&&helpers>=2&&e.foodDelay<=0&&!(s.airHeight>0);
  let prey=-1,assailant=-1,closest=Infinity;
  for(let i=0;i<old.absent.length;i++){
   const a=i*6,k=i%4,f=live[i];
+  if(i>=active){
+   // Retain the catch timer as the school migrates. Stagger the return
+   // when a side channel reconnects or the player re-enters open water.
+   e.absent[i]=Math.max(old.absent[i],.4+(i*23%61)*.086);continue;
+  }
   if(!f){
    if(w.wet&&old.absent[i]>0){
     e.absent[i]=Math.max(0,old.absent[i]-dt);
@@ -123,7 +130,7 @@ function schoolStep(s,old,e,hunt,helpers){
   let {x,y,z,vx,vy,vz}=f;
   const speed=Math.hypot(vx,vy,vz);
   let ax=0,ay=0,az=0,n=0;
-  for(let j=0;j<old.absent.length;j++){
+  for(let j=0;j<active;j++){
    const b=live[j];if(i===j||!b)continue;
    const dx=b.x-x,dy=b.y-y,dz=b.z-z,d2=dx*dx+dy*dy+dz*dz;
    if(d2>5.5225)continue;
@@ -164,9 +171,14 @@ function schoolStep(s,old,e,hunt,helpers){
   // A weak food/current field prevents isolated fish drifting out of view.
   // Predators cannot attract fish by enabling the hunting control.
   const [sx,sy,sz]=origins[k],seek=n?.18:.44;
-  const tx=sx+3.3*Math.sin(t*.19+k*1.7),ty=clamp(sy+.77*Math.cos(t*.41+k),w.low+.05,w.high-.05);
-  const tz=w.river?-1.9*Math.sin((w.travel+x)*.092)+(k-1.5)*1.51:sz+1.9*Math.cos(.23*t+k);
-  ax+=seek*(tx-x)+.13*(s.flow||0)+.16*Math.sin(i*2.3+t);
+  const tx=sx+3.3*Math.sin(t*.19+k*1.7);
+  // Surface feeders, mid-water shoals and a bottom-following group
+  // redistribute with depth. Strong flow favours sheltered outer lanes.
+  const current=w.river?clamp(s.riverFlow||0,-3,3):s.flow||0;
+  const lane=w.river?(k-1.5)*(.15+.021*Math.abs(current))*w.margin:0;
+  const ty=clamp((w.river?w.low+(w.high-w.low)*[.77,.18,.54,.36][k]:sy)+.77*Math.cos(t*.41+k),w.low+.05,w.high-.05);
+  const tz=w.river?-1.9*Math.sin((w.travel+x)*.092)+lane:sz+1.9*Math.cos(.23*t+k);
+  ax+=seek*(tx-x)+.13*current+.16*Math.sin(i*2.3+t);
   az+=seek*(tz-z)-.18*(s.turn||0)*x+.16*Math.cos(i*3.1+t*.81);
   ay+=.42*(ty-y)-.16*(s.verticalFlow||0)-signal*(action===2?1.3:.4);
   ay+=2.8*Math.max(0,.38+w.low-y)-3.8*Math.max(0,y-w.high+.45);
@@ -186,18 +198,23 @@ function schoolStep(s,old,e,hunt,helpers){
   }
  }
  if(prey>=0){
-  e.absent[prey]=7+3*random(e);e.contact=.95;e.foodDelay=1.65;s.catches++;
+  if(e.habitat)e.habitat.pressure=Math.min(1,e.habitat.pressure+.1);
+  e.absent[prey]=7+3*random(e)+(e.habitat?12*(1-e.habitat.food)+10*e.habitat.pressure:0);
+  e.contact=.95;e.foodDelay=1.65;s.catches++;
   e.lastCaught={id:prey,by:assailant,distance:closest,clock:t,helpers,kind:fishKind(prey,s)};
  }
+ if(e.habitat)e.habitat.live=w.wet?e.absent.reduce((n,a)=>n+(a<=0),0):0;
  return prey;
 }
 const substep=.1;
 function advance(s,old){
+ const habitat=s.river?riverHabitat(s,old,substep):null;
  old=prepareForage(s,old);
- const e={...old,clock:old.clock+substep,agents:old.agents.slice(),...regroup(s,old),
+ const e={...old,habitat,clock:old.clock+substep,agents:old.agents.slice(),...regroup(s,old),
    crystal:{...old.crystal},fish:old.fish.slice(),alarm:old.alarm.slice(),absent:old.absent.slice(),beat:old.beat.slice()};
  const t=e.clock,dt=substep,c=centres(old),pack=s.pod||s.hunt||s.collect;
- const low=-Math.max(1.1,Math.min(10,(s.bottom??50)-s.depth-1.1)),high=Math.min(8,s.depth-.74);
+ const low=s.river?Math.max(-10,s.depth-s.bottom+1): -Math.max(1.1,Math.min(10,(s.bottom??50)-s.depth-1.1)),high=Math.min(8,s.depth-.74);
+ const river=s.river?fishWater(s):null;
  // A short, acknowledged coda can override the autonomous hunting order.
  // Follow the live subgroup, never the frozen detection coordinates.
  const order=e.order&&e.pod[e.order.member]&&e.order.until>t&&e.order.task===(s.hunt?1:s.collect?2:0)?e.order:null;
@@ -311,13 +328,24 @@ function advance(s,old){
    const gap=chase?2.2:4.7;
    if(d<gap){x+=(gap-d)*dx/(.1+d);z+=(gap-d)*dz/(.1+d)}
   }
-  if(s.river)z=clamp(z,-4.9,4.9);
+  const duel=s.encounter;
+  if(duel&&!duel.result){
+   const wing=j%2===0?-1:1,flank=duel.guard*(j<2?1:.23);
+   x=(j<2?1.7:-3.8-j*.42)+1.6*Math.sin(t*.89+j)+flank*(duel.x*.67);
+   y=wing*(2.72+.45*j)+.65*Math.sin(t*1.22+j);
+   z=-5.4-j*1.76+wing*(1.5+4*flank)+duel.z*.38;
+  }
+  if(river)z=clamp(z,-river.margin+2,river.margin-2)-1.9*Math.sin((river.travel+x)*.092);
   const cap=ease?10:expert?6.9:7.3;
   const steer=(v,delta)=>v+dt*(chase?clamp((ease?7:5.2)*delta-(ease?3.9:3.2)*v,-cap,cap):clamp(1.5*delta-1.87*v,-5.2,5.2));
   p.vx=steer(p.vx,x-p.x);p.vz=steer(p.vz,z-p.z-.19*bearing*p.x);p.vy=steer(p.vy,y-p.y);
   p.x+=p.vx*dt;p.z+=p.vz*dt;p.y=clamp(p.y+p.vy*dt,low,highPod);
   if((p.y===highPod&&p.vy>0)||(p.y===low&&p.vy<0))p.vy=0;
   companionFlight(s,p,describe(s,j),j,t,dt,x,z);
+  if(river){
+   const centre=-1.9*Math.sin((river.travel+p.x)*.092);
+   p.z=clamp(p.z,centre-river.margin,centre+river.margin);
+  }
   p.speed=p.flight?Math.hypot(p.flight.speed,p.flight.vy):dot(s.speed+p.vx,p.vy,p.vz);
   p.oxygen=clamp(p.oxygen+dt*(s.depth-p.y-p.leap<1.25?32:-(.33+.019*p.speed)*(profiles[j].age<8?1.4:1)),0,100);
   p.energy=clamp(p.energy+dt*(p.speed>6||chase?-1.4:.38),0,100);

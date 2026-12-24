@@ -25,6 +25,10 @@ export function pelagic(U,common){
   gl_FragColor=vec4(c,1.);
  }`});
  const vents=new T.InstancedMesh(rock,mat,18);vents.frustumCulled=false;rift.add(vents);
+ // Closed basalt aprons penetrate the bed, with the vent foot recessed
+ // into their upper face. The plume begins at the transformed chimney lip.
+ const footing=new T.InstancedMesh(new T.CylinderGeometry(.94,1.63,2.25,11,3),new T.MeshBasicMaterial({color:0x142735}),18);
+ footing.frustumCulled=false;rift.add(footing);
  const dummy=new T.Object3D(),points=[];
  for(let i=0;i<18;i++){
   const k=i%3,a=i*2.3999,d=1.73*(i/18);
@@ -32,7 +36,10 @@ export function pelagic(U,common){
   const x=[-5.8,4.7,10.2][k]+d*Math.cos(a),z=[-4.5,-5.1,-12.4][k]+d*Math.sin(a);
   dummy.position.set(x,h*.5-1,z);dummy.scale.set(.76+.65*d,h,1.);
   dummy.rotation.z=.135*Math.cos(i*3.51);dummy.updateMatrix();vents.setMatrixAt(i,dummy.matrix);
-  for(let j=0;j<44;j++)points.push(x,h-1,z);
+  const lip=new T.Vector3(0,.5,0).applyMatrix4(dummy.matrix);
+  for(let j=0;j<44;j++)points.push(lip.x,lip.y,lip.z);
+  dummy.position.set(x,-1.74,z);dummy.scale.set(1.2+.25*d,1,1.35);dummy.rotation.set(0,a,0);
+  dummy.updateMatrix();footing.setMatrixAt(i,dummy.matrix);
  }
  const bore=new T.BufferGeometry();bore.setAttribute('position',attr(points));
  const ash=new T.Points(bore,new T.ShaderMaterial({uniforms:U,transparent:true,blending:T.AdditiveBlending,depthWrite:false,
@@ -88,8 +95,8 @@ export function pelagic(U,common){
  beam.frustumCulled=false;group.add(beam);
  return {group,vents,update(s,school,emitter,camera){
   const t=U.t.value;
-  rift.visible=U.rift.value>.01;
-  if(rift.visible)rift.position.y=-Math.min(6.1,U.floorGap.value*.70);
+  rift.visible=U.rift.value>.01&&s.bottom-s.depth<=65&&!s.river;
+  if(rift.visible)rift.position.y=1-U.floorGap.value;rift.updateWorldMatrix(true,true);
   const target=school[s.targetMember]?.obj,selected=target&&target.visible;
   marker.visible=!!selected;
   if(selected){marker.position.copy(target.position);marker.quaternion.copy(camera.quaternion);pointer.rotation.z=.65*t}

@@ -28,3 +28,10 @@ Three.js 0.170 已打包。请使用 HTTP 服务打开，字体不可用时采�
 - 每侧 11 节的固定长度链驱动内叶和刚毛。浮游颗粒与运动中的刚毛区域接触后随之回收，达到口锥才计为入口。这里是运动学演示，不能用来推算真实摄食率。
 - 切换至原始附肢、依据或测量即可回到参考网格。GLB、打印预览和测量数据均未就滤食假说做出改动。
 - 源文件 atlas-source.mjs、filter-rig.mjs、filter-panel.mjs、atlas-ui.mjs。安装 three@0.170.0 与 esbuild 后运行 npx esbuild atlas-source.mjs --bundle --minify --format=esm --target=es2020 --outfile=atlas-bundle.mjs。正文翻译另见 atlas-reading.mjs。
+
+## 海床观察与滤食流场
+
+- 在 #stage 下方选择 Elrathia，或使用 ?lang=en&view=elrathia#stage。五只三叶虫有成对复眼、触角、探食附肢和依次摆动的步足。步态、附肢比例、颜色及沉积物中觅食属于比较复原。底栖环境见 [Gaines & Droser](https://scholarship.claremont.edu/pomona_fac_pub/107/)，眼区位置参考 [Kentucky Geological Survey](https://www.uky.edu/KGS/education/Classroom/trilobite_head_shapes.pdf#page=2)，步足移相参考 [iScience](https://www.sciencedirect.com/science/article/pii/S2589004223015894)。
+- 海洋雪默认 100%，可在 0–250% 调节。自适应开启时根据渲染帧率每两秒调整显示密度，数字为实际比例。100% 对应 1,400 个远景颗粒和 168 个参与滤食的放大近景颗粒。
+- 视图 velocity、pressure、turbulence 显示冠状滤扇附近的模型纵切面。124 × 76 格、间距 0.82 mm。叠加来流、口部扰动和随十片扫动内叶变化的涡对，近景颗粒双线性采样同一速度网格。Δp 以 1025 kg/m³ 和局部速度估算相对于来流的伯努利压差。I* 为二维速度波动的指数加权均方根与来流速度之比，时间常数 0.58 秒。颜色超出图例范围时截断。流场仅作教学演示，未经实测或 CFD 验证。
+- 加入源码 seabed.mjs、ecology-panel.mjs、feeding-field.mjs。原 GLB、打印几何和测量表保持不变。

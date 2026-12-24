@@ -99,7 +99,7 @@ export function circulation(s,storms){
  const rough=unit(.11+wind*.036+.18*v.wall+.12*g.slope*shelf);
  const shelter=s.river?.16:s.crawling?.25:1;
  const height=Math.min(.38*z,.18+.029*wind**1.56)*shelter*(1-.29*g.land);
- if(s.river){east=.29*Math.sin(s.heading||0);north=.29*Math.cos(s.heading||0)}
+ if(s.river){east=(s.riverFlow||0)*Math.sin(s.riverBearing||0);north=(s.riverFlow||0)*Math.cos(s.riverBearing||0)}
  if(s.crawling){east=0;north=0}
  return {east,north,vertical,we,wn,wind,monsoon,wall:v.wall,bands:v.bands,eye:v.eye,spin:v.spin,
   dirE:v.dirE,dirN:v.dirN,rough:rough*shelter,height,shelf,slope:g.slope,land:g.land};

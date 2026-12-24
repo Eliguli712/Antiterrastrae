@@ -121,7 +121,14 @@ const vs=`
  }
  void main(){
   vec3 v=position;
-  if(amp>0.){
+  if(amp>1.9){
+   float pulse=.5+.5*cos(t*5.1);
+   vec3 c=vec3(1.08,-.364,-.144);
+   v=c+(v-c)*(1.-.087*pow(pulse,4.));
+  }else if(amp==1.){
+   float rise=.095*breath-.115*min(1.,depth/700.);
+   v.y+=rise*(v.y-.064);
+  }else if(amp>0.){
    float f=amp*(.035*sin(t*3.8+bias)+.075*breath-.18*min(1.,depth/700.));
    v.yz*=1.+f;
   }
@@ -158,7 +165,12 @@ const fs=`
    if(!gl_FrontFacing)normal=-normal;
    float edge=pow(1.-abs(dot(eye,normal)),2.3);
    float light=.52+.46*dot(normal,normalize(vec3(.2,.82,.4)));
-   if(kind==0.){
+   if(kind==5.){
+    float crest=pow(max(0.,dot(reflect(-normalize(vec3(.22,.73,.67)),normal),eye)),16.);
+    float wash=pow(.5+.5*cos(9.*p.x+3.5*t),12.);
+    c=dye*(.44+.52*light+.22*bright+.14*wash)
+      +edge*(dye*.35+vec3(.19,.195,.26))+.26*crest;
+   }else if(kind==0.){
     float mottling=sin(p.x*8.+sin(p.z*4.))*sin(p.y*16.-p.z*4.);
     float belly=1.-smoothstep(-.56,-.16,p.y+mottling*.05);
     c=mix(c,vec3(.66,.78,.72),.88*belly)*(.3+light);
@@ -184,7 +196,86 @@ function element(U,g,kind,dye,alpha=1,size=0,amp=0,bias=0){
  obj.frustumCulled=false;obj.renderOrder=dots?4:kind===4?3:1;
  return obj;
 }
+// Schematic odontocete viscera in the same rest coordinates as scan(0).
+// +x rostral, +y dorsal, +z animal right. The C-301 mount is slightly
+// oblique in transverse section; taper the thoracic offset caudally.
+// Cardiac orientation follows PMC8833494. Relative abdominal topology is
+// comparative (NOAA TM-NMFS-SWFSC-198), not soft-tissue CT for C-301.
+function organs(U,group){
+ const cyan=[.045,.72,.92],ice=[.53,.98,1],red=[.98,.055,.135],
+       amber=[.92,.28,.04],cream=[1,.73,.39],violet=[.72,.25,.87];
+ const frame=(x,y,z)=>new T.Vector3(x,y,z+clamp((x+.5)/1.05)*(-.08+.18*y));
+ function add(g,name,c,a=1,amp=0,order=2){
+  const obj=element(U,g,5,c,a,0,amp);
+  obj.name=name;obj.renderOrder=order;obj.material.side=T.FrontSide;
+  group.add(obj);
+ }
+ // Each station specifies the axial centre and dorsoventral / transverse
+ // radii. Continuous sections keep the tapered lung bases inside the ribs.
+ function volume(name,c,stations,alpha=1,amp=0,ripple=0){
+  const n=44,m=28,p=[],faces=[];
+  for(let i=0;i<=n;i++){
+   const t=i/n*(stations.length-1),[x,y,z,ry,rz]=[0,1,2,3,4].map(j=>interpolate(stations,t,j));
+   for(let j=0;j<m;j++){
+    const a=j*2*Math.PI/m;
+    const f=1+ripple*(Math.sin(1.41*i+.34*Math.sin(a*3))*Math.cos(a*7+i*.15));
+    p.push(...frame(x,y+Math.cos(a)*ry*f,z+Math.sin(a)*rz*f).toArray());
+    if(i<n){
+     const k=i*m+j,l=i*m+(j+1)%m;
+     faces.push(k,l,k+m,l,l+m,k+m);
+    }
+   }
+  }
+  add(geometry(new Float32Array(p),new Uint16Array(faces)),name,c,alpha,amp);
+ }
+ function tube(name,c,r,pts,alpha=.89){
+  const path=new T.CatmullRomCurve3(pts.map(q=>frame(...q)));
+  add(new T.TubeGeometry(path,Math.max(12,pts.length*4),r,8,false),name,c,alpha,0,3);
+ }
+ // Heart base cranial, apex caudoventral. Dorsoventral flattening and a
+ // slight leftward apex, with contraction centred on the ventricles.
+ volume('Heart',red,[[.77,-.433,-.062,0,0],[.86,-.414,-.03,.062,.105],
+  [1,-.379,0,.112,.186],[1.13,-.35,0,.13,.194],[1.22,-.33,0,.104,.151],
+  [1.295,-.306,.017,0,0]],1,2);
+ tube('Aortic arch',[1,.15,.16],.031,[[1.15,-.27,-.03],[1.26,-.16,-.046],[1.17,-.09,-.034],[.94,-.075,-.025],[.24,-.03,-.024],[-.59,.013,-.024],[-1.56,.045,-.022]]);
+ tube('Caudal vena cava',[.15,.36,1],.024,[[-1.56,.01,.036],[-.8,-.021,.044],[-.1,-.066,.044],[.49,-.129,.046],[1.12,-.25,.037]]);
+ tube('Trachea',ice,.035,[[1.72,-.1,0],[1.54,-.106,0],[1.38,-.126,0]]);
+ for(const side of [-1,1]){
+  volume(side>0?'Right lung':'Left lung',cyan,[
+   [.105,.043,side*.135,0,0],[.23,.006,side*.159,.08,.094],
+   [.46,-.052,side*.183,.146,.138],[.7,-.085,side*.183,.172,.135],
+   [.91,-.078,side*.167,.16,.12],[1.15,-.082,side*.15,.157,.106],
+   [1.34,-.091,side*.134,.123,.09],[1.49,-.106,side*.11,0,0]],.73,1);
+  tube('Principal bronchus',ice,.017,[[1.38,-.126,0],[1.24,-.104,.145*side],[.92,-.068,.175*side],[.43,-.03,.178*side]]);
+  for(let i=0;i<5;i++){
+   const x=1.19-.135*i,y=-.079+i*.007;
+   for(const d of [-1,1])tube('Bronchial branch',ice,.006,[[x,y,side*.17],
+    [x-.067,y+d*.036,side*.202],[x-.159,y+d*.083,side*.226]],.68);
+  }
+  tube('Pulmonary artery',[.29,.49,1],.017,[[1.108,-.295,.055*side],[1.18,-.2,.128*side],[1.027,-.135,.157*side],[.79,-.128,.21*side]]);
+  tube('Renal artery',[1,.23,.26],.01,[[-.73,.016,-.024],[-.78,-.027,side*.123],[-.88,-.053,side*.204]]);
+  // Reniculate surface texture is symbolic, not a count of reniculi.
+  volume(side>0?'Right kidney':'Left kidney',violet,[
+   [-1.29,-.056,side*.192,0,0],[-1.16,-.059,side*.22,.08,.094],
+   [-.96,-.062,side*.24,.107,.114],[-.76,-.056,side*.245,.111,.112],
+   [-.59,-.04,side*.236,.079,.09],[-.491,-.033,side*.223,0,0]],1,0,.095);
+ }
+ // The diaphragm slopes caudodorsally. Each liver lobe lies on its
+ // abdominal side, the broad forestomach to the animal's left.
+ for(const side of [-1,1])tube('Diaphragmatic margin',[.85,.98,.83],.009,
+  [[.071,.054,.162*side],[.252,-.102,.283*side],[.52,-.246,.295*side],[.68,-.421,.21*side],[.739,-.558,.035*side]],.63);
+ volume('Liver · right lobe',amber,[[-.226,-.23,.138,0,0],[-.064,-.216,.132,.127,.17],[.133,-.243,.124,.177,.197],[.334,-.32,.12,.177,.183],[.503,-.396,.113,.126,.137],[.644,-.458,.098,0,0]]);
+ volume('Liver · left lobe',[.99,.355,.061],[[.024,-.36,-.132,0,0],[.184,-.325,-.121,.117,.137],[.369,-.363,-.108,.146,.132],[.542,-.424,-.08,.096,.108],[.646,-.46,-.061,0,0]]);
+ volume('Forestomach',cream,[[-.493,-.232,-.195,0,0],[-.398,-.24,-.202,.134,.114],
+  [-.226,-.218,-.205,.181,.142],[-.047,-.201,-.208,.159,.136],[.103,-.141,-.186,.062,.084],[.181,-.105,-.132,0,0]]);
+ volume('Main stomach',[.99,.64,.36],[[-.526,-.321,-.034,0,0],[-.433,-.327,-.032,.109,.113],
+  [-.298,-.329,-.014,.118,.124],[-.185,-.32,-.023,0,0]]);
+ tube('Pyloric stomach',cream,.056,[[-.355,-.309,.019],[-.326,-.308,.114],[-.25,-.335,.149],[-.158,-.37,.132]],1);
+ return group;
+}
+
 function inner(U,source,vital){
+ if(vital)return organs(U,new T.Group());
  // The original biosonar demonstrator fits an acoustic cavity to 16
  // cross-sections. Use the body samples, never infer CT tissue from a return.
  const p=source.attributes.position.array;
@@ -200,20 +291,6 @@ function inner(U,source,vital){
  function ellipsoid(x,y,z,rx,ry,rz,col,opacity=.76,amp=0){
   const g=new T.SphereGeometry(1,28,18);g.scale(rx,ry,rz);g.translate(x,y,z);
   group.add(element(U,g,3,col,opacity,0,amp,z*2.6));
- }
- if(vital){
-  for(const side of [-1,1]){
-   ellipsoid(.37,.215,.23*side,.87,.23,.179,[.05,.84,1],.66,1);
-   ellipsoid(-.98,-.06,.15*side,.39,.086,.082,[.75,.27,.68],.9);
-  }
-  ellipsoid(1.02,-.15,.075,.225,.247,.214,[1,.135,.19],.99,1.85);
-  ellipsoid(.12,-.209,-.035,.54,.184,.31,[.91,.41,.085],.93);
-  ellipsoid(-.58,-.18,.03,.35,.185,.267,[.95,.61,.34],.86);
-  for(const side of [-1,1]){
-   const vessel=new T.CatmullRomCurve3([[1.02,-.15,0],[1.22,.13,side*.13],[.67,.29,side*.19],[-.52,.18,.1*side],[-1.44,.02,.07*side]].map(q=>new T.Vector3(...q)));
-   group.add(element(U,new T.TubeGeometry(vessel,42,.028,7,false),3,side<0?[.1,.47,1]:[1,.17,.23],.94));
-  }
-  return group;
  }
  // Conceptual acoustic/respiratory layers only. No fossil organ claims.
  const cyan=[.12,.79,.82],coral=[1,.32,.18],gold=[1,.72,.32];
@@ -249,10 +326,10 @@ export function createAnatomy(U,common){
     current.add(element(U,surface,0,dye));
     appendages(U,current,id,surface,dye);
    }else if(layer===1){
-    current.add(element(U,surface,1,id===1?[.98,.72,.36]:id===2?[.55,.91,.71]:[.20,.89,1],.9,id?3.8:2.35));
+    current.add(element(U,surface,1,id===1?[.98,.72,.36]:id===2?[.55,.91,.71]:[.20,.89,1],.9,id?3.8:1.75));
    }else{
     if(!entry.skeleton)entry.skeleton=scan(id);
-    current.add(element(U,entry.skeleton,2,[.96,.82,.60],layer===2?1:.18));
+    current.add(element(U,entry.skeleton,2,[.96,.82,.60],layer===2?1:layer===4?.115:.18));
     current.add(element(U,surface,1,dye,layer===2?.18:.14,1.65));
     if(layer>=3)current.add(inner(U,surface,layer===4));
    }

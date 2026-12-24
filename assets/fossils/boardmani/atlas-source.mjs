@@ -1,3 +1,5 @@
+import {walker} from './seabed.mjs';
+import {ecology} from './ecology-panel.mjs';
 import {tr} from './atlas-ui.mjs';
 
 import {mountFeeding} from './filter-rig.mjs';
@@ -301,7 +303,7 @@ scene.add(floor);
 
 // ---------------------------------------------------------------- marine snow that flashes as wavefronts pass
 const snow = (() => {
-  const n = 1400, p = new Float32Array(n * 3), seed = new Float32Array(n);
+  const n = 3500, p = new Float32Array(n * 3), seed = new Float32Array(n);
   for (let i = 0; i < n; i++) { p[3*i] = (Math.random() - .5) * .8; p[3*i+1] = (Math.random() - .5) * .4; p[3*i+2] = (Math.random() - .5) * .55; seed[i] = Math.random(); }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
@@ -576,12 +578,12 @@ function agnostid(L) {   // cephalon and pygidium of similar size, 2 thoracic se
   };
   return shellGeom(L, 70, 28, outline, height, () => .08);
 }
-const faunaMeshes = [];
+const walkers=[];let ecologyUI;const faunaMeshes = [];
 function addF(mesh, kind) { mesh.userData.fk = kind; faunaMeshes.push(mesh); return mesh; }
 function placeOnFloor(obj, x, z, rot) { obj.position.set(x, M.floorY, z); obj.rotation.y = rot; fauna.add(obj); return obj; }
 function buildFauna() {
   for (const [x, z, r, L] of [[.05, .038, .4, 37], [-.02, -.052, 2.1, 24], [-.072, .045, -.6, 31], [.115, -.03, 1.2, 18], [-.005, .085, 2.8, 39]])
-    placeOnFloor(addF(new THREE.Mesh(elrathia(L), null), 'tri'), x, z, r);
+    {const a=walker(addF(new THREE.Mesh(elrathia(L), null), 'tri'),L,x,z,r,walkers.length);walkers.push(a);placeOnFloor(a.axis,x,z,r);}
   for (const [x, z, r, L] of [[.03, -.035, .7, 7.5], [.085, .06, 2.0, 6.2], [-.045, -.02, 1.1, 5.4], [-.11, .02, 2.6, 8], [.14, .025, .3, 6.8], [-.03, .055, 1.9, 5.8], [.0, -.085, 2.4, 7.1]])
     placeOnFloor(addF(new THREE.Mesh(agnostid(L), null), 'agn'), x, z, r);
   const choia = (D, x, z) => {
@@ -620,7 +622,7 @@ function buildFauna() {
     }
     return placeOnFloor(g, x, z, rot);
   };
-  gogia(.032, -.078, .3); gogia(.047, -.09, 1.4); gogia(-.048, .092, 2.2);
+  gogia(.032, -.078, .3); gogia(.047, -.09, 1.4); gogia(-.087, .119, 2.2);
   const FL = (html, x, y, z) => faunaLabels.add(label(html, 'z', new THREE.Vector3(x, M.floorY + y, z)));
   FL('<i>Elrathia kingii</i><span>'+tr('三叶虫；成体，39 mm')+'</span>', -.005, .014, .085);
   FL('<i>Itagnostus interstrictus</i><span>'+tr('球接子；8 mm')+'</span>', -.11, .008, .02);
@@ -686,9 +688,19 @@ function onModel(gltf) {
   feeding=mountFeeding({scene,root,view,state,applyMode,renderer,uniform:U.uLife,focus(v){
     clearMeasure();setView(v, reduce);
   }});
+  ecologyUI=ecology(view,{
+    density(x){state.density=x;snow.geometry.setDrawRange(0,Math.round(1400*x));},
+    select(mode,bed){
+      const v=bed?'elrathia':mode?'field':'obl';
+      state.mode='real';state.measure=state.dims=false;
+      if(bed)state.fauna=true;
+      if(mode)feeding.enable();
+      clearMeasure();setView(v,reduce);applyMode();
+    }
+  });
   status.remove();
   if(new URLSearchParams(location.search).get('view')==='feed')state.view='feed';
-  applyMode(); setView(state.view, true);
+  applyMode(); setView(state.view, true);ecologyUI.initial();
   firstPing = 0.4; perfT = 0; perfN = 0;
 }
 const fail = e => { console.error(e); status.textContent = tr('模型载入失败，请刷新页面再试。'); };
@@ -757,13 +769,21 @@ function applyMode() {
   hint.textContent = state.measure ? tr('测量：在模型或海底生物上依次点两点，读数为三维直线距离（mm）。再点开始新的一次。') : c.hint;
   for (const id of ['real', 'toon', 'sonar', 'evid', 'print']) $('m-' + id).setAttribute('aria-pressed', m === id);
   for (const k of ['swim', 'fauna', 'dims', 'measure', 'ortho', 'hq', 'labels', 'scale']) $('t-' + k).setAttribute('aria-pressed', !!state[k]);
+  if(state.view==='elrathia'&&(!state.fauna||m!=='real'||state.dims||state.measure))setView('obl',reduce);
+  if(state.view==='field'&&(m!=='real'||state.dims||state.measure))setView('obl',reduce);
+  const atBed=state.view==='elrathia';
+  if(atBed){plate.querySelector('i').textContent='Elrathia kingii';plateCap.textContent=tr('三叶虫；成体，39 mm')}
+  else plate.querySelector('i').textContent='Acanthopahvantia boardmani';
   feeding?.sync();
+  if(state.view==='field'&&!feeding?.visible())setView('obl',reduce);
   if(state.view==='feed' && (m!=='real'||state.dims||state.measure))setView('obl',reduce);
   renderer.setPixelRatio(PR()); resize();
 }
 
 // ---------------------------------------------------------------- views, orthographic camera
 const VIEWS = {
+  field:[new THREE.Vector3(.02,-.12,-1),()=>.092],
+  elrathia:[new THREE.Vector3(-.47,.49,.87),()=>.069],
   feed: [new THREE.Vector3(.40,-.52,-.84), () => .042],
   obl:  [new THREE.Vector3(.55, .42, -.72), s => Math.max(s.x * .95, s.y * 1.6)],
   side: [new THREE.Vector3(0, .0, -1), s => Math.max(s.x, s.y)],
@@ -774,17 +794,22 @@ const VIEWS = {
 const tmpBox = new THREE.Box3(), size = new THREE.Vector3(), ctr = new THREE.Vector3();
 let anim = null;
 function setView(v, instant) {
-  state.view = v;feeding?.view(v);
+  state.view = v;ecologyUI?.reset(v);feeding?.view(v);
+  state.field=v==='field'?ecologyUI?.mode()||0:0;
+  if(v==='elrathia'){plate.querySelector('i').textContent='Elrathia kingii';plateCap.textContent=tr('三叶虫；成体，39 mm')}
+  else {plate.querySelector('i').textContent='Acanthopahvantia boardmani';plateCap.textContent=MODES[state.mode].cap}
   if (!root) return;
   tmpBox.setFromObject(root); tmpBox.getSize(size); tmpBox.getCenter(ctr);
   const [dir, span] = VIEWS[v];
   const aspect = view.clientWidth / Math.max(1, view.clientHeight), f = 2 * Math.tan(THREE.MathUtils.degToRad(persp.fov / 2));
   const w = span(size);
   if(v==='feed'){ctr.set(.040,-.014,0);size.set(.025,.019,.015)}
-  const dist = Math.max(w / aspect, w * (v==='feed'?.94:.45)) / f * 1.12 + size.length() * .2;
+  if(v==='field'){ctr.set(.032,-.012,0);size.set(.042,.027,.022)}
+  if(v==='elrathia'){ctr.copy(walkers[4].axis.position);ctr.y+=.004;size.set(.043,.011,.03)}
+  const dist = Math.max(w / aspect, w * (v==='feed'?.94:v==='field'?.64:v==='elrathia'?.75:.45)) / f * 1.12 + size.length() * .2;
   const pos = ctr.clone().add(dir.clone().normalize().multiplyScalar(dist));
   let zoom = camera.zoom;
-  if (camera.isOrthographicCamera) zoom = (ortho.top - ortho.bottom) / Math.max(w / aspect * 1.12, w * (v==='feed'?1:.5));
+  if (camera.isOrthographicCamera) zoom = (ortho.top - ortho.bottom) / Math.max(w / aspect * 1.12, w * (v==='feed'?1:v==='field'||v==='elrathia'?.8:.5));
   if (instant) { camera.position.copy(pos); controls.target.copy(ctr); camera.zoom = zoom; camera.updateProjectionMatrix(); }
   else anim = {from:camera.position.clone(), to:pos, tf:controls.target.clone(), tt:ctr.clone(), z0:camera.zoom, z1:zoom, t:0};
 }
@@ -943,6 +968,7 @@ let tt = 0, perfT = -1, perfN = 0;
 const invVP = new THREE.Matrix4(),tmpLabel=new THREE.Vector3();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), .05);
+  ecologyUI?.monitor(dt);
   if (shaderFailed && INJECT) { shaderFailed = false; fallback(); }
   const swimming = state.swim && !state.measure;
   if (swimming) tt += dt;
@@ -957,6 +983,17 @@ renderer.setAnimationLoop(() => {
   for (const {o, side, i} of tails) o.rotation.y = side * 0.08 * Math.sin(tt * 3.2 - 5.5 - i * 0.4);
   if (root) { root.position.y = 0.0025 * Math.sin(tt * 1.1); root.rotation.z = 0.025 * Math.sin(tt * 0.8); }
   if (printMesh && state.mode === 'print') printMesh.rotation.y = swimming ? tt * 0.25 : printMesh.rotation.y;
+  if(state.fauna&&state.mode==='real'){
+    const lead=walkers[4].axis, x=lead.position.x,z=lead.position.z;
+    const step=state.measure||state.dims||!ecologyUI?.playing()?0:dt;
+    for(const w of walkers)w.step(step,true);
+    faunaLabels.children[0].position.set(lead.position.x,M.floorY+.014,lead.position.z);
+    if(state.view==='elrathia'&&!anim){
+      const dx=lead.position.x-x,dz=lead.position.z-z;
+      camera.position.x+=dx;controls.target.x+=dx;
+      camera.position.z+=dz;controls.target.z+=dz;
+    }
+  } else if(state.fauna&&state.mode!=='print'){for(const w of walkers)w.step(0,false)}
   feeding?.tick(dt);
   controls.update();
   camera.updateMatrixWorld();
@@ -964,7 +1001,7 @@ renderer.setAnimationLoop(() => {
   floor.visible = state.mode !== 'print' && !below;
   fauna.visible = state.fauna && state.mode !== 'print' && !below;
   if (root) { floorMat.uniforms.uShadow.value.x = root.position.x + center.x; floorMat.uniforms.uShadow.value.y = center.z; }
-  if(state.view==='feed')fauna.visible=false;
+  if(state.view==='feed'||state.view==='field')fauna.visible=false;
   if(root&&fauna.visible&&faunaLabels.visible){
     // Hide captions that would cover the foreground reconstruction.
     root.updateMatrixWorld();fauna.updateMatrixWorld();

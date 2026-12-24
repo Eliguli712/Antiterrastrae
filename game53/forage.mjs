@@ -5,6 +5,29 @@ import {wrapLon,elevation} from './ocean.mjs';
 import {iceGap} from './ice.mjs';
 const core=124, step=4, clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
 export const maxFish=324;
+const riverSlots=168;
+// A bounded local food web on the game clock. Water exchange replenishes
+// food; grazing, scour and sustained capture reduce future recruitment.
+// The count describes the player's neighbourhood, not fish per river km.
+export function riverHabitat(s,old,dt){
+ const prev=old.habitat;
+ const live=prev?.live??old.absent.reduce((n,a)=>n+(a<=0),0);
+ const width=clamp(Math.log1p((s.riverWidth??450)/100)/4.6,0,1);
+ const volume=clamp((s.bottom-3)/27,0,1);
+ const branch=clamp((s.branchDepth||0)/3,0,1);
+ const flow=Math.abs(s.riverFlow||0);
+ const scour=clamp((flow-1.25)/2,0,1);
+ const exchange=clamp(flow/1.2,0,1);
+ const supply=clamp(.39+.18*(s.sun??.5)+.22*exchange+.18*branch-.26*scour,.18,1);
+ const stock=prev?.food??.65;
+ const food=clamp(stock+dt*(.072*(supply-stock)-.023*stock*live/core),0,1);
+ const pressure=(prev?.pressure||0)*Math.exp(-dt/24);
+ const capacity=Math.round(clamp(21+38*width+28*volume+90*food+18*branch-26*scour-37*pressure,42,riverSlots));
+ // Migration into and out of the active water takes several seconds.
+ const resident=prev?.resident??Math.min(old.absent.length,riverSlots);
+ const next=resident+clamp(capacity-resident,-6*dt,dt*(1+4*food));
+ return {capacity,food,pressure,resident:next,live};
+}
 export const layers=[
  {depth:18,title:'沙丁鱼 · 鲭形鱼',label:'表层'},
  {depth:560,title:'灯笼鱼 · 褶胸鱼',label:'中层'},
@@ -20,7 +43,8 @@ function key(x,y,b){
 // Each 4-degree ocean cell may host a large shoal. Use a stable position
 // and a smooth radial falloff so ordinary travel and map search agree.
 export function shoalCount(s){
- if(!Number.isFinite(s.lat+s.lon)||s.river||s.crawling||s.shore>.1)return core;
+ if(s.river)return riverSlots;
+ if(!Number.isFinite(s.lat+s.lon)||s.crawling||s.shore>.1)return core;
  const x=step*Math.floor(wrapLon(s.lon)/step)+step/2,y=step*Math.floor(s.lat/step)+step/2;
  const h=key(x,y,zone(s.depth));
  if(h%5>1||Math.abs(y)>64)return core;
@@ -61,19 +85,23 @@ export function prepareForage(s,old){
   next.fish.set([a[slot]+r*Math.cos(theta),a[slot+1]+.72*Math.sin(theta*2.7),
       a[slot+2]+r*Math.sin(theta),.42*Math.cos(theta+.3),.06*Math.sin(theta*2),.43*Math.sin(theta+.3)],6*i);
   next.beat[i]=theta%(Math.PI*2);
+  // New river slots enter through schoolStep, not as a full-size clone.
+  if(s.river||old.habitat)next.absent[i]=.6+(i*37%151)*.08;
  }
  return next;
 }
 // Morphology varies by stable identity. The enlarged meshes use the same
 // bounded pose as sonar/capture. A conservative enclosing radius leaves the
 // forked tail within water even at its maximum stroke and pitch.
-export function fishKind(n,s){const b=zone(s.depth),large=n%11===0||n>=core&&n%6===0;return s.river?0:b===0?(large?1:0):b===1?(n%3===0?3:2):b===2?(n%3===0?4:5):(n%4===0?6:5);}
+export function fishKind(n,s,y=s.eco?.fish?.[6*n+1]||0){const b=zone(s.depth-y),large=n%11===0||n>=core&&n%6===0;return s.river?0:b===0?(large?1:0):b===1?(n%3===0?3:2):b===2?(n%3===0?4:5):(n%4===0?6:5);}
 export function fishTraits(f,s,w){
- const n=f.id,b=zone(s.depth),large=n%11===0||n>=core&&n%6===0;
- const kind=fishKind(n,s);
+ const n=f.id,b=zone(s.depth-f.y),large=n%11===0||n>=core&&n%6===0;
+ const kind=fishKind(n,s,f.y);
+ const bounds=[0,200,1000,4000,Infinity],depth=s.depth-f.y;
+ const gap=Math.min(depth-bounds[b],bounds[b+1]-depth);
  const grown=[1,2.48,1.19,1.46,2.26,2.57,2.84][kind]*(large&&b>0?1.42:1);
- const zLimit=w.shore?10.55+f.z:20;
- const safe=Math.min((s.depth??0)-.11-f.y,f.y-w.low+.34,zLimit,17-f.x,17+f.x,w.river?.44:3);
+ const zLimit=w.river?w.margin+.44-Math.abs(f.z+1.9*Math.sin((w.travel+f.x)*.092)):w.shore?10.55+f.z:20;
+ const safe=Math.min(gap,(s.depth??0)-.11-f.y,f.y-w.low+.34,zLimit,17-f.x,17+f.x,w.river?.44:3);
  const radius=kind===6?1.28:kind===5?1.02:.85;
  f.kind=kind;f.size=Math.min(f.base*grown,Math.max(0,safe)/radius);
  return f;

@@ -126,7 +126,7 @@ export function createGarden(U,random,common){
  for(let j=0;j<95;j++)seed.push(random(),random(),random(),random());
  g.setAttribute('seed',new T.InstancedBufferAttribute(new Float32Array(seed),4));g.instanceCount=95;
  const m=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:common+`
- attribute vec4 seed;attribute vec2 leaf;uniform float floorGap,kelp;
+ attribute vec4 seed;attribute vec2 leaf;uniform float floorGap,kelp,turn,phase,wakePower;
  varying vec3 W;varying float lit;
  void main(){
   vec3 p=position;
@@ -138,8 +138,18 @@ export function createGarden(U,random,common){
   mat2 orient=mat2(cos(a),sin(a),-sin(a),cos(a));
   p.xz=orient*p.xz;
   p.y+=.016*leaf.x*sin(leaf.x*14.+seed.y*6.+t*1.55);
-  p.x+=sin(t*.54+seed.x*8.+position.y*4.)*.55*position.y+position.y*position.y*(.45+drift*.36);
-  p.z+=.33*cos(t*.42+position.y*3.2+seed.z*8.)*position.y;
+  float h=clamp(position.y,0.,1.),down=max(0.,depth+floorGap-height*h);
+  vec2 root=vec2(dx,dz),dir=normalize(windSea.xy+vec2(.0001,0.));
+  float dist=length(root),lag=.53*(1.-h)+dist*.14;
+  float train=sin(dot(dir,root)*.29-swellPhases.x-lag);
+  float crossSea=cos(dot(vec2(-dir.y,dir.x),root)*.67-swellPhases.y-1.4*lag);
+  vec2 sea=(dir*train+.44*vec2(-dir.y,dir.x)*crossSea)*(.23+windSea.w*2.)*exp(-.115*down);
+  float wake=exp(-.119*dist)*sin(phase-dist*1.75-2.*h)*wakePower;
+  vec2 jet=vec2(-1.,turn*.94)*(.32+.8*drift+.8*windSea.z)+vec2(.16,.34)*sin(t*.73+dx*.48+dz*.29-3.*h);
+  vec2 bend=h*h*(sea+jet+normalize(root+vec2(.02))*wake*2.4);
+  bend*=min(1.,height*.28/max(.01,length(bend)));
+  p.xz+=bend+.16*leaf.x*leaf.x*vec2(sin(t*3.+a),cos(a+h*4.));
+  p.y-=.54*dot(bend,bend)/max(.01,height*height);
   W=vec3(dx+p.x,-floorGap-.29+height*p.y,dz+p.z);
   lit=seed.z*.3+.58*position.y+.21*leaf.x;
   gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);

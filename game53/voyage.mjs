@@ -1,3 +1,4 @@
+import {stepRiver} from './river-network.mjs';
 // Navigation uses the 15 Ma surface. Currents and the century jumps are
 // simulated for play, not reconstructions of individual historical events.
 import {encounterStep} from './confrontation.mjs';
@@ -14,7 +15,7 @@ const pressure=d=>1+1025*9.80665*d/101325;
 const water=(lon,lat)=>-elevation(lon,lat);
 const snapshot=s=>{const {trail,...state}=s;return state};
 const angles=new Set(['heading','phase']);
-const discrete=new Set(['age','breaths','nextJump','seed','view','riverIndex','crystals','qEpisodes',
+const discrete=new Set(['age','breaths','nextJump','seed','view','riverIndex','branchDepth','channelPath','oldChannel','fromChannel','rank','spirit','spiritRig','crystals','qEpisodes',
  'pilotLaunches','controlled','relicMask','gates','breachCount','catches','crystalCount','targetMember','breathMinutes','species','layer','launchSpeed']);
 // Locate a wet/dry boundary on the 15 Ma grid, without altering the DEM.
 function boundary(x,y){
@@ -102,7 +103,7 @@ export function createVoyage(){
     if(iceGap(lon,lat,s.time)<=0){iceWarning(s);return false}
     const bottom=water(lon,lat);
     if(bottom<2)return false;
-    s.encounter=null;s.epochShift=0;s.beachRun=null;s.river=false;s.shelf=false;s.crawling=false;s.course=null;s.routeStatus='';s.terrainHeight=0;s.oceanState=null;s.stormAnchor=null;
+    s.encounter=null;s.jellyShow=false;s.epochShift=0;s.beachRun=null;s.river=false;s.shelf=false;s.crawling=false;s.course=null;s.routeStatus='';s.terrainHeight=0;s.oceanState=null;s.stormAnchor=null;
     s.relicFocus=false;s.iceBlockedUntil=-1;s.polarNightStart=-999;s.travelScale=3600;s.lon=wrapLon(lon);s.lat=lat;s.bottom=bottom;
     resetFlights(s);
     s.depth=Math.min(s.depth,bottom-1);s.pressure=pressure(s.depth);
@@ -126,9 +127,9 @@ export function createVoyage(){
     const a=frames[r.i],b=frames[r.i+1]||a;
     const f=clamp((target-a.time)/(b.time-a.time||1),0,1);
     for(const key in a){
-      if(key==='rewind')continue;
+      if(['rewind','rank','trial','spirit','spiritRig','ancientSkin','pectoralTrace','dorsalTrace','turbulent','guidance'].includes(key))continue;
       const v=a[key],w=b[key];
-      if(typeof v!=='number'||discrete.has(key)||key==='lastAge')s[key]=v;
+      if(typeof v!=='number'||typeof w!=='number'||discrete.has(key)||key==='lastAge')s[key]=v;
       else if(angles.has(key))s[key]=(v+f*wrapAngle(w-v)+tau)%tau;
       else if(key==='lon')s[key]=wrapLon(v+f*wrapLon(w-v));
       else s[key]=v+f*(w-v);
@@ -174,6 +175,7 @@ export function createVoyage(){
       step(s,h,s.crawling?{left:input.left,right:input.right,idle:0}:{...cmd,steer,breach:s.beachRun?false:cmd.breach},
        {flow:Math.hypot(east,north),verticalFlow,bottom:s.bottom,iceBlocked:Math.abs(s.lat)>58&&iceGap(s.lon,s.lat,s.seconds+h)<.01});
       s.time=s.seconds;
+      if(s.encounter&&!s.encounter.result){s.travelScale=1;s.depth=clamp(s.depth,4050,Math.min(4350,s.bottom-2));s.pressure=pressure(s.depth)}
       if(s.travelScale===72&&(s.depth<800||s.depth>1000||s.course)){if(s.routeStatus==='黑域 · 温跃层')s.routeStatus='';s.travelScale=3600}
       // Polar waypoints open at local midnight with a continuous local solar cycle.
       if(s.polarNightStart>=0){
@@ -233,12 +235,8 @@ export function createVoyage(){
         s.diveSeconds=0;s.pressure=1;s.pitch=0;s.blur=0;s.breathing=false;s.breathTimer=0;s.reserve=false;s.kelp=0;
         if(s.terrainHeight<=-2){s.crawling=false;s.travelScale=3600;s.bottom=-s.terrainHeight;s.terrainHeight=0}
       }else if(s.river){
-        const points=rivers[s.riverIndex];
-        s.riverT=clamp(s.riverT+metres/160000*(input.left?-1:1),0,points.length-1.0001);
-        const a=Math.floor(s.riverT),u=s.riverT-a,p=points[a],q=points[a+1];
-        s.lon=p[0]+(q[0]-p[0])*u;s.lat=p[1]+(q[1]-p[1])*u;
-        s.heading=(Math.atan2(q[0]-p[0],q[1]-p[1])+(input.left?Math.PI:0)+tau)%tau;
-        s.distance+=metres;s.bottom=28+7*Math.cos(s.riverT*4);
+        const speed=s.airStep?metres/h:Math.max(0,v)*s.travelScale;
+        stepRiver(s,h,speed,input.left);s.pressure=pressure(s.depth);
       }else if(!advance(s,bearing,metres)){
         // Try the less disruptive tangent first. Turn offshore if boxed in.
         if(s.course){s.course=null;if(s.iceBlockedUntil<=s.time)s.routeStatus='航向遇浅水，已返回手动'}
@@ -261,7 +259,6 @@ export function createVoyage(){
   }
   // Fictional travel corridors referenced to modern rivers. Never modify
   // bathymetry, which remains the original Miocene reconstruction.
-  const rivers=[[[-49,0],[-52,-1.5],[-55,-2],[-58,-3],[-60,-3.1],[-64,-3.8],[-68,-3.3]],[[122,31.4],[120,32],[118.6,32],[117,30.8],[114.3,30.6],[111.3,30.7],[108,30]],[[31.5,31.5],[31,30],[30.7,28],[31.8,26.6],[32.8,25.6],[32.9,24]]];
   function travel(zone){
     if(s.rewind)return false;
     if(zone==='antarctic'||zone==='arctic'){
@@ -315,22 +312,24 @@ export function createVoyage(){
     s.travelScale=3600;
     if(zone==='deep'||zone==='vent'){
       if(zone==='vent'&&!navigate(-109,-27))return false;
-      if(zone==='vent')s.travelScale=80;
-      s.depth=Math.min(s.bottom-2,zone==='vent'?2530:728);s.deep=s.depth>=700;s.sonar=0;
+      if(zone==='vent')s.travelScale=1;
+      s.depth=Math.min(s.bottom-2,zone==='vent'?s.bottom-18:728);s.deep=s.depth>=700;s.sonar=0;
       s.vent=clamp((s.depth-2300)/180,0,1);s.singularity=s.vent*.62;s.breathing=false;s.breathTimer=0;
     }
     else s.depth=6;
     if(['amazon','yangtze','nile'].includes(zone)){
       s.riverIndex=['amazon','yangtze','nile'].indexOf(zone);s.river=true;s.riverT=0;
-      [s.lon,s.lat]=rivers[s.riverIndex][0];s.bottom=35;
+      Object.assign(s,{channelPath:0,fromChannel:0,oldChannel:0,switchAt:undefined,scour:0});
+      stepRiver(s,0,0,false);
     }
     s.deep=s.depth>=700;s.pressure=pressure(s.depth);s.trail[0]=[s.lon,s.lat];frames[0]=snapshot(s);return true;
   }
-  function relay(lon,lat,depth){
-    if(!Number.isFinite(depth)||depth<800||depth>1000||!Number.isFinite(lon)||!Number.isFinite(lat)||water(lon,lat)<=depth+2||!navigate(lon,lat))return false;
+  function relay(lon,lat,depth,arena=false){
+    if(!Number.isFinite(depth)||depth<800||(arena?depth!==4200:depth>1000)||!Number.isFinite(lon)||!Number.isFinite(lat)||water(lon,lat)<=depth+2||!navigate(lon,lat))return false;
     Object.assign(s,{depth,deep:true,pressure:pressure(depth),flight:null,breathRequest:false,breathing:false,breathTimer:0,verticalSpeed:0,
       pitch:0,turn:0,roll:0,surface:false,auto:false,idle:0,shore:0,vent:0,singularity:0,travelScale:72,kelp:0,routeStatus:'黑域 · 温跃层'});
     s.eco={...s.eco,pod:s.eco.pod.map(p=>({...p,flight:null,leap:0}))};
+    if(arena){s.travelScale=1;s.routeStatus='';s.oxygen=100;s.reserve=false;s.airHeight=0}
     frames[0]=snapshot(s);return true;
   }
   function route(lon,lat){

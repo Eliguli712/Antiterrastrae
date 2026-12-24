@@ -8,7 +8,20 @@ export const schoolWords=`
 虹彩胸鳍涡流|Iridescent fin wakes|Schillernde Wirbel|Ιριδίζουσες δίνες|Le vortice iride
 意念对决|Echo duel|Echoduell|Μονομαχία ηχούς|Il duello di eco
 退出对决|Leave duel|Duell verlassen|Έξοδος|Exitent il duello
-在 884 米迎战古鲸与意识实体。光标进入青色区时按 Z 或点反击，稳定六次即可通关。按 M 查看年代、冰缘与洋流。时间跃迁为虚构，地形底图固定在 15 Ma。|At 884 m, face an ancient whale and a living current. Press Z or tap Counter in the turquoise zone. Land six returns. M shows time, ice and currents. Time shifts are fiction over a fixed 15 Ma chart.|In 884 m Tiefe gegen Urwal und Strömung antreten. Im türkisfarbenen Bereich Z drücken oder Konter antippen. Sechs Treffer stabilisieren die Zeit. M zeigt Zeit, Eis und Strömung. Fiktive Zeitsprünge auf einer festen Karte von vor 15 Ma.|Στα 884 m πάτησε Z ή Αντίδραση στην τιρκουάζ ζώνη. Έξι επιστροφές σταθεροποιούν τον χρόνο. Με M δες πάγο και ρεύματα. Φανταστικά άλματα σε σταθερό χάρτη 15 Ma.|Ad 884 m, Z in il campo cyane. Sex eco stabilisent il tempus. M di il glacies e il fluxus. La carta fixa di 15 Ma.
+4,200 米 · X 召集两翼，青色窗口按 Z 反击。长按空格转向闪避，K 或单指画圈切换横滚。|4,200 m · X calls both flanks. Press Z in turquoise. Hold Space and turn to evade. K or a finger circle toggles rolling.|4.200 m · X ruft die Flanken. Z im türkisfarbenen Bereich. Leertaste halten und ausweichen. K oder Kreisgeste zum Rollen.|4.200 μ. · X για βοήθεια. Z στην τιρκουάζ ζώνη. Κράτα Space και στρίψε. K ή κύκλος για κύλιση.|4,200 m · X vocent. Z in il campo cyane. Space e turnent. K o circulus.
+潜航设置|Dive settings|Tauchoptionen|Ρυθμίσεις|Le optiones
+引导|Guidance|Anleitung|Καθοδήγηση|Guida
+古鲸斑纹|Ancient coat|Urwal-Muster|Αρχαίο μοτίβο|Il antico
+胸鳍尾迹|Pectoral trails|Brustflossen|Θωρακικά πτερύγια|Pectorales
+背鳍尾迹|Dorsal trail|Rückenflosse|Ραχιαίο πτερύγιο|Dorsale
+涡流|Turbulence|Turbulenz|Τύρβη|Vortex
+冥河水母|Phantom jelly|Riesenqualle|Γιγάντια μέδουσα|Medusa
+声呐透视|Sonar reveal|Sonarblick|Τομή σόναρ|Sonar
+X · 夹击|X · Flank|X · Flanke|X · Πλευρά|X · Latus
+回声谱系|Echo lineages|Echolinien|Γενεαλογίες|Lineae
+自由探索|Free swim|Freies Spiel|Εξερεύνηση|Liber
+潮间引导|Guided swim|Lernfahrt|Εκμάθηση|Guida
+首轮对决|First duel|Erstes Duell|Πρώτη μονομαχία|Duello
 意识实体|Living current|Lebende Strömung|Ζωντανό ρεύμα|Il fluxus vivus
 时间锚|Time anchor|Zeitanker|Άγκυρα χρόνου|Ancora di tempus
 已稳定 · 返回|Stable · Return|Stabil · Zurück|Σταθερό · Πίσω|Stabile · Retro

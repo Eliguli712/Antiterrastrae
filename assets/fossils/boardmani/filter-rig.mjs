@@ -1,6 +1,7 @@
 // Filter-feeding hypothesis. All coordinates below are millimetres in the GLB rest frame.
 // The shield is the only known element. No change is made to the reference or print meshes.
 import * as T from 'three';
+import {feedingField} from './feeding-field.mjs';
 import {feedingPanel} from './filter-panel.mjs';
 const pi=Math.PI, TAU=2*pi, {sin,cos}=Math;
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), C=c=>new T.Color(c);
@@ -148,7 +149,7 @@ function pose(a,seconds,filaments,start){
 // Capture is spatial. The same floating particle has to hit a moving filter,
 // ride the raking endite, then reach the oral cone for the intake to increment.
 function plankton(parent,blades){
-  const count=168;
+  const count=420,field=feedingField(parent,blades);let active=168;
   const cloud=new T.BufferGeometry();
   const loc=new T.BufferAttribute(new Float32Array(count*3),3).setUsage(T.DynamicDrawUsage);
   const hue=new T.BufferAttribute(new Float32Array(count*3),3).setUsage(T.DynamicDrawUsage);
@@ -182,15 +183,17 @@ function plankton(parent,blades){
     const p={p:V(),start:V(),phase:Math.random()*TAU};respawn(p);
     p.p.x-=i/count*44;sizes.setX(i,.11+.15*Math.random());return p;
   });
-  function advance(dt,t,speed,pix){
+  function advance(dt,t,speed,pix,density,mode){
+    active=Math.round(density*168);cloud.setDrawRange(0,active);
+    field.sample(dt,t,speed,mode);
     mat.uniforms.scale.value=pix;
-    for(let i=0;i<count;i++){
+    for(let i=0;i<active;i++){
       const p=particles[i],v=p.p;
       if(!p.blade&&dt>0){
-        v.x-=dt*(9+1.85*sin(t*1.07+p.phase)+1.1*p.gain)*speed;
-        v.y+=dt*(.88*sin(v.x*.37+p.phase+t*1.6)+.36*cos(p.phase+t*1.7));
+        v.x+=dt*(field.vx(v.x,v.y)+.93*sin(t*1.07+p.phase)*speed);
+        v.y+=dt*(field.vy(v.x,v.y)+.88*sin(v.x*.37+p.phase+t*1.6)+.36*cos(p.phase+t*1.7));
         v.z+=dt*(.76*cos(v.x*.34+1.51*t+p.phase)+Math.sign(v.z)*.17);
-        if(v.x<18)respawn(p);
+        if(v.x<18||v.y>1||v.y< -40||Math.abs(v.z)>24)respawn(p);
         if(v.x<53&&v.x>28){
           let dmin=.52*.52;
           for(const blade of blades){
@@ -222,7 +225,7 @@ function plankton(parent,blades){
   }
   function release(){
     let n=0;
-    for(const p of particles)if(!p.blade){respawn(p,true);if(++n>=56)break}
+    for(let i=0;i<active;i++)if(!particles[i].blade){respawn(particles[i],true);if(++n>=56)break}
   }
   return {advance,release,stats};
 }
@@ -253,16 +256,18 @@ export function mountFeeding({scene,root,view,state,applyMode,focus,uniform,rend
     if(group.visible)renderer.toneMappingExposure=.9;
     panel.sync(group.visible,paused,allowed);
   }
+  let changed='';
   function tick(dt){
     if(!group.visible){wasActive=false;return}
     group.position.copy(root.position);group.quaternion.copy(root.quaternion);
-    if(paused&&wasActive)return;
+    const key=[state.density,state.field,panel.flow(),renderer.domElement.height].join('_');
+    if(paused&&wasActive&&key===changed)return;changed=key;
     const step=paused?0:dt;seconds+=step;
     const pos=pose(arms[0],seconds,strands,0);
     pose(arms[1],seconds,strands,pos);strands.needsUpdate=true;
-    water.advance(step,seconds,panel.flow(),renderer.domElement.height);
+    water.advance(step,seconds,panel.flow(),renderer.domElement.height,state.density??1,state.field||0);
     panel.update(water.stats,seconds);
     wasActive=true;
   }
-  return {tick,sync,view:panel.view,visible:()=>group.visible};
+  return {tick,sync,enable(){enabled=true},view:panel.view,visible:()=>group.visible};
 }

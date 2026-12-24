@@ -638,7 +638,7 @@ function setOriginalVisibility(visible) {
   }
 }
 
-async function buildExactSurface(signal,onProgress) {
+async function buildExactSurface(signal,onProgress,preserveView) {
   if(hasExactSurface() && !renderer.getContext().isContextLost()) return;
   const staging=new THREE.Group();
   let faces=0;
@@ -669,7 +669,7 @@ async function buildExactSurface(signal,onProgress) {
       state.exactFaces=faces;
       state.exactBundles=state.surface.chunks.length;
       renderLayer();
-      fit();
+      if(!preserveView) fit();
       renderer.render(scene,camera);
       if (renderer.getContext().isContextLost()) throw new Error('The graphics device could not retain the full mesh');
     } catch (error) {
@@ -692,6 +692,7 @@ const preloadDialog=$('viewer-preload');
 let prepController;
 let dataReady=false;
 let previewRequested=false;
+let restoring=false;
 function notifyParent(phase,status,done=0,total=1,preview=false,stage='startup') {
   if(embedded) window.parent.postMessage({type:'whole-tooth-preload',phase,status,done,total,preview,stage},location.origin);
 }
@@ -706,6 +707,7 @@ function progress(status,done,total,stage='startup') {
   notifyParent('loading',status,done,total,false,stage);
 }
 function preloadError(error) {
+  if (!preloadDialog.open) preloadDialog.showModal();
   $('preload-status').textContent=error.message;
   $('preload-retry').hidden=false;
   notifyParent('error',error.message);
@@ -719,6 +721,7 @@ async function prepareFullViewer() {
   const signal=request.signal;
   $('preload-retry').hidden=true;
   let persistent=false;
+  restoring=false;
   try {
     progress('Checking the complete on-device dataset…',0,1);
     if(!state.mappedStress||!state.cutStress||!state.boundaries) throw new Error('Some verified layer manifests could not be prepared. Retry or open the lightweight overview.');
@@ -728,7 +731,16 @@ async function prepareFullViewer() {
         const result=await preloadVerifiedAssets(assets,{signal,concurrency:3,requireStorage:true,onProgress:info=>{
           progress(`Verified ${number(info.done)} / ${number(info.total)} data assets · ${number(Math.round(info.cachedBytes/1048576))} MiB reused`,info.bytes,info.totalBytes,'assets');
         }});
+        signal.throwIfAborted();
         persistent=result.persistent;
+        restoring=persistent && result.total>0 && result.cacheHits===result.total;
+        if (restoring) {
+          // Inventory and all content keys match. Don't block the cached
+          // overview on a fresh WebGL context's upload of 74M triangles.
+          preloadDialog.close();
+          announce('Opening saved geometry…');
+          notifyParent('restoring','Opening saved geometry…');
+        }
       } catch (error) {
         if(error.name!=='AssetStorageError') throw error;
         sessionOnly=true;
@@ -736,14 +748,20 @@ async function prepareFullViewer() {
       }
     }
     if(sessionOnly) $('preload-storage').textContent='The original surface will load for this session. Exact cuts will stream as needed.';
-    progress('Preparing the original mesh and solver colors…',0,state.surface.triangles,'surface');
-    await buildExactSurface(signal,faces=>progress(`Preparing original geometry · ${number(faces)} of ${number(state.surface.triangles)} faces`,faces,state.surface.triangles,'surface'));
+    if (!restoring) progress('Preparing the original mesh and solver colors…',0,state.surface.triangles,'surface');
+    await buildExactSurface(signal,faces=>{
+      if (restoring) announce(`Restoring saved geometry · ${Math.floor(100*faces/state.surface.triangles)}%`);
+      else progress(`Preparing original geometry · ${number(faces)} of ${number(state.surface.triangles)} faces`,faces,state.surface.triangles,'surface');
+    },restoring);
+    signal.throwIfAborted();
     const mapped=state.mappedStress?'Original geometry and remapped stress verified. ':'Original geometry verified. Remapped stress is unavailable. ';
-    const report=mapped+(persistent?'Complete dataset saved on this device.':'Exact cuts may stream for this session.');
+    const report=mapped+(restoring?'Loaded from this browser’s saved dataset.':persistent?'Complete dataset saved on this device.':'Exact cuts may stream for this session.');
     announce(report);
     closePreload(report,false);
   } catch(error) {
     if(!signal.aborted) preloadError(error);
+  } finally {
+    if(prepController===request) restoring=false;
   }
 }
 $('preload-retry').addEventListener('click',()=>{
@@ -756,6 +774,7 @@ $('preload-session').addEventListener('click',()=>{
   if(dataReady) prepareFullViewer();
 });
 function chooseOverview(){
+  restoring=false;
   previewRequested=true;
   prepController?.abort();
   if(dataReady) closePreload('Lightweight overview selected.',true);
@@ -936,6 +955,10 @@ function queueStressSlice() {
 }
 function showTriangles(all) {
   if (!hasExactSurface()) {
+    if (restoring) {
+      state.visibleBundle=all?null:+$('surface-file').value;
+      return;
+    }
     prepareFullViewer();
     return;
   }

@@ -154,7 +154,6 @@ function bootLegacy() {
 }
 function openNativeStudy() {
   loadingNative=true;
-  navigator.serviceWorker?.getRegistration().then(registration=>registration?.update()).catch(()=>{});
   preview.hidden=false;
   preview.textContent='Open lightweight overview';
   cacheStatus.textContent='Verified data is reused from this device when available.';
@@ -162,7 +161,7 @@ function openNativeStudy() {
   showState('loading','Preparing the complete original tooth surface…');
   dialog.showModal();
   frame.closest('details').open=true;
-  if (nativeState?.phase==='ready' && !nativeState.preview) {
+  if ((nativeState?.phase==='ready' || nativeState?.phase==='restoring') && !nativeState.preview) {
     showNativeState(nativeState);
     return;
   }
@@ -176,6 +175,12 @@ function openNativeStudy() {
   frame.hidden=false;
 }
 function showNativeState(message) {
+  // The cached overview is already interactive. Let the iframe rebuild its
+  // graphics buffers in place, without a second prompt or a second scroll.
+  if (message.phase==='restoring' || (message.phase==='ready' && !message.preview)) {
+    goToStudy();
+    return;
+  }
   if(message.phase==='error') {
     showState('paused',message.status,'Retry full preparation');
   } else if(message.phase==='ready') {
