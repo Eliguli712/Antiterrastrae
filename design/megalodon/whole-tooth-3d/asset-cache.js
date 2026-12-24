@@ -1,6 +1,7 @@
 // Verified compressed objects share one on-device store across viewer versions.
 // Decoded geometry and voxel fields remain in their own bounded working sets.
 const CACHE_NAME = 'megalodon-native-lossless-r15';
+const VERIFIED_HEADER = 'x-native-source-sha256';
 const DIGEST = /^[0-9a-f]{64}$/;
 const flights = new Map();
 let writesBlocked = false;
@@ -47,6 +48,30 @@ async function matches(bytes, record) {
   return bytes.byteLength === record.bytes && await digest(bytes) === record.sha256;
 }
 
+async function readSizedBody(response, size, signal) {
+  const buffer = new Uint8Array(size);
+  if (!response.body) throw new Error('Verified asset has no response body');
+  const reader = response.body.getReader();
+  let offset = 0;
+  let complete = false;
+  try {
+    for (;;) {
+      signal.throwIfAborted();
+      const {done,value} = await reader.read();
+      if (done) break;
+      if (value.byteLength > size - offset) throw new Error('Verified asset exceeds its declared byte count');
+      buffer.set(value, offset);
+      offset += value.byteLength;
+    }
+    complete = true;
+  } finally {
+    if (!complete) await reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+  if (offset !== size) throw new Error('Verified asset is shorter than its declared byte count');
+  return buffer.buffer;
+}
+
 async function loadObject(url, record, signal) {
   const load = async () => {
     signal.throwIfAborted();
@@ -56,7 +81,7 @@ async function loadObject(url, record, signal) {
       let bytes;
       try {
         const saved = await cache.match(key);
-        if (saved) bytes = await saved.arrayBuffer();
+        if (saved) bytes = await readSizedBody(saved, record.bytes, signal);
       } catch {
         // Storage can become inaccessible while an earlier version is in use.
       }
@@ -71,7 +96,7 @@ async function loadObject(url, record, signal) {
     try {
       const response=await fetch(url,{signal,cache:'no-store'});
       if(!response.ok) throw new Error(`HTTP ${response.status}`);
-      bytes=await response.arrayBuffer();
+      bytes=await readSizedBody(response, record.bytes, signal);
     } catch(error) {
       signal.throwIfAborted();
       throw new Error(`Could not read ${path}. ${error.message}`,{cause:error});
@@ -83,7 +108,7 @@ async function loadObject(url, record, signal) {
     if (cache && !writesBlocked) {
       try {
         // CacheStorage publishes the replacement only after the whole body has been written.
-        const headers = { 'Content-Type': 'application/octet-stream', 'x-native-source-sha256': record.sha256 };
+        const headers = { 'Content-Type': 'application/octet-stream', [VERIFIED_HEADER]: record.sha256 };
         await cache.put(key, new Response(bytes, { headers }));
         stored = true;
       } catch {
@@ -118,7 +143,7 @@ function untilAborted(promise, signal) {
   });
 }
 
-async function sharedObject(url, record, signal) {
+async function sharedObject(url, record, signal, read = false) {
   signal?.throwIfAborted();
   const id = objectId(record);
   let flight = flights.get(id);
@@ -134,7 +159,11 @@ async function sharedObject(url, record, signal) {
   }
   flight.users++;
   try {
-    return await untilAborted(flight.promise, signal);
+    const result = await untilAborted(flight.promise, signal);
+    signal?.throwIfAborted();
+    // Concurrent consumers receive private buffers. The last can take the
+    // completed request's buffer once no other consumer can observe it.
+    return read ? (flight.users === 1 ? result.bytes : result.bytes.slice(0)) : result;
   } finally {
     flight.users--;
     if (!flight.users && flights.get(id) === flight) {
@@ -144,11 +173,9 @@ async function sharedObject(url, record, signal) {
   }
 }
 
-/** Return a private copy of the verified buffer held by the shared request. */
+/** Return a private buffer after checking its declared byte count and digest. */
 export async function readVerifiedAsset(url, record, signal) {
-  const { bytes } = await sharedObject(url, descriptor(record), signal);
-  signal?.throwIfAborted();
-  return bytes.slice(0);
+  return sharedObject(url, descriptor(record), signal, true);
 }
 
 /**
@@ -167,10 +194,13 @@ export async function preloadVerifiedAssets(entries, { signal, onProgress, concu
   const assets = Array.from(unique.values());
   const totalBytes = assets.reduce((sum, record) => sum + record.bytes, 0);
   const version = await digest(new TextEncoder().encode(Array.from(unique.keys()).sort().join('\n')));
+  let cache, cached;
   if (requireStorage) {
-    const cache=await openCache();
+    cache=await openCache();
     if (!cache || writesBlocked) throw Object.assign(new Error('Persistent device storage is unavailable.'),{name:'AssetStorageError'});
-    const cached=new Set((await cache.keys()).map(request=>request.url));
+    const keys=await cache.keys().catch(()=>null);
+    if (!keys) throw Object.assign(new Error('Persistent device storage is unavailable.'),{name:'AssetStorageError'});
+    cached=new Set(keys.map(request=>request.url));
     const missing=assets.reduce((sum,asset)=>sum+(cached.has(objectKey(asset))?0:asset.bytes),0);
     signal?.throwIfAborted();
     if(!missing && cached.has(completeKey(version))) {
@@ -178,7 +208,7 @@ export async function preloadVerifiedAssets(entries, { signal, onProgress, concu
       onProgress?.(ready);
       return {...ready,version,persistent:true};
     }
-    const estimate=await navigator.storage?.estimate?.().catch(()=>null);
+    const estimate=await globalThis.navigator?.storage?.estimate?.().catch(()=>null);
     if (Number.isFinite(estimate?.quota) && Number.isFinite(estimate?.usage) && estimate.quota-estimate.usage<missing) {
       throw Object.assign(new Error('Device storage is too small for the complete cache.'),{name:'AssetStorageError'});
     }
@@ -190,13 +220,23 @@ export async function preloadVerifiedAssets(entries, { signal, onProgress, concu
 
   let next = 0;
   let persistent = true;
+  let lastProgress = -Infinity;
   try {
     signal?.throwIfAborted();
     const worker = async () => {
       try {
         while (next < assets.length) {
           const entry = assets[next++];
-          const { fromCache, stored } = await sharedObject(entry.url, entry, controller.signal);
+          const key = cached && objectKey(entry);
+          const saved = cached?.has(key) ? await cache.match(key).catch(() => null) : null;
+          const stamped = saved?.headers.get(VERIFIED_HEADER) === entry.sha256;
+          // The bundled viewers stamp entries after verification. An existing
+          // stamp qualifies for inventory reuse. Actual reads still check the
+          // body, even for entries in a completed version.
+          if (saved?.body) void saved.body.cancel().catch(() => {});
+          const { fromCache, stored } = stamped
+            ? { fromCache: true, stored: true }
+            : await sharedObject(entry.url, entry, controller.signal);
           controller.signal.throwIfAborted();
           if (requireStorage && !stored) throw Object.assign(new Error('The device could not retain the complete cache.'),{name:'AssetStorageError'});
           persistent &&= stored;
@@ -206,7 +246,11 @@ export async function preloadVerifiedAssets(entries, { signal, onProgress, concu
             progress.cacheHits++;
             progress.cachedBytes += entry.bytes;
           }
-          onProgress?.({ ...progress });
+          const now = performance.now();
+          if (onProgress && (progress.done === progress.total || now - lastProgress >= 100)) {
+            lastProgress = now;
+            onProgress({ ...progress });
+          }
         }
       } catch (error) {
         controller.abort(error);
@@ -219,7 +263,7 @@ export async function preloadVerifiedAssets(entries, { signal, onProgress, concu
     controller.signal.throwIfAborted();
 
     if (persistent) {
-      const cache = await openCache();
+      cache ??= await openCache();
       const marker = { version, objects: assets.length, bytes: totalBytes };
       try {
         if (!cache) persistent = false;

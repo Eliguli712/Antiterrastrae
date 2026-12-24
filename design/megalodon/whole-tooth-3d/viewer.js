@@ -5,6 +5,8 @@ import { readVerifiedAsset, preloadVerifiedAssets, useSessionAssets } from './as
 import { preloadInventory, readViewerCatalogue, readViewerJSON } from './viewer-data.js';
 import { readSurfaceStress, validateSurfaceStress } from './surface-stress.js';
 import { readStressPlane, readCropStress, readStressSurface, validateStressCuts, validateStressManifest } from './stress-voxels.js';
+import { LOG_STRESS_TICKS_MPA, logStressFraction, logStressGradient, stressMPaAtBin } from './log-stress-palette.js';
+import { createSurfaceDisplayFilter } from './surface-display-filter.js';
 import { CORNERS, TETRAHEDRA, cropNodes, makeVTK, readOccupancy } from './voxels.js';
 
 const $ = id => document.getElementById(id);
@@ -64,9 +66,9 @@ function gradient(t) {
   const rgb = left.map((v, channel) => (v + (right[channel]-v)*(q-low))/255);
   return new THREE.Color().setRGB(...rgb, THREE.SRGBColorSpace);
 }
-function stressColor(mpa) { return gradient(Math.log10(Math.max(0.5, mpa) / 0.5) / 3); }
+function stressColor(mpa) { return gradient(logStressFraction(mpa)); }
 function cssGradient() {
-  return `linear-gradient(90deg,${palette.rgb.slice(1).map(rgb => `rgb(${rgb.join(',')})`).join(',')})`;
+  return logStressGradient(palette.rgb);
 }
 function number(value) { return names.format(value); }
 
@@ -285,12 +287,12 @@ function glyphs(rows, mode, coord, value, vector) {
 function displayStress(code) {
   if (code===1) return '≤0.51 MPa';
   if (code===255) return '≥493 MPa';
-  const value=0.5*10**(3*(code-1)/254);
+  const value=stressMPaAtBin(code);
   return `≈${value.toPrecision(3)} MPa`;
 }
 
 function drawStress() {
-  setLegend('von Mises stress (MPa) · log scale', ['0.5','5','50','500']);
+  setLegend('von Mises stress (MPa) · log scale', LOG_STRESS_TICKS_MPA);
   if (state.mode==='crop' && state.cropStress) {
     sceneInfo('Native voxel stress crop','One saved stress color per occupied 18 µm voxel');
     const n=state.crop.cells;
@@ -304,9 +306,9 @@ function drawStress() {
   }
   if (hasExactSurface() && state.mappedStress) {
     sceneInfo('Whole tooth · remapped native stress','0.5–500 MPa logarithmic Turbo');
-    $('layer-description').textContent='All original CT faces carry the native solved stress. Edge blending changes the surface display. X, Y and Z cuts preserve the original voxel values.';
+    $('layer-description').textContent='Surface colours sample the native solve onto the original CT faces. Display smoothing reduces isolated hot pixels. Set smoothing to 0% for the raw surface map, or open a cut for native voxel stress.';
     shell.visible=false;
-    writeSelection('74,293,846 original faces. Select a surface point to inspect stress.');
+    writeSelection('74,293,846 original faces. Select a surface point to read its raw sampled stress.');
     return;
   }
   if (state.surfaceStress) {
@@ -554,7 +556,7 @@ function hasExactSurface() {
 
 function drawTriangles() {
   const isMapped=$('surface-color').value==='stress'&&state.mappedStress;
-  setLegend('von Mises stress (MPa) · log scale',['0.5','5','50','500'],Boolean(isMapped));
+  setLegend('von Mises stress (MPa) · log scale',LOG_STRESS_TICKS_MPA,Boolean(isMapped));
   if (!hasExactSurface()) {
     sceneInfo('Complete tooth overview','Prepare the full surface to inspect original triangles.');
     writeSelection('The full geometry has not been loaded in this viewer.');
@@ -567,7 +569,7 @@ function drawTriangles() {
     : 'All 75 verified bundles · 74,293,846 original faces.');
 }
 
-const blendUniform={value:0.35};
+const blendUniform={value:$('surface-blend').valueAsNumber/100};
 const gradientPixels=new Uint8Array(palette.rgb.flatMap(rgb=>[...rgb,255]));
 const stressPalette=new THREE.DataTexture(gradientPixels,256,1);
 stressPalette.colorSpace=THREE.SRGBColorSpace;
@@ -586,6 +588,7 @@ uniform float stressBlend;
 ${shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
 vStressCode=mix(sourceStress,blendedStress,stressBlend);`)}`;
   shader.fragmentShader=`uniform sampler2D stressPalette;
+uniform float stressBlend;
 varying float vStressCode;
 vec3 nativeStressColour(float code) {
   return texture2D(stressPalette,vec2((clamp(code,1.0/255.0,1.0)*255.0+0.5)/256.0,0.5)).rgb;
@@ -593,7 +596,7 @@ vec3 nativeStressColour(float code) {
 vec3 antialiasNativeStress() {
   vec2 slope=vec2(dFdx(vStressCode),dFdy(vStressCode));
   vec3 centre=nativeStressColour(vStressCode);
-  if (dot(abs(slope),vec2(1.0))<1.0/255.0) return centre;
+  if (stressBlend==0.0 || dot(abs(slope),vec2(1.0))<1.0/255.0) return centre;
   // A stable per-pixel rotation avoids a regular sampling pattern. The
   // symmetric footprint filters visible colour without moving the surface.
   float theta=6.28318530718*fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(0.06711056,0.00583715))));
@@ -639,12 +642,17 @@ async function buildExactSurface(signal,onProgress) {
   if(hasExactSurface() && !renderer.getContext().isContextLost()) return;
   const staging=new THREE.Group();
   let faces=0;
+  const smoothDisplay=createSurfaceDisplayFilter();
   try {
     for (const [bundle,chunk] of state.surface.chunks.entries()) {
       const parts=await readSurfaceBundle(chunk,signal,'geometry');
       const field=state.mappedStress?await readSurfaceStress(state.mappedStress,chunk,parts,{signal,load:readVerifiedAsset}):null;
       signal.throwIfAborted();
-      parts.forEach((part,i)=>staging.add(originalMesh(part,field?.[i],bundle)));
+      parts.forEach((part,i)=>{
+        const values=field?.[i];
+        if (values) smoothDisplay(part, values);
+        staging.add(originalMesh(part,values,bundle));
+      });
       faces+=chunk.triangles;
       onProgress(faces);
     }
@@ -718,7 +726,7 @@ async function prepareFullViewer() {
       const assets=preloadInventory(state,catalogue);
       try {
         const result=await preloadVerifiedAssets(assets,{signal,concurrency:3,requireStorage:true,onProgress:info=>{
-          progress(`Verified ${number(info.done)} / ${number(info.total)} data assets · ${number(Math.round(info.cachedBytes/1048576))} MiB reused`,info.done,info.total,'assets');
+          progress(`Verified ${number(info.done)} / ${number(info.total)} data assets · ${number(Math.round(info.cachedBytes/1048576))} MiB reused`,info.bytes,info.totalBytes,'assets');
         }});
         persistent=result.persistent;
       } catch (error) {

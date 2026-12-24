@@ -1,3 +1,4 @@
+import { LOG_STRESS_TICKS_MPA, logStressGradient, matchesLogStressBounds } from './whole-tooth-3d/log-stress-palette.js';
 import{mountInlineVideoControls}from'./inline-video-controls-r17.js?v=3';
 import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=16';
 import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=27';
@@ -31,7 +32,7 @@ const previewOnly=document.documentElement.dataset.nativeLegacyPreview==='true'|
 state.paper2x=parameters.get('fea')==='paper2x';
 const defaultSize=historicalField?'native':state.paper2x?'paper100':'50';
 const fieldKey=()=>state.size===100&&!state.paper2x?100:50;
-const defaultExteriorMode=historicalField?archiveMode:stressMode;
+const defaultExteriorMode=state.paper2x&&!historicalField?stressMode:archiveMode;
 const alternateField=new URLSearchParams(location.search);
 if(historicalField)alternateField.delete('fea');else alternateField.set('fea','archived');
 const archiveAssets=historicalField?'./assets/archive-von-mises-r30/':'./assets/a3-von-mises/';
@@ -51,7 +52,7 @@ let pub,interactive,engine,geometry,palette,fields,archive,pca,stats,slicePanels
 let restoreTubes=async()=>null;
 const main=q('#native74-batch');
 mountInlineVideoControls(document);
-main.innerHTML=`<div class="batch-heading"><p class="eyebrow">CURRENT COLOUR FILES / SHARED NATIVE CT</p><h2 id="native-study-statistics">Astraeus Krystallisia</h2><p>The full 74,293,846-triangle mesh starts loading automatically. You can rotate the light preview while it loads.</p></div><div class="batch-statistics" id="native-statistics"><article><strong>32,687,264</strong><span>Archive surface triangles</span></article><article><strong>74,293,846</strong><span>Full native internal + external CT triangles</span></article><article><strong>37,951,699</strong><span>Native surface vertices · geometry</span></article><article><strong>18 µm</strong><span>Native CT specimen-mask sampling</span></article></div><div class="native-global-tools"><div class="batch-actions"><button data-native-size="native" aria-pressed="${defaultSize==='native'}">1:1 · original fossil</button><button data-native-size="50" aria-pressed="${defaultSize==='50'}">5 cm · ${historicalField?'archived stress projection':'transport reference colours'}</button><button data-native-size="paper100" data-t="compactInViewer" aria-pressed="${state.paper2x}">10 cm · original heat map ×2</button><button data-native-size="100" aria-pressed="false">10 cm · closed-solid MR5 projection</button><button id="nativeFull3D" type="button">Load complete 3D</button></div><label><input type="checkbox" id="nativeSync" checked>Synchronize views</label><label><input type="checkbox" id="nativeRulerFixed" checked>Ruler fixed to view</label><label><input type="checkbox" id="nativeWoodRuler">Uneven wood-grain ruler</label><label><input type="checkbox" id="nativeMeasuredSurface" checked>Show unchanged measured surface</label><label>Display resolution<select id="nativeResolution"><option value="smooth" selected>High resolution · smooth colour</option><option value="balanced">Balanced · lower fill cost</option></select></label><div class="native-ruler-adjust" hidden><p>Drag the CAD ruler, or adjust its position. Its measured span stays 50 mm.</p><label>Horizontal / mm<input id="nativeRulerX" type="range" min="-60" max="40" step=".25" value="0"></label><label>Vertical / mm<input id="nativeRulerZ" type="range" min="-60" max="60" step=".25" value="0"></label><button id="nativeRulerReset">Reset ruler</button></div></div><div id="nativeExteriorMount"></div><div class="native-cache-panel"><p id="nativeCacheStatus" role="status">Preparing shared native catalogue…</p><progress id="nativeLoadProgress" aria-label="Triangles loaded for interactive 3D" max="74293846" value="0" hidden></progress><p id="nativeLoadingStatus" role="status">Static views are available first. Interactive 3D reuses any verified local data.</p><button id="nativePrepareCache">Check / complete local cache</button><span id="nativeStorageStatus"></span></div><div class="batch-captions"><article><h3>5 cm · archived 3MF palette</h3><p>The archived 3MF supplies RGB values on a dimensionless 0–1 palette. The paper’s <a href="#paper-stress">A3 equivalent stress (Figure 4c)</a> has its own MPa scale.</p><div class="batch-downloads" id="batchDownloads50"></div></article><article><h3>10 cm · projected MR5 calculation</h3><p>The independently calculated 100 mm Mooney–Rivlin field (Section 6.5) uses a closed-solid proxy with a body force and six displacement/rotation constraints. Its equivalent stress is mapped onto the native display surface. <a href="../../publications/megalodon-current-preprint.pdf#page=9">Section 6.5</a>.</p><div class="batch-downloads" id="batchDownloads100"></div></article></div><div class="batch-downloads" id="batchCommonDownloads"></div><div id="batchStaticPlates"></div><div id="batchScientificAnalysis"></div>`;
+main.innerHTML=`<div class="batch-heading"><p class="eyebrow">CURRENT COLOUR FILES / SHARED NATIVE CT</p><h2 id="native-study-statistics">Astraeus Krystallisia</h2><p>The full 74,293,846-triangle mesh starts loading automatically. You can rotate the light preview while it loads.</p></div><div class="batch-statistics" id="native-statistics"><article><strong>32,687,264</strong><span>Archive surface triangles</span></article><article><strong>74,293,846</strong><span>Full native internal + external CT triangles</span></article><article><strong>37,951,699</strong><span>Native surface vertices · geometry</span></article><article><strong>18 µm</strong><span>Native CT specimen-mask sampling</span></article></div><div class="native-global-tools"><div class="batch-actions"><button data-native-size="native" aria-pressed="${defaultSize==='native'}">1:1 · original fossil</button><button data-native-size="50" aria-pressed="${defaultSize==='50'}">5 cm · ${historicalField?'archived stress projection':'A3 stress display'}</button><button data-native-size="paper100" data-t="compactInViewer" aria-pressed="${state.paper2x}">10 cm · original heat map ×2</button><button data-native-size="100" aria-pressed="false">10 cm · closed-solid MR5 projection</button><button id="nativeFull3D" type="button">Load complete 3D</button></div><label><input type="checkbox" id="nativeSync" checked>Synchronize views</label><label><input type="checkbox" id="nativeRulerFixed" checked>Ruler fixed to view</label><label><input type="checkbox" id="nativeWoodRuler">Uneven wood-grain ruler</label><label><input type="checkbox" id="nativeMeasuredSurface" checked>Show unchanged measured surface</label><label>Display resolution<select id="nativeResolution"><option value="smooth" selected>High resolution · smooth colour</option><option value="balanced">Balanced · lower fill cost</option></select></label><div class="native-ruler-adjust" hidden><p>Drag the CAD ruler, or adjust its position. Its measured span stays 50 mm.</p><label>Horizontal / mm<input id="nativeRulerX" type="range" min="-60" max="40" step=".25" value="0"></label><label>Vertical / mm<input id="nativeRulerZ" type="range" min="-60" max="60" step=".25" value="0"></label><button id="nativeRulerReset">Reset ruler</button></div></div><div id="nativeExteriorMount"></div><div class="native-cache-panel"><p id="nativeCacheStatus" role="status">Preparing shared native catalogue…</p><progress id="nativeLoadProgress" aria-label="Triangles loaded for interactive 3D" max="74293846" value="0" hidden></progress><p id="nativeLoadingStatus" role="status">Static views are available first. Interactive 3D reuses any verified local data.</p><button id="nativePrepareCache">Check / complete local cache</button><span id="nativeStorageStatus"></span></div><div class="batch-captions"><article><h3>5 cm · archived 3MF palette</h3><p>The archived 3MF supplies RGB values on a dimensionless 0–1 palette. The paper’s <a href="#paper-stress">A3 equivalent stress (Figure 4c)</a> has its own MPa scale.</p><div class="batch-downloads" id="batchDownloads50"></div></article><article><h3>10 cm · projected MR5 calculation</h3><p>The independently calculated 100 mm Mooney–Rivlin field (Section 6.5) uses a closed-solid proxy with a body force and six displacement/rotation constraints. Its equivalent stress is mapped onto the native display surface. <a href="../../publications/megalodon-current-preprint.pdf#page=9">Section 6.5</a>.</p><div class="batch-downloads" id="batchDownloads100"></div></article></div><div class="batch-downloads" id="batchCommonDownloads"></div><div id="batchStaticPlates"></div><div id="batchScientificAnalysis"></div>`;
 q('#native-statistics').insertAdjacentHTML('afterend','<div class="native-quick-trace"><a href="#native-microtubes">Explore the 3,541 CT paths · microtubes and lapis light ↓</a></div>');
 const chinesePoster=q('#native-source-to-sculpture');
 if(chinesePoster)q('.native-quick-trace').after(chinesePoster);
@@ -179,16 +180,19 @@ function legends(){
   const scaledField=root.querySelector('.native-appearance option[value="0"]');
   scaledField.hidden=specimenField(state.size);
   scaledField.textContent=stressAppearance();
-  root.querySelector('.native-paper-colours').textContent=specimenField(state.size)?archiveAppearance:stressAppearance();
+  root.querySelector('.native-paper-colours').textContent=mode===archiveMode||specimenField(state.size)?archiveAppearance:stressAppearance();
   gradient.dataset.scaleKind=[8,9,10,11,13].includes(mode)?'categorical':'continuous';
   const limits=archive.colourbar_Pa, logarithmic=limits.scale==='log';
-  root.querySelectorAll('.batch-axis span').forEach((tick,i)=>{
-   const q=i/5;
-   const pa=logarithmic?limits.min*(limits.max/limits.min)**q:limits.min+q*(limits.max-limits.min);
-   tick.textContent=mode===archiveMode?(logarithmic?String(Number((pa/1e6).toPrecision(3))):(pa/1e6).toFixed(3)):String(q);
+  const usesSharedScale=mode===archiveMode&&matchesLogStressBounds(limits);
+  const ticks=usesSharedScale?LOG_STRESS_TICKS_MPA:Array.from({length:6},(_,i)=>{
+   if(mode!==archiveMode)return i/5;
+   const pa=logarithmic?limits.min*(limits.max/limits.min)**(i/5):limits.min+(limits.max-limits.min)*i/5;
+   return logarithmic?Number((pa/1e6).toPrecision(3)):(pa/1e6).toFixed(3);
   });
+  root.querySelector('.batch-axis').replaceChildren(...ticks.map(value=>Object.assign(document.createElement('span'),{textContent:String(value)})));
   if(mode===archiveMode){
-   gradient.style.background='linear-gradient(90deg,'+archive.turbo.slice(logarithmic?1:0).map(rgb=>'rgb('+rgb.join(',')+')').join(',')+')';
+   gradient.style.background=usesSharedScale?logStressGradient(archive.turbo):
+    'linear-gradient(90deg,'+archive.turbo.slice(logarithmic?1:0).map(rgb=>'rgb('+rgb.join(',')+')').join(',')+')';
    if(historicalField){
     label.textContent='Archived COMSOL von Mises stress · MPa · linear scale, Figure 1(c). Original '+nativeSize.toFixed(3)+' mm specimen. Archived load and support are undocumented.';
    }else{
@@ -452,7 +456,7 @@ function changeSize(size,paper2x=false){
   entry.card.querySelector('.native-appearance').value=String(archiveMode);
  }
  if(exterior&&[archiveMode,stressMode].includes(exterior.view.mode)){
-  const mode=specimenField(size)?archiveMode:stressMode;
+  const mode=specimenField(size)||(!paper2x&&size===50)?archiveMode:stressMode;
   exterior.view.mode=mode;
   exterior.card.querySelector('.native-appearance').value=String(mode);
  }
@@ -891,7 +895,7 @@ function activateUI(){
   card.querySelector('.native-part').onchange=e=>selectPart(e.target.value);card.querySelector('.native-root').oninput=e=>{state.root=Number(e.target.value);rootControls();};card.querySelector('.native-transition').oninput=e=>{state.transition=Number(e.target.value);rootControls();};card.querySelector('.native-curvature').oninput=e=>{state.curvature=Number(e.target.value);rootControls();};card.querySelector('.native-gap').oninput=e=>{state.gap=Number(e.target.value);rootControls();};
   card.querySelector('.native-peak-rule').onchange=e=>{view.peakRule=e.target.value;changeCut(entry);};card.querySelector('.native-contours').onchange=e=>{view.contours=e.target.checked;engine.dirty=true;};card.querySelector('.native-paper-colours').onclick=()=>{
    const appearance=card.querySelector('.native-appearance');
-   appearance.value=String(specimenField(state.size)?archiveMode:stressMode);
+   appearance.value=String(specimenField(state.size)||state.size===50?archiveMode:stressMode);
    appearance.dispatchEvent(new Event('change'));
   };card.querySelector('.native-pca-sampling').onchange=()=>changeCut(entry);card.querySelector('.native-part-colour').onclick=()=>selectPart('split');card.querySelector('.native-cut').onchange=()=>{entry.sweepPosition=null;cutSetup(entry);};
   const bindCutInput=input=>{

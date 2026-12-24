@@ -72,8 +72,8 @@
         <progress id="surface-progress" max="74293846" value="0" aria-label="Original surface triangles loaded" hidden></progress>
       </div>
       <div id="surface-blend-controls" class="controls" hidden>
-        <div class="axis-value"><label for="surface-blend">Surface edge blending</label><output id="surface-blend-value" for="surface-blend">35%</output></div>
-        <input id="surface-blend" type="range" min="0" max="100" value="35">
+        <div class="axis-value"><label for="surface-blend">Surface display smoothing</label><output id="surface-blend-value" for="surface-blend">80%</output></div>
+        <input id="surface-blend" type="range" min="0" max="100" value="80">
         <button type="button" id="crop-at-selection" disabled>Open exact crop at selected point</button>
       </div>
       <div id="selection" class="selection" aria-live="polite"></div>
@@ -81,5 +81,5 @@
   </section>
   <details class="source-footer" open><summary><h2>Data and coordinate frame</h2></summary><p id="source-info">Voxel coordinates use the registered solver frame in millimetres. Each occupied voxel can be drawn as six tetrahedra. The verified mechanics field uses the original Q1 hexahedral elements.</p><div class="downloads" id="downloads"></div><p class="credit">CT-derived archive and gallery reference colors by Eliguli Han · <a href="https://liveorca.com/design/megalodon/gallery#model-licence">CC BY 4.0 and source credits</a></p></details>
 </main>
-<script type="module" src="viewer.js?v=native-surface-preload-2"></script>
+<script type="module" src="viewer.js?v=shared-stress-1"></script>
 </body></html>
