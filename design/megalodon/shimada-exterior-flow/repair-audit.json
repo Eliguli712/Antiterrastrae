@@ -1,0 +1,57 @@
+{
+  "source": "https://raw.githubusercontent.com/Eliguli712/fea_megalodon/8b905d2c0ea21bce1acdc407069a59f367214227/applied_forces/base_megalodon.obj",
+  "source_sha256": "f48921ca832eca8c2b7751c5d6fe16e5f3b2624210ac0cf0120bc01347202134",
+  "object": "bodymesh",
+  "original": {
+    "vertices": 41147,
+    "faces": 82328,
+    "edges": 123494,
+    "boundary_edges": 20,
+    "nonmanifold_edges": 12,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "watertight": false,
+    "winding_consistent": true,
+    "components": 1,
+    "surface_area": 274.43397197663444,
+    "signed_volume": 133.1786830120142,
+    "bounds_xyz": [
+      [
+        -5.045911,
+        -2.24038,
+        -19.093588
+      ],
+      [
+        5.098209,
+        4.865363,
+        3.998065
+      ]
+    ],
+    "length_source_units": 23.091653
+  },
+  "repair_tests": [
+    {
+      "stage": "local_connectivity_and_fill",
+      "refined_patches": false,
+      "faces": 82318,
+      "watertight": true,
+      "proper_intersecting_triangles": 1257
+    },
+    {
+      "stage": "local_connectivity_and_fill",
+      "refined_patches": true,
+      "faces": 82318,
+      "watertight": true,
+      "proper_intersecting_triangles": 1257
+    },
+    {
+      "stage": "general_meshfix_clean",
+      "reported_success": true,
+      "original_faces_unchanged": 77773,
+      "faces": 78536,
+      "watertight": true,
+      "proper_intersecting_triangles": 0,
+      "relative_area_change": -0.013717201034572746
+    }
+  ]
+}
