@@ -1,20 +1,41 @@
 // Ferrara et al. (2011), Table 1, great white force–length cases.
 // Wroe et al. (2008), 35° references for a 240 kg specimen.
-const gapeCases=[5,15,25,35,45,55];
+export const gapeCases=[5,15,25,35,45,55];
 const forceLength=[495,960,1209,1320,1281,1093];
 const constantMuscle=[1053,1220,1285,1320,1329,1324];
 const reference={anterior:1602,posterior:3131};
 const poisson=.30;
 
+function fitGapeCurve(samples){
+ const values=samples.map(value=>value/samples[3]);
+ const slopes=values.slice(1).map((value,i)=>(value-values[i])/(gapeCases[i+1]-gapeCases[i]));
+ const tangents=[slopes[0]];
+ for(let i=1;i<slopes.length;i++){
+  const a=slopes[i-1],b=slopes[i];
+  tangents.push(a*b>0?2*a*b/(a+b):0);
+ }
+ tangents.push(slopes.at(-1));
+ return gape=>{
+  const end=gapeCases.findIndex(angle=>gape<=angle);
+  if(end===0)return values[0];
+  const start=end-1,span=gapeCases[end]-gapeCases[start];
+  const t=(gape-gapeCases[start])/span,t2=t*t,t3=t2*t;
+  return (2*t3-3*t2+1)*values[start]+(t3-2*t2+t)*span*tangents[start]+
+   (-2*t3+3*t2)*values[end]+(t3-t2)*span*tangents[end];
+ };
+}
+
+const gapeFits={length:fitGapeCurve(forceLength),constant:fitGapeCurve(constantMuscle)};
+
+export function fittedJawCapacity(gape,mass,curve='length'){
+ if(!Number.isFinite(gape)||gape<5||gape>55||!Number.isFinite(mass)||mass<=0)return null;
+ const relative=(curve==='constant'?gapeFits.constant:gapeFits.length)(gape);
+ const scale=relative*(mass/240)**(2/3);
+ return {anterior:reference.anterior*scale,posterior:reference.posterior*scale,quotient:100*relative};
+}
+
 export function closingCapacity(gape,position,mass,curve='length'){
- if(!Object.hasOwn(reference,position)||!Number.isFinite(gape)||gape<5||gape>55||
-    !Number.isFinite(mass)||mass<=0)return null;
- const values=curve==='constant'?constantMuscle:forceLength;
- const end=gapeCases.findIndex(stop=>gape<=stop);
- const start=Math.max(0,end-1);
- const weight=start===end?0:(gape-gapeCases[start])/(gapeCases[end]-gapeCases[start]);
- const relative=(values[start]+weight*(values[end]-values[start]))/values[3];
- return reference[position]*relative*(mass/240)**(2/3);
+ return Object.hasOwn(reference,position)?fittedJawCapacity(gape,mass,curve)?.[position]??null:null;
 }
 
 export function contactEstimate({gape,position,mass,curve,gap,thickness,alignment,modulusMPa,radiusMm}){

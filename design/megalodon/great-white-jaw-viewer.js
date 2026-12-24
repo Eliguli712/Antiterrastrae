@@ -117,7 +117,7 @@ export default function createViewer(host,buffer) {
  let uploaded,highGeometry,detailMode='native',registrationMode=false,samplesVisible=false;
  let requested='native',pending=false,built='native';
  function meshForView(){
-  const raw=registrationMode||detailMode==='native'||!highGeometry;
+  const raw=detailMode==='native'||!highGeometry;
   jaw.geometry=raw?jawGeometry:highGeometry;
   host.dataset.jawTriangles=String(jaw.geometry.index.count/3);draw();
  }
@@ -212,7 +212,7 @@ export default function createViewer(host,buffer) {
   if(frame)return;
   frame=requestAnimationFrame(()=>{
    frame=undefined;
-   const raw=registrationMode||!jaw.visible||detailMode==='native'||!highGeometry;
+   const raw=!jaw.visible||detailMode==='native'||!highGeometry;
    if(jaw.visible)jaw.geometry=raw?jawGeometry:highGeometry;
    host.dataset.jawTriangles=String(raw?jawGeometry.index.count/3:jaw.geometry.index.count/3);
    renderer.render(scene,camera);
@@ -282,19 +282,19 @@ export default function createViewer(host,buffer) {
   // Ease into both rigid supports with zero endpoint velocity and acceleration.
   const travel=THREE.MathUtils.smootherstep(progress,0,1);
   const seatedProgress=uploaded?1:travel;
-  // Opposing-arch triangle tests put first contact at 7.44° at the
-  // registered seat and 12.86° at the start of the archived mesh approach.
-  // Keep this visual envelope above the clearance tests without changing the solver.
-  const appliedGape=Math.max(opening,8+7*(1-seatedProgress));
-  host.dataset.displayGape=String(appliedGape);
-  const {stationary,moving,angle}=contactGeometry(appliedGape,position,layout,dimensions);
+  // The earlier overlap audit found 7.44° at the registered seat and 12.86°
+  // at the start of its approach. Use a conservative visibility envelope
+  // for the fossil and keep the actual jaw pose at the selected test angle.
+  const specimenVisible=opening>=8+7*(1-seatedProgress);
+  host.dataset.displayGape=String(opening);
+  const {stationary,moving,angle}=contactGeometry(opening,position,layout,dimensions);
   gape.value=angle;
   const normal=moving.clone().sub(stationary).normalize();
   focus=stationary.clone().lerp(moving,.5);
   const away=insertionAxis(position,normal);
   host.dataset.cuspIds=cusp[position].ids.join(',');
   host.dataset.shownGapMm=(1000*stationary.distanceTo(moving)).toFixed(3);
-  positionSpecimen(seatedProgress);
+  positionSpecimen(seatedProgress,specimenVisible);
   testBody.visible=Boolean(uploaded);
   testBody.position.copy(focus).addScaledVector(away,1-travel);
   testBody.quaternion.setFromUnitVectors(axisZ,normal);
@@ -308,19 +308,20 @@ export default function createViewer(host,buffer) {
   patch.position.copy(stationary).addScaledVector(normal,.0004);
   patch.quaternion.setFromUnitVectors(axisZ,normal);
   draw();
-  return appliedGape;
+  return specimenVisible;
  }
- function positionSpecimen(progress){
-  tooth.visible=true;
+ function positionSpecimen(progress,visible=true){
+  tooth.visible=visible;
   tooth.position.copy(registeredOrigin).addScaledVector(seatApproach,1-progress);
-  attachment.visible=progress>=1;
+  attachment.visible=visible&&progress>=1;
   host.dataset.specimenSeated=String(progress>=1);
+  host.dataset.specimenVisible=String(visible);
  }
  function showRegistration(){
   registrationMode=true;field.lock(true);
   host.dataset.jawPlacement='figure8';
   gape.value=0;
-  jaw.geometry=jawGeometry;
+  meshForView();
   positionSpecimen(1);
   focus.copy(registeredOrigin);
   testBody.visible=false;
@@ -380,9 +381,9 @@ export default function createViewer(host,buffer) {
   }
   if(stressMesh)stressMesh.visible=stressMode;
   jaw.visible=markers.visible=arrow.visible=!stressMode;
-  tooth.visible=!stressMode;
+  tooth.visible=!stressMode&&host.dataset.specimenVisible!=='false';
   testBody.visible=!stressMode&&!registrationMode&&Boolean(uploaded);
-  attachment.visible=!stressMode&&host.dataset.specimenSeated==='true';
+  attachment.visible=tooth.visible&&host.dataset.specimenSeated==='true';
   seats.visible=!stressMode&&registrationMode&&samplesVisible;
   if(stressMode||registrationMode)patch.visible=markers.visible=arrow.visible=false;
   draw();

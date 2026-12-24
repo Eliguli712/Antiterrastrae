@@ -1,17 +1,49 @@
-.whole-tooth-launch summary {
+#whole-tooth-3d {
+  scroll-margin-top: 6rem;
+}
+.whole-tooth-launch summary,
+.whole-tooth-coordinate-frame summary {
   cursor: pointer;
   font-weight: 700;
   width: fit-content;
   padding: .5rem 0;
 }
+.whole-tooth-launch .whole-tooth-close-label,
+.whole-tooth-launch[open] .whole-tooth-open-label {
+  display: none;
+}
+.whole-tooth-launch[open] .whole-tooth-close-label {
+  display: inline;
+}
 .whole-tooth-launch iframe {
   display: block;
   width: 100%;
-  height: clamp(720px, 90vh, 970px);
+  height: clamp(560px, 85vh, 970px);
   border: 1px solid currentColor;
   border-radius: .5rem;
   background: #f5f2e9;
 }
 .whole-tooth-launch iframe[hidden] {
   display: none;
+}
+.whole-tooth-collapse {
+  margin: .55rem 0;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  padding: .4rem .65rem;
+}
+.whole-tooth-coordinate-frame {
+  border-top: 1px solid var(--line, #a4b4b45e);
+  margin-top: 1rem;
+}
+.whole-tooth-coordinate-frame h3 {
+  display: inline;
+  font-size: 1.2rem;
+}
+.whole-tooth-coordinate-frame .caption {
+  margin-top: 1rem;
 }

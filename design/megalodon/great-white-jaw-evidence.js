@@ -1,32 +1,16 @@
-import {closingCapacity} from './great-white-jaw-contact.js';
+import {fittedJawCapacity,gapeCases as cases} from './great-white-jaw-contact.js?v=gape-fit-1';
 
 const panel=document.querySelector('[data-jaw-evidence]');
+const jaw=document.querySelector('#great-white-jaw');
+const opening=jaw.querySelector('#great-white-gape');
 const massInput=document.querySelector('[data-jaw-mass]');
 const curveInput=document.querySelector('[data-jaw-curve]');
-const cases=[5,15,25,35,45,55];
 const positions=['anterior','posterior'];
 const colors=['#ffba72','#76decb'];
 const quotientColor='#d5bdff';
 const font='13px system-ui, sans-serif';
 const integer=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
 const decimal=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
-
-function smoothCurve(xs,ys) {
- const secants=ys.slice(1).map((y,i)=>(y-ys[i])/(xs[i+1]-xs[i]));
- const tangents=[secants[0]];
- for(let i=1;i<xs.length-1;i++){
-  const left=secants[i-1],right=secants[i];
-  tangents.push(left*right>0?2*left*right/(left+right):0);
- }
- tangents.push(secants.at(-1));
- return x=>{
-  const left=Math.min(xs.length-2,Math.max(0,xs.findIndex(bound=>bound>x)-1));
-  if(x>=xs.at(-1))return ys.at(-1);
-  const span=xs[left+1]-xs[left],t=(x-xs[left])/span,t2=t*t,t3=t2*t;
-  return (2*t3-3*t2+1)*ys[left]+(t3-2*t2+t)*span*tangents[left]+
-   (-2*t3+3*t2)*ys[left+1]+(t3-t2)*span*tangents[left+1];
- };
-}
 
 function scaleMax(value) {
  const step=10**Math.floor(Math.log10(value))/2;
@@ -84,23 +68,26 @@ if(panel){
  const table=panel.querySelector('tbody');
  const display=()=>document.querySelector('[data-jaw-display]');
  function draw(){
+  slider.value=opening.value;
+  title.value=`${opening.value}°`;
   const mass=massInput.valueAsNumber;
   if(!Number.isFinite(mass)||mass<=0){
    readout.textContent='Enter a positive shark mass in the jaw controls.';
    return;
   }
-  const gape=slider.valueAsNumber,curve=curveInput.value;
+  const gape=opening.valueAsNumber,curve=curveInput.value;
+  const capacityAt=angle=>fittedJawCapacity(angle,mass,curve);
+  const samples=cases.map(capacityAt);
   const series=positions.map((position,i)=>{
-   const values=cases.map(angle=>closingCapacity(angle,position,mass,curve));
-   return {values,color:colors[i],fit:smoothCurve(cases,values)};
+   const values=samples.map(sample=>sample[position]);
+   return {values,color:colors[i],fit:angle=>capacityAt(angle)[position]};
   });
-  const values=series[0].values.map(value=>100*value/series[0].values[3]);
-  const quotientFit=smoothCurve(cases,values);
-  title.value=`${gape}°`;
+  const values=samples.map(sample=>sample.quotient);
+  const fit=capacityAt(gape);
   const formulation=curve==='constant'?'constant muscle force':'force–length response';
-  readout.textContent=`${decimal.format(mass)} kg · ${formulation}. Anterior ${integer.format(series[0].fit(gape))} N · posterior ${integer.format(series[1].fit(gape))} N · BFQ₃₅ ${decimal.format(quotientFit(gape))}.`;
+  readout.textContent=`${decimal.format(mass)} kg · ${formulation}. Anterior ${integer.format(fit.anterior)} N · posterior ${integer.format(fit.posterior)} N · BFQ₃₅ ${decimal.format(fit.quotient)}.`;
   plot(force,series,'N',scaleMax(Math.max(...series[1].values)),gape);
-  plot(quotient,[{values,color:quotientColor,fit:quotientFit}],'BFQ₃₅',110,gape);
+  plot(quotient,[{values,color:quotientColor,fit:angle=>capacityAt(angle).quotient}],'BFQ₃₅',110,gape);
   table.replaceChildren(...cases.map((angle,i)=>{
    const row=document.createElement('tr');
    const numbers=[`${angle}°`,integer.format(series[0].values[i]),integer.format(series[1].values[i]),decimal.format(values[i])];
@@ -112,7 +99,7 @@ if(panel){
    return row;
   }));
  }
- const stressButton=panel.querySelector('[data-evidence-open-stress]');
+ const stressButton=document.querySelector('[data-evidence-open-stress]');
  let stressRequested=false;
  function activateStress() {
   const select=display();
@@ -130,7 +117,11 @@ if(panel){
  });
  const waitForViewer=new MutationObserver(activateStress);
  waitForViewer.observe(display(),{attributes:true,attributeFilter:['disabled']});
- for(const control of [slider,massInput,curveInput])control.addEventListener('input',draw);
+ slider.addEventListener('input',()=>{
+  opening.value=slider.value;
+  opening.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ jaw.addEventListener('jaw-fit-change',draw);
  new ResizeObserver(draw).observe(panel.querySelector('.jaw-evidence-plots'));
  draw();
 }

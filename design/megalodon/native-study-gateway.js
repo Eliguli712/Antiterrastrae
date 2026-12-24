@@ -13,13 +13,13 @@ if (archived) {
   reference.href = 'assets/archive-von-mises-r30/front.webp';
 }
 const meter = dialog.querySelector('progress');
-const cacheMeter = dialog.querySelector('#study-entry-cache-progress');
 const status = dialog.querySelector('.study-entry-status');
 const cacheStatus = dialog.querySelector('.study-entry-cache');
 const enter = dialog.querySelector('.study-entry-enter');
 const preview = dialog.querySelector('.study-entry-preview');
 const retry = dialog.querySelector('.study-entry-retry');
 const format = new Intl.NumberFormat();
+const surfaceFaces = 74293846;
 const target = '#whole-tooth-3d';
 const studyAnchors = new Set([target, '#native-study-statistics']);
 let monitor;
@@ -32,22 +32,22 @@ let downloadRequested;
 let cacheRequested;
 let lastCached;
 
-function setProgress(progress, value, max = progress.max) {
-  progress.max = max;
-  progress.value = value;
-  progress.parentElement.style.setProperty('--study-progress', String(progress.position));
+function setProgress(value) {
+  meter.value = value;
+  meter.parentElement.style.setProperty('--study-progress', String(meter.position));
 }
 
 function goToStudy() {
+  if (loadingNative && frame) frame.closest('details').open = true;
   if(loadingNative) bootLegacy();
   if (dialog.open) dialog.close();
   if (location.hash !== target) history[automaticEntry?'replaceState':'pushState'](null, '', target);
   const section = document.querySelector(target) || document.querySelector('#native74-batch');
-  section?.scrollIntoView({block: 'start'});
-  if (section) {
+  if (section) requestAnimationFrame(() => {
     section.tabIndex = -1;
     section.focus({preventScroll: true});
-  }
+    section.scrollIntoView({block: 'start'});
+  });
 }
 
 function showState(state, message, retryLabel = '') {
@@ -101,18 +101,18 @@ function checkViewer() {
   const storage = storageReadout(report);
   if (cacheStatus.textContent !== storage) cacheStatus.textContent = storage;
   const cached = report?.available ?? 0;
-  if (cached !== lastCached || cacheMeter.max !== (report?.total || 1)) {
+  if (cached !== lastCached) {
     lastCached = cached;
     lastProgressAt = now;
-    setProgress(cacheMeter, cached, report?.total || 1);
   }
 
-  const faces = engine.ready ? meter.max : Math.min(engine.faces, meter.max);
+  const faces = engine.ready ? surfaceFaces : Math.min(engine.faces || 0, surfaceFaces);
   if (faces !== lastFaces) {
     lastFaces = faces;
     lastProgressAt = now;
-    setProgress(meter, faces);
   }
+  const sourceFraction = report?.total ? cached / report.total : 0;
+  setProgress(engine.ready ? 100 : 50 * (sourceFraction + faces / surfaceFaces));
   const slow = now - lastProgressAt > 30000;
   if (engine.failed || engine.lost) {
     showState('paused', 'Full 3D stopped on this device. The source cache can continue.', 'Retry full 3D');
@@ -132,8 +132,8 @@ function checkViewer() {
       if (dialog.open && dialog.dataset.state === 'ready' && engine.ready && !engine.failed && !engine.lost) goToStudy();
     }, 380);
   } else {
-    const percent = Math.floor(100 * faces / meter.max);
-    const progress = faces ? `${format.format(faces)} / ${format.format(meter.max)} triangles · ${percent}%` :
+    const percent = Math.floor(100 * faces / surfaceFaces);
+    const progress = faces ? `${format.format(faces)} / ${format.format(surfaceFaces)} triangles · ${percent}%` :
       'Checking this browser’s cache and preparing the full mesh…';
     showState('loading', slow ? `${progress} Waiting for the next bundle.` : progress, slow ? 'Retry full 3D' : '');
   }
@@ -158,37 +158,45 @@ function openNativeStudy() {
   preview.hidden=false;
   preview.textContent='Open lightweight overview';
   cacheStatus.textContent='Verified data is reused from this device when available.';
+  setProgress(0);
   showState('loading','Preparing the complete original tooth surface…');
   dialog.showModal();
+  frame.closest('details').open=true;
   if (nativeState?.phase==='ready' && !nativeState.preview) {
-    showState('ready',nativeState.status);
-    preview.hidden=true;
+    showNativeState(nativeState);
     return;
   }
-  frame.closest('details').open=true;
   if (!frame.hasAttribute('src')) {
     const url=new URL(frame.dataset.src,location.href);
     if(parameters.get('storage')==='session') url.searchParams.set('storage','session');
     frame.src=url.href;
   }
   else if(nativeState?.preview) frame.contentWindow.postMessage({type:'whole-tooth-prepare'},location.origin);
+  else if(nativeState) showNativeState(nativeState);
   frame.hidden=false;
+}
+function showNativeState(message) {
+  if(message.phase==='error') {
+    showState('paused',message.status,'Retry full preparation');
+  } else if(message.phase==='ready') {
+    setProgress(100);
+    cacheStatus.textContent=message.status;
+    showState('ready',message.preview?'Lightweight overview ready.':'Whole-tooth viewer ready.');
+    preview.hidden=true;
+  } else {
+    const fraction=Math.max(0,Math.min(1, message.done / Math.max(1,message.total) || 0));
+    const stage=message.stage || (message.total===surfaceFaces?'surface':message.total>1?'assets':'startup');
+    // The single bar allocates equal space to verifying assets and preparing geometry.
+    setProgress(stage==='surface'?50+50*fraction:stage==='assets'?50*fraction:0);
+    showState('loading',message.status);
+  }
 }
 window.addEventListener('message',event=>{
   if (event.origin!==location.origin||event.source!==frame?.contentWindow||event.data?.type!=='whole-tooth-preload') return;
   const message=event.data;
   nativeState=message;
   if(!loadingNative||!dialog.open)return;
-  setProgress(meter,message.done,Math.max(1,message.total));
-  const label=document.querySelector('label[for="study-entry-progress"]');
-  if(label) label.textContent='Whole-tooth asset and surface preparation';
-  if(message.phase==='error') showState('paused',message.status,'Retry full preparation');
-  else if(message.phase==='ready') {
-    setProgress(cacheMeter,1,1);
-    cacheStatus.textContent=message.status;
-    showState('ready',message.preview?'Lightweight overview ready.':'Whole-tooth viewer ready.');
-    preview.hidden=true;
-  } else showState('loading',message.status);
+  showNativeState(message);
 });
 
 function openStudy(automatic = false) {
@@ -213,8 +221,7 @@ function openStudy(automatic = false) {
   lastFaces = 0;
   lastCached = -1;
   lastProgressAt = performance.now();
-  setProgress(meter, 0);
-  setProgress(cacheMeter, 0, 1);
+  setProgress(0);
   showState('loading', 'Preparing the study viewer…');
   dialog.showModal();
   checkViewer();
@@ -236,6 +243,7 @@ preview.addEventListener('click',()=>{
 retry.addEventListener('click', () => {
   if(loadingNative && frame) {
     nativeState=null;
+    setProgress(0);
     showState('loading','Reusing all verified assets and retrying missing bundles…');
     frame.src=frame.src;
     return;
@@ -250,10 +258,15 @@ retry.addEventListener('click', () => {
   history.replaceState(null, '', '#study');
   location.reload();
 });
-dialog.querySelector('.study-entry-close').addEventListener('click', () => {
+function dismissStudy() {
   if(loadingNative && nativeState?.phase!=='ready') frame?.contentWindow.postMessage({type:'whole-tooth-preview'},location.origin);
   dialog.close();
   bootLegacy();
+}
+dialog.querySelector('.study-entry-close').addEventListener('click', dismissStudy);
+dialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  dismissStudy();
 });
 dialog.addEventListener('close', () => {
   if (dialog.open) return;

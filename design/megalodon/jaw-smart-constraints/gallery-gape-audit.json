@@ -1,0 +1,46 @@
+{
+  "kind": "illustrative_gape_geometry_audit",
+  "asset_sha256": "b8b1c4521be2de6ff3496e8ae95fc9eb56f49fd914d94e87409d2679cc483815",
+  "public_asset_url": "https://liveorca.com/design/megalodon/great-white-jaw.bin",
+  "source_file": "design/megalodon/great-white-jaw.bin",
+  "motion_map_source": "design/megalodon/great-white-jaw-viewer.js",
+  "vertices": 140622,
+  "faces": 281280,
+  "connected_components_of_surface_vertex_graph": 1,
+  "largest_component_vertices": 140622,
+  "edges_without_two_incident_faces": 0,
+  "mechanical_contact_solve": false,
+  "rows": [
+    {
+      "illustrative_gape_deg": 5,
+      "sampled_vertices_with_nonpositive_continuous_warp_jacobian": 2326,
+      "minimum_continuous_warp_jacobian_at_sampled_vertices": -1.0393605779143447
+    },
+    {
+      "illustrative_gape_deg": 15,
+      "sampled_vertices_with_nonpositive_continuous_warp_jacobian": 2016,
+      "minimum_continuous_warp_jacobian_at_sampled_vertices": -0.8735589049131784
+    },
+    {
+      "illustrative_gape_deg": 25,
+      "sampled_vertices_with_nonpositive_continuous_warp_jacobian": 1685,
+      "minimum_continuous_warp_jacobian_at_sampled_vertices": -0.7077572319120122
+    },
+    {
+      "illustrative_gape_deg": 35,
+      "sampled_vertices_with_nonpositive_continuous_warp_jacobian": 1264,
+      "minimum_continuous_warp_jacobian_at_sampled_vertices": -0.541955558910846
+    },
+    {
+      "illustrative_gape_deg": 45,
+      "sampled_vertices_with_nonpositive_continuous_warp_jacobian": 829,
+      "minimum_continuous_warp_jacobian_at_sampled_vertices": -0.3761538859096798
+    },
+    {
+      "illustrative_gape_deg": 55,
+      "sampled_vertices_with_nonpositive_continuous_warp_jacobian": 378,
+      "minimum_continuous_warp_jacobian_at_sampled_vertices": -0.21035221290851358
+    }
+  ],
+  "interpretation": "The viewer has one joined jaw surface. Its illustrative motion map reverses orientation locally and cannot be used directly as a registered multibody solver geometry."
+}

@@ -62,3 +62,15 @@
 @media(max-width:700px) {
   .jaw-evidence-plots { grid-template-columns: 1fr }
 }
+
+.jaw-fem-inline { margin-block: 1.15rem; padding: clamp(.9rem, 2.2vw, 1.5rem); border: 1px solid #52747c; border-radius: .5rem; }
+.jaw-fem-inline h3 { margin-top: 0; }
+.jaw-fem-figures { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: 1rem; margin-top: .8rem; }
+.jaw-fem-figures figure { margin: 0; min-width: 0; }
+.jaw-fem-figures a { display: block; background: #fff; border-radius: .25rem; }
+.jaw-fem-figures img { display: block; inline-size: 100%; block-size: clamp(14rem, 36vw, 25rem); object-fit: contain; margin: 0; }
+.jaw-fem-figures figcaption { margin-top: .4rem; }
+#great-white-jaw #jaw-force-and-stress, #great-white-jaw #jaw-smart-constraints { margin-block: 1.4rem 0; }
+@media (max-width: 640px) {
+  .jaw-fem-figures { grid-template-columns: minmax(0, 1fr); }
+}

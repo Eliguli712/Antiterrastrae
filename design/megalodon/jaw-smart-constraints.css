@@ -13,4 +13,14 @@
 .smart-jaw-controls [data-smart-patches] li:nth-child(2)::marker{color:#76decb}
 .smart-jaw-controls [data-smart-patches] li:nth-child(3)::marker{color:#c5a7ff}
 .smart-jaw-controls [data-smart-patches] li:nth-child(4)::marker{color:#6eb7ff}
+.smart-jaw-torch{margin-block-start:1.4rem;padding:1rem;border:1px solid #476671;border-radius:.6rem;min-width:0}
+.smart-jaw-torch h3{margin-block:0 .6rem}
+.smart-jaw-torch li+li{margin-block-start:.42rem}
+.smart-jaw-torch code{overflow-wrap:anywhere;white-space:normal}
+.smart-jaw-receipt{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;font-weight:600}
+.smart-jaw-receipt input{font:inherit;min-inline-size:0;max-inline-size:100%}
+.smart-jaw-receipt-details:not([hidden]){display:grid;grid-template-columns:minmax(7rem,auto) minmax(0,1fr);gap:.3rem .75rem}
+.smart-jaw-receipt-details dt{font-weight:600}
+.smart-jaw-receipt-details dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:52rem){.smart-jaw-grid{grid-template-columns:1fr}}
+@media(max-width:28rem){.smart-jaw-receipt-details:not([hidden]){grid-template-columns:1fr;row-gap:.1rem}.smart-jaw-receipt-details dd{margin-block-end:.4rem}}

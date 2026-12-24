@@ -14,3 +14,12 @@
 .preload-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
 .preload-actions button{font:inherit;padding:.55rem .8rem;border:1px solid #195a54;border-radius:.35rem;background:#195a54;color:#fff;cursor:pointer}
 .preload-actions #preload-preview{background:transparent;color:#195a54}
+
+.view-grid{display:flex;align-items:center;gap:.15rem;padding:4px 5px;border-radius:3px;border:1px solid #486171;background:#0c1b26df;color:#e5f0f4;cursor:pointer}
+.view-grid input{margin:0;accent-color:#75beb3}
+.source-footer summary{margin-bottom:.6rem;cursor:pointer;width:fit-content}
+.source-footer summary h2{display:inline}
+.gallery-embedded{overflow:hidden}
+.gallery-embedded .sitebar,.gallery-embedded .source-footer{display:none}
+.gallery-embedded main{padding-bottom:0}
+.gallery-embedded .scene{height:clamp(390px,58vw,720px);min-height:0}

@@ -1,0 +1,3 @@
+name: SmartConstraints preflight
+script: smartconstraints_preflight.sh
+notes: Upload a reviewed SmartConstraints packet as case.tar in the private job folder. Set your Torch project in Job Options. The job writes receipt.json.

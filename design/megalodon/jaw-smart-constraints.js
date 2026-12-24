@@ -2,6 +2,7 @@ import * as THREE from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {loadJawImport} from './great-white-jaw-import.js';
 import {indexSurface,surfaceTopology,selectSurfacePatch} from './jaw-smart-constraints-topology.js';
+import {inspectPreflightReceipt} from './jaw-smart-receipt.js';
 
 const panel=document.querySelector('[data-jaw-smart]');
 const regions=new Map([
@@ -12,6 +13,7 @@ const regions=new Map([
 ]);
 const encode=new TextEncoder();
 const decimals=new Intl.NumberFormat('en-US',{maximumFractionDigits:3});
+const packetIdentityKey='liveorca.smartconstraints.last-packet.sha256';
 
 function surfaceBytes(points,indices) {
  const result=new ArrayBuffer(12+points.byteLength+indices.byteLength);
@@ -51,8 +53,14 @@ if(panel) {
  const fileInput=get('file'),unitSelect=get('unit'),status=get('status'),canvas=get('canvas');
  const role=get('region'),radius=get('radius'),confirm=get('confirm'),packet=get('download'),clear=get('clear');
  const savedList=get('patches'),gape=get('gape');
+ const receiptFile=get('receipt'),receiptStatus=get('receipt-status'),receiptDetails=get('receipt-details');
  const scene=new THREE.Scene(),rendererOptions={antialias:true,powerPreference:'low-power'};
- let renderer,camera,orbit,mesh,outline,source,geometry,topology,load,revision=0;
+ let renderer,camera,orbit,mesh,outline,source,geometry,topology,load,revision=0,packaging=false;
+ let packetHash=null;
+ try{
+  const stored=localStorage.getItem(packetIdentityKey);
+  if(stored&&/^[0-9a-f]{64}$/.test(stored))packetHash=stored;
+ }catch{}
  const patches=new Map();
  const pointer=new THREE.Vector2(),ray=new THREE.Raycaster();
  const world=new THREE.Vector3(),center=new THREE.Vector3();
@@ -62,7 +70,7 @@ if(panel) {
   if(renderer&&mesh)renderer.render(scene,camera);
  }
  function ready() {
-  packet.disabled=Boolean(load)||!mesh||patches.size!==regions.size||!confirm.checked||!gape.checkValidity();
+  packet.disabled=packaging||Boolean(load)||!mesh||patches.size!==regions.size||!confirm.checked||!gape.checkValidity();
  }
  function removeOutline() {
   if(!outline)return;
@@ -224,7 +232,8 @@ if(panel) {
  packet.addEventListener('click',async()=>{
   if(packet.disabled)return;
   const current=revision,model=source,selectedGape=gape.valueAsNumber;
-  packet.disabled=true;
+  const currentCase=()=>current===revision&&!load&&confirm.checked&&selectedGape===gape.valueAsNumber;
+  packaging=true;ready();
   try{
    const meshBytes=surfaceBytes(geometry.points,geometry.indices);
    const captured=Object.fromEntries(patches);
@@ -232,22 +241,54 @@ if(panel) {
    const scale=model.scale_m;
    const extension=model.file.name.toLowerCase().split('.').at(-1);
    const rawName=`source.${extension}`;
-   const sourceBytes=await model.file.arrayBuffer();
-   const [originalHash,surfaceHash]=await Promise.all([digest(sourceBytes),digest(meshBytes)]);
-   if(current!==revision||!confirm.checked||selectedGape!==gape.valueAsNumber)return;
+   const [originalHash,surfaceHash]=await Promise.all([model.file.arrayBuffer().then(digest),digest(meshBytes)]);
+   if(!currentCase())return;
    const data={schema:'liveorca-jaw-preflight/v1',purpose:'surface_and_constraints_only',
     coordinate_frame:'centered_cartesian_metres',anatomical_regions_confirmed:true,gape_deg:selectedGape,
     source:{path:rawName,input_unit:model.unit,unit_source:model.units_source,scale_to_m:scale,sha256:originalHash},
     surface:{path:'surface.bin',encoding:'JAW1-f32le-u32le-v1',sha256:surfaceHash,...inventory},
     patches:captured};
    const archive=makeTar([['case.json',encode.encode(JSON.stringify(data,null,2)+'\n')],['surface.bin',meshBytes],[rawName,model.file]]);
+   const tarHash=await digest(await archive.arrayBuffer());
+   if(!currentCase())return;
    const url=URL.createObjectURL(archive);
    const download=document.createElement('a');
    download.href=url;download.download='jaw-smart-constraints.tar';download.click();
    setTimeout(()=>URL.revokeObjectURL(url),2000);
-   status.textContent='Case packet downloaded. Original geometry and reviewed regions remain local until you stage a private Torch job.';
+   packetHash=tarHash;
+   try{localStorage.setItem(packetIdentityKey,packetHash);}catch{}
+   receiptFile.value='';
+   receiptDetails.hidden=true;
+   receiptStatus.textContent='Open the preflight receipt after Torch finishes checking this packet.';
+   status.textContent='Packet ready. Upload the TAR and both scripts to your private folder in Torch Files.';
   }catch(error){status.textContent=error.message||'Unable to package the case.';}
-  finally{ready();}
+  finally{packaging=false;ready();}
+ });
+ receiptFile.addEventListener('change',async()=>{
+  const file=receiptFile.files[0];
+  receiptDetails.hidden=true;
+  if(!file)return;
+  try{
+   if(file.size>32*1024)throw new Error('A SmartConstraints receipt must be 32 KiB or smaller.');
+   const text=await file.text();
+   if(receiptFile.files[0]!==file)return;
+   const receipt=inspectPreflightReceipt(text,packetHash);
+   const rows=[
+    ['Run record',receipt.jobId?`Slurm job ${receipt.jobId}`:'Standalone validator output'],
+    ['Packet',receipt.packetMatched?'Matches the last TAR exported by this browser':'No exported TAR digest is available in this browser'],
+    ['Surface',receipt.counts],
+    ['Reference gape',`${decimals.format(receipt.gape)}°`],
+    ['TAR SHA-256',receipt.caseHash],
+   ];
+   receiptDetails.replaceChildren(...rows.flatMap(([label,value])=>[
+    Object.assign(document.createElement('dt'),{textContent:label}),
+    Object.assign(document.createElement('dd'),{textContent:value}),
+   ]));
+   receiptStatus.textContent='Surface and region preflight passed according to the selected receipt. A contact solve still requires the model inputs listed above.';
+   receiptDetails.hidden=false;
+  }catch(error){
+   if(receiptFile.files[0]===file)receiptStatus.textContent=error.message||'Unable to read this preflight receipt.';
+  }
  });
  repaint();
 }

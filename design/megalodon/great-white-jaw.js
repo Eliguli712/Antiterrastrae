@@ -1,5 +1,5 @@
 import {jawPaperLegend} from './great-white-jaw-palette.js';
-import {contactEstimate,fixedContactResponse} from './great-white-jaw-contact.js';
+import {contactEstimate,fixedContactResponse,fittedJawCapacity} from './great-white-jaw-contact.js?v=gape-fit-1';
 import {preloadJawReference,preloadJawTooth} from './great-white-jaw-assets.js';
 
 const section = document.querySelector('#great-white-jaw');
@@ -21,7 +21,8 @@ const forceOutput = section.querySelector('[data-jaw-force]');
 const pick=name=>section.querySelector('[data-jaw-'+name+']');
 const camera=pick('camera'),detail=pick('detail'),input=pick('import'),unit=pick('unit'),alignment=pick('alignment');
 const mass=pick('mass'),density=pick('density'),modulus=pick('modulus'),radius=pick('radius'),curve=pick('curve'),clear=pick('clear');
-const capacity=pick('capacity'),gap=pick('gap'),pressure=pick('pressure'),weight=pick('weight');
+const gap=pick('gap'),pressure=pick('pressure'),weight=pick('weight');
+const anteriorCapacity=pick('fit-anterior'),posteriorCapacity=pick('fit-posterior'),quotient=pick('fit-quotient');
 const shear=pick('shear'),axial=pick('axial'),slide=pick('slide'),friction=pick('friction'),autoTest=pick('auto-test');
 const tensile=pick('tensile'),preset=pick('preset'),registration=pick('registration'),geometryNote=pick('geometry-note');
 const seatSamples=pick('seat-samples');
@@ -46,7 +47,7 @@ const copy = {
   noContact:'The body does not contact both opposing surfaces at this gape and insertion.',
   shearSlip:'The contact reaches the friction limit at the selected displacement.',
   invalidContact:'Enter valid contact properties to calculate the response.',
-  visualClearance:angle=>`Displayed gape ${angle}° keeps the opposing row outside the fossil crown. The bite calculation uses the selected test angle.`,
+  visualClearance:'The fossil is hidden at this gape and seating position to avoid overlap with the opposing arch. Figure 8 shows the registered position on the lower arch.',
   detailedTooth:'CT-derived exterior',triangles:'triangles',
   meshFallback:'The archival tooth mesh is displayed. The high-resolution exterior could not load.',
   meshReading:'Reading local mesh…',meshUnavailable:'A closed single-shell volume is needed for a mass estimate.',
@@ -72,7 +73,7 @@ const copy = {
   noContact:'在当前张口角和插入进度下，模型尚未接触两侧。',
   shearSlip:'当前剪切位移下，接触切向力达到摩擦上限。',
   invalidContact:'请填写有效的接触参数以计算响应。',
-  visualClearance:angle=>`三维颌骨保留 ${angle}° 张角，避免对侧牙列穿入化石牙冠。局部咬合计算使用所选测试张角。`,
+  visualClearance:'为避免与对侧颌弓重叠，当前张角及就位进度下隐藏化石牙齿。图 8 显示其在下颌的配准位置。',
   detailedTooth:'CT 重建牙齿外表面',triangles:'个三角面',
   meshFallback:'高精度外表面加载失败，当前显示存档牙齿网格。',
   auto:'自动选位',autoTest:'就位并测试前后牙区',autoPosition:'自动选用',compare:'同一工况下的前部与后部',
@@ -97,7 +98,7 @@ const copy = {
   unavailable:'三维演示加载失败。下方仍可查看参考咬合力和牙齿配准论文。',
  },
  de:{
-  visualClearance:angle=>`Die Darstellung hält den Kiefer bei ${angle}° offen, damit die gegenüberliegende Zahnreihe die Fossilkrone nicht durchdringt. Die Bissberechnung nutzt den gewählten Prüfwinkel.`,
+  visualClearance:'Bei dieser Öffnung und Sitzposition ist der fossile Zahn ausgeblendet, um eine Überlappung mit dem gegenüberliegenden Zahnbogen zu vermeiden. Abb. 8 zeigt die registrierte Position am Unterkiefer.',
   display:'Darstellung',motion:'Zahn einsetzen',vonMises:'10 kPa · von-Mises-Spannung',s22:'10 kPa · S22 mit Vorzeichen',
   stressScope:'Archivlösung aus Abb. 1(f) am unverformten Kiefer, mit Randspannungen bei 10 kPa Flächenlast.',
   stressLoading:'Archivierte Spannungen werden geladen…',stressError:'Das Spannungsfeld konnte nicht geladen werden.',
@@ -120,7 +121,7 @@ const copy = {
   unavailable:'Die 3D-Ansicht konnte nicht geladen werden. Die Quellen sind unten verfügbar.',
  },
  it:{
-  visualClearance:angle=>`La vista mantiene un’apertura di ${angle}° per evitare l’intersezione con la corona fossile. Il calcolo usa l’angolo di prova selezionato.`,
+  visualClearance:'Con questa apertura e posizione il dente fossile è nascosto per evitare sovrapposizioni con l’arcata opposta. La figura 8 mostra la posizione registrata sull’arcata inferiore.',
   display:'Vista',motion:'Inserimento del dente',vonMises:'10 kPa · tensione di von Mises',s22:'10 kPa · S22 con segno',
   stressScope:'Soluzione archiviata della fig. 1(f) sulla mascella indeformata, con tensioni al bordo per una trazione di 10 kPa.',
   stressLoading:'Caricamento delle tensioni archiviate…',stressError:'Impossibile caricare il campo di tensione.',
@@ -143,7 +144,6 @@ const copy = {
   unavailable:'La vista 3D non è disponibile. Le fonti rimangono accessibili qui sotto.',
  },
  el:{
-  visualClearance:angle=>`Ἡ προβολὴ διατηρεῖ ἄνοιγμα ${angle}° γιὰ νὰ μὴ διαπερνᾷ ἡ ἀπέναντι ὀδοντοστοιχία τὴ μύλη τοῦ ἀπολιθώματος. Ὁ ὑπολογισμὸς χρησιμοποιεῖ τὴν ἐπιλεγμένη γωνία.`,
   modelPreset:'Προκαθορισμένη φόρτιση',presetAnterior:'Πρόσθιο δάγκωμα · 5°',presetPosterior:'Οπίσθια πλευρική έλξη · 15°',presetReference:'Δημοσιευμένη γωνία αναφοράς · 35°',presetCustom:'Προσαρμοσμένες ρυθμίσεις',
   normalForce:'Κάθετη δύναμη',contactForce:'Τοπική κάθετη δύναμη δήξης',shearForce:'Πλευρική δύναμη',lateralTensile:'Εφελκυστική τάση στο πίσω άκρο επαφής',lateralTensileShort:'Εφελκυστική τάση',
   longitudinal:'Διαμήκης άξονας κατά τη δήξη',registration:'Ευθυγράμμιση οδόντος στο Σχ. 8',
@@ -160,9 +160,24 @@ for (const element of document.querySelectorAll('[data-jaw-copy]')) {
 let playing = false;
 let loadState = 'loading';
 let syncOutputs;
+let lastFit;
 function language() {
  const locale = document.documentElement.lang.toLowerCase().split('-')[0];
  return Object.hasOwn(copy,locale) ? locale : 'en';
+}
+function refreshFit(){
+ const degrees=opening.valueAsNumber,sharkMass=mass.valueAsNumber;
+ const key=[degrees,sharkMass,curve.value,language()].join('/');
+ if(key===lastFit)return;
+ lastFit=key;
+ const estimate=fittedJawCapacity(degrees,sharkMass,curve.value);
+ gapeOutput.value=`${degrees}°`;
+ const force=new Intl.NumberFormat(language(),{maximumFractionDigits:0});
+ const ratio=new Intl.NumberFormat(language(),{maximumFractionDigits:1});
+ anteriorCapacity.value=estimate?`${force.format(estimate.anterior)} N`:'—';
+ posteriorCapacity.value=estimate?`${force.format(estimate.posterior)} N`:'—';
+ quotient.value=estimate?ratio.format(estimate.quotient):'—';
+ section.dispatchEvent(new Event('jaw-fit-change'));
 }
 function syncLabels() {
  const locale = language();
@@ -172,10 +187,20 @@ function syncLabels() {
  }
  play.textContent = strings[playing ? 'pause' : 'play'] ?? copy.en[playing ? 'pause' : 'play'];
  status.textContent = strings[loadState] ?? copy.en[loadState] ?? '';
+ refreshFit();
  syncOutputs?.();
 }
 syncLabels();
 new MutationObserver(syncLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+opening.addEventListener('input',()=>{
+ preset.value='custom';
+ if(display.value!=='motion'){
+  display.value='motion';
+  display.dispatchEvent(new Event('change',{bubbles:true}));
+ }else if(section.dataset.loadMode==='registration') registration.click();
+ refreshFit();
+ syncOutputs?.();
+});
 
 async function initialize() {
  let stressRequest;
@@ -187,7 +212,7 @@ async function initialize() {
  }
  const initialStress=display.value==='motion'?null:loadArchiveStress().catch(()=>null);
  const [{ default:createViewer },referenceBuffer,initialSamples] = await Promise.all([
-  import('./great-white-jaw-viewer.js?v=paper-log-1'),preloadJawReference(),initialStress,
+  import('./great-white-jaw-viewer.js?v=registered-gape-1'),preloadJawReference(),initialStress,
  ]);
  const viewer = createViewer(model,referenceBuffer);
  let startFrame=0,startProgress=0,animationFrame;
@@ -200,7 +225,8 @@ async function initialize() {
  }
  function update(){
   const degrees=Number(opening.value),percent=Number(insertion.value);
-  gapeOutput.value=degrees+'°';insertionOutput.value=percent+'%';
+  refreshFit();
+  insertionOutput.value=percent+'%';
   const locale=copy[language()],en=copy.en;
   if(model.dataset.specimenBytes){
    geometryNote.hidden=false;
@@ -226,11 +252,10 @@ async function initialize() {
    (front.normal?.force>back.normal?.force?front:back);
   const chosen=load.value==='auto'?preferred:modelCases.find(test=>test.position===load.value);
   const {position,gap:spacing,normal:estimate,response}=chosen;
-  const appliedGape=viewer.pose(degrees,percent/100,position,alignment.value,imported?.dimensionsM);
-  visualLimit.hidden=appliedGape<=degrees;
-  visualLimit.textContent=visualLimit.hidden?'':(locale.visualClearance??en.visualClearance)(number(appliedGape,1));
+  const specimenVisible=viewer.pose(degrees,percent/100,position,alignment.value,imported?.dimensionsM);
+  visualLimit.hidden=specimenVisible;
+  visualLimit.textContent=specimenVisible?'':locale.visualClearance??en.visualClearance;
   forceOutput.value=estimate?number(estimate.force,0)+' N':'—';
-  capacity.value=estimate?number(estimate.capacity,0)+' N':'—';
   gap.value=number(spacing*1000)+' mm';
   pressure.value=estimate&&(estimate.withinHertz||estimate.force===0)?number(estimate.pressure,2)+' MPa':'—';
   shear.value=response?number(response.shearForce,2)+' N':'—';
@@ -297,7 +322,6 @@ async function initialize() {
   else stop();
  }
  preset.addEventListener('change',usePreset);
- opening.addEventListener('input',updateCustom);
  load.addEventListener('change',()=>{updateCustom();viewer.view(true,camera.value);});
  for(const control of [mass,density,modulus,radius,slide,friction])control.addEventListener('input',updateCustom);
  for(const control of [alignment,curve])control.addEventListener('change',updateCustom);
@@ -363,7 +387,7 @@ async function initialize() {
   syncLabels();
   animationFrame=requestAnimationFrame(animate);
  });
- const motionControls=[preset,opening,insertion,load,play,seat,autoTest,detail,input,unit,alignment,mass,density,modulus,radius,curve,slide,friction,clear];
+ const motionControls=[preset,insertion,load,play,seat,autoTest,detail,input,unit,alignment,mass,density,modulus,radius,curve,slide,friction,clear];
  let viewVersion=0;
  async function applyDisplay(initialData){
   const version=++viewVersion,metric=display.value,stressMode=metric!=='motion';

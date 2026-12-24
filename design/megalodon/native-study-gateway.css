@@ -1,4 +1,4 @@
-/* Keep the geometry and verified browser-cache progress visible independently. */
+/* Asset checks and geometry preparation share the loading meter. */
 .study-entry-link {
   width: fit-content;
   display: inline-flex;

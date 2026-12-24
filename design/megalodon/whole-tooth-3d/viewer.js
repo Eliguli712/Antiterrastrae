@@ -20,6 +20,7 @@ const stressAxes = {
 const sliceIndices={x:317,y:951,z:1194};
 let sliceTimer;
 let catalogue;
+const embedded=window.parent!==window;
 let sessionOnly=new URLSearchParams(location.search).get('storage')==='session';
 if(sessionOnly) useSessionAssets();
 const palette = await fetchJSON('assets/palette.json').catch(failStartup);
@@ -86,6 +87,12 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, 1, 0.003, 630);
 camera.up.set(0, 0, 1);
 const controls = new OrbitControls(camera, renderer.domElement);
+if(embedded) {
+  renderer.domElement.style.touchAction='pan-y';
+  renderer.domElement.addEventListener('wheel',event=>{
+    if(!event.ctrlKey&&!event.metaKey) event.stopImmediatePropagation();
+  },{capture:true,passive:true});
+}
 controls.enableDamping = true;
 controls.dampingFactor = 0.09;
 controls.minDistance = 0.02;
@@ -108,6 +115,11 @@ floor.position.set(center.x, center.y, -0.15);
 floor.material.transparent = true;
 floor.material.opacity = 0.5;
 scene.add(floor);
+const floorToggle=$('show-floor-grid');
+floorToggle?.addEventListener('change',()=>{
+  floor.visible=state.mode==='whole'&&floorToggle.checked;
+  needsRender=true;
+});
 const clipping = new THREE.Plane(new THREE.Vector3(1,0,0), -317 * pitch);
 let shell = null;
 const loc = new THREE.Vector3();
@@ -563,7 +575,7 @@ stressPalette.magFilter=stressPalette.minFilter=THREE.LinearFilter;
 stressPalette.needsUpdate=true;
 const plainSurface=new THREE.MeshBasicMaterial({color:0x83a6b4,side:THREE.DoubleSide});
 const mappedSurface=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
-mappedSurface.customProgramCacheKey=()=>'whole-tooth-log-stress-q8';
+mappedSurface.customProgramCacheKey=()=>'whole-tooth-log-stress-q8-antialias';
 mappedSurface.onBeforeCompile=shader=>{
   shader.uniforms.stressBlend=blendUniform;
   shader.uniforms.stressPalette={value:stressPalette};
@@ -575,8 +587,24 @@ ${shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex
 vStressCode=mix(sourceStress,blendedStress,stressBlend);`)}`;
   shader.fragmentShader=`uniform sampler2D stressPalette;
 varying float vStressCode;
+vec3 nativeStressColour(float code) {
+  return texture2D(stressPalette,vec2((clamp(code,1.0/255.0,1.0)*255.0+0.5)/256.0,0.5)).rgb;
+}
+vec3 antialiasNativeStress() {
+  vec2 slope=vec2(dFdx(vStressCode),dFdy(vStressCode));
+  vec3 centre=nativeStressColour(vStressCode);
+  if (dot(abs(slope),vec2(1.0))<1.0/255.0) return centre;
+  // A stable per-pixel rotation avoids a regular sampling pattern. The
+  // symmetric footprint filters visible colour without moving the surface.
+  float theta=6.28318530718*fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(0.06711056,0.00583715))));
+  vec2 drift=0.35*vec2(cos(theta),sin(theta));
+  float dx=clamp(dot(slope,drift),-0.025,0.025);
+  float dy=clamp(dot(slope,vec2(-drift.y,drift.x)),-0.025,0.025);
+  return 0.25*centre+0.1875*(nativeStressColour(vStressCode+dx)+nativeStressColour(vStressCode-dx)
+    +nativeStressColour(vStressCode+dy)+nativeStressColour(vStressCode-dy));
+}
 ${shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-diffuseColor.rgb *= texture2D(stressPalette,vec2((vStressCode*255.0+0.5)/256.0,0.5)).rgb;`)}`;
+diffuseColor.rgb *= antialiasNativeStress();`)}`;
 };
 
 function originalMesh(part,scalars,bundle) {
@@ -656,18 +684,18 @@ const preloadDialog=$('viewer-preload');
 let prepController;
 let dataReady=false;
 let previewRequested=false;
-function notifyParent(phase,status,done=0,total=1,preview=false) {
-  if(window.parent!==window) window.parent.postMessage({type:'whole-tooth-preload',phase,status,done,total,preview},location.origin);
+function notifyParent(phase,status,done=0,total=1,preview=false,stage='startup') {
+  if(embedded) window.parent.postMessage({type:'whole-tooth-preload',phase,status,done,total,preview,stage},location.origin);
 }
 function closePreload(status,preview) {
   if(preloadDialog.open) preloadDialog.close();
   notifyParent('ready',status,1,1,preview);
 }
-function progress(status,done,total) {
+function progress(status,done,total,stage='startup') {
   $('preload-status').textContent=status;
   $('preload-progress').max=Math.max(total,1);
   $('preload-progress').value=done;
-  notifyParent('loading',status,done,total);
+  notifyParent('loading',status,done,total,false,stage);
 }
 function preloadError(error) {
   $('preload-status').textContent=error.message;
@@ -690,7 +718,7 @@ async function prepareFullViewer() {
       const assets=preloadInventory(state,catalogue);
       try {
         const result=await preloadVerifiedAssets(assets,{signal,concurrency:3,requireStorage:true,onProgress:info=>{
-          progress(`Verified ${number(info.done)} / ${number(info.total)} data assets · ${number(Math.round(info.cachedBytes/1048576))} MiB reused`,info.done,info.total);
+          progress(`Verified ${number(info.done)} / ${number(info.total)} data assets · ${number(Math.round(info.cachedBytes/1048576))} MiB reused`,info.done,info.total,'assets');
         }});
         persistent=result.persistent;
       } catch (error) {
@@ -700,8 +728,8 @@ async function prepareFullViewer() {
       }
     }
     if(sessionOnly) $('preload-storage').textContent='The original surface will load for this session. Exact cuts will stream as needed.';
-    progress('Preparing the original mesh and solver colors…',0,state.surface.triangles);
-    await buildExactSurface(signal,faces=>progress(`Preparing original geometry · ${number(faces)} of ${number(state.surface.triangles)} faces`,faces,state.surface.triangles));
+    progress('Preparing the original mesh and solver colors…',0,state.surface.triangles,'surface');
+    await buildExactSurface(signal,faces=>progress(`Preparing original geometry · ${number(faces)} of ${number(state.surface.triangles)} faces`,faces,state.surface.triangles,'surface'));
     const mapped=state.mappedStress?'Original geometry and remapped stress verified. ':'Original geometry verified. Remapped stress is unavailable. ';
     const report=mapped+(persistent?'Complete dataset saved on this device.':'Exact cuts may stream for this session.');
     announce(report);
@@ -749,7 +777,7 @@ function renderLayer() {
   setOriginalVisibility(exactVisible);
   $('surface-blend-controls').hidden=!exactVisible||!state.mappedStress||
     (surfaceLayer && $('surface-color').value!=='stress');
-  floor.visible=whole;
+  floor.visible=whole&&(floorToggle?.checked??true);
   shell.material.opacity=state.layer==='tetra'||surfaceLayer ? 0.76 : 0.35;
   if (state.layer==='void'||state.layer==='boundary') shell.material.opacity=0.49;
   needsRender=true;
