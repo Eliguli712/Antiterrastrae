@@ -154,13 +154,15 @@ export function ensemble(c,out){
  }
  return {schedule,level,call}
 }
+import {tideMix} from './tidal-mix.mjs';
 export function installMusic(){
  const enabled=document.getElementById('scoreEnabled'),slider=document.getElementById('scoreLevel');
  const read=(k,d)=>{try{return localStorage.getItem('ant.score.'+k)??d}catch{return d}};
  if(enabled)enabled.checked=read('on','1')==='1';
  if(slider)slider.value=read('level','68');
- let ctx,band,state,clock=0,next=0,count=0,lastLevel=-1,lastBand=-1,active=false,answer=-1,last=0;
+ let duelOn=false,mix,ctx,band,state,clock=0,next=0,count=0,lastLevel=-1,lastBand=-1,active=false,answer=-1,last=0;
  function stop(){
+  mix?.update(state,0);
   if(clock){clearInterval(clock);clock=0;band.level(ctx.currentTime,0,0);lastLevel=lastBand=-1}
  }
  function schedule(){
@@ -172,7 +174,9 @@ export function installMusic(){
  function sync(){
   if(!active||!ctx||document.hidden||enabled&&!enabled.checked){stop();return}
   const level=Number(slider?.value??68)/100,z=Math.min(840,Math.round(state?.depth||0));
-  if(level!==lastLevel||z!==lastBand){band.level(ctx.currentTime,state?.depth||0,level);lastLevel=level;lastBand=z}
+  mix?.update(state,level);
+  const duel=!!state?.encounter&&!state.encounter.result;
+  if(level!==lastLevel||z!==lastBand||duelOn!==duel){duelOn=duel;band.level(ctx.currentTime,state?.depth||0,level*(duel?.29:1));lastLevel=level;lastBand=z}
   if(!clock){next=ctx.currentTime+.03;clock=setInterval(schedule,60);schedule()}
  }
  for(const el of [enabled,slider])if(el)el.addEventListener('input',()=>{
@@ -183,7 +187,7 @@ export function installMusic(){
  window.addEventListener('pod-answer',e=>{answer=+e.detail});
  return (c,bus,s,on)=>{
   active=!!(c&&bus&&s&&on);state=s;
-  if(active&&!band){ctx=c;band=ensemble(c,bus)}
+  if(active&&!band){ctx=c;mix=tideMix(c,bus);band=ensemble(c,mix.desk)}
   sync();
   if(clock&&answer>=0&&ctx.currentTime-last>.42){
    const m=state.eco?.pod?.[answer];

@@ -1,3 +1,5 @@
+import {wakeAndEcho} from './efflux.mjs';
+import {createBiome} from './biome.mjs';
 import {createIce} from './ice-mesh.mjs';
 import {profiles,captain} from './pod.mjs';
 import {outlineWaves,livingLight} from './ocean-life.mjs';
@@ -243,8 +245,8 @@ function makeOrca(uniforms){
   const ez=side*ww*Math.sqrt(1-Math.pow((ey-off)/hh,2));
   const eye=new T.Mesh(new T.SphereGeometry(.046,16,10),new T.MeshBasicMaterial({color:0x010b11}));
   eye.name='iris';eye.position.set(ex,ey,ez);eye.scale.set(1,.8,.51);animal.add(eye);
-  const glint=new T.Mesh(new T.SphereGeometry(.011,8,6),new T.MeshBasicMaterial({color:0xd8f7ff}));
-  glint.position.set(ex+.011,ey+.012,ez+.022*side);animal.add(glint);
+  const glint=new T.Mesh(new T.SphereGeometry(.014,12,9),new T.MeshBasicMaterial({color:0xd8f7ff}));
+  glint.name='glint';glint.userData.rim=Math.abs(ez)+.036;glint.position.set(ex+.011,ey+.012,ez+.036*side);animal.add(glint);
  }
  return animal;
 }
@@ -273,7 +275,7 @@ function makeReef(U){
   w.y+=(1.-smoothstep(21.,59.,length(w.xz)))*((.37-pores)*(.87+1.15*rift)+pow(fault,5.)*(.63+1.31*rift)*speedBend);
   // A continuous wet corridor for the local shoal, including the outermost fins.
   w.y=min(w.y,-2.1+far*6.*smoothstep(18.,29.,length(w.xz)));
-  float bank=smoothstep(5.,13.,abs(w.z+1.9*sin(q.x*.092)));
+  float bank=smoothstep(10.,18.,abs(w.z+1.9*sin(q.x*.092)));
   w.y=mix(w.y,mix(-4.6+1.53*rocks,1.+depth+.68*rocks,bank),river);
   w.y=min(w.y,mix(depth-.24,depth+1.5,river));
   w.y=mix(w.y,max(w.y,depth+.21+2.21*rocks),shore*(1.-river)*smoothstep(11.,24.,-w.z));
@@ -470,7 +472,7 @@ export function createScene(canvas){
  if(!context||context.isContextLost())throw new Error('WebGL2 unavailable');
  const renderer=new T.WebGLRenderer({canvas,context,...options});
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.05,180);
- const U={airHeight:{value:0},optic:{value:new T.Vector2()},oceanProfile:{value:new T.Vector4()},aperture:{value:new T.Vector4(-3,-3,.05,0)},disk:{value:new T.Vector4()},currentLocal:{value:v3()},melt:{value:0},emerge:{value:0},basis:{value:new T.Matrix3()},tail:{value:v3()},vent:{value:v3()},hull:{value:new T.Vector2()},spout:{value:new T.Vector2()}};
+ const U={focusDistance:{value:0},edgeBloom:{value:0},airHeight:{value:0},optic:{value:new T.Vector2()},oceanProfile:{value:new T.Vector4()},aperture:{value:new T.Vector4(-3,-3,.05,0)},disk:{value:new T.Vector4()},currentLocal:{value:v3()},melt:{value:0},emerge:{value:0},basis:{value:new T.Matrix3()},tail:{value:v3()},vent:{value:v3()},hull:{value:new T.Vector2()},spout:{value:new T.Vector2()}};
  for(const k of ['t','travel','depth','echo','drift','shade','aspect','angle','pixel','breath','floorGap','sun','ping','hit','deep','kelp','turn','flipper','river','crystals','crossing','viewAngle','waterline','rift','gravity','shore','splash'])U[k]={value:0};
  U.windSea={value:new T.Vector4(1,0,.12,.24)};
  U.stormBand={value:new T.Vector4()};U.waterDrift={value:new T.Vector4()};
@@ -507,10 +509,14 @@ export function createScene(canvas){
  const echoes=echoWorld(scene,animal);
  const waves=outlineWaves(renderer,scene,camera,canvas,shell);
  U.stir={value:0};
+
+ const biome=createBiome(U,common);scene.add(biome.group);
  const plankton=livingLight(U,random);scene.add(plankton);
- const eyes=shell.filter(obj=>obj.name==='iris');
- const darkEye=new T.Color(0x010b11),redEye=new T.Color(0xff1239),roseEye=new T.Color(0xff69be);
- for(const iris of eyes)iris.material=iris.material.clone();
+ const efflux=wakeAndEcho(U,animal,paddle,curve);scene.add(efflux.group);
+
+ const eyes=shell.filter(obj=>obj.name==='iris'),glints=shell.filter(obj=>obj.name==='glint');
+ const nightEye=new T.Color(0x197ca4),darkEye=new T.Color(0x010b11),redEye=new T.Color(0xff1239),roseEye=new T.Color(0xff69be);
+ for(const iris of eyes){iris.material=iris.material.clone();iris.userData.rim=Math.abs(iris.position.z)}
  let eyeHeat=0;
  let width=0,height=0,mode=0,anatomy,loading=false,closed=false;
  function needAnatomy(){
@@ -560,15 +566,25 @@ export function createScene(canvas){
   animal.visible=view!==2;
   plankton.visible=s.bioGlow!==false&&!s.crawling&&s.depth>.24&&!s.airHeight;
   U.stir.value=Math.min(4,.51+s.speed*.22+(s.hit||0));
-  const urgent=s.emotion==='alert'||s.emotion!=='rose'&&(s.burst>0||s.charge>0||s.airHeight>.01||s.oxygen<20||s.hit>.25||s.hunt);
+  const duel=!!s.encounter&&!s.encounter.result;
+  const urgent=duel||s.emotion==='alert'||s.emotion!=='rose'&&(s.burst>0||s.charge>0||s.airHeight>.01||s.oxygen<20||s.hit>.25||s.hunt);
   const vivid=s.emotion==='rose'||s.evolved||s.auto;
   const eyeTarget=s.emotion==='off'?0:urgent?1:vivid?.92:0;
   eyeHeat+=(eyeTarget-eyeHeat)*(1-Math.exp(-dt*(eyeTarget>eyeHeat?11:3)));
+  const aperture=clamp(.33+.62*(1-U.shade.value)+.06*Math.sin(time*1.7),.27,1);
+  const blink=reduced.matches?1:1-.88*Math.pow(Math.max(0,Math.sin(time*.87)),135);
   for(const iris of eyes){
    iris.material.color.copy(darkEye).lerp(urgent?redEye:roseEye,eyeHeat);
-   iris.scale.set(1+eyeHeat*.32,.8+.24*eyeHeat,.51+.21*eyeHeat);
+   iris.scale.set(1.2+eyeHeat*.45,(.63+.57*aperture)*blink,.79+.24*eyeHeat);
+   if(!eyeTarget)iris.material.color.lerp(nightEye,aperture*.82);
+   iris.position.y=.014+U.bones.value[4].y;
+   iris.position.z=Math.sign(iris.position.z)*iris.userData.rim+U.bones.value[4].z;
   }
-  canvas.dataset.iris=eyeTarget?(urgent?'red':'pink'):'natural';
+  for(const g of glints){
+   g.position.y=.026+U.bones.value[4].y;g.position.z=Math.sign(g.position.z)*g.userData.rim+U.bones.value[4].z;g.scale.setScalar(blink);
+  }
+  canvas.dataset.iris=eyeTarget?(urgent?'red':'pink'):s.depth>180?'dark':'natural';
+  s.irisState=blink<.46?0:urgent?3:s.depth>180?2:1;s.pupil=aperture*blink;
   const inspect=s.layer>0||s.species>0;
   if(inspect)needAnatomy();
   for(const obj of shell)obj.visible=!(anatomy&&inspect);
@@ -620,12 +636,13 @@ export function createScene(canvas){
    eye.copy(ahead).multiplyScalar(2.66).add(animal.position);
    focus.copy(eye).addScaledVector(ahead,10.);camera.up.applyQuaternion(animal.quaternion);
   }else if(view===3){
-   const yaw=s.orbit?.[0]??.41,pitch=clamp(s.orbit?.[1]??.21,-1.35,1.35),distance=10.48*scale;
+   const yaw=s.orbit?.[0]??.41,pitch=clamp(s.orbit?.[1]??.21,-1.35,1.35),distance=clamp(s.lensDistance||10.48,6.2,18)*scale;
    eye.set(distance*Math.sin(yaw)*Math.cos(pitch),distance*Math.sin(pitch),distance*Math.cos(yaw));focus.set(-.31,.07,0);
   }else{
    eye.set((-3.54+sway-1.18*turn)*scale,(1.22+.165*Math.sin(time*.21)-.61*s.pitch)*scale,(9.87+.18*Math.sin(time*.3))*scale);
    focus.set(.17,.14+.61*s.pitch,0);
   }
+  if(s.river)eye.z=Math.min(8.,Math.max(-8.,eye.z));
   eye.y=Math.max(eye.y,-U.floorGap.value+1.7);
   if(view!==2)eye.y+=cross*.54;
   if(view===0||view===3){
@@ -635,6 +652,14 @@ export function createScene(canvas){
    eye.y+=air*.75;focus.y+=air*.84;
   }
   if(view!==2&&s.follow&&school[s.targetMember]?.obj.visible)focus.lerp(school[s.targetMember].obj.position,.40);
+  if(duel&&view!==2){
+   const az=s.orbit?.[0]||0,el=clamp(s.orbit?.[1]||.08,-.3,.75);
+   const dist=Math.max(15,34/camera.aspect);
+   const mix=s.encounterBlend??1;
+   const centre=v3(5.72,.12,-1.05);
+   focus.lerp(centre,mix);
+   eye.lerp(v3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(dist).add(centre),mix);
+  }
   const inspecting=!!(s.relicFocus&&s.gates===3&&overTrench(s)&&!s.rewind);
   camera.layers.set(inspecting?1:0);
   if(inspecting){
@@ -677,7 +702,10 @@ export function createScene(canvas){
   canvas.dataset.flowCloak=U.cloak.value>.05?'active':'off';
   canvas.dataset.aurora=climate.aurora>.04?'visible':'quiet';
   waves.draw(s,dt,reduced.matches,inspecting);
-  ice.update(s);
+  ice.update(s);biome.update(s);efflux.update(s,head,dt);
+  if(duel)past.group.visible=false;
+  U.edgeBloom.value=reduced.matches?0:duel?.82:s.dashing?.65:s.flowView?.52:.12;
+  U.focusDistance.value=s.focalMetres||0;
   canvas.dataset.pod=String(s.eco.pod.length+1);
   lens.draw(scene,camera,dt,!inspecting&&!reduced.matches&&Boolean(s.persistLight||dissolve>.025));
  }

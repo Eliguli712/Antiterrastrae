@@ -1,0 +1,147 @@
+import * as T from '../design/megalodon/vendor/three.module.js';
+import {sonar,bodySamples,appendages} from './anatomy.mjs';
+const tau=2*Math.PI,limit=x=>Math.max(0,Math.min(1,x));
+// Two sheared, counter-rotating vortex sheets shed by the animated trailing
+// edges. Each seed is sampled on the actual pectoral loft, in the animal frame.
+export function wakeAndEcho(U,animal,paddle,curve){
+ const group=new T.Group(),twin=new T.Group(),bloom=new T.Group();
+ group.add(twin,bloom);
+ const values=[],origins=[];
+ for(const side of [-1,1])for(let i=0;i<66;i++){
+  const u=.24+.74*((i*.6180339)%1);
+  const [x,y,r]=curve(paddle,u);
+  for(let j=0;j<65;j++)for(let k=0;k<2;k++){
+   values.push((j+k)/65,side,i*.6180339%1);
+   origins.push(x-r,y,side*(.455+1.513*u));
+  }
+ }
+ const geometry=new T.BufferGeometry();
+ geometry.setAttribute('position',new T.Float32BufferAttribute(origins,3));
+ geometry.setAttribute('param',new T.Float32BufferAttribute(values,3));
+ const v={...U,dye:{value:new T.Vector4()},event:{value:new T.Vector4()},front:{value:new T.Vector4()}};
+ const trace=new T.LineSegments(geometry,new T.ShaderMaterial({uniforms:v,depthWrite:false,transparent:true,blending:T.AdditiveBlending,
+ vertexShader:`attribute vec3 param;uniform vec4 dye;uniform float phase,turn,flipper,t,depth;uniform vec3 bones[44];varying vec4 tint;
+ void main(){
+  float u=param.x,b=param.y,k=param.z;
+  vec3 p=position;
+  float tip=smoothstep(.71,1.97,abs(p.z));
+  float lag=phase-u*3.;
+  p.y+=tip*(.12*sin(lag-.64+p.z*.23)+flipper*b*.28+turn*.17*p.z);
+  p.x+=tip*(.088*cos(lag-.62)-.22*abs(turn));
+  float f=clamp((3.35-position.x)/7.8*43.,0.,42.99);
+  p+=mix(bones[int(f)],bones[int(f)+1],fract(f));
+  float x=u*(3.8+5.1*dye.x);
+  float theta=6.283185*k+b*(x*1.77+sin(t*2.-x)+turn*1.1);
+  float r=u*(.31+.38*dye.z+.32*abs(turn));
+  float a=theta+.74*sin(theta*2.+t-x);
+  p+=vec3(-x,r*cos(a)+u*(.78+.32*sin(lag)),r*sin(a)+b*u*.29);
+  float streak=pow(.5+.5*cos(6.*x-7.*t+5.*k),3.);
+  float hot=mix(dye.x,dye.y,.55)*exp(-u*1.25)+.17*streak;
+  float hue=(dye.w==1.?dye.x*(1.-u*.7):dye.w==2.?dye.y*(1.-u):dye.w==3.?dye.z*u:k*.61+u*.37)+hot*.34;
+  vec3 palette=.54+.46*cos(6.283*(vec3(.54,.29,.08)+hue*.89+.035*sin(lag)));
+  tint=vec4(palette*(.86+hot),(.37+.62*streak)*(1.-u)*(.37+.74*dye.x)*smoothstep(.0,.048,u));
+  vec4 w=modelMatrix*vec4(p,1.);
+  tint.a*=smoothstep(0.,.15,depth-w.y);
+  gl_Position=projectionMatrix*viewMatrix*w;
+ }`,fragmentShader:`varying vec4 tint;void main(){gl_FragColor=tint;}`}));
+ trace.frustumCulled=false;animal.add(trace);
+ let ready=false,actor,orb,duelSkin,dist=0;
+ function points(g,mode,order=2){
+  const mat=new T.ShaderMaterial({uniforms:{...v,mode:{value:mode}},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
+  vertexShader:`uniform float pixel,t,mode,phase;uniform vec4 event,front;uniform vec3 bones[44];varying vec4 tint;
+   void main(){
+    vec3 p=position;
+    float k=fract(sin(dot(p,vec3(81.3,17.08,59.71)))*351.5);
+    float strike=event.y,stress=event.z;
+    float arc=6.283*k+t*1.4;
+    vec3 d=vec3(cos(arc),sin(arc*1.7),cos(arc*2.452));
+    vec3 col=vec3(.14,.84,1.);
+    float pulse=.43+.57*pow(.5+.5*cos(6.*p.x+t*5.+k),4.);
+    float alpha=.35;
+    if(mode==1.){
+     float f=clamp((3.35-p.x)/7.8*43.,0.,42.999);
+     p+=mix(bones[int(f)],bones[int(f)+1],fract(f));
+     p+=d*(.009+.087*strike);
+    }else if(mode==2.){
+     p.y+=.55*sin(2.2*t+p.x*1.03)*smoothstep(0.,4.4,-p.x);
+     float swirl=1.95*k+t*.87+.48*p.x;
+     float phi=6.283*k+t*.34;
+     float theta=2.36*p.x+3.*phi+1.38*t;
+     float ring=1.72+.53*cos(theta)+.18*sin(5.*phi+t);
+     vec3 apparition=vec3(ring*cos(phi),ring*sin(phi),.71*sin(theta)+.29*p.z);
+     apparition.xy+=vec2(.23*sin(5.*phi+t),.18*cos(4.*phi+2.*t));
+     p=mix(p,apparition,event.w);
+     p+=d*(.017+.19*stress*stress*k+.37*strike);
+     col=mix(vec3(.18,.85,1.),vec3(1.,.26,.69),.22+.74*event.w);
+     alpha=.62;
+    }else if(mode==3.){
+     float r=length(p);
+     p=normalize(p)*(.15+2.44*(1.-strike))*(.4+.62*k);
+     p.x*=1.68;
+     col=mix(vec3(.17,1.,.78),vec3(1.,.28,.76),k);
+     alpha=strike*.87;
+    }else{
+     float player=step(4.5,mode);
+     float q=mix(event.x,front.y,player);
+     float radius=(.31+2.32*q)*(.82+.18*k);
+     p=vec3(mix(1.,-1.,player)*.27*k,radius*p.y,radius*p.z);
+     col=mix(vec3(1.,.34,.52),vec3(.04,.94,1.),player);
+     alpha=(1.-smoothstep(.86,1.,q))*.46;
+    }
+    vec4 mv=modelViewMatrix*vec4(p,1.);
+    tint=vec4(col*(pulse+.4*strike+.2),alpha);
+    gl_Position=projectionMatrix*mv;
+    gl_PointSize=clamp((3.+k*3.5)*pixel*13./max(2.,-mv.z),1.4,10.);
+   }`,fragmentShader:`varying vec4 tint;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(tint.rgb,tint.a*(exp(-d*d*26.)+.11*(1.-smoothstep(.15,.5,d))));}`});
+  const o=new T.Points(g,mat);o.frustumCulled=false;o.renderOrder=order;return o
+ }
+ let incoming,outgoing;
+ function build(){
+  const zygo=sonar(1),scale=zygo.userData.originalLength/7.8;
+  const surface=new T.Mesh(zygo);surface.material.uniforms={part:{value:1}};
+  const parts=new T.Group();
+  appendages(U,parts,1,zygo,[.2,.7,.9]);
+  parts.add(surface);
+  for(const part of parts.children)part.material.uniforms.part={value:1};
+  const sampled=bodySamples(parts);
+  for(const part of parts.children){part.material.dispose();part.geometry.dispose()}
+  actor=points(sampled,2);actor.scale.setScalar(scale);actor.rotation.y=Math.PI;
+  actor.name='ZYGO · '+(scale*7.8).toFixed(2)+' m';twin.add(actor);
+  duelSkin=points(bodySamples(animal),1);animal.add(duelSkin);
+  const cloud=[],hoop=[];
+  for(let j=0;j<3700;j++){
+   const angle=tau*j*.61803399,h=2*j/3700-1;
+   cloud.push(Math.sqrt(1-h*h)*Math.cos(angle),Math.sqrt(1-h*h)*Math.sin(angle),h);
+   hoop.push(1+.09*Math.cos(angle*3),Math.cos(angle),Math.sin(angle))
+  }
+  const make=a=>new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(a,3));
+  orb=points(make(cloud),3,6);bloom.add(orb);
+  const circle=make(hoop);
+  incoming=points(circle,4);outgoing=points(circle,5);twin.add(incoming,outgoing);
+  ready=true
+ }
+ function update(s,head,dt){
+  const b=s.encounter,active=!!b&&!b.result;
+  trace.visible=!s.crawling&&!s.airHeight&&!s.layer&&s.depth>.24&&(s.finWake!==false||!!s.flowView||active);
+  const a=s.oceanState||{},rel=Math.hypot(s.speed-(a.east||0)*Math.sin(s.heading)-(a.north||0)*Math.cos(s.heading),a.vertical||0);
+  v.dye.value.set(Math.min(1,rel/8),Math.min(1,.5125*rel*rel/31),s.shearProxy||0,s.flowView||0);
+  group.visible=active;
+  if(duelSkin)duelSkin.visible=active;
+  if(!active)return;
+  if(!ready)build();
+  const x=9.8+Math.cos(b.time*.63)*.72,y=.55+.89*Math.sin(b.time*.77),z=-2.44;
+  actor.position.set(x,y,z);
+  dist+=(Math.min(1,b.stage)-dist)*(1-Math.exp(-dt*3.8));
+  const q=b.cycle/b.period,shot=limit((b.time-b.shot)/b.period);
+  const impact=Math.exp(-Math.max(0,b.time-b.impact)*2.66);
+  v.event.value.set(q,impact,b.load,dist);
+  v.front.value.set(0,shot,0,0);
+  const target=new T.Vector3(x-5.54+dist*3.9,y,z);
+  incoming.rotation.y=-.59;outgoing.rotation.y=.59;
+  incoming.position.copy(target).lerp(head,q);outgoing.position.copy(head).lerp(target,shot);
+  incoming.visible=!b.answer||b.contact>0;outgoing.visible=shot<.54&&(!b.answer||b.contact>0);
+  orb.visible=impact>.022;orb.position.copy(incoming.position);
+  if(b.answer)orb.position.lerp(outgoing.position,.5)
+ }
+ return {group,update}
+}

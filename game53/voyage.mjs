@@ -1,5 +1,6 @@
 // Navigation uses the 15 Ma surface. Currents and the century jumps are
 // simulated for play, not reconstructions of individual historical events.
+import {encounterStep} from './confrontation.mjs';
 import {advanceOcean} from './ocean-circulation.mjs';
 import {elevation,wrapLon} from './ocean.mjs';
 import {iceGap,iceEdge} from './ice.mjs';
@@ -101,7 +102,7 @@ export function createVoyage(){
     if(iceGap(lon,lat,s.time)<=0){iceWarning(s);return false}
     const bottom=water(lon,lat);
     if(bottom<2)return false;
-    s.river=false;s.shelf=false;s.crawling=false;s.course=null;s.routeStatus='';s.terrainHeight=0;s.oceanState=null;s.stormAnchor=null;
+    s.encounter=null;s.epochShift=0;s.beachRun=null;s.river=false;s.shelf=false;s.crawling=false;s.course=null;s.routeStatus='';s.terrainHeight=0;s.oceanState=null;s.stormAnchor=null;
     s.relicFocus=false;s.iceBlockedUntil=-1;s.polarNightStart=-999;s.travelScale=3600;s.lon=wrapLon(lon);s.lat=lat;s.bottom=bottom;
     resetFlights(s);
     s.depth=Math.min(s.depth,bottom-1);s.pressure=pressure(s.depth);
@@ -167,7 +168,10 @@ export function createVoyage(){
           s.course=null;s.routeStatus='抵达目标附近';
         }else steer=clamp(2.2*wrapAngle(Math.atan2(x,y)-s.heading),-1,1);
       }
-      step(s,h,s.crawling?{left:input.left,right:input.right,idle:0}:{...input,steer},
+      const followBed=s.bedPilot&&!(s.smartBreath!==false&&s.oxygen<45&&s.depth<=1.65)&&s.river&&!input.up&&!input.down&&!input.breath&&!input.breatheOnce&&!s.breathing&&!s.breathRequest&&!s.reserve;
+      const clearance=s.bottom-s.depth;
+      const cmd=followBed?{...input,down:clearance>4.5,up:clearance<3.1,idle:0}:input;
+      step(s,h,s.crawling?{left:input.left,right:input.right,idle:0}:{...cmd,steer,breach:s.beachRun?false:cmd.breach},
        {flow:Math.hypot(east,north),verticalFlow,bottom:s.bottom,iceBlocked:Math.abs(s.lat)>58&&iceGap(s.lon,s.lat,s.seconds+h)<.01});
       s.time=s.seconds;
       if(s.travelScale===72&&(s.depth<800||s.depth>1000||s.course)){if(s.routeStatus==='黑域 · 温跃层')s.routeStatus='';s.travelScale=3600}
@@ -180,12 +184,40 @@ export function createVoyage(){
         if(s.routeStatus.startsWith('冰盖'))s.routeStatus='';
         s.iceBlockedUntil=-1;
       }
-      if(s.time>=s.nextJump)jump(s);
+      if(s.encounter&&!s.encounter.result)encounterStep(s,h);
+      else if(s.time>=s.nextJump){s.epochShift=0;jump(s)}
       const v=s.speed*Math.cos(s.pitch);
       // Aerial movement is in metres, without compressed chart time or currents.
       const vx=s.airStep?s.airStep.east/h:v*Math.sin(s.heading)+east,vy=s.airStep?s.airStep.north/h:v*Math.cos(s.heading)+north;
       const bearing=Math.atan2(vx,vy),metres=h*(s.airStep?1:s.travelScale)*Math.hypot(vx,vy);
-      if(s.crawling){
+      const ocean=s.oceanState;
+      s.shearProxy=clamp(.12*Math.abs(verticalFlow)+.54*Math.abs(s.turn)+.27*ocean.rough*Math.exp(-s.depth/35)+.03*s.speed,0,1);
+      if(s.beachRun&&!s.crawling){
+        const run=s.beachRun,advanceRate=Math.cos(s.heading-run.heading);
+        const remaining=clamp(run.left-h*s.speed*advanceRate,0,26);
+        s.beachRun={...run,left:remaining};
+        s.distance+=h*s.speed;s.depth=Math.min(s.depth,.14+.052*remaining);s.bottom=2+.22*remaining;
+        s.lat=run.lat-remaining*Math.cos(run.heading)/(R*rad);
+        s.lon=wrapLon(run.lon-remaining*Math.sin(run.heading)/(R*rad*Math.cos(run.lat*rad)));
+        s.shore=1-remaining/30;s.pressure=pressure(s.depth);
+        if(remaining<=.08){
+         if(s.speed>5.6&&advanceRate>.72&&s.dashing&&!s.flight){
+          Object.assign(s,{crawling:true,heading:run.heading,depth:0,bottom:0,speed:0,pressure:1,terrainHeight:0,landTravelM:0,playa:0});
+         }else{s.beachRun={...run,left:22,miss:true}}
+        }
+      }else if(s.crawling&&s.beachRun){
+        // The training beach is a metre-scale ramp tied to a DEM shoreline.
+        const run=s.beachRun;
+        const slide=(Number(!!input.up)-Number(!!input.down))*.85*h;
+        s.playa=clamp(s.playa+slide,-2,4);
+        s.speed=Math.abs(slide)/h;s.depth=0;s.oxygen=100;s.pressure=1;s.shore=1;s.breathing=false;s.breathTimer=0;
+        s.distance+=Math.abs(slide);s.landTravelM+=Math.abs(slide);
+        if(s.playa<=-1.99){
+         const saved=run.origin;
+         if(!navigate(...saved))navigate(-145,-6);
+         s.depth=.32;s.pressure=pressure(s.depth);s.shore=0;s.returned=true;
+        }
+      }else if(s.crawling){
         // A separate intertidal movement state. Use the grid's real slope
         // and a low surface speed. The ordinary swimming collision rule stays intact.
         const direction=Number(!!input.up)-Number(!!input.down);
@@ -250,7 +282,9 @@ export function createVoyage(){
       }
       return false;
     }
-    if(zone==='shore'){
+    if(zone==='shore'||zone==='strand'){
+      s.encounter=null;s.epochShift=0;
+      const origin=water(s.lon,s.lat)>3?[s.lon,s.lat]:[-145,-6];
       const where=boundary(s.lon,s.lat)||boundary(-145,-6);
       if(!where)return false;
       if(iceGap(where.lon,where.lat,s.time)<=0){iceWarning(s);return false}
@@ -258,6 +292,10 @@ export function createVoyage(){
       Object.assign(s,where,{crawling:true,course:null,river:false,shelf:false,depth:0,bottom:0,shore:1,
        travelScale:1,landTravelM:0,pressure:1,breachAge:-10,airHeight:0,deep:false,
        burst:0,charge:0,kelp:0,turn:0,pitch:0,speed:0,roll:0,rollRate:0,breathing:false,breathTimer:0});
+      s.beachRun=null;
+      if(zone==='strand'){
+       Object.assign(s,{beachRun:{...where,origin,left:22},returned:false,crawling:false,depth:.9,speed:3,bottom:7,oxygen:100,airSeconds:s.breathMinutes*60,reserve:false,breathRequest:false,flight:null});
+      }
       s.terrainHeight=elevation(s.lon,s.lat);s.trail.length=0;s.trail.push([s.lon,s.lat]);
       frames.length=trailTimes.length=0;frames.push(snapshot(s));trailTimes.push(s.time);return true;
     }

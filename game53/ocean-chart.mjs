@@ -46,7 +46,7 @@ export function chartClimate(controls,map,s,redraw){
   if(status.hidden)return null;
   const {lon,lat}=target??s,time=s.time,weatherMode=s.weatherMode;
   const storms=cyclones(time,weatherMode,s.stormAnchor);
-  const sample=(lon,lat)=>circulation({lon,lat,time,weatherMode,depth:0},storms);
+  const sample=(lon,lat)=>circulation({lon,lat,time,weatherMode,epochShift:s.epochShift,depth:0},storms);
   const c=sample(lon,lat);
   const degrees=Math.round(Math.atan2(c.east,c.north)*180/Math.PI+360)%360;
   reading.textContent=w[9]+' · '+Math.hypot(c.east,c.north).toFixed(2)+' m/s '+degrees+'°  ·  '+w[5]+' '+c.wind.toFixed(1)+' m/s  ·  '+w[6]+' '+c.height.toFixed(1)+' m'+(c.shelf>.52?'  ·  '+w[7]:'')+(Math.abs(c.monsoon)>.4?'  ·  '+w[8]:'');

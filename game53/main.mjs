@@ -1,3 +1,8 @@
+import {acousticOutput} from './soundscape.mjs';
+import {fire} from './confrontation.mjs';
+let monitorSea;
+import {installSchool} from './sea-school.mjs';
+let fieldSchool;
 import {installHuntCoach} from './hunt-coach.mjs';
 let coach;
 import {installMusic} from './music.mjs';
@@ -43,11 +48,8 @@ function sound(){
  if(!window.AudioContext)return;
  if(!ctx){
   ctx=new AudioContext();bus=ctx.createGain();bus.gain.value=.0;mediumFilter=ctx.createBiquadFilter();mediumFilter.type='lowpass';mediumFilter.frequency.value=18000;
-  mediumGain=ctx.createGain();bus.connect(mediumFilter).connect(mediumGain).connect(ctx.destination);
-  const buf=ctx.createBuffer(1,ctx.sampleRate*6,ctx.sampleRate),d=buf.getChannelData(0);
-  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  const waves=ctx.createBufferSource(),f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=280;
-  waves.buffer=buf;waves.loop=true;waves.connect(f).connect(bus);waves.start();
+  mediumGain=ctx.createGain();bus.connect(mediumFilter).connect(mediumGain);monitorSea=acousticOutput(ctx,mediumGain,bus);
+
   for(const hz of [55,82.41,110.18,164.81]){
    const o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),a=ctx.createGain();
    o.frequency.value=hz;l.frequency.value=.027+hz*.00017;a.gain.value=.025;g.gain.value=.029;l.connect(a).connect(g.gain);o.connect(g).connect(bus);l.start();o.start();
@@ -84,11 +86,13 @@ function down(k){
 }
 function release(){keys.clear();presses.clear();spaceDown=-1;breach=false;breatheOnce=false}
 window.onkeydown=e=>{
+ if(e.code==='KeyJ'&&started&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if($('seaSchool').open)$('seaSchool').close();else if(!paused())$('trainingOpen').click();return}
  if($('atlas').open&&['KeyM','Escape'].includes(e.code)){e.preventDefault();$('atlas').close();return}
  if(started&&!paused()&&e.code==='KeyM'&&!e.repeat&&!e.metaKey&&!e.ctrlKey){$('mapBtn').click();return}
  if(paused()||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
  if(!started){if(e.code==='Enter'&&!e.repeat&&document.activeElement===document.body)$('dive').click();return}
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
+ if(e.code==='KeyZ'&&voyage.s.encounter){if(!e.repeat)$('counter').click();return}
  if(!e.repeat)down(e.code);
 };
 window.onkeyup=e=>up(e.code);window.onblur=release;
@@ -114,7 +118,8 @@ function tick(now){
   voyage.tick(dt,{...channel.inputs(),breach,up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('KeyH'),breatheOnce,dash:spaceDown>=0&&keys.has('Space')&&now-spaceDown>=holdThreshold,charge:is('ShiftLeft','ShiftRight'),roll:Number(keys.has('KeyE'))-Number(keys.has('KeyQ')),idle:Math.max(0,(now-lastAction)/1000)});
   breach=false;breatheOnce=false;preferences();senses.update();flightHud(s);
   scene.render(s,dt,s.trail);
-  channel.update(now);coach.tick();updateMusic(ctx,bus,s,!muted);drawNoetic?.(now);
+  if(!muted)monitorSea?.(s);
+  fieldSchool(now);channel.update(now);coach.tick();updateMusic(ctx,bus,s,!muted);drawNoetic?.(now);
   const lens=s.lensField;
   if(ctx&&mediumGain){
    const a=lens?.absorb||0;
@@ -146,7 +151,14 @@ $('dive').onclick=()=>{
 async function init(){
  setupEvolutionLab();setupHistology();
  const ocean=loadOcean();
- await ocean;$('loading').value=1;show('ready','已载入 6,485,401 个古地形节点');voyage=createVoyage();installMap(voyage,open,notice,ping);
+ await ocean;$('loading').value=1;show('ready','已载入 6,485,401 个古地形节点');voyage=createVoyage();fieldSchool=installSchool(voyage,open);
+ $('counter').onclick=()=>{
+  if(!started||paused())return;
+  active();
+  const s=voyage.s;
+  if(s.encounter?.result){s.encounter=null;s.epochShift=0;s.nextJump=s.time+6;return}
+  if(fire(s))senses.pulse()
+ };installMap(voyage,open,notice,ping);
  preferences();$('loading').value=2;show('enter','准备下潜');
  const q=new URLSearchParams(location.search);
  if(q.has('lon')&&q.has('lat'))voyage.navigate(+q.get('lon'),+q.get('lat'));

@@ -133,7 +133,7 @@ export function createGarden(U,random,common){
   float height=min(depth+floorGap-.6,(4.+seed.w*14.)*kelp);
   float dx=mod(seed.x*45.-travel*.58,45.)-22.5;
   float dz=seed.y*26.-20.;
-  if(abs(dz)<5.)dz=dz<0.?dz-4.9:dz+3.5;
+  if(dz>0.)height*=smoothstep(5.9,9.,abs(dx));if(abs(dz)<5.)dz=dz<0.?dz-4.9:dz+3.5;
   float a=seed.z*6.28;
   mat2 orient=mat2(cos(a),sin(a),-sin(a),cos(a));
   p.xz=orient*p.xz;

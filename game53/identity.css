@@ -149,3 +149,68 @@ html:not(:lang(zh)) #channel .set label {overflow-wrap:anywhere}
   html:not(:lang(zh)) #hud .tools #mapBtn{grid-column:2;grid-row:1}
   html:not(:lang(zh)) #hud header{gap:5px}
 }
+
+/* Keep the official wordmark intact. Its reading and the verse sit on a separate line. */
+#gate .name-line {
+ display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
+ margin:clamp(7px,1.4dvh,14px) auto 0;gap:5px 0;
+ text-transform:none;letter-spacing:normal;text-indent:0;text-shadow:none;
+}
+#gate .name-line i {
+ color:#a3d3df;font:12px/1.55 ui-monospace,monospace;letter-spacing:.1em;
+ white-space:nowrap;
+}
+#gate .name-line em {
+ display:flex;align-items:center;color:#edd4e5;white-space:nowrap;
+ font:normal clamp(13px,1.95dvh,17px)/1.55 "Songti SC","STSong",serif;
+ letter-spacing:.14em;word-spacing:.38em;
+}
+#gate .name-line em:empty {display:none}
+#gate .name-line em::before {
+ content:"";width:clamp(18px,2.6vw,36px);height:1px;margin:0 14px;
+ background:linear-gradient(90deg,#a3d3df44,#c7ebf3,#eec2db55);
+}
+#gate .invocation {margin-top:clamp(10px,1.65dvh,22px)}
+@media(max-width:405px),(max-height:480px) and (min-width:540px) {
+ #gate .name-line {flex-direction:column;gap:2px}
+ #gate .name-line em::before {display:none}
+}
+@media(max-height:480px) and (min-width:540px) {
+ #gate .invocation {margin-top:0}
+ #gate .name-line i {font-size:10px}
+ #gate .name-line em {font-size:11px}
+}
+#hud #trainingOpen{display:block;pointer-events:auto;font:inherit;line-height:1.3;padding:7px 13px;margin:6px 0;color:#b1fff1;background:#02222ed6;border:1px solid #7be6d88c;border-radius:22px;letter-spacing:.05em}
+#labReadout{white-space:pre-line;color:#b9fff6;line-height:1.6}
+#seaSchool{width:min(740px,94vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(144deg,#0c3441,#031725 55%);border:1px solid #65999e;padding:clamp(20px,4vw,42px);border-radius:22px;color:#ecfffc}
+#seaSchool h2{margin:4px 0 19px;font:normal clamp(24px,4vw,34px) Georgia,serif}
+#seaSchool :is(.labGrid,.course){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;text-align:left}
+#seaSchool label{display:block;font-size:13px;color:#b6d5d9}
+#seaSchool select{display:block;padding:8px;margin:6px 0 0;width:100%;color:#e6fdfb;background:#08242f;border-radius:8px;border:1px solid #5d878e;font:inherit}
+#seaSchool input{accent-color:#71d6c7;margin:5px 4px 5px 0}
+#trainingStart{display:block;background:#9de7d9;color:#01222c;padding:10px 22px;font-weight:600;margin:20px 0;border-radius:24px}
+#seaSchool section{border-top:1px solid #456971;padding:12px 0 0}
+#seaSchool b{font:12px ui-monospace,monospace;color:#a2ebdb}
+#seaSchool p{font:14px/1.58 system-ui;color:#cfdee3;margin:7px 0}
+@media(max-width:530px){#seaSchool .course{grid-template-columns:1fr}#seaSchool .labGrid{gap:10px}#seaSchool select{font-size:12px}#hud #trainingOpen{padding:5px 9px}}
+#opticRow{display:flex;align-items:center;gap:8px;line-height:1.2;margin:8px 0;color:#d5efee}
+#eyeDot{position:relative;width:24px;height:14px;display:inline-block;border:1px solid currentColor;border-radius:80% 12%;transform:rotate(24deg);background:#021424c7}
+#eyeDot:before{content:"";position:absolute;background:currentColor;width:12px;height:12px;left:5px;top:0;transform:scale(var(--pupil,.45));border-radius:50%;box-shadow:0 0 12px currentColor;transition:transform 80ms}
+#eyeDot:after{content:"";width:3px;height:3px;background:white;position:absolute;left:13px;top:2px;border-radius:50%}
+#mixOptions{margin:14px 0 0;color:#b0e7e4;font-size:14px}
+#mixOptions summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#mixOptions .labGrid{margin-top:14px}
+#mixOptions input[type=range]{display:block;width:100%;margin-top:7px}
+.vsButtons{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+#seaSchool #trainingStart,.vsButtons button{margin:0;padding:10px 15px;font-size:14px}
+#duelStart{border-color:#cca4ef;background:linear-gradient(115deg,#673865b3,#224262)}
+#versus{position:absolute;bottom:max(10%,78px);left:50%;transform:translateX(-50%);width:min(330px,40vw);padding:13px 16px 9px;border:1px solid #8de1ee63;background:linear-gradient(121deg,#051b2bf2,#15213fda);border-radius:19px;box-shadow:0 8px 30px #03101a66;backdrop-filter:blur(10px);font:12px ui-monospace,monospace;z-index:8}
+.vsRow{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.vsRow strong{font:italic 18px Georgia,serif;color:#c4ffff}
+.vsRow small{color:#e1acce}
+.vsTrack{height:6px;background:linear-gradient(90deg,#4c6573 49%,#7be7d6 49% 87%,#be7597 87%);position:relative;border-radius:4px;margin:10px 1px}
+#frontMark{position:absolute;top:-4px;bottom:-4px;width:3px;background:white;box-shadow:0 0 6px white}
+#counter{pointer-events:auto;display:block;width:100%;padding:6px;color:white;background:#092837bf;border:1px solid #72b8bd;font-size:12px}
+#counter.window{color:#052331;background:#92efd8}
+@media(max-width:710px){#versus{bottom:23%;width:min(60vw,290px);padding:9px 12px;left:45%}.vsRow strong{font-size:14px}}
+@media(max-height:510px){#versus{bottom:7%;width:225px;padding:6px 10px}.vsRow strong{font-size:14px}.vsRow{margin-bottom:1px}.vsTrack{margin:6px 0}#counter{padding:3px}}

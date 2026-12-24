@@ -158,7 +158,7 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses,requestA
   }
   if(s.depth>=780&&!wasDeep&&!s.rewind){
    if(autoLayer)s.layer=1;
-   if(!waiting)signal(-1,{x:Math.min(90,s.bottom-s.depth),y:-Math.min(90,s.bottom-s.depth),z:0});
+   if(!waiting&&!s.encounter)signal(-1,{x:Math.min(90,s.bottom-s.depth),y:-Math.min(90,s.bottom-s.depth),z:0});
   }
   if(s.depth<780&&wasDeep&&autoLayer)s.layer=0;
   wasDeep=s.depth>=780;

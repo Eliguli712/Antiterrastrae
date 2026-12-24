@@ -46,11 +46,12 @@ export function installMap(voyage,open,notice,ping){
   if(!atlas.open)return;
   const [w,h]=size(),scale=Math.min(w/2,h)*.96*v.zoom;
   v.x=clamp(v.x,-scale+.14*w,scale-.14*w);v.y=clamp(v.y,-scale*.5+.14*h,scale*.5-.14*h);
-  v.destination=selected||s.course;v.iceTime=s.time;
+  v.destination=selected||s.course;v.iceTime=s.time+(s.epochShift||0)*12;
   v.markers=chartPlaces(places);
   v.circulation=v.detail?climate(selected):null;
   frame=drawMap(map,s.lon,s.lat,s.heading,s.trail,v);
   get('location').textContent=coord(s.lon,s.lat)+'　·　'+(s.crawling?'潮间带 '+s.landTravelM.toFixed(1)+' m':'海底 '+Math.round(s.bottom)+' m')+'　·　邻域海洋 '+Math.round(100*frame.waterFraction)+'% · '+iceAt(s.lon,s.lat,s.time).label;
+  if(s.encounter)get('location').textContent+='  ·  '+(s.age/1e6).toFixed(2)+' Ma / DEM 15 Ma';
   get('mapRatio').textContent=v.zoom.toFixed(1)+'×';get('mapScale').value=v.zoom;
   get('mapBack').hidden=!s.course;
  }
@@ -109,7 +110,7 @@ export function installMap(voyage,open,notice,ping){
  get('mapBtn').onclick=()=>{
   if(v.projection==='globe')centre();
   map.setAttribute('aria-label',projection.selectedOptions[0].textContent);
-  open('atlas');v.detail=true;draw();select(null);
+  open('atlas');if(s.encounter&&get('mapCurrents').getAttribute('aria-pressed')==='false')get('mapCurrents').click();v.detail=true;draw();select(null);
   show(s.course?'航线剩余直线距离 '+dist(s.course)+'。左右转向可取消。':'拖动平移，滚轮或双指缩放。选中海水或圆点后选择迁移方式。虚线表示目标方向，躲开蓝白冰盖，遇浅水或冰缘会停止引导。');
   const id=companion(),p=s.eco?.pod?.[id],g=s.eco?.crystal;
   get('mapPod').disabled=s.rewind||!p;

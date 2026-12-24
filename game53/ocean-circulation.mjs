@@ -86,6 +86,11 @@ export function circulation(s,storms){
  const skin=.024*Math.exp(-d/68),decay=Math.exp(-d/490);
  let east=(-.39*belt+.17*Math.cos(8*y-t*.018)+.17*Math.sin(4*x-.01*t)+.34*monsoon)*co*decay+skin*(we+h*arc*wn);
  let north=(.21*Math.sin(3*x-2*y+.017*t)+.09*Math.cos(7*x+y+.03*t)+.10*monsoon)*co*decay+skin*(wn-h*arc*we);
+ // Game-time regime change. The coastline remains the reference DEM.
+ if(s.epochShift){
+  const phi=.61*s.epochShift+3*x-4*y,amp=.33+.17*Math.cos(.7*s.epochShift);
+  east+=amp*co*Math.cos(phi);north+=amp*Math.sin(phi+y);
+ }
  // Project the shoreward component onto the isobath, retain the shelf jet.
  const normal=east*g.x+north*g.y,along=.34*(.36+.64*g.slope)*shelf*h*decay;
  const diverted=normal*Math.max(g.slope*shelf,.97*coast)*(.4+.6*Number(normal>0));

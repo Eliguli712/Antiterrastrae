@@ -5,7 +5,7 @@ function weatherUniforms(U){
  U.weatherFront??={value:new T.Vector4()};
  U.weatherSky??={value:new T.Vector4(0,0,1,1)};
 }
-// Three dispersive wave trains in the swimmer's horizontal frame. Reflect
+// Three swells and two short dispersive wave trains in the swimmer's horizontal frame. Reflect
 // from the analytic slope and fade sub-pixel wave trains towards the horizon.
 const waveShader=`
  vec3 wavesAt(vec2 pos,float range){
@@ -14,11 +14,96 @@ const waveShader=`
   vec3 f=vec3(dot(pos,k),dot(pos,k2)+.83,dot(pos,k3)+4.12)-swellPhases;
   vec3 A=vec3(.61,.25,.098)*windSea.w*(1.-smoothstep(vec3(72.,44.,17.),vec3(168.,111.,63.),vec3(range)));
   vec3 C=A*cos(f);
-  return vec3(dot(A,sin(f)),k*C.x+k2*C.y+k3*C.z);
+  vec3 wave=vec3(dot(A,sin(f)),k*C.x+k2*C.y+k3*C.z);
+  // Gravity waves resolving into wind ripples. Suppress the high frequencies
+  // first as the grazing ray footprint expands.
+  if(range<31.){
+   vec2 u=(.942*d+.336*b)*5.7,v=(.74*d-.673*b)*13.6;
+   vec2 phase=vec2(dot(u,pos),dot(v,pos))-t*vec2(7.478,11.551);
+   vec2 amp=vec2(.018,.005)*(.28+.72*windSea.w)*(1.-smoothstep(vec2(9.,4.),vec2(31.,15.),vec2(range)));
+   vec2 slope=amp*cos(phase);
+   wave+=vec3(dot(amp,sin(phase)),u*slope.x+v*slope.y);
+  }
+  return wave;
  }
 `;
 const quad=`varying vec2 q;
 void main(){q=uv;gl_Position=vec4(position.xy,1.,1.);}`;
+// Metre-scale bubble trails. A seeded distribution, analytic motion and a
+// single point draw keep the charge wake independent of display frame rate.
+function entrainedAir(U,common){
+ const n=1100,seed=new Float32Array(n*3);
+ let state=37517;
+ for(let i=0;i<seed.length;i++){
+  state=(Math.imul(1664525,state)+1013904223)>>>0;
+  seed[i]=state/4294967296;
+ }
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.BufferAttribute(seed,3));
+ const material=new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,depthTest:true,
+  vertexShader:common+`
+  uniform float floorGap,pixel,wakePower;
+  uniform vec3 tail;
+  uniform mat3 flukeBasis;
+  varying vec4 film;
+  void main(){
+   vec3 s=position;
+   float sizeKey=hash(s.xy+7.);
+   float radius=.004+.031*sizeKey*sizeKey*sizeKey;
+   float rise=.71*sqrt(19.62*radius);
+   float phase=6.283185*s.z+(.83+1.21*s.y)*t;
+   vec3 p;
+   float fade;
+   if(s.z<.52){
+    // Entrained air exits each fluke tip along a widening helical wake.
+    float age=fract(s.x+travel*.108+.028*t);
+    float signZ=s.y<.5?-1.:1.;
+    float a=phase+age*14.;
+    float r=(.04+.52*age)*fract(2.*s.y);
+    vec3 jet=vec3(-9.25*age,r*cos(a),signZ*(.48+1.4*age+.45*sizeKey+r*sin(a)));
+    p=tail+flukeBasis*jet;
+    p.y+=rise*age*2.4;
+    fade=smoothstep(.0,.09,age)*(1.-smoothstep(.37,1.,age))*wakePower;
+    fade*=.21+.57*exp(-depth*.27)+.5*splash+.16*echo;
+   }else{
+    // Wrap only in the transparent fringe. Sway also varies by diameter.
+    p=mod(vec3(26.*s.x-travel+waterDrift.x,15.*s.y+t*rise,
+      25.*fract(s.z*7.3)+waterDrift.y),vec3(26.,15.,25.))-vec3(13.,7.5,12.5);
+    p.xz+=vec2(.135*sin(phase),.095*cos(phase*1.43));
+    fade=(1.-smoothstep(9.,12.,max(abs(p.x),abs(p.z))))*(1.-smoothstep(5.6,7.4,abs(p.y)));
+    fade*=.46+.28*exp(-depth*.095);
+   }
+   vec4 mv=modelViewMatrix*vec4(p,1.);
+   float distanceToEye=max(.1,-mv.z);
+   fade*=smoothstep(-floorGap,-floorGap+.54,p.y)*(1.-smoothstep(depth-.27,depth+.09,p.y));
+   fade*=smoothstep(.42,1.63,distanceToEye)*exp(-.054*distanceToEye)*(1.-crawl);
+   gl_PointSize=clamp(pixel*radius*1420./distanceToEye,1.3,35.);
+   film=vec4(fade,phase,(.06+.16*sizeKey),1./gl_PointSize);
+   gl_Position=fade>.002?projectionMatrix*mv:vec4(2.,2.,2.,1.);
+  }`,
+  fragmentShader:`
+  uniform float sun,deep,echo;
+  varying vec4 film;
+  void main(){
+   vec2 xy=gl_PointCoord*2.-1.;
+   xy.y=xy.y*(1.+film.z)+.08*sin(film.y)*xy.x;
+   float r=length(xy),aa=max(.045,1.38*film.w);
+   float cover=1.-smoothstep(1.-aa,1.+aa,r);
+   vec3 normal=vec3(xy,sqrt(max(.0,1.-r*r)));
+   float rim=smoothstep(.52-aa,1.,r);
+   float reflection=pow(max(.0,dot(normal,vec3(-.421,-.689,.586))),19.);
+   float underside=smoothstep(.05,.93,xy.y)*rim;
+   vec3 tint=mix(vec3(.25,.82,.98),vec3(.59,.46,1.),.5+.5*sin(10.*r+film.y));
+   tint=mix(tint,vec3(.76,1.,.97),underside);
+   tint+=vec3(1.,.99,.83)*reflection+.21*(deep+echo)*vec3(.04,.71,.94);
+   float alpha=cover*(.07+.66*rim+.96*reflection+.38*underside);
+   gl_FragColor=vec4(tint*(.75+.25*sun),clamp(film.x*alpha,.0,1.));
+  }`});
+ const points=new T.Points(geo,material);
+ points.frustumCulled=false;
+ points.renderOrder=3;
+ return points;
+}
 export function atmosphere(U,common){
  weatherUniforms(U);
  const m=new T.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:U,vertexShader:quad,fragmentShader:common+`
@@ -81,6 +166,10 @@ export function atmosphere(U,common){
   band+=vec3(.30,.73,.77)*pow(thin,7.)*r1*smoothstep(.08,.86,y);
   float shafts=scatter(D,L);
   band+=vec3(.37,.76,.80)*shafts*(.41+.38*murk);
+  // Light shafts narrow into caustic ribbons at the Snell window.
+  float veil=.5+.5*cos(32.*fan+1.9*r1+3.6*r2+t*.21);
+  float streak=pow(veil,6.)*smoothstep(.21,.84,r2)*smoothstep(.19,.88,y);
+  band+=vec3(.16,.42,.43)*streak*(.36+shafts)*(.23+.77*sun);
   band*=1.-.17*discontinuity;
   band=mix(band,band*vec3(.99,1.04,.74)+vec3(.08,.096,.036),murk*.61);
   // Nearly vertical columns are very faint close to the seafloor.
@@ -101,6 +190,8 @@ export function atmosphere(U,common){
    vec3 sw=wavesAt(cameraPosition.xz+D.xz*reach+vec2(travel,0.)-waterDrift.xy,reach);
    float focusing=smoothstep(.015,.29,dot(D.xz,sw.yz));
    band*=1.+(.36*focusing-.095*sw.x)*surface;
+   float skyCone=smoothstep(.59,.77,dot(D,normalize(vec3(-sw.y,1.,-sw.z))));
+   band+=vec3(.29,.52,.53)*surface*skyCone*(.24+.76*fold)*sun;
   }
   band*=1.-(.26*weatherFront.y+.15*stormBand.w)*exp(-depth/74.);
   vec3 c=band*shade+vec3(.003,.012,.031)*night;
@@ -165,7 +256,8 @@ export function atmosphere(U,common){
   c=mix(c,c.bgr*vec3(.88,.84,1.21)+vec3(.06,.1,.22),echo*.6);
   gl_FragColor=vec4(c,1.);
  }`});
- const mesh=new T.Mesh(new T.PlaneGeometry(2,2),m);mesh.frustumCulled=false;mesh.renderOrder=-1000;return mesh;
+ const mesh=new T.Mesh(new T.PlaneGeometry(2,2),m);mesh.frustumCulled=false;mesh.renderOrder=-1000;
+ mesh.add(entrainedAir(U,common));return mesh;
 }
 export function refraction(U,renderer,common){
  weatherUniforms(U);
@@ -179,10 +271,11 @@ export function refraction(U,renderer,common){
  let active=false,read=0,lastTime=0;
  const fxScene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
  const mat=new T.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:{...U,source:{value:target.texture},linearDepth:{value:depthMap},historyLight:{value:history[0].texture},
- keep:{value:0},stepXY:{value:new T.Vector2()}},
+ viewerOrigin:{value:new T.Vector3()},keep:{value:0},stepXY:{value:new T.Vector2()}},
  vertexShader:quad,fragmentShader:common+`
  varying vec2 q;uniform sampler2D source;uniform vec2 stepXY,hull,spout;
- uniform float aspect,crossing,waterline,breath,keep,angle;
+ uniform float aspect,crossing,waterline,breath,keep,angle,focusDistance,edgeBloom;
+ uniform vec3 viewerOrigin,vent,tail;
  uniform mat3 basis;
  uniform sampler2D linearDepth,historyLight;
  ${rainShader}
@@ -261,6 +354,27 @@ export function refraction(U,renderer,common){
   vec3 cy=texture2D(source,uv+vec2(0.,stepXY.y)).rgb;
   float edge=clamp(length(c-cx)+length(c-cy),0.,1.);
   c=filterEdge(uv,c,cx,cy);
+  if(focusDistance>0.){
+   float z=distanceAt(uv);
+   float coc=min(1.,max(0.,abs(1.-focusDistance/max(.1,z))-.17));
+   vec3 sum=c;float mass=1.;
+   for(int i=0;i<15;i++){
+    float a=float(i)*2.399963;
+    vec2 tap=uv+stepXY*vec2(cos(a),sin(a))*sqrt(float(i)+.5)*coc*1.73;
+    float w=smoothstep(-1.4,.0,distanceAt(tap)-min(z,focusDistance));
+    sum+=w*texture2D(source,tap).rgb;mass+=w;
+   }
+   c=mix(c,sum/mass,.82);
+  }
+  if(edgeBloom>.18){
+   vec3 spill=vec3(0.);
+   for(int j=0;j<12;j++){
+    float phi=float(j)*2.399963;
+    vec3 sampleColor=texture2D(source,uv+stepXY*vec2(cos(phi),sin(phi))*(2.+float(j)*.89)).rgb;
+    spill+=sampleColor*smoothstep(.45,.94,max(max(sampleColor.r,sampleColor.g),sampleColor.b));
+   }
+   c+=spill*.047*edgeBloom;
+  }
   vec3 halo=(cx+cy+texture2D(source,uv-stepXY*2.).rgb)*.333;
   if(melt>.001||occlusion>.001){
    vec2 prism=d*outer*.007*melt+a*(disk.z*occlusion*aperture.z*.16/(u2+.41))/axis;
@@ -282,7 +396,7 @@ export function refraction(U,renderer,common){
    float delta=horizon-q.y;
    vec3 cameraRay=basis*vec3((uv-.5)*vec2(aspect,1.)*optic.y,-1.);
    float surfaceAt=optic.x/max(.0001,-cameraRay.y);
-   vec2 seaOrigin=cameraPosition.xz+vec2(travel,0.)-waterDrift.xy;
+   vec2 seaOrigin=viewerOrigin.xz+vec2(travel,0.)-waterDrift.xy;
    vec3 waveSlope=vec3(0.);
    if(cameraRay.y<-.0001&&optic.x>0.){
     // One predictor and a corrected intersection, bounded near grazing rays.
@@ -326,6 +440,26 @@ export function refraction(U,renderer,common){
    tide+=vec3(.018,.16,.13)*crestLight*(.32+.68*sun);
    tide+=vec3(.041,.075,.06)*waterDrift.z*(1.-distant);
    tide+=vec3(.14,.27,.31)*scatterBlue;
+   // Advect cellular whitecaps with the swell. Use a world-space V wake
+   // tied to the swimmer rather than the viewing direction.
+   if(wetRay>.0&&surfaceAt<34.){
+    vec2 hitPoint=viewerOrigin.xz+cameraRay.xz*surfaceAt;
+    vec2 forward=(vent.xz-tail.xz)/max(.001,length(vent.xz-tail.xz));
+    vec2 deltaPos=hitPoint-vent.xz;
+    float back=-dot(deltaPos,forward),lateral=abs(dot(deltaPos,vec2(-forward.y,forward.x)));
+    float front=lateral-.41-.23*back-.29*(chopA-.5);
+    float wake=exp(-abs(front)*4.6)*smoothstep(-.24,.77,back)*(1.-smoothstep(3.,13.,back));
+    wake*=1.-smoothstep(.12,1.36,airHeight);
+    float near=1.-smoothstep(11.,34.,surfaceAt);
+    vec2 foamPos=swells*vec2(3.7,5.4)+vec2(chopA,chopB)*1.74;
+    float froth=noise(foamPos+vec2(.2*t,-.31*t));
+    float lace=1.-smoothstep(.021,.15,abs(froth-.55));
+    float fizz=smoothstep(.44,.81,noise(foamPos*2.79+froth*1.3))*(1.-smoothstep(5.,15.,surfaceAt));
+    foamMask*=mix(1.,.38+lace+.92*fizz,near);
+    foamMask+=near*wake*(.29+.64*lace+.66*fizz);
+    float luminous=(.08+.92*(1.-sun))*(.33+.67*waterDrift.z);
+    tide+=vec3(.01,.94,.79)*luminous*near*(wake+.42*crestLight)*(.18+.68*lace+.71*fizz);
+   }
    tide+=vec3(.84,.94,.99)*foamMask*(.28+.54*windSea.z)*(.26+.74*sun);
    tide+=vec3(.99,.89,.71)*pow(max(.0,mirrorRay.y),10.)*.12*sun;
    if(weatherFront.z>.001){
@@ -423,7 +557,7 @@ export function refraction(U,renderer,common){
   vertexShader:quad,fragmentShader:'varying vec2 q;uniform sampler2D frame;void main(){gl_FragColor=texture2D(frame,q);}'});
  function resize(w,h){
   // Tiled mobile GPUs and high-DPI screens use the edge resolve alone.
-  const n=w*h<=1850000&&!matchMedia('(pointer:coarse)').matches?samples:0;
+  const n=w*h<=2200000&&!matchMedia('(pointer:coarse)').matches?samples:0;
   if(n!==target.samples){target.dispose();target.samples=n}
   target.setSize(w,h);mat.uniforms.stepXY.value.set(1/w,1/h);
   for(const dst of history)dst.setSize(w,h);
@@ -431,6 +565,9 @@ export function refraction(U,renderer,common){
  }
  function draw(scene,camera,dt=1/60,persist=false){
   renderer.setRenderTarget(target);renderer.render(scene,camera);
+  // This pass renders through an orthographic camera. Preserve the game
+  // camera origin so waves stay fixed in the water while orbiting the pod.
+  mat.uniforms.viewerOrigin.value.setFromMatrixPosition(camera.matrixWorld);
   const now=U.t.value;
   const retain=active&&persist&&Math.abs(now-lastTime)<1;
   mat.uniforms.historyLight.value=history[read].texture;

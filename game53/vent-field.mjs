@@ -36,7 +36,12 @@ export function createVentField(U){
  }
  return function update(s,vents,camera,head,water){
   const time=s.time??s.seconds??0,depth=s.depth,flow=s.flow||0,pressure=s.pressure??(1+depth*.099);
+  s.ventProximity=0;
   if(!(depth>2300)||!vents||!vents.count){episode=null;slot=ventId=-1;off(s);return}
+  for(let i=0;i<vents.count;i++){
+   anchor(vents,i);
+   s.ventProximity=Math.max(s.ventProximity,Math.exp(-.065*lip.distanceTo(head)));
+  }
   if(!episode){
    const seed=s.ventSeed==null?((Math.random()*4294967296)>>>0):s.ventSeed>>>0;
    episode={seed,start:time,period:19+10*fract(seed*.003531),longitude:s.lon,latitude:s.lat};

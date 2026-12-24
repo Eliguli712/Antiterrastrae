@@ -187,7 +187,7 @@ export function installHuntCoach(s,channel,active){
   chart.hidden=phase!=='closing';if(!chart.hidden)radar(chart,s);
  }
  function tick(){
-  if(s.rewind){if(lesson>=0)end();success=-1;dock.hidden=true;return}
+  if(s.encounter||s.rewind){if(lesson>=0)end();success=-1;dock.hidden=true;return}
   prepare();
   if(s.fishScan&&!validScan(s)){
    s.fishScan=null;s.preyKind=-1;

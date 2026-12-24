@@ -3,6 +3,7 @@
 import {launch,fly} from './flight.mjs';
 import {describe} from './pod.mjs';
 import {trim} from './policy.mjs';
+import {surfaceDecision} from './respiration.mjs';
 import {nursery,updateEcology} from './ecology.mjs';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),tau=2*Math.PI;
 const near=(x,y,k,h)=>x+(y-x)*(-Math.expm1(-k*h));
@@ -23,8 +24,11 @@ export function spine(s,u){
  const g=Math.max(0,(u-.198)/.802),h=Math.max(0,(u-.14)/.86);
  const a=s.phase-u*(5.15+1.28*u),v=g*g*(2.-g);
  const lag=clamp((s.rollRate||0)*.25,-1,1);
- return {y:s.amplitude*v*(.934*Math.sin(a)-.066*Math.sin(2*a)),
-         z:h*h*((.032+.0035*Math.sin(a))*(s.turn||0)+.005*lag*Math.cos(a))};
+ // Small cervical deflection at the head/shoulder junction, shared by
+ // skin, axial skeleton and pectoral girdle via the arclength solve.
+ const neck=Math.sin(Math.PI*clamp(u/.285,0,1))**2;
+ return {y:neck*.0024*Math.sin(s.phase-.43)+s.amplitude*v*(.934*Math.sin(a)-.066*Math.sin(2*a)),
+         z:.0048*neck*(s.turn||0)+h*h*((.032+.0035*Math.sin(a))*(s.turn||0)+.005*lag*Math.cos(a))};
 }
 // Solve for the remaining longitudinal component, preserving each segment's
 // arclength. The first channel stores shortening relative to the bind pose.
@@ -66,6 +70,8 @@ export function step(s,dt,input={},env={}){
   if(s.oxygen>99.8&&s.breathTimer<=0)s.reserve=false;
   if(input.breatheOnce&&j===0)s.breathRequest=true;
   if(input.down||input.dash||s.breathTimer>0||(s.oxygen>=99.8&&s.depth<=.48))s.breathRequest=false;
+  s.smartVent=surfaceDecision(s,input,env.iceBlocked);
+  if(s.smartVent)s.breathRequest=true;
   s.surface=s.reserve||!!input.breath||s.breathRequest;
   const elevator=Number(!!input.up)-Number(!!input.down);
   const manual=Number(!!input.right)-Number(!!input.left);
@@ -116,7 +122,7 @@ export function step(s,dt,input={},env={}){
   s.sun=.5-.5*Math.cos(tau*s.day);
   s.envTemp=3+18/(1+Math.exp((s.depth-165)/38))+2*s.sun*Math.exp(-s.depth/90);
   s.skin=near(s.skin,clamp(.08+.20*s.sun+.28*s.hit+.32*Math.exp(-s.sonar)+.18*Math.abs(Math.sin(s.roll)),0,1),4,h);
-  if(!flying&&s.breathTimer<=0&&s.surface&&s.depth<=.48&&s.airHeight===0&&s.oxygen<99.8){
+  if(!flying&&s.breathTimer<=0&&!s.iceBlocked&&s.surface&&s.depth<=.48&&s.airHeight===0&&s.oxygen<99.8){
    s.breathTimer=2.4;s.breaths++;s.decision=0;
   }
   s.breathing=s.breathTimer>0;

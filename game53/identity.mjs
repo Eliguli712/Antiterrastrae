@@ -1,3 +1,4 @@
+import {schoolWords} from './identity-school.mjs';
 import {labWords} from './identity-lab.mjs';
 import {podWords} from './identity-pod.mjs';
 import {panels} from './identity-panels.mjs';
@@ -26,7 +27,7 @@ const verses=[
   'ώσπου ζυγώνουν τα δυο χρωματιστά τζάμια του πύργου — το κοίλωμα της φωλιάς Του.'],
  null
 ];
-const dictionary=new Map([...words,...guide,...signals,...panels,...podWords,...labWords].map(row=>[row[0],row]));
+const dictionary=new Map([...words,...guide,...signals,...panels,...podWords,...labWords,...schoolWords].map(row=>[row[0],row]));
 const hasHan=/[\u3400-\u9fff]/;
 const normalize=v=>v.trim().replace(/\s+/g,' ');
 const aliases=new Map([...dictionary].map(([key,row])=>[normalize(key),row]));
@@ -111,6 +112,8 @@ function setLanguage(value,remember=false){
  // Keep the Greek source line with the original-language poem.
  document.querySelector('.invocation [lang=grc]').hidden=!!verses[index];
  document.querySelector('#gate h1 span').textContent=index?'':'泛地引航';
+ const verse=$('tideVerse');
+ if(verse)verse.textContent=index?'':'离岸潮行 溯源而歌';
  if(remember){
   try{localStorage.setItem('antiterrastrae.language',languages[index])}catch{}
   try{

@@ -4,7 +4,7 @@ import * as T from '../design/megalodon/vendor/three.module.js';
 import {specimen,envelopes} from './anatomy-data.mjs';
 import {clouds} from './ancestral.mjs';
 
-export const speciesNames=['Orcinus orca','Zygophyseterius','Pseudomacrosqualodelfinae'];
+export const speciesNames=['Orcinus orca','Zygophyseter','Pseudomacrosqualodelfinae'];
 const clamp=(x,l=0,h=1)=>Math.max(l,Math.min(x,h));
 const unpack=(s,Tp)=>new Tp(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
 function interpolate(arr,x,i){
@@ -17,7 +17,7 @@ function geometry(x,index){
  if(index){g.setIndex(new T.BufferAttribute(index,1));g.computeVertexNormals()}
  return g;
 }
-function sonar(id){
+export function sonar(id){
  const raw=unpack(clouds[id-1].data,Int16Array),spec=envelopes[id-1];
  let lo=Infinity,hi=-Infinity;
  for(let i=0;i<raw.length;i+=3){lo=Math.min(lo,raw[i]);hi=Math.max(hi,raw[i])}
@@ -78,7 +78,7 @@ export function bodySamples(parent){
 }
 // Sparse returns carry very few points on thin appendages. These lofts are
 // comparative skin geometry only. They never enter the measured return layer.
-function appendages(U,current,id,surface,dye){
+export function appendages(U,current,id,surface,dye){
  function loft(sample){
   const p=[],indices=[],n=20,m=18;
   for(let i=0;i<=n;i++)for(let j=0;j<m;j++){
@@ -113,7 +113,7 @@ function appendages(U,current,id,surface,dye){
  }
 }
 const vs=`
- uniform vec3 bones[44];uniform float t,amp,bias,size,breath,depth;
+ uniform vec3 bones[44];uniform float t,amp,bias,size,breath,depth,phase,turn,flipper;
  varying vec3 n,w,p;
  vec3 bend(float u){
   float x=clamp(u*43.,0.,42.9999);int j=int(floor(x));
@@ -129,7 +129,9 @@ const vs=`
   vec3 tangent=normalize(vec3(1.,0.,0.)-(bend(u+.012)-bend(u-.012))/.1872);
   vec3 up=normalize(cross(vec3(0.,0.,1.),tangent)),side=cross(tangent,up);
   mat3 basis=mat3(tangent,up,side);
-  vec3 q=vec3(v.x,0.,0.)+bend(u)+basis*vec3(0.,v.yz);
+  float tip=smoothstep(.71,1.97,abs(v.z))*step(-2.,v.x);
+  vec3 joint=vec3(tip*(.088*cos(phase-.62)-.22*abs(turn)),tip*(.12*sin(phase-.64+v.z*.23)+flipper*sign(v.z)*.28+turn*.17*v.z),0.);
+  vec3 q=vec3(v.x,0.,0.)+bend(u)+basis*(vec3(0.,v.yz)+joint);
   p=v;n=normalize(mat3(modelMatrix)*basis*normal);
   w=(modelMatrix*vec4(q,1.)).xyz;
   vec4 eye=viewMatrix*vec4(w,1.);
@@ -182,7 +184,7 @@ function element(U,g,kind,dye,alpha=1,size=0,amp=0,bias=0){
  obj.frustumCulled=false;obj.renderOrder=dots?4:kind===4?3:1;
  return obj;
 }
-function inner(U,source){
+function inner(U,source,vital){
  // The original biosonar demonstrator fits an acoustic cavity to 16
  // cross-sections. Use the body samples, never infer CT tissue from a return.
  const p=source.attributes.position.array;
@@ -199,6 +201,20 @@ function inner(U,source){
   const g=new T.SphereGeometry(1,28,18);g.scale(rx,ry,rz);g.translate(x,y,z);
   group.add(element(U,g,3,col,opacity,0,amp,z*2.6));
  }
+ if(vital){
+  for(const side of [-1,1]){
+   ellipsoid(.37,.215,.23*side,.87,.23,.179,[.05,.84,1],.66,1);
+   ellipsoid(-.98,-.06,.15*side,.39,.086,.082,[.75,.27,.68],.9);
+  }
+  ellipsoid(1.02,-.15,.075,.225,.247,.214,[1,.135,.19],.99,1.85);
+  ellipsoid(.12,-.209,-.035,.54,.184,.31,[.91,.41,.085],.93);
+  ellipsoid(-.58,-.18,.03,.35,.185,.267,[.95,.61,.34],.86);
+  for(const side of [-1,1]){
+   const vessel=new T.CatmullRomCurve3([[1.02,-.15,0],[1.22,.13,side*.13],[.67,.29,side*.19],[-.52,.18,.1*side],[-1.44,.02,.07*side]].map(q=>new T.Vector3(...q)));
+   group.add(element(U,new T.TubeGeometry(vessel,42,.028,7,false),3,side<0?[.1,.47,1]:[1,.17,.23],.94));
+  }
+  return group;
+ }
  // Conceptual acoustic/respiratory layers only. No fossil organ claims.
  const cyan=[.12,.79,.82],coral=[1,.32,.18],gold=[1,.72,.32];
  for(const side of [-1,1])ellipsoid(.31,.08,.42*width*side,1.21,.72*h,width*.35,cyan,.69,1);
@@ -214,7 +230,7 @@ export function createAnatomy(U,common){
  const group=new T.Group(),cache=new Map();group.name='Comparative anatomy';group.visible=false;
  let previous='';
  function update(s){
-  const id=clamp(Math.trunc(+s.species||0),0,2),layer=clamp(Math.trunc(+s.layer||0),0,3);
+  const id=clamp(Math.trunc(+s.species||0),0,2),layer=clamp(Math.trunc(+s.layer||0),0,4);
   const key=id+'/'+layer;
   if(key===previous)return;
   if(!group.parent)return;
@@ -238,7 +254,7 @@ export function createAnatomy(U,common){
     if(!entry.skeleton)entry.skeleton=scan(id);
     current.add(element(U,entry.skeleton,2,[.96,.82,.60],layer===2?1:.18));
     current.add(element(U,surface,1,dye,layer===2?.18:.14,1.65));
-    if(layer===3)current.add(inner(U,surface));
+    if(layer>=3)current.add(inner(U,surface,layer===4));
    }
   }
   group.add(current);group.userData={species:speciesNames[id],layer,source:surface.userData.source||'player skin',points:surface.attributes.position.count,comparativeSkeleton:!!id};
