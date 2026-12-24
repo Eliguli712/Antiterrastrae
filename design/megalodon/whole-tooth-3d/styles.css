@@ -23,3 +23,4 @@
 .gallery-embedded .sitebar,.gallery-embedded .source-footer{display:none}
 .gallery-embedded main{padding-bottom:0}
 .gallery-embedded .scene{height:clamp(390px,58vw,720px);min-height:0}
+.gallery-embedded .scene #viewport{touch-action:pan-y}
