@@ -1,5 +1,6 @@
 // Body coordinates follow Antiterrastrae applyWhaleTransform/bendY/bendZ.
 // Depth is metres below the free surface. Vertical flow is positive downward.
+import {gait} from './swimming.mjs';
 import {launch,fly} from './flight.mjs';
 import {describe} from './pod.mjs';
 import {trim} from './policy.mjs';
@@ -21,14 +22,15 @@ export function spine(s,u){
  u=clamp(u,0,1);
  // The torso initiates the stroke, followed by the narrower caudal stock.
  // Whole harmonics keep both curvature and velocity continuous at 2π.
+ const style=gait(s);
  const g=Math.max(0,(u-.198)/.802),h=Math.max(0,(u-.14)/.86);
- const a=s.phase-u*(5.15+1.28*u),v=g*g*(2.-g);
+ const a=s.phase-u*(5.15+(1.28+style.delay)*u),v=g*g*(2.-g);
  const lag=clamp((s.rollRate||0)*.25,-1,1);
  // Small cervical deflection at the head/shoulder junction, shared by
  // skin, axial skeleton and pectoral girdle via the arclength solve.
  const neck=Math.sin(Math.PI*clamp(u/.285,0,1))**2;
  return {y:neck*.0024*Math.sin(s.phase-.43)+s.amplitude*v*(.934*Math.sin(a)-.066*Math.sin(2*a)),
-         z:.0048*neck*(s.turn||0)+h*h*((.032+.0035*Math.sin(a))*(s.turn||0)+.005*lag*Math.cos(a))};
+         z:.0048*neck*(s.turn||0)+h*h*style.bend*((.032+.0035*Math.sin(a))*(s.turn||0)+.005*lag*Math.cos(a))};
 }
 // Solve for the remaining longitudinal component, preserving each segment's
 // arclength. The first channel stores shortening relative to the bind pose.
@@ -44,6 +46,7 @@ export function fitSpine(s,joints){
 }
 export function step(s,dt,input={},env={}){
  if(!(dt>0)||!Number.isFinite(dt))return s;
+ const style=gait(s);
  const active=input.left||input.right||input.up||input.down||input.breath||input.charge||input.dash||input.breatheOnce||input.roll||input.breach||s.flowArmed;
  const evolved=!!(input.evolved??s.evolved);
  s.breathMinutes=evolved?clamp(Number(input.breathMinutes??(s.evolved?s.breathMinutes:19))||19,2,30):4;
@@ -109,7 +112,7 @@ export function step(s,dt,input={},env={}){
   const pathPitch=flying?Math.atan2(s.flight.vy,s.flight.speed*.65):0;
   s.flightPitch=near(s.flightPitch,flying?clamp(pathPitch+s.airTrim,-1.49,1.49):0,flying?12:7.4,h);
   s.burst=Math.max(0,s.burst-h);
-  if(s.dashing&&!flying){s.burst=.16;s.burstSpeed=17.9;s.charge=0}
+  if(s.dashing&&!flying){s.burst=.16;s.burstSpeed=17.9*style.thrust;s.charge=0}
   if(input.charge&&!flying&&!s.surface&&!s.burst&&!s.breathing)s.charge=Math.min(1,s.charge+h/1.8);
   else if(s.charge){
     if(!s.surface){s.burst=.85+.65*s.charge;s.burstSpeed=13.7+4.2*s.charge;s.oxygen=Math.max(0,s.oxygen-2.4*s.charge)}
@@ -129,15 +132,15 @@ export function step(s,dt,input={},env={}){
   const companion=s.follow&&s.pod?s.eco.pod[s.targetMember]:null;
   const turn=manual||(input.steer??(companion?clamp(.12*companion.z,-.7,.7):s.auto?
    clamp(.27*Math.sin(.13*s.seconds)+.18*Math.sin(.29*s.seconds)-.085*s.flow,-.65,.65):0));
-  if(!flying&&!s.airStep)s.turn=near(s.turn,turn,manual?6.6:4.3,h);
-  const yawRate=s.turn*(flying?s.flight.agility:.59+.092*s.speed);
+  if(!flying&&!s.airStep)s.turn=near(s.turn,turn,(manual?6.6:4.3)*style.steer,h);
+  const yawRate=s.turn*(flying?s.flight.agility:(.59+.092*s.speed)*style.turn);
   if(!flying&&!s.airStep)s.heading=(s.heading+h*yawRate+tau)%tau;
   // Lean into lateral acceleration, then damp rotation with the flippers.
   // Exact critically-damped update for a piecewise constant target bank.
   const bank=clamp(Math.atan(.76*s.speed*yawRate/9.81),-.42,.42)+.136*s.turn;
   const target=(s.inverted?Math.PI:0)+clamp(1.38*(input.roll||0)+bank+(s.burst?.145*Math.sin(2*s.phase):0),-1.64,1.64);
   if(flying||input.continuous){
-   const desired=(input.roll||0)*(flying?5.3:3.25)+.68*s.turn;
+   const desired=(input.roll||0)*(flying?5.3:3.25)*style.roll+.68*s.turn;
    const prev=s.rollRate;s.rollRate=near(prev,desired,10,h);
    s.roll+=(prev+s.rollRate)*.5*h;
   }else{
@@ -161,9 +164,9 @@ export function step(s,dt,input={},env={}){
   const effort=clamp(.42+.35*Math.abs(s.targetPitch)+.23*Math.abs(s.turn)+.055*Math.abs(s.flow),0,1);
   const targetSpeed=s.breathing?1.55:surface?4.6:1.75+2.62*effort;
   const prev=s.speed;
-  s.speed=flying?s.flight.speed:s.burst?s.burstSpeed:s.charge?4.5+3*s.charge:near(s.speed,targetSpeed,1.5,h);
+  s.speed=flying?s.flight.speed:s.burst?(s.species?near(s.speed,s.burstSpeed,8*style.accelerate,h):s.burstSpeed):s.charge?4.5+3*s.charge:near(s.speed,targetSpeed,1.5*style.accelerate,h);
   s.accel=near(s.accel,(s.speed-prev)/h,3.9,h);
-  s.pitch=near(s.pitch,flying?0:s.depth<.08&&s.targetPitch>0?0:s.targetPitch,flying?7:elevator?5.8:3.4,h);
+  s.pitch=near(s.pitch,flying?0:s.depth<.08&&s.targetPitch>0?0:s.targetPitch,flying?7:(elevator?5.8:3.4)*style.pitch,h);
   // A learned, fictional hydrodynamic move. Wind up in level trim, then
   // sustain a finite up-current. It cannot launch, bypass ice or refill O2.
   s.liftRest=Math.max(0,s.liftRest-h);
@@ -204,10 +207,10 @@ export function step(s,dt,input={},env={}){
   s.effort=effort;
   const accN=clamp(s.accel*.42,-.45,1.2);
   const omega=2.2+Math.min(6,s.speed)*.30+accN*1.55;
-  s.phase=(s.phase+h*Math.max(.6,omega))%tau;
+  s.phase=(s.phase+h*style.cadence*Math.max(.6,omega))%tau;
   s.stroke=Math.sin(s.phase);
   const drive=.049+.016*effort+.017*accN+.008*s.hit;
-  s.amplitude=near(s.amplitude,flying?.027:s.breathing?.018:clamp(drive,.032,.088),5.1,h);
+  s.amplitude=near(s.amplitude,flying?.027:s.breathing?.018:clamp(drive*style.stroke,.032,.093),5.1,h);
   updateEcology(s);
  }
  return s;

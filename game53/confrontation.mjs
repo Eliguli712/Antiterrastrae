@@ -6,6 +6,7 @@ export function startDuel(s){
  const foe=rank<3?0:(rank-3)%4+1,style=s.spirit||0;
  s.encounter={rank,trial,foe,style,opponent:['Zygophyseter','Schwarzschielde','Orcinus · Echo','Zygophyseter','Styx'][foe],goal:rank<3?3+rank:6,time:0,cycle:0,period:5.2-.2*Math.min(rank,6),health:1,locks:0,stage:0,age:s.age,
   shot:-10,contact:-10,answer:false,impact:-10,load:.25,result:'',last:0,
+  adaptation:0,impactAt:0,blocked:false,
   rally:-10,chain:0,evaded:0,heading:s.heading,x:13,y:1,z:-3,order:0,guard:0,flank:0,turn:0,hit:null};
  Object.assign(s,{epochShift:0,orbit:[0,.12],view:3,pod:true,hunt:false,collect:false,
   follow:false,layer:0,species:s.spiritRig||0,travelScale:1,jellyShow:false,solo:false,surface:false,
@@ -19,7 +20,21 @@ export function flank(s){
 export function windowAt(b){
  const assist=b.guard>.28;
  const learned=.022*Math.min(4,b.rank)+(b.style===1?.026:0),delta=.045*Math.sin(b.trial*3.1+b.locks*2.1);
- return [assist?.32-learned:.49+.045*b.stage+delta-learned,assist?.925:.87-.04*b.stage+delta+learned]
+ const open=assist?.32-learned:.49+.045*b.stage+delta-learned;
+ const close=Math.min(.96,assist?.925:.87-.04*b.stage+delta+learned);
+ // Antifragility opens the next counter earlier without moving its deadline.
+ return [open-(close-open)*(b.adaptation||0)/100,close]
+}
+// Distance along the line between the two mouths. The timing strip and
+// the chamber use the same coordinates, with the player at zero.
+export function fronts(b){
+ const q=clamp(b.cycle/b.period),age=b.time-b.shot;
+ const [open,close]=windowAt(b);
+ const met=b.answer&&b.contact<0;
+ const reply=!met&&age>=0&&age<=b.cycle+.0001&&(b.answer||age<.52);
+ return {q,shock:1-q,reply:clamp(age/b.period),incoming:!met,outgoing:reply,
+  left:1-close,right:1-open,live:!b.result&&!b.answer&&q>=open&&q<=close&&age>=.52,
+  impact:Math.exp(-Math.max(0,b.time-b.impact)*2.66)}
 }
 export function fire(s){
  const b=s.encounter;
@@ -46,14 +61,19 @@ export function encounterStep(s,h){
   if(flee)b.evaded=clamp(b.evaded+h*(b.style===3?4.6:3.4));
  }
  if(b.answer&&b.contact>=0&&b.time>=b.contact){
+  b.impactAt=(b.contact-b.shot)/b.period;
   b.impact=b.time;b.contact=-10;b.chain++;b.locks++;b.health=clamp(b.health+.058+.06*b.guard);
-  b.hit=[2.61+(b.x-5.8)*(1-q),b.y*(1-q),b.z*(1-q)];
+  b.hit=[2.61+(b.x-5.8)*b.impactAt,b.y*b.impactAt,b.z*b.impactAt];
+  b.blocked=true;
   if(b.locks>=b.goal){b.result='won';b.health=1}
  }
  if(b.cycle>=b.period&&!b.result){
   if(!b.answer){
    b.chain=0;b.last=b.evaded>=.86?2:-2;b.impact=b.time;b.hit=[2.61,0,0];
-   b.health=clamp(b.health-(.23+.105*b.load)*(1-b.evaded)*(1-(b.style===4?.75:.52)*b.guard))
+   b.impactAt=0;b.blocked=false;
+   const shock=(1-b.evaded)*(1-(b.style===4?.75:.52)*b.guard);
+   b.health=clamp(b.health-(.23+.105*b.load)*shock);
+   if(b.health)b.adaptation=Math.min(30,(b.adaptation||0)+Math.round(10*shock))
   }else b.last=0;
   b.stage=Math.min(2,Math.floor(b.locks/2)+Math.floor(b.rank/3));b.cycle-=b.period;b.answer=false;
   if(b.rank>2&&!b.order)b.health=clamp(b.health-(b.foe===1?.055:.018));

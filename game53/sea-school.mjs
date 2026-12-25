@@ -1,10 +1,11 @@
 import {installRiverChart} from './river-network.mjs';
-import {startDuel,windowAt} from './confrontation.mjs';
+import {startDuel} from './confrontation.mjs';
+import {duelMeter} from './duel-meter.mjs';
 const $=id=>document.getElementById(id);
 export function installSchool(voyage,open){
  const s=voyage.s,field=$('seaSchool');
- const chart=installRiverChart(s);
- const destinations=['amazon','yangtze','nile','shelf','strand','vent'];
+ const chart=installRiverChart(s),meter=duelMeter();
+ const destinations=['amazon','yangtze','nile','shelf','strand','vent','nursery','crossota'];
  function show(){
   $('duelExit').hidden=!s.encounter;$('duelStart').hidden=!!s.encounter&&!s.encounter.result;
   $('unitMode').value=s.pod?'team':'solo';
@@ -12,6 +13,7 @@ export function installSchool(voyage,open){
   $('breathAI').checked=s.smartBreath!==false;
   $('bed').checked=!!s.bedPilot;
   $('inside').selectedIndex=s.layer||0;
+  $('framing').value=s.cameraMode||'auto';
   $('trainingSea').value='here';
   $('skyLab').value=$('weatherMode').value;
   $('schoolError').hidden=true;
@@ -20,13 +22,24 @@ export function installSchool(voyage,open){
  $('trainingOpen').onclick=show;
  $('trainingStart').onclick=()=>{
   const dest=$('trainingSea').value;
-  if(s.rewind||(destinations.includes(dest)&&!voyage.travel(dest))){
+  const visitor={shelfPod:'shelf',icePod:'arctic',passagePod:'ocean'}[dest];
+  if(s.rewind||(visitor&&!voyage.travel(visitor))||(destinations.includes(dest)&&!voyage.travel(dest))){
    $('schoolError').hidden=false;return;
   }
+  if(visitor){
+   if(dest==='icePod'){s.depth=4.3;s.breathing=false;s.breathTimer=0}
+   s.visitStart=s.seconds;s.travelScale=1;$('framing').value='wide'
+  }else if(dest!=='here')s.visitStart=-100;
+  if($('framing').value!==s.cameraMode||$('inside').selectedIndex!==s.layer)s.view=0;
+  s.cameraMode=$('framing').value;
   if(dest!=='here'){s.returned=false;s.polarNightStart=-999;s.view=0;s.hunt=false;s.collect=false;s.follow=false;s.relicFocus=false}
-  if(dest==='jellies'){
-   if(!voyage.relay(-145,-6,884)){$('schoolError').hidden=false;return}
-   s.jellyShow=true;s.bioGlow=true;s.view=3;s.orbit=[-.04,.02];s.lensDistance=11.82;
+  const exhibit=['jellies','tube','nursery','crossota'].includes(dest);
+  if(dest==='here')s.jellyShow=false;
+  if(exhibit){
+   if((dest==='jellies'||dest==='tube')&&!voyage.relay(-145,-6,884)){$('schoolError').hidden=false;return}
+   s.jellyShow=dest;s.bioGlow=true;s.view=3;s.orbit=[-.04,.02];s.lensDistance=11.82;
+   if(dest==='tube'){s.lensDistance=17.2;s.orbit=[-.21,.31]}
+   s.jellyStart=s.seconds;
   }
   const layer=$('inside').selectedIndex;
   if(layer!==s.layer){
@@ -35,7 +48,7 @@ export function installSchool(voyage,open){
   if(layer===4){$('species').selectedIndex=0;$('species').dispatchEvent(new Event('change'))}
   const mode=$('skyLab').value;
   $('weatherMode').value=mode;
-  if(mode==='cyclone'&&!s.crawling&&!s.beachRun&&!s.encounter&&dest!=='vent'&&dest!=='jellies'&&(s.weatherMode!==mode||dest!=='here')){
+  if(mode==='cyclone'&&!s.crawling&&!s.beachRun&&!s.encounter&&dest!=='vent'&&!exhibit&&(s.weatherMode!==mode||dest!=='here')){
    s.depth=.18;s.pitch=0;s.deep=false;s.pressure=1.018;s.stormAnchor=null
   }
   s.pod=$('unitMode').value==='team';
@@ -50,7 +63,7 @@ export function installSchool(voyage,open){
   $(id).oninput=()=>$(label).textContent=$(id).value+' dB';
  }
  $('finWake').onchange=()=>s.finWake=$('finWake').checked;
- $('scanJaw').onclick=()=>{s.xrayAt=s.time;s.view=3;s.orbit=[.12,.028];s.lensDistance=6.7;field.close()};
+ $('scanJaw').onclick=()=>{s.xrayAt=s.time;s.view=0;s.cameraMode='auto';field.close()};
  $('duelStart').onclick=()=>{
   if(!voyage.relay(-145,-6,4200,true)){$('schoolError').hidden=false;return}
   $('layer').selectedIndex=0;$('layer').dispatchEvent(new Event('change'));
@@ -65,30 +78,10 @@ export function installSchool(voyage,open){
  $('duelExit').onclick=()=>{s.encounter=null;s.travelScale=3600;s.epochShift=0;s.nextJump=s.time+6;s.view=0;field.close()};
  let next=0;
  return now=>{
-  chart(now);const b=s.encounter;
-  $('versus').hidden=!b;
-  if(b){
-   $('frontMark').style.left=100*b.cycle/b.period+'%';
-   const [lo,hi]=windowAt(b);
-   $('frontMark').parentNode.style.background='linear-gradient(90deg,#425d71 '+lo*100+'%,#7be7d6 '+lo*100+'% '+hi*100+'%,#ba7199 '+hi*100+'%)';
-   const live=!b.answer&&b.cycle/b.period>=lo&&b.cycle/b.period<=hi;
-   $('flank').disabled=b.order||b.answer||b.cycle/b.period>.69||b.time-b.rally<(b.style===2?4:5.6)||!!b.result;
-   $('flank').classList.toggle('linked',!!b.order);
-   $('counter').classList.toggle('window',live);
-  }
+  chart(now);meter(s,now);
   if(now<next)return;
   next=now+140;
   const set=(id,value)=>{if($(id).dataset.key!==value){$(id).dataset.key=value;$(id).textContent=value}};
-  if(b){
-   set('opponent',b.opponent||'Zygophyseter');
-   const range=Math.hypot(b.x-2.6,b.z,b.y);
-   set('range007',range.toFixed(1)+' m　'+Math.round(Math.atan2(b.z,b.x-2.6)*57.296)+'°　'+(range*2e3/1500).toFixed(1)+' ms　×'+b.chain+(b.evaded>.85?'　◇':''));
-
-   set('lockCount',b.locks+' / '+b.goal);
-   set('balance',Math.round(100*b.health)+' %');
-   set('shiftYears','Δ '+((s.age-b.age)/1e6).toFixed(2)+' Ma');
-   set('counter',b.result?(b.result==='won'?'已稳定 · 返回':'失稳 · 返回'):b.answer?'回波相遇':b.last<0?'失配 · 等待青色区':'Z · 反击');
-  }
   const eye=$('eyeDot');
   eye.style.setProperty('--pupil',String(s.pupil??.4));
   eye.style.color=s.emotion==='off'?'#333':s.emotion==='rose'?'#ff88ac':'rgb('+(s.readings?.[0]?.rgb||[1,.1,.12]).map(x=>Math.round(x*255)).join(',')+')';

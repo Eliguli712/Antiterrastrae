@@ -1,3 +1,4 @@
+import {driftStep} from './medusae.mjs';
 import {stepRiver} from './river-network.mjs';
 // Navigation uses the 15 Ma surface. Currents and the century jumps are
 // simulated for play, not reconstructions of individual historical events.
@@ -93,7 +94,7 @@ export function createVoyage(){
     oceanState:null,stormAnchor:null,swellPhase0:0,swellPhase1:0,swellPhase2:0,driftAlong:0,driftAcross:0,
     relicMask:0,gates:0,lastGate:-10,relicFocus:false,lon:-145,lat:-6,bottom:water(-145,-6),time:0,age:15000000,
     river:false,riverIndex:0,riverT:0,shelf:false,distance:0,travelScale:3600,rewind:false,trail:[[-145,-6]],
-    seed:0x15a3,lastAge:15000000,nextJump:6.4,course:null,routeStatus:'',iceBlockedUntil:-1,polarNightStart:-999,crawling:false,terrainHeight:0,landTravelM:0,
+    seed:0x15a3,drifters:null,visitStart:-100,cameraMode:"auto",jellyShow:false,jellyStart:0,lastAge:15000000,nextJump:6.4,course:null,routeStatus:'',iceBlockedUntil:-1,polarNightStart:-999,crawling:false,terrainHeight:0,landTravelM:0,
   });
   s.pressure=pressure(s.depth);
   const frames=[snapshot(s)],trailTimes=[0];
@@ -103,7 +104,7 @@ export function createVoyage(){
     if(iceGap(lon,lat,s.time)<=0){iceWarning(s);return false}
     const bottom=water(lon,lat);
     if(bottom<2)return false;
-    s.encounter=null;s.jellyShow=false;s.epochShift=0;s.beachRun=null;s.river=false;s.shelf=false;s.crawling=false;s.course=null;s.routeStatus='';s.terrainHeight=0;s.oceanState=null;s.stormAnchor=null;
+    s.encounter=null;s.visitStart=-100;s.drifters=null;s.jellyShow=false;s.epochShift=0;s.beachRun=null;s.river=false;s.shelf=false;s.crawling=false;s.course=null;s.routeStatus='';s.terrainHeight=0;s.oceanState=null;s.stormAnchor=null;
     s.relicFocus=false;s.iceBlockedUntil=-1;s.polarNightStart=-999;s.travelScale=3600;s.lon=wrapLon(lon);s.lat=lat;s.bottom=bottom;
     resetFlights(s);
     s.depth=Math.min(s.depth,bottom-1);s.pressure=pressure(s.depth);
@@ -127,7 +128,7 @@ export function createVoyage(){
     const a=frames[r.i],b=frames[r.i+1]||a;
     const f=clamp((target-a.time)/(b.time-a.time||1),0,1);
     for(const key in a){
-      if(['rewind','rank','trial','spirit','spiritRig','ancientSkin','pectoralTrace','dorsalTrace','turbulent','guidance'].includes(key))continue;
+      if(['cameraMode','rewind','rank','trial','spirit','spiritRig','ancientSkin','pectoralTrace','dorsalTrace','turbulent','guidance'].includes(key))continue;
       const v=a[key],w=b[key];
       if(typeof v!=='number'||typeof w!=='number'||discrete.has(key)||key==='lastAge')s[key]=v;
       else if(angles.has(key))s[key]=(v+f*wrapAngle(w-v)+tau)%tau;
@@ -248,6 +249,7 @@ export function createVoyage(){
           }
         }
       }
+      driftStep(s,h);
       if(s.time-trailTimes.at(-1)>=.5-1e-8){
         s.trail.push([s.lon,s.lat]);trailTimes.push(s.time);
         if(s.trail.length>720){s.trail.shift();trailTimes.shift()}
@@ -295,6 +297,16 @@ export function createVoyage(){
       }
       s.terrainHeight=elevation(s.lon,s.lat);s.trail.length=0;s.trail.push([s.lon,s.lat]);
       frames.length=trailTimes.length=0;frames.push(snapshot(s));trailTimes.push(s.time);return true;
+    }
+    if(zone==='nursery'||zone==='crossota'){
+      const deep=zone==='crossota';
+      if(deep?!navigate(-145,-6):!travel('shelf'))return false;
+      const depth=deep?s.bottom-7:9;
+      if(deep&&(depth<4004||depth>5596))return false;
+      Object.assign(s,{depth,pressure:pressure(depth),deep,travelScale:1,kelp:0,turn:0,pitch:0,
+       breathing:false,surface:false,breathRequest:false,breathTimer:0,oxygen:100,reserve:false,
+       verticalSpeed:0,airHeight:0,flight:null,auto:false,idle:0,shore:0});
+      frames[0]=snapshot(s);return true
     }
     if(zone==='shelf'){
       for(let i=0;i<=7200;i++){

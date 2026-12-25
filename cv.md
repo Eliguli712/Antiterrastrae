@@ -90,7 +90,7 @@ Calibrated CT geometry, regional stress quantiles, and same-domain P1/P2 verific
 
 [GitHub source and data](https://github.com/Eliguli712/Antiterrastrae/tree/main/CetaceanPhylogeny)
 
-### [Antiterrastrae 0.0.7 · NYU student orca simulator](https://antiterrastrae.app/)
+### [Antiterrastrae 0.0.8 · NYU student orca simulator](https://antiterrastrae.app/)
 
 I built an independent game in which the pod enters Schwarzschielde, a fictional thermocline at 800–1,000 m. A new sensory layer connects the whales to an atmospheric neural network.
 

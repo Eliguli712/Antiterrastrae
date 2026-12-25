@@ -15,6 +15,19 @@ export const schoolWords=`
 胸鳍尾迹|Pectoral trails|Brustflossen|Θωρακικά πτερύγια|Pectorales
 背鳍尾迹|Dorsal trail|Rückenflosse|Ραχιαίο πτερύγιο|Dorsale
 涡流|Turbulence|Turbulenz|Τύρβη|Vortex
+彩色冲击波|Chromatic shockwave|Farbige Stoßwelle|Έγχρωμο ωστικό κύμα|Unda di colore
+陆架鲸群|Shelf pod|Schelfgruppe|Κοπάδι υφαλοκρηπίδας|Grex costae
+远洋鲸群|Offshore pod|Hochseegruppe|Κοπάδι πελάγους|Grex pelagicus
+冰缘鲸群|Ice-edge pod|Eisrandgruppe|Κοπάδι πάγου|Grex glaciei
+取景|Framing|Kamera|Κάμερα|Camera
+智能避障|Smart framing|Automatik|Αυτόματο κάδρο|Vista activa
+正侧面|Broadside|Seitenansicht|Πλάγια όψη|Lateralis
+鲸群远景|Wide pod view|Weitwinkel|Ευρύ πλάνο|Panorama
+河床斜视|Bed view|Flussbett|Βυθός|Fondus
+原始跟随|Classic follow|Klassisch|Αρχική λήψη|Classica
+管水母长链|Siphonophore colony|Staatsqualle|Αποικία σιφωνοφόρων|Siphonophora
+浅海幼体|Shallow nursery|Küstenlarven|Προνύμφες ακτής|Larvae
+深渊近底水母|Abyssal medusae|Tiefseequallen|Αβυσσικές μέδουσες|Medusae abyssi
 冥河水母|Phantom jelly|Riesenqualle|Γιγάντια μέδουσα|Medusa
 声呐透视|Sonar reveal|Sonarblick|Τομή σόναρ|Sonar
 X · 夹击|X · Flank|X · Flanke|X · Πλευρά|X · Latus

@@ -19,7 +19,10 @@
 </style><meta property="og:site_name" content="Antiterrastrae">
 <style>
 nav,footer{flex-wrap:wrap}
-#rivers,#voice{scroll-margin:24px}summary{cursor:pointer;color:#9ddfda}details{font:15px/1.7 system-ui;color:#b6d5df}#voice table{width:100%;border-collapse:collapse;color:#d8efef;font:clamp(11px,2vw,15px)/1.45 system-ui;font-variant-numeric:tabular-nums}#voice th,#voice td{padding:10px 3px;border-bottom:1px solid #345360;text-align:right}#voice tr>:first-child,#voice caption{text-align:left}#voice caption{color:#abd3da;letter-spacing:.07em;margin:10px 0}#tides{scroll-margin-top:25px;margin:20px 0 80px}
+#returnLight img{height:auto;background:#001018}#returnLight .steps{display:flex;margin:10px 0 8px;gap:4px}
+#returnLight button{color:#bedde1;border:0;border-bottom:2px solid #2b535d;background:#0a2330;padding:12px 0;flex:1;font:clamp(11px,2vw,14px) ui-monospace,monospace;cursor:pointer}
+#returnLight button[aria-pressed=true]{color:#9bf5dc;background:#143740;border-color:currentColor}#returnLight button:hover{color:white}#sonar>div{min-width:0}#returnLight figcaption{min-height:3.3em;letter-spacing:.025em}
+#sonar,#drift,#rivers,#voice{scroll-margin:24px}summary{cursor:pointer;color:#9ddfda}details{font:15px/1.7 system-ui;color:#b6d5df}#voice table{width:100%;border-collapse:collapse;color:#d8efef;font:clamp(11px,2vw,15px)/1.45 system-ui;font-variant-numeric:tabular-nums}#voice th,#voice td{padding:10px 3px;border-bottom:1px solid #345360;text-align:right}#voice tr>:first-child,#voice caption{text-align:left}#voice caption{color:#abd3da;letter-spacing:.07em;margin:10px 0}#tides{scroll-margin-top:25px;margin:20px 0 80px}
 #tides header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0 0 18px;border-top:1px solid #28525d;padding-top:21px}
 #tides h2{font-size:clamp(30px,4vw,52px);margin:0}
 #tides video{height:auto;aspect-ratio:16/9;width:100%;display:block;background:#001018;border-radius:4px}
@@ -52,7 +55,7 @@ figure img{height:auto}figure a{cursor:zoom-in}.plate{max-width:1070px;margin:0 
 <button type="button" data-t="30" aria-current="false"><time>00:30</time>Giant phantom jelly</button>
 <button type="button" data-t="35" aria-current="false"><time>00:35</time>The vent field</button>
 <button type="button" data-t="40" aria-current="false"><time>00:40</time>Neural recall</button></div>
-<div class="credit"><a href="#rivers">River pilot</a><a href="#voice">Live call wheel</a><a href="/game53/inner-sea-4k.jpg">Opening frame · 3840 × 2160</a><a download="Antiterrastrae - Four Passages - 4K.mp4" href="/game53/tides.mp4">Download 4K film · MP4 ↓</a></div>
+<div class="credit"><a href="#sonar">Sonar cutaway</a><a href="#drift">Siphonophores</a><a href="#rivers">River pilot</a><a href="#voice">Live call wheel</a><a href="/game53/inner-sea-4k.jpg">Opening frame · 3840 × 2160</a><a download="Antiterrastrae - Four Passages - 4K.mp4" href="/game53/tides.mp4">Download 4K film · MP4 ↓</a></div>
 <p>Watch the kelp bend twice. A swell passes through the forest, then the pod turns and sends a second wave through the blades. At 00:30, follow the four trailing arms of a giant phantom jelly. In the final seconds, an answering pulse pulls the dive backwards through the whale’s memory.</p>
 <p lang="zh-Hans">海藻林先随涌浪摆动，鲸群转向，尾流又把长叶推向另一侧。第 30 秒，镜头沿着冥河水母的四条口腕掠过。深海对决中，古鲸的回声触发神经回溯，眼前的热泉和涡流开始倒转。</p></section>
 <script type="module">
@@ -109,9 +112,48 @@ if(start>0&&start<45){if(film.readyState)seek(start);else film.addEventListener(
 <p>Measurements use a 2,048-sample window at 44.1 kHz. Frequencies vary with the encounter. The commands are an invented game vocabulary. For real killer whale clicks, whistles and pulsed calls, see the <a href="https://media.fisheries.noaa.gov/2021-07/0648-bh95-final-biological-report-july2021.pdf#page=21">NOAA biological report</a>.</p>
 <details><summary>Eye contours, shared perception and the three duels</summary>
 <p>In Dive settings, expand Schwarzschielde / Oculus. R measures the red weight of the eye contour in the game palette. Both sexes use the same scale. R 0–33 is blue, 34–66 violet and 67–100 red. The model learns on simulated scenarios, then blends towards a target hue. A dash marks an unavailable reading or manual override. These colours have no diagnostic meaning.</p>
-<p>In the shared view, cyan means scouting, violet flanking, green herding, orange pursuit, gold breaching and red low oxygen. A pod member may join the leap, delay or keep swimming. Press K or draw a circle with one finger to start rolling. Repeat to stop.</p>
-<p>In an abyssal duel, X brings the flanks in. Use Z inside the cyan window. Dash and turn to evade. After three victories, rotate the lineage ring to select a spirit or return to Orcinus. The dotted branches are fictional habitat scenarios. Squalodon, Pseudomacrosqualodelphis and Coronodon use proxy bodies. The comparative jaw is a 1.35 m visual study with illustrative teeth. Press J to reveal it.</p>
+<p>In the shared view, cyan means scouting, violet flanking, green herding, orange pursuit, gold breaching and red low oxygen. A pod member may join the leap, delay or keep swimming. Hold K to roll, then release to level out. Tap K or draw a circle with one finger to toggle continuous rolling.</p>
+<p>In an abyssal duel, X brings the flanks in. Use Z inside the cyan window. Dash and turn to evade. After three victories, rotate the lineage ring to select a spirit or return to Orcinus. The dotted branches are fictional habitat scenarios. Squalodon, Pseudomacrosqualodelphis and Coronodon use proxy bodies. Press J to view the articulated jaw as it opens.</p>
 </details>
 </div></article>
+<article id="sonar"><small>07　/　RETURN LIGHT</small><div>
+<h2>Under the skin</h2>
+<p>Watch the skull appear first. The pulse passes the red heart and paired lungs, picks out the ribs and travels down the spine. By the time it reaches another whale, your own markings are returning.</p>
+<figure id="returnLight">
+<a href="/game53/sonar-0.53.jpg" aria-label="Full frame"><img width="1600" height="900" loading="lazy" src="/game53/sonar-0.53.jpg" alt="The exposed spine arches above the lungs, heart, liver and kidneys."></a>
+<div class="steps" role="group" aria-label="Inspect a pulse">
+<button data-frame="9" type="button" aria-pressed="false">Before</button>
+<button data-frame="0.145" type="button" aria-pressed="false">0.15 s</button>
+<button data-frame="0.53" type="button" aria-pressed="true">0.53 s</button>
+<button data-frame="0.86" type="button" aria-pressed="false">0.86 s</button>
+<button data-frame="1.58" type="button" aria-pressed="false">1.58 s</button>
+</div>
+<figcaption aria-live="polite">The exposed spine arches above the lungs, heart, liver and kidneys.</figcaption>
+</figure>
+<script type="module">
+const plate=document.getElementById('returnLight'),frames=plate.querySelectorAll('button');
+const notes=['The whale cruises with its eye and saddle markings visible.','The skull and chest come into view. The tail is still dark.','The exposed spine arches above the lungs, heart, liver and kidneys.','The face returns to view as the light recedes along the spine.','The wave has left the whale. Its skin is opaque again.'];
+frames.forEach((button,i)=>button.onclick=()=>{
+ const url='/game53/sonar-'+button.dataset.frame+'.jpg';
+ plate.querySelector('a').href=url;
+ const image=plate.querySelector('img');image.alt=notes[i];image.src=url;
+ plate.querySelector('figcaption').textContent=notes[i];
+ for(const item of frames)item.setAttribute('aria-pressed',String(item===button));
+});
+</script>
+<p>Underwater, press <kbd>F</kbd> and click the water. Open <kbd>V</kbd> to turn the effect off. For a longer look, press <kbd>J</kbd> and select a body layer. Try the same turn as <i>Zygophyseter</i> and <i>Pseudomacrosqualodelphis</i> to feel how stroke length and cadence change.</p>
+<p lang="zh-Hans">潜入水下，按 F 再点海域。光从颅骨扫过胸腹，最后掠过尾椎。按 V 可关闭自动透视。按 J 进入「潮间实习」，切换骨骼、循环或器官，也可以去陆架、远洋和冰缘寻找不同鲸群。</p>
+<details><summary>How the cutaway was made</summary>
+<p>The five frames are in-engine views. The reveal travels at 14 scene metres per second and fades between 19 and 24 metres. The captain’s skull spans 1.35 m in this model. The anatomy effect is fictional. Real killer whale echolocation does not supply these coloured sections.</p>
+<p>The articulated skeleton adapts <a href="https://commons.wikimedia.org/wiki/File:Orcinus_orca_3d_scan_Natural_History_Museum_University_of_Pisa_C_301.stl">MSNUP C-301</a>, Natural History Museum, University of Pisa. Scan by Gaia Caneve and Marco Merella, edited by Marco Merella. The adapted skeleton retains <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The organs are schematic, with <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8833494/">a preserved orca heart</a> and <a href="https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/TM/SWFSC/NOAA-TM-NMFS-SWFSC-198.pdf#page=23">NOAA’s cetacean anatomy guide</a> as references. Ancient bodies use comparative anatomy and imagined swimming styles.</p></details>
+</div></article>
+<article id="drift"><small>08　/　DRIFT</small><div>
+<h2>A chain in the dark</h2>
+<p>Follow the line of pale swimming bells until you find the tip. A turn at the front takes several seconds to reach the other end. Choose the siphonophore in <kbd>J</kbd> for a close look. In open water, a long colony has a 0.6% chance to enter each eligible 17-second interval.</p>
+<p lang="zh-Hans">管水母在游戏里长 32 至 45 米。前端改变方向，弯曲会依次传到后段，触丝也随水流摆动。浅海的浮浪幼虫和碟状幼体、深海的冥河水母、贴近深渊海底活动的水母各有观察水域。四种生物同框是影片特设的镜头。</p>
+<details><summary>Field observations and game rules</summary>
+<p>The chain combines a length inspired by <a href="https://schmidtocean.org/wp-content/uploads/Illuminating-Biodiversity-of-ningaloo-canyons.pdf#page=2">the Ningaloo expedition</a> with movement inspired by <a href="https://pubmed.ncbi.nlm.nih.gov/26327286/">multiple swimming jets in <i>Nanomia</i></a>. The visible sizes, depth bands and encounter rates are gameplay choices.</p>
+<p>Compare MBARI’s <a href="https://www.mbari.org/animal/giant-phantom-jelly/">giant phantom jelly</a> and <a href="https://www.mbari.org/animal/deep-sea-crown-jelly/">crown jelly</a> with <a href="https://scholarworks.sjsu.edu/faculty_rsca/4417/"><i>Benthocodon</i> near the seafloor at Station M</a>. The nursery shows separate snapshots of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8452738/">jellyfish development</a>. The attached polyp stage occurs between the planula and ephyra in the illustrated moon jelly life cycle.</p></details>
+</div></article>
 </main>
-<footer><a href="/chart">Explore the ocean chart</a><a download href="/game53/Antiterrastrae-PC.zip">Offline PC 0.0.7 ↓</a></footer></body></html>
+<footer><a href="/chart">Explore the ocean chart</a><a download href="/game53/Antiterrastrae-PC.zip">Offline PC 0.0.8 ↓</a></footer></body></html>

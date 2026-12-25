@@ -56,7 +56,10 @@ export function echoWorld(scene,animal){
  }));dome.layers.set(1);scene.add(dome);
  const cloud=[],grid=[];
  for(let i=0;i<3900;i++){const z=2*(i+.5)/3900-1,r=Math.sqrt(1-z*z),b=i*2.39996323;cloud.push(r*Math.cos(b),z,r*Math.sin(b))}
- for(let i=0;i<48;i++)for(let j=-5;j<=5;j++)for(let k=-4;k<=4;k++)grid.push(i/47,j/5,k/4);
+ for(let i=0;i<132;i++)for(let j=0;j<11;j++){
+  const a=j*2.39996+i*.012,rad=Math.sqrt((j+.5)/11);
+  grid.push(i/131,Math.cos(a)*rad,Math.sin(a)*rad)
+ }
  const nova=points(cloud,a,pre+`
  void main(){float f=hash(position);float r=(.12+v*(2.2+f*4.2))*(1.+.22*sin(position.x*9.+position.z*5.+v*4.));
  vec3 p=position*r; p.x+=.75*v;p.y*=.68+.2*f;
@@ -67,8 +70,8 @@ export function echoWorld(scene,animal){
  float u=position.x,r=.11+.24*sin(u*3.14),q=1.2*u+position.y*.05;
  float w=sin(42.*q-14.*t)*exp(-2.*pulse);
  vec3 p=vec3(2.61-u*2.8,.24-.38*u+r*position.y+.044*w,r*.9*position.z);
- float gate=pow(max(0.,1.-abs(u-min(1.,pulse*1.58))*3.),3.);
- tint=mix(vec3(.14,.89,1.),vec3(1.,.5,.19),u)*(.13+.8*gate+.07*w);
+ float gate=pow(max(0.,1.-abs(u-pulse*1.58)*3.),3.);
+ tint=mix(vec3(.14,.89,1.),vec3(1.,.5,.19),u)*(.049+.46*gate+.039*w)*sin(3.14159*u);
  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);gl_PointSize=1.65+1.3*gate;}`,frag,true);animal.add(nerves);
  return (s,head,camera)=>{
   a.t.value=s.time;a.pulse.value=Math.max(0,s.sonar||0);
@@ -78,7 +81,7 @@ export function echoWorld(scene,animal){
    a.amount.value=s.relicFocus?1:(s.gates-1+Math.min(1,Math.max(0,(s.time-s.lastGate)/1.8)))/3;
    dust.position.set(3.5,-1.68,-3.95);dust.rotation.y=-.23;wave.position.copy(dust.position);wave.rotation.copy(dust.rotation);
   }
-  nerves.visible=(s.layer===3||s.internalEcho&&s.sonar<1.9)&&!s.rewind;
+  nerves.visible=(s.layer===3||!!s.internalEcho&&s.sonar<.89)&&!s.rewind;
   const e=s.shock;a.v.value=e?s.time-e.time:8;
   nova.visible=!!e&&a.v.value>=0&&a.v.value<2.85&&!reduced;
   if(nova.visible){a.energy.value=e.energy*(e.burst?1.48:.38);a.spectrum.value=e.hue*.017453;const o=e.origin;nova.position.set(o.x,o.y,o.z)}

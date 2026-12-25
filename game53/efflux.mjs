@@ -1,6 +1,10 @@
 import {jaws} from './echo-body.mjs';
 import * as T from '../design/megalodon/vendor/three.module.js';
 import {sonar,bodySamples,appendages} from './anatomy.mjs';
+import {fronts} from './confrontation.mjs';
+import {createChamber} from './duel-chamber.mjs';
+import {fitSpine} from './motion.mjs';
+import {gait} from './swimming.mjs';
 const tau=2*Math.PI,limit=x=>Math.max(0,Math.min(1,x));
 // Two sheared, counter-rotating vortex sheets shed by the animated trailing
 // edges. Each seed is sampled on the actual pectoral loft, in the animal frame.
@@ -59,9 +63,11 @@ export function wakeAndEcho(U,animal,paddle,curve,dorsal){
   gl_Position=projectionMatrix*viewMatrix*w;
  }`,fragmentShader:`varying vec4 tint;void main(){gl_FragColor=tint;}`}));
  trace.frustumCulled=false;animal.add(trace);
- let opponentMouth,mirror,ready=false,actor,orb,duelSkin,dist=0;
+ let opponentMouth,mirror,ready=false,actor,orb,duelSkin,dist=0,chamber;
+ const joints=Array.from({length:44},()=>new T.Vector3()),target=new T.Vector3(),hinge=new T.Vector3();
+ const rival={bones:{value:joints},phase:{value:0}};
  function points(g,mode,order=2){
-  const mat=new T.ShaderMaterial({uniforms:{...v,mode:{value:mode}},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
+  const mat=new T.ShaderMaterial({uniforms:{...v,...(mode===2?rival:{}),mode:{value:mode}},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
   vertexShader:`uniform float pixel,t,mode,phase;uniform vec4 event,front;uniform vec3 bones[44];varying vec4 tint;
    void main(){
     vec3 p=position;
@@ -77,9 +83,12 @@ export function wakeAndEcho(U,animal,paddle,curve,dorsal){
      p+=mix(bones[int(f)],bones[int(f)+1],fract(f));
      p+=d*(.009+.087*strike);
     }else if(mode==2.){
-     float bite=smoothstep(.47,.78,event.x)*(1.-smoothstep(.79,.9,event.x));
-     p.y-=bite*.46*max(p.x-1.92,0.)*(1.-smoothstep(-.25,-.041,p.y));
-     p.y+=.55*sin(2.2*t+p.x*1.03)*smoothstep(0.,4.4,-p.x);
+     float f=clamp((3.35-p.x)/7.8*43.,0.,42.999);
+     float gape=-.51*front.z*smoothstep(1.9,2.08,p.x)*(1.-smoothstep(-.25,-.041,p.y));
+     vec2 pivot=vec2(1.9,-.093);
+     p.xy=pivot+mat2(cos(gape),sin(gape),-sin(gape),cos(gape))*(p.xy-pivot);
+     p.y+=.14*sin(phase-.64)*smoothstep(.72,1.58,abs(p.z))*smoothstep(-.2,.36,p.x);
+     p+=mix(bones[int(f)],bones[int(f)+1],fract(f));
      float swirl=1.95*k+t*.87+.48*p.x;
      float phi=6.283*k+t*.34;
      float theta=2.36*p.x+3.*phi+1.38*t;
@@ -136,6 +145,7 @@ export function wakeAndEcho(U,animal,paddle,curve,dorsal){
   orb=points(make(cloud),3,6);bloom.add(orb);
   const circle=make(hoop);
   incoming=points(circle,4);outgoing=points(circle,5);twin.add(incoming,outgoing);
+  chamber=createChamber(group);
   for(let j=0;j<2;j++){const o=points(circle,6);twin.add(o);support.push(o)}
   ready=true
  }
@@ -155,13 +165,19 @@ export function wakeAndEcho(U,animal,paddle,curve,dorsal){
   actor.visible=b.foe!==2;mirror.visible=!actor.visible;
   mirror.position.copy(actor.position);mirror.rotation.copy(actor.rotation);
   dist+=((b.foe===1||b.foe===4?.97:.09*b.stage)-dist)*(1-Math.exp(-dt*3.8));
-  const q=b.cycle/b.period,shot=limit((b.time-b.shot)/b.period);
-  const impact=Math.exp(-Math.max(0,b.time-b.impact)*2.66);
+  const f=fronts(b),{q,reply:shot,impact}=f;
+  const style=gait({species:actor.visible?1:0});
+  const phase=rival.phase.value=(1.27+style.cadence*(3.18*b.time+.35*Math.sin(1.6*b.time)))%tau;
+  const amplitude=style.stroke*(.057+.019*Math.sin(q*Math.PI)**2);
+  fitSpine({species:actor.visible?1:0,phase,amplitude,turn:b.turn,rollRate:0},joints);
   const bite=limit((q-.47)/.31)*limit((.90-q)/.11);
+  hinge.copy(joints[7]).lerp(joints[8],.9936);
+  opponentMouth.rig.position.set(1.90,-.093,0).add(hinge);
   opponentMouth.set(bite*(1-dist),bite);
   v.event.value.set(q,impact,b.load,dist);
-  v.front.value.set(0,shot,0,0);
-  actor.updateMatrix();const target=new T.Vector3(3.14,0,0).applyMatrix4(actor.matrix);
+  v.front.value.set(0,shot,bite,0);
+  const foe=actor.visible?actor:mirror;
+  foe.updateMatrix();target.set(3.14,0,0).add(joints[1]).applyMatrix4(foe.matrix);
   for(let j=0;j<2;j++){
     const p=s.eco.pod[j],o=support[j];
     o.visible=!!p&&b.guard>.04&&(!b.answer||b.contact>0);
@@ -170,11 +186,17 @@ export function wakeAndEcho(U,animal,paddle,curve,dorsal){
      o.rotation.y=-Math.atan2(target.z-p.z,target.x-p.x);o.scale.setScalar(.36+.81*b.guard)
     }
   }
-  incoming.rotation.y=-.59;outgoing.rotation.y=.59;
   incoming.position.copy(target).lerp(head,q);outgoing.position.copy(head).lerp(target,shot);
-  incoming.visible=!b.answer||b.contact>0;outgoing.visible=shot<.54&&(!b.answer||b.contact>0);
-  orb.visible=impact>.022;orb.position.copy(incoming.position);
-  if(b.hit)orb.position.fromArray(b.hit)
+  incoming.visible=f.incoming;outgoing.visible=f.outgoing;
+  if(impact>.022&&orb.userData.at!==b.impact){
+   orb.userData.at=b.impact;orb.position.copy(head).lerp(target,b.impactAt)
+  }
+  orb.visible=impact>.022;
+  chamber(s,b,f,head,target,orb.position);
+  // Keep the particle fringes tangent to the rims of the bowed discs.
+  const heading=-Math.atan2(target.z-head.z,target.x-head.x);
+  incoming.rotation.y=outgoing.rotation.y=heading;
+  incoming.rotation.z=outgoing.rotation.z=Math.atan2(target.y-head.y,Math.hypot(target.z-head.z,target.x-head.x))
  }
  return {group,update}
 }

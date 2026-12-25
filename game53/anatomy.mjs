@@ -1,10 +1,11 @@
+import {sectionLight} from './illumination.mjs';
 // Comparative study view for Antiterrastrae. The orca is the only measured
 // skeleton. The other two retain the sonar labels and use a comparative rig.
 import * as T from '../design/megalodon/vendor/three.module.js';
 import {specimen,envelopes} from './anatomy-data.mjs';
 import {clouds} from './ancestral.mjs';
 
-export const speciesNames=['Orcinus orca','Zygophyseter','Pseudomacrosqualodelfinae'];
+export const speciesNames=['Orcinus orca','Zygophyseter','Pseudomacrosqualodelphis · proxy'];
 const clamp=(x,l=0,h=1)=>Math.max(l,Math.min(x,h));
 const unpack=(s,Tp)=>new Tp(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
 function interpolate(arr,x,i){
@@ -33,6 +34,38 @@ export function sonar(id){
  g.userData={source:clouds[id-1].id,units:'cm',originalLength:(hi-lo)*.01};
  return g;
 }
+// Orientation of the mounted skeleton relative to the swimming centreline.
+// Stations are axial x, roll in radians, and the symmetry plane at y = .21.
+// These values are fitted to reflected surface samples on successive sections.
+const mount=[
+ [-3.3,.17,.037],[-2,.19,.02],[-1,.2,.003],[-.2,.17,-.004],[.2,.27,-.013],
+ [.5,.31,-.021],[.8,.3,-.052],[1.1,.25,-.095],[1.25,.265,-.09],[1.55,.3,-.05],
+ [1.8,.31,-.008],[2.12,.25,-.005],[2.3,.25,0],[2.8,.26,.018],[3.2,.26,.022]
+];
+// C-301, same attribution and CC BY-SA 4.0 terms as anatomy-data.mjs.
+// A minimum cut on the face adjacency graph separates both dentaries and
+// attached teeth at the two jaw joints and one fused dental contact. These
+// are delta-coded face indices into the existing preview, 255 continues.
+// Split *only* shared display vertices. All original triangles are drawn once.
+const dentaries='ggEGCAELAgEBAgUJBQcNCgEMAgUCBwECBAIECQUBAQEBBQEBAgUBCQEKBAcBBQgBAgsIBAIDAgUHAQUEAgECAwEBAgEDAwIDBAEBCAECAQUHAQUNBQEBBAYBBAECAQsBCwQCBQUCBgMDAwMCBAwEAgQOBgUBCQcCAwECCQ4BAQEEAgUEBQIGAgECAgENAQcBAgEBAgoGBAQBCAEBAgYBAQEBAQIKAwIFAgIEAQICAgQBBQMDBggDCAMGAQQDBwEEAw0BCgEBAQIEDAECAQIBBQUJAwgDBAEGBwUNAQEBAgUWAwYIBAIEAQIDAggHBAEGAQIBBAUCAQwBBQQCAwMSBAMBAQcDAwEDBgkHBQQEAwEMAQUFBQMBAQIEBgEDBgQEAgQBAQYBAgIIAgIBBAEDAwMQDAgECAEBDAcBAwYGAgECAgEQAQcHAgIBBQIIAgEBBAMGBAIDBgwKAgECBAEBAQEHBg4IAQcDAwIIAQECAQEBAQECBAEKCwEJAgUCCAMGAQIBAgoEBQsFAw0GAQQJDAYDDgMCAQUBAwYIAQcVDAUFAwETAQMTAwcBAwgaAg4KAgYEAQEaBgELDBcFBQUNDAkBAQEDAQIDBwIGAwEBDwoIAgMQAwcDCQETBAEDAQICBAEHBxUKBAYCBwUBBQIPAgcHAREWAQEBGAQFBQYOAQEBBQ4BBAICAREJAg8BFw8BIAEMIgMCAQkDBAEJBAIEGgQQBAcEBgQuBw8GBgkCCgYGAwUaJwYEIAEEBQEGHgUnAkIIDAECAQgHBAMCAx4+HgIPBgEJAgIHAQYFCgENAQoqAgIjBQEEEQ0WCAEFHAEBFAEKBR0DAgICAREELwMRAQEIAQQGBwsJEgIdAgUCAQEKAQwkCA0EBAICAQEFAxMGGwEBCQQIAwIPDQIFAQQMAQUXEAUBCAcQBgECCgkEEwcCCAECEzAWHgEBAQEBDhEEBQgpAgEBAQcJDSUDAQEeAwEBAQIBBgUREQoKDAITCgMWAw8IGhQFDAgGMgQNIgcJGxYGAQEDAQEBOQgJG0QDOAEgJQYKICMICB8CAgcXJAk4EgMHAwkSAgdRDiQNMAJGHREQHgs7LwQDKGICFyIIAgcCGgYIBgMiDDUNAwUEASoNBw0HMSkCGlACGA4wFwECARz/Vf89dCAWBOdAIQYMBD6cWBcxAQEBD3QHAgQBRhICMQELVxEBGW8zJwEYAkUvVRQEKZFrN0ELWRQRDQJEB01DMA09Gx3pQjoSgx9JCp9RAf+UP0EFBQeVFa9LuLj/Y4Gmq/8gDCkl1QUNRZ14SwgEWb0a/x4WB54BMFuHAS2sBgG5BmNTARwGVg2vQg==';
+function articulate(v,faces){
+ const lower=new Uint8Array(faces.length/3);
+ let face=-1;
+ for(const d of unpack(dentaries,Uint8Array)){face+=d;if(d!==255)lower[face]=1}
+ const side=new Uint8Array(v.length/3),split=new Map();
+ for(let i=0;i<faces.length;i++)side[faces[i]]|=1<<lower[Math.floor(i/3)];
+ let n=side.length;
+ for(let i=0;i<side.length;i++)if(side[i]===3)split.set(i,n++);
+ const pos=new Float32Array(3*n),hinge=new Uint8Array(n),idx=faces.slice();
+ pos.set(v);
+ for(const [from,to] of split)pos.set(v.subarray(3*from,3*from+3),3*to);
+ for(let i=0;i<faces.length;i++)if(lower[Math.floor(i/3)]){
+  idx[i]=split.get(faces[i])??faces[i];hinge[idx[i]]=1;
+ }
+ const g=geometry(pos,idx);
+ g.setAttribute('mandible',new T.BufferAttribute(hinge,1));
+ return g;
+}
 function scan(id){
  const raw=unpack(specimen.positions,Int16Array),v=new Float32Array(raw.length);
  const axis=specimen.guides;
@@ -40,13 +73,19 @@ function scan(id){
   const x=raw[i]/5000,y=raw[i+1]/5000,z=raw[i+2]/5000;
   let k=0;while(k+2<axis.length&&axis[k+1][0]<x)k++;
   const u=clamp((x+5.01)/10.014),j=k+clamp((x-axis[k][0])/(axis[k+1][0]-axis[k][0]));
-  const taper=.34*(1-clamp((u-.49)/.47));
-  v[i]=3.18-7.25*u;
-  v[i+1]=(y-interpolate(axis,j,1))*(id===2?.48:.56)+taper*.70;
-  v[i+2]=-(z-interpolate(axis,j,2))*(id===1?.70:.63);
+  const taper=.238*(1-clamp((u-.49)/.47)),a=3.18-7.25*u;
+  let m=0;while(m+2<mount.length&&mount[m+1][0]<a)m++;
+  const f=m+clamp((a-mount[m][0])/(mount[m+1][0]-mount[m][0]));
+  const r=interpolate(mount,f,1),c=Math.cos(r),s=Math.sin(r);
+  const dy=(y-interpolate(axis,j,1))*.56+taper-.21,dz=-(z-interpolate(axis,j,2))*.63-interpolate(mount,f,2);
+  // 1.35 m occiput-to-rostrum display span on the 7.8 m captain.
+  // Other members inherit the full rig's individual scale.
+  v[i]=a>=2.025?1.88+1.35*(a-2.025)/1.155:a-.145*clamp((a-.45)/1.575);
+  v[i+1]=(.21+c*dy+s*dz)*(id===2?.87:1);
+  v[i+2]=(c*dz-s*dy)*(id===1?1.1:1);
  }
- const g=geometry(v,unpack(specimen.faces,Uint16Array));
- g.userData={source:'MSNUP C-301',comparative:!!id,license:'CC BY-SA 4.0'};
+ const g=articulate(v,unpack(specimen.faces,Uint16Array));
+ g.userData={source:'MSNUP C-301',comparative:!!id,license:'CC BY-SA 4.0',skullSpan:1.35,hinge:[2.14,.034]};
  return g;
 }
 // Independent, area-proportional samples on the original indexed triangles.
@@ -113,17 +152,35 @@ export function appendages(U,current,id,surface,dye){
  }
 }
 const vs=`
- uniform vec3 bones[44];uniform float t,amp,bias,size,breath,depth,phase,turn,flipper;
- varying vec3 n,w,p;
+ uniform vec3 bones[44];uniform float t,amp,bias,size,breath,depth,phase,turn,flipper,gape;
+ #ifdef SKELETON
+ attribute float mandible;
+ #endif
+ varying vec3 n,w,p; varying float pathU;
  vec3 bend(float u){
   float x=clamp(u*43.,0.,42.9999);int j=int(floor(x));
   return mix(bones[j],bones[j+1],fract(x));
  }
  void main(){
-  vec3 v=position;
+  vec3 v=position,norm=normal;
+  pathU=uv.x;
+  #ifdef SKELETON
+   // The rigid jaw turns about the estimated condylar axis. A tooth always
+   // has exactly the same local transform as its socket.
+   if(mandible>.5){
+    float a=-.435*gape;
+    mat2 rot=mat2(cos(a),sin(a),-sin(a),cos(a));
+    vec2 h=vec2(2.14,.034);
+    v.xy=h+rot*(v.xy-h);norm.xy=rot*norm.xy;
+   }
+  #elif defined(DOTS)
+   float a=-.435*gape*smoothstep(2.08,2.43,v.x)*(1.-smoothstep(-.2,-.06,v.y));
+   vec2 h=vec2(2.14,.034);
+   v.xy=h+mat2(cos(a),sin(a),-sin(a),cos(a))*(v.xy-h);
+  #endif
   if(amp>1.9){
    float pulse=.5+.5*cos(t*5.1);
-   vec3 c=vec3(1.08,-.364,-.144);
+   vec3 c=vec3(1.102,-.441,0.);
    v=c+(v-c)*(1.-.087*pow(pulse,4.));
   }else if(amp==1.){
    float rise=.095*breath-.115*min(1.,depth/700.);
@@ -132,94 +189,125 @@ const vs=`
    float f=amp*(.035*sin(t*3.8+bias)+.075*breath-.18*min(1.,depth/700.));
    v.yz*=1.+f;
   }
-  float u=clamp((3.35-v.x)/7.8,0.,1.);
+  // Keep the rostrum rigid in the same moving frame as the jaw hinge.
+  float anchor=mix(v.x,2.14,smoothstep(1.63,1.88,position.x));
+  float u=clamp((3.35-anchor)/7.8,0.,1.);
   vec3 tangent=normalize(vec3(1.,0.,0.)-(bend(u+.012)-bend(u-.012))/.1872);
   vec3 up=normalize(cross(vec3(0.,0.,1.),tangent)),side=cross(tangent,up);
   mat3 basis=mat3(tangent,up,side);
   float tip=smoothstep(.71,1.97,abs(v.z))*step(-2.,v.x);
   vec3 joint=vec3(tip*(.088*cos(phase-.62)-.22*abs(turn)),tip*(.12*sin(phase-.64+v.z*.23)+flipper*sign(v.z)*.28+turn*.17*v.z),0.);
-  vec3 q=vec3(v.x,0.,0.)+bend(u)+basis*(vec3(0.,v.yz)+joint);
-  p=v;n=normalize(mat3(modelMatrix)*basis*normal);
+  vec3 q=vec3(anchor,0.,0.)+bend(u)+basis*(vec3(v.x-anchor,v.yz)+joint);
+  p=position;n=normalize(mat3(modelMatrix)*basis*norm);
   w=(modelMatrix*vec4(q,1.)).xyz;
   vec4 eye=viewMatrix*vec4(w,1.);
   gl_Position=projectionMatrix*eye;
   gl_PointSize=clamp(size*8./max(.1,-eye.z),1.,8.);
  }`;
 const fs=`
- uniform vec3 dye;uniform float t,alpha,echo,ping,deep,bias,kind;
- varying vec3 n,w,p;
+ uniform float depth;
+ ${sectionLight}
+ uniform vec3 dye;uniform float t,alpha,echo,ping,deep,bias,kind,echoReveal;
+ varying vec3 n,w,p; varying float pathU;
  void main(){
   float wave=pow(.5+.5*cos(3.3*p.x+3.6*t),12.);
   float bright=.07+.33*wave+.40*echo+.34*exp(-1.4*ping);
+  float field=section(w);
+  float opened=max(field,echoReveal*smoothstep(-1.4,1.76,p.x));
   float a=alpha;
   vec3 c=dye;
   #ifdef DOTS
    float rr=length(gl_PointCoord-.5);
    if(rr>.5)discard;
-   a*=smoothstep(0.,.36,.5-rr);
+   a*=smoothstep(0.,.36,.5-rr)*(1.-.9*opened);
    float rnd=fract(93.87*sin(dot(p,vec3(13.1,42.6,7.91))));
    float star=pow(max(0.,sin(211.*rnd+t*(.76+1.25*rnd))),31.);
    c=mix(c,vec3(1.,.76,.34),step(.956,rnd))*(.53+.65*wave+bright+1.74*star+.19*rnd);
   #else
    vec3 eye=normalize(cameraPosition-w),normal=normalize(n);
    if(!gl_FrontFacing)normal=-normal;
-   float edge=pow(1.-abs(dot(eye,normal)),2.3);
+   float edge=pow(max(0.,1.-abs(dot(eye,normal))),2.3);
    float light=.52+.46*dot(normal,normalize(vec3(.2,.82,.4)));
    if(kind==5.){
     float crest=pow(max(0.,dot(reflect(-normalize(vec3(.22,.73,.67)),normal),eye)),16.);
-    float wash=pow(.5+.5*cos(9.*p.x+3.5*t),12.);
-    c=dye*(.44+.52*light+.22*bright+.14*wash)
-      +edge*(dye*.35+vec3(.19,.195,.26))+.26*crest;
+    float transport=pow(.5+.5*cos(6.28318*pathU*bias-t*5.1),12.)*step(.01,bias);
+    c=dye*(.36+.73*light+.14*bright+.38*transport)
+      +edge*(dye*.24+vec3(.12,.14,.19))+.18*crest;
+    #ifdef REVEAL
+     a*=max(echoReveal*.60,field);
+    #endif
    }else if(kind==0.){
+    if(opened>.001&&fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.99,78.21)))*43758.545)<opened)discard;
     float mottling=sin(p.x*8.+sin(p.z*4.))*sin(p.y*16.-p.z*4.);
     float belly=1.-smoothstep(-.56,-.16,p.y+mottling*.05);
     c=mix(c,vec3(.66,.78,.72),.88*belly)*(.3+light);
     c+=vec3(.15,.62,.67)*edge*(.55+bright)+.055*mottling*light;
    }else if(kind==2.){
-    c=dye*(.51+.62*light)+vec3(.12,.38,.39)*(edge+bright*.45);
+    float enamel=smoothstep(2.60,2.78,p.x)*(1.-smoothstep(.046,.086,abs(p.y+.036+.21*(p.x-2.68))));
+    vec3 ivory=mix(dye,vec3(1.,.94,.79),enamel);
+    c=ivory*(.36+.69*light)+vec3(.08,.21,.24)*(edge+bright*.34);
+    #ifdef REVEAL
+     a*=max(echoReveal*mix(.22,1.,smoothstep(1.62,1.93,p.x)),field*mix(.51,.88,smoothstep(1.2,2.2,p.x)));
+    #endif
    }else if(kind==3.){
     c=dye*(.44+.53*light+bright*.46)+vec3(.18,.24,.22)*edge;
    }else{
     c=dye*(.38+bright+edge);a*=.14+.8*edge;
    }
   #endif
+  if(kind==2.||kind==5.){
+   // Directional trabecular grain and finer branching soft-tissue markings.
+   float grain=sin(p.x*73.+6.*sin(40.*p.z))*sin(124.*p.y+3.*sin(39.*p.x));
+   float fibre=abs(sin(27.*p.y+6.*sin(6.*p.x+4.*p.z)+1.6*grain));
+   float detail=1.-smoothstep(.012,.046,length(fwidth(p)));
+   c*=1.+detail*(kind==2.?.15*grain:.085*grain-.21*(1.-smoothstep(.04,.18,fibre)));
+   float lit=max(field,echoReveal);
+   if(kind==2.)c=mix(c,c*.73+vec3(.025,.044,.061),lit);
+   else c=mix(c,c*.89+vec3(.024,.036,.045),lit);
+  }
+  if(a<.003)discard;
   gl_FragColor=vec4(c,a);
  }`;
-function element(U,g,kind,dye,alpha=1,size=0,amp=0,bias=0){
+function element(U,g,kind,dye,alpha=1,size=0,amp=0,bias=0,reveal=false){
  const dots=size>0;
  const mat=new T.ShaderMaterial({
   uniforms:{...U,kind:{value:kind},dye:{value:new T.Vector3(...dye)},alpha:{value:alpha},size:{value:size},amp:{value:amp},bias:{value:bias}},
-  defines:dots?{DOTS:1}:{},vertexShader:vs,fragmentShader:fs,transparent:alpha<1||dots,
+  defines:{...(dots?{DOTS:1}:kind===2?{SKELETON:1}:{}),...(reveal?{REVEAL:1}:{})},vertexShader:vs,fragmentShader:fs,transparent:alpha<1||dots,
   depthWrite:alpha>=1&&!dots,side:T.DoubleSide,blending:dots?T.AdditiveBlending:T.NormalBlending
  });
  const obj=dots?new T.Points(g,mat):new T.Mesh(g,mat);
  obj.frustumCulled=false;obj.renderOrder=dots?4:kind===4?3:1;
  return obj;
 }
-// Schematic odontocete viscera in the same rest coordinates as scan(0).
-// +x rostral, +y dorsal, +z animal right. The C-301 mount is slightly
-// oblique in transverse section; taper the thoracic offset caudally.
-// Cardiac orientation follows PMC8833494. Relative abdominal topology is
-// comparative (NOAA TM-NMFS-SWFSC-198), not soft-tissue CT for C-301.
-function organs(U,group){
- const cyan=[.045,.72,.92],ice=[.53,.98,1],red=[.98,.055,.135],
-       amber=[.92,.28,.04],cream=[1,.73,.39],violet=[.72,.25,.87];
- const frame=(x,y,z)=>new T.Vector3(x,y,z+clamp((x+.5)/1.05)*(-.08+.18*y));
- function add(g,name,c,a=1,amp=0,order=2){
-  const obj=element(U,g,5,c,a,0,amp);
+// Comparative soft tissues. All stations share the corrected scan frame.
+// +x rostral, +y dorsal, +z animal right. No organ is a C-301 CT reading.
+// Delphinid thorax: doi:10.1002/ar.22900. Orca heart: PMC8833494.
+// Abdomen: NOAA TM-NMFS-SWFSC-198. Airway: doi:10.1292/jvms.61.1137.
+function organs(U,mode){
+ const group=new T.Group(),reveal=mode==='reveal',circulation=mode===3;
+ const cyan=[.055,.73,.91],ice=[.55,.95,.99],red=[.97,.074,.145],
+  arterial=[1,.24,.19],venous=[.185,.386,1],amber=[.95,.31,.065],
+  cream=[1,.72,.405],violet=[.665,.31,.91];
+ function add(g,name,c,a=1,amp=0,order=2,flow=0){
+  const obj=element(U,g,5,c,reveal?a*.92:a,0,amp,flow,reveal);
   obj.name=name;obj.renderOrder=order;obj.material.side=T.FrontSide;
   group.add(obj);
  }
- // Each station specifies the axial centre and dorsoventral / transverse
- // radii. Continuous sections keep the tapered lung bases inside the ribs.
- function volume(name,c,stations,alpha=1,amp=0,ripple=0){
-  const n=44,m=28,p=[],faces=[];
+ // A section carries the centre, vertical and transverse radii. Cubic
+ // interpolation rounds transitions but radii always stay within the stations.
+ function volume(name,c,stations,alpha=1,amp=0,grain=0){
+  const n=stations.length*6,m=28,p=[],faces=[];
   for(let i=0;i<=n;i++){
-   const t=i/n*(stations.length-1),[x,y,z,ry,rz]=[0,1,2,3,4].map(j=>interpolate(stations,t,j));
+   const t=i/n*(stations.length-1),k=Math.min(Math.floor(t),stations.length-2),s=t-k;
+   const [x,y,z,ry,rz]=stations[k].map((b,j)=>{
+    const a=stations[Math.max(0,k-1)][j],d=stations[Math.min(stations.length-1,k+2)][j],c=stations[k+1][j];
+    const value=b+.5*s*(c-a+s*(2*a-5*b+4*c-d+s*(-a+3*b-3*c+d)));
+    return clamp(value,Math.min(b,c),Math.max(b,c));
+   });
    for(let j=0;j<m;j++){
     const a=j*2*Math.PI/m;
-    const f=1+ripple*(Math.sin(1.41*i+.34*Math.sin(a*3))*Math.cos(a*7+i*.15));
-    p.push(...frame(x,y+Math.cos(a)*ry*f,z+Math.sin(a)*rz*f).toArray());
+    const f=1+grain*Math.cos(1.42*i+.52*Math.cos(a*4))*Math.cos(a*7+i*.18);
+    p.push(x,y+Math.cos(a)*ry*f,z+Math.sin(a)*rz*f);
     if(i<n){
      const k=i*m+j,l=i*m+(j+1)%m;
      faces.push(k,l,k+m,l,l+m,k+m);
@@ -228,79 +316,95 @@ function organs(U,group){
   }
   add(geometry(new Float32Array(p),new Uint16Array(faces)),name,c,alpha,amp);
  }
- function tube(name,c,r,pts,alpha=.89){
-  const path=new T.CatmullRomCurve3(pts.map(q=>frame(...q)));
-  add(new T.TubeGeometry(path,Math.max(12,pts.length*4),r,8,false),name,c,alpha,0,3);
+ function tube(name,c,r,pts,alpha=.93,flow=0,amp=0){
+  const path=new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q)));
+  add(new T.TubeGeometry(path,Math.max(12,pts.length*5),r,9,false),name,c,alpha,amp,3,flow);
  }
- // Heart base cranial, apex caudoventral. Dorsoventral flattening and a
- // slight leftward apex, with contraction centred on the ventricles.
- volume('Heart',red,[[.77,-.433,-.062,0,0],[.86,-.414,-.03,.062,.105],
-  [1,-.379,0,.112,.186],[1.13,-.35,0,.13,.194],[1.22,-.33,0,.104,.151],
-  [1.295,-.306,.017,0,0]],1,2);
- tube('Aortic arch',[1,.15,.16],.031,[[1.15,-.27,-.03],[1.26,-.16,-.046],[1.17,-.09,-.034],[.94,-.075,-.025],[.24,-.03,-.024],[-.59,.013,-.024],[-1.56,.045,-.022]]);
- tube('Caudal vena cava',[.15,.36,1],.024,[[-1.56,.01,.036],[-.8,-.021,.044],[-.1,-.066,.044],[.49,-.129,.046],[1.12,-.25,.037]]);
- tube('Trachea',ice,.035,[[1.72,-.1,0],[1.54,-.106,0],[1.38,-.126,0]]);
+ // Broad, dorsoventrally flattened ventricles against the sternum. The base
+ // is cranial and the apex is caudoventral and slightly left of centre.
+ volume('Heart',red,[[.854,-.494,-.059,0,0],[.906,-.48,-.046,.068,.108],
+  [1.045,-.45,-.018,.112,.181],[1.18,-.429,.008,.119,.193],
+  [1.263,-.412,.009,.1,.155],[1.306,-.407,.008,0,0]],1,2);
  for(const side of [-1,1]){
+  volume(side>0?'Right atrium':'Left atrium',[.83,.085,.18],[
+   [1.161,-.382,side*.085,0,0],[1.241,-.365,side*.091,.08,.094],
+   [1.305,-.368,side*.075,.061,.072],[1.346,-.373,side*.063,0,0]],1,2);
+ }
+ const flow=circulation?1:0;
+ tube('Aortic arch',arterial,.027,[[1.164,-.38,-.034],[1.313,-.26,-.034],[1.273,-.113,-.035],
+  [1.15,.003,-.029],[.83,.045,-.027],[.18,.061,-.027],[-.62,.024,-.027],[-1.201,-.014,-.024],[-1.655,-.043,-.021]],.95,5*flow);
+ tube('Caudal vena cava',venous,.022,[[-1.64,-.077,.035],[-1.2,-.055,.038],[-.62,-.012,.039],
+  [-.08,.009,.044],[.42,-.029,.048],[.86,-.181,.058],[1.239,-.362,.069]],.93,4*flow);
+ // Keep the upper airway above the heart. There is a separate right
+ // tracheal bronchus in front of the principal bifurcation.
+ tube('Trachea',ice,.034,[[1.986,-.126,0],[1.74,-.158,0],[1.522,-.142,0],[1.386,-.127,0]]);
+ tube('Right tracheal bronchus',ice,.014,[[1.541,-.143,0],[1.515,-.109,.106],[1.527,-.069,.175]]);
+ for(const side of [-1,1]){
+  // Taper toward the sloping diaphragm. The dorsal margins stop short of
+  // the ribs and the ventral surfaces flank the heart without crossing it.
   volume(side>0?'Right lung':'Left lung',cyan,[
-   [.105,.043,side*.135,0,0],[.23,.006,side*.159,.08,.094],
-   [.46,-.052,side*.183,.146,.138],[.7,-.085,side*.183,.172,.135],
-   [.91,-.078,side*.167,.16,.12],[1.15,-.082,side*.15,.157,.106],
-   [1.34,-.091,side*.134,.123,.09],[1.49,-.106,side*.11,0,0]],.73,1);
-  tube('Principal bronchus',ice,.017,[[1.38,-.126,0],[1.24,-.104,.145*side],[.92,-.068,.175*side],[.43,-.03,.178*side]]);
-  for(let i=0;i<5;i++){
-   const x=1.19-.135*i,y=-.079+i*.007;
-   for(const d of [-1,1])tube('Bronchial branch',ice,.006,[[x,y,side*.17],
-    [x-.067,y+d*.036,side*.202],[x-.159,y+d*.083,side*.226]],.68);
+   [.154,.067,side*.173,0,0],[.246,.029,side*.19,.069,.11],
+   [.47,-.022,side*.209,.146,.152],[.726,-.068,side*.217,.191,.151],
+   [1.017,-.083,side*.201,.21,.14],[1.287,-.087,side*.182,.202,.125],
+   [1.503,-.069,side*.161,.152,.104],[1.64,-.068,side*.14,.069,.072],[1.693,-.062,side*.117,0,0]
+  ],circulation?.32:.7,1);
+  tube('Principal bronchus',ice,.016,[[1.386,-.127,0],[1.254,-.102,side*.143],
+   [1.12,-.072,side*.18],[.79,-.053,side*.21],[.408,.003,side*.201]],.92,0,1);
+  if(!reveal)for(let i=0;i<5;i++){
+   const x=1.136-.134*i,y=-.073+i*.009,z=.183+.006*i;
+   for(const d of [-1,1])tube('Bronchial branch',ice,.0065,[[x,y,side*z],
+    [x-.062,y+d*.046,side*(z+.032)],[x-.13,y+d*.099,side*(z+.063)]],.72,0,1);
   }
-  tube('Pulmonary artery',[.29,.49,1],.017,[[1.108,-.295,.055*side],[1.18,-.2,.128*side],[1.027,-.135,.157*side],[.79,-.128,.21*side]]);
-  tube('Renal artery',[1,.23,.26],.01,[[-.73,.016,-.024],[-.78,-.027,side*.123],[-.88,-.053,side*.204]]);
-  // Reniculate surface texture is symbolic, not a count of reniculi.
+  tube('Pulmonary artery',venous,.016,[[1.143,-.372,.055*side],[1.195,-.249,.147*side],
+   [1.039,-.175,.191*side],[.807,-.116,.225*side]],.94,flow);
+  tube('Pulmonary vein',arterial,.013,[[.888,-.174,side*.21],[1.095,-.221,side*.15],
+   [1.226,-.315,-.051],[1.252,-.368,-.08]],.94,flow);
+ }
+ // Diaphragm, liver and three connected stomach compartments. The broad
+ // forestomach occupies the left side. No gallbladder is drawn.
+ for(const side of [-1,1])tube('Diaphragmatic margin',[.83,.96,.83],.007,
+  [[.127,.062,.17*side],[.296,-.105,.332*side],[.565,-.262,.356*side],
+   [.746,-.435,.225*side],[.797,-.555,0]],.6);
+ const abdominal=circulation?.38:reveal?.79:1;
+ volume('Liver · right lobe',amber,[[-.24,-.262,.172,0,0],[-.071,-.259,.175,.123,.147],
+  [.153,-.249,.157,.152,.176],[.36,-.336,.143,.168,.166],[.562,-.414,.116,.128,.142],[.714,-.469,.081,0,0]],abdominal);
+ volume('Liver · left lobe',[.99,.361,.077],[[.062,-.365,-.136,0,0],[.228,-.347,-.111,.116,.128],
+  [.393,-.378,-.094,.142,.119],[.563,-.429,-.07,.109,.11],[.713,-.472,-.057,0,0]],abdominal);
+ tube('Oesophagus',cream,.024,[[1.979,-.046,-.022],[1.615,-.044,-.036],[1.339,-.048,-.04],
+  [.92,-.056,-.03],[.402,-.057,-.035],[.182,-.078,-.087],[.055,-.144,-.165]],.84);
+ volume('Forestomach',cream,[[-.53,-.27,-.191,0,0],[-.425,-.24,-.195,.134,.111],
+  [-.241,-.212,-.192,.169,.146],[-.068,-.207,-.199,.149,.128],
+  [.093,-.155,-.165,.069,.079],[.16,-.116,-.122,0,0]],abdominal);
+ volume('Main stomach',[.99,.636,.343],[[-.551,-.318,-.033,0,0],[-.448,-.317,-.026,.109,.109],
+  [-.318,-.302,-.018,.121,.126],[-.205,-.309,-.051,0,0]],abdominal);
+ tube('Pyloric stomach',cream,.047,[[-.356,-.307,.022],[-.35,-.309,.119],[-.281,-.342,.139],[-.189,-.371,.088]],abdominal);
+ // Folded intestinal route and renal segmentation are schematic. Neither
+ // the length nor the number of reniculi is a specimen measurement.
+ tube('Intestinal loops',[.859,.563,.354],.037,[[-.189,-.371,.088],[-.217,-.409,.132],[-.519,-.42,.1],
+  [-.659,-.323,.069],[-.772,-.288,.024],[-.961,-.363,.051],[-1.119,-.304,.058],
+  [-1.024,-.239,-.025],[-.75,-.221,-.08],[-.642,-.321,-.102],[-.585,-.408,-.084],
+  [-.744,-.436,-.072],[-.983,-.419,-.053],[-1.211,-.346,-.08],[-1.341,-.257,-.056],[-1.543,-.254,0]],abdominal*.86);
+ for(const side of [-1,1]){
+  const delta=side>0?.046:0;
   volume(side>0?'Right kidney':'Left kidney',violet,[
-   [-1.29,-.056,side*.192,0,0],[-1.16,-.059,side*.22,.08,.094],
-   [-.96,-.062,side*.24,.107,.114],[-.76,-.056,side*.245,.111,.112],
-   [-.59,-.04,side*.236,.079,.09],[-.491,-.033,side*.223,0,0]],1,0,.095);
+   [-1.307,-.114,.177*side,0,0],[-1.18,-.104,side*.196,.084,.083],[-.968,-.093,side*.209,.11,.108],
+   [-.78,-.092,side*.215,.106,.11],[-.643,-.088,side*.214,.079,.092],[-.557,-.072,side*.195,0,0]
+  ].map(([x,...p])=>[x+delta,...p]),abdominal,0,.117);
+  tube('Renal artery',arterial,.011,[[-.746,.016,-.026],[-.811,-.031,side*.102],[-.887,-.083,side*.171]],.95,flow);
+  tube('Renal vein',venous,.013,[[-1.014,-.095,side*.196],[-.973,-.079,side*.133],[-.928,-.039,.038]],.95,flow);
  }
- // The diaphragm slopes caudodorsally. Each liver lobe lies on its
- // abdominal side, the broad forestomach to the animal's left.
- for(const side of [-1,1])tube('Diaphragmatic margin',[.85,.98,.83],.009,
-  [[.071,.054,.162*side],[.252,-.102,.283*side],[.52,-.246,.295*side],[.68,-.421,.21*side],[.739,-.558,.035*side]],.63);
- volume('Liver · right lobe',amber,[[-.226,-.23,.138,0,0],[-.064,-.216,.132,.127,.17],[.133,-.243,.124,.177,.197],[.334,-.32,.12,.177,.183],[.503,-.396,.113,.126,.137],[.644,-.458,.098,0,0]]);
- volume('Liver · left lobe',[.99,.355,.061],[[.024,-.36,-.132,0,0],[.184,-.325,-.121,.117,.137],[.369,-.363,-.108,.146,.132],[.542,-.424,-.08,.096,.108],[.646,-.46,-.061,0,0]]);
- volume('Forestomach',cream,[[-.493,-.232,-.195,0,0],[-.398,-.24,-.202,.134,.114],
-  [-.226,-.218,-.205,.181,.142],[-.047,-.201,-.208,.159,.136],[.103,-.141,-.186,.062,.084],[.181,-.105,-.132,0,0]]);
- volume('Main stomach',[.99,.64,.36],[[-.526,-.321,-.034,0,0],[-.433,-.327,-.032,.109,.113],
-  [-.298,-.329,-.014,.118,.124],[-.185,-.32,-.023,0,0]]);
- tube('Pyloric stomach',cream,.056,[[-.355,-.309,.019],[-.326,-.308,.114],[-.25,-.335,.149],[-.158,-.37,.132]],1);
- return group;
-}
-
-function inner(U,source,vital){
- if(vital)return organs(U,new T.Group());
- // The original biosonar demonstrator fits an acoustic cavity to 16
- // cross-sections. Use the body samples, never infer CT tissue from a return.
- const p=source.attributes.position.array;
- const bins=Array.from({length:16},()=>[10,-10,10,-10]);
- for(let i=0;i<p.length;i+=3){
-  const q=bins[clamp(Math.floor((3.35-p[i])*16/7.8),0,15)];
-  q[0]=Math.min(q[0],p[i+1]);q[1]=Math.max(q[1],p[i+1]);
-  q[2]=Math.min(q[2],p[i+2]);q[3]=Math.max(q[3],p[i+2]);
+ if(circulation){
+  tube('Cranial vena cava',venous,.019,[[1.972,-.206,.102],[1.723,-.25,.103],[1.519,-.319,.101],[1.266,-.363,.086]],.93,flow);
+  tube('Hepatic vein',venous,.015,[[.238,-.269,.144],[.314,-.121,.083],[.349,-.013,.05]],.9,flow);
+  for(const side of [-1,1])tube('Carotid artery',arterial,.011,[[1.297,-.159,-.035],[1.451,-.186,side*.078],
+   [1.718,-.197,side*.091],[2.021,-.156,side*.083],[2.135,.099,side*.073]],.94,flow);
+  volume('Brain · comparative',[.949,.693,.359],[[1.987,.161,0,0,0],[2.075,.194,0,.066,.103],
+   [2.159,.213,0,.089,.135],[2.253,.22,0,.063,.095],[2.294,.232,0,0,0]],.78);
+  volume('Melon · comparative',[.981,.749,.396],[[2.41,.284,0,0,0],[2.547,.296,0,.092,.155],
+   [2.702,.251,0,.117,.185],[2.842,.198,0,.091,.151],[2.985,.138,0,0,0]],.67);
+  tube('Spinal cord',[.98,.741,.381],.015,[[-3.591,.012,0],[-2.23,.076,0],[-1.121,.136,0],
+   [-.45,.174,0],[.578,.214,0],[1.268,.247,0],[1.921,.185,0],[2.125,.197,0]],.87);
  }
- const spaces=bins.slice(3,9).filter(b=>b[1]>b[0]);
- const width=Math.min(.63,...spaces.map(b=>.37*(b[3]-b[2]))),h=Math.min(.55,...spaces.map(b=>.36*(b[1]-b[0])));
- const group=new T.Group();
- function ellipsoid(x,y,z,rx,ry,rz,col,opacity=.76,amp=0){
-  const g=new T.SphereGeometry(1,28,18);g.scale(rx,ry,rz);g.translate(x,y,z);
-  group.add(element(U,g,3,col,opacity,0,amp,z*2.6));
- }
- // Conceptual acoustic/respiratory layers only. No fossil organ claims.
- const cyan=[.12,.79,.82],coral=[1,.32,.18],gold=[1,.72,.32];
- for(const side of [-1,1])ellipsoid(.31,.08,.42*width*side,1.21,.72*h,width*.35,cyan,.69,1);
- ellipsoid(1.02,-.19,0,.28,.227,.246,coral,.96,.8);
- ellipsoid(2.57,.14,0,.38,.244,.28,gold,.85);
- const points=[[-3.87,0,0],[-2.41,.105,0],[-.62,.25,0],[1.05,.32,0],[2.15,.26,0]];
- const line=new T.CatmullRomCurve3(points.map(a=>new T.Vector3(...a)));
- group.add(element(U,new T.TubeGeometry(line,56,.026,7,false),3,gold,.94));
- for(let i=0;i<17;i++){const v=line.getPoint(i/17);ellipsoid(v.x,v.y,v.z,.046,.046,.046,gold,.93)}
  return group;
 }
 export function createAnatomy(U,common){
@@ -308,7 +412,9 @@ export function createAnatomy(U,common){
  let previous='';
  function update(s){
   const id=clamp(Math.trunc(+s.species||0),0,2),layer=clamp(Math.trunc(+s.layer||0),0,4);
-  const key=id+'/'+layer;
+  const reveal=layer===2&&(U.echoReveal.value>0||s.beamOnly);
+  const outer=reveal&&(s.outerLayer===1||id)?(s.outerLayer===1?1:0):-1;
+  const mode=reveal?'reveal':layer,key=id+'/'+mode+'/'+outer;
   if(key===previous)return;
   if(!group.parent)return;
   group.visible=!!(id||layer);
@@ -319,7 +425,15 @@ export function createAnatomy(U,common){
    cache.set(id,{surface});
   }
   const entry=cache.get(id),surface=entry.surface;
-  const current=entry[layer]??=new T.Group();
+  // Reuse the regular point cloud or fossil exterior outside the shell.
+  if(outer>=0){
+   if(!entry[outer]?.children.length){
+    update({species:id,layer:outer});
+    previous=key;
+   }
+   group.add(entry[outer]);
+  }
+  const current=entry[mode]??=new T.Group();
   if(!current.children.length){
    const dye=id===1?[.16,.39,.5]:id===2?[.24,.53,.48]:[.11,.46,.53];
    if(!layer){
@@ -329,12 +443,34 @@ export function createAnatomy(U,common){
     current.add(element(U,surface,1,id===1?[.98,.72,.36]:id===2?[.55,.91,.71]:[.20,.89,1],.9,id?3.8:1.75));
    }else{
     if(!entry.skeleton)entry.skeleton=scan(id);
-    current.add(element(U,entry.skeleton,2,[.96,.82,.60],layer===2?1:layer===4?.115:.18));
-    current.add(element(U,surface,1,dye,layer===2?.18:.14,1.65));
-    if(layer>=3)current.add(inner(U,surface,layer===4));
+    current.add(element(U,entry.skeleton,2,[.96,.82,.60],reveal?.99:layer===2?1:layer===4?.13:.14,0,0,0,0,reveal));
+    if(!reveal)current.add(element(U,surface,1,dye,layer===2?.18:.14,1.65));
+    if(layer>=3||reveal)current.add(organs(U,mode));
    }
   }
-  group.add(current);group.userData={species:speciesNames[id],layer,source:surface.userData.source||'player skin',points:surface.attributes.position.count,comparativeSkeleton:!!id};
+  group.add(current);group.userData={species:speciesNames[id],layer,source:surface.userData.source||'player skin',points:surface.attributes.position.count,comparativeSkeleton:!!id,schematicOrgans:layer>=3||reveal};
  }
  return {group,update};
+}
+
+// Pod members share the same anatomical mesh buffers. Each material binds
+// to its owner's spine. Limit the flash to thorax, abdomen and axial bones.
+export function returnAnatomy(){
+ const root=new T.Group(),store=new Map();
+ return (local,obj)=>{
+  if(store.has(obj))return store.get(obj);
+  if(!root.children.length){
+   root.add(element(local,scan(0),2,[.94,.82,.67],.89,0,0,0,0,true));
+   const soft=organs(local,'reveal');
+   for(const o of [...soft.children])if(/heart|lung|liver|stomach|kidney|aortic arch|vena cava/i.test(o.name))root.add(o);
+  }
+  const copy=new T.Group();
+  for(const o of root.children){
+   const mat=o.material;
+   const m=new T.ShaderMaterial({uniforms:{...mat.uniforms,...local},vertexShader:vs,fragmentShader:fs,
+    defines:mat.defines,transparent:true,depthWrite:false,side:mat.side});
+   const node=new T.Mesh(o.geometry,m);node.frustumCulled=false;node.renderOrder=o.renderOrder;copy.add(node)
+  }
+  obj.add(copy);store.set(obj,copy);return copy
+ }
 }

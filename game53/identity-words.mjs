@@ -10,7 +10,7 @@ export const words=`
 静默下潜|Start muted|Ohne Ton|Χωρίς ήχο|Ischeia
 加载海洋|Loading the ocean|Ozean wird geladen|Φόρτωση ωκεανού|Loadent il oceanus
 正在展开全球海图…|Unfolding the world chart…|Die Weltkarte öffnet sich…|Ανοίγει ο παγκόσμιος χάρτης…|La carta mundana spreadent…
-下载 0.0.7 PC 离线版 ↓|Offline for PC · 0.0.7 ↓|PC-Download · 0.0.7 ↓|Λήψη για PC · 0.0.7 ↓|PC · downloadent 0.0.7 ↓
+下载 0.0.8 PC 离线版 ↓|Offline for PC · 0.0.8 ↓|PC-Download · 0.0.8 ↓|Λήψη για PC · 0.0.8 ↓|PC · downloadent 0.0.8 ↓
 故事|Story|Geschichte|Ιστορία|La historia
 全球海图|World chart|Weltkarte|Παγκόσμιος χάρτης|La carta mundana
 原版实验室|Original sonar lab|Sonarlabor|Αρχικό εργαστήριο σόναρ|Il biosonarus
@@ -94,7 +94,7 @@ WASD 游动　点中央或呼吸孔换气　空格轻按换气 · 长按冲刺�
 生物发光|Bioluminescence|Biolumineszenz|Βιοφωταύγεια|Ea bioluminias
 极区光幕|Aurora|Polarlicht|Πολικό σέλας|La aurora
 持续光迹|Persistent trails|Bleibende Lichtspuren|Ίχνη φωτός|Le scie persistenti
-额隆内部振荡|Melon oscillation|Schwingung der Melone|Ταλάντωση πεπονιού|La oscillatio di il melonus
+声呐照亮骨骼与器官|Sonar reveals bones and organs|Sonar zeigt Skelett und Organe|Σόναρ για οστά και όργανα|Sonar di ossa e organa
 模态混响|Modal reverb|Modaler Hall|Τροπική αντήχηση|Il reverbus modalis
 声腔尺度|Cavity size|Resonanzraum|Μέγεθος κοιλότητας|La scala di la cavita
 感知融化|Sensory blending|Sinnesüberlagerung|Ανάμειξη αισθήσεων|Ea fusionias

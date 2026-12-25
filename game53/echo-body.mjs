@@ -11,20 +11,29 @@ for(let k=0;k<10000;k++){
  const next=3*(3*(2*(rand()<.74?phase:(phase+1)%4)+deep)+a);
  Q[idx+a]+=.085*((a===target?1:0)-.14*(a!==prev)+.69*Q[next+best(next)]-Q[idx+a]);
 }
-export function eyesAt(s,p,prior,dt){
- const phase=(p?(p.oxygen<22||p.leap>0||p.prey>=0):(s.dashing||s.airHeight>0||s.hunt||s.oxygen<22))?3:
-   (s.sharing||s.encounter?.guard||p?.activity==='应答')?2:s.sonar<1.45?1:0;
- const action=best(3*(3*(phase*2+Number(s.depth-(p?.y||0)>780))+(prior?.action||0)));
- const target=s.emotion==='rose'?0:[0,1,.5][action],z=(prior?.z||0)+(target-(prior?.z||0))*(1-Math.exp(-3*dt));
+export function eyesAt(s,p,prior,dt,id=0){
+ const range=p?Math.hypot(p.x,p.y,p.z):0,arrival=s.sonar-range/14;
+ const alert=p?p.oxygen<22||p.flight||p.leap>0||p.prey>=0||p.speed>6||p.energy<22:
+  s.dashing||s.airHeight>0||s.hunt||s.oxygen<22;
+ const reply=p?p.activity==='应答'||p.alarm>.18||s.sharing&&p.role==='scout':s.sharing||s.encounter?.guard;
+ const phase=alert?3:reply?2:arrival>=0&&arrival<1.16+.3*Math.sin(id)?1:0;
+ const depth=Math.max(0,s.depth-(p?.y||0));
+ const action=best(3*(3*(phase*2+Number(depth>780))+(prior?.action||0)));
+ const target=s.emotion==='rose'?0:[0,1,.5][action];
+ const z=(prior?.z||0)+(target-(prior?.z||0))*(1-Math.exp(-(2.8+.49*Math.cos(id*3.14))*dt));
  const red=1-z,blue=z,green=.09+.3*z;
- return {z,action,phase,red:Math.round(red*100),rgb:[red+.16*z,green,.12+.88*blue+.34*Math.sin(z*Math.PI)]}
+ const blink=1-.93*Math.pow(Math.max(0,Math.sin(s.seconds*(.7+.12*Math.cos(id*1.36))+id*2.4)),141);
+ const aperture=Math.min(1,.45+.44*(1-Math.exp(-depth/54))+.07*Math.sin(id+s.seconds*1.3)+.09*+!!alert);
+ return {z,action,phase,blink,aperture,red:Math.round(red*100),rgb:[red+.16*z,green,.12+.88*blue+.34*Math.sin(z*Math.PI)]}
 }
 export function grade(s,dt){
  const old=s.readings||[];
- s.readings=[null,...s.eco.pod].map((p,j)=>eyesAt(s,p,old[j],dt));
+ s.readings=[null,...s.eco.pod].map((p,j)=>{
+  const id=j===0?(s.controlled??-1)+1:j-1===s.controlled?0:j;
+  return {...eyesAt(s,p,old.find(r=>r.id===id),dt,id),id}
+ });
 }
-// Comparative 1.35 m player rig. C-301 scan elsewhere remains unchanged.
-// The teeth below are paired illustrative rows, not digitized alveoli.
+// Opponent-only comparative construction. Player jaw uses the articulated scan.
 import * as T from '../design/megalodon/vendor/three.module.js';
 export function jaws(){
  const rig=new T.Group(),lower=new T.Group(),upper=new T.Group();

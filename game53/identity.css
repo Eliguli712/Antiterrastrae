@@ -252,3 +252,53 @@ body[data-guidance=off] #huntDock:not(:has(#huntStop:not([hidden]))){display:non
  #armView{width:155px;max-width:48vw;font-size:9px}
  #hud:has(#armView:not([hidden])) #tip007{display:none}
 }
+
+/* Territoriumsentfaltung */
+#versus{width:clamp(306px,45vw,438px);bottom:max(7%,52px);left:50%;padding:11px 14px 10px;background:linear-gradient(110deg,#041b2cef,#0c192dec 58%,#231733df);border-color:#a0dbef54;box-shadow:0 10px 30px #0006,inset 0 1px 0 #b5f7fb16;border-radius:16px;font-size:11px}
+#versus .vsRow{margin:0;line-height:1.35}
+#versus .vsDomain{font:11px system-ui,sans-serif;letter-spacing:.05em;color:#b5cddf;white-space:nowrap}
+#versus .vsDomain span:first-child{font:italic 13px Georgia,serif;letter-spacing:.025em;color:#d3b9ef}
+#versus .vsScore{gap:10px;margin:3px 0 6px}
+#versus #opponent{color:#ffc5d9}
+#versus #antiShock{margin-left:auto;color:#8af9e6}
+#versus #pulseBar{display:block;width:100%;background:linear-gradient(90deg,#10435a85,#091326d6 55%,#4e21465c);border-radius:6px;border:1px solid #86c6e057;overflow:hidden;touch-action:manipulation}
+#versus #waveBar{display:block;width:100%;height:46px}
+#versus .vsInfo{font-size:11px;color:#c4d4ed;margin:5px 0 6px;white-space:pre}
+#versus #shiftYears{font-size:inherit;letter-spacing:0}
+#versus .vsActions button{border-radius:7px;min-height:34px;padding:5px 3px;line-height:1.2;letter-spacing:0}
+#versus .vsActions #flank.linked{opacity:1}
+#versus #counter.window{background:#83f5dc;border-color:#a8fbe7;box-shadow:0 0 17px #6df4db4c}
+@media(max-width:760px),(pointer:coarse){
+ #versus{width:min(64vw,374px);bottom:calc(7% + 122px);left:44%;padding:7px 9px;border-radius:12px;font-size:10px}
+ #versus .vsScore{gap:6px;margin:1px 0 3px}
+ #versus .vsScore strong{font-size:14px}
+ #versus .vsDomain,#versus .vsInfo{font-size:9px}
+ #versus .vsDomain span:first-child{font-size:11px;letter-spacing:0}
+ #versus .vsInfo{margin:3px 0}
+ #versus .vsActions button{font-size:11px;min-height:37px}
+ #versus #waveBar{height:39px}
+}
+@media(max-width:410px){
+ #versus .vsInfo{white-space:normal}
+ #versus #shiftYears{display:none}
+ #versus #opponent{font-size:13px}
+ #versus #antiShock{font-size:9px}
+}
+@media(max-width:359px){
+ #versus .vsDomain span:first-child{display:none}
+ #versus .vsScore{gap:4px}
+ #versus #antiShock{white-space:normal;line-height:1.1;text-align:right;max-width:35%}
+}
+@media(max-height:700px) and (min-width:761px) and (pointer:fine){
+ #versus{bottom:6%;padding:7px 11px}
+ #versus #waveBar{height:37px}
+}
+@media(max-height:570px){
+ #versus{width:min(44vw,380px);bottom:3%;left:47%;padding:5px 8px}
+ #versus .vsDomain,#versus .vsInfo{display:none}
+ #versus .vsScore{margin:0 0 3px;gap:5px}
+ #versus #opponent{font-size:13px}
+ #versus #waveBar{height:32px}
+ #versus .vsActions{margin-top:3px}
+ #versus .vsActions button{min-height:31px;padding:3px 1px}
+}

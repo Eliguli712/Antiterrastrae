@@ -1,3 +1,5 @@
+import {links,bindColony} from './colony.mjs';
+import {forms,position,allowed} from './medusae.mjs';
 import * as T from '../design/megalodon/vendor/three.module.js';
 // Lantern colonies, translucent medusae and fictional shelf ruins. All positions
 // are in the player's local volume. No sprites or baked video.
@@ -58,11 +60,11 @@ export function createBiome(U,common){
   const t=U.t.value,d=U.travel.value;
   arches.visible=!s.crawling&&!s.river&&s.depth>4&&s.depth<72&&(s.shelf||s.kelp>.4);
   arches.position.set(-Math.sin(d*.05)*4,-U.floorGap.value-.2,0);
-  jellies.update(s,t,d);
+  jellies.update(s,t);
   lines.visible=s.finActive===true&&!!s.flowView&&(s.flowView!==3||s.turbulent!==false);
   if(lines.visible)U.flowScan.value.set(s.flowView,Math.min(1,s.speed/10),s.shearProxy??.38,+d*.75);
  }
- return {group,update}
+ return {group,update,drifters:jellies.group}
 }
 // Parametric organisms. Mesh parameters (circumferential or transverse,
 // attachment-to-tip, organ index) stay attached to the tissue as it pulses.
@@ -72,16 +74,25 @@ export function createBiome(U,common){
 function gelatin(U,common){
  const group=new T.Group();
  const vertex=common+`
- uniform float phase,turn;
+ uniform float beat,activity;
  varying vec3 W,coord;
  const float tau=6.2831853;
  vec2 unitDir(float a){return vec2(cos(a),sin(a));}
+ #if ORGAN==5 || ORGAN==6
+ uniform vec3 axis[121];
  vec3 stem(float f){
-   return vec3(2.48*f-.34+.3*sin(5.*f-.58*t),-3.68*f+.21*cos(f*7.+1.2*t),.52*sin(f*7.-t*.42));
+  float u=clamp(f*120.,0.,119.999);int i=int(u);
+  return mix(axis[i],axis[i+1],fract(u));
  }
+ mat3 socket(float f){
+  vec3 t0=normalize(stem(f+.0042)-stem(f-.0042));
+  vec3 s0=normalize(cross(vec3(0.,1.,0.),t0));
+  return mat3(s0,cross(t0,s0),t0);
+ }
+ #endif
  void main(){
   coord=position;
-  float a=position.x*tau,y=position.y,j=position.z,b=t*1.49;
+  float a=position.x*tau,y=position.y,j=position.z,b=beat;
   float h=0.,r=0.;
   vec3 p=vec3(0.);
   #if ORGAN==0
@@ -128,26 +139,60 @@ function gelatin(U,common){
    r=sin(lat)*(.68+.032*cos(8.*a))*(1.+.048*cos(b*1.09-lat*2.));
    p=vec3(unitDir(a)*r,cos(lat)).xzy;
   #elif ORGAN==5
-   float f=max(0.,(j-1.)/49.);
-   vec3 center=stem(f);
-   float lat=3.14159*y;
-   float scale=j<.5?.105:j<13.?.153:.082;
-   vec2 arm=unitDir(j*2.39996)*scale*(j<.5?0.:.89);
-   vec2 driftDir=unitDir(a)*(sin(lat)*scale*(.83+.18*cos(3.*b-j*.41))*(.66+.44*y));
-   p=center+vec3(arm+driftDir,cos(lat)*scale*1.5).xzy;
-  #else
-   float f=(j+13.)/50.;
-   p=stem(f);float phase2=y*6.4+j-t;
-   if(j<.5){p=stem(y);p.x+=(position.x-.5)*.025;}
-   else {
-    p+=vec3((position.x-.5)*.011-y*(.55+.3*sin(phase2)), -y*(.4+fract(j*.67)),.4*y*cos(phase2));
+   float f=j/240.,lat=3.14159*y;
+   float swim=1.-smoothstep(.08,.105,f);
+   float squeeze=.5+.5*cos(beat*2.4-j*.53-lat*.32);
+   float q=.054+.015*cos(j*2.4)+swim*(.034+.057*smoothstep(.0,.095,f));
+   vec2 ray=unitDir(j*2.39996);
+   vec2 bud=ray*(q*.75)+unitDir(a)*q*sin(lat)*(.96-.31*squeeze*swim);
+   p=stem(f)+socket(f)*vec3(bud,q*cos(lat)*(1.46+.22*swim*squeeze));
+  #elif ORGAN==6
+   float f=(j*2.+24.)/240.;
+   if(j<.5){
+    vec2 d=unitDir(a)*(.019+.004*cos(beat-y*28.));
+    p=stem(y)+socket(y)*vec3(d,0.);
+   }else{
+    float wave=16.*f-3.*y-beat*.84+j*.7;
+    float drop=(.53+1.41*fract(j*.613))*(1.-.31*activity*pow(.5+.5*sin(wave*.58),3.));
+    vec3 trail=vec3(.27*sin(wave)+.15*drift,-.87,.39*cos(wave*.83));
+    p=stem(f)+trail*(drop*y)+socket(f)[0]*(position.x-.5)*.018*(1.-.88*y);
    }
+  #elif ORGAN==7
+   // Ciliated planula with an asymmetric, gently curving long axis.
+   float lat=3.14159*y;
+   r=.46*sin(lat)*(.78+.46*y);
+   p=vec3(unitDir(a)*r,cos(lat)).xzy;
+   p.x+=.14*sin(b-3.*y)*y;
+  #elif ORGAN==8
+   // Eight bifurcating ephyra lappets, with the notch at each rhopalium.
+   float lobe=pow(.5+.5*cos(8.*a),.49);
+   float split=pow(.5+.5*cos(8.*a),14.);
+   r=y*(.34+.77*lobe-.23*split);
+   p=vec3(unitDir(a)*r*(.89+.1*sin(b-y)),.09-y*y*(.16+.24*cos(b-1.6*y))).xzy;
+  #elif ORGAN==9
+   r=sin(1.73*y)*(1.+.032*cos(16.*a)*y+.12*sin(b-2.*y));
+   p=vec3(unitDir(a)*r,.48*cos(1.73*y)+.093*cos(b-y*2.4)).xzy;
+  #elif ORGAN==10 || ORGAN==12
+   float lat=2.09*y;
+   float contractions=activity*.12*sin(b-1.72*y);
+   r=sin(lat)*(.96+contractions+.024*cos(16.*a));
+   h=cos(lat)*(ORGAN==10?.91:.64)+.05*activity*cos(b-y);
+   p=vec3(unitDir(a)*r,h).xzy;
+  #elif ORGAN==11 || ORGAN==13
+   float ang=tau*j/(ORGAN==11?32.:48.);
+   float longArm=mod(j,2.);
+   float L=ORGAN==11?.41+1.56*longArm:.32+.39*fract(j*.67);
+   float rad=sin(2.09)*(.96+activity*.12*sin(b-1.72)+.024*cos(16.*ang));
+   float ext=ORGAN==11?1.-.61*activity:.42;
+   vec2 arm=unitDir(ang)*(rad+L*ext*y+.08*y*sin(b+ang-5.*y));
+   arm+=unitDir(ang+1.57)*((position.x-.5)*.044*(1.-y*.91)+.15*y*y*sin(ang+b-3.*y));
+   p=vec3(arm,cos(2.09)*(ORGAN==11?.91:.64)+.05*activity*cos(b-1.)-y*L*(.99-.75*ext)+.09*sin(b-6.*y)*y).xzy;
   #endif
   W=(modelMatrix*vec4(p,1.)).xyz;
   gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);
  }`;
  const fragment=`
- uniform float t,ping,echo,depth;
+ uniform float t,ping,echo,depth,floorGap,fader,beat;
  varying vec3 W,coord;
  const float tau=6.2831853;
  float gleam(float x,float thin){
@@ -196,22 +241,44 @@ function gelatin(U,common){
    hot=row*(.95+.92*beat)+.19*gleam(coord.x*8.+.5,.045);
    alpha=.11+.54*rim+.86*row;
   #elif ORGAN==5
-   col=mix(vec3(.28,.72,.97),vec3(1.,.34,.42),step(13.,j));
+   col=mix(vec3(.28,.72,.97),vec3(1.,.34,.42),step(25.,j));
    hot=.33+.72*gleam(y-.78,.085)+.42*cos(4.*t-.28*j);
    alpha=.58+.38*rim;
+  #elif ORGAN==7
+   col=mix(vec3(.3,.12,.2),vec3(1.,.72,.41),y);
+   hot=.38*gleam(24.*coord.x+.26*sin(beat+y*18.),.22)+.68*rim;
+   alpha=.43+.43*rim;
+  #elif ORGAN==8 || ORGAN==9
+   float scallop=cos(a*8.);
+   float lobe=gleam(coord.x*8.,.047);
+   float sacs=length(vec2(y-.31,.15*sin(a*2.)));
+   float gonad=1.-smoothstep(.025,.051,abs(sacs-.098));
+   col=mix(vec3(.13,.58,.84),vec3(1.,.32,.23),.52*scallop+.48)+vec3(.43,.1,.03)*gonad;
+   hot=.75*gonad+.52*lobe+.96*smoothstep(.91,.984,y)+.48*pow(max(0.,scallop),7.);
+   alpha=(ORGAN==8?.42:.22)+.49*gonad+.28*lobe+.3*rim;
+  #elif ORGAN==10 || ORGAN==12
+   float canal=gleam(8.*coord.x,.073);
+   float jewel=gleam(8.*coord.x+.5,.18)*exp(-94.*(y-.57)*(y-.57));
+   float edge=smoothstep(.9,.99,y);
+   col=vec3(.94,.065,.18)*(.33+.46*canal+.3*y)+vec3(1.,.77,.12)*jewel;
+   hot=.38*canal+.23*jewel+.6*edge+.36*gleam(32.*coord.x,.2)*y;
+   alpha=(ORGAN==10?.17:.46)+.31*rim+.5*canal+.6*jewel;
+  #elif ORGAN==11 || ORGAN==13
+   col=vec3(.84,.18,.36);hot=.5;alpha=.69*(1.-y*.83);
   #else
    col=vec3(.07,.76,.94);hot=.46;alpha=.55*(1.-y*.83);
   #endif
   vec3 glint=spectral*(hot+.81*rim)+vec3(.18,.73,1.)*(.48*rim+wake*(.4+hot)+.26*echo);
   float falloff=exp(-.052*max(0.,length(W-cameraPosition)-9.));
-  gl_FragColor=vec4(col*lift+glint,clamp((alpha+.22*wake)*falloff,0.,1.)*smoothstep(0.,.28,depth-W.y));
+  float d=length(W-cameraPosition);
+  gl_FragColor=vec4(col*lift+glint,fader*smoothstep(.52,2.4,d)*smoothstep(.32,1.1,W.y+floorGap)*clamp((alpha+.22*wake)*falloff,0.,1.)*smoothstep(0.,.28,depth-W.y));
  }`;
- const meshes=[];
+
  function cloth(organ,n,m,num){
   const g=new T.BufferGeometry(),vertices=[],indices=[];
   for(let j=0;j<num;j++)for(let a=0;a<=m;a++)for(let b=0;b<=n;b++){
    const k=vertices.length/3;
-   vertices.push(b/n,a/m,j);
+   vertices.push(b/n,a/m,organ===6&&num>1?j+1:j);
    if(a*b)indices.push(k,k-n-1,k-1,k-1,k-n-1,k-n-2)
   }
   g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
@@ -219,47 +286,64 @@ function gelatin(U,common){
   const material=new T.ShaderMaterial({uniforms:U,transparent:true,side:T.DoubleSide,depthWrite:false,defines:{ORGAN:organ},
    blending:organ<2?T.NormalBlending:T.AdditiveBlending,vertexShader:vertex,fragmentShader:fragment});
   material.forceSinglePass=organ>1;
-  const mesh=new T.Mesh(g,material);mesh.frustumCulled=false;meshes[organ]=mesh;return mesh
+  const mesh=new T.Mesh(g,material);mesh.frustumCulled=false;return mesh
  }
- const phantom=new T.Group(),crown=new T.Group(),comb=new T.Group(),chain=new T.Group();
- phantom.name='Stygiomedusa gigantea';crown.name='Atolla';comb.name='Ctenophora';chain.name='Siphonophora';
- phantom.add(cloth(1,21,105,4),cloth(0,144,41,1));
- crown.add(cloth(3,1,68,22),cloth(2,118,35,1));
- comb.add(cloth(4,84,42,1));
- chain.add(cloth(6,1,20,36),cloth(5,14,9,51));
- group.add(phantom,crown,comb,chain);
- const background=[comb.clone(),crown.clone(),comb.clone(),chain.clone()];
- group.add(...background);
- function update(s,t,d){
-  const show=!!s.jellyShow;
-  const join=Math.max(0,Math.min(1,1-s.sonar/3.2))*(show?1:.28);
-  group.visible=show||s.bioGlow!==false&&s.depth>120&&!s.crawling;
-  if(!group.visible)return;
-  group.children.forEach((j,i)=>{
-   const dx=i*4.7,phase=t*.36+dx;
-   const h=show||i>3?1:Math.min(1,(s.depth-120)/160);
-   j.visible=show?i<4:i!==0||s.depth>370;
-   if(!j.visible)return;
-   const base=[
-    [-4.65,2.1,1.5,.99],[4.42,1.95,1.8,.64],[3.57,-1.71,2.4,.76],
-    [-1.62,2.99,.7,.44],[-6,1,-5,.36],[1,.6,-9,.46],[6,3,-7,.19],[2,-.5,-7,.55]
-   ][i];
-   let x=base[0],y=base[1],z=base[2],size=base[3];
-   if(!show){
-    x=((12+x*1.7-d*.38+24000)%24)-12;
-    z=i<4?-3.1-i*.63:z;size*=.56*h; y+=.52*Math.sin(t*.22+dx);
-    if(i===0){size=.82;z=-3.84;y+=.33;}
+ // Shared immutable geometry, independent uniforms. Lazily instantiate only
+ // the morphs encountered. Disappearing drifters return to a bounded pool.
+ const specs=[[[1,21,105,4],[0,144,41,1]],[[3,1,68,22],[2,118,35,1]],[[4,84,42,1]],
+  [[6,6,240,1],[6,1,19,108],[5,10,8,241]],[[7,36,21,1]],[[8,144,18,1]],[[9,96,28,1]],
+  [[10,96,28,1],[11,2,24,32]],[[12,96,24,1],[13,2,17,48]]];
+ const templates=[],pools=forms.map(()=>[]),count=new Uint8Array(forms.length);
+ function body(i,k){
+  if(pools[i][k])return pools[i][k];
+  const j=new T.Group(),state={beat:{value:0},fader:{value:1},activity:{value:1}};
+  if(i===3)state.axis={value:Array.from({length:links+1},()=>new T.Vector3())};
+  j.userData=state;j.name=forms[i][0];
+  for(const template of templates[i]??=specs[i].map(args=>cloth(...args))){
+   const mesh=template.clone(),mat=template.material;
+   mesh.material=new T.ShaderMaterial({uniforms:{...U,...state},transparent:true,side:T.DoubleSide,depthWrite:false,
+    defines:mat.defines,blending:mat.blending,vertexShader:vertex,fragmentShader:fragment});
+   mesh.material.forceSinglePass=mat.forceSinglePass;
+   j.add(mesh)
+  }
+  group.add(j);pools[i][k]=j;return j
+ }
+ // The opt-in 42 s field lesson magnifies specimens at separate stations.
+ // Four Passages uses its original, explicitly staged composition.
+ const film=[[0,-4.65,2.1,1.5,.99],[1,4.42,1.95,1.8,.64],[2,3.57,-1.71,2.4,.76],[3,-3.2,2.52,-2.7,.44]];
+ const lessons={tube:[[3,-3.3,2.46,-1,.47]],jellies:film.slice(0,1),nursery:[[4,-3.7,1.4,3,.34],[4,-2.91,1.86,3,.18],[5,.1,1.9,3,.86],[6,3.76,1.28,2.64,1.08]],crossota:[[8,-3.62,1.22,2.76,1.07],[8,3.67,-1.34,2.37,.64]]};
+ function update(s,t){
+  group.visible=false;count.fill(0);
+  for(const j of group.children)j.visible=false;
+  if(s.crawling||s.river||s.beachRun||s.encounter||s.bioGlow===false||s.airHeight>0)return;
+  const gap=Math.min(s.bottom-s.depth,U.floorGap.value);
+  function pose({i,x,y,z,radius,shape,beat,tilt,yaw,fade,coast}){
+   const yscale=radius*shape,room=gap+y-yscale*forms[i][3];
+   if(room<.7||s.depth-y<1.4*Math.max(radius,yscale)||fade<=0)return;
+   const j=body(i,count[i]++),state=j.userData;
+   state.fader.value=fade*Math.min(1,room-.7);state.beat.value=beat;state.activity.value=coast;
+   j.position.set(x,y,z);j.rotation.set((i===1?.69:i===5?1.01:i===4?.56:.06)+tilt,yaw,tilt*.87+(i===2?-.27:0));
+   if(i===3){
+    // Relative angles come from a head-to-tail travelling control wave.
+    const axis=state.axis.value,span=32+13*Math.min(1,Math.max(0,(shape-.78)/.46));
+    bindColony(axis,span,t,s.driftAcross||0,Math.max(0,1-s.sonar/2));
+    j.rotation.set(0,.085*Math.sin(t*.37),0);j.scale.setScalar(1);
+    if(axis.some(p=>p.y+y<2.25-gap||p.y+y>s.depth-.6))return;
+   }else j.scale.set(radius,yscale,radius);
+   group.visible=j.visible=true;
+  }
+  if(s.jellyShow){
+   const movie=s.jellyShow===true;
+   const age=movie?0:s.seconds-s.jellyStart;
+   for(const [k,[i,x,y,z,radius]] of (movie?film:lessons[s.jellyShow]||[]).entries()){
+    if(!movie&&(!allowed(i,s,s.depth-y)||!allowed(i,s,s.depth)))continue;
+    const p=t*.36+k*4.7,join=Math.max(0,1-s.sonar/3.2),a=k*1.570796+t*.27;
+    pose({i,x:x+.22*Math.sin(p)+join*(.68*Math.cos(a)-.17*x),
+     y:y+.17*Math.cos(p+k*4.7)+join*(.18*Math.sin(a)+.16*(s.flow||0)),z:z+.14*Math.cos(t*.29+k*4.7)+join*.49*Math.cos(a+1.2),
+     radius,shape:1+.09*Math.sin(k),beat:t*forms[i][5]+k*2.43,tilt:.13*Math.cos(p),yaw:.17*Math.sin(p),
+     fade:movie?1:Math.max(0,Math.min(1,age*2,42-age)),coast:1})
    }
-   j.position.set(x+.22*Math.sin(phase),y+.17*Math.cos(phase+dx),z+.14*Math.cos(t*.29+dx));
-   if(i<4){
-    const phase=i*1.570796+t*.27;
-    j.position.x+=join*(.68*Math.cos(phase)-.17*x);
-    j.position.y+=join*(.18*Math.sin(phase)+.16*(s.flow||0));
-    j.position.z+=join*.49*Math.cos(phase+1.2);
-   }
-   j.scale.setScalar(size);
-   j.rotation.set((i===1||i===5?.69:.06)+.13*Math.cos(phase),.17*Math.sin(phase),.17*Math.sin(phase*1.3)+(i===2?-.27:0))
-  });
+  }else if(s.drifters)for(const item of s.drifters.items){const v=position(item,s);if(v)pose(v)}
  }
  return {group,update};
 }

@@ -54,7 +54,7 @@ export function outlineWaves(renderer,scene,camera,canvas,skin){
  }};
 }
 
-// Stable fields of plankton, bacterial colonies and swimming comb jellies.
+// Stable fields of plankton, bacterial colonies and fluke glints.
 // Excitation is local to the flukes, the travelling click and the surfacing splash.
 export function livingLight(U,random){
  const geo=new T.BufferGeometry(),pts=[];
@@ -66,7 +66,7 @@ export function livingLight(U,random){
  uniform vec3 tail;attribute float seed;varying vec3 tint;varying float type,phase;
  void main(){
   float pi=3.14159265;phase=seed*311.+t*1.4;
-  type=seed>.995?2.:seed>.77?1.:0.;
+  type=seed>.77?1.:0.;
   vec3 p=position;
   if(type==1.){
    float colony=floor(p.x*26.);
@@ -84,19 +84,14 @@ export function livingLight(U,random){
   float agitation=stir*wake+1.4*pulse+(splash+hit)*exp(-.26*length(w));
   float glint=pow(max(0.,cos(phase)),14.);
   float dark=.28+.72*max(deep,1.-sun);
-  tint=(type==1.?vec3(.31,1.,.58):type==2.?vec3(.46,.58,1.):vec3(.04,.88,1.))*
+  tint=(type==1.?vec3(.31,1.,.58):vec3(.04,.88,1.))*
      (.16+.56*glint+agitation*1.4+.24*type)*dark*exp(-.039*length(c.xyz));
   gl_Position=projectionMatrix*c;
-  gl_PointSize=clamp(10.*pixel*(type==2.?27.:2.6+3.8*glint+8.*agitation)/(-c.z),1.1,type==2.?84.:20.);
+  gl_PointSize=clamp(10.*pixel*(2.6+3.8*glint+8.*agitation)/(-c.z),1.1,20.);
  }`,fragmentShader:`varying vec3 tint;varying float type,phase;
  void main(){
   vec2 p=gl_PointCoord-.5;float r=length(p);if(r>.50)discard;
   float f=exp(-41.*r*r)+.19*exp(-11.*r*r);
-  if(type==2.){
-   float a=atan(p.y,p.x),b=.307+.024*cos(phase);
-   float comb=pow(max(0.,cos(8.*a+1.6*r)),8.);
-   f=.67*exp(-54.*abs(r-b))+(.065+.74*comb*pow(.5+.5*cos(42.*r-phase*3.),4.))*step(r,b);
-  }
   gl_FragColor=vec4(tint,f);
  }`});
  const obj=new T.Points(geo,mat);obj.frustumCulled=false;obj.name='Bioluminescent wake';return obj;

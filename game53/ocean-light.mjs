@@ -274,7 +274,7 @@ export function refraction(U,renderer,common){
  viewerOrigin:{value:new T.Vector3()},keep:{value:0},stepXY:{value:new T.Vector2()}},
  vertexShader:quad,fragmentShader:common+`
  varying vec2 q;uniform sampler2D source;uniform vec2 stepXY,hull,spout;
- uniform float aspect,crossing,waterline,breath,keep,angle,focusDistance,edgeBloom;
+ uniform float aspect,crossing,waterline,breath,keep,angle,focusDistance,edgeBloom,scanRadius,echoReveal;
  uniform vec3 viewerOrigin,vent,tail;
  uniform mat3 basis;
  uniform sampler2D linearDepth,historyLight;
@@ -383,10 +383,13 @@ export function refraction(U,renderer,common){
   }
   if(occlusion>.001)c=corona(a,c,occlusion);
   c+=max(halo-.64,vec3(0.))*.23;
-  c+=pulse*vec3(.16,.78,.84)*(.36+edge*2.);
+  // Reserve detail in the bright scan. Fade the edge halo for the first
+  // and second returns, retaining the travelling ring and its colour.
+  float readout=max(echoReveal,step(0.,scanRadius)*(1.-smoothstep(26.,37.,scanRadius)));
+  c+=pulse*vec3(.16,.78,.84)*(.36+edge*2.)*(1.-readout*.65);
   float polar=.5+.5*cos(2.*atan(d.y,d.x)+t*.25+r*3.);
   c=mix(c,c*mix(vec3(.74,1.,1.25),vec3(1.06,1.19,.93),polar),deep*.65);
-  c+=vec3(.20,.81,.89)*edge*(deep*.33+echo*.56+max(0.,1.-.58*ping)*.49*step(0.,ping));
+  c+=vec3(.20,.81,.89)*edge*(1.-.86*readout)*(deep*.33+echo*.56+max(0.,1.-.58*ping)*.49*step(0.,ping));
   c+=vec3(.85,.59,.26)*hit*.15*max(0.,r-.13);
   // Waterline is projected through the current camera. Split the image into
   // transmitted underwater light, Fresnel reflection, and the air-side view.

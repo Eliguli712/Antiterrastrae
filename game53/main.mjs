@@ -78,7 +78,7 @@ function up(k,cancel=false){
  if(!cancel&&spaceDown>=0&&performance.now()-spaceDown<holdThreshold&&!paused())breatheOnce=true;
  spaceDown=-1;
 }
-let spin=0,arc=null;
+let spin=0,arc=null,heldK=null;
 function barrel(dir){
  active();spin=spin?0:dir;$('sea').dataset.roll=String(spin);
  notice(spin?'K  ·  '+(spin<0?'↺':'↻')+'  ∞':'K  ·  —');
@@ -120,7 +120,7 @@ function down(k){
  if(!keys.has(k)){if(k==='KeyV'){channel.menu();return}if(k==='KeyR'){coach?.lift();return}if(k==='KeyF')channel.aim();else senses?.choose(k)}
  keys.add(k);
 }
-function release(){keys.clear();presses.clear();spaceDown=-1;breach=false;breatheOnce=false}
+function release(){heldK=null;spin=0;seaGesture.dataset.roll='0';keys.clear();presses.clear();spaceDown=-1;breach=false;breatheOnce=false}
 window.onkeydown=e=>{
  if(e.code==='KeyJ'&&started&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if($('seaSchool').open)$('seaSchool').close();else if(!paused())$('trainingOpen').click();return}
  if($('atlas').open&&['KeyM','Escape'].includes(e.code)){e.preventDefault();$('atlas').close();return}
@@ -128,12 +128,28 @@ window.onkeydown=e=>{
  if(paused()||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
  if(!started){if(e.code==='Enter'&&!e.repeat&&document.activeElement===document.body)$('dive').click();return}
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
- if(e.code==='KeyK'){e.preventDefault();if(!e.repeat)barrel(e.shiftKey?-1:1);return}
+ if(e.code==='KeyK'){
+  e.preventDefault();
+  if(!e.repeat&&!heldK){
+   const dir=e.shiftKey?-1:1;
+   heldK={at:performance.now(),prev:spin};
+   active();spin=dir;seaGesture.dataset.roll=String(spin);
+  }
+  return
+ }
  if(e.code==='KeyX'&&voyage.s.encounter){if(!e.repeat)$('flank').click();return}
  if(e.code==='KeyZ'&&voyage.s.encounter){if(!e.repeat)$('counter').click();return}
  if(!e.repeat)down(e.code);
 };
-window.onkeyup=e=>up(e.code);window.onblur=()=>{release();spin=0;seaGesture.dataset.roll='0';arc=null};
+window.onkeyup=e=>{
+ if(e.code==='KeyK'&&heldK){
+  // A tap latches spin (also available via a circle gesture). A sustained
+  // press always spins, even if the previous tap had already latched it.
+  const stop=heldK.prev||performance.now()-heldK.at>=300;
+  const direction=spin;heldK=null;spin=stop?direction:0;barrel(direction);return
+ }
+ up(e.code)
+};window.onblur=()=>{release();spin=0;seaGesture.dataset.roll='0';arc=null};
 document.addEventListener('visibilitychange',()=>{release();last=performance.now();if(ctx){if(document.hidden)ctx.suspend();else if(started)ctx.resume()}});
 for(const b of document.querySelectorAll('[data-key]')){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);down(b.dataset.key)};
