@@ -341,3 +341,16 @@ body[data-guidance=off] #huntDock:not(:has(#huntStop:not([hidden]))){display:non
 #loomRule{overflow-wrap:anywhere;max-width:64%}
 #loom:has(#inkPad:not([hidden])) #loomGlyph{cursor:grab}
 #loom:has(#inkPad:not([hidden])) #loomGlyph:active{cursor:grabbing}
+.inkDial{position:relative}
+#loom #inkCorners button:not(.x){position:absolute;transform:translate(-50%,-50%);padding:0;width:clamp(35px,11%,55px);aspect-ratio:1;min-height:0;border:0;border-radius:50%;color:transparent;background:none;cursor:pointer;touch-action:manipulation}
+#loom #inkCorners button:is(:focus-visible,:hover){outline:1px solid #a2fcdd9e;outline-offset:-3px;box-shadow:inset 0 0 12px #6fffdc22}
+#primeControls{border-block:1px solid #8dd3db36;padding:9px 0}
+#primeControls>div{display:flex;align-items:center;gap:6px}
+#loom #primeControls :is(button,select){font-size:13px;padding:6px 9px;min-height:36px;min-width:0}
+#loom #primeWhale{flex:1}
+#loom #primeLife[data-state="1"]{color:#72ffe3}
+#loom #primeLife[data-state="2"]{color:#ffab82}
+#loom #primeControls button:hover{color:#09232a}
+#primeControls p{margin:7px 0 0;font:12px/1.45 system-ui;color:#a8c8d1}
+#primeSite{font:13px ui-monospace,monospace;color:#ffdda0;white-space:nowrap}
+@media(max-width:900px){#loom #primeControls :is(button,select){padding:5px;font-size:12px}#primeSite{font-size:11px}#primeControls>div{flex-wrap:wrap}#loom #primeWhale{min-width:82px}}

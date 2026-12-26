@@ -1,4 +1,5 @@
 import {sites,rings,cell} from './recurrence.mjs';
+import {drawDrift,drawMembers} from './prime-pod.mjs';
 const tau=Math.PI*2,polar=(a,r)=>[r*Math.cos(a),r*Math.sin(a)],hue=n=>265-293*Math.sqrt(n/121);
 const ink=['#51737e','#75ffe4','#ff9c73'];
 const byPhase=sites.slice().sort((a,b)=>Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x));
@@ -92,6 +93,7 @@ function hexaring(c,m,t,hits){
   wash(ctx,m,u);key=stamp
  }
  c.drawImage(sheet,-300,-300,600,600);
+ drawDrift(c,m,sites,u,t);
  const r=Math.sqrt(rings[m.lane])*u;
  if(r<=230)line(c,0,0,r,'#d8fdff94',1.35);
  const seq=rings.map(()=>0);
@@ -107,7 +109,8 @@ function hexaring(c,m,t,hits){
   }
  }
  c.globalAlpha=1;
- if(!m.board[cell(0,0)])dot(c,0,0,3.5,'#e5f7ff')
+ if(!m.board[cell(0,0)])dot(c,0,0,3.5,'#e5f7ff');
+ drawMembers(c,m,u)
 }
 function shell(c,m,t,hits){
  // Successive turns just meet. A chamber spans two acoustically coupled

@@ -1,4 +1,5 @@
 import {createField} from './ink-field.mjs';
+import {attachCorners} from './prime-pod.mjs';
 // Two-colour Immigration Life. Births take the local majority's colour.
 // The acoustic bus is a separate, switchable write AFTER each B3/S23 step.
 export const W=23, R=11;
@@ -45,6 +46,7 @@ export function createLoom(){
  const field=createField(W);
  const m={active:new Uint8Array(N),board:new Uint8Array(N),next:new Uint8Array(N),trail:new Uint8Array(N),history:new Uint8Array(64),mode:0};
  const patch=(x,y,c)=>{for(const [a,b] of [[0,-1],[1,0],[-1,1],[0,1],[1,1]])m.board[cell(x+a,y+b)]=c};
+ attachCorners(m,sites);
  m.reset=()=>{
   for(const a of [m.board,m.next,m.trail,m.history])a.fill(0);
   field.reset();m.active.fill(1);
@@ -56,7 +58,8 @@ export function createLoom(){
    patch(5*d,2*d,d===-1?1:2);patch(7*d,-6*d,d===-1?2:1);
    for(let i=0;i<3;i++)m.board[cell(d*(1+i),d)]=d===-1?1:2
   }
-  count()
+  m.chosen=0;m.seed=(Math.random()*4294967296)>>>0;
+  m.refreshCorners();count()
  };
  function count(){
   let a=0,b=0;
@@ -66,7 +69,7 @@ export function createLoom(){
  m.shift=(x,y,r=m.radius,mode=m.mode)=>{
   field.move(m,x,y,r,mode);
   if(!m.active[m.address])m.address=cell(0,0);
-  selectLane();count()
+  m.refreshCorners();selectLane();count()
  };
  function selectLane(){
   for(let k=0;k<rings.length;k++){

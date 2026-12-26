@@ -108,7 +108,9 @@
  <button class="x" aria-label="关闭">×</button></header>
  <div id="loomColumns">
  <section class="loomFace">
-  <canvas id="loomGlyph" aria-label="点按图案选择回声路径"></canvas>
+  <div class="inkDial"><canvas id="loomGlyph" aria-label="点按图案选择回声路径"></canvas>
+   <div id="inkCorners" hidden></div>
+  </div>
   <div id="inkPad" hidden>
  <button aria-label="East">→</button><button aria-label="North-east">↗</button><button aria-label="North-west">↖</button>
  <button aria-label="West">←</button><button aria-label="South-west">↙</button><button aria-label="South-east">↘</button>
@@ -123,6 +125,11 @@
    <div><div id="loomCount"></div><canvas id="loomScope" width="260" height="90"></canvas>
    <label><input type="checkbox" checked id="loomAR"> 自回归</label>
    <label><input type="checkbox" checked id="loomWorld"> 海域映射</label></div></div>
+  <div id="primeControls" hidden>
+   <div><span id="primeSite"></span><select id="primeWhale" aria-label="角点成员"></select>
+    <button id="primeLife" aria-label="切换细胞生死"></button><button id="primeScatter">随机散点</button></div>
+   <p>点角上的鲸切换细胞生死。散点只改写素数格。</p>
+  </div>
   <div class="loomRow"><button id="loomRun">暂停</button><button id="loomStep">单步</button><button id="loomReset">重置</button><select aria-label="每秒代数" id="loomSpeed"><option value="2">2 Hz</option><option selected value="6">6 Hz</option><option value="12">12 Hz</option></select></div>
   <div class="loomRow"><button id="loomCarry">传唱</button><button id="loomCut">截断</button><button id="loomFree">松手</button></div>
   <div id="loomHint"></div>

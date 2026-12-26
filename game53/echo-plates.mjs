@@ -3,13 +3,13 @@ import {W,R} from './recurrence.mjs';
 
 // One finite axial window, with each board cell represented exactly once.
 // Keep the distant wall separate from the cell addresses. Growing a radius
-// adds a complete six-sided ring to each of the two instanced draws.
+// adds a complete six-sided ring to the plate, cube and particle draws.
 const ring=64,rows=14,tau=2*Math.PI,wallCount=ring*rows;
 // ink-field.mjs supplies signed low 20 bits of the unbounded coordinates.
 // Keep differences short across its seam without ever wrapping board reads.
 const local=n=>(n<<12)>>12;
-function seedAt(a,b){
- let n=Math.imul(local(a),73856093)^Math.imul(local(b),19349663)^37261;
+function seedAt(a,b,seed=37261){
+ let n=Math.imul(local(a),73856093)^Math.imul(local(b),19349663)^seed;
  n=Math.imul(n^(n>>>15),0x2c1b3c6d);
  return ((n^(n>>>12))>>>0)/4294967296;
 }
@@ -22,9 +22,10 @@ function stations(){
   p.push(a-b*.5,-b,-r,seedAt(a,b));keys.push(a+R+W*(b+R));
  }
  const cells=new T.InstancedBufferAttribute(new Uint8Array(p.length/2),2,true);
+ const corner=new T.InstancedBufferAttribute(new Uint8Array(p.length),4);
  const station=new T.InstancedBufferAttribute(new Float32Array(p),4);
- cells.setUsage(T.DynamicDrawUsage);station.setUsage(T.DynamicDrawUsage);
- return {keys,cells,station};
+ for(const a of [cells,station,corner])a.setUsage(T.DynamicDrawUsage);
+ return {keys,cells,station,corner};
 }
 
 // A single, lazily allocated mipmapped tile. Independent channels supply
@@ -72,24 +73,47 @@ function solid(table,cube){
  g.setAttribute('normal',new T.Float32BufferAttribute(norm,3));
  g.setAttribute('edge',new T.Float32BufferAttribute(edges,2));
  g.setAttribute('station',table.station);g.setAttribute('occupancy',table.cells);
+ g.setAttribute('occupant',table.corner);
  g.setIndex(ix);g.instanceCount=table.station.count;
  return g
 }
 
+// One stratified sample in each sector, two inner samples and a wispy
+// particle. The last point is reserved for the assigned whale's marker.
+function scatter(table){
+ const g=new T.InstancedBufferGeometry(),p=[];
+ for(let j=0;j<10;j++)p.push(j/6,(j*.61803399)%1,j);
+ g.setAttribute('position',new T.Float32BufferAttribute(p,3));
+ g.setAttribute('station',table.station);g.setAttribute('occupancy',table.cells);
+ g.setAttribute('occupant',table.corner);g.instanceCount=table.station.count;
+ return g;
+}
+
 const vs=`
  attribute vec4 station;
+ attribute vec4 occupant;
  attribute vec2 occupancy,edge;
  uniform vec3 lattice,sourceBuoy;
  uniform vec4 movement,phase,arena,rival;
  uniform vec3 impact,scope,tone;
  uniform vec2 page;
  uniform bool wash;
+ #ifdef MOTE
+  uniform sampler2D fibre;
+  uniform float pixels;
+ #endif
  varying vec3 borders,color;
  varying vec2 paperUV;
  varying float opacity,rim;
  void main(){
   float t=movement.x,speed=movement.y,turn=movement.z,pressure=movement.w;
   float seed=station.w,wall=step(.5,station.z);
+  float corner=step(.5,occupant.x);
+  #ifdef MOTE
+   if((position.z>8.5&&corner<.5)||(wall>.5&&position.z>1.5)){
+    gl_Position=vec4(-3.,0.,0.,1.);return;
+   }
+  #endif
   float life=min(1.,occupancy.x+occupancy.y);
   float signal=clamp(lattice.z,0.,1.);
   float extent=1.+.49*arena.z;
@@ -101,7 +125,9 @@ const vs=`
   if(wall>.5){
    vec2 dir=vec2(cos(station.x),sin(station.x));
    up=-vec3(dir.x,0.,dir.y);xaxis=vec3(-dir.y,0.,dir.x);zaxis=vec3(0.,-1.,0.);
-   base=centre-19.5*extent*up;
+   // Even the deepest prism ends beyond the radius-eleven corner sites.
+   pitch*=1.21;
+   base=centre-22.6*extent*up;
    base.y=station.y*pitch*.866;
    // Only retain the arc beyond the animals. A free orbit simply brings
    // the next arc into view without rotating the pattern with the camera.
@@ -116,12 +142,12 @@ const vs=`
    up=vec3(0.,1.,0.);xaxis=vec3(1.,0.,0.);zaxis=vec3(0.,0.,1.);
    float radius=max(abs(seat.y)*1.1547,abs(seat.x)+abs(seat.y)*.57735);
    fade=1.-smoothstep(.60,1.085,radius/scope.z);
-   fade=mix(fade,max(.23,fade),life);
+   fade=max(.89*corner,mix(fade,max(.23,fade),life));
    horizon=smoothstep(-3.,9.,dot(base.xz-centre.xz,phase.zw));
   }
   #ifdef CUBE
    // Lift occupied cells, with a few quiet drifting cubes between them.
-   fade*=max(life,smoothstep(.87,.98,seed));
+   fade*=max(corner,max(life,smoothstep(.87,.98,seed)));
   #endif
   if(fade<.005){gl_Position=vec4(-3.,0.,0.,1.);return;}
   vec2 loc=base.xz-centre.xz;
@@ -141,11 +167,44 @@ const vs=`
   float height=extent*(1.73+1.6*seed+1.8*crest+.83*life+.89*response);
   if(wall<.5){
    height+=extent*(1.62*horizon-.8);
+   height=max(height,corner*extent*(4.56+.41*occupant.y));
    // Drop all near columns below a low, first-person or orbiting eye.
    float ceiling=mix(min(-3.3*extent,cameraPosition.y-2.62*extent),-1.58*extent,horizon);
    height=min(height,ceiling-base.y);
    fade*=smoothstep(.15,1.2,height);
-  }else height*=.62+.25*crest;
+  }else height*=.31+.12*crest;
+  vec3 voice=mix(vec3(.19,.83,1.),vec3(1.,.48,.15),step(1.5,occupant.x));
+  #ifdef MOTE
+   vec3 world=base+up*height;
+   vec3 rand=fract(vec3(71.081,43.333,15.723)*seed+vec3(.479,.693,.337)*position.z);
+   // Bilinear noise advected at two different rates. Sample in the
+   // vertex stage so even the largest mist sprites cost a single lookup.
+   vec3 flow=texture2D(fibre,rand.xy+t*vec2(.0016,-.0021)).rgb-.5;
+   float alpha=strength*fade;
+   float size;
+   if(position.z>8.5){
+    world+=up*(min(pitch,2.*extent)*(.94+.055*sin(t*1.7+occupant.w)));
+    color=voice;opacity=alpha;
+    borders=vec3(2.,occupant.y,occupant.z);
+    size=.71*min(pitch,2.5*extent);
+   }else{
+    float angle=6.283185*(position.x+.14*rand.x+seed)+.38*flow.x+.12*turn;
+    float radius=(position.z<5.5?.25:.08)+.17*rand.y;
+    vec2 slide=radius*vec2(cos(angle),sin(angle))+.155*flow.yz;
+    float mist=step(7.5,position.z);
+    float drift=.5+.5*sin(t*(.31+.17*rand.x)+6.283185*rand.z+flow.y);
+    world+=pitch*(xaxis*slide.x+zaxis*slide.y)+up*extent*(.13+.84*drift+.42*rand.y+.29*response);
+    color=mix(mix(vec3(.57,.82,.96),vec3(1.,.915,.73),rand.z),voice,corner*.79);
+    opacity=alpha*mix((.27+.53*drift+.19*response)*(.72+.28*life),.073,mist);
+    size=mix(.022+.043*rand.y+.027*response,1.33+.77*rand.z,mist);
+    borders=vec3(mist,0.,0.);
+   }
+   vec4 clip=projectionMatrix*viewMatrix*vec4(world,1.);
+   gl_Position=clip;
+   float px=size*pixels*projectionMatrix[1][1]/max(.5,clip.w);
+   gl_PointSize=position.z>8.5?clamp(px,16.,62.):clamp(px,1.3,position.z>7.5?106.:5.8);
+   return;
+  #else
   vec3 axis=position,n=normal;
   vec3 world;
   #ifdef CUBE
@@ -214,7 +273,17 @@ const vs=`
    rim=weight*(.13+.25*crest+.47*response+.24*life+.16*signal);
   }
   borders=vec3(edge,abs(normal.y));
+  if(corner>.5){
+   color=mix(color,voice*(.26+.59*occupant.y)*(.4+.6*diffuse),.77);
+   rim=.77+.29*occupant.y;
+   #ifdef CUBE
+    // A vacant cell has an open wireframe. Occupancy changes the cell
+    // fill independently of the identity of the whale stationed here.
+    if(occupant.y<.5)borders.z+=2.;
+   #endif
+  }
   gl_Position=projectionMatrix*view;
+  #endif
  }`;
 
 const fs=`
@@ -224,10 +293,16 @@ const fs=`
  varying vec3 borders,color;
  varying float opacity,rim;
  void main(){
-  vec2 d=mix(min(borders.xy,1.-borders.xy),vec2(borders.x,1.),borders.z);
+  float cap=mod(borders.z,2.);
+  vec2 d=mix(min(borders.xy,1.-borders.xy),vec2(borders.x,1.),cap);
   vec2 aa=max(fwidth(d),vec2(.0001));
   float radius=min(d.x/aa.x,d.y/aa.y);
   if(opacity<.018)discard;
+  if(borders.z>1.5){
+   if(radius>1.3)discard;
+   gl_FragColor=vec4(color*2.+vec3(.28,.41,.45),opacity*(1.-smoothstep(.35,1.3,radius)));
+   return;
+  }
   if(wash){
    vec4 pool=texture2D(fibre,paperUV/64.);
    vec4 dry=texture2D(fibre,paperUV*vec2(.03125,.25)+pool.rg*.009);
@@ -240,6 +315,9 @@ const fs=`
    float split=(1.-smoothstep(.0,.65,abs(r-2.4*spread-1.1)))*smoothstep(.32,.76,dry.g);
    float pigment=clamp(rim*(.84*mark+.31*bleed+.26*split),0.,.95);
    vec3 c=mix(color,vec3(.012,.021,.029),pigment);
+   float h=paperUV.x*23.+paperUV.y*14.+1.8*pool.g;
+   float hatch=1.-smoothstep(.0,.115+fwidth(h)*.55,abs(fract(h)-.5));
+   c*=1.-.16*hatch*dry.g*(1.-smoothstep(.12,.59,fwidth(h)))*(1.-.72*cap);
    c*=.79+.29*pool.b+.13*dry.a;
    c+=vec3(.072,.07,.064)*grain;
    float edgeFade=smoothstep(0.,.085,min(d.x,d.y));
@@ -252,6 +330,39 @@ const fs=`
   gl_FragColor=vec4(color+light*rim*(.84*line+.17*edge),opacity);
  }`;
 
+const moteFS=`
+ varying vec3 borders,color;
+ varying float opacity;
+ void main(){
+  vec2 q=2.*gl_PointCoord-1.;
+  float rr=dot(q,q);
+  if(rr>1.)discard;
+  if(borders.x<1.5){
+   float soft=1.-rr;
+   float halo=soft*soft*soft;
+   float alpha=borders.x>.5?halo:.48*soft+.52*halo;
+   gl_FragColor=vec4(color+.21*halo,opacity*alpha);
+   return;
+  }
+  // A fluke on an unbroken disc for life, an open segmented rim for an
+  // empty site. A notch follows the individual's assigned corner.
+  float r=sqrt(rr),a=atan(q.y,q.x)+3.14159;
+  float alive=borders.y;
+  float ring=1.-smoothstep(.045,.115,abs(r-.81));
+  float dash=mix(smoothstep(-.54,.04,cos(a*6.)),1.,alive);
+  float notch=smoothstep(.94,.99,cos(a-borders.z*1.04719755))*smoothstep(.58,.75,r);
+  float x=abs(q.x),y=q.y+.58*x-.095;
+  float wing=1.-smoothstep(.125,.167,abs(y)+1.50*(x-.26)*(x-.26));
+  float root=(1.-smoothstep(.05,.12,abs(x)))*(1.-smoothstep(.12,.17,abs(q.y-.19)));
+  float symbol=max(wing,root);
+  float back=1.-smoothstep(.68,.82,r);
+  vec3 body=mix(vec3(.024,.062,.102),color*.71,alive);
+  vec3 ink=mix(body,color,ring*dash);
+  ink=mix(ink,vec3(.973,.984,.938),max(symbol,notch));
+  float fill=max(back*(.46+.54*alive),max(ring*dash,max(symbol,notch)));
+  gl_FragColor=vec4(ink,fill*opacity);
+ }`;
+
 export function createPlates(U){
  const group=new T.Group(),table=stations();
  group.name='Echo plates';group.visible=false;
@@ -260,7 +371,7 @@ export function createPlates(U){
   arena=new T.Vector4(),rival=new T.Vector4(),impact=new T.Vector3();
  const scope=new T.Vector3(0,0,R),page=new T.Vector2(),tone=new T.Vector3(),sample=new T.Vector3();
  const uniforms={lattice:U.lattice,sourceBuoy:U.sourceBuoy??{value:new T.Vector3()},
-  wash:{value:false},fibre:{value:null}};
+  wash:{value:false},fibre:{value:null},pixels:{value:360}};
  for(const [k,value] of Object.entries({movement,phase,arena,rival,impact,scope,page,tone}))uniforms[k]={value};
  for(const cube of [false,true]){
   const material=new T.ShaderMaterial({uniforms,vertexShader:vs,fragmentShader:fs,
@@ -269,7 +380,15 @@ export function createPlates(U){
   mesh.name=cube?'Echo cubes':'Hexagonal columns';mesh.frustumCulled=false;
   mesh.renderOrder=cube?-16:-17;group.add(mesh);
  }
- let drift=0,originA=0,originB=0,previousRadius=0;
+ const mist=new T.Points(scatter(table),new T.ShaderMaterial({
+  uniforms,vertexShader:vs,fragmentShader:moteFS,defines:{MOTE:1},transparent:true,depthWrite:false
+ }));
+ mist.frustumCulled=false;mist.renderOrder=-15;mist.name='Drifting motes and pod markers';group.add(mist);
+ const slots=new Uint8Array(W*W),viewport=new T.Vector2();
+ mist.onBeforeRender=renderer=>{
+  uniforms.pixels.value=renderer.getDrawingBufferSize(viewport).y*.5;
+ };
+ let drift=0,originA=0,originB=0,previousRadius=0,previousSeed=37261;
  function update(s,dt,camera){
   const first=!group.visible;
   group.visible=U.lattice.value.x>.01;
@@ -284,6 +403,7 @@ export function createPlates(U){
   const radius=Math.max(5,Math.min(R,Math.round(weave?.radius??R)));
   const count=1+3*radius*(radius+1);
   const a0=weave?.origin?.[0]??0,b0=weave?.origin?.[1]??0;
+  const seed=(weave?.seed??37261)>>>0;
   const da=local(a0-originA),db=local(b0-originB),moved=!!(da||db);
   if(radius!==previousRadius){
    for(const o of group.children)o.geometry.instanceCount=wallCount+count;
@@ -297,25 +417,48 @@ export function createPlates(U){
    // The wash tile repeats after 64 units. Keep the shader UVs close
    // to zero even after a very long excursion, preserving fine grain.
    page.set((a0-.5*b0)%64,-b0%64);
+   originA=a0;originB=b0;
+  }
+  if(moved||seed!==previousSeed){
    for(let i=0;i<table.keys.length;i++){
     const key=table.keys[i];
-    table.station.array[4*(wallCount+i)+3]=seedAt(a0+key%W-R,b0+Math.floor(key/W)-R);
+    table.station.array[4*(wallCount+i)+3]=seedAt(a0+key%W-R,b0+Math.floor(key/W)-R,seed);
    }
    table.station.needsUpdate=true;
-   originA=a0;originB=b0;
+   previousSeed=seed;
   }
   scope.x*=1-alpha;scope.y*=1-alpha;scope.z+=alpha*(radius-scope.z);
   if(weave?.tone)sample.fromArray(weave.tone).clampScalar(0,1);
   else sample.set(.09,.32,.43);
   tone.lerp(sample,first||slow?1:-Math.expm1(-4.8*dt));
   uniforms.wash.value=weave?.mode===1;
-  if(uniforms.wash.value&&!uniforms.fibre.value)uniforms.fibre.value=paper();
+  if(!uniforms.fibre.value)uniforms.fibre.value=paper();
+  // The simulation alone resolves prime-constrained positions. Never
+  // round to the nearest tile, wrap a coordinate or alter a board cell.
+  const corners=weave?.corners,markers=table.corner.array;
+  slots.fill(0);
+  if(corners)for(let j=0;j<corners.length;j++){
+   const c=corners[j];
+   if(c&&c.i>=0&&c.i<slots.length)slots[c.i]=j+1;
+  }
   const a=table.cells.array;
   const transition=moved||radius!==previousRadius?1:alpha;
   previousRadius=radius;
-  let dirty=false;
+  let dirty=false,changed=false;
   for(let i=0;i<count;i++){
-   const owner=board?.[table.keys[i]];
+   const key=table.keys[i],owner=board?.[key],slot=slots[key],offset=4*(wallCount+i);
+   if(slot){
+    const person=corners[slot-1],id=String(person.id),alive=owner?1:0;
+    let signature=0;
+    for(let j=0;j<id.length;j++)signature=(signature*31+id.charCodeAt(j))&255;
+    if(markers[offset]!==person.voice||markers[offset+1]!==alive||
+       markers[offset+2]!==slot-1||markers[offset+3]!==signature){
+     markers[offset]=person.voice;markers[offset+1]=alive;
+     markers[offset+2]=slot-1;markers[offset+3]=signature;changed=true;
+    }
+   }else if(markers[offset]){
+    markers.fill(0,offset,offset+4);changed=true;
+   }
    for(let j=0;j<2;j++){
     const k=(wallCount+i)*2+j,target=owner===j+1?255:0,d=target-a[k];
     if(!d)continue;
@@ -324,6 +467,7 @@ export function createPlates(U){
    }
   }
   if(dirty)table.cells.needsUpdate=true;
+  if(changed)table.corner.needsUpdate=true;
   camera.getWorldDirection(axis);
   if(!slow)drift=(drift+Math.max(0,Math.min(dt,.15))*speed*2.37)%tau;
   movement.set(slow?0:s.time||0,speed,turn,depth);

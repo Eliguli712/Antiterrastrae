@@ -15,15 +15,51 @@ export function installLoom(s,open,notice){
  const tone=waterTone();
  const m=createLoom(),modes=Array.from($('loomModes').children);
  const actions=['loomCarry','loomCut','loomFree'];
- let running=true,animation,prev=0,last=0,elapsed=0,hits=[],page=0,seen=0,phase=0;
+ let running=true,animation,prev=0,last=0,elapsed=0,hits=[],page=0,seen=0,phase=0,drift=0;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  chips.width=chips.height=W*10;
  function transmit(){
   const active=$('loomWorld').checked;
   s.weave={grid:active?.72+.28*m.signal:0,fall:active?m.fall:0,signal:m.signal,mode:m.mode,
-   tone:m.tone,origin:m.origin,radius:m.mode===1?m.radius:11,board:m.board.slice(),generation:m.g,route:m.route,decoded:m.decoded};
+   tone:m.tone,origin:m.origin,radius:m.mode===1?m.radius:11,board:m.board.slice(),generation:m.g,route:m.route,decoded:m.decoded,
+   seed:m.seed,corners:m.corners};
  }
  gestures(field,m,show);
+ const members=$('primeWhale'),controls=$('primeControls'),corners=$('inkCorners');
+ const pauseEdit=fn=>{running=false;elapsed=0;fn();show()};
+ const buttons=Array.from({length:6},(_,j)=>{
+  const b=document.createElement('button'),angle=-j*Math.PI/3;
+  b.type='button';b.style.left=(50+256/6*Math.cos(angle))+'%';
+  b.style.top=(50+256/6*Math.sin(angle))+'%';
+  b.onclick=()=>pauseEdit(()=>m.toggleCorner(j));
+  corners.append(b);return b
+ });
+ members.onchange=()=>{m.assign(m.chosen,Number(members.value));show()};
+ $('primeLife').onclick=()=>pauseEdit(()=>m.toggleCorner(m.chosen));
+ $('primeScatter').onclick=()=>pauseEdit(()=>m.scatter());
+ function showCorners(c){
+  controls.hidden=corners.hidden=m.mode!==1;
+  if(controls.hidden)return;
+  const active=m.corners[m.chosen];
+  members.value=String(active.member);
+  set('primeSite',(m.chosen+1)+' · √'+active.n);
+  const life=m.board[active.i];
+  set('primeLife',life?'● 活':'○ 死');
+  $('primeLife').dataset.state=life;
+  for(const [j,p] of m.corners.entries()){
+   const state=m.board[p.i],b=buttons[j];
+   if(b.dataset.member!==p.id||+b.dataset.state!==state){
+    b.dataset.state=state;b.dataset.member=p.id;b.title=p.id;
+    b.setAttribute('aria-label',(j+1)+' · '+p.id+' · '+(state?'活格':'死格'));
+    b.setAttribute('aria-pressed',String(!!state))
+   }
+   const site=p.a+','+p.b;
+   if(b.dataset.site!==site)b.dataset.site=site;
+   c.strokeStyle=j===m.chosen?'#fff6ba':state?'#e2ffff':'#83acc1';
+   c.lineWidth=j===m.chosen?2:1;
+   c.strokeRect((p.i%W)*10+1,(p.i/W|0)*10+1,8,8)
+  }
+ }
  function show(){
   $('inkPad').hidden=m.mode!==1;
   field.style.touchAction=m.mode===1?'none':'auto';
@@ -50,6 +86,7 @@ export function installLoom(s,open,notice){
    c.fillRect(x+1,y+1,8,8);
    if(i===m.address){c.strokeStyle='white';c.lineWidth=2;c.strokeRect(x-1,y-1,12,12)}
   }
+  showCorners(c);
   const b=scope.getContext('2d');b.clearRect(0,0,260,90);b.beginPath();
   for(let i=0;i<64;i++)b.lineTo(i*4,83-.29*m.history[(m.g+i+1)%64]);
   b.strokeStyle='#86efdf';b.lineWidth=2.8;b.stroke();
@@ -64,6 +101,7 @@ export function installLoom(s,open,notice){
  function frame(now){
   if(!panel.open)return;
   const dt=Math.min(200,now-prev);prev=now;
+  drift+=dt*(running ? .001 : .00042);
   if(running){
    elapsed+=dt;phase+=dt*.001;const every=1000/Number($('loomSpeed').value);
    while(elapsed>=every){advance();elapsed-=every}
@@ -72,12 +110,14 @@ export function installLoom(s,open,notice){
    last=now;
    const size=Math.min(1440,Math.round(field.clientWidth*Math.min(2,devicePixelRatio||1)));
    if(size&&size!==field.width)field.width=field.height=size;
-   hits=drawGlyph(field,m,reduced.matches?0:phase)
+   hits=drawGlyph(field,m,reduced.matches?0:m.mode===1?drift:phase)
   }
   animation=requestAnimationFrame(frame)
  }
  function enter(){
   if(panel.open)return;
+  m.setRoster(Math.max(6,(s.eco?.pod.length||0)+1),(s.controlled??-1)+1);
+  members.replaceChildren(...m.roster.map(w=>new Option(w.id,String(w.member))));
   document.querySelector('dialog[open]')?.close();open('loom');
   prev=performance.now();last=0;show();frame(prev)
  }
@@ -103,6 +143,11 @@ export function installLoom(s,open,notice){
  };
  field.onclick=e=>{
   const r=field.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*600-300,y=(e.clientY-r.top)/r.height*600-300;
+  if(m.mode===1){
+   const u=228.8/m.radius;
+   const j=m.corners.findIndex(p=>Math.hypot(p.x*u-x,p.y*u-y)<=Math.min(u*.55,17));
+   if(j!==-1){pauseEdit(()=>m.toggleCorner(j));return}
+  }
   let best=Infinity,chosen;
   for(const h of hits){const d=(x-h[0])**2+(y-h[1])**2;if(d<best){chosen=h;best=d}}
   if(chosen){m.tune(chosen[2],chosen[3]);if(m.feed&&m.route)m.call(m.route);show()}

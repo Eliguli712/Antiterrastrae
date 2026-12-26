@@ -1,5 +1,13 @@
 // Interface vocabulary in Chinese, English, German, Greek and Aainaea Nomoi.
 export const recurrenceWords=`
+角点成员|Corner member|Mitglied an der Ecke|Μέλος στη γωνία|Socius al angulus
+切换细胞生死|Toggle the corner cell|Eckzelle umschalten|Εναλλαγή γωνιακού κελιού|Mutent la cellula
+随机散点|Scatter|Streuen|Διασπορά|Dispergent
+● 活|● Live|● Lebt|● Ζει|● Viva
+○ 死|○ Dead|○ Tot|○ Νεκρό|○ Morta
+活格|live cell|lebende Zelle|ζωντανό κελί|cellula viva
+死格|dead cell|tote Zelle|νεκρό κελί|cellula morta
+点角上的鲸切换细胞生死。散点只改写素数格。|Tap a corner whale to toggle its cell. Scatter changes only prime cells.|Tippe auf einen Wal, um seine Eckzelle umzuschalten. Streuen ändert nur Primzahlzellen.|Άγγιξε μια φάλαινα για αλλαγή κελιού. Η διασπορά αλλάζει μόνο κελιά πρώτων.|Tangens la cetacea mutent la cellula. Dispergent solo in le cellulae primae.
 对决回声|Duel opponent|Gegner im Duell|Αντίπαλος|Il rivale
 跟随谱系|Follow lineage|Nach Echolinie|Κατά γενεαλογία|Secuent la linea
 对手近景|Rival close-up|Gegner in Nahaufnahme|Κοντινό στον αντίπαλο|Il rivale da vicino
