@@ -10,7 +10,7 @@ export const words=`
 静默下潜|Start muted|Ohne Ton|Χωρίς ήχο|Ischeia
 加载海洋|Loading the ocean|Ozean wird geladen|Φόρτωση ωκεανού|Loadent il oceanus
 正在展开全球海图…|Unfolding the world chart…|Die Weltkarte öffnet sich…|Ανοίγει ο παγκόσμιος χάρτης…|La carta mundana spreadent…
-下载 0.0.8 PC 离线版 ↓|Offline for PC · 0.0.8 ↓|PC-Download · 0.0.8 ↓|Λήψη για PC · 0.0.8 ↓|PC · downloadent 0.0.8 ↓
+下载 0.0.9 PC 离线版 ↓|Offline for PC · 0.0.9 ↓|PC-Download · 0.0.9 ↓|Λήψη για PC · 0.0.9 ↓|PC · downloadent 0.0.9 ↓
 故事|Story|Geschichte|Ιστορία|La historia
 全球海图|World chart|Weltkarte|Παγκόσμιος χάρτης|La carta mundana
 原版实验室|Original sonar lab|Sonarlabor|Αρχικό εργαστήριο σόναρ|Il biosonarus

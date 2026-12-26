@@ -266,18 +266,23 @@ export function refraction(U,renderer,common){
  // The aperture reads scene depth, so a nearby whale occludes the disc.
  const depthMap=new T.DepthTexture(2,2,T.UnsignedIntType);
  target.depthTexture=depthMap;
+ // Only transient tissue returns occupy layer 6. Filtering this premultiplied
+ // half-resolution buffer leaves teeth, control glyphs and sediment sharp.
+ const tissue=new T.WebGLRenderTarget(2,2,{depthBuffer:false,stencilBuffer:false});
  const samples=Math.min(4,renderer.capabilities.maxSamples||0);
  const history=Array.from({length:2},()=>new T.WebGLRenderTarget(2,2,{depthBuffer:false,stencilBuffer:false}));
  let active=false,read=0,lastTime=0;
  const fxScene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
- const mat=new T.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:{...U,source:{value:target.texture},linearDepth:{value:depthMap},historyLight:{value:history[0].texture},
+ const mat=new T.ShaderMaterial({depthWrite:false,depthTest:false,uniforms:{...U,softLayer:{value:tissue.texture},scanning:{value:0},source:{value:target.texture},linearDepth:{value:depthMap},historyLight:{value:history[0].texture},
  viewerOrigin:{value:new T.Vector3()},keep:{value:0},stepXY:{value:new T.Vector2()}},
  vertexShader:quad,fragmentShader:common+`
  varying vec2 q;uniform sampler2D source;uniform vec2 stepXY,hull,spout;
  uniform float aspect,crossing,waterline,breath,keep,angle,focusDistance,edgeBloom,scanRadius,echoReveal;
  uniform vec3 viewerOrigin,vent,tail;
  uniform mat3 basis;
- uniform sampler2D linearDepth,historyLight;
+ uniform sampler2D linearDepth,historyLight,softLayer;
+ uniform float scanning;
+ uniform vec3 lattice;
  ${rainShader}
  ${waveShader}
  float distanceAt(vec2 point){
@@ -553,6 +558,35 @@ export function refraction(U,renderer,common){
    vec3 last=texture2D(historyLight,clamp(q+offset*melt,vec2(0.),vec2(1.))).rgb;
    c=max(c,last*keep*vec3(.962,.996,1.));
   }
+  if(scanning>.5){
+   vec2 off=max(stepXY*1.65,vec2(.0017/aspect,.0017));
+   vec4 mist=texture2D(softLayer,uv)*4.;
+   for(int k=0;k<8;k++){
+    float phi=float(k)*.785398;
+    vec2 dir=vec2(cos(phi),sin(phi));
+    mist+=texture2D(softLayer,uv+off*dir)*1.65;
+    mist+=texture2D(softLayer,uv+off*dir*2.1)*.48;
+   }
+   mist/=21.04;
+   float penumbra=texture2D(softLayer,uv+vec2(-1.,2.)*off).a;
+   float bone=smoothstep(.08,.52,min(c.r,c.g));
+   c=c*(1.-.39*penumbra)*(1.-mist.a*(.91-.22*bone))+mist.rgb*1.17;
+  }
+  if(lattice.x>.001){
+   float z=min(distanceAt(uv),29.);
+   vec3 P=viewerOrigin+basis*vec3((uv-.5)*vec2(aspect,1.)*optic.y,-1.)*z;
+   P.x+=travel*.4;
+   P.y-=depth;
+   P*=.94+.28*lattice.z;
+   vec3 w=max(fwidth(P),vec3(.0001));
+   vec3 coord=abs(fract(P-.5)-.5)/w;
+   vec3 strokes=(1.-smoothstep(vec3(.05),vec3(1.15),coord))*(1.-smoothstep(vec3(.10),vec3(.56),w));
+   float grid=max(max(strokes.x,strokes.y),strokes.z);
+   float crest=.32+.68*pow(.5+.5*cos(length(P-viewerOrigin+vec3(0.,depth,0.))*.92-1.8*t),5.);
+   c+=.25*lattice.x*grid*mix(vec3(.06,.36,.43),vec3(.71,.87,.93),lattice.z)*crest;
+   float grey=lum(c);
+   c=mix(c,vec3(smoothstep(.015,.86,grey)),lattice.y);
+  }
   gl_FragColor=vec4(c,1.);
  }`});
  const plane=new T.Mesh(new T.PlaneGeometry(2,2),mat);plane.frustumCulled=false;fxScene.add(plane);
@@ -562,11 +596,18 @@ export function refraction(U,renderer,common){
   // Tiled mobile GPUs and high-DPI screens use the edge resolve alone.
   const n=w*h<=2200000&&!matchMedia('(pointer:coarse)').matches?samples:0;
   if(n!==target.samples){target.dispose();target.samples=n}
-  target.setSize(w,h);mat.uniforms.stepXY.value.set(1/w,1/h);
+  tissue.setSize(Math.max(1,w>>1),Math.max(1,h>>1));target.setSize(w,h);mat.uniforms.stepXY.value.set(1/w,1/h);
   for(const dst of history)dst.setSize(w,h);
   active=false;
  }
  function draw(scene,camera,dt=1/60,persist=false){
+  const scan=camera.layers.isEnabled(0)&&(U.scanRadius.value>=0||U.echoReveal.value>.001);
+  mat.uniforms.scanning.value=+scan;
+  if(scan){
+   const mask=camera.layers.mask,alpha=renderer.getClearAlpha();
+   camera.layers.set(6);renderer.setClearAlpha(0);renderer.setRenderTarget(tissue);renderer.render(scene,camera);
+   renderer.setClearAlpha(alpha);camera.layers.mask=mask;
+  }
   renderer.setRenderTarget(target);renderer.render(scene,camera);
   // This pass renders through an orthographic camera. Preserve the game
   // camera origin so waves stay fixed in the water while orbiting the pod.
@@ -582,5 +623,5 @@ export function refraction(U,renderer,common){
   }
   active=persist;lastTime=now;
  }
- return {resize,draw,weather,dispose(){target.dispose();for(const dst of history)dst.dispose();plane.geometry.dispose();mat.dispose();copy.dispose()}};
+ return {resize,draw,weather,dispose(){tissue.dispose();target.dispose();for(const dst of history)dst.dispose();plane.geometry.dispose();mat.dispose();copy.dispose()}};
 }

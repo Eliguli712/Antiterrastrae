@@ -1,10 +1,13 @@
 // Echo timing is stretched into playable phrases. Positions are in metres,
 // relative to the player's local forward, up and starboard axes.
 const clamp=x=>Math.max(0,Math.min(1,x));
-export function startDuel(s){
+export function startDuel(s,override='auto'){
  const rank=s.rank||0, trial=s.trial||0;
- const foe=rank<3?0:(rank-3)%4+1,style=s.spirit||0;
- s.encounter={rank,trial,foe,style,opponent:['Zygophyseter','Schwarzschielde','Orcinus · Echo','Zygophyseter','Styx'][foe],goal:rank<3?3+rank:6,time:0,cycle:0,period:5.2-.2*Math.min(rank,6),health:1,locks:0,stage:0,age:s.age,
+ const campaign=rank<3?0:(rank-3)%4+1,style=s.spirit||0;
+ const foe=+override===1?0:+override===2?5:campaign;
+ const rigId=foe===5?2:foe===2?0:1;
+ const opponent=['Zygophyseter','Schwarzschielde','Orcinus · Echo','Zygophyseter','Styx','Pseudomacrosqualodelphis · proxy'][foe];
+ s.encounter={rank,trial,foe,rigId,style,opponent,goal:rank<3?3+rank:6,time:0,cycle:0,period:5.2-.2*Math.min(rank,6),health:1,locks:0,stage:0,age:s.age,
   shot:-10,contact:-10,answer:false,impact:-10,load:.25,result:'',last:0,
   adaptation:0,impactAt:0,blocked:false,
   rally:-10,chain:0,evaded:0,heading:s.heading,x:13,y:1,z:-3,order:0,guard:0,flank:0,turn:0,hit:null};

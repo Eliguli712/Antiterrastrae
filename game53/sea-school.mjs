@@ -8,6 +8,8 @@ export function installSchool(voyage,open){
  const destinations=['amazon','yangtze','nile','shelf','strand','vent','nursery','crossota'];
  function show(){
   $('duelExit').hidden=!s.encounter;$('duelStart').hidden=!!s.encounter&&!s.encounter.result;
+  $('duelLens').checked=!!s.duelLens;
+  $('duelFoe').disabled=!!s.encounter&&!s.encounter.result;
   $('unitMode').value=s.pod?'team':'solo';
   $('scanMode').value=String(s.flowView||0);
   $('breathAI').checked=s.smartBreath!==false;
@@ -32,6 +34,7 @@ export function installSchool(voyage,open){
   }else if(dest!=='here')s.visitStart=-100;
   if($('framing').value!==s.cameraMode||$('inside').selectedIndex!==s.layer)s.view=0;
   s.cameraMode=$('framing').value;
+  s.duelLens=$('duelLens').checked;
   if(dest!=='here'){s.returned=false;s.polarNightStart=-999;s.view=0;s.hunt=false;s.collect=false;s.follow=false;s.relicFocus=false}
   const exhibit=['jellies','tube','nursery','crossota'].includes(dest);
   if(dest==='here')s.jellyShow=false;
@@ -65,6 +68,8 @@ export function installSchool(voyage,open){
  $('finWake').onchange=()=>s.finWake=$('finWake').checked;
  $('scanJaw').onclick=()=>{s.xrayAt=s.time;s.view=0;s.cameraMode='auto';field.close()};
  $('duelStart').onclick=()=>{
+  // The lineage shortcut also launches this button with the lab closed.
+  const opponent=field.open?$('duelFoe').value:'auto';
   if(!voyage.relay(-145,-6,4200,true)){$('schoolError').hidden=false;return}
   $('layer').selectedIndex=0;$('layer').dispatchEvent(new Event('change'));
   $('species').selectedIndex=s.spiritRig||0;$('species').dispatchEvent(new Event('change'));
@@ -73,7 +78,8 @@ export function installSchool(voyage,open){
   s.flowView=Number($('scanMode').value);s.smartBreath=$('breathAI').checked;
   s.oxygen=100;s.reserve=false;s.idle=0;s.surface=false;s.burst=0;s.charge=0;s.rewind=false;
   $('acoustics').hidden=true;
-  startDuel(s);s.trial=(s.trial||0)+1;field.close()
+  s.duelLens=$('duelLens').checked;
+  startDuel(s,opponent);s.trial=(s.trial||0)+1;field.close()
  };
  $('duelExit').onclick=()=>{s.encounter=null;s.travelScale=3600;s.epochShift=0;s.nextJump=s.time+6;s.view=0;field.close()};
  let next=0;

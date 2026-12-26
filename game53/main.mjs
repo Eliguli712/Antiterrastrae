@@ -1,3 +1,5 @@
+import {installLoom} from './loom.mjs';
+let loom;
 import {acousticOutput} from './soundscape.mjs';
 import {installArch} from './lineage.mjs';
 let arch;
@@ -122,6 +124,10 @@ function down(k){
 }
 function release(){heldK=null;spin=0;seaGesture.dataset.roll='0';keys.clear();presses.clear();spaceDown=-1;breach=false;breatheOnce=false}
 window.onkeydown=e=>{
+ if(started&&e.code==='KeyL'&&!e.repeat&&!e.metaKey&&!e.altKey&&!e.ctrlKey){
+  if($('loom').open)$('loom').close();else if(!paused())loom.enter();
+  return
+ }
  if(e.code==='KeyJ'&&started&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if($('seaSchool').open)$('seaSchool').close();else if(!paused())$('trainingOpen').click();return}
  if($('atlas').open&&['KeyM','Escape'].includes(e.code)){e.preventDefault();$('atlas').close();return}
  if(started&&!paused()&&e.code==='KeyM'&&!e.repeat&&!e.metaKey&&!e.ctrlKey){$('mapBtn').click();return}
@@ -171,9 +177,9 @@ function tick(now){
   const is=(a,b)=>keys.has(a)||keys.has(b),s=voyage.s;
   voyage.tick(dt,{...channel.inputs(),breach,up:is('KeyW','ArrowUp'),down:is('KeyS','ArrowDown'),left:is('KeyA','ArrowLeft'),right:is('KeyD','ArrowRight'),breath:keys.has('KeyH'),breatheOnce,dash:spaceDown>=0&&keys.has('Space')&&now-spaceDown>=holdThreshold,charge:is('ShiftLeft','ShiftRight'),continuous:spin,roll:spin||(Number(keys.has('KeyE'))-Number(keys.has('KeyQ'))),idle:Math.max(0,(now-lastAction)/1000)});
   breach=false;breatheOnce=false;preferences();senses.update();flightHud(s);
-  scene.render(s,dt,s.trail);
+  scene.render(s,dt,s.trail);loom.observe(now);
   if(!muted)monitorSea?.(s);
-  fieldSchool(now);arch.tick(now);channel.update(now);coach.tick();updateMusic(ctx,bus,s,!muted);drawNoetic?.(now);
+  loom.update();fieldSchool(now);arch.tick(now);channel.update(now);coach.tick();updateMusic(ctx,bus,s,!muted);drawNoetic?.(now);
   const lens=s.lensField;
   if(ctx&&mediumGain){
    const a=lens?.absorb||0;
@@ -226,6 +232,7 @@ async function init(){
   notice(voyage.s.depth>.48?'上浮换气':'换气中')
  });
  coach=installHuntCoach(voyage.s,channel,active);
+ loom=installLoom(voyage.s,open,notice);
  drawNoetic=installNoetic(voyage,open,notice,active,ping);
  $('loading').value=3;grounded=true;$('dive').disabled=false;show('enter','开始下潜');show('ready',$('sea').dataset.renderer==='2d'?'轻量游动视图 · 下潜后可重试 3D':'空格呼吸　·　方向键游动　·　联络后双击回溯');
 }

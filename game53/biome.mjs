@@ -1,4 +1,4 @@
-import {links,bindColony} from './colony.mjs';
+import {links,bells,feeders,bindColony} from './colony.mjs';
 import {forms,position,allowed} from './medusae.mjs';
 import * as T from '../design/megalodon/vendor/three.module.js';
 // Lantern colonies, translucent medusae and fictional shelf ruins. All positions
@@ -73,22 +73,41 @@ export function createBiome(U,common){
 // is the game's sensory overlay. Sizes in the foreground are enlarged for clarity.
 function gelatin(U,common){
  const group=new T.Group();
+ const colony=`
+ const float bells=${bells}.,feeders=${feeders}.;
+ `;
  const vertex=common+`
  uniform float beat,activity;
  varying vec3 W,coord;
  const float tau=6.2831853;
  vec2 unitDir(float a){return vec2(cos(a),sin(a));}
  #if ORGAN==5 || ORGAN==6
- uniform vec3 axis[121];
+ ${colony}
+ uniform vec3 axis[${links+1}];
  vec3 stem(float f){
-  float u=clamp(f*120.,0.,119.999);int i=int(u);
+  float u=clamp(f*${links}.,0.,${links}.-.001);int i=int(u);
   return mix(axis[i],axis[i+1],fract(u));
  }
  mat3 socket(float f){
-  vec3 t0=normalize(stem(f+.0042)-stem(f-.0042));
+  vec3 t0=normalize(stem(f+.5/${links}.)-stem(f-.5/${links}.));
   vec3 s0=normalize(cross(vec3(0.,1.,0.),t0));
   return mat3(s0,cross(t0,s0),t0);
  }
+ float feedingSite(float k){return .125+.875*(k+.65)/feeders;}
+ // The tentacle departs from the base of its polyp. All branches sample
+ // exactly the same animated backbone as the main strand.
+ vec3 root(float k){return vec3(.012*sin(2.4*k),-.019,0.);}
+ #if ORGAN==6
+ vec3 filament(float k,float u){
+  float phase=.44*k-.61*beat,side=sin(2.4*k);
+  float flex=.5+.5*sin(phase+.9*side);
+  float drop=(.82+1.54*fract(.613*k+.37))*(1.-.33*activity*flex*flex);
+  float wave=phase+4.7*u+.46*sin(2.9*k+8.*u);
+  vec3 dir=vec3(.38*side+.16*sin(wave),-.89+.08*flex,.21+.24*cos(.8*wave));
+  dir.x+=.16*drift+.17*u*cos(1.21*wave);
+  return root(k)+drop*u*dir;
+ }
+ #endif
  #endif
  void main(){
   coord=position;
@@ -139,23 +158,66 @@ function gelatin(U,common){
    r=sin(lat)*(.68+.032*cos(8.*a))*(1.+.048*cos(b*1.09-lat*2.));
    p=vec3(unitDir(a)*r,cos(lat)).xzy;
   #elif ORGAN==5
-   float f=j/240.,lat=3.14159*y;
-   float swim=1.-smoothstep(.08,.105,f);
-   float squeeze=.5+.5*cos(beat*2.4-j*.53-lat*.32);
-   float q=.054+.015*cos(j*2.4)+swim*(.034+.057*smoothstep(.0,.095,f));
-   vec2 ray=unitDir(j*2.39996);
-   vec2 bud=ray*(q*.75)+unitDir(a)*q*sin(lat)*(.96-.31*squeeze*swim);
-   p=stem(f)+socket(f)*vec3(bud,q*cos(lat)*(1.46+.22*swim*squeeze));
+   if(j==0.){
+    // Gas float and narrow neck at the leading end of the stem.
+    r=.138*sin(3.14159*y)*(1.25-.54*y);
+    p=stem(0.)+socket(0.)*vec3(unitDir(a)*r,(y-1.)*.53);
+   }else if(abs(j)<=bells){
+    // Two offset rows of nectophores. Negative indices mark the inner
+    // nectosac, pulled into the same opening as the outer bell.
+    float k=abs(j),f=k*.125/bells,mature=smoothstep(0.,.066,f);
+    float z=j<0.?.19+.81*y:y;
+    float pulse=.5+.5*cos(beat*2.4-.63*k-.81*z+.26*sin(2.4*k));
+    float squeeze=pulse*pulse*pulse;
+    float size=.141+.061*mature;
+    float angle=1.31+.44*sin(.24*k-.33*b)+3.14159*mod(k,2.);
+    vec2 outwards=unitDir(angle),lateral=vec2(-outwards.y,outwards.x);
+    float wall=j<0.?sin(2.33*y)*(.67+.15*y):sin(2.33*z);
+    r=wall*(1.-.27*squeeze)*(1.+.069*cos(4.*a));
+    float tilt=1.19+.4*(1.-mature)+.092*sin(b-.45*k);
+    float collar=1.-smoothstep(.0,.26,z);
+    float reach=(.14+tilt*sqrt(z)-.17*z*z)*(1.-collar);
+    if(j>0.)r+=.17*collar;
+    vec2 bell=outwards*(reach+.86*r*cos(a))+lateral*r*sin(a);
+    h=(z-.36)*(1.98+.14*squeeze)-.39*r*cos(a);
+    p=stem(f)+socket(f)*vec3(bell,h)*size;
+   }else{
+    float id=j-bells-1.,k=mod(id,feeders),f=feedingSite(k);
+    float phase=.44*k-.61*beat,turn=sin(2.4*k);
+    vec3 local;
+    if(id<feeders){
+     // Contractile feeding polyp with a short neck and lobed stomach.
+     float swell=sin(3.14159*y),flex=sin(phase+3.*y);
+     r=(.015+.057*swell*swell)*(.94+.13*flex+.1*cos(3.*a));
+     h=y*(.263+.055*cos(phase)+.058*turn);
+     local=root(k)+vec3(h*(.61*turn+.24*flex)+r*cos(a),-h,.53*h+r*sin(a));
+    }else{
+     // Curved protective bracts overlap along the stem like glass leaves.
+     float side=id<2.*feeders?-1.:1.,u=position.x*2.-1.;
+     float blade=sin(3.14159*y),tilt=.22*sin(phase+side+y*3.);
+     float span=.13+.021*turn;
+     local=vec3(side*span*(y+.48*blade-.43*u*u*blade),
+                span*(u*blade+.68*y+tilt*y),y*(.29+.05*turn)-.04);
+    }
+    p=stem(f)+socket(f)*local;
+   }
   #elif ORGAN==6
-   float f=(j*2.+24.)/240.;
    if(j<.5){
-    vec2 d=unitDir(a)*(.019+.004*cos(beat-y*28.));
+    vec2 d=unitDir(a)*(.032+.005*cos(beat-y*28.));
     p=stem(y)+socket(y)*vec3(d,0.);
    }else{
-    float wave=16.*f-3.*y-beat*.84+j*.7;
-    float drop=(.53+1.41*fract(j*.613))*(1.-.31*activity*pow(.5+.5*sin(wave*.58),3.));
-    vec3 trail=vec3(.27*sin(wave)+.15*drift,-.87,.39*cos(wave*.83));
-    p=stem(f)+trail*(drop*y)+socket(f)[0]*(position.x-.5)*.018*(1.-.88*y);
+    float k=mod(j-1.,feeders),f=feedingSite(k),branch=floor((j-1.)/feeders);
+    vec3 strand=filament(k,branch==0.?y:branch*.2);
+    if(branch>0.){
+     float wave=.8*b-2.4*k+3.36*branch-3.8*y;
+     strand+=y*vec3(.125*cos(wave),-.107+.044*sin(wave),.115*sin(wave));
+    }
+    p=stem(f)+socket(f)*strand;
+    // Open a narrow ribbon across the view so the curtain stays legible
+    // even where the stem turns away from the camera.
+    vec3 right=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0])*mat3(modelMatrix);
+    float width=branch==0.?.032*(1.-.67*y):.013*(1.-.48*y);
+    p+=right*(position.x-.5)*width;
    }
   #elif ORGAN==7
    // Ciliated planula with an asymmetric, gently curving long axis.
@@ -193,6 +255,7 @@ function gelatin(U,common){
  }`;
  const fragment=`
  uniform float t,ping,echo,depth,floorGap,fader,beat;
+ ${colony}
  varying vec3 W,coord;
  const float tau=6.2831853;
  float gleam(float x,float thin){
@@ -241,9 +304,46 @@ function gelatin(U,common){
    hot=row*(.95+.92*beat)+.19*gleam(coord.x*8.+.5,.045);
    alpha=.11+.54*rim+.86*row;
   #elif ORGAN==5
-   col=mix(vec3(.28,.72,.97),vec3(1.,.34,.42),step(25.,j));
-   hot=.33+.72*gleam(y-.78,.085)+.42*cos(4.*t-.28*j);
-   alpha=.58+.38*rim;
+   if(j==0.){
+    float cap=1.-smoothstep(.18,.43,y);
+    col=mix(vec3(.49,.86,.91),vec3(.98,.36,.17),cap);
+    alpha=.37+.48*rim+.31*cap;
+   }else if(abs(j)<=bells){
+    float edge=smoothstep(.84,.99,y);
+    if(j<0.){
+     // Four radial canals curve into a ring just inside the velum.
+     float canal=gleam(4.*coord.x+.2*sin(6.*y),.079);
+     float ring=gleam(y-.89,.045);
+     float jet=.5+.5*cos(beat*2.4+.63*j-.81*y);
+     float tissue=max(canal,ring);
+     col=mix(vec3(.15,.46,.59),vec3(.52,.98,.93),tissue);
+     col+=vec3(.48,.16,.08)*(1.-smoothstep(.0,.28,y));
+     alpha=.27+.24*rim+(.34+.14*jet)*tissue;
+    }else{
+     float ridge=gleam(4.*coord.x+.5,.095);
+     col=mix(vec3(.14,.55,.68),vec3(.64,.92,.95),max(edge,rim));
+     alpha=.15+.33*rim+.33*edge+.11*ridge;
+    }
+   }else if(j<=bells+feeders){
+    float stomach=sin(3.14159*y);
+    col=mix(vec3(.95,.61,.33),vec3(.86,.17,.14),stomach*stomach);
+    alpha=.54+.23*rim;
+   }else{
+    float edge=smoothstep(.55,.97,abs(coord.x*2.-1.));
+    float vein=gleam(coord.x-.5,.037);
+    col=mix(vec3(.09,.53,.66),vec3(.52,.88,.88),max(rim,edge));
+    alpha=.25+.3*edge+.26*rim+.26*vein;
+   }
+  #elif ORGAN==6
+   if(j==0.){
+    col=vec3(.43,.82,.83);
+    alpha=.59+.16*rim;
+   }else{
+    float branch=step(feeders+.5,j);
+    float tip=branch*smoothstep(.68,.86,y);
+    col=mix(vec3(.23,.79,.84),vec3(.99,.5,.23),tip);
+    alpha=.63-.36*y+.37*tip;
+   }
   #elif ORGAN==7
    col=mix(vec3(.3,.12,.2),vec3(1.,.72,.41),y);
    hot=.38*gleam(24.*coord.x+.26*sin(beat+y*18.),.22)+.68*rim;
@@ -265,33 +365,42 @@ function gelatin(U,common){
    alpha=(ORGAN==10?.17:.46)+.31*rim+.5*canal+.6*jewel;
   #elif ORGAN==11 || ORGAN==13
    col=vec3(.84,.18,.36);hot=.5;alpha=.69*(1.-y*.83);
-  #else
-   col=vec3(.07,.76,.94);hot=.46;alpha=.55*(1.-y*.83);
   #endif
+  #if ORGAN==5 || ORGAN==6
+  vec3 glint=vec3(.15,.4,.47)*(.48*rim+.71*wake+.3*echo);
+  lift=.65+.35*lift;
+  float falloff=exp(-.035*max(0.,length(W-cameraPosition)-11.));
+  #else
   vec3 glint=spectral*(hot+.81*rim)+vec3(.18,.73,1.)*(.48*rim+wake*(.4+hot)+.26*echo);
   float falloff=exp(-.052*max(0.,length(W-cameraPosition)-9.));
+  #endif
   float d=length(W-cameraPosition);
   gl_FragColor=vec4(col*lift+glint,fader*smoothstep(.52,2.4,d)*smoothstep(.32,1.1,W.y+floorGap)*clamp((alpha+.22*wake)*falloff,0.,1.)*smoothstep(0.,.28,depth-W.y));
  }`;
 
- function cloth(organ,n,m,num){
+ function cloth(organ,n,m,num,...patches){
   const g=new T.BufferGeometry(),vertices=[],indices=[];
-  for(let j=0;j<num;j++)for(let a=0;a<=m;a++)for(let b=0;b<=n;b++){
-   const k=vertices.length/3;
-   vertices.push(b/n,a/m,organ===6&&num>1?j+1:j);
-   if(a*b)indices.push(k,k-n-1,k-1,k-1,k-n-1,k-n-2)
+  // Disjoint organ ranges share one indexed draw and one skeleton.
+  for(const [across,along,count,first=0] of [[n,m,num],...patches]){
+   for(let j=0;j<count;j++)for(let a=0;a<=along;a++)for(let b=0;b<=across;b++){
+    const k=vertices.length/3;
+    vertices.push(b/across,a/along,first+j);
+    if(a*b)indices.push(k,k-across-1,k-1,k-1,k-across-1,k-across-2)
+   }
   }
   g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   g.setIndex(indices);
   const material=new T.ShaderMaterial({uniforms:U,transparent:true,side:T.DoubleSide,depthWrite:false,defines:{ORGAN:organ},
-   blending:organ<2?T.NormalBlending:T.AdditiveBlending,vertexShader:vertex,fragmentShader:fragment});
+   blending:organ<2||organ===5||organ===6?T.NormalBlending:T.AdditiveBlending,vertexShader:vertex,fragmentShader:fragment});
   material.forceSinglePass=organ>1;
   const mesh=new T.Mesh(g,material);mesh.frustumCulled=false;return mesh
  }
  // Shared immutable geometry, independent uniforms. Lazily instantiate only
  // the morphs encountered. Disappearing drifters return to a bounded pool.
  const specs=[[[1,21,105,4],[0,144,41,1]],[[3,1,68,22],[2,118,35,1]],[[4,84,42,1]],
-  [[6,6,240,1],[6,1,19,108],[5,10,8,241]],[[7,36,21,1]],[[8,144,18,1]],[[9,96,28,1]],
+  [[6,6,240,1,[1,20,feeders,1],[1,4,4*feeders,1+feeders]],
+   [5,16,12,1,[10,8,bells,-bells],[16,12,bells,1],[7,6,feeders,1+bells],[4,4,2*feeders,1+bells+feeders]]],
+  [[7,36,21,1]],[[8,144,18,1]],[[9,96,28,1]],
   [[10,96,28,1],[11,2,24,32]],[[12,96,24,1],[13,2,17,48]]];
  const templates=[],pools=forms.map(()=>[]),count=new Uint8Array(forms.length);
  function body(i,k){

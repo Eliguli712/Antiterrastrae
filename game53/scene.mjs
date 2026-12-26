@@ -1,3 +1,4 @@
+import {createPlates} from './echo-plates.mjs';
 import {director} from './director.mjs';
 import {otherPods} from './visitors.mjs';
 import {sectionLight} from './illumination.mjs';
@@ -556,7 +557,7 @@ export function createScene(canvas,{master=false}={}){
  U.windSea={value:new T.Vector4(1,0,.12,.24)};
  U.stormBand={value:new T.Vector4()};U.waterDrift={value:new T.Vector4()};
  U.swellPhases={value:new T.Vector3()};U.cloak={value:0};
- U.sourceBuoy={value:v3()};U.scanRadius={value:-8};U.crawl={value:0};Object.assign(U,poseUniforms(U));
+ U.lattice={value:v3()};U.sourceBuoy={value:v3()};U.scanRadius={value:-8};U.crawl={value:0};Object.assign(U,poseUniforms(U));
  let seed=3441;const random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
  const animal=makeOrca(U),reef=makeReef(U),shoal=createShoal(U,random,common),forest=createGarden(U,random,common),past=ancestralShoal(U,common),wake=traces(U,common);
  const lens=refraction(U,renderer,common),updateLens=createVentField(U);
@@ -637,6 +638,7 @@ export function createScene(canvas,{master=false}={}){
  U.stir={value:0};
 
  const banks=grove(U);scene.add(banks.group);
+ const plates=createPlates(U);scene.add(plates.group);
  const biome=createBiome(U,common);scene.add(biome.group);
  const plankton=livingLight(U,random);scene.add(plankton);
  const efflux=wakeAndEcho(U,animal,paddle,curve,dorsal);scene.add(efflux.group);
@@ -854,10 +856,18 @@ export function createScene(canvas,{master=false}={}){
   }
   if(view!==2&&s.follow&&school[s.targetMember]?.obj.visible)focus.lerp(school[s.targetMember].obj.position,.40);
   if(duel&&view!==2){
-   const az=s.orbit?.[0]||0,el=clamp(s.orbit?.[1]||.08,-.3,.75);
-   const dist=Math.max(17.9,40/camera.aspect)*(1+.04*Math.sin(time*1.4));
+   const close=s.duelLens,span=close?efflux.opponentLength(b.rigId):0;
+   const bearing=close?Math.atan2(b.z,b.x):0;
+   const az=(s.orbit?.[0]||0)-bearing,el=clamp(s.orbit?.[1]??.08,-.3,.75);
+   // Keep the broadside clear of the control rail at both hull scales.
+   // The shoal keeps swimming while the lens isolates this subject.
+   if(close)shoal.mesh.visible=false;
+   const narrow=clamp((1.3-camera.aspect)*1.6,0,1);
+   const offset=span*(.095+.085*narrow);
+   const dist=close?span*Math.max(.91,(1.77+.12*narrow)/camera.aspect):Math.max(17.9,40/camera.aspect)*(1+.04*Math.sin(time*1.4));
    const mix=s.encounterBlend??1;
-   const centre=v3(s.encounter.x*.51,.46+.25*s.encounter.y,.41*s.encounter.z);
+   const centre=close?v3(b.x+offset*Math.cos(bearing),b.y-span*(.037+.043*narrow),b.z+offset*Math.sin(bearing))
+    :v3(b.x*.51,.46+.25*b.y,.41*b.z);
    focus.lerp(centre,mix);
    eye.lerp(v3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(dist).add(centre),mix);
   }
@@ -892,7 +902,7 @@ export function createScene(canvas,{master=false}={}){
   updateLens(s,world.vents,camera,head,profile);
   echoes(s,head,camera);
   const dissolve=clamp(s.melt??Math.max(.81*mode,.71*(s.blur||0),.62*s.lensField.absorb),0,1);
-  U.melt.value=dissolve*(reduced.matches?.36:1.);
+  U.melt.value=dissolve*(reduced.matches?.36:1.)*(duel&&U.scanRadius.value>=0?.17:1.);
   if(inspecting){U.melt.value=0;U.aperture.value.w=0}
   const climate=lens.weather(s,dt,reduced.matches);
   density=master?1:clamp(density+(dt>0.034?-.016:dt<.021?.006:0),.48,1);
@@ -922,6 +932,14 @@ export function createScene(canvas,{master=false}={}){
   U.edgeBloom.value=reduced.matches?0:duel?.82:s.dashing?.65:s.flowView?.52:.12;
   U.focusDistance.value=s.focalMetres||0;
   canvas.dataset.pod=String(s.eco.pod.length+1);
+  const weave=s.weave;
+  const grid=weave?.grid||0;
+  const lag=1-Math.exp(-dt*2.2);
+  U.lattice.value.x+=(grid-U.lattice.value.x)*lag;
+  U.lattice.value.y+=((weave?.fall||0)-U.lattice.value.y)*lag;
+  U.lattice.value.z+=((weave?.signal||0)-U.lattice.value.z)*lag;
+  if(anatomy?.group.visible)canvas.dataset.surface=JSON.stringify(anatomy.group.userData);
+  plates.update(s,dt,camera);
   lens.draw(scene,camera,dt,!inspecting&&!reduced.matches&&Boolean(s.persistLight||dissolve>.025));
  }
  function poreScreen(){
