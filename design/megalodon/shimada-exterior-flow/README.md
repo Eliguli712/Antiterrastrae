@@ -6,7 +6,18 @@ The reference case uses a 0.8 m/s uniform inflow, a zero-gauge pressure outlet, 
 
 OpenFOAM writes velocity `U` in m/s and kinematic pressure `p` in m²/s². Multiply `p` by 1,024.8 kg/m³ to obtain gauge pressure relative to the outlet. This case omits hydrostatic head. Use the coarse run to inspect mesh quality, wall y+, drag histories and residuals. A publishable field requires sensitivity checks for grid refinement, domain size and near-wall resolution.
 
-## Geometry checks and Torch
+## Certified exterior
+
+Autorefinement in CGAL splits intersecting facets. A winding test retains the solid boundary, and the four inverted enclosed cavity shells are omitted. The result is one closed and consistently oriented body with 82,282 exterior triangles, including 79,158 unchanged faces from the source. Eight vertices at four coincident tail links were shifted by up to approximately 9.27 µm per vertex on the 21.4 m model. The source bounding coordinates are preserved.
+
+On Torch, OpenFOAM independently passed both closure and self-intersection checks for this surface. Gmsh retained it exactly in a 301,777-tetrahedron exterior grid. That grid failed OpenFOAM volume-quality checks despite having positive tetrahedra, so the mesh and solver convergence are checked separately from the surface repair. The audit identifies the precise shell submitted to Torch.
+
+- [Full-resolution exterior audit](native-exterior-audit.json)
+- [Exact-wall tetrahedral grid audit](shimada-native-coarse.json)
+- [CGAL intersection code](resolve_shark_exterior.cpp) and [surface audit driver](certify_exterior.py)
+- [Gmsh exterior meshing script](build_exterior_tets.py)
+
+## Earlier geometry diagnostics
 
 The source has 82,328 triangles, 20 open edges and 12 nonmanifold edges. A local repair closed the surface, with 1,257 triangles still participating in proper self-intersections. A broader repair retained 77,773 original triangles, produced a watertight 78,536-triangle shell with no proper self-intersections in MeshFix, and reduced surface area by 1.37%. This version is suitable for the coarse workflow diagnostic. Confirm independent closure and intersection results with OpenFOAM’s `surfaceCheck`.
 

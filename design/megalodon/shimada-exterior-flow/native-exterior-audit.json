@@ -1,0 +1,43 @@
+{
+  "source": "https://raw.githubusercontent.com/Eliguli712/fea_megalodon/8b905d2c0ea21bce1acdc407069a59f367214227/applied_forces/base_megalodon.obj",
+  "source_sha256": "f48921ca832eca8c2b7751c5d6fe16e5f3b2624210ac0cf0120bc01347202134",
+  "source_object": "bodymesh",
+  "source_triangles": 82328,
+  "exterior_triangles": 82282,
+  "unchanged_original_triangles": 79158,
+  "isolated_internal_shells_filled": 4,
+  "surface_decimation": false,
+  "length_m": 21.4,
+  "caudal_seam_max_vertex_shift_m": 9.267417971333623e-06,
+  "source_exterior_bounds_change_source_units": 0.0,
+  "body_volume_m3": 105.97524260465617,
+  "surface_area_m2": 230.77835603059356,
+  "geometry": {
+    "vertices": 41113,
+    "faces": 82282,
+    "edges": 123423,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "surface_area": 268.70612992366864,
+    "signed_volume": 133.14601339766156,
+    "bounds_xyz": [
+      [
+        -5.045911,
+        -2.24038,
+        -19.093588
+      ],
+      [
+        5.098209,
+        4.865363,
+        3.998065
+      ]
+    ],
+    "length_source_units": 23.091653
+  },
+  "surface_sha256": "0819b3d9a492975e7ccf6f8c7aaca9b319f1a5a4ee322c8a469d8386bdeea629"
+}

@@ -1,0 +1,7 @@
+{
+  "surface_faces_exact": 82282,
+  "tetrahedra": 301777,
+  "minimum_signed_inverse_condition_number": 1.5173745966399396e-06,
+  "wall_vertex_max_deviation_m": 0.0,
+  "grid_factor": 0.8
+}
