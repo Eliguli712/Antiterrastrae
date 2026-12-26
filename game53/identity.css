@@ -321,14 +321,14 @@ body[data-guidance=off] #huntDock:not(:has(#huntStop:not([hidden]))){display:non
 #ringRead,#loomClock{position:absolute;top:0;left:0}
 #loomClock{right:0;left:auto}
 #loomLegend{position:absolute;bottom:0;display:flex;width:100%;justify-content:space-between}
-.loomDesk{display:grid;gap:11px;margin-top:16px}
+.loomDesk{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:11px;margin-top:16px;overflow-wrap:anywhere}
 .loomPair{justify-content:space-between;gap:18px}
 #loomCells{width:49%;aspect-ratio:1;cursor:crosshair}
 .loomPair>div{flex:1;min-width:0}
 #loomScope{display:block;width:100%;height:40px}
 #loom .loomPair label{display:block;margin:3px 0;font-size:14px;color:#d3e6ec;line-height:1.45}
 #loom .loomPair input{accent-color:#9de5d6;width:auto}
-#loom .loomRow>*{flex:1;padding:7px;min-width:0}
+#loom .loomRow>:is(button:not(.x),select){flex:1;padding:7px;min-width:0;white-space:normal;overflow-wrap:anywhere}
 #loomHint,#loomStory p{font-size:14px;line-height:1.57;color:#c7e2e3;margin:0;letter-spacing:.025em}
 #loomProof{color:#ffcca1}
 #loomStory{padding:10px 0;border-top:1px solid #8dd3db44}
@@ -354,3 +354,19 @@ body[data-guidance=off] #huntDock:not(:has(#huntStop:not([hidden]))){display:non
 #primeControls p{margin:7px 0 0;font:12px/1.45 system-ui;color:#a8c8d1}
 #primeSite{font:13px ui-monospace,monospace;color:#ffdda0;white-space:nowrap}
 @media(max-width:900px){#loom #primeControls :is(button,select){padding:5px;font-size:12px}#primeSite{font-size:11px}#primeControls>div{flex-wrap:wrap}#loom #primeWhale{min-width:82px}}
+@media(max-width:1000px){
+ #loom .loomRow>:is(button:not(.x),select){font-size:12px;padding:6px 3px}
+ #loom .loomRow #loomCut{flex:1.26}
+ #loomProof{font-size:11px;white-space:normal;word-spacing:.12em}
+ #loom .loomPair label{font-size:12px}
+ .loomPair{gap:10px}
+}
+@media(max-width:360px),(min-width:741px) and (max-width:1060px){
+ #primeControls>div{display:grid;grid-template-columns:1fr 1fr}
+ #primeSite{text-align:center}
+ #loom .loomRow:has(#loomSpeed){display:grid;grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:360px){#loom nav button:not(.x){padding:5px 2px;font-size:12px}}
+@media(max-width:440px),(min-width:741px) and (max-width:1100px){
+ :lang(de) #loom .loomRow:has(#loomSpeed){display:grid;grid-template-columns:repeat(2,1fr)}
+}
