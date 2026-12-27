@@ -18,6 +18,7 @@ const cacheStatus = dialog.querySelector('.study-entry-cache');
 const enter = dialog.querySelector('.study-entry-enter');
 const preview = dialog.querySelector('.study-entry-preview');
 const retry = dialog.querySelector('.study-entry-retry');
+const session = dialog.querySelector('.study-entry-session');
 const format = new Intl.NumberFormat();
 const surfaceFaces = 74293846;
 const target = '#whole-tooth-3d';
@@ -55,6 +56,7 @@ function showState(state, message, retryLabel = '') {
   if (status.textContent !== message) status.textContent = message;
   enter.disabled = state !== 'ready';
   retry.hidden = !retryLabel;
+  session.hidden = state !== 'storage';
   if (retryLabel && retry.textContent !== retryLabel) retry.textContent = retryLabel;
 }
 
@@ -144,6 +146,13 @@ const frame=document.querySelector('#whole-tooth-3d .whole-tooth-launch iframe')
 let nativeState=null;
 let loadingNative=false;
 let legacyApp;
+let pendingNativeCommand;
+function sendNativeCommand(type) {
+  pendingNativeCommand=type;
+  if (!nativeState || !frame?.contentWindow) return;
+  frame.contentWindow.postMessage({type},location.origin);
+  pendingNativeCommand=undefined;
+}
 function bootLegacy() {
   document.documentElement.dataset.nativeLegacyPreview=String(!legacyEntry);
   legacyApp??=import('./native-app-r15.js?v=46').catch(error=>{
@@ -170,7 +179,7 @@ function openNativeStudy() {
     if(parameters.get('storage')==='session') url.searchParams.set('storage','session');
     frame.src=url.href;
   }
-  else if(nativeState?.preview) frame.contentWindow.postMessage({type:'whole-tooth-prepare'},location.origin);
+  else if(nativeState?.preview || pendingNativeCommand==='whole-tooth-preview') sendNativeCommand('whole-tooth-prepare');
   else if(nativeState) showNativeState(nativeState);
   frame.hidden=false;
 }
@@ -181,7 +190,9 @@ function showNativeState(message) {
     goToStudy();
     return;
   }
-  if(message.phase==='error') {
+  if(message.phase==='storage') {
+    showState('storage',message.status,'Retry device cache');
+  } else if(message.phase==='error') {
     showState('paused',message.status,'Retry full preparation');
   } else if(message.phase==='ready') {
     setProgress(100);
@@ -200,6 +211,7 @@ window.addEventListener('message',event=>{
   if (event.origin!==location.origin||event.source!==frame?.contentWindow||event.data?.type!=='whole-tooth-preload') return;
   const message=event.data;
   nativeState=message;
+  if (pendingNativeCommand) sendNativeCommand(pendingNativeCommand);
   if(!loadingNative||!dialog.open)return;
   showNativeState(message);
 });
@@ -242,12 +254,18 @@ for (const link of document.querySelectorAll('[data-native-study-entry]')) {
 }
 enter.addEventListener('click', goToStudy);
 preview.addEventListener('click',()=>{
-  if(loadingNative) frame?.contentWindow.postMessage({type:'whole-tooth-preview'},location.origin);
+  if(loadingNative) sendNativeCommand('whole-tooth-preview');
   goToStudy();
+});
+session.addEventListener('click',()=>{
+  if(!loadingNative || !frame?.contentWindow) return;
+  showState('loading','Preparing the surface for this session…');
+  sendNativeCommand('whole-tooth-session');
 });
 retry.addEventListener('click', () => {
   if(loadingNative && frame) {
     nativeState=null;
+    pendingNativeCommand=undefined;
     setProgress(0);
     showState('loading','Reusing all verified assets and retrying missing bundles…');
     frame.src=frame.src;
@@ -264,7 +282,7 @@ retry.addEventListener('click', () => {
   location.reload();
 });
 function dismissStudy() {
-  if(loadingNative && nativeState?.phase!=='ready') frame?.contentWindow.postMessage({type:'whole-tooth-preview'},location.origin);
+  if(loadingNative && nativeState?.phase!=='ready') sendNativeCommand('whole-tooth-preview');
   dialog.close();
   bootLegacy();
 }

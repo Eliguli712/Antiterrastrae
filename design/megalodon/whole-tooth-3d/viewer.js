@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { readSurfaceBundle, SOLVER_ORIGIN_XYZ } from './surface-bundles.js';
-import { readVerifiedAsset, preloadVerifiedAssets, useSessionAssets } from './asset-cache.js';
-import { preloadInventory, readViewerCatalogue, readViewerJSON } from './viewer-data.js';
+import { activateVerifiedPublication, catalogueChanged, readVerifiedPublication, readVerifiedAsset, preloadVerifiedAssets, useSessionAssets } from './asset-cache.js';
+import { preloadInventory, readViewerCatalogue, readViewerInventory, readViewerJSON } from './viewer-data.js';
 import { readSurfaceStress, validateSurfaceStress } from './surface-stress.js';
 import { readStressPlane, readCropStress, readStressSurface, validateStressCuts, validateStressManifest } from './stress-voxels.js';
 import { LOG_STRESS_TICKS_MPA, logStressFraction, logStressGradient, stressMPaAtBin } from './log-stress-palette.js';
@@ -21,10 +21,11 @@ const stressAxes = {
 };
 const sliceIndices={x:317,y:951,z:1194};
 let sliceTimer;
-let catalogue;
 const embedded=window.parent!==window;
 let sessionOnly=new URLSearchParams(location.search).get('storage')==='session';
 if(sessionOnly) useSessionAssets();
+const savedPublication=sessionOnly?null:await readVerifiedPublication();
+let catalogue=savedPublication?.catalogue;
 const palette = await fetchJSON('assets/palette.json').catch(failStartup);
 const names = Intl.NumberFormat('en-US');
 const layers = {
@@ -693,6 +694,30 @@ let prepController;
 let dataReady=false;
 let previewRequested=false;
 let restoring=false;
+let preparingSurface=false;
+let storageError=false;
+let renewal;
+function cacheNotice(message) {
+  const notice=$('cache-notice');
+  notice.textContent=message;
+  notice.hidden=!message;
+}
+function renewSavedPublication() {
+  if (!savedPublication || sessionOnly || renewal) return;
+  renewal=(async()=>{
+    const latest=await readViewerCatalogue();
+    if (!latest || !catalogueChanged(savedPublication.catalogue,latest)) return;
+    cacheNotice('Saving updated datasets while you inspect the saved release…');
+    const assets=await readViewerInventory(latest,gridXYZ);
+    const result=await preloadVerifiedAssets(assets,{concurrency:2,requireStorage:true});
+    const active=await activateVerifiedPublication(latest,result,savedPublication.version);
+    cacheNotice(active?'The updated dataset is saved for your next visit.':'This viewer is using its saved dataset.');
+  })().catch(error=>{
+    cacheNotice(error.name==='AssetStorageError'
+      ?'The device has insufficient storage for this update. Your saved dataset remains available.'
+      :'The update could not be saved. Your saved dataset remains available.');
+  });
+}
 function notifyParent(phase,status,done=0,total=1,preview=false,stage='startup') {
   if(embedded) window.parent.postMessage({type:'whole-tooth-preload',phase,status,done,total,preview,stage},location.origin);
 }
@@ -704,51 +729,60 @@ function progress(status,done,total,stage='startup') {
   $('preload-status').textContent=status;
   $('preload-progress').max=Math.max(total,1);
   $('preload-progress').value=done;
-  notifyParent('loading',status,done,total,false,stage);
+  if(previewRequested) cacheNotice(status);
+  else notifyParent('loading',status,done,total,false,stage);
 }
 function preloadError(error) {
+  storageError=error.name==='AssetStorageError';
+  if(previewRequested){
+    cacheNotice(error.message);
+    return;
+  }
   if (!preloadDialog.open) preloadDialog.showModal();
   $('preload-status').textContent=error.message;
   $('preload-retry').hidden=false;
-  notifyParent('error',error.message);
+  notifyParent(storageError?'storage':'error',error.message);
 }
 async function prepareFullViewer() {
-  if (!dataReady) return;
-  if (!preloadDialog.open) preloadDialog.showModal();
-  prepController?.abort();
+  if (!dataReady || prepController && !prepController.signal.aborted) return;
+  if (!previewRequested&&!preloadDialog.open) preloadDialog.showModal();
   const request=new AbortController();
   prepController=request;
   const signal=request.signal;
   $('preload-retry').hidden=true;
   let persistent=false;
   restoring=false;
+  storageError=false;
   try {
     progress('Checking the complete on-device dataset…',0,1);
     if(!state.mappedStress||!state.cutStress||!state.boundaries) throw new Error('Some verified layer manifests could not be prepared. Retry or open the lightweight overview.');
     if(!sessionOnly) {
       const assets=preloadInventory(state,catalogue);
-      try {
-        const result=await preloadVerifiedAssets(assets,{signal,concurrency:3,requireStorage:true,onProgress:info=>{
-          progress(`Verified ${number(info.done)} / ${number(info.total)} data assets · ${number(Math.round(info.cachedBytes/1048576))} MiB reused`,info.bytes,info.totalBytes,'assets');
-        }});
-        signal.throwIfAborted();
-        persistent=result.persistent;
-        restoring=persistent && result.total>0 && result.cacheHits===result.total;
-        if (restoring) {
-          // Inventory and all content keys match. Don't block the cached
-          // overview on a fresh WebGL context's upload of 74M triangles.
-          preloadDialog.close();
-          announce('Opening saved geometry…');
-          notifyParent('restoring','Opening saved geometry…');
-        }
-      } catch (error) {
-        if(error.name!=='AssetStorageError') throw error;
-        sessionOnly=true;
-        useSessionAssets();
+      const result=await preloadVerifiedAssets(assets,{signal,concurrency:3,requireStorage:true,onProgress:info=>{
+        progress(`Verified ${number(info.done)} / ${number(info.total)} data assets · ${number(Math.round(info.cachedBytes/1048576))} MiB reused`,info.bytes,info.totalBytes,'assets');
+      }});
+      signal.throwIfAborted();
+      if(!result.persistent) throw Object.assign(new Error('The device could not retain the complete cache.'),{name:'AssetStorageError'});
+      persistent=true;
+      if(!savedPublication) await activateVerifiedPublication(catalogue,result);
+      if(previewRequested) {
+        cacheNotice('Complete dataset saved on this device.');
+        renewSavedPublication();
+        return;
+      }
+      restoring=result.total>0 && result.cacheHits===result.total;
+      if (restoring) {
+        // A fresh WebGL context reconstructs GPU buffers from the saved bytes.
+        preloadDialog.close();
+        announce('Opening saved geometry…');
+        notifyParent('restoring','Opening saved geometry…');
+        renewSavedPublication();
       }
     }
+    if(previewRequested) return;
     if(sessionOnly) $('preload-storage').textContent='The original surface will load for this session. Exact cuts will stream as needed.';
     if (!restoring) progress('Preparing the original mesh and solver colors…',0,state.surface.triangles,'surface');
+    preparingSurface=true;
     await buildExactSurface(signal,faces=>{
       if (restoring) announce(`Restoring saved geometry · ${Math.floor(100*faces/state.surface.triangles)}%`);
       else progress(`Preparing original geometry · ${number(faces)} of ${number(state.surface.triangles)} faces`,faces,state.surface.triangles,'surface');
@@ -758,32 +792,43 @@ async function prepareFullViewer() {
     const report=mapped+(restoring?'Loaded from this browser’s saved dataset.':persistent?'Complete dataset saved on this device.':'Exact cuts may stream for this session.');
     announce(report);
     closePreload(report,false);
+    renewSavedPublication();
   } catch(error) {
     if(!signal.aborted) preloadError(error);
   } finally {
-    if(prepController===request) restoring=false;
+    if(prepController===request){
+      prepController=null;
+      preparingSurface=false;
+      restoring=false;
+    }
   }
 }
 $('preload-retry').addEventListener('click',()=>{
-  if(!dataReady || renderer.getContext().isContextLost()) location.reload();
+  if(!dataReady || storageError || renderer.getContext().isContextLost()) location.reload();
   else prepareFullViewer();
 });
-$('preload-session').addEventListener('click',()=>{
+function chooseSession(){
+  if(sessionOnly&&!previewRequested) return;
+  prepController?.abort();
   sessionOnly=true;
+  previewRequested=false;
   useSessionAssets();
   if(dataReady) prepareFullViewer();
-});
+}
+$('preload-session').addEventListener('click',chooseSession);
 function chooseOverview(){
+  if(preparingSurface) prepController?.abort();
   restoring=false;
   previewRequested=true;
-  prepController?.abort();
   if(dataReady) closePreload('Lightweight overview selected.',true);
   else progress('Preparing the lightweight overview…',0,1);
+  renewSavedPublication();
 }
 $('preload-preview').addEventListener('click',chooseOverview);
 window.addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==window.parent) return;
   if(event.data?.type==='whole-tooth-preview') chooseOverview();
+  if(event.data?.type==='whole-tooth-session') chooseSession();
   if(event.data?.type==='whole-tooth-prepare') {
     previewRequested=false;
     prepareFullViewer();
@@ -1116,7 +1161,7 @@ try {
   buildShell(); renderLayer(); fit();
   dataReady=true;
   if(previewRequested) closePreload('Lightweight overview selected.',true);
-  else prepareFullViewer();
+  prepareFullViewer();
 } catch(error) {
   $('scene-error').hidden=false;
   $('scene-error').textContent=error.message;

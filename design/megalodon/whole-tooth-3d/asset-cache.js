@@ -3,6 +3,7 @@
 const CACHE_NAME = 'megalodon-native-lossless-r15';
 const VERIFIED_HEADER = 'x-native-source-sha256';
 const DIGEST = /^[0-9a-f]{64}$/;
+const PUBLICATION_KEY = '/design/megalodon/.native-source-r15/whole-tooth-publication';
 const flights = new Map();
 let writesBlocked = false;
 
@@ -46,6 +47,68 @@ async function openCache() {
 
 async function matches(bytes, record) {
   return bytes.byteLength === record.bytes && await digest(bytes) === record.sha256;
+}
+
+async function publicationRecord(cache) {
+  try {
+    return await (await cache.match(PUBLICATION_KEY))?.json();
+  } catch {
+    return null;
+  }
+}
+
+async function hasPublishedObjects(cache,saved) {
+  if (!DIGEST.test(saved?.version) || !saved.catalogue || !Array.isArray(saved.digests) || !saved.digests.length) return false;
+  try {
+    const keys=new Set((await cache.keys()).map(request=>request.url));
+    return keys.has(completeKey(saved.version)) && saved.digests.every(sha256=>DIGEST.test(sha256)&&keys.has(objectKey({sha256})));
+  } catch {
+    return false;
+  }
+}
+
+/** Return the saved release only while the completion marker and its objects exist. */
+export async function readVerifiedPublication() {
+  const cache=await openCache();
+  if (!cache) return null;
+  const saved=await publicationRecord(cache);
+  return await hasPublishedObjects(cache,saved) ? saved : null;
+}
+
+/** Switch the active catalogue only after its complete cache has been committed. */
+export async function activateVerifiedPublication(catalogue, result, previousVersion) {
+  if (!result.persistent || !catalogue || !result.digests.length) return false;
+  const cache=await openCache();
+  if (!cache) return false;
+  const activate=async()=>{
+    try {
+      const previous=await publicationRecord(cache);
+      // Another viewer may have committed a release while this one staged.
+      // An evicted release can be replaced, but a complete one stays active.
+      if (previous?.version!==previousVersion && previous?.version!==result.version &&
+          await hasPublishedObjects(cache,previous)) return false;
+      if (previous?.version===result.version && !catalogueChanged(previous.catalogue,catalogue)) return true;
+      const {version,digests}=result;
+      const publication={version,digests,catalogue};
+      if (!await hasPublishedObjects(cache,publication)) return false;
+      await cache.put(PUBLICATION_KEY,Response.json(publication));
+      void globalThis.navigator?.storage?.persist?.().catch(() => {});
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  return globalThis.navigator?.locks
+    ? navigator.locks.request('native-r15:whole-tooth-publication',activate)
+    : activate();
+}
+
+export function catalogueChanged(current,incoming) {
+  const entries=Object.entries(incoming);
+  return entries.length!==Object.keys(current).length || entries.some(([path,next])=>{
+    const previous=current[path];
+    return previous?.sha256!==next.sha256 || previous?.bytes!==next.bytes;
+  });
 }
 
 async function readSizedBody(response, size, signal) {
@@ -193,6 +256,7 @@ export async function preloadVerifiedAssets(entries, { signal, onProgress, concu
   }
   const assets = Array.from(unique.values());
   const totalBytes = assets.reduce((sum, record) => sum + record.bytes, 0);
+  const digests = assets.map(record=>record.sha256);
   const version = await digest(new TextEncoder().encode(Array.from(unique.keys()).sort().join('\n')));
   let cache, cached;
   if (requireStorage) {
@@ -206,7 +270,7 @@ export async function preloadVerifiedAssets(entries, { signal, onProgress, concu
     if(!missing && cached.has(completeKey(version))) {
       const ready={done:assets.length,total:assets.length,bytes:totalBytes,totalBytes,cacheHits:assets.length,cachedBytes:totalBytes};
       onProgress?.(ready);
-      return {...ready,version,persistent:true};
+      return {...ready,version,digests,persistent:true};
     }
     const estimate=await globalThis.navigator?.storage?.estimate?.().catch(()=>null);
     if (Number.isFinite(estimate?.quota) && Number.isFinite(estimate?.usage) && estimate.quota-estimate.usage<missing) {
@@ -280,7 +344,7 @@ export async function preloadVerifiedAssets(entries, { signal, onProgress, concu
       }
     }
     controller.signal.throwIfAborted();
-    return { ...progress, version, persistent };
+    return { ...progress, version, digests, persistent };
   } finally {
     signal?.removeEventListener('abort', abort);
   }

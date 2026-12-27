@@ -32,7 +32,7 @@
   <p>Inspect the solved stress of every occupied 18 µm voxel along interactive X, Y and Z cut planes. The palette follows the 0.5–500 MPa logarithmic Turbo scale. All 74,293,846 original faces carry stress sampled from the registered native solve. The first full visit prepares the data for all six layers.</p>
   <details class="whole-tooth-launch">
     <summary><span class="whole-tooth-open-label">Open interactive 3D viewer</span><span class="whole-tooth-close-label">Close interactive 3D viewer</span></summary>
-    <iframe title="Whole-tooth 3D mechanics" data-src="./whole-tooth-3d/viewer.html" width="1280" height="970" hidden></iframe>
+    <iframe title="Whole-tooth 3D mechanics" data-src="./whole-tooth-3d/viewer.html?v=cache-3" width="1280" height="970" hidden></iframe>
     <button type="button" class="whole-tooth-collapse">Close interactive 3D viewer</button>
   </details>
   <p class="batch-downloads">
@@ -651,6 +651,7 @@
   <div class="study-entry-actions">
    <button type="button" class="study-entry-enter" disabled>Enter native study</button>
    <button type="button" class="study-entry-retry" hidden>Retry full 3D</button>
+   <button type="button" class="study-entry-session" hidden>Load for this session</button>
    <button type="button" class="study-entry-preview">Continue with preview</button>
    <a href="?mesh=preview#native-microtubes">Open microtubes and lapis light</a>
    <a href="assets/study-entry/native-study-paper-2026-11-30-loading.mp4" download>Loading animation · MP4</a>
@@ -658,6 +659,6 @@
   </div>
  </div>
 </dialog>
-<script src="native-study-gateway.js?v=30" type="module"></script>
+<script src="native-study-gateway.js?v=31" type="module"></script>
 <script src="image-download.js?v=1" type="module"></script>
 <script src="plane-strain-series.js?v=2" type="module"></script></body></html>
