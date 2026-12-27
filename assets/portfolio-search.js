@@ -6,7 +6,42 @@
   const entries = new Map();
   const visibleLimit = 10;
   const key = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+    .replace(/\b(?:odoncetes?|odontocete|odontoceti)\b/g, 'odontocetes');
+  const google = document.getElementById('google-search');
+  function searchTerms(value) {
+    const phrase = key(value);
+    // Keystrokes stay local. Only the explicit link opens a Google search.
+    if (google) {
+      google.hidden = !phrase;
+      if (phrase) {
+        const url = new URL('https://www.google.com/search');
+        url.searchParams.set('q', phrase + ' (site:liveorca.com OR site:antiterrastrae.app)');
+        google.href = url.href;
+      } else google.removeAttribute('href');
+    }
+    return phrase;
+  }
+
+  const catalogue = document.getElementById('catalogue-search');
+  if (catalogue) {
+    const cards = [...document.querySelectorAll('main a')].map(a => ({
+      a, words: key([a.textContent, a.href, a.dataset.searchTerms].join(' '))
+    }));
+    const filter = () => {
+      const terms = searchTerms(catalogue.value).split(' ');
+      let count = 0;
+      for (const {a, words} of cards) {
+        a.hidden = !terms.every(term => words.includes(term));
+        if (!a.hidden) count++;
+      }
+      document.querySelector('[role="status"]').textContent = count + ' 个页面';
+    };
+    catalogue.addEventListener('input', filter);
+    filter();
+    return;
+  }
+  if (!panel || !query) return;
 
   function add(href, text, category, aliases = '', download = null) {
     const title = text.trim().replace(/\s+/g, ' ');
@@ -19,6 +54,9 @@
     else entries.set(url.href, { href: url.href, title, category, words, download, titleKey: key(title) });
   }
 
+  for (const link of document.querySelectorAll('.entry-game .entry-project')) {
+    add(link.getAttribute('href'), link.querySelector('h2').textContent, 'Game', link.dataset.searchTerms);
+  }
   for (const [selector, category] of [
     ['.exhibit-shortcuts a', 'Exhibit or resource'],
     ['.section-nav a[href^="#"]', 'Portfolio section'],
@@ -41,7 +79,7 @@
   }
 
   function render() {
-    const phrase = key(query.value);
+    const phrase = searchTerms(query.value);
     results.replaceChildren();
     results.hidden = true;
     status.textContent = '';
@@ -79,5 +117,6 @@
     render();
   });
   query.addEventListener('input', render);
+  render();
   panel.hidden = false;
 })();

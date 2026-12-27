@@ -48,7 +48,7 @@ export function perception(voyage,scene,notice,audio,open,active){
   }else{s.pod=!s.pod;notice(s.pod?'鲸群靠近了':'鲸群游向远处');if(s.pod)pulse()}
  }
  const views=['伴游','跟随','感知','环视 · 拖动'];
- function camera(){s.view=(s.view+1)%4;notice(views[s.view]);$('view').textContent=views[s.view].split(' ')[0]}
+ function camera(){s.reefDetail=false;s.view=(s.view+1)%4;notice(views[s.view]);$('view').textContent=views[s.view].split(' ')[0]}
  const branches=[
   ['记忆','丝线','回溯一次','rewind','潮痕','保留上一道航迹的余光'],
   ['神经','方向','发出声呐','echo','双耳','展开回声方向与距离'],

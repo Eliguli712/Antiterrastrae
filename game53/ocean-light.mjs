@@ -149,6 +149,11 @@ export function atmosphere(U,common){
   vec2 light=vec2(.64+.197*sin(angle+.2)+.017*sin(t*.075),1.126);
   vec2 ray=(uv-light)*vec2(aspect,1.);
   float dist=length(ray),fan=ray.x/max(.051,-ray.y);
+  // Resolve the shaft direction in the rotating view, including zoom.
+
+  vec2 angular=(D.xz*L.y-L.xz*D.y);
+  fan=mix(fan,dot(angular,vec2(.88,.47))/sqrt(.12+dot(angular,angular)),.73);
+  dist=mix(dist,length(D-L),.73);
   float r1=noise(vec2(fan*5.3+t*.078,t*.09));
   float r2=noise(vec2(fan*31.+r1*.76+t*.095,t*.08));
   float thin=noise(vec2(fan*99.+r2*.81-t*.11,t*.064));
@@ -176,17 +181,17 @@ export function atmosphere(U,common){
   float strand=noise(vec2((uv.x+.021*y)*33.+travel*.036,t*.067));
   band+=lightColor*pow(strand,8.)*.27*smoothstep(.13,1.,y);
   // Project a rippled surface onto rays travelling up out of the water.
-  float h=max(.01,y-.64);
-  vec2 sea=vec2((uv.x-.50)*aspect/h,1./h)*vec2(2.1,2.45)+vec2(travel*.21,t*.082);
+  float h=max(.016,D.y);
+  vec2 sea=(cameraPosition.xz+D.xz*min(96.,max(.2,depth+.16-cameraPosition.y)/h))*vec2(.23,.29)+vec2(travel*.21,t*.082);
   float r=noise(sea*.69+vec2(t*.2,0.));
   float tex=cloud(sea*1.53+r*1.64+vec2(.11*t,.014*t));
   float reflection=smoothstep(.53,.79,tex)*.65+.3*smoothstep(.66,.84,r);
-  float surface=smoothstep(.69,.957,y)*exp(-depth*.023);
+  float surface=smoothstep(.08,.38,D.y)*exp(-depth*.023);
   band=mix(band,band*(.42+tex*.94)+vec3(.63,.87,.80)*reflection*(.58+glow),surface);
   float fold=1.-smoothstep(.0,.073,abs(tex-.56));
   band+=surface*fold*fold*vec3(.33,.40,.37)*(.45+.65*glow);
   if(D.y>.018&&depth<76.){
-   float reach=max(.1,depth-cameraPosition.y)/D.y;
+   float reach=max(.1,depth+.16-cameraPosition.y)/D.y;
    vec3 sw=wavesAt(cameraPosition.xz+D.xz*reach+vec2(travel,0.)-waterDrift.xy,reach);
    float focusing=smoothstep(.015,.29,dot(D.xz,sw.yz));
    band*=1.+(.36*focusing-.095*sw.x)*surface;
@@ -277,7 +282,7 @@ export function refraction(U,renderer,common){
  viewerOrigin:{value:new T.Vector3()},keep:{value:0},stepXY:{value:new T.Vector2()}},
  vertexShader:quad,fragmentShader:common+`
  varying vec2 q;uniform sampler2D source;uniform vec2 stepXY,hull,spout;
- uniform float aspect,crossing,waterline,breath,keep,angle,focusDistance,edgeBloom,scanRadius,echoReveal;
+ uniform float recall,aspect,crossing,waterline,breath,keep,angle,focusDistance,edgeBloom,scanRadius,echoReveal;
  uniform vec3 viewerOrigin,vent,tail;
  uniform mat3 basis;
  uniform sampler2D linearDepth,historyLight,softLayer;
@@ -301,7 +306,7 @@ export function refraction(U,renderer,common){
   vec2 slope=vec2(taps.y-taps.w,taps.z-taps.x);
   vec2 stepper=stepXY*slope/max(.088,length(slope));
   vec3 soft=.5*(texture2D(source,point+.64*stepper).rgb+texture2D(source,point-.64*stepper).rgb);
-  return mix(base,soft,.56*smoothstep(.055,.25,contrast));
+  return mix(base,soft,.31*smoothstep(.055,.25,contrast));
  }
  vec3 corona(vec2 a,vec3 src,float visible){
   float rad=max(.001,length(a)),tilt=disk.x;
@@ -361,7 +366,7 @@ export function refraction(U,renderer,common){
   c=filterEdge(uv,c,cx,cy);
   if(focusDistance>0.){
    float z=distanceAt(uv);
-   float coc=min(1.,max(0.,abs(1.-focusDistance/max(.1,z))-.17));
+   float coc=clamp(focusDistance/max(.1,z)-1.3,0.,.65);
    vec3 sum=c;float mass=1.;
    for(int i=0;i<15;i++){
     float a=float(i)*2.399963;
@@ -407,11 +412,16 @@ export function refraction(U,renderer,common){
    vec2 seaOrigin=viewerOrigin.xz+vec2(travel,0.)-waterDrift.xy;
    vec3 waveSlope=vec3(0.);
    if(cameraRay.y<-.0001&&optic.x>0.){
-    // One predictor and a corrected intersection, bounded near grazing rays.
-    waveSlope=wavesAt(seaOrigin+cameraRay.xz*min(180.,surfaceAt),surfaceAt);
-    surfaceAt=max(.05,optic.x-waveSlope.x)/(-cameraRay.y);
-    waveSlope=wavesAt(seaOrigin+cameraRay.xz*min(180.,surfaceAt),surfaceAt);
-    surfaceAt=max(.05,optic.x-waveSlope.x)/(-cameraRay.y);
+    // Solve eyeY + v.y*t = wave(eyeXZ + v.xz*t) in camera-depth
+    // units. Cap grazing rays and use the directional derivative to
+    // avoid oscillation at a steep crest.
+    for(int refinement=0;refinement<3;refinement++){
+     if(surfaceAt>180.)break;
+     waveSlope=wavesAt(seaOrigin+cameraRay.xz*surfaceAt,surfaceAt);
+     float residual=optic.x+cameraRay.y*surfaceAt-waveSlope.x;
+     float slope=max(.04,-cameraRay.y+dot(waveSlope.yz,cameraRay.xz));
+     surfaceAt=clamp(surfaceAt+clamp(residual/slope,-.42*surfaceAt,.55*surfaceAt),.001,181.);
+    }
    }
    float eyeZ=distanceAt(uv);
    float underwater=smoothstep(-.10,.09,(eyeZ-surfaceAt)*max(.01,-cameraRay.y));
@@ -510,18 +520,18 @@ export function refraction(U,renderer,common){
    float away=(hull.x-q.x)*side*aspect;
    float band=delta-.009-.063*max(0.,away);
    float crest=abs(band+.011*(ripple-.5));
-   float foam=exp(-crest*76.)*smoothstep(-.04,.04,away)*exp(-away*1.7)*smoothstep(.014,.09,abs(span));
+   float foam=exp(-crest*76.)*smoothstep(-.04,.04,away)*exp(-max(0.,away)*1.7)*smoothstep(.014,.09,abs(span));
    sea+=vec3(.86,.98,.98)*foam*(.12+.78*smoothstep(.39,.75,glitter))*(.38+.62*sun);
    sea+=vec3(.71,.92,.96)*splash*exp(-abs(delta-.058*(1.-splash))*18.)*(.22+.71*glitter);
    sea=mix(sea,tide,wetRay*(.48+.45*(1.-nearBody)));
    float wakeBand=exp(-abs(delta-.006)*111.)*(.12+.36*chopB);
    sea+=vec3(.56,.92,.93)*wakeBand*foamLine;
-   c=mix(c,sea,film*crossing*mix(1.,wetRay,.81*(1.-crawl)));
+   c=mix(c,sea,film*crossing*mix(wetRay,1.,crawl));
    float innerWake=exp(-abs(delta+.007*(glitter-.5))*185.)*(.16+.45*chopA);
    float wakeBow=exp(-abs(away+.02-.055*sin(delta*46.)) * 22.)*exp(-abs(delta)*11.);
    float wakeFluke=exp(-abs((hull.y-q.x)*aspect-.026*sin(delta*41.)) * 13.)*exp(-abs(delta)*8.);
    float feather=.74*innerWake+.61*foamLine*(wakeBow+wakeFluke)+.35*foam;
-   c+=vec3(.71,.95,.90)*crossing*contact*feather;
+   c+=vec3(.71,.95,.90)*crossing*contact*feather*wetRay;
    // A single expanding impact ring stays in the water under a breach.
    vec2 wet=vec2((q.x-hull.y)*aspect,delta*3.07);
    float eruption=exp(-abs(length(wet)-.16-.18*(1.-splash))*43.);
@@ -586,6 +596,13 @@ export function refraction(U,renderer,common){
    c+=.25*lattice.x*grid*mix(vec3(.06,.36,.43),vec3(.71,.87,.93),lattice.z)*crest;
    float grey=lum(c);
    c=mix(c,vec3(smoothstep(.015,.86,grey)),lattice.y);
+  }
+  if(recall>=0.){
+   float silver=1.-smoothstep(.21,.46,recall);
+   float flare=exp(-pow(abs(recall-.115)*16.,2.));
+   vec2 offset=d*.014*smoothstep(.26,.59,recall)*exp(-.9*recall);
+   c.rb=mix(c.rb,vec2(texture2D(source,uv+offset).r,texture2D(source,uv-offset).b),.65*smoothstep(.22,.53,recall)*exp(-recall*.52));
+   c=mix(c,vec3(smoothstep(.008,.79,lum(c))+.23*flare),silver);
   }
   gl_FragColor=vec4(c,1.);
  }`});

@@ -1,0 +1,56 @@
+#hud{--dial:clamp(224px,min(22vw,32vh),282px);--right:max(2vw,env(safe-area-inset-right));--cy:47%}
+#hud #helm.verbs{position:absolute;display:block;width:var(--dial);height:var(--dial);max-height:none;overflow:visible;right:var(--right);top:var(--cy);transform:translateY(-50%);border-radius:100%;background:radial-gradient(circle,#03273777 0 35%,#011a2b65 45%,#03233250 68%,transparent 71%);pointer-events:none;filter:drop-shadow(0 1px 6px #00172244)}
+#bearingDial{width:100%;height:100%;pointer-events:none}
+#hud #helm.verbs button,#hud #navigationStrip button{display:flex;align-items:center;justify-content:center;background:#031f2dbf;color:#e3fffc;border:1px solid #a4decf5c;letter-spacing:.015em;backdrop-filter:none;font:500 11px/1.06 system-ui,sans-serif;touch-action:none;pointer-events:auto}
+#hud #helm.verbs button{position:absolute;width:21%;height:21%;border-radius:100%;transform:translate(-50%,-50%);padding:0;flex-direction:column;gap:2px}
+#hud #helm.verbs #circling{width:31%;height:31%;gap:4px;color:#affae6;border-color:#95e0dcb5;background:#052830bf;font-size:13px}
+#hud #helm.verbs button::before{content:"";width:40%;height:40%;background:currentColor;mask:var(--mark) center / contain no-repeat;-webkit-mask:var(--mark) center / contain no-repeat}
+#hud #helm.verbs button:is(:hover,:active,:focus-visible,[aria-pressed=true]),#hud #navigationStrip button:hover{background:#aaefde;color:#032230;border-color:#e0fffb}
+#navigationStrip{position:absolute;top:calc(var(--cy) + var(--dial) / 2 + 8px);right:var(--right);width:var(--dial);display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+#hud #navigationStrip button{border-radius:22px;padding:7px 12px;line-height:1.25}
+.relic-view #navigationStrip,#navigationStrip button[hidden],#hud #navigationStrip button[hidden],#courseRead:empty{display:none}
+#courseRead{width:100%;white-space:pre-line;font:11px/1.55 Menlo,monospace;text-align:center;color:#c9f8ff;background:#001924ab;border-radius:9px;padding:4px 6px;font-variant-numeric:tabular-nums}
+#courseRead.gradient::after{content:"";display:block;margin:3px auto 0;height:2px;width:80%;background:linear-gradient(90deg,#6b74ff,#10cbe5,#88ffbb,#ffb353,#ef4356)}
+#coats{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:clamp(12px,2.6vh,28px)}
+#gate #coats button{border:1px solid #a8dfe034;border-radius:25px;background:#051c2869;color:#aacbd2;padding:6px 11px;display:flex;align-items:center;gap:6px;font:12px/1.1 system-ui,sans-serif}
+#gate #coats button[aria-pressed=true]{border-color:#9fdedc;color:#e9fffa;background:#144453aa}
+#coats button:before{content:"";height:15px;width:15px;border-radius:50%;background:linear-gradient(148deg,#080f1c 49%,#8694a4 53%,#fffcf6 77%);box-shadow:0 0 0 1px #d0efeb4a}
+#coats [data-coat="1"]:before{background:linear-gradient(138deg,#21344e,#679bb8 54%,#eefbff)}
+#coats [data-coat="2"]:before{background:linear-gradient(138deg,#281619,#a05b40 58%,#fdd89f)}
+#coats [data-coat="3"]:before{background:radial-gradient(circle at 59% 33%,white 3%,transparent 12%),linear-gradient(140deg,#0a123c,#8358c2 48%,#5df4f1)}
+#gate .action{margin-top:clamp(8px,1.7dvh,16px)}
+#immersion{position:fixed;inset:0;pointer-events:none;z-index:6;display:grid;place-items:center;background:radial-gradient(ellipse,transparent,#00182699);opacity:min(1,calc(var(--time,1)*5))}
+#immersion[hidden]{display:none}
+#immersion span{display:grid;place-items:center;color:white;font:italic 44px Georgia,serif;position:relative;width:100px;height:100px;border-radius:50%;background:#03263852}
+#immersion span:before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#caffed calc(100% * var(--time,1)),#fff2 0);-webkit-mask:radial-gradient(closest-side,transparent 94%,#000 97%)}
+#hud.arriving{animation:surface-in 3s forwards}
+@keyframes surface-in{0%,42%{opacity:0}100%{opacity:1}}
+@media(max-width:920px),(max-height:640px){
+ #hud{--dial:clamp(164px,25vw,199px);--cy:48%}
+ #hud #helm.verbs button{font-size:10px;gap:1px}
+ #hud #navigationStrip button{font-size:10px;padding:5px 8px}
+ #courseRead{font-size:10px}
+}
+@media(max-width:660px),(max-height:540px){
+ #hud{--dial:161px;--cy:48%;--right:max(7px,env(safe-area-inset-right))}
+ #hud #helm.verbs button{width:22%;height:22%;font-size:0}
+ #hud #helm.verbs button:before{height:55%;width:55%}
+ #hud #helm.verbs #circling{font-size:11px;gap:0}
+ #hud #helm.verbs #circling::before{height:40%;width:40%}
+ #gate #coats button{font-size:11px;padding:5px 8px}
+}
+@media(max-width:660px) and (orientation:portrait){
+ #hud{--cy:59%}
+ #hud #tip007{top:18%;left:76%;max-width:43%;bottom:auto;line-height:1.45;font-size:10px}
+ #hud:has(#versus:not([hidden])){--cy:34%;--dial:148px}
+ #hud:has(#versus:not([hidden])) #tip007{display:none}
+ #hud:has(#versus:not([hidden])) #courseRead{font-size:9px;padding:2px}
+ #hud:has(#versus:not([hidden])) #navigationStrip{top:calc(var(--cy) + 76px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #hud{--cy:45%;--dial:153px}
+ #courseRead{position:absolute;right:calc(100% + 8px);bottom:0;width:190px}
+ #coats{margin-top:3px}
+}
+html:not(:lang(zh)) #hud #helm.verbs button:not(#circling){font-size:0}
+html:not(:lang(zh)) #hud #helm.verbs button:not(#circling):before{width:52%;height:52%}

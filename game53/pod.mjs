@@ -15,7 +15,7 @@ export function member(i){
  return {x,y,z,vx:0,vy:0,vz:0,role:['scout','flank','herd'][i%3],leap:0,flight:null,launches:0,jumpAt:null,oxygen:100,energy:100,prey:-1,speed:2.9,activity:'巡游'};
 }
 export function count(s){
- if(s.river||s.crawling||s.reserve||s.oxygen<15)return 6;
+ if(s.river||s.crawling||s.beachRun||s.reserve||s.oxygen<15)return 6;
  if(s.hunt)return 12;
  if(s.collect)return 11;
  if(s.depth>=2300)return 6;

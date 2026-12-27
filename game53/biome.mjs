@@ -40,7 +40,7 @@ export function createBiome(U,common){
  for(let i=0;i<70;i++)for(let k=0;k<68;k++)for(let e=0;e<2;e++)positions.push(i,(k+e)/68,i*.61803399%1);
  const trails=new T.BufferGeometry();trails.setAttribute('position',new T.Float32BufferAttribute(positions,3));
  const lines=new T.LineSegments(trails,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
- vertexShader:`uniform vec4 flowScan;uniform float depth,t;varying vec4 tint;
+ vertexShader:`uniform vec4 flowScan;uniform float depth,t,flowEnvelope;varying vec4 tint;
  void main(){
   float k=position.x,h=position.y,a=k*2.39996;
   float x=9.-19.*fract((flowScan.w+k*1.426)/19.)+h*3.45;
@@ -52,7 +52,7 @@ export function createBiome(U,common){
   float m=flowScan.x<1.5?.22+.47*core+.21*flowScan.y:flowScan.x<2.5?.5+.49*dp:.08+.88*abs(spin);
   vec3 dye=mix(vec3(.11,.42,1.),vec3(.04,1.,.77),smoothstep(.06,.55,m));
   dye=mix(dye,vec3(1.,.32,.075),smoothstep(.57,.96,m));
-  tint=vec4(dye,(1.-h*h)*.65*smoothstep(0.,.5,depth-p.y)*(1.-smoothstep(5.,8.8,abs(x))));
+  tint=vec4(dye,flowEnvelope*(1.-h*h)*.41*smoothstep(0.,.5,depth-p.y)*(1.-smoothstep(5.,8.8,abs(x))));
   gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
  }`,fragmentShader:`varying vec4 tint;void main(){gl_FragColor=tint;}`}));
  lines.frustumCulled=false;group.add(lines);
@@ -61,8 +61,8 @@ export function createBiome(U,common){
   arches.visible=!s.crawling&&!s.river&&s.depth>4&&s.depth<72&&(s.shelf||s.kelp>.4);
   arches.position.set(-Math.sin(d*.05)*4,-U.floorGap.value-.2,0);
   jellies.update(s,t);
-  lines.visible=s.finActive===true&&!!s.flowView&&(s.flowView!==3||s.turbulent!==false);
-  if(lines.visible)U.flowScan.value.set(s.flowView,Math.min(1,s.speed/10),s.shearProxy??.38,+d*.75);
+  lines.visible=U.flowEnvelope.value>.004&&(s.flowView!==3||s.turbulent!==false);
+  if(lines.visible)U.flowScan.value.set(s.flowView||U.flowScan.value.x,Math.min(1,s.speed/10),s.shearProxy??.38,+d*.75);
  }
  return {group,update,drifters:jellies.group}
 }

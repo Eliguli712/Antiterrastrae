@@ -1,3 +1,6 @@
+import {trimFlukes,swimYaw} from './swim-pose.mjs';
+import {coralShelf} from './coral-shelf.mjs';
+import {fluidTunnel} from './current-tunnel.mjs';
 import {createPlates} from './echo-plates.mjs';
 import {director} from './director.mjs';
 import {otherPods} from './visitors.mjs';
@@ -29,6 +32,7 @@ const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const common=`
 uniform float t,travel,depth,echo,drift,shade,sun,deep,ping,hit,viewAngle,crystals;
 uniform float rift,gravity,shore,splash,crawl;
+uniform vec4 strandFrame;
 uniform float melt,emerge,airHeight;
 uniform vec2 optic;
 uniform vec4 oceanProfile,aperture,disk;
@@ -155,7 +159,7 @@ const whaleVert=`
   gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
  }`;
 const whaleFrag=common+sectionLight+`
- uniform float coatSeed,clearView;
+ uniform float coatSeed,clearView,coatStyle,spirit;
  uniform float portrait,part,skin,crossing,podFade,ancient,echoReveal;
  vec2 gradAt(vec2 q){float a=hash(q)*6.2831853;return vec2(cos(a),sin(a));}
  float perlin(vec2 q){
@@ -215,6 +219,12 @@ varying vec3 p,n,w;
   float striae=noise(vec2(x*6.8,(p.y+.34*z+.09*sin(x*2.))*88.));
   vec3 c=mix(dark,vec3(.345,.512,.546),saddle*(.62+.24*striae));
   c=mix(c,mix(vec3(.325,.574,.631),vec3(.965,.995,.963),.31*lit+.69*top),pale);
+  if(coatStyle>.5&&coatStyle<2.5){
+   vec3 base=coatStyle<1.5?vec3(.145,.294,.396):vec3(.20,.083,.039);
+   vec3 marking=coatStyle<1.5?vec3(.83,.95,1.):vec3(1.,.78,.51);
+   vec3 stain=mix(base,marking,clamp(pale+saddle*.67,0.,1.));
+   c=mix(c,stain*(.42+.42*lit+.34*top+.25*grain+.11*striae),.85);
+  }
   vec3 chilled=vec3(.51,.77,.98);
   float rear=smoothstep(.6,4.,-x);
   if(ancient>.0){
@@ -275,6 +285,25 @@ varying vec3 p,n,w;
   c=mix(c,water(w.y*.16),podFade);
 
   c+=echo*vec3(.67,.39,.16)*(.12+rim);
+  if(spirit>.001){
+   // Pigment coordinates follow the articulated mesh. Nearby stars form a
+   // broken triangular net, with smaller cool points across the flippers.
+   vec2 sky=vec2(p.x+.26*p.z,p.y+.46*abs(p.z))*4.8;
+   sky.x+=sky.y*.5;
+   float line=min(min(abs(fract(sky.x+.5)-.5),abs(fract(sky.y+.5)-.5)),abs(fract(sky.x-sky.y+.5)-.5));
+   vec2 site=floor(sky+.5);float seed=hash(site+coatSeed);
+   vec2 d=sky-site;d.x-=.5*d.y;
+   float edge=1.-smoothstep(.004,.017+fwidth(line),line);
+   float star=smoothstep(.64,.97,seed)*(.72+.28*cos(2.*t+46.*seed));
+   float radius=length(d),aa=max(.018,length(fwidth(sky))*.42);
+   float spark=(1.-smoothstep(.021,.046+aa,radius))*.058/(.04+aa)+.39*exp(-radius*9.);
+   float dust=hash(floor(sky*5.));
+   vec3 aurora=mix(vec3(.48,.26,1.),vec3(.12,1.,.89),.5+.5*sin(1.6*p.x+grain+.49*t));
+   vec3 night=vec3(.01,.017,.09)+vec3(.09,.12,.43)*(.45+grain)+c*(.37+.23*pale);
+   night+=aurora*(.072*edge+.26*rim+1.3*pow(1.-clamp(abs(dot(N,V)),0.,1.),3.1));
+   night+=vec3(.74,.93,1.)*(spark*star*2.3+.38*smoothstep(.983,1.,dust)*close);
+   c=mix(c,night,spirit);
+  }
   if(portrait>.0){
    float contour=pow(1.-abs(dot(N,V)),2.);
    float thread=.32*sin(1.6*x+t*.82)+.16*cos(z*3.2-t*1.31)+y*3.6;
@@ -321,7 +350,7 @@ function makeReef(U){
  }
  const bathy=new T.BufferAttribute(new Float32Array(g.attributes.position.count),1);g.setAttribute('bathy',bathy);
  const material=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:common+`
- attribute float bathy;uniform float floorGap;varying vec3 w;varying float pores;
+ attribute float bathy;uniform float floorGap;uniform vec3 lattice;varying vec3 w;varying float pores;
  void main(){
   w=position;vec2 q=vec2(w.x+travel,w.z);
   float ridges=cloud(q*.072+31.);float rocks=cloud(q*.41);
@@ -338,13 +367,20 @@ function makeReef(U){
   w.y=mix(w.y,-floorGap+.075*(rocks-.5),rift*(1.-smoothstep(3.2,5.2,platform)));
   // A continuous wet corridor for the local shoal, including the outermost fins.
   w.y=min(w.y,-2.1+far*6.*smoothstep(18.,29.,length(w.xz)));
-  float scarp=smoothstep(26.,54.,abs(w.z));
+  float scarp=smoothstep(26.,54.,abs(w.z))*.38;
   float crags=1.-abs(2.*cloud(q*.087+1.39*rocks)-1.);
   float ridge=pow(crags,2.)*(6.+15.*ridges)+3.2*rocks;
   w.y=min(w.y,depth-.24);
+  // Carve a basin around the active board. The shader and plates share
+  // the current terrain datum even as the player ascends or descends.
+  float bowl=smoothstep(.12,.68,lattice.x)*(1.-smoothstep(19.,33.,length(w.xz)));
+  w.y=mix(w.y,-floorGap-.5-.38*rocks,bowl);
   w.y=mix(w.y,max(w.y,depth+.21+2.21*rocks+scarp*ridge),shore*smoothstep(11.,24.,-w.z));
-  // The intertidal bank rises behind the player. Keep the spine parallel to the sand.
-  w.y=mix(w.y,-.84-.066*w.z+.17*(rocks-.5)+smoothstep(3.,24.,-w.z)*1.23*rocks+ridge*scarp*smoothstep(18.,31.,-w.z),crawl);
+  // The strand is fixed in the local chart frame as the swimmer turns.
+  float bank=dot(w.xz,strandFrame.xy)+strandFrame.z;
+  float slope=.066*(bank-max(0.,strandFrame.z))+.17*(rocks-.5);
+  float ramp=-.84+slope+smoothstep(3.,24.,bank)*1.23*rocks+ridge*scarp*smoothstep(18.,31.,bank);
+  w.y=mix(w.y,ramp-.26*max(0.,-bank),crawl);
   gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
  }`,fragmentShader:common+`
  varying vec3 w;varying float pores;
@@ -375,20 +411,31 @@ function makeReef(U){
   float porousGlow=poresEdge*(.48+.52*vein)*exp(-.033*d);
   c+=rift*vec3(.52,.115,.022)*porousGlow*(.72+.28*sin(t*.8+q.x*.42));
   c+=vec3(.041,.22,.27)*deep*vein*exp(-.038*d)*(.19+.81*poresEdge);
-  vec3 sandbed=mix(vec3(.104,.304,.345),vec3(.76,.59,.37),smoothstep(-2.5,.62,-w.z+.32*fleck));
-  c=mix(c,sandbed*(.54+.23*fleck+.26*pock)*(.56+.44*sun)+vec3(.44,.58,.56)*exp(-abs(w.z-1.69+.33*sin(q.x*2.+t)) * 8.),crawl);
+  if(crawl>0.){
+   float bank=dot(w.xz,strandFrame.xy)+strandFrame.z;
+   float along=dot(w.xz,vec2(-strandFrame.y,strandFrame.x))+strandFrame.w;
+   float wash=bank+.25*sin(1.25*along+t)+.085*sin(3.4*along-t*1.6);
+   vec2 sandUV=vec2(along,bank);
+   float grain=noise(sandUV*31.);
+   float wet=1.-smoothstep(-.35,1.65,wash);
+   vec3 sandbed=mix(vec3(.059,.238,.287),vec3(.76,.59,.37),smoothstep(-.56,.17,wash));
+   sandbed*=.79+.15*noise(sandUV*1.5)+.19*grain-.24*wet;
+   float foam=exp(-abs(wash)*8.)+.29*exp(-abs(wash+.46)*14.);
+   c=mix(c,sandbed*(.56+.44*sun)+vec3(.52,.68,.64)*foam*(.4+.68*grain),crawl*(1.-smoothstep(23.,33.,bank)));
+  }
   c=mix(c,c.bgr,echo*.37);
   gl_FragColor=vec4(c,1.);
  }`});
  const mesh=new T.Group(),ocean=new T.Mesh(g,material);
  ocean.frustumCulled=false;mesh.add(ocean);
+ const shelf=coralShelf(U,common);mesh.add(shelf.mesh);
  let loc=[1e4,1e4],yaw=-1,channel;
  return {mesh,update(s){
   // Share the ground grid. Allocate the sediment tile only on the first dive.
   if(s.river&&!channel){channel=riverbed(U,common,g);mesh.add(channel)}
-  ocean.visible=!s.river;
+  shelf.update(s);ocean.visible=!s.river&&!shelf.mesh.visible;
   if(channel)channel.visible=!!s.river;
-  if(s.river)return;
+  if(s.river||shelf.mesh.visible)return;
   if(Math.abs(s.lon-loc[0])+Math.abs(s.lat-loc[1])<.06&&Math.abs(s.heading-yaw)<.13)return;
   loc=[s.lon,s.lat];yaw=s.heading;
   const c=Math.cos(yaw),si=Math.sin(yaw),z0=elevation(...loc),k=.017/Math.max(.28,Math.cos(s.lat*Math.PI/180));
@@ -543,7 +590,7 @@ function particles(U,random){
  const obj=new T.Points(geo,m);obj.frustumCulled=false;return obj;
 }
 function poseUniforms(base,fade=0){
- return {...base,coatSeed:{value:0},clearView:{value:0},gape:{value:0},echoReveal:{value:0},bones:{value:Array.from({length:44},()=>v3())},drive:{value:1},turn:{value:0},flipper:{value:0},phase:{value:0},skin:{value:0},podFade:{value:fade}};
+ return {...base,spirit:{value:0},coatStyle:{value:0},coatSeed:{value:0},clearView:{value:0},gape:{value:0},echoReveal:{value:0},bones:{value:Array.from({length:44},()=>v3())},drive:{value:1},turn:{value:0},flipper:{value:0},phase:{value:0},skin:{value:0},podFade:{value:fade}};
 }
 const neutral=v3(0,1,0);
 export function createScene(canvas,{master=false}={}){
@@ -552,11 +599,12 @@ export function createScene(canvas,{master=false}={}){
  if(!context||context.isContextLost())throw new Error('WebGL2 unavailable');
  const renderer=new T.WebGLRenderer({canvas,context,...options});
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.05,180);
- const U={halfChannel:{value:24},bankZone:{value:new T.Vector4()},ancient:{value:0},spray:{value:new T.Vector4()},portrait:{value:0},focusDistance:{value:0},edgeBloom:{value:0},airHeight:{value:0},optic:{value:new T.Vector2()},oceanProfile:{value:new T.Vector4()},aperture:{value:new T.Vector4(-3,-3,.05,0)},disk:{value:new T.Vector4()},currentLocal:{value:v3()},melt:{value:0},emerge:{value:0},basis:{value:new T.Matrix3()},tail:{value:v3()},vent:{value:v3()},hull:{value:new T.Vector2()},spout:{value:new T.Vector2()}};
+ const U={recall:{value:-1},riverOffset:{value:0},halfChannel:{value:24},bankZone:{value:new T.Vector4()},ancient:{value:0},spray:{value:new T.Vector4()},portrait:{value:0},focusDistance:{value:0},edgeBloom:{value:0},airHeight:{value:0},optic:{value:new T.Vector2()},oceanProfile:{value:new T.Vector4()},aperture:{value:new T.Vector4(-3,-3,.05,0)},disk:{value:new T.Vector4()},currentLocal:{value:v3()},melt:{value:0},emerge:{value:0},basis:{value:new T.Matrix3()},tail:{value:v3()},vent:{value:v3()},hull:{value:new T.Vector2()},spout:{value:new T.Vector2()}};
  for(const k of ['t','travel','depth','echo','drift','shade','aspect','angle','pixel','breath','floorGap','sun','ping','hit','deep','kelp','turn','flipper','river','crystals','crossing','viewAngle','waterline','rift','gravity','shore','splash'])U[k]={value:0};
  U.windSea={value:new T.Vector4(1,0,.12,.24)};
  U.stormBand={value:new T.Vector4()};U.waterDrift={value:new T.Vector4()};
  U.swellPhases={value:new T.Vector3()};U.cloak={value:0};
+ U.strandFrame={value:new T.Vector4()};
  U.lattice={value:v3()};U.sourceBuoy={value:v3()};U.scanRadius={value:-8};U.crawl={value:0};Object.assign(U,poseUniforms(U));
  let seed=3441;const random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
  const animal=makeOrca(U),reef=makeReef(U),shoal=createShoal(U,random,common),forest=createGarden(U,random,common),past=ancestralShoal(U,common),wake=traces(U,common);
@@ -624,7 +672,7 @@ export function createScene(canvas,{master=false}={}){
     }
     g.computeVertexNormals();obj.children[1].geometry=g;m.id=id;m.eye=null;
    }
-   local.coatSeed.value=id;local.podFade.value=clamp((Math.hypot(p.x,p.z)-4)/33,.18,.94);
+   local.spirit.value=p.spirit||0;local.coatSeed.value=id;local.podFade.value=clamp((Math.hypot(p.x,p.z)-4)/48,.12,.74);
    local.phase.value=p.phase;local.turn.value=p.turn;local.flipper.value=p.turn*.42;
    local.skin.value=.16+.61*p.alarm;local.drive.value=.79+.34*p.alarm;
    fitSpine({...p,amplitude:.038+.006*p.speed,rollRate:0},local.bones.value);
@@ -638,6 +686,7 @@ export function createScene(canvas,{master=false}={}){
  U.stir={value:0};
 
  const banks=grove(U);scene.add(banks.group);
+ const tunnel=fluidTunnel(U);scene.add(tunnel.group);
  const plates=createPlates(U);scene.add(plates.group);
  const biome=createBiome(U,common);scene.add(biome.group);
  const plankton=livingLight(U,random);scene.add(plankton);
@@ -671,14 +720,15 @@ export function createScene(canvas,{master=false}={}){
    if(!closed){anatomy=createAnatomy(U,common);animal.add(anatomy.group)}
   }).catch(error=>{loading=false;console.warn('Anatomy layer unavailable',error)});
  }
+ let previousHeading;
  const frame=director();
  const focus=v3(),forward=v3(),offset=v3(),ahead=v3(),eye=v3(),water=v3(),lateral=v3(0,0,1);
  function render(s,dt=0){
   const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;
   if(w!==width||h!==height){
    width=w;height=h;
-   const budget=w<630?1120000:2310000;
-   const pixel=master?1:Math.min(window.devicePixelRatio||1,1.76,Math.sqrt(budget/(w*h)));
+   const budget=w<630?1810000:4900000;
+   const pixel=master?1:Math.min(window.devicePixelRatio||1,2.35,Math.sqrt(budget/(w*h)));
    renderer.setPixelRatio(pixel);renderer.setSize(w,h,false);lens.resize(canvas.width,canvas.height);
    camera.aspect=w/h;camera.updateProjectionMatrix();U.aspect.value=camera.aspect;U.pixel.value=pixel;
   }
@@ -708,7 +758,8 @@ export function createScene(canvas,{master=false}={}){
   U.oceanProfile.value.set(profile.speed,profile.gradient,profile.density,profile.silt);
   U.currentLocal.value.set((s.lon||0)*.004,(s.lat||0)*.006,s.flow||0);
   U.t.value=time;U.phase.value=s.phase;U.depth.value=s.depth;
-  U.travel.value=(s.distance??time*s.speed)/(s.travelScale||1);
+  U.travel.value=(s.river?s.riverTravel:s.localTravel)??(s.distance??time*s.speed)/(s.travelScale||1);
+  U.riverOffset.value=s.river?s.riverOffset||0:0;
   U.sun.value=sun;U.crossing.value=cross*cross*(3.-2.*cross);
   U.airHeight.value=s.airHeight||0;
   U.emerge.value=clamp(cross*(.68+.32*cross)+.32*(s.airHeight||0),0,1);
@@ -719,14 +770,16 @@ export function createScene(canvas,{master=false}={}){
   U.rift.value=(s.bottom-s.depth<=65&&!s.river)?clamp((s.depth-2300)/180,0,1):0;
   U.gravity.value=s.singularity??U.rift.value;
   U.splash.value=s.splash||0;U.shore.value=s.river?1:(s.shore||0);
-  U.crawl.value=s.crawling?1:0;
+  U.crawl.value=s.coast&&!s.iceCrawl?clamp((s.playa+12)/10,0,1):0;
+  const normal=(s.coast?.heading??s.heading)-s.heading;
+  U.strandFrame.value.set(Math.cos(normal),Math.sin(normal),s.playa||0,s.shoreAlong||0);
   U.turn.value=turn;U.flipper.value=Math.sin(roll)*.49-.48*s.pitch+clamp((s.rollRate||0)*.12,-.56,.56);
   U.skin.value=clamp(s.skin??.08,0,1);U.kelp.value=clamp(s.kelp||0,0,1);
   U.crystals.value=clamp(s.crystals||0,0,1);U.river.value=s.river?1:0;
   mode+=(+!!s.rewind-mode)*(1-Math.exp(-dt*6));U.echo.value=mode;
   U.floorGap.value=clamp(3.7+1.12*Math.log1p(Math.max(0,(s.bottom??80)-s.depth)),3.8,12.9);
   U.halfChannel.value=s.channelHalf||24;
-  if(s.river)U.floorGap.value=Math.max(1,s.bottom-s.depth);
+  if(s.river||s.reefProbe)U.floorGap.value=Math.max(1,s.bottom-s.depth);
   U.drive.value=clamp(s.amplitude/.058,.25,1.45);fitSpine(s,U.bones.value);
   reef.update(s);shoal.update(s);past.update(s);forest.visible=U.kelp.value>.045&&!s.deep&&!s.river;
   const view=Number(s.view)||0;
@@ -781,7 +834,9 @@ export function createScene(canvas,{master=false}={}){
   identity(animal,s.controlled);
   animal.rotation.set(roll+turn*.055+.024*Math.sin(time*.93),-.31*turn+.041*Math.cos(time*.4),.67*s.pitch*(s.entry?1-s.entry/.52:1)+.016*Math.cos(s.phase-.28)+breath*.049+arc);
   animal.position.set(0,-.17+.046*Math.sin(s.phase-.52)+cross*(.125+.12*breath)+air,0);
-  if(s.crawling){animal.rotation.x=.53+.14*Math.sin(s.phase);animal.position.y=-.04+.041*Math.sin(s.phase*2.)}
+  if(s.crawling){animal.rotation.x=.53+.14*Math.sin(s.phase);animal.position.y=(s.iceCrawl?s.iceCrawl.height+.71:-.04)+.041*Math.sin(s.phase*2.)}
+  U.coatStyle.value=s.coatStyle||0;U.spirit.value=Number(s.coatStyle===3);
+  trimFlukes(animal,U.bones.value,s,s.flight||air>.001||s.entry>0);
   head.set(2.61,.24,0).applyQuaternion(animal.quaternion).add(animal.position);
   U.sourceBuoy.value.copy(head);
   const bend=U.bones.value[40],next=U.bones.value[41];
@@ -790,11 +845,15 @@ export function createScene(canvas,{master=false}={}){
   U.vent.value.set(1.8,.78,0).applyQuaternion(animal.quaternion).add(animal.position);
   animal.updateMatrix();U.flukeBasis.value.setFromMatrix4(animal.matrix);
   U.wakePower.value=clamp(((s.speed||0)-.4)/3.8,0,1)*clamp(1.3-air,0,1);
+  const dh=s.heading-(previousHeading??s.heading);previousHeading=s.heading;
+  const angular=s.river?0:clamp(Math.atan2(Math.sin(dh),Math.cos(dh))/Math.max(.001,dt),-1.6,1.6);
+  const frameDt=dt;
+  const waiting=(s.crawling||s.beachRun)&&s.eco?.waiting;
   for(let j=0;j<school.length;j++){
-   const {obj,local}=school[j];obj.visible=!!s.pod&&!s.crawling&&!!s.eco?.pod[j];identity(obj,s.controlled===j?-1:j);
+   const {obj,local}=school[j];obj.visible=!!s.pod&&(!s.crawling||!!waiting)&&!!s.eco?.pod[j];identity(obj,s.controlled===j?-1:j);
    if(!obj.visible)continue;
    const member=s.eco.pod[j],v=member.speed||2.9;
-   const phase=s.phase-time*.23+j*1.538+Math.sin(time*.43+j)*1.1+.19*v;
+   const phase=waiting?time*(1.48+.13*j)+j*2.4:s.phase-time*.23+j*1.538+Math.sin(time*.43+j)*1.1+.19*v;
    local.phase.value=phase;local.skin.value=.15+.24*s.readings[j+1].phase+.12*Math.sin(phase);
    const pose={species:0,phase,amplitude:clamp(.04+.005*v+.008*Math.sin(time*.7+j),.032,.087),
     turn:clamp(.18*Math.sin(.4*time+j)+.18*member.vz,-1,1),rollRate:member.airRoll||0};
@@ -809,12 +868,14 @@ export function createScene(canvas,{master=false}={}){
     const jump=f?Math.max(0,f.y+dt*(f.vy-4.905*dt)):0;
 
     obj.position.set(member.x+dt*member.vx,member.y+dt*member.vy+jump,member.z+dt*member.vz);
-    obj.rotation.y=f?-member.airYaw:-Math.atan2(member.vz,Math.max(1.4,s.speed+member.vx));
+    obj.rotation.y=obj.userData.yaw=waiting?-Math.atan2(member.vz,member.vx):swimYaw(member,s,obj.userData.yaw,frameDt,angular);
     obj.rotation.z=clamp(member.vy*.19,-.39,.39)+(member.arc||0);
     obj.rotation.x=f?member.airRoll:.07*Math.sin(a*1.3)+clamp(-member.vz*.14,-.45,.45);
+    trimFlukes(obj,local.bones.value,s,f);
    }
   }
-  const nearby=otherPods(s);visiting(s,dt,nearby);
+  const nearby=otherPods(s);
+  canvas.dataset.spirit=nearby?.list.some(p=>p.spirit>0)?'1':'0';visiting(s,dt,nearby);
   canvas.dataset.visitors=nearby?nearby.type+' / '+nearby.list.length:'none';
   let returning=0;
   for(const m of school)illuminateMember(m);
@@ -854,7 +915,7 @@ export function createScene(canvas,{master=false}={}){
    eye.lerp(focus,-.32*(1-Math.exp(-.46*air)));
    eye.y+=air*.75;focus.y+=air*.84;
   }
-  if(view!==2&&s.follow&&school[s.targetMember]?.obj.visible)focus.lerp(school[s.targetMember].obj.position,.40);
+  if(!s.crawling&&view!==2&&s.follow&&school[s.targetMember]?.obj.visible)focus.lerp(school[s.targetMember].obj.position,.40);
   if(duel&&view!==2){
    const close=s.duelLens,span=close?efflux.opponentLength(b.rigId):0;
    const bearing=close?Math.atan2(b.z,b.x):0;
@@ -879,7 +940,8 @@ export function createScene(canvas,{master=false}={}){
    eye.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(dist).add(focus);
    camera.up.set(0,1,0);
   }
-  biome.update(s);
+  tunnel.update(s,dt);biome.update(s);
+  s.reduceMotion=reduced.matches;
   canvas.dataset.camera=frame(s,dt,camera,eye,focus,animal,school,guests,biome,U.floorGap.value,duel,inspecting);
   if(s.cameraFrame){eye.fromArray(s.cameraFrame.eye);focus.fromArray(s.cameraFrame.focus);}
   camera.position.copy(eye);camera.lookAt(focus);camera.updateMatrixWorld();
@@ -901,7 +963,7 @@ export function createScene(canvas,{master=false}={}){
   world.update(s,school,head,camera);
   updateLens(s,world.vents,camera,head,profile);
   echoes(s,head,camera);
-  const dissolve=clamp(s.melt??Math.max(.81*mode,.71*(s.blur||0),.62*s.lensField.absorb),0,1);
+  const dissolve=clamp(s.melt??Math.max(.81*mode,.13*Math.max(0,1-s.oxygen/16),.62*s.lensField.absorb),0,1);
   U.melt.value=dissolve*(reduced.matches?.36:1.)*(duel&&U.scanRadius.value>=0?.17:1.);
   if(inspecting){U.melt.value=0;U.aperture.value.w=0}
   const climate=lens.weather(s,dt,reduced.matches);
@@ -922,6 +984,7 @@ export function createScene(canvas,{master=false}={}){
   waves.draw(s,dt,reduced.matches,inspecting);
   s.finActive=finDecision(s);canvas.dataset.finWake=s.finActive?[s.dorsalTrace!==false?'dorsal':'',s.pectoralTrace!==false?'pectoral':''].filter(Boolean).join('+'):'off';
   recallAge=s.rewind?recallAge+dt:0;
+  U.recall.value=s.rewind&&!reduced.matches?recallAge:-1;
   const duelAge=duel?s.encounter.time-s.encounter.impact:20;
   const neural=s.flashback??Math.max(mode*(.68+.27*Math.sin(1.33*recallAge)),duel&&duelAge>=0?Math.exp(-1.5*duelAge):0);
   web.run(neural*(reduced.matches?.16:1),s.filmtime??(s.rewind?recallAge*2.2:time),duel?4.15:1.,.23,canvas.height);
@@ -929,7 +992,7 @@ export function createScene(canvas,{master=false}={}){
   ice.update(s);banks.update(s);efflux.update(s,head,dt);
   canvas.dataset.medusae=biome.drifters.children.filter(j=>j.visible).map(j=>j.name).join(',')||'none';
   if(duel)past.group.visible=false;
-  U.edgeBloom.value=reduced.matches?0:duel?.82:s.dashing?.65:s.flowView?.52:.12;
+  U.edgeBloom.value=reduced.matches?0:duel?.82:s.dashing?.65:.12+.4*U.flowEnvelope.value;
   U.focusDistance.value=s.focalMetres||0;
   canvas.dataset.pod=String(s.eco.pod.length+1);
   const weave=s.weave;
@@ -940,7 +1003,11 @@ export function createScene(canvas,{master=false}={}){
   U.lattice.value.z+=((weave?.signal||0)-U.lattice.value.z)*lag;
   if(anatomy?.group.visible)canvas.dataset.surface=JSON.stringify(anatomy.group.userData);
   plates.update(s,dt,camera);
-  lens.draw(scene,camera,dt,!inspecting&&!reduced.matches&&Boolean(s.persistLight||dissolve>.025));
+  canvas.dataset.flowScan=U.flowEnvelope.value.toFixed(3);
+  canvas.dataset.reef=s.reefProbe?.site||'';
+  canvas.dataset.circuit=s.circuit?[s.circuit.lon,s.circuit.lat,s.circuit.distance].join(','):'';
+  canvas.dataset.edge=b?.bounds?String(b.bounds.margin):'';
+  lens.draw(scene,camera,dt,!inspecting&&!reduced.matches&&Boolean(s.persistLight||mode>.12||s.lensField.absorb>.33));
  }
  function poreScreen(){
   const p=U.vent.value.clone().project(camera),r=canvas.getBoundingClientRect();
@@ -954,7 +1021,11 @@ export function createScene(canvas,{master=false}={}){
    const v=obj.position.clone().project(camera);
    if(v.z< -1||v.z>1||Math.abs(v.x)>1.18||Math.abs(v.y)>1.18)continue;
    const d=camera.position.distanceTo(obj.position);
-   out.push({index,x:rect.left+rect.width*(.5+.5*v.x),y:rect.top+rect.height*(.5-.5*v.y),
+   const project=x=>{
+    const p=v3(x,0,0).applyMatrix4(obj.matrixWorld).project(camera);
+    return {x:rect.left+rect.width*(.5+.5*p.x),y:rect.top+rect.height*(.5-.5*p.y)};
+   };
+   out.push({index,nose:project(2.85),tail:project(-3.15),d,x:rect.left+rect.width*(.5+.5*v.x),y:rect.top+rect.height*(.5-.5*v.y),
      r:clamp(1.91*rect.height*obj.scale.x*camera.zoom/Math.max(.2,d),22,128)});
   }
   return out;

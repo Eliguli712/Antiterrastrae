@@ -1,9 +1,20 @@
+import {pickRiver,riverKeys} from './river-geometry.mjs';
+import {reefSites,reefFloor} from './reef-sites.mjs';
 import {chartClimate,chartPlaces} from './ocean-chart.mjs';
 import {iceAt} from './ice.mjs';
 import {describe} from './pod.mjs';
 import {places,drawMap,elevation,distanceKm} from './map.mjs';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const coord=(x,y)=>Math.abs(y).toFixed(2)+'°'+(y<0?' S':' N')+' · '+Math.abs(x).toFixed(2)+'°'+(x<0?' W':' E');
+const coord=(x,y,digits=2)=>Math.abs(y).toFixed(digits)+'°'+(y<0?' S':' N')+' · '+Math.abs(x).toFixed(digits)+'°'+(x<0?' W':' E');
+const routesText={
+ zh:['原速','快速巡航','逆流','顺流','航程','点击青色河道可进入该河段。','大堡礁 · 戴维斯礁','赤道近海 · 富瓦穆拉礁','距河口','岸边冲滩'],
+ en:['Real time','Chart speed','Upstream','Downstream','Track','Select a cyan channel to enter that reach.','Great Barrier Reef · Davies','Fuvahmulah Reef','From mouth','Strand'],
+ de:['Echtzeit','Zeitraffer','Flussauf','Flussab','Strecke','Türkise Flussläufe führen zum gewählten Abschnitt.','Great Barrier Reef · Davies','Fuvahmulah-Riff','Ab Mündung','Stranden'],
+ el:['Πραγματικός χρόνος','Επιτάχυνση','Ανάντη','Κατάντη','Διαδρομή','Επιλέξτε ένα κυανό τμήμα για είσοδο.','Μεγάλος Κοραλλιογενής Ύφαλος · Davies','Ύφαλος Fuvahmulah','Από εκβολές','Προσάραξη'],
+ nomoi:['Tempus','Cursus','Contra','Secundum','Iter','Elige il flumen.','Great Barrier Reef · Davies','Fuvahmulah','Ab ostio','Ad litus']
+};
+const words=()=>routesText[document.getElementById('language')?.value]||routesText.zh;
+
 const lengthText=n=>n<1?Math.round(n*1000)+' m':Math.round(n).toLocaleString()+' km';
 export function installMap(voyage,open,notice,ping){
  const get=id=>document.getElementById(id),map=get('map'),atlas=get('atlas'),s=voyage.s;
@@ -16,6 +27,14 @@ export function installMap(voyage,open,notice,ping){
  controls.innerHTML='<button id="mapMinus" aria-label="缩小">−</button><input id="mapScale" type="range" min="1" max="24" step=".05" value="1" aria-label="地图比例" style="width:min(23vw,190px);accent-color:#92e1db"><button id="mapPlus" aria-label="放大">＋</button><output id="mapRatio" style="font:12px monospace;min-width:50px"></output><button id="mapHere">回到当前位置</button><button id="mapWorld">全球</button>';
  actions.innerHTML='<button id="mapGo" disabled>立即抵达</button><button id="mapCourse" disabled>按航向游动</button><button id="mapBack" hidden>撤销航向</button><button id="mapShore">潮间带 · 岸爬</button>';
  nearby.innerHTML='<button id="mapPod">跟随同伴</button><button id="mapGem">协作找晶体</button>';
+ const pace=document.createElement('button'),direction=document.createElement('button'),strand=document.createElement('button');
+ pace.id='mapPace';direction.id='mapFlow';strand.id='mapStrand';
+ actions.append(pace,direction,strand);
+ pace.onclick=()=>{if(voyage.setPace(s.travelScale===1?3600:1))draw()};
+ direction.onclick=()=>{if(s.river&&!s.rewind){s.riverDirection*=-1;draw()}};
+ strand.onclick=()=>{
+  if(!s.rewind&&voyage.travel('strand')){atlas.close();notice('Space  ▸  '+words()[9]+' · S ↓');ping()}
+ };
  const projection=document.createElement('select');projection.id='projection';projection.setAttribute('aria-label','海图投影');
  projection.innerHTML='<option value="globe">球面 · 随当前位置</option><option value="pacific">太平洋 · 等面积展开</option><option value="hammer">海洋中心 · Hammer 等面积</option>';
  controls.prepend(projection);
@@ -41,16 +60,25 @@ export function installMap(voyage,open,notice,ping){
  }
  const show=t=>get('nav').textContent=t;
  const dist=p=>lengthText(distanceKm(s.lon,s.lat,p.lon,p.lat));
- const message=p=>p.name+' · '+coord(p.lon,p.lat)+' · 距离 '+dist(p)+(p.zone&&['amazon','yangtze','nile'].includes(p.zone)?' · 记忆河道':' · 水深 '+Math.round(-elevation(p.lon,p.lat))+' m');
+ const message=p=>p.name+' · '+coord(p.lon,p.lat)+' · 距离 '+dist(p)+(riverKeys.includes(p.zone)?' · '+words()[8]+' '+lengthText((p.riverMetres||0)/1000):' · 水深 '+Math.round(reefFloor(p.lon,p.lat,-elevation(p.lon,p.lat)))+' m');
  function draw(){
   if(!atlas.open)return;
   const [w,h]=size(),scale=Math.min(w/2,h)*.96*v.zoom;
   v.x=clamp(v.x,-scale+.14*w,scale-.14*w);v.y=clamp(v.y,-scale*.5+.14*h,scale*.5-.14*h);
   v.destination=selected||s.course;v.iceTime=s.time+(s.epochShift||0)*12;
-  v.markers=chartPlaces(places);
+  const copy=words();
+  pace.disabled=!!(s.circuit||s.encounter||s.beachRun||s.crawling||s.rewind);
+  pace.textContent=(s.travelScale===1?copy[0]:copy[1])+'  '+s.travelScale+'×';
+  pace.setAttribute('aria-pressed',String(s.travelScale!==1));
+  direction.hidden=!s.river;direction.disabled=s.rewind;
+  direction.textContent=(s.riverDirection===1?'→  '+copy[2]:'←  '+copy[3]);
+  strand.hidden=!s.river;strand.disabled=s.rewind;strand.textContent=copy[9];
+  v.riverIndex=s.river?s.riverIndex:-1;
+  v.markers=chartPlaces(places).map(p=>reefSites[p.zone]?{...p,name:copy[p.zone==='davies'?6:7]}:p);
   v.circulation=v.detail?climate(selected):null;
   frame=drawMap(map,s.lon,s.lat,s.heading,s.trail,v);
-  get('location').textContent=coord(s.lon,s.lat)+'　·　'+(s.crawling?'潮间带 '+s.landTravelM.toFixed(1)+' m':'海底 '+Math.round(s.bottom)+' m')+'　·　邻域海洋 '+Math.round(100*frame.waterFraction)+'% · '+iceAt(s.lon,s.lat,s.time).label;
+  get('location').textContent=coord(s.lon,s.lat,8)+'　·　'+(s.crawling?'潮间带 '+s.landTravelM.toFixed(1)+' m':'海底 '+Math.round(s.bottom)+' m')+'　·　邻域海洋 '+Math.round(100*frame.waterFraction)+'% · '+iceAt(s.lon,s.lat,s.time).label;
+  get('location').textContent+=' · WGS84  '+copy[4]+' '+s.distance.toFixed(2)+' m'+(s.river?' · '+copy[8]+' '+s.riverMetres.toFixed(2)+' m':'');
   if(s.encounter)get('location').textContent+='  ·  '+(s.age/1e6).toFixed(2)+' Ma / DEM 15 Ma';
   get('mapRatio').textContent=v.zoom.toFixed(1)+'×';get('mapScale').value=v.zoom;
   get('mapBack').hidden=!s.course;
@@ -79,18 +107,20 @@ export function installMap(voyage,open,notice,ping){
   if(!frame)return;
   const node=frame.pins.map(p=>({...p,d:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.d-b.d)[0];
   if(node&&node.d<13){select(node);return}
+  const river=pickRiver(frame.rivers,x,y);
+  if(river){select({...river,name:v.markers.find(p=>p.zone===river.zone).name});return}
   const geo=frame.geographic(x,y);
   if(geo&&iceAt(geo[0],geo[1],s.time).blocked){select(null);show(iceNotice);return}
-  if(!geo||elevation(...geo)>-2){select(null);show('此处是陆地、浅滩或图外区域。请选择海水或使用岸爬。');return}
+  if(!geo||reefFloor(...geo,-elevation(...geo))<2){select(null);show('此处是陆地、浅滩或图外区域。请选择海水或使用岸爬。');return}
   select({name:'海上目标',lon:geo[0],lat:geo[1]});
  }
  function go(){
   if(!selected||s.rewind)return;
   let ok;
-  if(['amazon','nile','yangtze','vent','sea'].includes(selected.zone))ok=voyage.travel(selected.zone);
+  if([...riverKeys,'vent','sea'].includes(selected.zone)||reefSites[selected.zone])ok=voyage.travel(selected.zone,selected.riverMetres);
   else{
    ok=voyage.navigate(selected.lon,selected.lat);
-   if(ok&&selected.zone==='kelp'){s.shelf=true;s.depth=8;s.pod=true;s.travelScale=220}
+   if(ok&&selected.zone==='kelp'){s.shelf=true;s.depth=8;s.pod=true;s.travelScale=s.pace}
   }
   if(!ok){show(iceAt(selected.lon,selected.lat,s.time).blocked?iceNotice:'此处无法进入，回溯结束后请重新选择海水。');return}
   atlas.close();notice('抵达 · '+selected.name);ping();
@@ -111,7 +141,7 @@ export function installMap(voyage,open,notice,ping){
   if(v.projection==='globe')centre();
   map.setAttribute('aria-label',projection.selectedOptions[0].textContent);
   open('atlas');if(s.encounter&&get('mapCurrents').getAttribute('aria-pressed')==='false')get('mapCurrents').click();v.detail=true;draw();select(null);
-  show(s.course?'航线剩余直线距离 '+dist(s.course)+'。左右转向可取消。':'拖动平移，滚轮或双指缩放。选中海水或圆点后选择迁移方式。虚线表示目标方向，躲开蓝白冰盖，遇浅水或冰缘会停止引导。');
+  show(s.course?'航线剩余直线距离 '+dist(s.course)+'。左右转向可取消。':'拖动平移，滚轮或双指缩放。选中海水或圆点后选择迁移方式。虚线表示目标方向，躲开蓝白冰盖，遇浅水或冰缘会停止引导。'+' '+words()[5]);
   const id=companion(),p=s.eco?.pod?.[id],g=s.eco?.crystal;
   get('mapPod').disabled=s.rewind||!p;
   get('mapPod').textContent=(s.follow?'停止跟随':'跟随同伴')+(p?' · '+describe(s,id).name+' · '+Math.hypot(p.x,p.y,p.z).toFixed(1)+' m':'');
@@ -125,8 +155,8 @@ export function installMap(voyage,open,notice,ping){
  };
  get('mapBack').onclick=()=>{s.course=null;s.routeStatus='';select(null);show('已撤销航向。')};
  get('mapShore').onclick=()=>{
-  if(!voyage.travel(s.crawling?'sea':'shore')){show(s.iceBlockedUntil>s.time?iceNotice:'暂时无法找到海陆交界，请先返回外海。');return}
-  atlas.close();notice(s.crawling?'沿岸爬行 · W 前进，S 后退，A / D 转向':'已回到外海');ping();
+  if(!(s.crawling?voyage.returnToWater():voyage.travel('shore'))){show(s.iceBlockedUntil>s.time?iceNotice:'暂时无法找到海陆交界，请先返回外海。');return}
+  atlas.close();notice(s.crawling?'沿岸爬行 · W 前进，S 滑回水中，A / D 转向':'已回到水中');ping();
  };
  get('mapPod').onclick=()=>{
   if(s.rewind)return;

@@ -1,3 +1,4 @@
+import {advanceBoundary,apothem} from './patrol.mjs';
 // Echo timing is stretched into playable phrases. Positions are in metres,
 // relative to the player's local forward, up and starboard axes.
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -7,7 +8,8 @@ export function startDuel(s,override='auto'){
  const foe=+override===1?0:+override===2?5:campaign;
  const rigId=foe===5?2:foe===2?0:1;
  const opponent=['Zygophyseter','Schwarzschielde','Orcinus · Echo','Zygophyseter','Styx','Pseudomacrosqualodelphis · proxy'][foe];
- s.encounter={rank,trial,foe,rigId,style,opponent,goal:rank<3?3+rank:6,time:0,cycle:0,period:5.2-.2*Math.min(rank,6),health:1,locks:0,stage:0,age:s.age,
+ s.circuit=null;s.fix=null;s.rawOxygen=s.oxygen;
+ s.encounter={origin:{lon:s.lon,lat:s.lat},bounds:{x:0,y:0,air:s.oxygen,edge:0,margin:apothem,along:apothem},rank,trial,foe,rigId,style,opponent,goal:rank<3?3+rank:6,time:0,cycle:0,period:5.2-.2*Math.min(rank,6),health:1,locks:0,stage:0,age:s.age,
   shot:-10,contact:-10,answer:false,impact:-10,load:.25,result:'',last:0,
   adaptation:0,impactAt:0,blocked:false,
   rally:-10,chain:0,evaded:0,heading:s.heading,x:13,y:1,z:-3,order:0,guard:0,flank:0,turn:0,hit:null};
@@ -86,6 +88,21 @@ export function encounterStep(s,h){
   const delta=(s.age>=16400000||s.age>13500000&&Math.sin(b.time*.49)<0?-1:1)*span;
   s.age+=delta;s.lastAge=s.age;s.epochShift=(s.age-b.age)/100000;
  }
- if(!b.health||s.depth<2||s.crawling)b.result='lost';
+ // A broken guard costs breath. Any direction remains a viable exit.
+ const loss=Math.min(19,Math.max(0,old.health-b.health)*48);
+ s.rawOxygen=Math.min(s.rawOxygen??s.oxygen,s.oxygen)-loss;s.oxygen-=loss;
+ if(!b.health)b.health=.22;
+ if(s.crawling||b.result&&s.oxygen<=0)b.result='lost';
+ s.oxygen=Math.max(0,s.oxygen);s.airSeconds=s.oxygen*s.breathMinutes*.6;
  if(b.result){s.nextJump=s.time+12;if(b.result==='won'){s.age=b.age;s.epochShift=0;s.crystals=Math.min(5,s.crystals+1)}}
+}
+export function finishCrossing(s){
+ const b=s.encounter;
+ if(!b||b.result||!b.origin)return;
+ const result=advanceBoundary(s,b);
+ if(!result)return;
+ b.result=result;b.escaped=result==='won';s.nextJump=s.time+12;
+ if(b.escaped){
+  s.age=b.age;s.epochShift=0;s.crystals=Math.min(5,s.crystals+1)
+ }
 }

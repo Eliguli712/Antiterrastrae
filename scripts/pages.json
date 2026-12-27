@@ -2,7 +2,7 @@
   {
     "file": "CetaceanPhylogeny/atlas.html",
     "route": "/CetaceanPhylogeny/atlas",
-    "title": "Cetacean Evolution | CetaceanPhylogeny",
+    "title": "Cetacea | Evolution of whales, dolphins and porpoises",
     "key": "458a9d5cdf",
     "cat": "CETACEA"
   },
@@ -262,7 +262,7 @@
   {
     "file": "antiterrastrae.html",
     "route": "/antiterrastrae",
-    "title": "Antiterrastrae | Cetacean Biosonar and Echolocation",
+    "title": "Antiterrastrae | Echolocation in toothed whales",
     "key": "a333a924d1",
     "cat": "BIOSONAR"
   },

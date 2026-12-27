@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://liveorca.com/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://liveorca.com/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://liveorca.com/cv-de" />
     <xhtml:link rel="alternate" hreflang="el" href="https://liveorca.com/cv-el" />
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://liveorca.com/CetaceanPhylogeny/atlas</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://liveorca.com/CetaceanPhylogeny/sonification</loc>
@@ -96,7 +96,7 @@
   </url>
   <url>
     <loc>https://liveorca.com/antiterrastrae</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://liveorca.com/neuroscience</loc>

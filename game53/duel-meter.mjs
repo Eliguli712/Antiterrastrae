@@ -91,7 +91,7 @@ export function duelMeter(){
   flank.disabled=!!(b.order||b.answer||f.q>.69||b.time-b.rally<(b.style===2?4:5.6)||b.result);
   flank.classList.toggle('linked',!!b.order);
   counter.classList.toggle('window',f.live);
-  const label=b.result?(b.result==='won'?'已稳定 · 返回':'失稳 · 返回'):b.answer?
+  const label=b.result?(b.result==='won'?(b.escaped?'突围成功 · 返回':'已稳定 · 返回'):'氧气耗尽 · 返回'):b.answer?
    b.contact>0?release[i]:'回波相遇':f.live?now[i]:b.last===-1&&b.time-b.shot<.52?missed[i]:
    b.last===2&&b.time-b.impact<.96?escaped[i]:wait[i];
   set('counter',label);
@@ -108,6 +108,6 @@ export function duelMeter(){
   next=clock+130;
   const range=Math.hypot(b.x-2.6,b.z,b.y);
   set('range007',range.toFixed(1)+' m  '+Math.round(Math.atan2(b.z,b.x-2.6)*57.296)+'°  '+(range*2e3/1500).toFixed(1)+' ms  ×'+b.chain+(b.evaded>.85?' ◇':''));
-  set('shiftYears','Δ '+((s.age-b.age)/1e6).toFixed(2)+' Ma');
+  set('shiftYears',b.bounds?'↗ '+Math.max(0,b.bounds.along).toFixed(1)+' m':'Δ '+((s.age-b.age)/1e6).toFixed(2)+' Ma');
  }
 }

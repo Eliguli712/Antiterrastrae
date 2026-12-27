@@ -132,7 +132,7 @@ export function installArch(voyage,open){
   finish(){
    const b=s.encounter;if(!b?.result)return;
    if(b.result==='won'){s.rank++;save()}
-   $('duelExit').click();s.travelScale=3600;sync();
+   $('duelExit').click();s.travelScale=s.pace;sync();
    if(s.rank===3&&b.result==='won'){route.value='free';setSpirit(1);show()}
   },
   tick(now){
@@ -140,7 +140,7 @@ export function installArch(voyage,open){
    const tip=$('tip007'),b=s.encounter;
    tip.hidden=!s.guidance||route.value==='free'||s.rank>=3||!!b?.result||!$('acoustics').hidden;
    if(tip.hidden)return;
-   const msg=!b?text('潮间实习  ·  进入深渊','Practice  ·  Enter the abyss'):b.answer?text('等待波前相遇','Wait for the fronts to meet'):b.order?text('进入青色区后按 Z','Press Z in the cyan zone'):s.rank===2?text('冲刺转向躲避 · Z 回击','Dash and turn to evade · Z to reply'):text('X 召集侧翼 · 青色区按 Z','X to flank · Z inside cyan');
+   const msg=!b?text('潮间实习  ·  进入深渊','Practice  ·  Enter the abyss'):b.bounds&&!b.answer&&b.time<7?text('越过任一边界 · 长按空格冲刺','Cross any edge · hold Space'):b.answer?text('等待波前相遇','Wait for the fronts to meet'):b.order?text('进入青色区后按 Z','Press Z in the cyan zone'):s.rank===2?text('冲刺转向躲避 · Z 回击','Dash and turn to evade · Z to reply'):text('X 召集侧翼 · 青色区按 Z','X to flank · Z inside cyan');
    const t=(s.rank+1)+' / 3　'+msg;if(tip.textContent!==t)tip.textContent=t;
   }
  }

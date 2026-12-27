@@ -12,6 +12,7 @@ function sight(eye,focus,point,radius){
 }
 export function director(){
  const last=v(),aim=v(),test=v(),best=v(),body=v(),tip=v();
+ const lastPolyp=v();
  let prev='',slot=0,anchor=0,clock=-1;
  return (s,dt,camera,eye,focus,animal,school,guests,biome,gap,duel,scripted)=>{
   const view=s.view||0,mode=s.cameraMode||'auto',age=s.time-(s.xrayAt??-100);
@@ -19,11 +20,25 @@ export function director(){
   const auto=mode!=='classic',t=s.time;
   const examine=auto&&close&&!duel&&!s.relicFocus&&!s.airHeight&&view===0;
   const composed=scripted||s.cameraFrame||s.filmtime!=null;
-  const manual=!auto||composed||s.relicFocus||view===2||view===1||view===3&&!duel||s.crawling;
+  const inspectReef=!!(s.reefDetail&&s.flowSense&&s.reefProbe?.point&&!duel&&!composed);
+  const linger=(s.cameraIdle??s.idle??0)-22;
+  const cruise=auto&&!composed&&!s.relicFocus&&!duel&&view===0&&mode==='auto'&&!s.airHeight&&!s.beachRun&&!close&&!s.encounter;
+  const take=cruise&&linger>=0&&!s.reduceMotion?Math.floor(linger/8)%5:-1;
+  const manual=!inspectReef&&(!auto||composed||s.relicFocus||view===2||view===1||view===3&&!duel||s.crawling);
   const ratio=camera.aspect,scale=Math.max(1,1.46/ratio);
-  const key=duel?'chamber':examine?scan?'jaw':'organs':s.river?'channel':s.airHeight>.1?'breach':mode;
+  const key=inspectReef?'polyp':take>=0?'cinema'+take:s.circuit?'ring':duel?'chamber':examine?scan?'jaw':'organs':s.river?'channel':s.airHeight>.1?'breach':mode;
   if(!manual){
-   if(examine){
+   if(inspectReef){
+    const p=s.reefProbe.point;
+    focus.set(p.x,p.y,p.z);
+    // A stationary colony moves in the swimmer's frame. Carry both ends
+    // of the camera rig with it and ease only the framing offset.
+    if(prev==='polyp'){
+     test.subVectors(focus,lastPolyp);last.add(test);aim.add(test)
+    }
+    lastPolyp.copy(focus);
+    eye.copy(focus).addScaledVector(test.set(.44,.77,1.04),Math.max(.78,.73/ratio));
+   }else if(examine){
     focus.set(scan?1.92:.15,scan?-.025:-.08,0).applyMatrix4(animal.matrix);
     const distance=scan?Math.max(3.65,4.75/ratio):Math.max(5.9,10.3/ratio);
     eye.set(.04*distance,.045*distance,distance).add(focus);
@@ -36,10 +51,29 @@ export function director(){
      focus.set(0,.34,-3.1);eye.set(-3.8,3.2,14.7).multiplyScalar(scale);
     }
    }
+   // Film cuts use the same sightline and near-bed scoring as the pilot camera.
+   if(cruise&&!inspectReef&&(s.circuit||take>=0)){
+    const u=linger*.27,drift=Math.sin(u),shoal=s.depth<1.7||s.crawling;
+    if(s.circuit&&(s.circuit.distance<32)){
+     const a=s.circuit,alt=take===2?1:0;
+     focus.set(a.x*.59,-.42,a.z*.59);
+     eye.set(-6.+alt*10.,(alt?7.8:15.)+2*drift,Math.sign(-a.z||1)*17.).multiplyScalar(scale);
+    }else if(take===0||take===3){
+     focus.set(.27,.12,-1.28);
+     eye.set(take===0?-6.3:5.35,shoal?2.8:Math.min(4.5,.74*s.depth),8.2+1.1*drift).multiplyScalar(scale);
+    }else if(take===1){
+     focus.set(0,-.16,0);eye.set(-1+1.5*drift,shoal?1.15:Math.max(1.2-gap,-1.6),8.54).multiplyScalar(scale);
+    }else if(take===2){
+     focus.set(-.75,0,-2.15);eye.set(-3,shoal?7.6:6.6,13.7).multiplyScalar(scale);
+    }else if(take===4){
+     focus.set(.85,.12,0);eye.set(5.53,1.06+.47*drift,6.45).multiplyScalar(scale);
+    }
+   }
    const dx=eye.x-focus.x,dz=eye.z-focus.z,r=Math.hypot(dx,dz),az=Math.atan2(dx,dz);
    const bank=s.river?Math.max(3.8,(s.channelHalf||22)-1.52):Infinity;
-   const deck=-gap+(s.river?1.2:2.);
-   const limit=s.depth>1.75&&!s.airHeight?s.depth-.49:Infinity;
+   const deck=-gap+(inspectReef?.29:s.river?.66:1.55);
+   const limit=s.depth>1.75&&!s.airHeight&&!s.circuit?s.depth-.49:Infinity;
+   const bankZ=s.river?-(s.riverOffset||0)-1.9*Math.sin((s.riverTravel||0)*.092):0;
    body.copy(animal.position);tip.set(2.48,.04,0).applyMatrix4(animal.matrix);
    const blockers=[];
    for(const group of [school,guests])for(const m of group)if(m.obj.visible){
@@ -60,9 +94,9 @@ export function director(){
    for(let k=0;k<(userOrbit?1:candidates.length);k++){
     const [angle,lift]=candidates[k],a=az+angle*(close?.6:1);
     test.set(focus.x+Math.sin(a)*r,clamp(eye.y+lift*r,deck,limit),focus.z+Math.cos(a)*r);
-    if(Math.abs(test.z)>bank){
+    if(Math.abs(test.z-bankZ)>bank){
      const lean=Math.sqrt(Math.max(0,r*r-bank*bank));
-     test.z=bank*Math.sign(test.z);test.x=focus.x+Math.sign(test.x||-1)*lean;
+     test.z=bankZ+bank*Math.sign(test.z-bankZ);test.x=focus.x+Math.sign(test.x||-1)*lean;
     }
     let cost=.56*Math.abs(angle)+.38*Math.abs(lift)+(k===slot?0:.098);
     for(const [p,rad] of blockers){
@@ -71,14 +105,14 @@ export function director(){
     }
     if(cost<score){score=cost;winner=k;best.copy(test)}
    }
-   const snap=!prev||t<clock||t-clock>.46||key==='chamber'&&prev!==key||s.river&&prev!=='channel';
+   const snap=!prev||t<clock||t-clock>.46||key==='chamber'&&prev!==key||s.river&&key==='channel'&&prev!=='channel';
    slot=winner;
    if(snap){last.copy(best);aim.copy(focus)}
    else{
-    const f=-Math.expm1(-(scan?13:duel?7:5.6)*Math.min(.1,dt));
+    const f=-Math.expm1(-(scan?13:duel?7:inspectReef?7:take>=0?1.28:5.6)*Math.min(.1,dt));
     last.lerp(best,f);aim.lerp(focus,f);
    }
-   last.y=clamp(last.y,deck,limit);last.z=clamp(last.z,-bank,bank);
+   last.y=clamp(last.y,deck,limit);last.z=clamp(last.z,bankZ-bank,bankZ+bank);
    eye.copy(last);focus.copy(aim);prev=key;
   }else{
    last.copy(eye);aim.copy(focus);prev='';slot=0

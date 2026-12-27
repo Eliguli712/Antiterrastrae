@@ -1,4 +1,7 @@
 // Hammer coordinates in radians on a unit sphere; dX dY = cos(phi) dλ dφ.
+import {inverse as distance,routeArc} from './geodesy.mjs';
+import {drawRivers,riverTracks} from './river-geometry.mjs';
+import {reefSites} from './reef-sites.mjs';
 import {iceGap} from './ice.mjs';
 import {elevation,loadOcean,wrapLon} from './ocean.mjs';
 export {elevation,loadOcean};
@@ -77,8 +80,7 @@ function atlas(w,h,central,crop,time=0){
 }
 const states=new WeakMap();
 export function distanceKm(lon,lat,x,y){
- const a=Math.sin((lat-y)*rad/2)**2+Math.cos(lat*rad)*Math.cos(y*rad)*Math.sin((lon-x)*rad/2)**2;
- return 12742.0176*Math.asin(Math.sqrt(Math.max(0,Math.min(1,a))));
+ return distance(lon,lat,x,y).metres/1000;
 }
 // Orthographic visible hemisphere, and a Lambert azimuthal equal-area
 // unfolding of the whole sphere. Longitudes wrap across the date line.
@@ -101,7 +103,8 @@ export function sphereFrame(lon0,lat0,equal=false){
 export const places=[
  ['远洋',-145,-6,'sea'],['热泉',-109,-27,'vent'],['巨藻',30.34245043,31.04529815,'kelp'],
  ['西北太平洋',142,24],['南洋脊',172,-50],['北大西洋',-32,27],['印度洋',82,-34],
- ['亚马孙河',-49,0,'amazon'],['长江',122,31.4,'yangtze'],['尼罗河',31.5,31,'nile']
+ ['亚马孙河',-49,0,'amazon'],['长江',122,31.4,'yangtze'],['尼罗河',...riverTracks[2][0],'nile'],
+ ...Object.entries(reefSites).map(([key,p])=>[p.label,p.lon,p.lat,key])
 ].map(([name,lon,lat,zone])=>({name,lon,lat,zone}));
 
 // Use the full ink bounds (plus the stroke and a guard for CJK fallback fonts).
@@ -192,9 +195,10 @@ function discMap(canvas,lon,lat,heading,trail,o){
  const grid=o.zoom>3?10:30;
  for(let a=-180;a<180;a+=grid)curve(Array.from({length:91},(_,i)=>[a,2*i-90]),'#e9faff36',.65);
  for(let b=-90+grid;b<90;b+=grid)curve(Array.from({length:181},(_,i)=>[2*i-180,b]),'#e9faff36',.65);
+ const rivers=drawRivers(ctx,point,cw,ch,radius,o.riverIndex);
  if(o.destination){
   const t=o.destination;ctx.setLineDash([3,5]);
-  curve(Array.from({length:101},(_,i)=>[lon+wrapLon(t.lon-lon)*i/100,lat+(t.lat-lat)*i/100]),'#ffcf82',1.6);ctx.setLineDash([]);
+  curve(routeArc(lon,lat,t),'#ffcf82',1.6);ctx.setLineDash([]);
  }
  curve(trail.slice(-600).map(t=>[t.lon??t[0],t.lat??t[1]]),'#ffe1a6',1.6);
  const pins=[];
@@ -210,7 +214,7 @@ function discMap(canvas,lon,lat,heading,trail,o){
   ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffeac0';ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(4,5);ctx.lineTo(0,3);ctx.lineTo(-4,5);ctx.fill();
  }
  ctx.restore();canvas.dataset.projection=o.projection;
- return {...coastFrame(lon,lat),point,geographic,pins,labels,scale:2*radius};
+ return {...coastFrame(lon,lat),point,geographic,pins,labels,rivers,scale:2*radius};
 }
 
 export function drawMap(canvas,lon,lat,heading=0,trail=[],options={}){
@@ -254,6 +258,7 @@ export function drawMap(canvas,lon,lat,heading=0,trail=[],options={}){
   for(let j=-180;j<180;j+=delta)for(let i=-90;i<=90;i+=2)g[i===-90?'moveTo':'lineTo'](...point(central+j,i));
   g.strokeStyle='rgba(207,239,236,.22)';g.lineWidth=.8;g.stroke();
  }
+ const rivers=drawRivers(g,point,cw,ch,scale,options.riverIndex);
  const pins=[];
  for(const marker of options.markers||[]){
   const [x,y]=point(marker.lon,marker.lat);
@@ -267,8 +272,8 @@ export function drawMap(canvas,lon,lat,heading=0,trail=[],options={}){
   const end=options.destination,[dx,dy]=point(end.lon,end.lat);
   g.save();g.strokeStyle='#ffd087';g.lineWidth=1.6;g.setLineDash([5,5]);g.beginPath();
   let prev=null;
-  for(let j=0;j<=80;j++){
-   const u=j/80,k=point(lon+wrapLon(end.lon-lon)*u,lat+(end.lat-lat)*u);
+  for(const coords of routeArc(lon,lat,end,80)){
+   const k=point(...coords);
    g[!prev||Math.abs(k[0]-prev[0])>scale?'moveTo':'lineTo'](...k);prev=k;
   }
   g.stroke();g.setLineDash([]);g.beginPath();g.arc(dx,dy,9,0,2*Math.PI);g.stroke();g.restore();
@@ -289,5 +294,5 @@ export function drawMap(canvas,lon,lat,heading=0,trail=[],options={}){
  const [x,y]=point(lon,lat),up=point(lon+.001*Math.sin(heading)/Math.max(.01,Math.cos(lat*rad)),Math.min(90,lat+.001*Math.cos(heading)));
  g.translate(x,y);g.rotate(Math.atan2(up[0]-x,y-up[1]));g.beginPath();g.arc(0,0,7,0,2*Math.PI);g.fillStyle='rgba(4,17,25,.7)';g.fill();
  g.strokeStyle='#f6db96';g.lineWidth=1;g.stroke();g.beginPath();g.moveTo(0,-6);g.lineTo(3.8,4.5);g.lineTo(0,2.5);g.lineTo(-3.8,4.5);g.closePath();g.fillStyle='#fff1c9';g.fill();g.restore();
- return {...state.frame,point,geographic,pins,labels,scale};
+ return {...state.frame,point,geographic,pins,labels,rivers,scale};
 }

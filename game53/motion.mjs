@@ -57,7 +57,8 @@ export function step(s,dt,input={},env={}){
  s.idle=active?0:Math.max(0,input.idle??(s.idle+dt));
  const auto=s.idle>=45;
  if(auto!==s.auto){s.decision=0;s.surface=false;s.auto=auto}
- const bottom=Math.max(0,Number.isFinite(env.bottom)?env.bottom-1.0:4000);
+ const bottom=Math.max(0,Number.isFinite(env.bottom)?env.bottom-(s.river?1.35:1):4000);
+ const duel=s.encounter&&!s.encounter.result;
  const flow=clamp(Number.isFinite(env.flow)?env.flow:0,-6,6);
  const n=Math.ceil(dt/.05),h=dt/n;
  for(let j=0;j<n;j++){
@@ -76,12 +77,16 @@ export function step(s,dt,input={},env={}){
   s.smartVent=surfaceDecision(s,input,env.iceBlocked);
   if(s.smartVent)s.breathRequest=true;
   s.surface=s.reserve||!!input.breath||s.breathRequest;
+  if(duel){
+   s.reserve=s.breathRequest=s.surface=s.smartVent=s.breathing=false;
+   s.breathTimer=0;
+  }
   const elevator=Number(!!input.up)-Number(!!input.down);
   const manual=Number(!!input.right)-Number(!!input.left);
   s.iceBlocked=!!env.iceBlocked;
   s.dashing=!!input.dash&&!s.surface&&!s.crawling&&!s.breathing;
   s.entry=Math.max(0,s.entry-h);
-  s.breachReady=s.depth<=2.4&&!s.flight&&!s.reserve&&s.oxygen>7&&s.entry<.23&&!s.crawling&&!s.iceBlocked;
+  s.breachReady=s.depth<=2.4&&!s.flight&&!s.reserve&&s.oxygen>7&&s.entry<.23&&!s.crawling&&!s.iceBlocked&&!s.beachRun;
   const repeat=s.dashing&&elevator>0;
   if(((input.breach&&!s.breachHeld)||repeat)&&s.breachReady){
    const power=repeat?1:Math.max(s.charge,s.burst>0?clamp((s.burstSpeed-13.7)/4.2,0,1):0);
@@ -129,8 +134,11 @@ export function step(s,dt,input={},env={}){
    s.breathTimer=2.4;s.breaths++;s.decision=0;
   }
   s.breathing=s.breathTimer>0;
-  const companion=s.follow&&s.pod?s.eco.pod[s.targetMember]:null;
-  const turn=manual||(input.steer??(companion?clamp(.12*companion.z,-.7,.7):s.auto?
+  const companion=!s.crawling&&s.follow&&s.pod?s.eco.pod[s.targetMember]:null;
+  const delta=input.heading-s.heading;
+  const demand=Number.isFinite(input.heading)?
+   clamp(3.4*Math.atan2(Math.sin(delta),Math.cos(delta))/(.59+.092*s.speed),-1,1):input.steer;
+  const turn=manual||(demand??(companion?clamp(.12*companion.z,-.7,.7):s.auto?
    clamp(.27*Math.sin(.13*s.seconds)+.18*Math.sin(.29*s.seconds)-.085*s.flow,-.65,.65):0));
   if(!flying&&!s.airStep)s.turn=near(s.turn,turn,(manual?6.6:4.3)*style.steer,h);
   const yawRate=s.turn*(flying?s.flight.agility:(.59+.092*s.speed)*style.turn);
@@ -160,9 +168,18 @@ export function step(s,dt,input={},env={}){
    s.targetPitch=surface?.67:clamp(trim(s.targetDepth-s.depth,s.pitch,current),-.45,.45);
    s.decision=.6;
   }
-  if(s.depth>=bottom-.35&&s.targetPitch<0)s.targetPitch=0;
+  const clearance=bottom-s.depth;
+  if(s.river&&!flying&&!surface){
+   // Begin trim before the flukes hit the bed. Keep horizontal thrust and
+   // allow an immediate climb even with the downward control still held.
+   const brake=1.15+.27*s.speed;
+   const room=clamp((clearance-.36)/brake,0,1);
+   if(s.targetPitch<0)s.targetPitch*=room*room;
+   if(clearance<.64)s.targetPitch=Math.max(s.targetPitch,.30*clamp((.64-clearance)/.64,0,1));
+  }else if(clearance<=.35&&s.targetPitch<0)s.targetPitch=0;
   const effort=clamp(.42+.35*Math.abs(s.targetPitch)+.23*Math.abs(s.turn)+.055*Math.abs(s.flow),0,1);
-  const targetSpeed=s.breathing?1.55:surface?4.6:1.75+2.62*effort;
+  const commanded=Number.isFinite(input.cruise)?clamp(input.cruise,0,17.9):1.75+2.62*effort;
+  const targetSpeed=s.breathing?1.55:surface?4.6:commanded;
   const prev=s.speed;
   s.speed=flying?s.flight.speed:s.burst?(s.species?near(s.speed,s.burstSpeed,8*style.accelerate,h):s.burstSpeed):s.charge?4.5+3*s.charge:near(s.speed,targetSpeed,1.5*style.accelerate,h);
   s.accel=near(s.accel,(s.speed-prev)/h,3.9,h);
@@ -188,7 +205,9 @@ export function step(s,dt,input={},env={}){
   if(s.flowCloak<.001&&!s.flowArmed)s.flowCloak=0;
   const lift=s.liftTime>0?s.flowCloak*(1.14+.12*Math.min(3,Math.abs(s.flow))):0;
   const last=s.depth;
-  s.depth=flying?Math.max(0,(s.takeoff-s.breachAge)*s.launchSpeed):s.breathing?0:clamp(last+h*(current-lift-s.speed*Math.sin(s.pitch)*(1+9*clamp(last/45,0,1))),0,bottom);
+  let descent=current-lift-s.speed*Math.sin(s.pitch)*(s.river?1:1+9*clamp(last/45,0,1));
+  if(s.river&&!flying)descent=Math.min(descent,1.9*(clearance-.37));
+  s.depth=flying?Math.max(0,(s.takeoff-s.breachAge)*s.launchSpeed):s.breathing?0:clamp(last+h*descent,0,bottom);
   s.deep=s.depth>=700;
   s.vent=clamp((s.depth-2300)/180,0,1);
   s.singularity=s.vent*clamp(.56+.31*Math.sin(.34*s.seconds)+.23*s.hit,0,1);
@@ -200,7 +219,7 @@ export function step(s,dt,input={},env={}){
    s.breathTimer=Math.max(0,s.breathTimer-h);s.oxygen=Math.min(100,s.oxygen+h*42);s.diveSeconds=0;
   }else{
    const load=.926+.026*Math.min(8,s.speed)+.058*Math.abs(s.turn)+.11*s.hit;
-   s.oxygen=Math.max(0,s.oxygen-100*h*load/budget);s.diveSeconds+=h;
+   s.rawOxygen=s.oxygen-100*h*load/budget;s.oxygen=Math.max(0,s.rawOxygen);s.diveSeconds+=h;
   }
   s.airSeconds=s.oxygen*.01*budget;
   s.blur=near(s.blur,clamp((s.idle-12)/33,0,1)*.42+clamp((30-s.oxygen)/30,0,1)*.58,.72,h);

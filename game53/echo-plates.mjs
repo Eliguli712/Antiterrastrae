@@ -94,6 +94,7 @@ const vs=`
  attribute vec4 occupant;
  attribute vec2 occupancy,edge;
  uniform vec3 lattice,sourceBuoy;
+ uniform float floorGap;
  uniform vec4 movement,phase,arena,rival;
  uniform vec3 impact,scope,tone;
  uniform vec2 page;
@@ -138,7 +139,7 @@ const vs=`
   }else{
    pitch*=11.5/(scope.z+.5);
    vec2 seat=station.xy*vec2(1.,.8660254)+scope.xy;
-   base=centre+vec3(seat.x*pitch,-7.5*extent,seat.y*pitch);
+   base=centre+vec3(seat.x*pitch,-floorGap-.43,seat.y*pitch);
    up=vec3(0.,1.,0.);xaxis=vec3(1.,0.,0.);zaxis=vec3(0.,0.,1.);
    float radius=max(abs(seat.y)*1.1547,abs(seat.x)+abs(seat.y)*.57735);
    fade=1.-smoothstep(.60,1.085,radius/scope.z);
@@ -146,8 +147,7 @@ const vs=`
    horizon=smoothstep(-3.,9.,dot(base.xz-centre.xz,phase.zw));
   }
   #ifdef CUBE
-   // Lift occupied cells, with a few quiet drifting cubes between them.
-   fade*=max(corner,max(life,smoothstep(.87,.98,seed)));
+   fade*=wall>.5?smoothstep(.87,.98,seed):life;
   #endif
   if(fade<.005){gl_Position=vec4(-3.,0.,0.,1.);return;}
   vec2 loc=base.xz-centre.xz;
@@ -166,12 +166,12 @@ const vs=`
   float crest=clamp(.20*seed+.7*swell+.15*signal+.15*life,0.,1.);
   float height=extent*(1.73+1.6*seed+1.8*crest+.83*life+.89*response);
   if(wall<.5){
-   height+=extent*(1.62*horizon-.8);
-   height=max(height,corner*extent*(4.56+.41*occupant.y));
-   // Drop all near columns below a low, first-person or orbiting eye.
-   float ceiling=mix(min(-3.3*extent,cameraPosition.y-2.62*extent),-1.58*extent,horizon);
-   height=min(height,ceiling-base.y);
-   fade*=smoothstep(.15,1.2,height);
+   // All quiet cells, even prime sites and the six corners, sit on
+   // the local bed. Crest, stimulus and neighbour effects require life.
+   float relief=clamp(.11+.22*seed+.36*crest+.11*response+.12*horizon+.09*corner,.0,.94);
+   float ceiling=mix(min(-1.94,cameraPosition.y-1.33),-.97,horizon);
+   float room=max(0.,min(7.6*extent,ceiling+floorGap));
+   height=.43+life*room*relief;
   }else height*=.31+.12*crest;
   vec3 voice=mix(vec3(.19,.83,1.),vec3(1.,.48,.15),step(1.5,occupant.x));
   #ifdef MOTE
@@ -370,7 +370,7 @@ export function createPlates(U){
  const axis=new T.Vector3(),movement=new T.Vector4(),phase=new T.Vector4(),
   arena=new T.Vector4(),rival=new T.Vector4(),impact=new T.Vector3();
  const scope=new T.Vector3(0,0,R),page=new T.Vector2(),tone=new T.Vector3(),sample=new T.Vector3();
- const uniforms={lattice:U.lattice,sourceBuoy:U.sourceBuoy??{value:new T.Vector3()},
+ const uniforms={floorGap:U.floorGap??{value:7.5},lattice:U.lattice,sourceBuoy:U.sourceBuoy??{value:new T.Vector3()},
   wash:{value:false},fibre:{value:null},pixels:{value:360}};
  for(const [k,value] of Object.entries({movement,phase,arena,rival,impact,scope,page,tone}))uniforms[k]={value};
  for(const cube of [false,true]){
@@ -462,7 +462,7 @@ export function createPlates(U){
    for(let j=0;j<2;j++){
     const k=(wallCount+i)*2+j,target=owner===j+1?255:0,d=target-a[k];
     if(!d)continue;
-    a[k]=Math.abs(d)<=3?target:a[k]+Math.sign(d)*Math.ceil(transition*Math.abs(d));
+    a[k]=!owner||Math.abs(d)<=3?target:a[k]+Math.sign(d)*Math.ceil(transition*Math.abs(d));
     dirty=true;
    }
   }

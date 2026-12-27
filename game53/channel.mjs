@@ -1,19 +1,49 @@
+import {createCetaceanPanel,memberAt} from './cetacean-panel.mjs';
 import {installDensity} from './density.mjs';
 import {transferFlight} from './flight.mjs';
 import {profiles,roster,describe} from './pod.mjs';
 import {createWheel} from './coda-wheel.mjs';
+import {direct} from './geodesy.mjs';
+import {fixTarget} from './patrol.mjs';
 import {sampleEcho,echoCard} from './directed-echo.mjs';
 import {remember,overTrench} from './ossuary.mjs';
 import {waterProfile} from './vent-field.mjs';
 import {coda,analyse,display,soundCall} from './coda.mjs';
 const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const roles=['前探','侧翼','合围'],code=['scout','flank','herd'],names=profiles.map(p=>p.name);
+const roles=['前探','侧翼','合围'],code=['scout','flank','herd'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const timeLeft=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
 export function connectPod(voyage,scene,notice,audio,open,active,senses,requestAir){
  const s=voyage.s,sea=$('sea'),panel=$('acoustics'),canvas=$('pathLight'),g=canvas.getContext('2d');
  let waiting=false,answered=false,due=0,zoom=1,aimed=false,drag=null,wasDeep=false,wasBack=false,branchTime=-10,flashStart=-10;
- let unlocked=false,lastStatus=0,takeover=-1,ack=-1,decode=null,autoLayer=true;
+ let unlocked=false,lastStatus=0,ack=-1,decode=null,autoLayer=true;
+ const cetacean=createCetaceanPanel(s,open,takeControl);
+ const memberName=i=>describe(s,i)?.name;
+ const names=profiles.map((_,i)=>memberName(i));
+ function review(index){
+  if(s.crawling){notice('请先回到水下');return}
+  const m=s.eco.pod[index];
+  if(!m||s.rewind||s.relicFocus||$('hud').hidden||document.querySelector('dialog[open]'))return;
+  arm(false);card.clear();cetacean.show(index,roles[code.indexOf(m.role)]);
+ }
+ function takeControl(index){
+  // The dialog holds the simulation still until the countdown finishes.
+  // Exchange local coordinates while retaining global chart continuity.
+  const m=s.eco.pod[index],a=s.heading,dx=m.x*Math.sin(a)+m.z*Math.cos(a),dy=m.x*Math.cos(a)-m.z*Math.sin(a);
+  const pod=s.eco.pod.map((p,i)=>({...p,x:(i===index?0:p.x)-m.x,y:(i===index?0:p.y)-m.y,z:(i===index?0:p.z)-m.z}));
+  wheel.settle();wheel.cancel();
+  transferFlight(s,m,pod,index);
+  const resting={...s.eco.resting};
+  // A smaller formation may have moved the former leader out of view.
+  if(s.controlled>=pod.length&&resting[s.controlled]){
+   [pod[index],resting[s.controlled]]=[resting[s.controlled],pod[index]];
+  }
+  s.eco={...s.eco,pod,resting};const position=direct(s.lon,s.lat,Math.atan2(dx,dy),Math.hypot(dx,dy));
+  s.lat=position.lat;s.lon=position.lon;
+  s.depth=clamp(s.depth-m.y,0,Math.max(0,s.bottom-1));s.controlled=s.controlled===index?-1:index;
+  s.targetMember=-1;s.follow=s.reserve=waiting=answered=false;ack=-1;
+  $('bond').value='observe';panel.hidden=true;active();notice(memberName(-1)+' · 主控');
+ }
  const members=$('channel').querySelector('.members');
  for(let j=members.children.length;j<profiles.length;j++){
   const b=document.createElement('button');b.dataset.whale=j;members.append(b)
@@ -36,6 +66,7 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses,requestA
   if(!waiting&&!(s.pod&&s.targetMember>=0)){
    s.signalAt=s.time;s.signalPoint=echo.p;
   }
+  if(!s.encounter&&!s.river)fixTarget(s,echo.p);
   s.directedEcho=echo;
   try{senses.pulse()}finally{delete s.directedEcho}
   arm(false);active();card.show(echo,x,y);readShoal(scene.emitter(),echo);
@@ -52,11 +83,11 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses,requestA
   $('evoNote').textContent=unlocked?'已获得呼吸分支 · 开启锁存后可调至 2–30 分钟。':'完成换气或收集一枚晶体后可自调锁存时长。';
  }
  const toggles=()=>{
-  $('plan').value=s.collect?'collect':s.hunt?'hunt':'cruise';$('bond').value=takeover>=0?'lead':s.follow?'follow':'observe';
+  $('plan').value=s.collect?'collect':s.hunt?'hunt':'cruise';$('bond').value=s.follow?'follow':'observe';
   $('layer').selectedIndex=s.layer||0;$('species').selectedIndex=s.species||0;$('upside').checked=!!s.inverted;
  };
  function menu(){
-  arm(false);card.clear();s.pod=true;active();toggles();evolved();roster(s);
+  arm(false);card.clear();s.pod=true;active();toggles();evolved();roster(s);cetacean.hint();
   for(const b of document.querySelectorAll('[data-whale]')){
    const i=+b.dataset.whale,m=s.eco.pod[i];
    b.hidden=!m;if(!m)continue;
@@ -65,10 +96,12 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses,requestA
   }
   $('signalTitle').textContent=language()?'Arcaniaei Aaineae':'群体联络';
   $('linkGuide').textContent=language()?'Anemo. Cuius huius multiversi ea multias antiquatias suspensias.':'点选日常游动中的同伴，向它发送脉冲。应答后双击同一按键，可回到十秒内的先前位置。';
+  names.forEach((_,i)=>{names[i]=memberName(i)});
   wheel.refresh();open('channel');
  }
  function signal(index,point=null){
   if(s.rewind)return;
+  if(index>=0&&$('bond').value==='lead'){$('bond').value='observe';review(index);return}
   wheel.settle();wheel.cancel();
   const m=s.eco.pod[index],origin=scene?.emitter()||{x:0,y:0,z:0};
   const dest=m||point,r=Math.hypot(dest.x-origin.x,dest.y-origin.y,dest.z-origin.z);
@@ -77,12 +110,13 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses,requestA
   s.signalAt=s.time;s.signalPoint=point;s.targetMember=index;
   if(m){
    card.clear();s.pod=true;answered=false;waiting=true;ack=index;decode=a;due=s.time+1.9+2*r/waterProfile(s).speed;
-   s.follow=$('bond').value==='follow';takeover=$('bond').value==='lead'?index:-1;
-   notice(names[index]+'　·　等待回应')
-  }else{waiting=false;takeover=-1;s.follow=false;notice('定向探测　'+r.toFixed(1)+' m')}
+   s.follow=$('bond').value==='follow';
+   names[index]=memberName(index);
+   notice(memberName(index)+'　·　等待回应')
+  }else{waiting=false;s.follow=false;notice('定向探测　'+r.toFixed(1)+' m')}
   senses.pulse();if(!s.silent)soundCall(audio,sample,r,((m||point).z-origin.z)/Math.max(.1,r),s.lensField?.shift||0);
   const c=waterProfile(s).speed;
-  $('beamName').textContent=(m?names[index]+' / '+roles[role]:'额隆 / 目标')+'　'+r.toFixed(1)+' m　'+(2*r/c*1000).toFixed(1)+' ms';
+  $('beamName').textContent=(m?memberName(index)+' / '+roles[role]:'额隆 / 目标')+'　'+r.toFixed(1)+' m　'+(2*r/c*1000).toFixed(1)+' ms';
   $('callData').textContent=$('callData').dataset.source=(s.deep?'15':'50')+' kHz 模拟载频　·　'+Math.round(c)+' m/s　·　合成声谱 '+a.starts.length+' 脉冲';
   display($('bands'),a);panel.hidden=!$('readCoda').checked&&s.depth<780;
   if(m)arm(false);active();
@@ -99,8 +133,10 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses,requestA
  $('readCoda').onchange=e=>{if(!e.target.checked)panel.hidden=true};
  $('magnify').oninput=e=>chooseZoom(+e.target.value);
  $('plan').onchange=e=>{s.hunt=e.target.value==='hunt';s.collect=e.target.value==='collect';s.pod=true;wheel.refresh()};
- $('bond').onchange=e=>{s.follow=e.target.value==='follow'&&s.targetMember>=0;takeover=e.target.value==='lead'?s.targetMember:-1};
- function aim(){if(s.rewind||s.relicFocus)return;if(!scene){notice('定向探测需要三维视图');return}card.clear();arm(!aimed);notice(aimed?'点选水域或鲸体　·　定向声呐':'已取消定向探测');active()}
+ $('bond').onchange=e=>{s.follow=e.target.value==='follow'&&s.targetMember>=0};
+ function aim(){if(s.rewind||s.relicFocus)return;if(!scene){notice('定向探测需要三维视图');return}card.clear();
+  if(s.iceField){arm(false);active();senses.pulse();notice('冰层回波 · 20–25 m / 45–90 m');return}
+  arm(!aimed);notice(aimed?'点选水域或鲸体　·　定向声呐':'已取消定向探测');active()}
  $('sense').onclick=aim;
  $('relic').onclick=()=>{if(s.gates===3){s.relicFocus=!s.relicFocus;if(s.relicFocus){s.relicOrbit=[-.23,.08];arm(false);card.clear()}active();notice(s.relicFocus?'追踪化石轮廓':'回到鲸群')}else menu()};
  s.internalEcho=true;
@@ -109,51 +145,60 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses,requestA
  $('melt').oninput=e=>{s.melt=Number(e.target.value)<0?undefined:Number(e.target.value)/100;$('meltValue').textContent=s.melt==null?'自动':Math.round(s.melt*100)+'%'};
  $('roomScale').oninput=e=>$('relativeSize').textContent=(+e.target.value).toFixed(1)+'×';
  sea.addEventListener('wheel',e=>{if(!$('hud').hidden){e.preventDefault();chooseZoom(zoom*Math.exp(-e.deltaY*.001))}},{passive:false});
- sea.addEventListener('pointerdown',e=>{if($('hud').hidden||!e.isPrimary||e.button!==0){drag=null;return}drag=[e.clientX,e.clientY,...(s.relicFocus?s.relicOrbit:s.orbit),s.view,e.pointerId,scene?.poreScreen?.()];sea.setPointerCapture(e.pointerId)});
+ const holdMs=560;
+ let hold;
+ const clearDrag=()=>{clearTimeout(hold);drag=null};
+ sea.addEventListener('contextmenu',e=>{if(e.pointerType==='touch'||drag)e.preventDefault()});
+ sea.addEventListener('pointerdown',e=>{
+  clearDrag();
+  if($('hud').hidden||!e.isPrimary||e.button!==0||document.querySelector('dialog[open]'))return;
+  const [yaw,pitch]=s.relicFocus?s.relicOrbit:s.orbit;
+  drag={x:e.clientX,y:e.clientY,yaw,pitch,id:e.pointerId,pore:scene?.poreScreen?.(),at:e.timeStamp};
+  sea.setPointerCapture(e.pointerId);
+  if(!scene||s.relicFocus||s.rewind||aimed)return;
+  const hit=memberAt(scene.memberScreen(),e.clientX,e.clientY,e.pointerType==='touch');
+  if(hit){drag.hit=hit.index;hold=setTimeout(()=>{clearDrag();review(hit.index)},holdMs)}
+ });
  sea.addEventListener('pointermove',e=>{
-  if(!drag)return;
-  if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>7)drag[7]=true;
+  if(!drag||drag.id!==e.pointerId)return;
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=7){drag.moved=true;clearTimeout(hold)}
   if(s.relicFocus){
-   s.relicOrbit=[drag[2]+(e.clientX-drag[0])*.009,clamp(drag[3]+(e.clientY-drag[1])*.007,-1.4,1.4)];
+   s.relicOrbit=[drag.yaw+(e.clientX-drag.x)*.009,clamp(drag.pitch+(e.clientY-drag.y)*.007,-1.4,1.4)];
    active();return
   }
-  if(drag[4]===3||aimed)return;
-  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)<7)return;
-  s.view=3;$('view').textContent='环视';s.orbit=[drag[2]+dx*.009,clamp(drag[3]+dy*.007,-1.25,1.25)];active()
+  if(aimed)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)<7)return;
+  s.reefDetail=false;s.view=3;$('view').textContent='环视';s.orbit=[drag.yaw+dx*.009,clamp(drag.pitch+dy*.007,-1.25,1.25)];active()
  });
  sea.addEventListener('pointerup',e=>{
-  const start=drag;drag=null;if(s.relicFocus||!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>8||!scene)return;
-  if(start[5]!==e.pointerId||start[7]||document.querySelector('dialog[open]'))return;
-  const r=sea.getBoundingClientRect(),p=start[6];
-  const pore=p&&Math.hypot(start[0]-p.x,start[1]-p.y)<=34;
-  const center=Math.hypot(start[0]-r.left-r.width/2,start[1]-r.top-r.height/2)<=clamp(Math.min(r.width,r.height)*.083,31,66);
+  const start=drag;clearDrag();if(s.relicFocus||!start||Math.hypot(e.clientX-start.x,e.clientY-start.y)>8||!scene)return;
+  if(start.id!==e.pointerId||start.moved||document.querySelector('dialog[open]'))return;
+  // A slow render can delay the timer until after a completed hold.
+  if(start.hit!=null&&e.timeStamp-start.at>=holdMs){review(start.hit);return}
+  const r=sea.getBoundingClientRect(),p=start.pore;
+  const pore=p&&Math.hypot(start.x-p.x,start.y-p.y)<=34;
+  const center=Math.hypot(start.x-r.left-r.width/2,start.y-r.top-r.height/2)<=clamp(Math.min(r.width,r.height)*.083,31,66);
   if(!aimed&&(center||pore)&&requestAir){requestAir(pore?'pore':'center');return}
   const near=scene.memberScreen().map(m=>({...m,d:Math.hypot(m.x-e.clientX,m.y-e.clientY)})).sort((a,b)=>a.d-b.d)[0];
   if(near&&near.d<near.r)signal(near.index);
   else if(aimed)probe(e.clientX,e.clientY);
  });
- sea.addEventListener('pointercancel',()=>{drag=null});
+ for(const event of ['pointercancel','lostpointercapture'])sea.addEventListener(event,clearDrag);
+ window.addEventListener('blur',clearDrag);
+ document.addEventListener('visibilitychange',clearDrag);
  function begin(){
   card.clear();arm(false);answered=false;waiting=false;flashStart=performance.now();wasBack=true;active();
  }
  function inputs(){return {evolved:$('lockO2').checked,breathMinutes:unlocked?+$('breathLen').value:19}}
  function update(now){
   wheel.update();
-  if(waiting&&!s.eco.pod[ack]){waiting=false;takeover=-1;notice('同伴已离队，请重新联络')}
+  if(waiting&&!s.eco.pod[ack]){waiting=false;notice('同伴已离队，请重新联络')}
   if(waiting&&s.time>=due){
    waiting=false;answered=!$('readCoda').checked||decode.role>=0;
-   notice(answered?names[ack]+'　'+roles[decode.role]+' · 已应答，双击回溯':'无法辨认应答');
+   notice(answered?memberName(ack)+'　'+roles[decode.role]+' · 已应答，双击回溯':'无法辨认应答');
    if(answered){
     window.dispatchEvent(new CustomEvent('pod-answer',{detail:ack}));const count=wheel.answer(ack);remember(s,ack,notice);
     $('callData').textContent=$('callData').dataset.source.replace(/合成声谱 .+$/, '应答声谱 '+count+' 脉冲');
-   }
-   if(answered&&takeover===ack&&s.targetMember===ack){
-    // Exchange local coordinates while retaining global chart continuity.
-    const m=s.eco.pod[ack],a=s.heading,dx=m.x*Math.sin(a)+m.z*Math.cos(a),dy=m.x*Math.cos(a)-m.z*Math.sin(a);
-    const pod=s.eco.pod.map((p,i)=>({...p,x:(i===ack?0:p.x)-m.x,y:(i===ack?0:p.y)-m.y,z:(i===ack?0:p.z)-m.z}));
-    transferFlight(s,m,pod,ack);
-    s.eco={...s.eco,pod};s.lat=clamp(s.lat+dy/111195,-89.9,89.9);s.lon=(s.lon+dx/Math.max(100,111195*Math.cos(s.lat*Math.PI/180))+540)%360-180;
-    s.depth=clamp(s.depth-m.y,0,s.bottom-1);s.controlled=s.controlled===ack?-1:ack;s.targetMember=-1;s.follow=false;takeover=-1;
    }
   }
   if(s.depth>=780&&!wasDeep&&!s.rewind){
@@ -173,17 +218,19 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses,requestA
     relic.dataset.progress=String(s.gates||0);
    }
    $('reserveClock').textContent='◌ '+timeLeft(s.airSeconds)+' / '+s.breathMinutes+' min　'+(answered?'应答已连接':waiting?'信号往返中':'');
-   $('strategy').textContent=(s.controlled>=0?names[s.controlled]+' · ':'')+(s.hunt?'围猎 '+s.catches:s.collect?'协作晶体 '+s.crystalCount:s.follow?'跟随 '+names[s.targetMember]:'')+(s.routeStatus?'　'+s.routeStatus:'');
+   $('strategy').textContent=(s.controlled>=0?memberName(-1)+' · ':'')+(s.hunt?'围猎 '+s.catches:s.collect?'协作晶体 '+s.crystalCount:s.follow?'跟随 '+memberName(s.targetMember):'')+(s.routeStatus?'　'+s.routeStatus:'');
    lastStatus=now;
   }
   const feedback=s.rewind||now-branchTime<1250&&branchTime>0;
-  const field=$('field').checked&&s.pod&&s.targetMember>=0;
-  canvas.hidden=!feedback&&!field&&!wheel.active();
+  canvas.hidden=!feedback;
   if(canvas.hidden)return;
   if(canvas.width!==innerWidth||canvas.height!==innerHeight){canvas.width=innerWidth;canvas.height=innerHeight}
-  const w=canvas.width,h=canvas.height,t=now*.001;g.clearRect(0,0,w,h);wheel.draw(g,w,h);
-  if(feedback&&!reduced.matches){
+  const w=canvas.width,h=canvas.height;g.clearRect(0,0,w,h);
+  if(!reduced.matches){
    const u=(now-flashStart)/1000;
+   if(s.rewind&&u<.38){
+    g.fillStyle=u<.1?'#0003':'#fff1';g.fillRect(0,0,w,h);return
+   }
    g.fillStyle=s.rewind?'rgba(22,72,217,.15)':'rgba(236,66,13,.10)';g.fillRect(0,0,w,h);
    if($('photo').checked&&u<.8){g.fillStyle=u<.35?'#0008':'#fff3';g.fillRect(0,0,w,h)}
    for(let i=-1;i<=1;i++){
@@ -192,11 +239,6 @@ export function connectPod(voyage,scene,notice,audio,open,active,senses,requestA
     g.stroke();
    }
   }
-  if(field)for(const m of scene?.memberScreen()||[])if(m.index===s.targetMember){
-   g.save();g.translate(m.x,m.y);
-   for(let i=0;i<8;i++){g.rotate(Math.PI/8);g.beginPath();g.ellipse(0,0,m.r*(1.1+.2*Math.cos(t+i)),m.r*.34,0,0,Math.PI*2);g.strokeStyle=i%2?'#86f0bf76':'#b89aff90';g.stroke()}
-   g.fillStyle='#e6fff7';g.font='12px system-ui';g.fillText(names[m.index]+' · '+range(s.eco.pod[m.index]).toFixed(1)+' m',8,-m.r-8);g.restore()
-  }
  }
- return {update,inputs,menu,aim,probe,begin,ready:()=>answered&&!waiting,hide(){arm(false);card.clear();canvas.hidden=panel.hidden=true}};
+ return {update,inputs,menu,aim,probe,begin,ready:()=>answered&&!waiting,hide(){clearDrag();cetacean.cancel();arm(false);card.clear();canvas.hidden=panel.hidden=true}};
 }

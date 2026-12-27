@@ -1,18 +1,17 @@
 // The clicked ray supplies the sample, not an assumed hit. The bathymetric
 // envelope follows the voyage's 15 Ma grid. It is not the relief shader or
 // a measured sediment map. Acoustic distances stay in local, unscaled metres.
+import {direct} from './geodesy.mjs';
 import {elevation} from './ocean.mjs';
 import {waterProfile} from './vent-field.mjs';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),rad=Math.PI/180;
 const mix=(a,b,u)=>({x:a.x+u*(b.x-a.x),y:a.y+u*(b.y-a.y),z:a.z+u*(b.z-a.z)});
 const diff=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 function chart(s,terrain){
- const c=Math.cos(s.heading),sn=Math.sin(s.heading);
- const dx=111195*Math.max(.02,Math.cos(s.lat*rad));
  const datum=s.river?0:terrain(s.lon,s.lat);
  return (x,z)=>{
   if(s.river)return s.bottom;
-  const lon=s.lon+(x*sn+z*c)/dx,lat=clamp(s.lat+(x*c-z*sn)/111195,-90,90);
+  const {lon,lat}=direct(s.lon,s.lat,s.heading+Math.atan2(z,x),Math.hypot(x,z));
   return s.bottom+datum-terrain(lon,lat);
  };
 }

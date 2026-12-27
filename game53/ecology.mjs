@@ -1,6 +1,7 @@
 // Animals inhabit a small player-centred volume, in metres. The voyage stores
 // immutable versions at 10 Hz. Restoring a snapshot also restores the policy
 // and random stream, so predictions from the abandoned future cannot leak in.
+import {ringSlot} from './patrol.mjs';
 import {prepareForage,fishKind,riverHabitat} from './forage.mjs';
 export const fishCount=124;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),roles=['scout','flank','herd'];
@@ -50,11 +51,11 @@ function centres({fish,absent}){
 // Stay inside the central river channel before its shallows start. The bed
 // follows true depth, with room for relief and for a turning tail.
 export function fishWater(s){
- const travel=(s.distance??(s.time??s.seconds??0)*(s.speed||0))/(s.travelScale||1);
+ const travel=(s.river?s.riverTravel:s.localTravel)??(s.distance??(s.time??s.seconds??0)*(s.speed||0))/(s.travelScale||1);
  const bottom=s.bottom??4000,depth=s.depth??0;
  const high=Math.min(7,depth-.75),low=s.river?Math.max(-8,depth-bottom+1.1):Math.max(-1.67,depth-bottom+.52);
  const margin=Math.min(16.5,.62*(s.channelHalf??28));
- return {travel,low,high,margin,wet:!s.crawling&&high>low+.08,river:s.river,shore:!s.river&&s.shore>0};
+ return {travel,bank:s.riverOffset||0,low,high,margin,wet:!s.crawling&&high>low+.08,river:s.river,shore:!s.river&&s.shore>0};
 }
 function confine(f,w){
  const r=Math.hypot(f.x,f.z);
@@ -64,7 +65,7 @@ function confine(f,w){
  }
  let zMin=w.shore?-10.2:-16.5,zMax=16.5;
  if(w.river){
-  const centre=-1.9*Math.sin((f.x+w.travel)*.092);
+  const centre=-1.9*Math.sin((f.x+w.travel)*.092)-w.bank;
   zMin=centre-w.margin;zMax=centre+w.margin;
  }
  if(f.z<zMin){f.z=zMin;f.vz=.33*Math.abs(f.vz)}
@@ -177,7 +178,7 @@ function schoolStep(s,old,e,hunt,helpers){
   const current=w.river?clamp(s.riverFlow||0,-3,3):s.flow||0;
   const lane=w.river?(k-1.5)*(.15+.021*Math.abs(current))*w.margin:0;
   const ty=clamp((w.river?w.low+(w.high-w.low)*[.77,.18,.54,.36][k]:sy)+.77*Math.cos(t*.41+k),w.low+.05,w.high-.05);
-  const tz=w.river?-1.9*Math.sin((w.travel+x)*.092)+lane:sz+1.9*Math.cos(.23*t+k);
+  const tz=w.river?-1.9*Math.sin((w.travel+x)*.092)-w.bank+lane:sz+1.9*Math.cos(.23*t+k);
   ax+=seek*(tx-x)+.13*current+.16*Math.sin(i*2.3+t);
   az+=seek*(tz-z)-.18*(s.turn||0)*x+.16*Math.cos(i*3.1+t*.81);
   ay+=.42*(ty-y)-.16*(s.verticalFlow||0)-signal*(action===2?1.3:.4);
@@ -207,11 +208,96 @@ function schoolStep(s,old,e,hunt,helpers){
  return prey;
 }
 const substep=.1;
+// The pilot alone hauls out. Five swimmers wait on the wet side of the
+// beach or below the open lead. Keep their loops in the terrain frame so a
+// change of heading, roll or a crawl backwards cannot tow the whole group.
+const beachPools=[[-12,-10],[-12,10],[-25,-15],[-25,15],[-35,0]];
+const leadPools=[[14,-6],[14,6],[2,-12],[2,12],[2,0]];
+function awaitSwimmer(s,e){
+ const pack=s.iceCrawl&&s.iceField,t=e.clock;
+ const yaw=s.heading-(pack?pack.axis:s.coast?.heading??s.beachRun?.heading??s.heading);
+ const c=Math.cos(yaw),b=Math.sin(yaw);
+ e.waiting={heading:s.heading,playa:s.playa,along:s.shoreAlong};
+ e.helpers=0;e.lead=-1;e.intercept=null;e.order=null;
+ for(const [j,p] of e.pod.entries()){
+  const [x,z]=(pack?leadPools:beachPools)[j];
+  const rate=(j%2?-1:1)*(.36+j*.061),a=rate*t+2.4*j;
+  const dx=x+1.54*Math.cos(a)-(pack?pack.x:s.playa||0);
+  const dz=z+1.21*Math.sin(a)-(pack?pack.z:s.shoreAlong||0);
+  const vx=-1.54*rate*Math.sin(a),vz=1.21*rate*Math.cos(a);
+  const wave=a*.71+j,vy=.131*.71*rate*Math.cos(wave);
+  Object.assign(p,{x:c*dx+b*dz,z:c*dz-b*dx,y:s.depth+(pack?-4.8:-.66)+.131*Math.sin(wave),
+   vx:c*vx+b*vz,vz:c*vz-b*vx,vy,speed:Math.hypot(vx,vz,vy),course:null,
+   flight:null,jumpAt:null,leap:0,arc:0,prey:-1,seenLaunch:s.breachCount,
+   activity:'巡游',oxygen:clamp(p.oxygen+(pack?-.04:3.2),0,100)});
+ }
+ return e;
+}
+// Resting members can rejoin at a point now occupied by a waiting animal.
+// Resolve those contacts for the first few seconds in water. Keep the
+// player fixed; cancel only closing velocity so crossing paths can slide.
+function separateReturn(s,e,river){
+ const pod=e.pod,origin={x:0,z:0,vx:0,vz:0};
+ const radii=pod.map((_,j)=>.51*describe(s,j).length);
+ const leader=.51*describe(s,-1).length;
+ for(let pass=0;pass<8;pass++){
+  let changed=false;
+  for(const [j,p] of pod.entries()){
+   if(p.flight)continue;
+   for(let k=-1;k<j;k++){
+    const q=k<0?origin:pod[k];
+    if(q.flight)continue;
+    const dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz);
+    const gap=radii[j]+(k<0?leader:radii[k])-d;
+    if(gap<=.001)continue;
+    const a=2.4*j+k,nx=d?dx/d:Math.cos(a),nz=d?dz/d:Math.sin(a);
+    const share=k<0?1:.5;
+    const impulse=Math.max(0,(q.vx-p.vx)*nx+(q.vz-p.vz)*nz)*share;
+    p.x+=gap*share*nx;p.z+=gap*share*nz;p.vx+=nx*impulse;p.vz+=nz*impulse;
+    if(k>=0){
+     q.x-=gap*share*nx;q.z-=gap*share*nz;q.vx-=nx*impulse;q.vz-=nz*impulse
+    }
+    changed=true;
+   }
+  }
+  for(const p of pod){
+   if(river){
+    const mid=-1.9*Math.sin((river.travel+p.x)*.092)-river.bank;
+    p.z=clamp(p.z,mid-river.margin,mid+river.margin)
+   }
+   if(s.coast){
+    const angle=s.coast.heading-s.heading,x=Math.cos(angle),z=Math.sin(angle);
+    const inland=x*p.x+z*p.z+s.playa+4;
+    if(inland>0){p.x-=x*inland;p.z-=z*inland;changed=true}
+   }
+  }
+  if(!changed)break;
+ }
+}
 function advance(s,old){
  const habitat=s.river?riverHabitat(s,old,substep):null;
  old=prepareForage(s,old);
  const e={...old,habitat,clock:old.clock+substep,agents:old.agents.slice(),...regroup(s,old),
    crystal:{...old.crystal},fish:old.fish.slice(),alarm:old.alarm.slice(),absent:old.absent.slice(),beat:old.beat.slice()};
+ if(s.crawling||s.beachRun)return awaitSwimmer(s,e);
+ if(old.waiting){
+  e.returnUntil=e.clock+7;
+  // Re-entry can reverse the pilot's heading in one step. Transform the
+  // five waiting animals before blending back to the swimming formation.
+  const yaw=s.heading-old.waiting.heading,c=Math.cos(yaw),b=Math.sin(yaw);
+  const coast=s.coast?.heading-s.heading;
+  const cross=s.coast?old.waiting.playa-s.playa:0,along=s.coast?old.waiting.along-s.shoreAlong:0;
+  for(const p of e.pod.slice(0,old.pod.length)){
+   const {x,z,vx,vz}=p;
+   p.x=c*x+b*z;p.z=c*z-b*x;
+   p.vx=c*vx+b*vz;p.vz=c*vz-b*vx;
+   if(s.coast){
+    p.x+=cross*Math.cos(coast)-along*Math.sin(coast);
+    p.z+=cross*Math.sin(coast)+along*Math.cos(coast)
+   }
+  }
+  e.waiting=null;
+ }
  const t=e.clock,dt=substep,c=centres(old),pack=s.pod||s.hunt||s.collect;
  const low=s.river?Math.max(-10,s.depth-s.bottom+1): -Math.max(1.1,Math.min(10,(s.bottom??50)-s.depth-1.1)),high=Math.min(8,s.depth-.74);
  const river=s.river?fishWater(s):null;
@@ -328,6 +414,14 @@ function advance(s,old){
    const gap=chase?2.2:4.7;
    if(d<gap){x+=(gap-d)*dx/(.1+d);z+=(gap-d)*dz/(.1+d)}
   }
+  if(s.iceField&&s.sonar<4&&j<2&&s.pod){
+   x=.34;z=j?-2.45:2.45;y=Math.min(-.35,s.depth-.9)
+  }
+  if(s.circuit){
+   const slot=ringSlot(s,j,e.pod.length);
+   x=slot.x;y=slot.y;z=slot.z;
+   p.course=slot.course;
+  }else p.course=null;
   const duel=s.encounter;
   if(duel&&!duel.result){
    const wing=j%2===0?-1:1,flank=duel.guard*(j<2?1:.23);
@@ -335,7 +429,7 @@ function advance(s,old){
    y=wing*(2.72+.45*j)+.65*Math.sin(t*1.22+j);
    z=-5.4-j*1.76+wing*(1.5+4*flank)+duel.z*.38;
   }
-  if(river)z=clamp(z,-river.margin+2,river.margin-2)-1.9*Math.sin((river.travel+x)*.092);
+  if(river)z=clamp(z,-river.margin+2,river.margin-2)-1.9*Math.sin((river.travel+x)*.092)-river.bank;
   const cap=ease?10:expert?6.9:7.3;
   const steer=(v,delta)=>v+dt*(chase?clamp((ease?7:5.2)*delta-(ease?3.9:3.2)*v,-cap,cap):clamp(1.5*delta-1.87*v,-5.2,5.2));
   p.vx=steer(p.vx,x-p.x);p.vz=steer(p.vz,z-p.z-.19*bearing*p.x);p.vy=steer(p.vy,y-p.y);
@@ -343,7 +437,7 @@ function advance(s,old){
   if((p.y===highPod&&p.vy>0)||(p.y===low&&p.vy<0))p.vy=0;
   companionFlight(s,p,describe(s,j),j,t,dt,x,z);
   if(river){
-   const centre=-1.9*Math.sin((river.travel+p.x)*.092);
+   const centre=-1.9*Math.sin((river.travel+p.x)*.092)-river.bank;
    p.z=clamp(p.z,centre-river.margin,centre+river.margin);
   }
   p.speed=p.flight?Math.hypot(p.flight.speed,p.flight.vy):dot(s.speed+p.vx,p.vy,p.vz);
@@ -351,6 +445,7 @@ function advance(s,old){
   p.energy=clamp(p.energy+dt*(p.speed>6||chase?-1.4:.38),0,100);
   p.activity=p.leap?'跃出':p.oxygen<12?'待换气':s.depth-p.y<1.25?'换气':chase?'追击':hunt?'包围':s.collect?'采集':signal&&s.targetMember===j?'应答':profiles[j].age<8?'随群':'巡游';
  }
+ if((s.coast||t<e.returnUntil)&&!s.circuit&&!s.encounter&&!(s.iceField&&s.sonar<4))separateReturn(s,e,river);
  const captured=schoolStep(s,old,e,hunt,helpers);
  e.helpers=helpers;
  for(let group=0;group<4;group++){
