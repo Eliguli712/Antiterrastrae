@@ -24,3 +24,6 @@
 .gallery-embedded main{padding-bottom:0}
 .gallery-embedded .scene{height:clamp(390px,58vw,720px);min-height:0}
 .gallery-embedded .scene #viewport{touch-action:pan-y}
+@media(max-width:940px){
+  #cache-notice:not([hidden]){display:block;flex-basis:100%;margin:0;padding:.5rem .2rem 0}
+}
