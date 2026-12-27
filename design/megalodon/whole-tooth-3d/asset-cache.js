@@ -261,7 +261,7 @@ export async function preloadVerifiedAssets(entries, { signal, onProgress, concu
   let cache, cached;
   if (requireStorage) {
     cache=await openCache();
-    if (!cache || writesBlocked) throw Object.assign(new Error('Persistent device storage is unavailable.'),{name:'AssetStorageError'});
+    if (!cache) throw Object.assign(new Error('Persistent device storage is unavailable.'),{name:'AssetStorageError'});
     const keys=await cache.keys().catch(()=>null);
     if (!keys) throw Object.assign(new Error('Persistent device storage is unavailable.'),{name:'AssetStorageError'});
     cached=new Set(keys.map(request=>request.url));
@@ -272,6 +272,7 @@ export async function preloadVerifiedAssets(entries, { signal, onProgress, concu
       onProgress?.(ready);
       return {...ready,version,digests,persistent:true};
     }
+    if (writesBlocked) throw Object.assign(new Error('Persistent device storage is unavailable.'),{name:'AssetStorageError'});
     const estimate=await globalThis.navigator?.storage?.estimate?.().catch(()=>null);
     if (Number.isFinite(estimate?.quota) && Number.isFinite(estimate?.usage) && estimate.quota-estimate.usage<missing) {
       throw Object.assign(new Error('Device storage is too small for the complete cache.'),{name:'AssetStorageError'});
