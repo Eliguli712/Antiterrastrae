@@ -1,7 +1,7 @@
 import { LOG_STRESS_TICKS_MPA, logStressGradient, matchesLogStressBounds } from './whole-tooth-3d/log-stress-palette.js';
 import{mountInlineVideoControls}from'./inline-video-controls-r17.js?v=3';
 import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=16';
-import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=27';
+import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=28';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
 import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=8';
@@ -25,6 +25,8 @@ const count=n=>Number(n).toLocaleString('en-US'),q=s=>document.querySelector(s),
 let nativeSize;
 const state={size:null,part:'whole',root:51.3,gap:6,transition:10,curvature:8,pose:'front',rulerFixed:true,rulerX:0,rulerZ:0,sync:true};
 const stressMode=0, fossilMode=9, archiveMode=12;
+const exteriorSectionModes=new Set([1,6,8]);
+const ctTextureModes=new Set([2,3,4,5,7,13]);
 const parameters=new URLSearchParams(location.search);
 const historicalField=parameters.get('fea')==='archived';
 const printAnchor = hash => ['#compact-obj-downloads', '#r12-assembly'].includes(hash);
@@ -58,7 +60,7 @@ const chinesePoster=q('#native-source-to-sculpture');
 if(chinesePoster)q('.native-quick-trace').after(chinesePoster);
 
 function card(key,title,mode,cut){
- return `<section class="native-view-card" data-native-card="${key}"><div class="native-view-heading"><h3>${title}</h3><p class="native-pipeline">Original 18 µm voxel mask → full native surface → optional intensity filter → colour</p></div><div class="native-view-tools"><div class="batch-cameras"><button data-native-pose="front" aria-pressed="true">Front</button><button data-native-pose="oblique" aria-pressed="false">Oblique</button><button data-native-pose="reverse" aria-pressed="false">Reverse</button></div><div class="batch-cameras"><button data-native-nav="rotate" aria-pressed="true">Rotate</button><button data-native-nav="pan" aria-pressed="false">Pan</button><button data-native-nav="slice" aria-pressed="false">Move cut</button></div>${key==='internal'?'<a href="#native-pca-movies">PCA videos</a>':''}<label>Appearance<select class="native-appearance">${(key==='internal'?[...modes,...atlasOptions]:modes).map(([v,label])=>`<option value="${v}"${Number(v)===11?' disabled':''}${Number(v)===mode?' selected':''}>${label}</option>`).join('')}</select></label><label>Mesh display<select class="native-mesh"><option value="surface">Complete surface</option><option value="vertices">Native mesh vertices</option></select></label></div><div class="native-shared-stage native-poster-visible" id="native-${key}-viewport"><img class="native-stage-poster" loading="lazy" decoding="async" alt="Complete original native tooth render"/><div class="native-hit-area" tabindex="0" aria-label="${title}; drag to rotate, two fingers to pan, pinch to zoom"></div><span class="native-motion-hint" aria-hidden="true">Drag to rotate · pinch or scroll to zoom</span><div class="native-view-count" role="status">Complete static reference · 74,293,846 source triangles</div></div><div class="native-legend"><div class="native-legend-gradient"></div><div class="batch-axis"><span>0</span><span>0.2</span><span>0.4</span><span>0.6</span><span>0.8</span><span>1</span></div><p class="native-legend-label"></p></div><div class="native-view-tools native-parts"><label>Tooth part<select class="native-part"><option value="whole">Whole tooth</option><option value="crown">Crown</option><option value="root">Root</option><option value="transition">Transitional zone</option><option value="split">Show crown and root boundaries</option></select></label><label>Curved neck height<input class="native-root" type="range" min="5" max="60" step=".1" value="51.3"><span class="native-root-label">51.3% of height</span></label><label>Transition depth / relative %<input class="native-transition" type="range" min="1" max="25" step=".5" value="10"><span class="native-transition-label">100%</span></label><label>Neck profile strength<input class="native-curvature" type="range" min="2" max="16" step=".5" value="8"><span class="native-curvature-label">1.00×</span></label><label class="native-gap-label" hidden>Separation / mm<input class="native-gap" type="range" min="0" max="20" step=".5" value="6"></label></div><details class="native-cut-tools"${key==='internal'?' id="native-interior-cut" open':''}><summary>Internal cut and native voxel mask</summary><div class="native-view-tools"><label>Cut<select class="native-cut"><option value="none"${cut==='none'?' selected':''}>Off</option><option value="x">Transverse X</option><option value="y"${cut==='y'?' selected':''}>Thickness Y</option><option value="z">Longitudinal Z</option><option value="native">Original native axial plane · 18 µm mask</option><option value="pca1">PCA axis 1 · source voxel frame</option><option value="pca2">PCA axis 2 · source voxel frame</option><option value="pca3">PCA axis 3 · source voxel frame</option>${key==='internal'?'<option value="oblique">Custom oblique · bearing and tilt</option>':''}</select></label><label class="native-cut-range-label">Position / mm<input class="native-cut-range" type="range" min="-6" max="6" step=".05" value="0"><span class="native-cut-value">0.00 mm</span></label><label><input type="checkbox" class="native-cut-flip">Reverse cut</label><label>Curvature peak rule<select class="native-peak-rule"><option value="tail99" selected>High-curvature tail · 99th percentile</option><option value="conservative6MAD">Conservative · median + 6 MAD</option></select></label><label><input type="checkbox" class="native-contours" checked>Enclosed-void rims and distance blend</label><label><input type="checkbox" class="native-mask-first" checked>Apply original voxel mask before colour</label><label class="native-pca-sampling-label" hidden>Plane sampling<select class="native-pca-sampling"><option value=".018" selected>0.018 mm / 18 µm · native</option><option value=".072">0.072 mm / 72 µm · quicker sampling</option></select></label><label class="native-plane-label" hidden><input type="checkbox" class="native-plane-show" checked>Show section and contours</label></div>${key==='internal'? `<div class="native-view-tools native-sweep-controls" role="group" aria-label="Live 3D section playback">
+ return `<section class="native-view-card" data-native-card="${key}"><div class="native-view-heading"><h3>${title}</h3><p class="native-pipeline">Original 18 µm voxel mask → full native surface → optional intensity filter → colour</p></div><div class="native-view-tools"><div class="batch-cameras"><button data-native-pose="front" aria-pressed="true">Front</button><button data-native-pose="oblique" aria-pressed="false">Oblique</button><button data-native-pose="reverse" aria-pressed="false">Reverse</button></div><div class="batch-cameras"><button data-native-nav="rotate" aria-pressed="true">Rotate</button><button data-native-nav="pan" aria-pressed="false">Pan</button><button data-native-nav="slice" aria-pressed="false">Move cut</button></div>${key==='internal'?'<a href="#native-pca-movies">PCA videos</a>':''}<label>Appearance<select class="native-appearance">${(key==='internal'?[...modes,...atlasOptions]:modes).map(([v,label])=>`<option value="${v}"${Number(v)===11&&key!=='exterior'?' disabled':''}${Number(v)===mode?' selected':''}>${label}</option>`).join('')}</select></label><label>Mesh display<select class="native-mesh"><option value="surface">Complete surface</option><option value="vertices">Native mesh vertices</option></select></label></div><div class="native-shared-stage native-poster-visible" id="native-${key}-viewport"><img class="native-stage-poster" loading="lazy" decoding="async" alt="Complete original native tooth render"/><div class="native-hit-area" tabindex="0" aria-label="${title}; drag to rotate, two fingers to pan, pinch to zoom"></div><span class="native-motion-hint" aria-hidden="true">Drag to rotate · pinch or scroll to zoom</span><div class="native-view-count" role="status">Complete static reference · 74,293,846 source triangles</div></div><div class="native-legend"><div class="native-legend-gradient"></div><div class="batch-axis"><span>0</span><span>0.2</span><span>0.4</span><span>0.6</span><span>0.8</span><span>1</span></div><p class="native-legend-label"></p></div><div class="native-view-tools native-parts"><label>Tooth part<select class="native-part"><option value="whole">Whole tooth</option><option value="crown">Crown</option><option value="root">Root</option><option value="transition">Transitional zone</option><option value="split">Show crown and root boundaries</option></select></label><label>Curved neck height<input class="native-root" type="range" min="5" max="60" step=".1" value="51.3"><span class="native-root-label">51.3% of height</span></label><label>Transition depth / relative %<input class="native-transition" type="range" min="1" max="25" step=".5" value="10"><span class="native-transition-label">100%</span></label><label>Neck profile strength<input class="native-curvature" type="range" min="2" max="16" step=".5" value="8"><span class="native-curvature-label">1.00×</span></label><label class="native-gap-label" hidden>Separation / mm<input class="native-gap" type="range" min="0" max="20" step=".5" value="6"></label></div><details class="native-cut-tools"${key==='internal'?' id="native-interior-cut" open':''}><summary>Internal cut and native voxel mask</summary><div class="native-view-tools"><label>Cut<select class="native-cut"><option value="none"${cut==='none'?' selected':''}>Off</option><option value="x">Transverse X</option><option value="y"${cut==='y'?' selected':''}>Thickness Y</option><option value="z">Longitudinal Z</option><option value="native">Original native axial plane · 18 µm mask</option><option value="pca1">PCA axis 1 · source voxel frame</option><option value="pca2">PCA axis 2 · source voxel frame</option><option value="pca3">PCA axis 3 · source voxel frame</option>${key==='internal'?'<option value="oblique">Custom oblique · bearing and tilt</option>':''}</select></label><label class="native-cut-range-label">Position / mm<input class="native-cut-range" type="range" min="-6" max="6" step=".05" value="0"><span class="native-cut-value">0.00 mm</span></label><label><input type="checkbox" class="native-cut-flip">Reverse cut</label><label>Curvature peak rule<select class="native-peak-rule"><option value="tail99" selected>High-curvature tail · 99th percentile</option><option value="conservative6MAD">Conservative · median + 6 MAD</option></select></label><label><input type="checkbox" class="native-contours" checked>Enclosed-void rims and distance blend</label><label><input type="checkbox" class="native-mask-first" checked>Apply original voxel mask before colour</label><label class="native-pca-sampling-label" hidden>Plane sampling<select class="native-pca-sampling"><option value=".018" selected>0.018 mm / 18 µm · native</option><option value=".072">0.072 mm / 72 µm · quicker sampling</option></select></label><label class="native-plane-label" hidden><input type="checkbox" class="native-plane-show" checked>Show section and contours</label></div>${key==='internal'? `<div class="native-view-tools native-sweep-controls" role="group" aria-label="Live 3D section playback">
  ${speedControl('3D cut speed','native-sweep-speed')}
  <label>3D cut direction<select class="native-sweep-direction"><option value="forward">Increasing position</option><option value="reverse">Decreasing position</option><option value="bounce">Back and forth</option></select></label>
  </div>`:''}<p class="native-mask-readout">The complete native mesh retains every original cavity wall. Select a native axial plane for the exact 18 µm binary mask.</p></details><div class="native-view-tools native-view-footer"><button class="native-spin" aria-pressed="false">Play rotation</button><button class="native-reset">Reset view</button> ${key==='exterior'?'<button type="button" class="native-figure-photo">Fossil colour · Figure 1</button>':''}<button class="native-ruler-lock" type="button" aria-pressed="false">Move ruler</button><button class="native-focus">Focus view</button><button class="native-paper-colours">${stressAppearance()}</button><button class="native-part-colour">Separate 3 regions · matte PLA</button><button class="native-zoom" data-zoom="16">Voxel zoom ×16</button><button class="native-zoom" data-zoom="64">Voxel zoom ×64</button><button class="native-photo" aria-pressed="false">Static reference</button><a href="#nativeRulerFixed">Lock / move ruler</a></div><p class="native-source-note">Complete 3D keeps every native triangle resident. The three-region display classifies the crown, transition and root in original coordinates before applying display offsets and colours. The upper guide follows the colour and gloss boundary of the archived natural 3MF. The lower guide follows the visible growth-line endings on the front. The reverse lower guide is estimated. <a href="./assets/curved-zone-guide.json?v=4">Boundary measurements</a>.</p></section>`;
@@ -175,6 +177,28 @@ async function prepareFossilColour(view){
  }
  legends();sourceState();
 }
+async function prepareExteriorPhoto(view){
+ view.archivedPhotoError=null;
+ if(engine.ready){
+  if(!engine.photoReady)loadOriginalPhoto(view);
+  return;
+ }
+ try{
+  await loadFossilArchive();
+ }catch(error){
+  view.archivedPhotoError=error.message;
+ }
+ if(view.mode!==11)return;
+ legends();sourceState();
+ if(engine.ready&&!engine.photoReady)loadOriginalPhoto(view);
+}
+function loadOriginalPhoto(view){
+ engine.ensureNatural().catch(error=>{
+  view.archivedPhotoError=error.message;
+  if(view.mode!==11)return;
+  legends();sourceState();
+ });
+}
 function legends(){
  for(const entry of viewList){const root=entry.card,mode=entry.view.mode,gradient=root.querySelector('.native-legend-gradient'),label=root.querySelector('.native-legend-label');root.querySelector('.batch-axis').hidden=[4,8,9,10,11,13].includes(mode);
   const scaledField=root.querySelector('.native-appearance option[value="0"]');
@@ -184,7 +208,7 @@ function legends(){
   gradient.dataset.scaleKind=[8,9,10,11,13].includes(mode)?'categorical':'continuous';
   const limits=archive.colourbar_Pa, logarithmic=limits.scale==='log';
   const usesSharedScale=mode===archiveMode&&matchesLogStressBounds(limits);
-  const ticks=usesSharedScale?LOG_STRESS_TICKS_MPA:Array.from({length:6},(_,i)=>{
+  const ticks=usesSharedScale?LOG_STRESS_TICKS_MPA:mode===1||mode===6?[0,1]:mode===5?[-12,-6,0,6,12]:Array.from({length:6},(_,i)=>{
    if(mode!==archiveMode)return i/5;
    const pa=logarithmic?limits.min*(limits.max/limits.min)**(i/5):limits.min+(limits.max-limits.min)*i/5;
    return logarithmic?Number((pa/1e6).toPrecision(3)):(pa/1e6).toFixed(3);
@@ -210,9 +234,14 @@ function legends(){
     :entry.view.appearancePending?'Figure 1 still shown while the 3D fossil colour loads. '+provenance:provenance;
   }
   else if(mode===13){gradient.style.background='linear-gradient(90deg,#091948,#2256ac,#73ccde,#f7c46f)';label.textContent='Lapis lazuli · refracted light through the pooled CT volume with gold at material boundaries. Artistic colour, no quantitative scale.';}
-  else if(mode===11){gradient.style.background='linear-gradient(90deg,#3e3427,#6b6451,#414b48)';label.textContent='Archived photographic appearance from the earlier colour 3MF.';}
+  else if(mode===11){
+   gradient.style.background='linear-gradient(90deg,#3e3427,#6b6451,#414b48)';
+   label.textContent=engine.ready&&engine.photoReady
+    ?'Archived photographic appearance from the earlier colour 3MF. Original RGB projected to the native surface.'
+    :'Archived photographic appearance from the earlier colour 3MF, sampled in the registered 144 µm colour texture. The archive infers colours between measured locations.';
+  }
   else if(mode===10){gradient.style.background='linear-gradient(90deg,#527c82 0% 33.33%,#c7ae76 33.33% 66.67%,#e9e0c9 66.67% 100%)';label.textContent='Matte PLA region colours · slate root, ochre transition, ivory crown.';}
-  else if(mode===8){gradient.style.background='linear-gradient(90deg,#4d5254 0% 49%,#dadbd5 51% 100%)';label.textContent='Charcoal outlines trace enclosed gaps in the paused 18 µm mask. The continuous sweep uses a 144 µm movement texture.';}
+  else if(mode===8){gradient.style.background='linear-gradient(90deg,#4d5254 0% 49%,#dadbd5 51% 100%)';label.textContent='Charcoal outlines trace enclosed gaps in the paused 18 µm mask. A 144 µm preview can appear while moving the cut.';}
   else if(mode===4){gradient.style.background='#3391b3';label.textContent='Matte MPPCA surface · restrained contrast, no specular bloom or intensity-gradient normal warping. Choose reconstructed CT intensity for the quantitative 0–1 display.';}
   else if(mode===1||mode===6){gradient.style.background='linear-gradient(90deg,#02080c,#f2efdf)';label.textContent='Binary material mask · 0 background / void · 1 selected material. Original native cavity geometry; no colour-derived stress.';}
   else if(mode===5){gradient.style.background='linear-gradient(90deg,#245ed4,#f7f7f7,#e0381e)';label.textContent='MPPCA display change relative to original intensity · −12 to +12 grey levels. This residual is not an error against anatomical ground truth.';}
@@ -296,6 +325,49 @@ function cutSetup(entry, sample=true){
  if(view.sectionOnly)engine.alignSection(view);
  if(sample&&!entry.sweeping)requestCut(entry);
 }
+function setExteriorSection(entry,active){
+ const {card,view,input,sampling}=entry;
+ const cut=card.querySelector('.native-cut');
+ if(active){
+  if(entry.exteriorCut)return;
+  entry.exteriorCut={
+   axis:cut.value,position:view.cutValue,sampling:sampling.value,
+   camera:view.camera.position.clone(),up:view.camera.up.clone(),
+   target:view.controls.target.clone(),zoom:view.camera.zoom
+  };
+  view.sectionOnly=true;
+  view.exteriorSection=true;
+  view.controls.enableRotate=false;
+  for(const option of cut.options)option.disabled=!hasVoxelPlane(option.value);
+  if(!hasVoxelPlane(cut.value))cut.value='native';
+  sampling.value='.018';
+  sampling.disabled=true;
+  card.querySelector('.native-cut-tools').open=true;
+  cutSetup(entry,false);
+  if(cut.value===entry.exteriorCut.axis)positionCut(entry,entry.exteriorCut.position,false);
+  requestCut(entry);
+ }else if(entry.exteriorCut){
+  const previous=entry.exteriorCut;
+  entry.exteriorCut=null;
+  for(const option of cut.options)option.disabled=false;
+  cut.value=previous.axis;
+  sampling.value=previous.sampling;
+  sampling.disabled=false;
+  cutSetup(entry,false);
+  if(!input.disabled)positionCut(entry,previous.position,false);
+  view.camera.position.copy(previous.camera);
+  view.camera.up.copy(previous.up);
+  view.controls.target.copy(previous.target);
+  view.camera.zoom=previous.zoom;
+  view.controls.update();
+  view.sectionOnly=false;
+  view.exteriorSection=false;
+  view.controls.enableRotate=true;
+  engine.fit(view);
+  updatePlaneToggle(entry);
+  requestCut(entry);
+ }
+}
 function cutKey(entry){
  const {view,sampling}=entry;
  if(!hasVoxelPlane(view.cut))return null;
@@ -317,6 +389,8 @@ function setCutMotion(entry,moving){
   cancelCutRequest(entry);
   entry.readout.textContent=view.sectionOnly&&view.cavityAtlasMode
    ?'Live 18 µm cavity layer. Pause for the full-resolution CT background.'
+   :view.exteriorSection&&!engine.uniforms.uVolumeReady.value
+    ?'Release the control to sample the selected 18 µm plane.'
    :(view.sectionOnly||view.mode===8&&view.showPlane)&&view.cut!=='none'
     ?'Live 144 µm sweep. Pause for the original 18 µm mask and neutral contours.'
     :'Live cut. Pause to show the selected native voxel plane.';
@@ -583,13 +657,13 @@ function graphicsUI(status){
   appearance.disabled=!movable;
   for(const item of appearance.options){
    const mode=Number(item.value);
-   item.disabled=!(mode===13&&movable?true:item.value in atlasModes?atlasAvailable:ready||mode===view.mode||
-    atlasAvailable&&mode!==11||exteriorPreview&&[stressMode,fossilMode,archiveMode].includes(mode));
+   if(item.value in atlasModes)item.disabled=!atlasAvailable;
+   else if(exteriorPreview)item.disabled=ctTextureModes.has(mode)&&engine.sectionVolumeUnavailable===true;
+   else item.disabled=mode===11?!ready:!(ready||mode===view.mode||atlasAvailable||mode===13&&movable);
   }
  }
  // A tube request may be queued before the preview or the full mesh is ready.
  for(const item of qa('.native-tube-tools input,.native-tube-tools button'))item.disabled=Boolean(engine.failed||engine.unavailable||engine.lost);
- qa('.native-appearance option[value="11"]').forEach(o=>o.disabled=!ready);
  for(const entry of viewList){
   if(canSampleCut(entry.view))requestCut(entry);
   else if(entry.sweeping)setSweep(entry,false);
@@ -872,17 +946,48 @@ function activateUI(){
    }
    if(view.cavityAtlasMode&&entry.setCavityAtlas)await entry.setCavityAtlas('off');
    e.target.value=selected;
-   if(view.mode!==11)view.pendingPhotoMode=view.mode;view.mode=Number(e.target.value);view.appearancePending=false;
+   view.mode=Number(e.target.value);
+   view.appearancePending=false;
    view.appearanceFailed=false;
-   if(view.mode===fossilMode)void prepareFossilColour(view);
-   if(view.mode===13)engine.loadSectionVolume();
+   if(entry.key==='exterior'){
+    setExteriorSection(entry,exteriorSectionModes.has(view.mode));
+    if(ctTextureModes.has(view.mode))engine.loadSectionVolume();
+   }else if(view.mode===13)engine.loadSectionVolume();
    if(entry.key==='internal'){
     lapis.setAttribute('aria-pressed',String(view.mode===13));
     if(view.mode===13){priorTubeSettings??=[stars.checked,trail.checked,ghost.checked];stars.checked=true;ghost.checked=true;updateTubes();}
     else if(priorTubeSettings){[stars.checked,trail.checked,ghost.checked]=priorTubeSettings;priorTubeSettings=null;updateTubes();}
    }
-   if(view.mode===11&&entry.key==='internal')loadFossilArchive().catch(error=>console.info(error.message));
-   posters();updatePlaneToggle(entry);view.static=false;view.fallback(false);if(entry.key==='internal'){updateCavityPlayback();}card.querySelector('.native-photo').setAttribute('aria-pressed','false');card.querySelector('.native-photo').disabled=view.mode===11;if(view.mode===11&&!engine.photoReady){note('Preparing archived photograph colours; complete geometry is reused.');engine.ensureNatural().then(()=>{sourceState();engine.dirty=true;}).catch(error=>{view.mode=specimenField(state.size)?archiveMode:stressMode;card.querySelector('.native-photo').disabled=false;card.querySelector('.native-appearance').value=String(view.mode);legends();sourceState();note(error.message);engine.dirty=true;});}if(view.mode===6){const details=card.querySelector('.native-cut-tools');details.open=true;card.querySelector('.native-cut').value='pca3';card.querySelector('.native-pca-sampling').value='.018';cutSetup(entry);engine.camera(view,'front');}legends();sourceState();engine.dirty=true;};card.querySelector('.native-mesh').onchange=e=>{view.mesh=e.target.value;sourceState();engine.dirty=true;};card.querySelectorAll('.native-zoom').forEach(b=>b.onclick=()=>engine.zoom(view,Number(b.dataset.zoom)));
+   posters();
+   updatePlaneToggle(entry);
+   view.static=false;
+   view.fallback(false);
+   if(entry.key==='internal')updateCavityPlayback();
+   const photo=card.querySelector('.native-photo');
+   photo.setAttribute('aria-pressed','false');
+   photo.disabled=view.mode===11;
+   if(view.mode===fossilMode)void prepareFossilColour(view);
+   if(view.mode===11){
+    if(entry.key==='exterior')void prepareExteriorPhoto(view);
+    else{
+     view.archivedPhotoError=null;
+     if(entry.key==='internal')loadFossilArchive().catch(error=>console.info(error.message));
+     loadOriginalPhoto(view);
+    }
+   }
+   if(view.mode===6&&entry.key!=='exterior'){
+    card.querySelector('.native-cut-tools').open=true;
+    card.querySelector('.native-cut').value='pca3';
+    entry.sampling.value='.018';
+    cutSetup(entry);
+    engine.camera(view,'front');
+   }
+   legends();
+   sourceState();
+   engine.dirty=true;
+  };
+  card.querySelector('.native-mesh').onchange=e=>{view.mesh=e.target.value;sourceState();engine.dirty=true;};
+  card.querySelectorAll('.native-zoom').forEach(b=>b.onclick=()=>engine.zoom(view,Number(b.dataset.zoom)));
   const figurePhotoButton=card.querySelector('.native-figure-photo');
   if(figurePhotoButton)figurePhotoButton.onclick=()=>{
    const appearance=card.querySelector('.native-appearance');
@@ -942,8 +1047,26 @@ function activateUI(){
  q('#downloadNativeJob').onclick=()=>{const job={size_mm:state.size,domain:q('#domainMode').value,source_faces:74293846,source_vertices:37951699,selected_material_voxels:967429317,retained_closed_void_components:803442,retained_closed_voids_basis:"oriented native triangle surface; open channels excluded",closed_void_fraction_outer_envelope:0.002285,completed_native_tetrahedra:0,status:'deferred by user',native_mask_unchanged_by_display_filters:true};const url=URL.createObjectURL(new Blob([JSON.stringify(job,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='native-domain-'+state.size+'mm.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};q('#domainMode').onchange=updateDomain;
 }
 function sourceState(){
- for(const{card,view}of viewList){const el=card.querySelector('.native-view-count');if(view.mode===fossilMode&&view.posterVisible){el.textContent='Figure 1 · archived appearance still';}
- else if(view.static||(!engine.preview&&!engine.ready)||engine.failed||engine.lost){el.textContent='74,293,846 source triangles · complete static reference';}else if(view.microtubes&&view.microtubesOnly){el.textContent='CT microtube candidates · native surface hidden';}else if(view.cavityAtlasMode&&view.sectionOnly){el.textContent='Native cavity layer · 18 µm slab · shared atlas palette';}else if(view.cavityAtlasMode&&!view.sectionOnly){el.textContent='Native cavity atlas · 18 µm voxel samples · '+(engine.ready?'full 74M shell resident':'3D shell preview');}else if(engine.ready&&view.sectionOnly){el.textContent='Live native CT section · 74,293,846 source triangles resident';}else if(engine.ready&&view.mode===11&&!engine.photoReady){el.textContent='74,293,846 source faces resident · preparing original natural photograph colours';}else if(engine.ready){el.textContent=`74,293,846 original source triangles · ${view.mesh==='vertices'?'complete native mesh vertices':'complete shared 3D'}${state.part==='whole'?'':state.part==='split'?' · crown, transition and root boundaries':' · '+state.part+' visible'}`;}else if(engine.preview){el.textContent=`${count(engine.preview.userData.faces)}-face rotatable preview${engine.fullLoading? ` · loading ${count(engine.faces)} / 74,293,846 native faces`:''}`;}view.element.dataset.sharedGpu=String(Boolean(engine.ready));}
+ for(const{card,key,view}of viewList){
+  const el=card.querySelector('.native-view-count');
+  if(view.mode===fossilMode&&view.posterVisible){el.textContent='Figure 1 · archived appearance still';}
+  else if(view.static||(!engine.preview&&!engine.ready)||engine.failed||engine.lost){el.textContent='74,293,846 source triangles · complete static reference';}
+  else if(view.microtubes&&view.microtubesOnly){el.textContent='CT microtube candidates · native surface hidden';}
+  else if(view.cavityAtlasMode&&view.sectionOnly){el.textContent='Native cavity layer · 18 µm slab · shared atlas palette';}
+  else if(view.cavityAtlasMode){el.textContent='Native cavity atlas · 18 µm voxel samples · '+(engine.ready?'full 74M shell resident':'3D shell preview');}
+  else if(view.exteriorSection){el.textContent='Native CT section · 18 µm grid when paused';}
+  else if(key==='exterior'&&ctTextureModes.has(view.mode)&&!engine.uniforms.uVolumeReady.value){
+   el.textContent=engine.sectionVolumeError?'144 µm CT display source could not load. Re-select the appearance to retry.':'Loading the registered 144 µm CT display texture…';
+  }
+  else if(view.mode===11&&!(engine.ready&&engine.photoReady)){
+   el.textContent=engine.uniforms.uFossilArchiveReady.value?'Archived photographic colours · registered 144 µm texture':
+    view.archivedPhotoError?'Archived photographic colours could not load. Re-select the appearance to retry.':'Loading archived photographic colours…';
+  }
+  else if(engine.ready&&view.sectionOnly){el.textContent='Live native CT section · 74,293,846 source triangles resident';}
+  else if(engine.ready){el.textContent=`74,293,846 original source triangles · ${view.mesh==='vertices'?'complete native mesh vertices':'complete shared 3D'}${state.part==='whole'?'':state.part==='split'?' · crown, transition and root boundaries':' · '+state.part+' visible'}`;}
+  else if(engine.preview){el.textContent=`${count(engine.preview.userData.faces)}-face rotatable preview${engine.fullLoading? ` · loading ${count(engine.faces)} / 74,293,846 native faces`:''}`;}
+  view.element.dataset.sharedGpu=String(Boolean(engine.ready));
+ }
 }
 let figurePhotoRequest;
 function loadFigurePhoto(){
@@ -1025,7 +1148,15 @@ try{
   preview:()=>{restoreTubes();graphicsUI(engine.fullLoading?'loading':'preview');note(engine.fullLoading?'Rotatable preview ready while the complete mesh loads.':engine.fullUnavailable||'Rotatable preview ready. Drag, pan, zoom or play a slow rotation.');},
   progress:d=>{q('#nativeLoadProgress').value=d.faces;sourceState();note(`Native detail preparing · ${count(d.faces)} / 74,293,846. Camera movement does not discard loaded source data.`);},
   graphicsState:graphicsUI,
-  ready:()=>{sourceState();note('Complete 74,293,846-face geometry ready in every view. Rotate either size with the same native triangles.');restoreTubes();},
+  ready:()=>{
+   const exterior=viewList.find(entry=>entry.key==='exterior')?.view;
+   if(exterior?.mode===11&&!engine.photoReady)loadOriginalPhoto(exterior);
+   sourceState();
+   note('Complete 74,293,846-face geometry ready in every view. Rotate either size with the same native triangles.');
+   restoreTubes();
+  },
+  volumeReady:sourceState,
+  volumeError:sourceState,
   cache:d=>{
    const complete=d.geometryAvailable===d.geometryTotal;
    q('#nativeCacheStatus').textContent=d.supported
@@ -1074,7 +1205,7 @@ try{
   cutEnd:view=>endManualCut(viewList.find(e=>e.view===view)),
   beforeFrame:sweepFrame,
   afterFrame:eng=>{recorder.frame(eng);if(recordButton.textContent==='Stop recording'&&!recorder.recording)updateCavityPlayback();},
-  photoReady:()=>{sourceState();note('Archived photographic colours ready. All native geometry is reused.');},
+  photoReady:()=>{legends();sourceState();note('Archived photographic colours ready. All native geometry is reused.');},
   rulerMoved:p=>{q('#nativeRulerX').value=p.x;q('#nativeRulerZ').value=p.z;},note,
   error:t=>{note(t);sourceState();}
  });
