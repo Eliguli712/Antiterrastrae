@@ -40,7 +40,7 @@
     <a href="assets/paper-figures/figure-11.webp">Native stress sections · Figure 11</a>
     <a href="../../publications/megalodon-current-preprint.pdf" download>PDF</a>
     <a href="../../publications/megalodon-current-preprint.tex" download>LaTeX</a>
-    <a href="../../publications/megalodon-2026-12-23-native-porous-source.zip" download>Complete LaTeX source</a>
+    <a href="../../publications/megalodon-2026-12-28-method-regimes-source.zip" download>Complete LaTeX source</a>
   </p>
   <details class="whole-tooth-coordinate-frame" id="whole-tooth-coordinate-frame" open>
     <summary><h3>Data and coordinate frame</h3></summary>
@@ -76,7 +76,7 @@
     <li><strong>Geometry.</strong> The mask defines 5,804,575,902 display tetrahedra, exportable as VTK from a native crop. The separate CT isosurface contains 74,293,846 original triangles streamed in 75 verified bundles. <a href="whole-tooth-3d/data/mask-manifest.json">Voxel mask</a> · <a href="whole-tooth-3d/data/gallery-surface.json">Original triangle bundles</a></li>
   </ul>
   <p class="batch-downloads"><a href="whole-tooth-3d/data/stress-voxels/manifest.json">Axial stress data</a> <a href="whole-tooth-3d/data/stress-voxels/cuts.json">X/Y stress data</a> <a href="whole-tooth-3d/data/evidence/orthogonal-cut-audit.json">Cut validation</a> <a href="whole-tooth-3d/data/evidence/whole-tooth-sections.npz" download>Recovered numerical sections · NPZ</a> <a href="assets/a3-von-mises/manifest.json">Turbo color reference</a></p>
-  <p class="batch-downloads"><a href="whole-tooth-3d/data/evidence/voxel-export-audit.json">Native stress audit</a> <a href="whole-tooth-3d/data/evidence/checkpoint-restart-agreement.json">Restart agreement</a> <a href="whole-tooth-3d/data/evidence/checkpoint-provenance.json">Checkpoint records</a> <a href="whole-tooth-3d/data/evidence/production-attempts.json">Production run records</a> <a href="../../publications/papers/megalodon-current-preprint">Version 3 record</a></p>
+  <p class="batch-downloads"><a href="whole-tooth-3d/data/evidence/voxel-export-audit.json">Native stress audit</a> <a href="whole-tooth-3d/data/evidence/checkpoint-restart-agreement.json">Restart agreement</a> <a href="whole-tooth-3d/data/evidence/checkpoint-provenance.json">Checkpoint records</a> <a href="whole-tooth-3d/data/evidence/production-attempts.json">Production run records</a> <a href="../../publications/papers/megalodon-current-preprint">Current preprint record</a></p>
 </section>
 <section id="mpi-benchmark" class="native-evidence-note" data-mpi-benchmark></section>
 <section id="solver-comparison" class="native-evidence-note" aria-labelledby="solver-comparison-title">
@@ -225,7 +225,7 @@
   <section class="jaw-evidence-stress jaw-fem-inline" id="white-shark-jaw-fem" aria-labelledby="white-shark-jaw-fem-title">
     <h3 id="white-shark-jaw-fem-title">Great white shark jaw FEM · 10 kPa</h3>
     <p>The jaw solves use the 589,700-element L2 reference mesh with assumed <i>E</i> = 150 MPa and ν = 0.30. The upper and lower 12% source-Y bands define the load and support. The stress maps describe this static finite-element test. The independently verified Torch replay (job 27722375) returned von Mises Q95 of 11.53655 MPa for the full neo-Hookean case, with a normalized free-force residual of 1.91 × 10<sup>−7</sup>.</p>
-    <p id="jaw-bilateral-torch-status">A new bilateral rigid-support comparison uses the archived left and right L2 support patches with the same 10 kPa loading. Torch array 28339742 runs the linear, narrow-band StVK, wide-band StVK and full log-volume neo-Hookean cases. Verified stress and reaction results are pending.</p>
+    <p id="jaw-bilateral-torch-status">The bilateral comparison fixes the two archived L2 support patches under the same 10 kPa traction. Independently checked volume-weighted von Mises Q95 values are 1.769 MPa for linear elasticity, 1.470 MPa for narrow-band StVK and 1.387 MPa for wide-band StVK (Torch job 28339742). The full log-volume neo-Hookean line search stalled at 10% load. <a href="jaw-smart-constraints/bilateral-10kpa-results.json">Read the verified solver metrics and field checksums</a>.</p>
     <p>Torch job 27730081 reproduced the fixed 10 kPa field under seven rigid rotations of the solver frame. The interactive gape deformation inverted 1,198–9,104 tetrahedra across the six tested angles. The gape plots therefore use the published closing-force fits. <a href="jaw-smart-constraints/jaw-frame-audit-27730081.json">Download the Torch audit (JSON)</a></p>
     <button type="button" data-evidence-open-stress disabled>View archived 10 kPa von Mises field in 3D</button>
     <div class="jaw-fem-figures">

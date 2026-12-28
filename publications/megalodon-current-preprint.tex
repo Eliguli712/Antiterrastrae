@@ -70,13 +70,13 @@
 \renewcommand{\headrulewidth}{.20pt}
 \title{\bfseries Tooth-scale Stress Localisation in a $\mu$CT-derived \textit{Otodus megalodon} Model:  Calibrated Geometry, Numerical Verification and Regional Sensitivity}
 \author{Eliguli Han\\\footnotesize Mathematics and Computer Science, New York University\\\footnotesize Faculty advisor in the original project record: Leslie Greengard}
-\date{Preprint\\23 December 2026}
+\date{Preprint revision\\28 December 2026}
 \hypersetup{pdftitle={Tooth-scale stress localisation in a micro-CT-derived Otodus megalodon model},pdfauthor={Eliguli Han},pdfsubject={Calibrated geometry, curvature statistics and reproducible regional stresses}}
 \begin{document}
 \nocite{CT32,CT74,Mask18,Exterior200M}
 \maketitle
 \begin{abstract}\fontsize{8.8}{9.7}\selectfont
-An 18~$\mu$m micro-CT reconstruction of an \textit{Otodus megalodon} tooth resolves internal voids across the specimen. We solve the registered static pressure case on 967.4 million native hexahedra with 2.95 billion displacement degrees of freedom. The volume-weighted 95th percentile of von Mises stress lies in the 71.60--74.23~MPa histogram bin, and the saved displacement field passes a normalised free-force residual check of $1.94\times10^{-10}$. Across three closed-solid meshes, shifting the bilateral clamp cutoff by $\pm0.516$~mm changes root-side Q95 by 16--19\%. In three matched local CT cubes, retaining segmented voids raises peri-cavity Q95 by 31.8--45.7\% under identical imposed displacement. These calculations establish stress localisation under prescribed conditions. Independent measurements are needed to assign tissue identity, calibrate stiffness and toughness, and infer loading during life.
+An 18~$\mu$m micro-CT reconstruction of an \textit{Otodus megalodon} tooth resolves internal voids across the specimen. We solve the registered static pressure case on 967,429,317 native hexahedra with 2,932,400,325 free displacement degrees of freedom out of 2,947,655,649 total. The volume-weighted 95th percentile of von Mises stress lies in the 71.60--74.23~MPa histogram bin, and the saved displacement field passes a normalised free-force residual check of $1.94\times10^{-10}$. Across three closed-solid meshes, shifting the bilateral clamp cutoff by $\pm0.516$~mm changes root-side Q95 by 16--19\%. In three matched local CT cubes, retaining segmented voids raises peri-cavity Q95 by 31.8--45.7\% under identical imposed displacement. These calculations establish stress localisation under prescribed conditions. Independent measurements are needed to assign tissue identity, calibrate stiffness and toughness, and infer loading during life.
 \end{abstract}
 \noindent\textbf{Keywords:} fossil tooth; micro-computed tomography; finite strain; stress quantile; geometric calibration; numerical verification.
 \section{Introduction}
@@ -271,7 +271,7 @@ The full-domain 10~kPa control instead uses logarithmic-volume neo-Hookean energ
 The supplied 120~$\mu$m stress/strain volume samples source element data without nodal smoothing; invalid exterior samples are NaN. The 200M exterior file stores projected L1 StVK stress, strain and distance to the nearest FE boundary-element centroid. A 0.5~mm distance flag marks 91.06\% of vertices; remaining display colours are grey. Neither representation constitutes a pore-resolving voxel/200M-element FE solve.
 
 \section{Specified numerical experiment and regional results}
-\subsection{Coordinates, physical masks and pressure patch}
+\subsection{Coordinates, physical masks and pressure patch}\label{sec:pressurepatch}
 An exact tetrahedral-volume covariance determines the proxy\textquotesingle s principal axes, avoiding vertex-density bias. The longitudinal axis is oriented toward positive source $Z$ (rootward); the thickness axis is oriented toward positive source $X$. Its positive face is a geometric convention, not an independently verified labial assignment. A transverse axis completes the orthonormal frame. The normalised longitudinal coordinate is $s\in[0,1]$ from apex to root. At each $s$, transverse limits are linearly interpolated from 40 longitudinal bins of the L0 exterior vertices, defining local width coordinate $r$. Thickness coordinate $\zeta$ uses the full L0 thickness range about its midpoint.
 
 Table~\ref{tab:regions} gives the six selection rules. They select L0 tetrahedra by their centroids; each region is then the union of those entire cells. Refined child centroids are located within L0 parents using checked barycentric containment and inherit the parent region. No nearest-cell extrapolation is allowed. Thus refinement leaves each region\textquotesingle s physical volume unchanged. The selected regions omit some intervening material and are not an exhaustive anatomical partition.
@@ -533,7 +533,7 @@ Three L0 controls compare centroid labels, fitted subdivision with unchanged lab
 
 On A3, candidate-bilayer StVK gives whole-volume Q95 of 71.606~MPa compared with 71.256~MPa for matched linear elasticity. The finite-strain free-force residual is $4.42\times10^{-8}$ and minimum $\det F$ is 0.893. This is a candidate material benchmark on the closed domain.
 
-\subsection{Calibratable attachment and reference pressure}
+\subsection{Calibratable attachment and reference pressure}\label{sec:elasticbedding}
 Nine matched P1 runs cross cap depths 0.03/0.04/0.05 with L0/L1/L2. They share the 1~MPa pressure, domain, material and frozen physical regions. Each mesh re-evaluates the nodal cap rule. Moving the cutoff by $\pm0.516$~mm from the 0.04 baseline changes root Q95 by $+17.91/-18.01$\% on L0, $+16.10/-17.84$\% on L1 and $+19.18/-17.43$\% on L2. At fixed cap rule the maximum adjacent-grid root change is 2.83\%. For the shallow cap, the signed support contrast increases by 8.15~MPa from L1 to L2. On the same L0 tetrahedra, quadratic displacement (P2) raises root Q95 by 8.07--9.73\% across the three caps. P2 support shifts are $+17.04/-17.37$\%. Re-evaluating the cap on each grid changes the discrete constraint set. The root-side comparison is specific to the tested shifts. At the apex, support contrasts reach 2.51\% and adjacent-grid contrasts reach 6.07\%. See the \href{https://eliguli712.github.io/Antiterrastrae/publications/megalodon-matched-controls-2026-11-27.pdf}{matched controls} for the complete comparisons.
 
 A three-direction elastic foundation replaces essential cap constraints by exterior-face traction $\mathbf t_R=-k\mathbf u$. Tributary triangle areas define its tributary nodal stiffness units of N/m; the continuum parameter $k$ has units N/m$^3$. Six L1 cases span $k=10^{10},\ldots,10^{15}$~N/m$^3$ using the homogeneous material and the same cap-surface rule. No essential nodes are fixed in these cases. At $k=10^{13},10^{14},10^{15}$, maximum displacement is 1.731, 0.845 and 0.685~mm; root-side $Q_{0.95}$ is 311.316, 277.510 and 261.552~MPa. At $10^{10}$--$10^{12}$ the linear solutions predict 818.05, 82.75 and 9.19~mm. Those large motions are linear response coefficients, outside a justified small-motion interpretation (Figure~\ref{fig:validation}f). The grid is neither a measured ligament stiffness nor a contact calibration.
@@ -613,7 +613,7 @@ The frozen bilateral cap rules reproduced the archived A3 support selection and 
 The cavity census is representation-dependent. The binary mask contains 930,788 enclosed face-connected void components. The archived isosurface contains 803,442 inward-oriented shells. Incidence checks associate all inward shells with enclosed voxel voids. Of these shells, 65,486 meet more than one face-connected component. A further 26,257 enclosed mask components meet an outer isosurface shell. The direct voxel solve uses the original mask connectivity.
 
 \subsection{Stress distribution and equilibrium readback}
-The distributed ParOSol calculation (NYU Torch, job 27659146) used 512 MPI ranks on 16 nodes. The accepted job completed in 7~h 52~min 41~s, reaching 1,133 cumulative conjugate-gradient iterations and a relative solver residual of $9.57\times10^{-13}$. Reassembly from the saved field gave a normalised free-force residual of $1.94\times10^{-10}$, a force defect of $4.32\times10^{-9}$, and a moment defect of $2.38\times10^{-9}$. Maximum displacement was 0.6392~mm and integrated elastic energy was 0.07177~J. The two- and four-node timings in Figure~\ref{fig:native-quantiles} are independent cold starts on the same pilot domain.
+The distributed ParOSol calculation (NYU Torch, job 27659146) used 512 MPI ranks on 16 nodes. The accepted job completed in 7~h 52~min 41~s, reaching 1,133 cumulative conjugate-gradient iterations and a relative solver residual of $9.57\times10^{-13}$. Reassembly from the saved field gave a normalised free-force residual of $1.94\times10^{-10}$, a force defect of $4.32\times10^{-9}$, and a moment defect of $2.38\times10^{-9}$. Maximum displacement was 0.6392~mm and integrated elastic energy was 0.07177~J. The cold-start timings in Table~\ref{tab:tooth-mpi-pilot} refer to a fixed tooth subdomain. Figure~\ref{fig:native-quantiles} retains the original two- and four-node pilot comparison.
 
 Across equal-volume occupied cells, the von Mises median lay in 9.52--9.87~MPa, $Q_{0.90}$ in 38.81--40.23~MPa, $Q_{0.95}$ in 71.60--74.23~MPa and $Q_{0.99}$ in 196.35--203.55~MPa. Intervals are the enclosing bins of the deterministic stress histogram. The native masks and recovered section fields in Figure~\ref{fig:native-whole-sections} locate the heterogeneous field at full specimen extent. The raw element maximum (4.36~GPa) is sensitive to the voxel representation and prescribed constraints and has no calibrated failure interpretation.
 
@@ -624,7 +624,7 @@ Across equal-volume occupied cells, the von Mises median lay in 9.52--9.87~MPa, 
 
 \begin{figure*}[tbp]\centering
 \includegraphics[width=.78\textwidth]{figures/whole-tooth-cold-mpi-comparison.pdf}
-\caption{\textbf{Whole-domain stress distribution and paired MPI pilot.} Left: cumulative occupied volume fraction in the whole-tooth model and the bin bracketing $Q_{0.95}$. Right: solver time for cold starts on the same pilot domain using 16 ranks on two nodes and 32 ranks on four nodes.}\label{fig:native-quantiles}
+\caption{\textbf{Whole-domain stress distribution and original two- and four-node tooth pilot.} Left: cumulative occupied volume fraction in the whole-tooth model and the bin bracketing $Q_{0.95}$. Right: solver time for cold starts on a fixed native tooth subdomain using 16 ranks on two nodes and 32 ranks on four nodes. Table~\ref{tab:tooth-mpi-pilot} includes the later scaling runs.}\label{fig:native-quantiles}
 \end{figure*}
 
 The prescribed static solution remains conditional on the segmented geometry, traction and attachment. Whole-tooth stress quantiles do not isolate the effect of porosity without a matched filled solve. The paired local controls estimate that effect in their selected windows. Boundary-conforming porous tetrahedral meshing, A3 $P_2$, contact and impact at tooth scale, and a specimen-specific calibration of stiffness and fracture toughness remain open.
@@ -670,16 +670,67 @@ In rectangular bending, capacity scales with allowable tensile stress, width and
 \subsection{Functional interpretation and comparative limits}
 \textbf{Anatomical interpretation.} Comparative sections establish osteodentine and vascular canals in other \textit{O. megalodon} teeth. A physical section of EMRG-Chond-T-57 shows peripheral canaliculi unresolved in its micro-CT, and independent specimens show root-to-crown canals \citep{Jambura2019,Miller2022}. Crystalline mineral infill in dentine tubules has been imaged by SEM in another fossil lamniform \citep{Lubke2015}. Here, elongated paths among the 684 large closed components are compatible with canals. The segmented volume measures void space in the fossil at the stated threshold. Tissue identity and in-life porosity require co-registered histology and mineral-phase evidence to distinguish canals, infill and cracks. Of 2,317 catalogued paths, 1,642 intersect the transition, with a length-weighted median angle of $67.5^\circ$ to the maximum-principal stress axis. Margin A and apex have no qualifying matched traces. Comparative cutting and enameloid studies motivate tests at the registered margins \citep{Corn2016,Whitenack2011,Enax2012}.
 
+\subsection{Four load-transfer and stress quantification regimes}\label{sec:stress-regimes}
+
+\textbf{Prescribed crown-face and apex tractions.} Sections~\ref{sec:pressurepatch} and \ref{sec:stvknew} use reference loads on the closed-solid tooth with fixed supports. The 1~MPa crown-face case has a 468.093~N resultant. The prescribed-traction controls use 0.25, 0.5, 0.75 and 1~MPa steps. Moving an equal resultant to the apex approximately doubles buffered-interior von Mises $Q_{0.95}$ across the three tested meshes. Shifting the bilateral clamp cutoff by $\pm0.516$~mm changes root-side $Q_{0.95}$ by 16--19\%. Both comparisons refer to specified loads and physical regions.
+
+\textbf{Elastic seating and distributed compliance.} The L1 Robin-foundation runs give root-side $Q_{0.95}$ of 311.316, 277.510 and 261.552~MPa at $k=10^{13},10^{14},10^{15}$~N/m$^3$, respectively (Section~\ref{sec:elasticbedding}). In a separate 24~mm coupled seating test at $30^\circ$, opposite-margin principal-tension $Q_{0.95}$ rises from 0.0098877 to 0.0144835~MPa/N when the prescribed rigid seat is replaced by the tested spring attachment (Section~\ref{sec:edgetransfer}). The spring constants are assumed.
+
+\textbf{White-shark jaw transfer and constitutive controls.} The two-way linear benchmark couples six displacement or rotation components at each of two seats. For the unit-margin cases the maximum jaw displacement is below 0.70~mm. Three independently recovered examples give maximum displacement gradients below 0.0076. In the registered pose the 468.093~N crown-face resultant lies $92.81^\circ$ from the modeled jaw drive, and feeding that resultant into the linear model produces a 682~mm response coefficient. Table~\ref{tab:newfea} gives the archived Jaw L2 10~kPa whole-domain von Mises $Q_{0.95}$ values for linear elasticity (3.498~MPa), narrow-band StVK (1.980~MPa), wide-band StVK (2.043~MPa) and full logarithmic-volume neo-Hookean (11.537~MPa). Those controls use the paper's basal setup and stated material assumptions. The neo-Hookean control displaces more than one jaw span. The new 10~kPa rigid bilateral cases in Table~\ref{tab:jaw-l2-bilateral-10} use the same L2 geometry and the archived J1 lateral support patches with basal release. The verified 1~kPa bilateral comparisons in Section~\ref{sec:stvknew} remain separate.
+
+\textbf{Native porous solve and local fracture controls.} Section~\ref{sec:wholevoxels} reports the homogeneous native $Q_1$ solve on the original 18~$\mu$m mask. The whole-tooth von Mises percentile is a prescribed-load model result. Separately, the three matched 3D cubes show 31.8--45.7\% higher collar $Q_{0.95}$ when voids are retained (Table~\ref{tab:porous3d}). The 51.7\% increase and $-2.75^\circ$ initial crack kink concern the specific pre-seeded plane-strain crop. The 100/30~GPa bilayer comparison uses the closed-solid A3 domain. A specimen-specific failure load would require local strength and toughness, a specified flaw and a contact and attachment model.
+
+\textbf{Geometry and force inference.} The rank-two PPCA frame describes the covariance of the segmented material voxels. Its orthogonal residual describes geometric spread around that frame. A linear minimum mean-square error force estimator would additionally require matched force labels to estimate the force--covariate cross-covariance, along with independent validation under comparable contact and attachment conditions. No such calibration is available for this specimen. Absolute bite force and bite force quotient are therefore unreported.
+
+\subsection{Rigid bilateral jaw controls at 10 kPa}\label{sec:rigid-bilateral-jaw}
+
+The 589,700-tetrahedron L2 mesh retains its upper-band reference dead-traction footprint and uses the archived lateral supports. All three displacement components are fixed at 3,389 and 3,391 nodes on the two sides. The basal footprint is released. The unchanged 10~kPa reference traction gives a 576.24~N resultant along negative source $Y$. As in the basal comparison, the assumed material has $E=150$~MPa and $\nu=0.3$. We independently reassembled the free-force residual and checked the force balance and stored stress fields before accepting the three cases in Table~\ref{tab:jaw-l2-bilateral-10}.
+
+\begin{table}[tbp]\centering\footnotesize
+\caption{Rigid bilateral Jaw L2 under 10~kPa reference traction. The residual is the Euclidean norm of the independently reassembled free nodal force imbalance divided by the free applied-force norm. The stress percentile is volume weighted.}\label{tab:jaw-l2-bilateral-10}
+\begin{tabular}{@{}lrr@{}}
+\toprule Constitutive case & $Q_{0.95}$ (MPa) & Relative free residual \\
+\midrule
+Linear elasticity & 1.769404 & $1.380\times10^{-7}$ \\
+Narrow-band StVK & 1.470016 & $6.734\times10^{-9}$ \\
+Wide-band StVK & 1.386984 & $5.889\times10^{-9}$ \\
+Log-volume neo-Hookean & Pending & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full logarithmic-volume neo-Hookean attempt converged through load fraction 0.05. Its positive-Jacobian energy line search stalled at fraction 0.10. The retry remains pending, with no accepted bilateral 10~kPa stress field for that law. The matched compliant 10~kPa variants are also pending. The rigid bilateral results quantify the stated engineering boundary condition. Bite force and gape-dependent contact require separate calibration.
+
+\subsection{Same-domain parallel pilot on the tooth}\label{sec:tooth-mpi-pilot}
+
+The pilot uses a fixed $256^3$ tooth subdomain, with 16,731,726 occupied 18~$\mu$m voxels and 49,738,173 free displacement degrees of freedom. Each level uses the same archived affine displacement on the six cut planes, cold start, ParOSol $Q_1$ discretisation, $10^{-12}$ solver tolerance and eight MPI ranks per node over Open MPI OB1/TCP. Table~\ref{tab:tooth-mpi-pilot} reports elapsed solver time. The eight-node run is the fastest of the four completed configurations, at about $2.76\times$ the two-node rate. The sixteen-node time is longer. The completed timings are single observations. The 32-node MPI step ran out of its requested memory, and the 64-node step was cancelled after a rank received SIGKILL. Neither failed run supplies an accepted solver timing. An intermediate retry stopped before the solver because the required environment was unavailable. Corrected 32- and 64-node jobs remain pending. The tooth pilot is a separate workload from the whole-tooth production solve and the white-shark jaw.
+
+\begin{table}[tbp]\centering\footnotesize
+\caption{Same-domain cold-start tooth pilot on NYU Torch. Elapsed time excludes queue time.}\label{tab:tooth-mpi-pilot}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Nodes & MPI ranks & Slurm job & Solver time (s) \\
+\midrule
+2  & 16  & 27486636 & 137.7142 \\
+4  & 32  & 27486637 & 70.80444 \\
+8  & 64  & 27722402 & 49.92905 \\
+16 & 128 & 27722403 & 60.1931 \\
+32 & 256 & 27722706 & No accepted timing \\
+64 & 512 & 27722737 & No accepted timing \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section*{Data and code availability}
 The \href{https://eliguli712.github.io/Antiterrastrae/design/megalodon/}{gallery} provides the \href{https://eliguli712.github.io/Antiterrastrae/design/megalodon/assets/native-cut-playback/twocolour_pca_audit.json}{PCA sweeps} and \href{https://eliguli712.github.io/Antiterrastrae/design/megalodon/#ct-cavity-atlas}{cavity atlas} with the complete voxel inventory, depth and stress maps. Source data are listed in Bibliography A/B. Numerical archives provide tensors, masks and inputs \citep{P1P2Data,RegionalData,JawNHData,TransferData,ReproCode}. The \href{https://eliguli712.github.io/Antiterrastrae/publications/megalodon-pca-jaw-controls-2026-11-27.zip}{companion archive} contains cervical fit and jaw controls. Readbacks cover the apical patch, buffer and L1 order.
 
-The \href{https://liveorca.com/design/megalodon/gallery#whole-tooth-3d}{whole-tooth viewer} provides the verified volume and stress reductions, registered boundary conditions, original surface bundles and exact native crops. Registration and cavity-incidence audits accompany the figure inputs in the LaTeX archive. The distributed tetrahedral module has passed synthetic controls \citep{NativeModule}. Independent comparisons with MFEM, LANL SM-FMM and homogeneous FastBEM require matched geometry, loads and material \citep{MartinezWeissberg2026,Zecevic2026,FastBEM,ReproCode}.
+The \href{https://liveorca.com/design/megalodon/gallery#whole-tooth-3d}{whole-tooth viewer} provides the verified volume and stress reductions, registered boundary conditions, original surface bundles and exact native crops. Registration, cavity incidence, rigid bilateral jaw readbacks and \href{https://liveorca.com/design/megalodon/whole-tooth-3d/data/mpi-benchmark.json}{tooth pilot provenance} accompany the figure inputs in the LaTeX archive. The distributed tetrahedral module has passed synthetic controls \citep{NativeModule}. Independent comparisons with MFEM, LANL SM-FMM and homogeneous FastBEM require matched geometry, loads and material \citep{MartinezWeissberg2026,Zecevic2026,FastBEM,ReproCode}.
 
 \section*{Author contribution}
 Eliguli Han performed the computations, numerical analysis and manuscript preparation. The project record names Leslie Greengard as advisor.
 
 \section{Conclusions}
-The native 18~$\mu$m porous mask was solved across the full specimen with 2.95 billion displacement components, using the registered A3 load and support rules. Whole-tooth von Mises $Q_{0.95}$ falls in 71.60--74.23~MPa for this load case. The saved field satisfies force and moment balance within the reported tolerances.
+The native 18~$\mu$m porous mask was solved across the full specimen with 2,932,400,325 free displacement components out of 2,947,655,649 total, using the registered A3 load and support rules. Whole-tooth von Mises $Q_{0.95}$ falls in 71.60--74.23~MPa for this load case. The saved field satisfies force and moment balance within the reported tolerances.
 
 Across L0--L2, the tested cap-depth shifts change root-side Q95 by 16--19\% on each mesh. At a fixed cap rule the adjacent-grid change reaches 2.83\%. The similar L0 P2 contrast supports sensitivity to placement in this model. The A2--A3 root-side difference concerns local P1 refinement at fixed support. The support-adjacent peak remains mesh-sensitive. Relocating the matched resultant to the apex approximately doubles buffered Q95 on all three tested meshes.
 
