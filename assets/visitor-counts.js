@@ -1,5 +1,7 @@
 (() => {
   if ((window.top !== window.self) || window.__liveOrcaCounts) return;
+  const automation = /bot\b|crawler|spider|headless|lighthouse|pagespeed|prerender|facebookexternalhit|meta-external(?:agent|fetcher)|slurp|googleother|google-inspectiontool/i;
+  if (navigator.webdriver === true || automation.test(navigator.userAgent)) return;
   window.__liveOrcaCounts = true;
   const endpoint = 'https://liveorca-visitor-activity.vercel.app/api/visitors';
   const scopes = {
@@ -34,7 +36,7 @@
     return 'unknown';
   }
 
-  const measureDevice = location.origin === 'https://liveorca.com' && !navigator.webdriver &&
+  const measureDevice = location.origin === 'https://liveorca.com' &&
     navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
   const visitStateKey = 'liveorca_device_visit';
   const visitWindow = 30 * 60 * 1000;
@@ -71,7 +73,7 @@
 
   const translations = {
     zh: {title:'访问统计', labels:['全站在线','本页在线','全站累计','本页累计'],
-      definition:'在线按最近两分半内发送信号的可见标签页估计。',
+      definition:'在线按最近两分半内发送信号的可见标签页估计。新统计过滤可识别的爬虫和自动化浏览器。',
       resumed:(date,baseline,pageHasBaseline,source)=>source==='blob'
         ? `计数于 ${date} 迁移。全站累计接续原存储。${pageHasBaseline ? '本页累计也接续原记录。' : '本页从迁移时起计。'}`
         : baseline
@@ -79,7 +81,7 @@
           : `全站和本页均从 ${date} 起计。`,
       stale:'暂时无法刷新', snapshot:'最近可用记录', online:'在线', visits:'次访问', byDevice:'按设备分类的独立会话数据', about:'统计说明'},
     en: {title:'Visitor activity', labels:['Site online','Page online','Site visits','Page visits'],
-      definition:'Online estimates visible tabs active within 2½ minutes.',
+      definition:'Online estimates visible tabs active within 2½ minutes. New measurements exclude detected crawlers and automated browsers.',
       resumed:(date,baseline,pageHasBaseline,source)=>source==='blob'
         ? `Counting moved to the new database on ${date}. The site total carries forward the original count. ${pageHasBaseline ? 'The page total also carries forward its original count.' : 'This page is counted from the migration.'}`
         : baseline

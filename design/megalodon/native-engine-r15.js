@@ -1,6 +1,6 @@
 import {lapisShader,makeStarlight,makePathGuide} from './native-lapis.js?v=1';
 import*as THREE from'three';
-import{OrbitControls}from'./vendor/OrbitControls.js';
+import{OrbitControls}from'./vendor/OrbitControls.js?v=cursor-1';
 import{arrays,setPersistence}from'./native-store-r15.js?v=2';
 import{packNativeGrid}from'./native-packed-gpu-r18.js?v=1';
 import{cadRuler,prepareCadRulerSupport,projectCadTooth,fitCadProjection,placeCadRuler}from'./cad-palaeo-ruler-r14.js?v=2';
@@ -435,7 +435,13 @@ export class NativeEngine{
   const view={element,mode:options.mode??0,cut:options.cut??'none',cutValue:0,flip:1,showPlane:false,maskBefore:true,contours:true,peakRule:'tail99',mesh:'surface',static:false};
   view.camera=new THREE.OrthographicCamera(-60,60,60,-60,.01,3000);view.camera.up.set(0,0,1);
   const hit=element.querySelector('.native-hit-area');
-  view.controls=new OrbitControls(view.camera,hit);view.controls.enableDamping=true;view.controls.dampingFactor=.14;view.controls.screenSpacePanning=true;view.controls.minZoom=.4;view.controls.maxZoom=128;view.controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
+  view.controls=new OrbitControls(view.camera,hit);
+  view.controls.enableDamping=true;view.controls.dampingFactor=.14;
+  view.controls.screenSpacePanning=true;view.controls.minZoom=.4;
+  view.controls.zoomToCursor=true;
+  // Leave room below the float32 projection's precision limit.
+  view.controls.maxZoom=2**22;
+  view.controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
   view.controls.addEventListener('change',()=>{this.dirty=true;if(this.sync&&!this.syncing&&!view.sectionOnly)this.synchronize(view);});
   view.fallback=on=>{
    const showing=Boolean(on||(!this.preview&&!this.ready)||this.failed||this.lost||view.appearancePending);

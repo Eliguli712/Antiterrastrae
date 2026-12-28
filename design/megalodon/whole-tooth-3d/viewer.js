@@ -90,16 +90,57 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, 1, 0.003, 630);
 camera.up.set(0, 0, 1);
 const controls = new OrbitControls(camera, renderer.domElement);
-if(embedded) {
-  renderer.domElement.style.touchAction='pan-y';
-  renderer.domElement.addEventListener('wheel',event=>{
-    if(!event.ctrlKey&&!event.metaKey) event.stopImmediatePropagation();
-  },{capture:true,passive:true});
-}
+if(embedded) renderer.domElement.style.touchAction='pan-y';
 controls.enableDamping = true;
 controls.dampingFactor = 0.09;
-controls.minDistance = 0.02;
-controls.maxDistance = 380;
+controls.enableZoom = false;
+const zoomRight=new THREE.Vector3(),zoomUp=new THREE.Vector3(),zoomShift=new THREE.Vector3();
+const minOpticalZoom=.02, maxOpticalZoom=2**22;
+function magnify(factor,x=0,y=0) {
+  const next=Math.max(minOpticalZoom,Math.min(maxOpticalZoom,camera.zoom*factor));
+  if (!Number.isFinite(next)||next===camera.zoom) return;
+  const depth=camera.position.distanceTo(controls.target);
+  const span=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*depth*(1/camera.zoom-1/next);
+  camera.updateMatrixWorld();
+  zoomRight.setFromMatrixColumn(camera.matrixWorld,0);
+  zoomUp.setFromMatrixColumn(camera.matrixWorld,1);
+  zoomShift.copy(zoomRight).multiplyScalar(x*camera.aspect*span).addScaledVector(zoomUp,y*span);
+  camera.position.add(zoomShift);
+  controls.target.add(zoomShift);
+  camera.zoom=next;
+  camera.updateProjectionMatrix();
+  controls.update();
+  needsRender=true;
+}
+function magnifyAt(factor,clientX,clientY) {
+  const view=renderer.domElement.getBoundingClientRect();
+  if(view.width&&view.height) magnify(factor,2*(clientX-view.left)/view.width-1,1-2*(clientY-view.top)/view.height);
+}
+renderer.domElement.addEventListener('wheel',event=>{
+  if(embedded&&!event.ctrlKey&&!event.metaKey) return;
+  event.preventDefault();
+  const units=event.deltaMode===1?16:event.deltaMode===2?viewport.clientHeight:1;
+  magnifyAt(Math.exp(Math.max(-2,Math.min(2,-event.deltaY*units*.0025))),event.clientX,event.clientY);
+},{passive:false});
+$('zoom-in').addEventListener('click',()=>magnify(1.6));
+$('zoom-out').addEventListener('click',()=>magnify(1/1.6));
+const touchPositions=new Map();
+renderer.domElement.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='touch') touchPositions.set(event.pointerId,[event.clientX,event.clientY]);
+},{capture:true});
+renderer.domElement.addEventListener('pointermove',event=>{
+  const previous=touchPositions.get(event.pointerId);
+  if(!previous) return;
+  touchPositions.set(event.pointerId,[event.clientX,event.clientY]);
+  if(touchPositions.size!==2) return;
+  const other=[...touchPositions].find(([id])=>id!==event.pointerId)[1];
+  const before=Math.hypot(previous[0]-other[0],previous[1]-other[1]);
+  const after=Math.hypot(event.clientX-other[0],event.clientY-other[1]);
+  if(before>0&&after>0) magnifyAt(after/before,(event.clientX+other[0])/2,(event.clientY+other[1])/2);
+},{capture:true});
+for(const event of ['pointerup','pointercancel','lostpointercapture']) {
+  renderer.domElement.addEventListener(event,point=>touchPositions.delete(point.pointerId),{capture:true});
+}
 const base = new THREE.Group();
 const layer = new THREE.Group();
 let exactSurface = new THREE.Group();
@@ -165,6 +206,8 @@ function dispose(group) {
   }
 }
 function fit(which = 'fit') {
+  camera.zoom=1;
+  camera.updateProjectionMatrix();
   if (state.mode==='slice') {
     const {axis,index}=state.stressSlice;
     const {normal,u,v,side}=stressAxes[axis];
@@ -307,7 +350,7 @@ function drawStress() {
   }
   if (hasExactSurface() && state.mappedStress) {
     sceneInfo('Whole tooth · remapped native stress','0.5–500 MPa logarithmic Turbo');
-    $('layer-description').textContent='Surface colours sample the native solve onto the original CT faces. Display smoothing reduces isolated hot pixels. Set smoothing to 0% for the raw surface map, or open a cut for native voxel stress.';
+    $('layer-description').textContent='Surface colours sample the native solve onto the original CT faces. Display smoothing softens isolated hot spots and narrow cold streaks. Set it to 0% for the raw surface map, or open a cut for native voxel stress.';
     shell.visible=false;
     writeSelection('74,293,846 original faces. Select a surface point to read its raw sampled stress.');
     return;
@@ -1059,7 +1102,9 @@ for (const button of document.querySelectorAll('[data-layer]')) button.addEventL
 for (const id of ['clipped','cut-axis','cut-pos']) $(id).addEventListener('input',setClip);
 for (const id of ['front','side','reset']) $(id).addEventListener('click',()=>fit(id));
 let pointerStart=null;
-renderer.domElement.addEventListener('pointerdown',e=>{pointerStart=[e.clientX,e.clientY];});
+renderer.domElement.addEventListener('pointerdown',e=>{
+  pointerStart=touchPositions.size>1?null:[e.clientX,e.clientY];
+});
 renderer.domElement.addEventListener('pointerup',e=>{
   if(!pointerStart||Math.hypot(e.clientX-pointerStart[0],e.clientY-pointerStart[1])>4) return;
   const r=renderer.domElement.getBoundingClientRect();

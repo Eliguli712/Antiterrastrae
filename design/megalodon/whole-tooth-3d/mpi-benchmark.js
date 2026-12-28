@@ -22,9 +22,9 @@ function configuration(level) {
 
 function status(level, torch) {
   if (level.measurement) return 'Verified cold run';
+  if (level.queued_job_id) return `Retry submitted · job ${level.queued_job_id}`;
   if (level.failed_job_id) return `Failed · job ${level.failed_job_id}`;
   if (level.scheduler_rejected) return 'Rejected by scheduler';
-  if (level.queued_job_id) return `Submitted · job ${level.queued_job_id}`;
   if (level.nodes > torch.all_listed_nodes) return 'Exceeds Torch capacity';
   if (level.nodes > torch.cpu_only_nodes) return 'Exceeds CPU-only fleet';
   return 'Unmeasured';
@@ -100,7 +100,7 @@ function addSeparateEvidence(data, output) {
 
 function render(container, data) {
   container.classList.add('mpi-benchmark');
-  const title = node('h2', 'Same-domain MPI benchmark', 'mpi-title');
+  const title = node('h2', 'Same-domain MPI benchmark · native tooth', 'mpi-title');
   title.id = `${container.id || 'mpi-benchmark'}-title`;
   container.setAttribute('aria-labelledby', title.id);
   const benchmark = data.domain;
@@ -129,13 +129,15 @@ function render(container, data) {
       const reference = level === baseline ? 'Reference run.' :
         `${speedup.toFixed(2)}× speedup and ${(100 * efficiency).toFixed(1)}% parallel efficiency relative to n = ${baseline.n}.`;
       selection.textContent = `${description}${duration.format(result.runtime_s)} s solver time (Torch job ${result.job_id}). ${reference}`;
+    } else if (level.queued_job_id) {
+      const wait=level.after_job_id ? ` It can start after job ${level.after_job_id} ends.` : '';
+      const allocation=level.retry_memory_gib_per_node ? ` The retry requests ${level.retry_memory_gib_per_node} GiB per node.` : '';
+      const prior=level.failed_job_id ? ` Previous job ${level.failed_job_id}. ${level.failure_detail}` : '';
+      selection.textContent = `${description}Retry submitted as Torch job ${level.queued_job_id}. Timing awaits verification.${allocation}${wait}${prior}`;
     } else if (level.failed_job_id) {
       selection.textContent = `${description}Torch job ${level.failed_job_id}. ${level.failure_detail}`;
     } else if (level.scheduler_rejected) {
       selection.textContent = description + level.scheduler_rejected;
-    } else if (level.queued_job_id) {
-      const wait=level.after_job_id ? ` It can start after job ${level.after_job_id} completes successfully.` : '';
-      selection.textContent = `${description}Submitted as Torch job ${level.queued_job_id}. Timing is pending verification.${wait}`;
     } else if (level.nodes > data.torch.all_listed_nodes) {
       selection.textContent = `${description}This exceeds all ${data.torch.all_listed_nodes} nodes listed for Torch.`;
     } else if (level.nodes > data.torch.cpu_only_nodes) {

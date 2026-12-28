@@ -1,7 +1,8 @@
 // Three decades occupy 254 intervals. A 19-bin gap is a 1.68× contrast.
-// Restrict reduction to isolated bright samples, retaining a small headroom
-// above the strongest raw neighbour. Occupied solver values stay unchanged.
+// Filter isolated hot points and narrow cold streaks only in coherent fans.
+// Occupied solver values and original vertex coordinates stay unchanged.
 const FIRST_HOT_BIN = 192;
+const LAST_COLD_BIN = 72;
 const ISOLATION_GAP = 19;
 const NEIGHBOUR_HEADROOM = 8;
 const MIN_RING_VERTICES = 4;
@@ -42,7 +43,7 @@ export function createSurfaceDisplayFilter() {
     heads.fill(-1,0,raw.length);
     for (let corner=0;corner<indices.length;corner++) {
       const vertex=indices[corner];
-      if (raw[vertex]<FIRST_HOT_BIN) continue;
+      if (raw[vertex]<FIRST_HOT_BIN && raw[vertex]>LAST_COLD_BIN) continue;
       next[corner]=heads[vertex];
       heads[vertex]=corner;
     }
@@ -61,12 +62,19 @@ export function createSurfaceDisplayFilter() {
       }
       // Every spoke of a closed one-ring has two incident faces. Partial
       // meshlet rings, open boundaries, and nonmanifold edges stay unchanged.
-      const eligible=raw[vertex]-strongest>=ISOLATION_GAP && ring.length>=MIN_RING_VERTICES && ring.every(neighbour=>incidence[neighbour]===2);
+      const closed=ring.length>=MIN_RING_VERTICES && ring.every(neighbour=>incidence[neighbour]===2);
+      let support=0, supportFloor=255;
+      if (closed && raw[vertex]<=LAST_COLD_BIN) for(const neighbour of ring) {
+        if(raw[neighbour]-raw[vertex]<ISOLATION_GAP) continue;
+        support++;
+        supportFloor=Math.min(supportFloor,raw[neighbour]);
+      }
+      const hot=closed && raw[vertex]-strongest>=ISOLATION_GAP && blended[vertex]>strongest+NEIGHBOUR_HEADROOM;
+      const cold=closed && support>=4 && support*3>=ring.length*2 && blended[vertex]<supportFloor-NEIGHBOUR_HEADROOM;
       for (const neighbour of ring) incidence[neighbour]=0;
       ring.length=0;
-      const upper=strongest+NEIGHBOUR_HEADROOM;
-      if (eligible&&blended[vertex]>upper&&isCoherentFan(grid,indices,next,heads[vertex],vertex)) {
-        blended[vertex]=upper;
+      if ((hot||cold)&&isCoherentFan(grid,indices,next,heads[vertex],vertex)) {
+        blended[vertex]=hot?strongest+NEIGHBOUR_HEADROOM:supportFloor-NEIGHBOUR_HEADROOM;
         reduced++;
       }
     }

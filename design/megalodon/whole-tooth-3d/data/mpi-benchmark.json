@@ -85,7 +85,9 @@
       "ranks": 256,
       "measurement": null,
       "failed_job_id": 27722706,
-      "failure_detail": "The MPI step exhausted its requested node memory. The run produced no accepted timing."
+      "failure_detail": "The MPI step exhausted its requested node memory. The run produced no accepted timing.",
+      "queued_job_id": 28338772,
+      "retry_memory_gib_per_node": 160
     },
     {
       "n": 6,
@@ -93,7 +95,10 @@
       "ranks": 512,
       "measurement": null,
       "failed_job_id": 27722737,
-      "failure_detail": "The MPI step was cancelled. Slurm recorded the per-user memory QoS limit, and no accepted timing was produced."
+      "failure_detail": "The MPI step was cancelled. Slurm recorded the per-user memory QoS limit, and no accepted timing was produced.",
+      "queued_job_id": 28338773,
+      "after_job_id": 28338772,
+      "retry_memory_gib_per_node": 160
     },
     {
       "n": 7,

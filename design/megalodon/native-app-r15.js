@@ -1,7 +1,7 @@
 import { LOG_STRESS_TICKS_MPA, logStressGradient, matchesLogStressBounds } from './whole-tooth-3d/log-stress-palette.js';
 import{mountInlineVideoControls}from'./inline-video-controls-r17.js?v=3';
 import{mountSlicePanels,mountDomainMetrics,mountAxisMovies,foldSections,speedControl,syncSpeedLabel}from'./native-panels-r15.js?v=16';
-import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=28';
+import{NativeEngine,NATIVE_FACES}from'./native-engine-r15.js?v=29';
 import{NATIVE_TUBE_SOURCE}from'./native-microtubes.js?v=5';
 import{obliqueFrame,createCutRecorder}from'./native-live-plane.js?v=1';
 import{renderAnalysis,hydrateOtherContent}from'./native-content-r15.js?v=8';
@@ -30,11 +30,12 @@ const ctTextureModes=new Set([2,3,4,5,7,13]);
 const parameters=new URLSearchParams(location.search);
 const historicalField=parameters.get('fea')==='archived';
 const printAnchor = hash => ['#compact-obj-downloads', '#r12-assembly'].includes(hash);
-const previewOnly=document.documentElement.dataset.nativeLegacyPreview==='true'||parameters.get('mesh')==='preview'||printAnchor(location.hash)||location.hash==='#native-microtubes';
+const previewOnly=parameters.get('mesh')==='preview'||printAnchor(location.hash)||location.hash==='#native-microtubes';
+const deferExterior=document.documentElement.dataset.nativeLegacyPreview==='true';
 state.paper2x=parameters.get('fea')==='paper2x';
 const defaultSize=historicalField?'native':state.paper2x?'paper100':'50';
 const fieldKey=()=>state.size===100&&!state.paper2x?100:50;
-const defaultExteriorMode=state.paper2x&&!historicalField?stressMode:archiveMode;
+const defaultExteriorMode=historicalField?archiveMode:stressMode;
 const alternateField=new URLSearchParams(location.search);
 if(historicalField)alternateField.delete('fea');else alternateField.set('fea','archived');
 const archiveAssets=historicalField?'./assets/archive-von-mises-r30/':'./assets/a3-von-mises/';
@@ -530,7 +531,7 @@ function changeSize(size,paper2x=false){
   entry.card.querySelector('.native-appearance').value=String(archiveMode);
  }
  if(exterior&&[archiveMode,stressMode].includes(exterior.view.mode)){
-  const mode=specimenField(size)||(!paper2x&&size===50)?archiveMode:stressMode;
+  const mode=specimenField(size)?archiveMode:stressMode;
   exterior.view.mode=mode;
   exterior.card.querySelector('.native-appearance').value=String(mode);
  }
@@ -672,6 +673,7 @@ function graphicsUI(status){
  sourceState();
  if(status==='waiting')note(previewOnly||engine.recovering
   ?'Using the light 3D preview. Select Load complete 3D to start the full mesh.'
+  :deferExterior?'All 74,293,846 original triangles load when the exterior viewer comes into view.'
   :'Preparing to load the complete native mesh…');
  if(status==='preview-loading')note('Loading the light 3D model…');
 }
@@ -1237,8 +1239,18 @@ try{
  posters();legends();rootControls();updateDomain();
  cavityMovie.mountStats?.(stats);
  engine.start();
- if(!previewOnly&&!engine.recovering)engine.loadFull3D();
- else main.querySelector('.batch-heading p:last-child').textContent='The light preview uses the registered CT paths. Choose Load complete 3D for the 74,293,846-triangle surface.';
+ if(previewOnly||engine.recovering){
+  main.querySelector('.batch-heading p:last-child').textContent='The light preview uses the registered CT paths. Choose Load complete 3D for the 74,293,846-triangle surface.';
+ }else if(deferExterior&&typeof IntersectionObserver==='function'){
+  main.querySelector('.batch-heading p:last-child').textContent='All 74,293,846 original triangles load when the exterior viewer comes into view.';
+  const exterior=viewList.find(entry=>entry.key==='exterior');
+  const observer=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return;
+   observer.disconnect();
+   engine.loadFull3D();
+  });
+  observer.observe(exterior.view.element);
+ }else engine.loadFull3D();
  if(engine.worker)slicePanels=mountSlicePanels(engine,pca,stats,linkPlane);
  mountDomainMetrics(stats);
  const internalEntry=viewList.find(e=>e.key==='internal');

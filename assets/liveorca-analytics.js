@@ -1,5 +1,7 @@
 (function () {
   if (location.hostname !== 'liveorca.com' || window.top !== window.self) return;
+  const automation = /bot\b|crawler|spider|headless|lighthouse|pagespeed|prerender|facebookexternalhit|meta-external(?:agent|fetcher)|slurp|googleother|google-inspectiontool/i;
+  if (navigator.webdriver === true || automation.test(navigator.userAgent)) return;
 
   const measurementId = 'G-0XY79VJXKD';
   const storageKey = 'liveorca-analytics-choice';

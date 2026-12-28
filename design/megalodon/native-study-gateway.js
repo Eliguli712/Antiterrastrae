@@ -155,7 +155,7 @@ function sendNativeCommand(type) {
 }
 function bootLegacy() {
   document.documentElement.dataset.nativeLegacyPreview=String(!legacyEntry);
-  legacyApp??=import('./native-app-r15.js?v=46').catch(error=>{
+  legacyApp??=import('./native-app-r15.js?v=47').catch(error=>{
     console.error('Legacy study initialization failed',error);
     bootstrapError=error.message;
     if (!loadingNative) checkViewer();
