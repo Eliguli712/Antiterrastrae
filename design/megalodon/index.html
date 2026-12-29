@@ -152,6 +152,10 @@
     <option value="motion" data-jaw-copy="motion">Seating and bite tests</option>
     <option value="vonMises" data-jaw-copy="vonMises" selected>10 kPa · von Mises stress</option>
     <option value="s22" data-jaw-copy="s22">10 kPa · signed S22</option>
+    <option value="bilateral-linear">Rigid bilateral · Linear · 10 kPa</option>
+    <option value="bilateral-narrow">Rigid bilateral · Narrow-band StVK · 10 kPa</option>
+    <option value="bilateral-wide">Rigid bilateral · Wide-band StVK · 10 kPa</option>
+    <option value="bilateral-nh">Rigid bilateral · Neo-Hookean · 10 kPa</option>
    </select></label>
    <div class="great-white-jaw-stress" data-jaw-stress hidden>
     <p data-jaw-copy="stressScope">Archived Fig. 1(f) solution on the undeformed jaw. The boundary stresses under 10 kPa traction use the paper’s logarithmic Turbo palette.</p>
@@ -225,7 +229,7 @@
   <section class="jaw-evidence-stress jaw-fem-inline" id="white-shark-jaw-fem" aria-labelledby="white-shark-jaw-fem-title">
     <h3 id="white-shark-jaw-fem-title">Great white shark jaw FEM · 10 kPa</h3>
     <p>The jaw solves use the 589,700-element L2 reference mesh with assumed <i>E</i> = 150 MPa and ν = 0.30. The upper and lower 12% source-Y bands define the load and support. The stress maps describe this static finite-element test. The independently verified Torch replay (job 27722375) returned von Mises Q95 of 11.53655 MPa for the full neo-Hookean case, with a normalized free-force residual of 1.91 × 10<sup>−7</sup>.</p>
-    <p id="jaw-bilateral-torch-status">The bilateral comparison fixes the two archived L2 support patches under the same 10 kPa traction. Independently checked volume-weighted von Mises Q95 values are 1.769 MPa for linear elasticity, 1.470 MPa for narrow-band StVK and 1.387 MPa for wide-band StVK (Torch job 28339742). The full log-volume neo-Hookean line search stalled at 10% load. <a href="jaw-smart-constraints/bilateral-10kpa-results.json">Read the verified solver metrics and field checksums</a>.</p>
+    <p id="jaw-bilateral-torch-status">The bilateral comparison fixes the two archived L2 support patches under the same 10 kPa traction. Independently checked volume-weighted von Mises Q95 values are 1.769 MPa for linear elasticity, 1.470 MPa for narrow-band StVK 1.387 MPa for wide-band StVK and 2.734 MPa for full log-volume neo-Hookean (Torch jobs 28339742 and 28424476). <a href="jaw-smart-constraints/bilateral-10kpa-results.json">Read the verified solver metrics and field checksums</a>. <a href="assets/great-white-jaw/bilateral/manifest.json">Surface field manifest</a>.</p>
     <p>Torch job 27730081 reproduced the fixed 10 kPa field under seven rigid rotations of the solver frame. The interactive gape deformation inverted 1,198–9,104 tetrahedra across the six tested angles. The gape plots therefore use the published closing-force fits. <a href="jaw-smart-constraints/jaw-frame-audit-27730081.json">Download the Torch audit (JSON)</a></p>
     <button type="button" data-evidence-open-stress disabled>View archived 10 kPa von Mises field in 3D</button>
     <div class="jaw-fem-figures">
@@ -245,7 +249,7 @@
  <p><a data-jaw-copy="nativeMeshLink" href="./assets/great-white-jaw/megalodon-exterior.json">High-resolution tooth mesh provenance and error</a></p>
  <p class="batch-downloads"><a href="https://doi.org/10.1002/jmor.1052260304" rel="noopener" target="_blank" data-jaw-copy="geometryPaper">White shark tooth positions · Powlik (1995)</a> <a href="https://doi.org/10.1111/joa.13145" rel="noopener" target="_blank" data-jaw-copy="tissuePaper">Root attachment · Jambura et al. (2020)</a></p>
  <p class="batch-downloads"><a href="https://sketchfab.com/3d-models/white-shark-jaw-a74fb3f4ea3c494db02617dab5fbd3ef" rel="noopener" target="_blank" data-jaw-copy="source">White Shark Jaw · Auckland Museum (2016)</a> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a> <a href="assets/paper-figures/figure-8.webp" data-jaw-copy="preprint">Tooth registration · Figure 8</a> <a href="https://doi.org/10.1111/j.1469-7998.2008.00494.x" rel="noopener" target="_blank" data-jaw-copy="paper">Published bite force · Wroe et al. (2008)</a> <a href="https://doi.org/10.1016/j.jbiomech.2010.09.028" rel="noopener" target="_blank" data-jaw-copy="gapePaper">Gape response · Ferrara et al. (2011)</a> <a href="https://doi.org/10.1016/j.ijsolstr.2010.05.017" rel="noopener" target="_blank" data-jaw-copy="dispPaper">Tangential loading · Eriten et al. (2010)</a> <a href="https://doi.org/10.1115/1.3625051" rel="noopener" target="_blank" data-jaw-copy="edgePaper">Contact-edge stress · Hamilton and Goodman (1966)</a></p>
- <script type="module" src="great-white-jaw.js?v=registered-gape-1"></script>
+ <script type="module" src="great-white-jaw.js?v=bilateral-torch-1"></script>
 <section class="native-evidence-note jaw-evidence" id="jaw-force-and-stress" data-jaw-evidence aria-labelledby="jaw-evidence-title">
   <h3 id="jaw-evidence-title">Bite force and quotient by gape</h3>
   <p>Gape-specific closing-force capacity uses the six published Ferrara et al. cases and Wroe et al.’s anterior and posterior 35° references. The curves interpolate those cases with shape-preserving cubics and use the mass and muscle response selected in the jaw controls.</p>

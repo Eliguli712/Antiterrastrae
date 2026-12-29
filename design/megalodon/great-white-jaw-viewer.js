@@ -353,7 +353,8 @@ export default function createViewer(host,buffer) {
   const stressMode=metric!=='motion';field.lock(stressMode||registrationMode);
   if(stressMode){
    const count=jawGeometry.index.count/3;
-   if(samples.length!==count*2)throw new Error('Stress and boundary face counts differ');
+   const signed=metric==='s22';
+   if(samples.length!==count*2&&(signed||samples.length!==count))throw new Error('Stress and boundary face counts differ');
    if(!stressMesh){
     const boundary=jawGeometry.toNonIndexed();
     boundary.deleteAttribute('normal');
@@ -365,10 +366,10 @@ export default function createViewer(host,buffer) {
    }
    const attr=stressMesh.geometry.getAttribute('color');
    const color=new THREE.Color();
-   const offset=metric==='s22'?count:0;
+   const offset=signed?count:0;
    for(let face=0;face<count;face++){
     const value=samples[offset+face];
-    if(metric==='vonMises') color.copy(paperColors[jawPaperStressBin(value)]);
+    if(!signed) color.copy(paperColors[jawPaperStressBin(value)]);
     else {
      const next=signedAnchors.findIndex((bound,i)=>i&&value<=bound);
      const high=next<0?signedAnchors.length-1:next;

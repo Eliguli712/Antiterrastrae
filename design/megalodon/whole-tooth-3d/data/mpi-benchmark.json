@@ -84,23 +84,24 @@
       "nodes": 32,
       "ranks": 256,
       "measurement": null,
-      "failed_job_id": 27722706,
-      "failure_detail": "The MPI step exhausted its requested node memory. The run produced no accepted timing.",
-      "queued_job_id": 28423594,
+      "failed_job_id": 28423594,
+      "failure_detail": "The 160 GiB per-node retry exhausted MPI step memory before producing a verified solution.",
       "retry_memory_gib_per_node": 160,
-      "failed_launch_job_id": 28338772
+      "failed_launch_job_id": 28338772,
+      "original_failed_job_id": 27722706,
+      "peak_step_rss_kib": 167766576
     },
     {
       "n": 6,
       "nodes": 64,
       "ranks": 512,
       "measurement": null,
-      "failed_job_id": 27722737,
-      "failure_detail": "The original MPI step ended after a rank received SIGKILL. The 160 GiB per-node retry exceeded the QoS memory limit. The new allocation requests 90 GiB per node.",
-      "queued_job_id": 28423596,
-      "after_job_id": 28423594,
+      "failed_job_id": 28423596,
+      "failure_detail": "The 90 GiB per-node retry ended after rank 506 returned exit 137. No solution passed saved-field verification.",
       "retry_memory_gib_per_node": 90,
-      "superseded_qos_blocked_job_id": 28338773
+      "superseded_qos_blocked_job_id": 28338773,
+      "original_failed_job_id": 27722737,
+      "peak_step_rss_kib": 94366660
     },
     {
       "n": 7,

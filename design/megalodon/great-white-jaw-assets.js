@@ -7,7 +7,17 @@ const reference={
  sha256:'b8b1c4521be2de6ff3496e8ae95fc9eb56f49fd914d94e87409d2679cc483815',
 };
 const manifestURL=new URL('./assets/great-white-jaw/megalodon-exterior.json',import.meta.url);
+const bilateralManifest={
+ url:new URL('./assets/great-white-jaw/bilateral/manifest.json',import.meta.url),
+ bytes:5_834,
+ sha256:'79d5614987768b8595e5c6946c4fb94a60349ab907d1066f0816ae4d8ccca8af',
+};
+const bilateralCases={
+ 'bilateral-linear':'linear','bilateral-narrow':'narrow','bilateral-wide':'wide','bilateral-nh':'nh',
+};
+const bilateralRequests=new Map();
 let referenceRequest,toothRequest;
+let bilateralCatalogue;
 
 async function verifiedAsset(part){
  const bytes=await sourceBytes(part);
@@ -21,6 +31,53 @@ export function preloadJawReference(){
   throw error;
  });
  return referenceRequest;
+}
+
+export function isBilateralJawStress(mode){
+ return Object.hasOwn(bilateralCases,mode);
+}
+
+async function loadBilateralField(preset){
+ bilateralCatalogue??=verifiedAsset(bilateralManifest).then(bytes=>{
+  const manifest=JSON.parse(new TextDecoder().decode(bytes));
+  if(manifest.schema!==1||manifest.geometry?.sha256!==reference.sha256||
+     manifest.geometry.boundary_faces!==281_280||manifest.units!=='MPa'||manifest.palette_range_mpa.join()!=='0.001,100'){
+   throw new Error('Bilateral jaw stress catalogue does not match the checked reference surface.');
+  }
+  return manifest;
+ }).catch(error=>{
+  bilateralCatalogue=undefined;
+  throw error;
+ });
+ const manifest=await bilateralCatalogue;
+ const record=manifest.archive_cases[preset];
+ const expectedBytes=4*manifest.geometry.boundary_faces;
+ if(record.file!==preset+'-von-mises.f32.gz'||!Number.isSafeInteger(record.bytes)||
+    record.bytes<=0||record.bytes>expectedBytes+1024||record.decoded_bytes!==expectedBytes||
+    !Number.isFinite(record.volume_weighted_von_mises_q95_mpa)||
+    ![record.sha256,record.decoded_sha256].every(sha=>/^[a-f\d]{64}$/.test(sha))){
+  throw new Error('Invalid verified bilateral jaw stress descriptor.');
+ }
+ const part={...record,url:new URL(record.file,bilateralManifest.url)};
+ const bytes=await decodeBuffer(part,await verifiedAsset(part));
+ if(bytes.byteLength!==expectedBytes)throw new Error('Bilateral jaw stress and boundary face counts differ.');
+ const values=new Float32Array(bytes);
+ if(record.sample_faces.some(sample=>values[sample.face_index]!==sample.stress_mpa_f32)){
+  throw new Error('Bilateral jaw stress samples do not match the checked face order.');
+ }
+ return {values,record,url:part.url};
+}
+
+export function loadBilateralJawStress(mode){
+ if(!isBilateralJawStress(mode))throw new Error('Unknown bilateral jaw stress case.');
+ const preset=bilateralCases[mode];
+ if(!bilateralRequests.has(preset)){
+  bilateralRequests.set(preset,loadBilateralField(preset).catch(error=>{
+   bilateralRequests.delete(preset);
+   throw error;
+  }));
+ }
+ return bilateralRequests.get(preset);
 }
 
 async function loadTooth(){

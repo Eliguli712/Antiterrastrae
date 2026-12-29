@@ -1,10 +1,21 @@
 {
   "geometry": "Archived great white shark L2 volume mesh",
   "tetrahedra": 589700,
-  "traction_pa": [0, -10000, 0],
-  "traction_resultant_n": [0, -576.24, 0],
+  "traction_pa": [
+    0,
+    -10000,
+    0
+  ],
+  "traction_resultant_n": [
+    0,
+    -576.24,
+    0
+  ],
   "fixed_nodes": 6780,
-  "fixed_nodes_by_side": [3389, 3391],
+  "fixed_nodes_by_side": [
+    3389,
+    3391
+  ],
   "scope": "Bilateral rigid support with basal release, static reference dead traction, single-node threaded FEM",
   "cases": [
     {
@@ -14,7 +25,7 @@
       "solver_runtime_s": 265.7565004689968,
       "slurm_elapsed": "00:04:45",
       "volume_weighted_von_mises_q95_mpa": 1.7694041131161375,
-      "relative_free_residual": 1.3801376952602053e-7,
+      "relative_free_residual": 1.3801376952602053e-07,
       "relative_force_balance": 2.3054915689097562e-10,
       "min_j": 0.9480800613631402,
       "field_sha256": "6faf36c15b1770749d01105669675e255cd3dbaf82c1ab7a8345211cdbb58d47",
@@ -27,7 +38,7 @@
       "solver_runtime_s": 3707.059885505005,
       "slurm_elapsed": "01:02:06",
       "volume_weighted_von_mises_q95_mpa": 1.470016088878028,
-      "relative_free_residual": 6.734304459625253e-9,
+      "relative_free_residual": 6.734304459625253e-09,
       "relative_force_balance": 8.208618509500869e-15,
       "min_j": 0.9297053308139333,
       "field_sha256": "a76eb99b6ee8f911b93b23539c4fcb64a2bac6652a4a75a71f7bee520035c30e",
@@ -40,7 +51,7 @@
       "solver_runtime_s": 4446.479603921995,
       "slurm_elapsed": "01:14:25",
       "volume_weighted_von_mises_q95_mpa": 1.3869840190753098,
-      "relative_free_residual": 5.889326730425852e-9,
+      "relative_free_residual": 5.889326730425852e-09,
       "relative_force_balance": 3.1745179529406373e-13,
       "min_j": 0.9260001279432435,
       "field_sha256": "3ec581e47397ee645ba37f3f20a2520c0b86b93487596dfdada43168bbf1efe0",
@@ -48,11 +59,26 @@
     },
     {
       "preset": "nh",
-      "slurm_job": "28339742_3",
-      "status": "failed_unaccepted",
-      "slurm_elapsed": "00:29:43",
-      "last_converged_load_fraction": 0.05,
-      "failure_detail": "Positive-J energy line search stalled at load fraction 0.10."
+      "slurm_job": "28424476",
+      "status": "independent_verified",
+      "solver_runtime_s": 9387.903320189973,
+      "slurm_elapsed": "02:36:50",
+      "volume_weighted_von_mises_q95_mpa": 2.733753621566261,
+      "relative_free_residual": 5.906455149934323e-09,
+      "relative_force_balance": 8.636405627302019e-15,
+      "min_j": 0.8630169898894116,
+      "field_sha256": "c42f8487a461929a4108575550b74c6970a9e681bc5fca19a6b33ad0e05b0258",
+      "receipt": "nh-receipt.json",
+      "previous_attempt": {
+        "preset": "nh",
+        "slurm_job": "28339742_3",
+        "status": "failed_unaccepted",
+        "slurm_elapsed": "00:29:43",
+        "last_converged_load_fraction": 0.05,
+        "failure_detail": "Positive-J energy line search stalled at load fraction 0.10."
+      },
+      "resumed_from_load_fraction": 0.05,
+      "final_load_fraction": 1.0
     }
   ]
 }

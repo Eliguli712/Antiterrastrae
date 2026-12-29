@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "geometry": {
+    "sha256": "b8b1c4521be2de6ff3496e8ae95fc9eb56f49fd914d94e87409d2679cc483815",
+    "boundary_vertices": 140622,
+    "boundary_faces": 281280,
+    "tetrahedra": 589700,
+    "reference_float32_coordinates": "exact",
+    "ordered_face_indices_and_winding": "exact",
+    "face_owner_incidence": "exact"
+  },
+  "units": "MPa",
+  "encoding": "gzip-compressed little-endian float32, one value per gallery face",
+  "method": "The Cauchy tensor of the sole incident L2 tetrahedron supplies each undeformed boundary face. No interpolation or neighbour averaging.",
+  "scope": "Static constitutive controls with rigid bilateral supports and basal release at 10 kPa reference dead traction.",
+  "traction_pa": [
+    0,
+    -10000,
+    0
+  ],
+  "fixed_nodes": 6780,
+  "fixed_nodes_by_side": [
+    3389,
+    3391
+  ],
+  "palette_range_mpa": [
+    0.001,
+    100
+  ],
+  "archive_cases": {
+    "linear": {
+      "file": "linear-von-mises.f32.gz",
+      "sha256": "ebb82a6c778ac02f809e17c93aa52e9d3fa8fd10c8383714bbefaefa3d264f23",
+      "bytes": 959834,
+      "decoded_sha256": "3ddd9a2e6bddd4e8de6d6b81ec8f226df0c4a2cf05ac49f660881e1870787f64",
+      "decoded_bytes": 1125120,
+      "slurm_job": "28339742_0",
+      "field_sha256": "6faf36c15b1770749d01105669675e255cd3dbaf82c1ab7a8345211cdbb58d47",
+      "volume_weighted_von_mises_q95_mpa": 1.7694041131161373,
+      "relative_free_residual": 1.3801376952602053e-07,
+      "relative_force_balance": 2.3054915689097562e-10,
+      "surface_min_mpa": 0.0,
+      "surface_max_mpa": 28.923480987548828,
+      "sample_faces": [
+        {
+          "face_index": 0,
+          "owner_element": 519207,
+          "stress_mpa_f32": 0.3305511772632599
+        },
+        {
+          "face_index": 19664,
+          "owner_element": 162229,
+          "stress_mpa_f32": 28.923480987548828
+        },
+        {
+          "face_index": 140640,
+          "owner_element": 501632,
+          "stress_mpa_f32": 0.12104389816522598
+        },
+        {
+          "face_index": 281279,
+          "owner_element": 356147,
+          "stress_mpa_f32": 0.18755565583705902
+        }
+      ]
+    },
+    "narrow": {
+      "file": "narrow-von-mises.f32.gz",
+      "sha256": "8728f9a43f6a759e01d1bd3419cc838a297fdfafea24a3524999c3068f267dd2",
+      "bytes": 958626,
+      "decoded_sha256": "909a248d0cb2d501d3ec338d0755340c1a983aaf29ea2360953229f8c8d08273",
+      "decoded_bytes": 1125120,
+      "slurm_job": "28339742_1",
+      "field_sha256": "a76eb99b6ee8f911b93b23539c4fcb64a2bac6652a4a75a71f7bee520035c30e",
+      "volume_weighted_von_mises_q95_mpa": 1.470016088878028,
+      "relative_free_residual": 6.734304459625253e-09,
+      "relative_force_balance": 8.208618509500869e-15,
+      "surface_min_mpa": 0.0,
+      "surface_max_mpa": 25.312950134277344,
+      "sample_faces": [
+        {
+          "face_index": 0,
+          "owner_element": 519207,
+          "stress_mpa_f32": 0.2644502520561218
+        },
+        {
+          "face_index": 19664,
+          "owner_element": 162229,
+          "stress_mpa_f32": 25.312950134277344
+        },
+        {
+          "face_index": 140640,
+          "owner_element": 501632,
+          "stress_mpa_f32": 0.0978299006819725
+        },
+        {
+          "face_index": 281279,
+          "owner_element": 356147,
+          "stress_mpa_f32": 0.15875855088233948
+        }
+      ]
+    },
+    "wide": {
+      "file": "wide-von-mises.f32.gz",
+      "sha256": "adbd31270f8e9bbbbda9aac98f65f47c81d83dee569d74a83a985197db0f3886",
+      "bytes": 960296,
+      "decoded_sha256": "1298453d436476b46f1849b181ad174d9255b53735691c4ee8cf3e36a6c5bd3d",
+      "decoded_bytes": 1125120,
+      "slurm_job": "28339742_2",
+      "field_sha256": "3ec581e47397ee645ba37f3f20a2520c0b86b93487596dfdada43168bbf1efe0",
+      "volume_weighted_von_mises_q95_mpa": 1.3869840190753098,
+      "relative_free_residual": 5.889326730425852e-09,
+      "relative_force_balance": 3.1745179529406373e-13,
+      "surface_min_mpa": 0.0,
+      "surface_max_mpa": 30.479888916015625,
+      "sample_faces": [
+        {
+          "face_index": 0,
+          "owner_element": 519207,
+          "stress_mpa_f32": 0.25390762090682983
+        },
+        {
+          "face_index": 18595,
+          "owner_element": 556108,
+          "stress_mpa_f32": 30.479888916015625
+        },
+        {
+          "face_index": 140640,
+          "owner_element": 501632,
+          "stress_mpa_f32": 0.09637726098299026
+        },
+        {
+          "face_index": 281279,
+          "owner_element": 356147,
+          "stress_mpa_f32": 0.1505768746137619
+        }
+      ]
+    },
+    "nh": {
+      "file": "nh-von-mises.f32.gz",
+      "sha256": "b96127d7fba5d642a26f6cbb37a0edd64ad014f57d41d9f1b81094b7ab574103",
+      "bytes": 960942,
+      "decoded_sha256": "532c1601beada7e0a610fe14876d324b7af45bb59bbe9655d81583a8d7a58c7d",
+      "decoded_bytes": 1125120,
+      "slurm_job": "28424476",
+      "field_sha256": "c42f8487a461929a4108575550b74c6970a9e681bc5fca19a6b33ad0e05b0258",
+      "volume_weighted_von_mises_q95_mpa": 2.733753621566261,
+      "relative_free_residual": 5.906455149934323e-09,
+      "relative_force_balance": 8.636405627302019e-15,
+      "surface_min_mpa": 0.0,
+      "surface_max_mpa": 44.290069580078125,
+      "sample_faces": [
+        {
+          "face_index": 0,
+          "owner_element": 519207,
+          "stress_mpa_f32": 0.47088858485221863
+        },
+        {
+          "face_index": 19664,
+          "owner_element": 162229,
+          "stress_mpa_f32": 44.290069580078125
+        },
+        {
+          "face_index": 140640,
+          "owner_element": 501632,
+          "stress_mpa_f32": 0.17899805307388306
+        },
+        {
+          "face_index": 281279,
+          "owner_element": 356147,
+          "stress_mpa_f32": 0.24184319376945496
+        }
+      ]
+    }
+  }
+}

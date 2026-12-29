@@ -1,6 +1,6 @@
 import {jawPaperLegend} from './great-white-jaw-palette.js';
 import {contactEstimate,fixedContactResponse,fittedJawCapacity} from './great-white-jaw-contact.js?v=gape-fit-1';
-import {preloadJawReference,preloadJawTooth} from './great-white-jaw-assets.js';
+import {isBilateralJawStress,loadBilateralJawStress,preloadJawReference,preloadJawTooth} from './great-white-jaw-assets.js?v=bilateral-1';
 
 const section = document.querySelector('#great-white-jaw');
 const model = section.querySelector('[data-jaw-model]');
@@ -16,6 +16,12 @@ const insertionOutput = section.querySelector('[data-jaw-insertion-output]');
 const display = section.querySelector('[data-jaw-display]');
 const field = section.querySelector('[data-jaw-stress]');
 const scale = section.querySelector('[data-jaw-scale]');
+const archivedStressNote=field.querySelector('[data-jaw-copy="stressScope"]');
+const bilateralStressNote=document.createElement('p');
+const bilateralDownload=document.createElement('a');
+bilateralStressNote.hidden=bilateralDownload.hidden=true;
+field.insertBefore(bilateralStressNote,archivedStressNote);
+field.append(bilateralDownload);
 field.style.setProperty('--jaw-paper-gradient',jawPaperLegend);
 const forceOutput = section.querySelector('[data-jaw-force]');
 const pick=name=>section.querySelector('[data-jaw-'+name+']');
@@ -53,6 +59,11 @@ const copy = {
   meshReading:'Reading local mesh…',meshUnavailable:'A closed single-shell volume is needed for a mass estimate.',
   fileLimit:'Local preview · up to 40 MiB and 500,000 triangles. Volume check up to 120,000 triangles.',
   stressLoading:'Loading archived finite-element stresses…' ,stressError:'The archived stress field could not load.',
+  bilateralLoading:'Verifying the selected 10 kPa bilateral stress field…',
+  bilateralError:'The selected bilateral stress field could not load.',
+  bilateralScope:'10 kPa static reference traction · rigid bilateral supports with basal release. Colours show the adjacent tetrahedron’s von Mises stress on the undeformed jaw.',
+  bilateralQuantile:'Volume-weighted Q95',
+  bilateralDownload:'Download this surface stress field (Float32, gzip)',
   play:'Play seating',pause:'Pause seating',loading:'Loading the museum jaw surface and registered tooth…',
   unavailable:'Interactive 3D could not load. The bite-force references and registration paper remain available below.',
  },
@@ -60,6 +71,9 @@ const copy = {
   display:'显示内容',motion:'牙齿插入',vonMises:'10 kPa · 冯·米塞斯应力',s22:'10 kPa · 有符号 S22',
   stressScope:'预印本图 1(f) 的存档解，显示在未变形的颌骨表面。颜色取自 10 kPa 面力工况下的边界单元。',
   stressLoading:'正在加载存档有限元应力…',stressError:'有限元应力场加载失败。',
+  bilateralLoading:'正在核验所选 10 kPa 双侧固定应力场…',bilateralError:'所选双侧固定应力场加载失败。',
+  bilateralScope:'10 kPa 静态参考牵引 · 双侧刚性固定，解除基底约束。未变形的颌骨表面以相邻四面体的冯·米塞斯应力着色。',
+  bilateralQuantile:'体积加权 Q95',bilateralDownload:'下载当前表面应力场（Float32，gzip）',
   jump:'查看大白鲨颌骨三维演示',title:'大白鲨颌骨与化石牙齿就位',
   intro:'化石牙齿沿论文图 8 的比例和方向就位于两处前部牙根支撑面。前后牙区的力学演示可调整张角、试样及接触参数。',
   camera:'相机',oblique:'斜视',front:'正视',side:'侧视',detail:'显示网格',native:'存档网格 · 281,280',high:'Taubin · 1,125,120',
@@ -161,6 +175,7 @@ let playing = false;
 let loadState = 'loading';
 let syncOutputs;
 let lastFit;
+let shownBilateral;
 function language() {
  const locale = document.documentElement.lang.toLowerCase().split('-')[0];
  return Object.hasOwn(copy,locale) ? locale : 'en';
@@ -187,6 +202,11 @@ function syncLabels() {
  }
  play.textContent = strings[playing ? 'pause' : 'play'] ?? copy.en[playing ? 'pause' : 'play'];
  status.textContent = strings[loadState] ?? copy.en[loadState] ?? '';
+ if(shownBilateral){
+  const quantile=new Intl.NumberFormat(locale,{maximumFractionDigits:6}).format(shownBilateral.volume_weighted_von_mises_q95_mpa);
+  bilateralStressNote.textContent=`${strings.bilateralScope??copy.en.bilateralScope} ${strings.bilateralQuantile??copy.en.bilateralQuantile} ${quantile} MPa.`;
+  bilateralDownload.textContent=strings.bilateralDownload??copy.en.bilateralDownload;
+ }
  refreshFit();
  syncOutputs?.();
 }
@@ -210,9 +230,11 @@ async function initialize() {
    .then(buffer=>new Float32Array(buffer))
    .catch(error=>{stressRequest=null;throw error;});
  }
- const initialStress=display.value==='motion'?null:loadArchiveStress().catch(()=>null);
+ const loadStress=metric=>isBilateralJawStress(metric)?loadBilateralJawStress(metric):loadArchiveStress();
+ const initialMetric=display.value;
+ const initialStress=initialMetric==='motion'?null:loadStress(initialMetric).catch(()=>null);
  const [{ default:createViewer },referenceBuffer,initialSamples] = await Promise.all([
-  import('./great-white-jaw-viewer.js?v=registered-gape-1'),preloadJawReference(),initialStress,
+  import('./great-white-jaw-viewer.js?v=bilateral-1'),preloadJawReference(),initialStress,
  ]);
  const viewer = createViewer(model,referenceBuffer);
  let startFrame=0,startProgress=0,animationFrame;
@@ -391,11 +413,14 @@ async function initialize() {
  let viewVersion=0;
  async function applyDisplay(initialData){
   const version=++viewVersion,metric=display.value,stressMode=metric!=='motion';
+  const bilateral=isBilateralJawStress(metric);
   section.dataset.loadMode=stressMode?'archive':'motion';
   registration.setAttribute('aria-pressed','false');
   stop();
   for(const control of motionControls)control.disabled=stressMode;
   field.hidden=true;
+  shownBilateral=undefined;
+  bilateralStressNote.hidden=bilateralDownload.hidden=true;
   detail.value=stressMode?'native':motionDetail;
   if(!stressMode){
    viewer.showStress('motion');viewer.view(false,camera.value);update();
@@ -403,26 +428,34 @@ async function initialize() {
    loadState='ready';status.hidden=true;syncLabels();
    return;
   }
-  loadState='stressLoading';status.hidden=false;syncLabels();
+  viewer.showStress('motion');
+  loadState=bilateral?'bilateralLoading':'stressLoading';status.hidden=false;syncLabels();
   try {
-   const data=initialData??await loadArchiveStress();
+   const data=initialData??await loadStress(metric);
    if(version!==viewVersion)return;
-   viewer.showStress(metric,data);
+   viewer.showStress(bilateral?'vonMises':metric,bilateral?data.values:data);
    viewer.view(false,camera.value);
    field.dataset.measure=metric;
    scale.value=metric==='s22'?'−22 · −4 · 0 · 4 · 22 MPa':'0.001 · 0.01 · 0.1 · 1 · 10 · 100 MPa · logarithmic';
+   archivedStressNote.hidden=bilateral;
+   if(bilateral){
+    shownBilateral=data.record;
+    bilateralStressNote.hidden=bilateralDownload.hidden=false;
+    bilateralDownload.href=data.url;
+    bilateralDownload.download=data.record.file;
+   }
    field.hidden=false;
    loadState='ready';status.hidden=true;syncLabels();
   }catch(error){
    if(version!==viewVersion)return;
    console.warn('Great white shark FEA',error);
-   loadState='stressError';syncLabels();
+   loadState=bilateral?'bilateralError':'stressError';syncLabels();
   }
  }
  display.addEventListener('change',()=>{void applyDisplay();});
  for(const control of [...motionControls,camera,reset,registration,display])control.disabled=false;
  usePreset();
- void applyDisplay(initialSamples);
+ void applyDisplay(display.value===initialMetric?initialSamples:undefined);
  void preloadJawTooth().then(specimen=>{
   if(!specimen)return;
   viewer.setSpecimen(specimen);
