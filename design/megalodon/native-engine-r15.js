@@ -277,7 +277,8 @@ function readonlyGeometry(position,index,colour,positionSize=3){
 export class NativeEngine{
  constructor(config,hooks={}){
   this.config=config;setPersistence(config.persistent);this.hooks=hooks;this.size=50;this.rootLevel=1.3;this.transition=10;this.curvature=8;this.part='whole';this.gap=6;this.nav='rotate';this.sync=true;this.rulerFixed=true;this.rulerOffset={x:0,z:0};this.views=[];this.bundles=[];this.faces=0;this.ready=false;this.active=true;this.uploadQueue=[];this.photoQueue=[];this.photoReady=false;this.photoVertices=0;this.playing=false;this.dirty=true;this.lastFrame=performance.now();
-  this.recovering=Boolean(graphicsCheckpoint());
+  const checkpoint=graphicsCheckpoint();
+  this.recovering=checkpoint==='allocating'||checkpoint==='interrupted';
   this.constrained=isConstrainedDevice();
   this.graphicsStarted=false;
   this.fullLoading=false;
@@ -361,7 +362,7 @@ export class NativeEngine{
    this.previewObserver=new IntersectionObserver(entries=>{
     if(entries.some(entry=>entry.isIntersecting))this.loadPreview();
    },{rootMargin:'400px'});
-   this.views.forEach(v=>this.previewObserver.observe(v.element));
+   this.views.filter(v=>!v.requiresFullSurface).forEach(v=>this.previewObserver.observe(v.element));
   }else{
    this.loadPreview();
   }
@@ -383,10 +384,7 @@ export class NativeEngine{
    const debugInfo=gl.getExtension('WEBGL_debug_renderer_info');
    const rendererName=debugInfo?gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL):'';
    if(/swiftshader|llvmpipe|software rasterizer/i.test(rendererName))this.fullUnavailable='This browser uses software 3D rendering. Use the lighter preview to rotate the tooth.';
-   if(gl.getParameter(gl.MAX_3D_TEXTURE_SIZE)<Math.max(...this.config.volume.shape_xyz)){
-    this.sectionVolumeUnavailable=true;
-    this.fullUnavailable='The complete volume texture exceeds this graphics device’s limit.';
-   }
+   this.sectionVolumeUnavailable=gl.getParameter(gl.MAX_3D_TEXTURE_SIZE)<Math.max(...this.config.volume.shape_xyz);
    this.renderer=new THREE.WebGLRenderer({canvas:this.canvas,context:gl,...options});
    this.renderer.autoClear=false;this.renderer.sortObjects=false;
    this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.NoToneMapping;this.renderer.info.autoReset=false;
@@ -432,7 +430,7 @@ export class NativeEngine{
   this.worker.postMessage({type:'load-geometry'});
  }
  addView(element,options={}){
-  const view={element,mode:options.mode??0,cut:options.cut??'none',cutValue:0,flip:1,showPlane:false,maskBefore:true,contours:true,peakRule:'tail99',mesh:'surface',static:false};
+  const view={element,mode:options.mode??0,cut:options.cut??'none',cutValue:0,flip:1,showPlane:false,maskBefore:true,contours:true,peakRule:'tail99',mesh:'surface',static:false,requiresFullSurface:options.requiresFullSurface??false};
   view.camera=new THREE.OrthographicCamera(-60,60,60,-60,.01,3000);view.camera.up.set(0,0,1);
   const hit=element.querySelector('.native-hit-area');
   view.controls=new OrbitControls(view.camera,hit);
@@ -444,7 +442,7 @@ export class NativeEngine{
   view.controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
   view.controls.addEventListener('change',()=>{this.dirty=true;if(this.sync&&!this.syncing&&!view.sectionOnly)this.synchronize(view);});
   view.fallback=on=>{
-   const showing=Boolean(on||(!this.preview&&!this.ready)||this.failed||this.lost||view.appearancePending);
+   const showing=Boolean(on||(!this.ready&&(!this.preview||view.requiresFullSurface))||this.failed||this.lost||view.appearancePending);
    view.posterVisible=showing;
    if(showing)view.stars?.(false,this.uniforms,false);
    element.classList.toggle('native-poster-visible',showing);
@@ -563,7 +561,23 @@ export class NativeEngine{
   else if(d.type==='mask')this.setMask(d);
   else if(d.type==='mask-error'){this.hooks.maskError?.(d);}
   else if(d.type==='progress')this.hooks.progress?.(d);
-  else if(d.type==='geometry-complete'){if(this.faces!==NATIVE_FACES)return this.fail('Complete native face count mismatch');this.ready=true;this.fullLoading=false;this.bundles.forEach(g=>g.visible=true);this.pointGroups.forEach(g=>g.visible=true);if(this.preview){this.scene.remove(this.preview);this.preview.geometry.dispose();this.preview=null;}graphicsCheckpoint('active');this.hooks.graphicsState?.('ready');this.hooks.ready?.(d);this.dirty=true;}
+  else if(d.type==='geometry-complete'){
+   if(this.faces!==NATIVE_FACES)return this.fail('Complete native face count mismatch');
+   this.ready=true;
+   this.fullLoading=false;
+   this.bundles.forEach(g=>g.visible=true);
+   this.pointGroups.forEach(g=>g.visible=true);
+   if(this.preview){
+    this.scene.remove(this.preview);
+    this.preview.geometry.dispose();
+    this.preview=null;
+   }
+   this.views.forEach(view=>view.fallback(view.static));
+   graphicsCheckpoint('active');
+   this.hooks.graphicsState?.('ready');
+   this.hooks.ready?.(d);
+   this.dirty=true;
+  }
   else if(d.type==='cache-progress'||d.type==='cache-ready'){this.cacheReport=d;this.hooks.cache?.(d);}
   else if(d.type==='cache-warning')this.hooks.cacheWarning?.(d.message);
   else if(d.type==='natural-error'){this.rejectPhoto?.(Error(d.message));this.photoPromise=null;this.hooks.note?.('Natural colour source unavailable: '+d.message);}
