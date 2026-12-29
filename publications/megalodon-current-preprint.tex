@@ -684,7 +684,7 @@ In rectangular bending, capacity scales with allowable tensile stress, width and
 
 \subsection{Rigid bilateral jaw controls at 10 kPa}\label{sec:rigid-bilateral-jaw}
 
-The 589,700-tetrahedron L2 mesh retains its upper-band reference dead-traction footprint and uses the archived lateral supports. All three displacement components are fixed at 3,389 and 3,391 nodes on the two sides. The basal footprint is released. The unchanged 10~kPa reference traction gives a 576.24~N resultant along negative source $Y$. As in the basal comparison, the assumed material has $E=150$~MPa and $\nu=0.3$. We independently reassembled the free-force residual and checked the force balance and stored stress fields before accepting the three cases in Table~\ref{tab:jaw-l2-bilateral-10}.
+The 589,700-tetrahedron L2 mesh retains its upper-band reference dead-traction footprint and uses the archived lateral supports. All three displacement components are fixed at 3,389 and 3,391 nodes on the two sides. The basal footprint is released. The unchanged 10~kPa reference traction gives a 576.24~N resultant along negative source $Y$. As in the basal comparison, the assumed material has $E=150$~MPa and $\nu=0.3$. We independently reassembled the free-force residual and checked the force balance and stored stress fields before accepting the four cases in Table~\ref{tab:jaw-l2-bilateral-10}.
 
 \begin{table}[tbp]\centering\footnotesize
 \caption{Rigid bilateral Jaw L2 under 10~kPa reference traction. The residual is the Euclidean norm of the independently reassembled free nodal force imbalance divided by the free applied-force norm. The stress percentile is volume weighted.}\label{tab:jaw-l2-bilateral-10}
@@ -694,16 +694,16 @@ The 589,700-tetrahedron L2 mesh retains its upper-band reference dead-traction f
 Linear elasticity & 1.769404 & $1.380\times10^{-7}$ \\
 Narrow-band StVK & 1.470016 & $6.734\times10^{-9}$ \\
 Wide-band StVK & 1.386984 & $5.889\times10^{-9}$ \\
-Log-volume neo-Hookean & Pending & --- \\
+Log-volume neo-Hookean & 2.733754 & $5.906\times10^{-9}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The full logarithmic-volume neo-Hookean attempt converged through load fraction 0.05. Its positive-Jacobian energy line search stalled at fraction 0.10. The retry remains pending, with no accepted bilateral 10~kPa stress field for that law. The matched compliant 10~kPa variants are also pending. The rigid bilateral results quantify the stated engineering boundary condition. Bite force and gape-dependent contact require separate calibration.
+The first full logarithmic-volume neo-Hookean attempt reached load fraction 0.05 before its positive-Jacobian energy line search stalled at fraction 0.10. Torch job 28424476 resumed from the 0.05 checkpoint and reached the full 10~kPa traction. Minimum $J$ at full load was 0.863017. The independently recovered force residual and volume-weighted stress percentile are reported in Table~\ref{tab:jaw-l2-bilateral-10}. Matched compliant 10~kPa results remain unreported. The rigid bilateral results quantify the stated engineering boundary condition. Bite force and gape-dependent contact require separate calibration.
 
 \subsection{Same-domain parallel pilot on the tooth}\label{sec:tooth-mpi-pilot}
 
-The pilot uses a fixed $256^3$ tooth subdomain, with 16,731,726 occupied 18~$\mu$m voxels and 49,738,173 free displacement degrees of freedom. Each level uses the same archived affine displacement on the six cut planes, cold start, ParOSol $Q_1$ discretisation, $10^{-12}$ solver tolerance and eight MPI ranks per node over Open MPI OB1/TCP. Table~\ref{tab:tooth-mpi-pilot} reports elapsed solver time. The eight-node run is the fastest of the four completed configurations, at about $2.76\times$ the two-node rate. The sixteen-node time is longer. The completed timings are single observations. The 32-node MPI step ran out of its requested memory, and the 64-node step was cancelled after a rank received SIGKILL. Neither failed run supplies an accepted solver timing. An intermediate retry stopped before the solver because the required environment was unavailable. Corrected 32- and 64-node jobs remain pending. The tooth pilot is a separate workload from the whole-tooth production solve and the white-shark jaw.
+The pilot uses a fixed $256^3$ tooth subdomain, with 16,731,726 occupied 18~$\mu$m voxels and 49,738,173 free displacement degrees of freedom. Each level uses the same archived affine displacement on the six cut planes, cold start, ParOSol $Q_1$ discretisation, $10^{-12}$ solver tolerance and eight MPI ranks per node over Open MPI OB1/TCP. Table~\ref{tab:tooth-mpi-pilot} reports elapsed solver time. The eight-node run is the fastest of the four completed configurations, at about $2.76\times$ the two-node rate. The sixteen-node time is longer. The completed timings are single observations. The initial 32-node step ran out of memory and a 64-node step was cancelled after a rank was killed. An intermediate relaunch stopped before the solver because its environment was unavailable. In the later memory-budgeted retries, the 32-node step (28423594) ran out of memory at 160~GiB/node (Slurm MaxRSS 167,766,576~KiB). At 90~GiB/node, rank 506 of the 64-node step (28423596) exited with status 137 (MaxRSS 94,366,660~KiB). Neither retry produced an accepted solver time. The tooth pilot is a separate workload from the whole-tooth production solve and the white-shark jaw.
 
 \begin{table}[tbp]\centering\footnotesize
 \caption{Same-domain cold-start tooth pilot on NYU Torch. Elapsed time excludes queue time.}\label{tab:tooth-mpi-pilot}
@@ -715,8 +715,8 @@ Nodes & MPI ranks & Slurm job & Solver time (s) \\
 4  & 32  & 27486637 & 70.80444 \\
 8  & 64  & 27722402 & 49.92905 \\
 16 & 128 & 27722403 & 60.1931 \\
-32 & 256 & 27722706 & No accepted timing \\
-64 & 512 & 27722737 & No accepted timing \\
+32 & 256 & 28423594 & No accepted timing \\
+64 & 512 & 28423596 & No accepted timing \\
 \bottomrule
 \end{tabular}
 \end{table}

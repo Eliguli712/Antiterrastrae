@@ -9,8 +9,8 @@
       "date": "28 December 2026",
       "description": "The 18 µm porous whole-tooth model solves 967.4 million native hexahedra with 2,932,400,325 free displacement degrees of freedom. The revision adds verified 10 kPa bilateral jaw results and four accepted same-domain MPI timings. Figure 11 on page 12 shows native voxel stress on a logarithmic scale.",
       "pages": 14,
-      "bytes": 59977325,
-      "sha256": "1c41d29305de4fa752b12e51a9388357092d2b870d85e4639b2bf939ce8ea571",
+      "bytes": 59977632,
+      "sha256": "1dfbb9e1c2b5d19499461a391573cc07f31d2f2397efc3c672c4c9ce288a79bf",
       "xsci_url": "https://xsci.com/manuscript/76d3fbc3-ae8b-42eb-87bf-49952d972339",
       "xsci_doi_url": "https://doi.org/10.66977/xsci.2611.004y",
       "axis_data_file": "megalodon-archive-axis-data.zip",
@@ -20,7 +20,7 @@
       "jaw_data_url": "https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Jaw_Objective_10kPa_NH_2026-11-23.zip",
       "transfer_data_url": "https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Jaw_Tooth_Edge_Transfer_2026-11-23.zip",
       "regional_data_url": "https://github.com/Eliguli712/Antiterrastrae/releases/download/megalodon-ct-18um/DebunkMeg_Regional_Fields_A2_A3_2026-11-22.zip",
-      "source_file": "megalodon-2026-12-28-method-regimes-source.zip",
+      "source_file": "megalodon-2026-12-28-bilateral-complete-source.zip",
       "reproducibility_file": "megalodon-2026-11-25-reproducibility.zip"
     },
     {

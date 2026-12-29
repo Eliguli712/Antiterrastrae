@@ -1,13 +1,13 @@
 {
   "document": "megalodon-current-preprint.pdf",
   "date": "28 December 2026",
-  "bytes": 59977325,
-  "sha256": "1c41d29305de4fa752b12e51a9388357092d2b870d85e4639b2bf939ce8ea571",
+  "bytes": 59977632,
+  "sha256": "1dfbb9e1c2b5d19499461a391573cc07f31d2f2397efc3c672c4c9ce288a79bf",
   "pages": 14,
   "source": "megalodon-current-preprint.tex",
-  "source_sha256": "237c52d00749ded56ae32b03a5575f6175af48d064d57d17a7b8cf2bfc00df14",
-  "source_archive": "megalodon-2026-12-28-method-regimes-source.zip",
-  "source_archive_sha256": "a46726740b4ccb703e8252d086d52cb8d5a15025420f0660c3d9855105f8345b",
+  "source_sha256": "d6a422d082302bd1e29185dbcca719748c35edde61aba0c3b64d70084becc41a",
+  "source_archive": "megalodon-2026-12-28-bilateral-complete-source.zip",
+  "source_archive_sha256": "00394db7dc04f96c1d6bd82e7fc4619a26c17dd4a5dcef312d0163f0bf734df3",
   "included_plate": "figures/native_cavity_spatial_atlas_2026-12-07.pdf",
   "previous_edition": "https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/3269a479e5c9acbd9e8a3e352c257834c7029812/publications/megalodon-current-preprint.pdf",
   "added_figures": [
