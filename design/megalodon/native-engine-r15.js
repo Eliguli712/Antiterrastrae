@@ -312,7 +312,7 @@ export class NativeEngine{
   this.material=new THREE.RawShaderMaterial({vertexShader:VERT,fragmentShader:FRAG,uniforms:this.uniforms,glslVersion:THREE.GLSL3,side:THREE.DoubleSide,toneMapped:false,alphaToCoverage:true});
   this.configureMotionPlanes();
   try{
-   this.worker=new Worker(new URL('./native-stream-r15.js?v=13',import.meta.url),{type:'module'});
+   this.worker=new Worker(new URL('./native-stream-r15.js?v=14',import.meta.url),{type:'module'});
    this.worker.onmessage=e=>{try{this.message(e.data);}catch(error){this.fail(error.message);}};
    this.worker.onerror=()=>this.fail('The native data worker stopped. Static renders and cavity videos remain available.');
   }catch{
@@ -427,7 +427,7 @@ export class NativeEngine{
   this.fullLoading=true;
   graphicsCheckpoint('allocating');
   this.hooks.graphicsState?.('loading');
-  this.worker.postMessage({type:'load-geometry'});
+  this.worker.postMessage({type:'load-geometry',sectionVolumeAvailable:!this.sectionVolumeUnavailable});
  }
  addView(element,options={}){
   const view={element,mode:options.mode??0,cut:options.cut??'none',cutValue:0,flip:1,showPlane:false,maskBefore:true,contours:true,peakRule:'tail99',mesh:'surface',static:false,requiresFullSurface:options.requiresFullSurface??false};

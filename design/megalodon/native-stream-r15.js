@@ -49,7 +49,7 @@ function loadVolume(){
   if(!stopped)send('volume-error',{message:String(error.message||error)});
  });
 }
-async function loadGeometry(){
+async function loadGeometry(sectionVolumeAvailable){
  if(geometryStarted||stopped)return;
  geometryStarted=true;
  geometryActive=true;
@@ -87,7 +87,7 @@ async function loadGeometry(){
   if(stopped)return;
   if(submitted!==NATIVE_FACES)throw Error('Native source triangle coverage mismatch');
   send('geometry-complete',{faces:submitted});
-  loadVolume();
+  if(sectionVolumeAvailable)loadVolume();
  }catch(e){if(!stopped)send('error',{message:String(e.message||e)});}
  finally{geometryActive=false;resumeCache();}
 }
@@ -186,7 +186,7 @@ self.onmessage=({data:d})=>{
   allParts=[...new Map(parts.map(part=>[part.sha256,part])).values()];
  }else if(d.type==='load-preview')loadPreview().catch(error=>send('preview-error',{message:String(error.message||error)}));
  else if(d.type==='load-volume')loadVolume();
- else if(d.type==='load-geometry')loadGeometry();
+ else if(d.type==='load-geometry')loadGeometry(d.sectionVolumeAvailable!==false);
  else if(d.type==='stop-geometry'){
   stopped=true;
   for(const job of waiting.values())job.reject(Error('Interactive 3D stopped'));
