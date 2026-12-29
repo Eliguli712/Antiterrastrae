@@ -23,6 +23,23 @@ function normal(p,a,b,c,v){
  const u=p[c]-p[a],w=p[c+1]-p[a+1],t=p[c+2]-p[a+2];
  v[0]=y*t-z*w;v[1]=z*u-x*t;v[2]=x*w-y*u;
 }
+// The archive records one von Mises value per surface triangle. Project its
+// first channel to shared vertices using the original triangle areas.
+export function jawStressAtVertices(positions,faces,samples){
+ if(samples.length!==2*faces.length/3)throw Error('Archive stress and boundary face counts differ');
+ const areas=new Float64Array(positions.length/3),total=new Float64Array(areas.length);
+ const values=new Float32Array(areas.length),cross=[0,0,0];
+ for(let i=0;i<faces.length;i+=3){
+  const a=faces[i],b=faces[i+1],c=faces[i+2],stress=samples[i/3];
+  if(!Number.isFinite(stress)||stress<0)throw Error('Invalid archived von Mises stress');
+  normal(positions,a,b,c,cross);
+  const twiceArea=Math.hypot(...cross),weighted=stress*twiceArea;
+  areas[a]+=twiceArea;areas[b]+=twiceArea;areas[c]+=twiceArea;
+  total[a]+=weighted;total[b]+=weighted;total[c]+=weighted;
+ }
+ for(let i=0;i<values.length;i++)values[i]=areas[i]?total[i]/areas[i]:0;
+ return values;
+}
 function protect(p,f,g,anchors){
  const {edge,fixed,size,start,end}=g;
  const normals=new Float32Array(f.length),seen=new Int32Array(size).fill(-1),v=[0,0,0];
@@ -89,19 +106,22 @@ function filter(original,f,g,pairs,limit,hold=0){
  }
  return {points:p,rolledBack:guard(original,p,f)};
 }
-function split(p,f,g){
+function split(p,f,g,stress){
  const n=p.length/3,h=new Float32Array(p.length+3*g.size),faces=new Uint32Array(4*f.length);
  h.set(p);
+ const refinedStress=stress?new Float32Array(n+g.size):undefined;
+ if(refinedStress)refinedStress.set(stress);
  for(let k=0;k<g.size;k++){
   const a=3*g.start[k],b=3*g.end[k],m=3*(n+k);
   for(let d=0;d<3;d++)h[m+d]=.5*(p[a+d]+p[b+d]);
+  if(refinedStress)refinedStress[n+k]=.5*(stress[g.start[k]]+stress[g.end[k]]);
  }
  for(let i=0;i<f.length;i+=3){
   const a=f[i],b=f[i+1],c=f[i+2],ab=n+g.edge[i],bc=n+g.edge[i+1],ca=n+g.edge[i+2];
   let k=i*4;faces[k++]=a;faces[k++]=ab;faces[k++]=ca;faces[k++]=ab;faces[k++]=b;faces[k++]=bc;
   faces[k++]=ca;faces[k++]=bc;faces[k++]=c;faces[k++]=ab;faces[k++]=bc;faces[k]=ca;
  }
- return {points:h,faces};
+ return {points:h,faces,stress:refinedStress};
 }
 // Suppress voxel stair-step lighting without moving additional surface points.
 // Each iteration stays on the same connected sheet and respects sharp changes.
@@ -131,13 +151,13 @@ function fairNormals(p,f,g){
  }
  return a;
 }
-export function refine(p,f,anchors,level){
+export function refine(p,f,anchors,level,stress){
  const n=p.length/3,g=connectivity(f,n);
  const boundary=g.fixed.reduce((a,b)=>a+b,0);
  protect(p,f,g,anchors);
  const base=filter(p,f,g,5,.000396);
  // Only new edge midpoints may move on the refined grid. Old seats stay pinned.
- const first=split(base.points,f,g),m=first.points.length/3,g1=connectivity(first.faces,m);
+ const first=split(base.points,f,g,stress),m=first.points.length/3,g1=connectivity(first.faces,m);
  for(let k=0;k<g.size;k++)if(g.fixed[g.start[k]]||g.fixed[g.end[k]])g1.fixed[n+k]=1;
  const fair=filter(first.points,first.faces,g1,2,.000045,n);
  // Diffuse lighting on the measured one-ring before prolongating to the
@@ -151,9 +171,9 @@ export function refine(p,f,anchors,level){
   const inv=1/Math.sqrt(len||1);
   for(let j=0;j<3;j++)normals[d+j]*=inv;
  }
- let out={points:fair.points,faces:first.faces,normals};
+ let out={points:fair.points,faces:first.faces,normals,stress:first.stress};
  if(level===2){
-  out=split(fair.points,first.faces,g1);
+  out=split(fair.points,first.faces,g1,first.stress);
   out.normals=new Float32Array(out.points.length);out.normals.set(normals);
   for(let i=0;i<g1.size;i++){
    const a=3*g1.start[i],b=3*g1.end[i];

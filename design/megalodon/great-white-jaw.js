@@ -1,6 +1,6 @@
 import {jawPaperLegend} from './great-white-jaw-palette.js';
 import {contactEstimate,fixedContactResponse,fittedJawCapacity} from './great-white-jaw-contact.js?v=gape-fit-1';
-import {isBilateralJawStress,loadBilateralJawStress,preloadJawReference,preloadJawTooth} from './great-white-jaw-assets.js?v=bilateral-1';
+import {isBilateralJawStress,loadBilateralJawStress,preloadJawArchiveStress,preloadJawReference,preloadJawTooth} from './great-white-jaw-assets.js?v=reference-colour-1';
 
 const section = document.querySelector('#great-white-jaw');
 const model = section.querySelector('[data-jaw-model]');
@@ -17,6 +17,10 @@ const display = section.querySelector('[data-jaw-display]');
 const field = section.querySelector('[data-jaw-stress]');
 const scale = section.querySelector('[data-jaw-scale]');
 const archivedStressNote=field.querySelector('[data-jaw-copy="stressScope"]');
+const motionStressNote=document.createElement('p');
+motionStressNote.hidden=true;
+field.insertBefore(motionStressNote,archivedStressNote);
+const logStressScale='0.001 · 0.01 · 0.1 · 1 · 10 · 100 MPa · logarithmic';
 const bilateralStressNote=document.createElement('p');
 const bilateralDownload=document.createElement('a');
 bilateralStressNote.hidden=bilateralDownload.hidden=true;
@@ -58,6 +62,8 @@ const copy = {
   meshFallback:'The archival tooth mesh is displayed. The high-resolution exterior could not load.',
   meshReading:'Reading local mesh…',meshUnavailable:'A closed single-shell volume is needed for a mass estimate.',
   fileLimit:'Local preview · up to 40 MiB and 500,000 triangles. Volume check up to 120,000 triangles.',
+  motionStressScope:'Reference colours from the archived 10 kPa von Mises field in Fig. 1(f), averaged by surface area. The colours travel with the illustrative gape and stay fixed as the bite settings change.',
+  motionStressUnavailable:'The archived 10 kPa reference colours could not load.',
   stressLoading:'Loading archived finite-element stresses…' ,stressError:'The archived stress field could not load.',
   bilateralLoading:'Verifying the selected 10 kPa bilateral stress field…',
   bilateralError:'The selected bilateral stress field could not load.',
@@ -70,6 +76,8 @@ const copy = {
  zh:{
   display:'显示内容',motion:'牙齿插入',vonMises:'10 kPa · 冯·米塞斯应力',s22:'10 kPa · 有符号 S22',
   stressScope:'预印本图 1(f) 的存档解，显示在未变形的颌骨表面。颜色取自 10 kPa 面力工况下的边界单元。',
+  motionStressScope:'颜色来自图 1(f) 的 10 kPa 冯·米塞斯参考应力场，经表面积加权。颜色随示意张颌移动，并在咬合设置改变时保持固定。',
+  motionStressUnavailable:'10 kPa 存档参考色无法加载。',
   stressLoading:'正在加载存档有限元应力…',stressError:'有限元应力场加载失败。',
   bilateralLoading:'正在核验所选 10 kPa 双侧固定应力场…',bilateralError:'所选双侧固定应力场加载失败。',
   bilateralScope:'10 kPa 静态参考牵引 · 双侧刚性固定，解除基底约束。未变形的颌骨表面以相邻四面体的冯·米塞斯应力着色。',
@@ -202,6 +210,7 @@ function syncLabels() {
  }
  play.textContent = strings[playing ? 'pause' : 'play'] ?? copy.en[playing ? 'pause' : 'play'];
  status.textContent = strings[loadState] ?? copy.en[loadState] ?? '';
+ motionStressNote.textContent = strings.motionStressScope ?? copy.en.motionStressScope;
  if(shownBilateral){
   const quantile=new Intl.NumberFormat(locale,{maximumFractionDigits:6}).format(shownBilateral.volume_weighted_von_mises_q95_mpa);
   bilateralStressNote.textContent=`${strings.bilateralScope??copy.en.bilateralScope} ${strings.bilateralQuantile??copy.en.bilateralQuantile} ${quantile} MPa.`;
@@ -223,20 +232,14 @@ opening.addEventListener('input',()=>{
 });
 
 async function initialize() {
- let stressRequest;
- function loadArchiveStress(){
-  return stressRequest??=fetch(new URL('./great-white-jaw-stress.f32',import.meta.url))
-   .then(response=>{if(!response.ok)throw Error(String(response.status));return response.arrayBuffer();})
-   .then(buffer=>new Float32Array(buffer))
-   .catch(error=>{stressRequest=null;throw error;});
- }
- const loadStress=metric=>isBilateralJawStress(metric)?loadBilateralJawStress(metric):loadArchiveStress();
+ const archiveStress=preloadJawArchiveStress().catch(()=>null);
+ const loadStress=metric=>isBilateralJawStress(metric)?loadBilateralJawStress(metric):preloadJawArchiveStress();
  const initialMetric=display.value;
- const initialStress=initialMetric==='motion'?null:loadStress(initialMetric).catch(()=>null);
- const [{ default:createViewer },referenceBuffer,initialSamples] = await Promise.all([
-  import('./great-white-jaw-viewer.js?v=bilateral-1'),preloadJawReference(),initialStress,
+ const initialStress=isBilateralJawStress(initialMetric)?loadStress(initialMetric).catch(()=>null):archiveStress;
+ const [{ default:createViewer },referenceBuffer,initialSamples,archiveSamples] = await Promise.all([
+  import('./great-white-jaw-viewer.js?v=reference-colour-1'),preloadJawReference(),initialStress,archiveStress,
  ]);
- const viewer = createViewer(model,referenceBuffer);
+ const viewer = createViewer(model,referenceBuffer,archiveSamples);
  let startFrame=0,startProgress=0,animationFrame;
  let imported,importRequest,importState='',specimenFailed=false;
  const numberFormats=new Map();
@@ -420,12 +423,17 @@ async function initialize() {
   for(const control of motionControls)control.disabled=stressMode;
   field.hidden=true;
   shownBilateral=undefined;
-  bilateralStressNote.hidden=bilateralDownload.hidden=true;
+  motionStressNote.hidden=bilateralStressNote.hidden=bilateralDownload.hidden=true;
   detail.value=stressMode?'native':motionDetail;
   if(!stressMode){
    viewer.showStress('motion');viewer.view(false,camera.value);update();
    void viewer.setDetail(motionDetail);
-   loadState='ready';status.hidden=true;syncLabels();
+   archivedStressNote.hidden=true;
+   motionStressNote.hidden=!archiveSamples;
+   field.hidden=!archiveSamples;
+   field.dataset.measure='vonMises';
+   scale.value=logStressScale;
+   loadState=archiveSamples?'ready':'motionStressUnavailable';status.hidden=Boolean(archiveSamples);syncLabels();
    return;
   }
   viewer.showStress('motion');
@@ -436,7 +444,7 @@ async function initialize() {
    viewer.showStress(bilateral?'vonMises':metric,bilateral?data.values:data);
    viewer.view(false,camera.value);
    field.dataset.measure=metric;
-   scale.value=metric==='s22'?'−22 · −4 · 0 · 4 · 22 MPa':'0.001 · 0.01 · 0.1 · 1 · 10 · 100 MPa · logarithmic';
+   scale.value=metric==='s22'?'−22 · −4 · 0 · 4 · 22 MPa':logStressScale;
    archivedStressNote.hidden=bilateral;
    if(bilateral){
     shownBilateral=data.record;

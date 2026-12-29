@@ -2,7 +2,8 @@ import {jawPaperPalette,jawPaperStressBin} from './great-white-jaw-palette.js';
 import {jawField} from './great-white-jaw-field.js';
 import {sites as cusp,insertionAxis,installBoundaryStudy} from './great-white-jaw-fit.js';
 import * as THREE from './vendor/three.module.js';
-import {subdivideJaw} from './great-white-jaw-detail.js';
+import {subdivideJaw} from './great-white-jaw-detail.js?v=reference-colour-1';
+import {jawStressAtVertices} from './great-white-jaw-refine.js?v=reference-colour-1';
 import {figure8Placement} from './great-white-jaw-registration.js';
 import {rootSeatSupports} from './great-white-jaw-seats.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
@@ -57,13 +58,22 @@ function decodeGeometry(buffer) {
 
 function makeJaw(geometry,gape) {
  const material = new THREE.MeshStandardMaterial({color:0xdacdb5,roughness:.68,metalness:.045});
+ const colours=new Uint8Array(jawPaperPalette.flatMap(hex=>[(hex>>16)&255,(hex>>8)&255,hex&255,255]));
+ const jawPalette=new THREE.DataTexture(colours,jawPaperPalette.length,1);
+ jawPalette.colorSpace=THREE.SRGBColorSpace;
+ jawPalette.needsUpdate=true;
+ const reference={value:geometry.hasAttribute('jawReferenceStress')};
  material.onBeforeCompile = shader=>{
   shader.uniforms.jawAngle = gape;
   shader.uniforms.jawHinge = {value:hinge};
+  shader.uniforms.jawPalette={value:jawPalette};
+  shader.uniforms.jawHasReference=reference;
   shader.vertexShader = shader.vertexShader
    .replace('#include <common>',`#include <common>
     uniform float jawAngle;
     uniform vec2 jawHinge;
+    attribute float jawReferenceStress;
+    varying float jawMpa;
     vec2 rotateJaw(vec2 p,float a) {
      float s=sin(a),c=cos(a);
      return vec2(c*p.x-s*p.y,s*p.x+c*p.y);
@@ -74,14 +84,28 @@ function makeJaw(geometry,gape) {
    .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
     objectNormal.yz=rotateJaw(objectNormal.yz,rotateAmount(position));`)
    .replace('#include <begin_vertex>',`#include <begin_vertex>
-    transformed.yz=jawHinge+rotateJaw(transformed.yz-jawHinge,rotateAmount(position));`);
+    transformed.yz=jawHinge+rotateJaw(transformed.yz-jawHinge,rotateAmount(position));
+    jawMpa=jawReferenceStress;`);
+  // Match the archived static mesh colours. Keep the paper lookup independent
+  // of the camera, lights and the illustrative gape transformation.
+  shader.fragmentShader=shader.fragmentShader
+   .replace('#include <common>',`#include <common>
+    uniform sampler2D jawPalette;
+    uniform bool jawHasReference;
+    varying float jawMpa;`)
+   .replace('#include <tonemapping_fragment>',`#include <tonemapping_fragment>
+    if (jawHasReference) {
+     float logUnit=(log2(max(jawMpa,0.001))*0.3010299956639812+3.0)/5.0;
+     float bin=clamp(floor(256.0*logUnit),0.0,255.0);
+     gl_FragColor.rgb=texture2D(jawPalette,vec2((bin+0.5)/256.0,0.5)).rgb;
+    }`);
  };
  const jaw = new THREE.Mesh(geometry,material);
  jaw.frustumCulled = false;
- return jaw;
+ return {jaw,reference};
 }
 
-export default function createViewer(host,buffer) {
+export default function createViewer(host,buffer,archiveSamples) {
  const [jawGeometry,toothGeometry] = decodeGeometry(buffer);
  const renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(1);
@@ -95,7 +119,11 @@ export default function createViewer(host,buffer) {
  controls.maxDistance = 2.2;
  controls.enableDamping = false;
  const gape = {value:(closeTurn+20)*DEG};
- const jaw = makeJaw(jawGeometry,gape);
+ if(archiveSamples){
+  const values=jawStressAtVertices(jawGeometry.attributes.position.array,jawGeometry.index.array,archiveSamples);
+  jawGeometry.setAttribute('jawReferenceStress',new THREE.BufferAttribute(values,1));
+ }
+ const {jaw,reference}=makeJaw(jawGeometry,gape);
  scene.add(jaw);
  toothGeometry.computeBoundingBox();
  const originalSize=toothGeometry.boundingBox.getSize(new THREE.Vector3());
@@ -215,6 +243,8 @@ export default function createViewer(host,buffer) {
    const raw=!jaw.visible||detailMode==='native'||!highGeometry;
    if(jaw.visible)jaw.geometry=raw?jawGeometry:highGeometry;
    host.dataset.jawTriangles=String(raw?jawGeometry.index.count/3:jaw.geometry.index.count/3);
+   reference.value=jaw.geometry.hasAttribute('jawReferenceStress');
+   host.dataset.jawColour=jaw.visible?(reference.value?'archived-reference':'neutral'):'static-fem';
    renderer.render(scene,camera);
   });
  }

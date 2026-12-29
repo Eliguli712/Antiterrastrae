@@ -1,13 +1,13 @@
 {
   "document": "megalodon-current-preprint.pdf",
   "date": "28 December 2026",
-  "bytes": 59977679,
-  "sha256": "a839e93776dc0bc05749e0ab596b32c8cdbedcbdc5cda2deb67aa83b2e0b58ca",
+  "bytes": 59977722,
+  "sha256": "0dbdbba75e4a5595de08e993cd2eda41c606f522a3d44c4c7383139302943076",
   "pages": 14,
   "source": "megalodon-current-preprint.tex",
-  "source_sha256": "cdd6d8949880e2f960487c245ff698bf6bb4b80b01d3df518002e65e14391541",
+  "source_sha256": "2c6f13aba211c22e26bb0e17c782e27e9a48910cd46b13f73670f0a8b51ebf7c",
   "source_archive": "megalodon-2026-12-28-mpi-verified-source.zip",
-  "source_archive_sha256": "887449543f15d951a798c5fd519ab8454405b37bf888aacfc8127fee4ca5e98c",
+  "source_archive_sha256": "6df99aa8f43e17ffa62d52c5ddfdeb52314ee0643f0a17b3ee8ea56efa84772b",
   "included_plate": "figures/native_cavity_spatial_atlas_2026-12-07.pdf",
   "previous_edition": "https://raw.githubusercontent.com/Eliguli712/Antiterrastrae/3269a479e5c9acbd9e8a3e352c257834c7029812/publications/megalodon-current-preprint.pdf",
   "added_figures": [
@@ -39,11 +39,20 @@
   },
   "edition": "LiveOrca Version 4",
   "xsci_doi_url": "https://doi.org/10.66977/xsci.2611.004y",
-  "accepted_tooth_mpi": {
-    "job": 28454648,
-    "nodes": 32,
-    "ranks": 256,
-    "runtime_s": 67.71547,
-    "agreement_url": "https://liveorca.com/design/megalodon/whole-tooth-3d/data/evidence/mpi-32node-28454648-agreement.json"
-  }
+  "accepted_tooth_mpi": [
+    {
+      "job": 28454648,
+      "nodes": 32,
+      "ranks": 256,
+      "runtime_s": 67.71547,
+      "agreement_url": "https://liveorca.com/design/megalodon/whole-tooth-3d/data/evidence/mpi-32node-28454648-agreement.json"
+    },
+    {
+      "job": 28454649,
+      "nodes": 64,
+      "ranks": 512,
+      "runtime_s": 93.27507,
+      "agreement_url": "https://liveorca.com/design/megalodon/whole-tooth-3d/data/evidence/mpi-64node-28454649-agreement.json"
+    }
+  ]
 }

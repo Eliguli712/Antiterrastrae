@@ -1,6 +1,6 @@
 {
   "domain": {
-    "description": "Fixed 256\u00b3 native voxel subdomain",
+    "description": "Fixed 256³ native voxel subdomain",
     "width_voxels": 256,
     "start_zyx": [
       1066,
@@ -116,15 +116,25 @@
       "n": 6,
       "nodes": 64,
       "ranks": 512,
-      "measurement": null,
+      "measurement": {
+        "runtime_s": 93.27507,
+        "solver_relative_residual": 9.440856e-14,
+        "saved_field_free_force_normalized": 4.9385711675090646e-09,
+        "integrated_strain_energy_J": 1.8441041845929652e-06,
+        "maximum_rank_rss_kib": 46364,
+        "max_node_sum_of_rank_peak_rss_kib": 339460,
+        "job_id": 28454649,
+        "comparison": "larger_native_multinode_gate_passed",
+        "cold": true,
+        "build": "morton_boundary_fix",
+        "agreement_url": "evidence/mpi-64node-28454649-agreement.json"
+      },
       "failed_job_id": 28423596,
       "failure_detail": "The 90 GiB per-node retry ended after rank 506 returned exit 137. No solution passed saved-field verification.",
       "retry_memory_gib_per_node": 90,
       "superseded_qos_blocked_job_id": 28338773,
       "original_failed_job_id": 27722737,
       "peak_step_rss_kib": 94366660,
-      "queued_job_id": 28454649,
-      "after_job_id": 28454648,
       "validated_build_job_id": 28454601
     },
     {

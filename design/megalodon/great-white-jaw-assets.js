@@ -6,6 +6,11 @@ const reference={
  bytes:5_339_960,
  sha256:'b8b1c4521be2de6ff3496e8ae95fc9eb56f49fd914d94e87409d2679cc483815',
 };
+const archiveStress={
+ url:new URL('./great-white-jaw-stress.f32',import.meta.url),
+ bytes:2_250_240,
+ sha256:'5275ab5da79fc74a035f0682c26e1210d6a75f9db3ce8ba915a5a5cb6a5fa3f7',
+};
 const manifestURL=new URL('./assets/great-white-jaw/megalodon-exterior.json',import.meta.url);
 const bilateralManifest={
  url:new URL('./assets/great-white-jaw/bilateral/manifest.json',import.meta.url),
@@ -16,7 +21,7 @@ const bilateralCases={
  'bilateral-linear':'linear','bilateral-narrow':'narrow','bilateral-wide':'wide','bilateral-nh':'nh',
 };
 const bilateralRequests=new Map();
-let referenceRequest,toothRequest;
+let referenceRequest,toothRequest,archiveStressRequest;
 let bilateralCatalogue;
 
 async function verifiedAsset(part){
@@ -31,6 +36,14 @@ export function preloadJawReference(){
   throw error;
  });
  return referenceRequest;
+}
+
+export function preloadJawArchiveStress(){
+ archiveStressRequest??=verifiedAsset(archiveStress).then(bytes=>new Float32Array(bytes)).catch(error=>{
+  archiveStressRequest=undefined;
+  throw error;
+ });
+ return archiveStressRequest;
 }
 
 export function isBilateralJawStress(mode){
