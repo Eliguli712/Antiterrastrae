@@ -21,7 +21,8 @@ function configuration(level) {
 }
 
 function status(level, torch) {
-  if (level.measurement) return 'Verified cold run';
+  if (level.measurement) return level.measurement.build === 'morton_boundary_fix' ?
+    'Verified cold run · corrected build' : 'Verified cold run';
   if (level.queued_job_id) return `Retry submitted · job ${level.queued_job_id}`;
   if (level.failed_job_id) return `Failed · job ${level.failed_job_id}`;
   if (level.scheduler_rejected) return 'Rejected by scheduler';
@@ -128,7 +129,12 @@ function render(container, data) {
       const efficiency = speedup * baseline.ranks / level.ranks;
       const reference = level === baseline ? 'Reference run.' :
         `${speedup.toFixed(2)}× speedup and ${(100 * efficiency).toFixed(1)}% parallel efficiency relative to n = ${baseline.n}.`;
-      selection.textContent = `${description}${duration.format(result.runtime_s)} s solver time (Torch job ${result.job_id}). ${reference}`;
+      const comparison = result.build === 'morton_boundary_fix' ?
+        `Corrected Morton partition build. Its four-node control ran in ${duration.format(data.protocol.morton_rebuild_control.runtime_s)} s.` : reference;
+      selection.textContent = `${description}${duration.format(result.runtime_s)} s solver time (Torch job ${result.job_id}). ${comparison}`;
+      if (result.agreement_url) {
+        selection.append(document.createTextNode(' '), link('Saved-field agreement', new URL(result.agreement_url, dataUrl)));
+      }
     } else if (level.queued_job_id) {
       const wait=level.after_job_id ? ` It can start after job ${level.after_job_id} ends.` : '';
       const allocation=level.retry_memory_gib_per_node ? ` The retry requests ${level.retry_memory_gib_per_node} GiB per node.` : '';

@@ -91,14 +91,25 @@
       "n": 5,
       "nodes": 32,
       "ranks": 256,
-      "measurement": null,
+      "measurement": {
+        "runtime_s": 67.71547,
+        "solver_relative_residual": 9.440856e-14,
+        "saved_field_free_force_normalized": 4.93857581862996e-09,
+        "integrated_strain_energy_J": 1.8441041845702334e-06,
+        "maximum_rank_rss_kib": 61604,
+        "max_node_sum_of_rank_peak_rss_kib": 435960,
+        "job_id": 28454648,
+        "comparison": "larger_native_multinode_gate_passed",
+        "cold": true,
+        "build": "morton_boundary_fix",
+        "agreement_url": "evidence/mpi-32node-28454648-agreement.json"
+      },
       "failed_job_id": 28423594,
       "failure_detail": "The 160 GiB per-node retry exhausted MPI step memory before producing a verified solution.",
       "retry_memory_gib_per_node": 160,
       "failed_launch_job_id": 28338772,
       "original_failed_job_id": 27722706,
       "peak_step_rss_kib": 167766576,
-      "queued_job_id": 28454648,
       "validated_build_job_id": 28454601
     },
     {
