@@ -31,8 +31,9 @@ const parameters=new URLSearchParams(location.search);
 const historicalField=parameters.get('fea')==='archived';
 const printAnchor = hash => ['#compact-obj-downloads', '#r12-assembly'].includes(hash);
 const previewOnly=parameters.get('mesh')==='preview';
-const deferExterior=document.documentElement.dataset.nativeLegacyPreview==='true'||
- printAnchor(location.hash)||location.hash==='#native-microtubes';
+const exteriorAnchor='#native-exterior-viewport';
+const deferExterior=location.hash!==exteriorAnchor&&(document.documentElement.dataset.nativeLegacyPreview==='true'||
+ printAnchor(location.hash)||location.hash==='#native-microtubes');
 state.paper2x=parameters.get('fea')==='paper2x';
 const defaultSize=historicalField?'native':state.paper2x?'paper100':'50';
 const fieldKey=()=>state.size===100&&!state.paper2x?100:50;
@@ -1216,13 +1217,12 @@ try{
  });
  engine.setSize(state.size,state.paper2x);
  engine.uniforms.uRefineSurface.value=0;
- const requiresFullExterior=!previewOnly&&!engine.recovering;
  for(const key of ['exterior','art','internal']){
   const card=q(`[data-native-card="${key}"]`);
   const view=engine.addView(card.querySelector('.native-shared-stage'),{
    mode:key==='exterior'?defaultExteriorMode:key==='art'?2:7,
    cut:'none',
-   requiresFullSurface:key==='exterior'&&requiresFullExterior
+   requiresFullSurface:key==='exterior'&&!previewOnly
   });
   if(key==='internal'){
    view.controls.enableRotate=true;
@@ -1247,7 +1247,7 @@ try{
  posters();legends();rootControls();updateDomain();
  cavityMovie.mountStats?.(stats);
  engine.start();
- if(!requiresFullExterior){
+ if(previewOnly||engine.recovering){
   main.querySelector('.batch-heading p:last-child').textContent='Choose Load complete 3D to open the 74,293,846-triangle surface.';
  }else if(deferExterior&&typeof IntersectionObserver==='function'){
   main.querySelector('.batch-heading p:last-child').textContent='All 74,293,846 original triangles load when the exterior viewer comes into view.';
@@ -1301,11 +1301,11 @@ try{
  window.addEventListener('hashchange',()=>{if(location.hash==='#native-microtubes')focusTubes()});
  window.addEventListener('native-shared-state',sourceState);
 
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=39',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('./native-precache-r15-sw.js?v=40',{scope:'./',type:'module'}).catch(e=>console.info('Offline shell',e.message));
  window.__nativeSharedR15={engine,state,publication:interactive,prepareTubeOverlay:restoreTubes};
  window.dispatchEvent(new Event('native-study-ready'));
  if(printAnchor(location.hash))q(location.hash)?.scrollIntoView({block:'start'});
- if(location.hash==='#native-exterior-viewport')q(location.hash)?.scrollIntoView({block:'start'});
+ if(location.hash===exteriorAnchor)q(exteriorAnchor)?.scrollIntoView({block:'start'});
  if(location.hash==='#native-full-axial-scan')void openFullAxial();
 }catch(error){
  const message='The shared 3D viewer could not start. '+error.message;

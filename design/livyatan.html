@@ -91,7 +91,7 @@ dd { margin: 0; font: 400 1.8rem/1.35 Georgia, serif; }
     <section id="surface-audit" aria-labelledby="surface-heading">
       <h2 id="surface-heading">Surface mesh</h2>
       <p>The laser scan has 1,016,266 source triangles. The display mesh subdivides them into 200,000,000 triangles and carries the same solved stress field. Its finer tessellation samples the existing surface and stress field.</p>
-      <p id="surface-audit-status">The full 200-million-triangle mesh has an intact archive and verified triangle count. NYU Torch is the target for the separate closure, non-manifold edge and self-intersection checks. The intersection check uses axis-aligned bounding boxes to identify triangle pairs for exact testing.</p>
+      <p id="surface-audit-status">The 200-million-triangle archive is under audit in NYU Torch job 28472775. The audit checks for open and non-manifold edges, inconsistent winding, degenerate or duplicate faces, and split vertex fans. Axis-aligned bounding boxes identify triangle pairs for exact self-intersection tests. Full-surface results are pending.</p>
     </section>
     <section class="source" id="scan-credit" aria-labelledby="source-heading">
       <h2 id="source-heading">Scan credit</h2>
