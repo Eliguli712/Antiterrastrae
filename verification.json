@@ -1,8 +1,8 @@
 {
-  "source_commit": "d94007a917d5d1f589fdfb2756c02631ca917cba",
-  "verified_at": "2026-12-29T04:18:45.959502+00:00",
+  "source_commit": "5877264267a88ac57e312c16e25dd62412c32ed4",
+  "verified_at": "2026-12-29T04:26:09.284631+00:00",
   "execution": "GitHub Actions",
-  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/52447285931",
+  "run_url": "https://github.com/Eliguli712/Antiterrastrae/actions/runs/52447768357",
   "sites": {
     "github_pages": {
       "url": "https://eliguli712.github.io/Antiterrastrae/",
@@ -19,8 +19,8 @@
   },
   "outcome": "failed",
   "pipeline": {
-    "build": "failure",
-    "tests": "skipped",
+    "build": "success",
+    "tests": "failure",
     "vercel_deploy": "skipped",
     "live": "failure"
   },
