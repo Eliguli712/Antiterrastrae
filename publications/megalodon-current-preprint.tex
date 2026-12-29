@@ -703,20 +703,21 @@ The first full logarithmic-volume neo-Hookean attempt reached load fraction 0.05
 
 \subsection{Same-domain parallel pilot on the tooth}\label{sec:tooth-mpi-pilot}
 
-The pilot uses a fixed $256^3$ tooth subdomain, with 16,731,726 occupied 18~$\mu$m voxels and 49,738,173 free displacement degrees of freedom. Each level uses the same archived affine displacement on the six cut planes, cold start, ParOSol $Q_1$ discretisation, $10^{-12}$ solver tolerance and eight MPI ranks per node over Open MPI OB1/TCP. Table~\ref{tab:tooth-mpi-pilot} reports elapsed solver time. The eight-node run is the fastest of the four completed configurations, at about $2.76\times$ the two-node rate. The sixteen-node time is longer. The completed timings are single observations. The initial 32-node step ran out of memory and a 64-node step was cancelled after a rank was killed. An intermediate relaunch stopped before the solver because its environment was unavailable. In the later memory-budgeted retries, the 32-node step (28423594) ran out of memory at 160~GiB/node (Slurm MaxRSS 167,766,576~KiB). At 90~GiB/node, rank 506 of the 64-node step (28423596) exited with status 137 (MaxRSS 94,366,660~KiB). Neither retry produced an accepted solver time. The tooth pilot is a separate workload from the whole-tooth production solve and the white-shark jaw.
+The pilot uses a fixed $256^3$ tooth subdomain with 16,731,726 occupied 18~$\mu$m voxels and 49,738,173 free displacement degrees of freedom. Each run uses a cold start, the same archived affine displacement on the six cut planes, ParOSol $Q_1$ discretisation, $10^{-12}$ solver tolerance and eight MPI ranks per node over Open MPI OB1/TCP. The original eight-node run was the fastest reported observation, at $2.76\times$ the original two-node rate. Earlier 32- and 64-node attempts encountered memory or launch failures. A corrected Morton partition initialisation passed the same-domain four-node control in 67.757~s. With that build, the 32-node run completed in 67.71547~s with a relative solver residual of $9.44\times10^{-14}$. Its strain energy differed from the original two-node reference by $1.63\times10^{-11}$ relatively and the stress-histogram cumulative distributions agreed at every bin edge. The corrected-build 64-node request was pending at manuscript revision. Table~\ref{tab:tooth-mpi-pilot} labels the builds separately. Each timing is a single observation. The pilot is a separate workload from the whole-tooth production solve and the white-shark jaw.
 
 \begin{table}[tbp]\centering\footnotesize
-\caption{Same-domain cold-start tooth pilot on NYU Torch. Elapsed time excludes queue time.}\label{tab:tooth-mpi-pilot}
-\begin{tabular}{@{}rrrl@{}}
+\caption{Same-domain cold-start tooth pilot on NYU Torch. Solver time excludes queue time.}\label{tab:tooth-mpi-pilot}
+\begin{tabular}{@{}lrrrl@{}}
 \toprule
-Nodes & MPI ranks & Slurm job & Solver time (s) \\
+Build & Nodes & MPI ranks & Slurm job & Solver time (s) \\
 \midrule
-2  & 16  & 27486636 & 137.7142 \\
-4  & 32  & 27486637 & 70.80444 \\
-8  & 64  & 27722402 & 49.92905 \\
-16 & 128 & 27722403 & 60.1931 \\
-32 & 256 & 28423594 & No accepted timing \\
-64 & 512 & 28423596 & No accepted timing \\
+Original  & 2  & 16  & 27486636 & 137.7142 \\
+Original  & 4  & 32  & 27486637 & 70.80444 \\
+Original  & 8  & 64  & 27722402 & 49.92905 \\
+Original  & 16 & 128 & 27722403 & 60.1931 \\
+Corrected & 4  & 32  & 28454601 & 67.757 \\
+Corrected & 32 & 256 & 28454648 & 67.71547 \\
+Corrected & 64 & 512 & 28454649 & Pending \\
 \bottomrule
 \end{tabular}
 \end{table}
