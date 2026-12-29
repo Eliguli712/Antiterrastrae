@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A finite-element study of crown-tip loading on a fossil Livyatan melvillei tooth, with stress maps, model assumptions and the 200-million-triangle surface audit.">
+<link rel="canonical" href="https://liveorca.com/design/livyatan">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LiveOrca">
+<meta property="og:title" content="Livyatan melvillei · Crown-tip stress">
+<meta property="og:url" content="https://liveorca.com/design/livyatan">
+<meta property="og:image" content="https://liveorca.com/design/livyatan/crown-tip-stress.png">
+<meta property="og:image:alt" content="Three views of a fossil whale tooth coloured by von Mises stress">
+<title>Livyatan melvillei · Crown-tip stress | LiveOrca</title>
+<style>
+:root {
+  color-scheme: light;
+  background: #f6f5ee;
+  color: #142e37;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main, nav {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+nav {
+  border-bottom: 1px solid #cad5d3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  padding: 1rem 0;
+}
+a { color: #16555e; text-underline-offset: .19em; }
+a:focus-visible { outline: 2px solid #16555e; outline-offset: 4px; }
+header { margin-block: clamp(2rem, 6vw, 4.5rem) 2rem; }
+h1, h2 { font: 400 1.9rem/1.15 Georgia, serif; margin: 0; }
+h1 { font-size: clamp(2.4rem, 7vw, 5rem); }
+header p { max-width: 65ch; font-size: 1.125rem; }
+figure { margin: 0; }
+figure a { display: block; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: .6rem; font-size: .94rem; }
+section { border-top: 1px solid #cad5d3; padding-top: 1.5rem; }
+section p { max-width: 72ch; }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 1rem 1.5rem;
+  margin: 2rem 0;
+  padding: 1.1rem 0;
+  border-block: 1px solid #cad5d3;
+}
+dt { font-size: .94rem; }
+dd { margin: 0; font: 400 1.8rem/1.35 Georgia, serif; }
+.notes { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
+@media (min-width: 48rem) { .notes { grid-template-columns: 1fr 1fr; } }
+.notes .source { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<nav aria-label="Related LiveOrca research">
+  <a href="/">LiveOrca</a>
+  <a href="/#livyatan-tooth">Research profile</a>
+  <a href="/design/megalodon/gallery">Megalodon gallery</a>
+</nav>
+<main>
+  <header>
+    <h1><i>Livyatan melvillei</i></h1>
+    <p>A crown-tip stress study of a fossil sperm whale tooth under an assumed 1,000 N load.</p>
+  </header>
+  <figure>
+    <a href="/design/livyatan/crown-tip-stress.png">
+      <img src="/design/livyatan/crown-tip-stress.png" width="2160" height="1215"
+        alt="Open the full stress plate. Three views of the tooth show higher von Mises stress near the loaded crown tip and the edge of the root restraint.">
+    </a>
+    <figcaption>Von Mises stress on the concave side, in profile, and on the opposite face. The arrow shows the load direction. The 50 mm bar uses the model’s assumed scale. Select the image to view the full plate. <a href="#scan-credit">Scan credit and citation</a></figcaption>
+  </figure>
+  <dl class="metrics">
+    <div><dt>Peak crown-tip stress</dt><dd>7.089 MPa</dd></div>
+    <div><dt>Peak stress near the restraint</dt><dd>17.010 MPa</dd></div>
+    <div><dt>Maximum displacement</dt><dd>0.130 mm</dd></div>
+  </dl>
+  <div class="notes">
+    <section aria-labelledby="model-heading">
+      <h2 id="model-heading">Load case</h2>
+      <p>The model applies a tapered force to the crown and fixes the rootmost 20% of the tooth. It represents the tooth as a homogeneous linear-elastic solid with a dentin analogue of <i>E</i> = 18 GPa and <i>ν</i> = 0.30.</p>
+      <p>The 391,344-tetrahedron solve had a relative equilibrium residual of 5.793 × 10<sup>−10</sup>. The results describe the assumed loading and support on this one tooth.</p>
+    </section>
+    <section id="surface-audit" aria-labelledby="surface-heading">
+      <h2 id="surface-heading">Surface mesh</h2>
+      <p>The laser scan has 1,016,266 source triangles. The display mesh subdivides them into 200,000,000 triangles and carries the same solved stress field. Its finer tessellation samples the existing surface and stress field.</p>
+      <p id="surface-audit-status">The full 200-million-triangle mesh has an intact archive and verified triangle count. NYU Torch is the target for the separate closure, non-manifold edge and self-intersection checks. The intersection check uses axis-aligned bounding boxes to identify triangle pairs for exact testing.</p>
+    </section>
+    <section class="source" id="scan-credit" aria-labelledby="source-heading">
+      <h2 id="source-heading">Scan credit</h2>
+      <p>Guillaume Duboys de Lavigerie · Museo de Historia Natural, Departamento de Paleontología de Vertebrados · catalog MUSM:1676, dentary tooth 3. The deposit record identifies the specimen and scan. The stress plate’s scale assumes millimetres for the raw mesh coordinates.</p>
+      <p><a href="https://www.morphosource.org/concern/media/000461310">MorphoSource media 000461310</a> · <a href="https://n2t.net/ark:/87602/m4/461310">ARK 87602/m4/461310</a> · <a href="https://doi.org/10.1098/rspb.2022.1214">Fischer et al. (2022)</a> · NSF DBI-1661386 (MorphoSource Subsidizing Fund)</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
