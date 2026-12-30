@@ -1,0 +1,96 @@
+{
+  "archive_gape_degrees": 123.46680119452517,
+  "gape_degrees": 35.0,
+  "affine_rows": [
+    [
+      0.999243163031826,
+      -0.023821519598060954,
+      0.024461592753952988,
+      0.003042911430075032
+    ],
+    [
+      -0.030900776364122105,
+      0.027394959934861043,
+      0.998738485283367,
+      0.12423854746880614
+    ],
+    [
+      -0.020449170527451727,
+      -0.6436396964848914,
+      1.6609339958720695,
+      0.08221719782491628
+    ]
+  ],
+  "hinge_axis_m": [
+    [
+      -0.15998887599158526,
+      0.104092209974409,
+      -0.02797701330795589
+    ],
+    [
+      0.1667354204317888,
+      0.09515794763590452,
+      -0.02656871087690342
+    ]
+  ],
+  "affine_determinant": 0.6875721188387567,
+  "minimum_signed_cell_volume_ratio": 0.6875721175735046,
+  "minimum_reference_volume_m3": 2.478599494297227e-15,
+  "minimum_transform_singular_value": 0.34141876735004134,
+  "positive_orientations_preserved": 589700,
+  "prescribed_gape_case": "35",
+  "geometry": {
+    "sha256": "b8b1c4521be2de6ff3496e8ae95fc9eb56f49fd914d94e87409d2679cc483815",
+    "boundary_vertices": 140622,
+    "boundary_faces": 281280,
+    "tetrahedra": 589700,
+    "reference_float32_coordinates": "exact",
+    "ordered_face_indices_and_winding": "exact",
+    "face_owner_incidence": "exact"
+  },
+  "source_volume_sha256": "d459e9c21b11b68c64389ce01b2368ce35ea0e4ab4546fa6af09fe980caf852c",
+  "archived_linear_field_sha256": "6faf36c15b1770749d01105669675e255cd3dbaf82c1ab7a8345211cdbb58d47",
+  "fixed_nodes_by_side": [
+    3389,
+    3391
+  ],
+  "force_resultant_N": [
+    0.0,
+    -576.238415700851,
+    0.0
+  ],
+  "reference_nominal_traction_Pa": 10000,
+  "scope": "Static linear-elastic sensitivity on affine prescribed reference geometries. The original lateral patch centroids lie on the fixed transform axis. Each angle fixes all three displacement components of the same patch nodes at its posed locations. The nominal 10 kPa dead load is the same archive nodal force vector at every pose. No estimated bite force, motion loading or contact law.",
+  "readback": {
+    "status": "independent_verified",
+    "free_residual_relative": 4.246069764527794e-09,
+    "force_balance_relative": 6.12355568164713e-15,
+    "minimum_J": 0.9168897133215328,
+    "max_cauchy_readback_difference_Pa": 0.0,
+    "energy_J": 1.5873682475410553,
+    "normalized_current_moment": 0.006482352438015368,
+    "normalized_reference_moment": 2.2907841270097077e-15,
+    "reaction_by_support_N": [
+      [
+        250.69973152006304,
+        301.2382338008134,
+        5.55699578805047
+      ],
+      [
+        -250.6997315200637,
+        275.0001819000317,
+        -5.556995788050654
+      ]
+    ],
+    "field_sha256": "32a0af135a04e6119c740ba04047f319d521b74ff60a025cffafaa544a4b616d"
+  },
+  "status": "independent_verified",
+  "file": "gape-35-von-mises.f32.gz",
+  "sha256": "75858309a91e8fa9db65a91386b93c7bf37834256cc541235b15e7bc200e5269",
+  "bytes": 964229,
+  "decoded_sha256": "2cc48b977c515a6b1e0134cf9f71c5bcbe58febef4ba823f0dcc2c4f77cc27fc",
+  "decoded_bytes": 1125120,
+  "solver_runtime_seconds": 1247.7722371269483,
+  "volume_weighted_von_mises_q95_mpa": 1.3690350167950365,
+  "slurm_job": "28615038_3"
+}

@@ -23,15 +23,16 @@ function normal(p,a,b,c,v){
  const u=p[c]-p[a],w=p[c+1]-p[a+1],t=p[c+2]-p[a+2];
  v[0]=y*t-z*w;v[1]=z*u-x*t;v[2]=x*w-y*u;
 }
-// The archive records one von Mises value per surface triangle. Project its
-// first channel to shared vertices using the original triangle areas.
+// Both sources store one von Mises value per triangle. The archive also
+// supplies a signed stress channel, which is separate from this projection.
 export function jawStressAtVertices(positions,faces,samples){
- if(samples.length!==2*faces.length/3)throw Error('Archive stress and boundary face counts differ');
+ const count=faces.length/3;
+ if(samples.length!==count&&samples.length!==2*count)throw Error('Stress and boundary face counts differ');
  const areas=new Float64Array(positions.length/3),total=new Float64Array(areas.length);
  const values=new Float32Array(areas.length),cross=[0,0,0];
  for(let i=0;i<faces.length;i+=3){
   const a=faces[i],b=faces[i+1],c=faces[i+2],stress=samples[i/3];
-  if(!Number.isFinite(stress)||stress<0)throw Error('Invalid archived von Mises stress');
+  if(!Number.isFinite(stress)||stress<0)throw Error('Invalid von Mises stress');
   normal(positions,a,b,c,cross);
   const twiceArea=Math.hypot(...cross),weighted=stress*twiceArea;
   areas[a]+=twiceArea;areas[b]+=twiceArea;areas[c]+=twiceArea;

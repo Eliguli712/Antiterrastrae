@@ -7,6 +7,7 @@
 .great-white-jaw-model > canvas { display:block; width:100%; height:100%; position:absolute; inset:0; touch-action:none }
 .great-white-jaw-model:focus-visible { outline:2px solid var(--jaw-accent); outline-offset:-3px }
 .great-white-jaw-status { position:absolute; inset:auto 1rem 1rem; max-width:29ch; margin:0; color:var(--jaw-text); font-size:.85rem; pointer-events:none }
+.great-white-jaw-controls > .great-white-jaw-status { position:static; max-width:none }
 .great-white-jaw-controls { display:grid; align-content:center; gap:1.12rem; min-width:0; padding:clamp(1rem,2.2vw,1.7rem); background:#11232b; color:var(--jaw-text) }
 .great-white-jaw-buttons { display:flex; flex-wrap:wrap; gap:.5rem }
 .great-white-jaw-controls button,.great-white-jaw-controls select { background:#20373c; border:1px solid #617474; border-radius:.35rem; color:var(--jaw-text); font:inherit; padding:.58rem .66rem }
@@ -35,7 +36,9 @@
 .jaw-test-settings summary{cursor:pointer}
 .jaw-test-settings label,.jaw-test-settings input{min-width:0}
 .jaw-test-settings :is(input[type=number],input[type=file]){box-sizing:border-box;width:100%;padding:.42rem;color:inherit;background:#203a45;border:1px solid #637f83;border-radius:.35rem}
-.great-white-jaw:is([data-load-mode="archive"],[data-load-mode="registration"]) .jaw-dynamic{display:none}
+.great-white-jaw:is([data-load-mode="archive"],[data-load-mode="registration"],[data-load-mode="solved-gape"]) .jaw-dynamic,
+.great-white-jaw[data-load-mode="solved-gape"] :is(.jaw-motion-angle,.jaw-geometry-note),
+.great-white-jaw label[data-jaw-solved-angle-control][hidden]{display:none}
 .jaw-registration-note{display:none}
 .great-white-jaw[data-load-mode="registration"] .jaw-registration-note{display:block}
 .great-white-jaw-controls .jaw-seat-samples{display:none}

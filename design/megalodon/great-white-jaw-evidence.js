@@ -3,6 +3,7 @@ import {fittedJawCapacity,gapeCases as cases} from './great-white-jaw-contact.js
 const panel=document.querySelector('[data-jaw-evidence]');
 const jaw=document.querySelector('#great-white-jaw');
 const opening=jaw.querySelector('#great-white-gape');
+const solvedOpening=jaw.querySelector('#great-white-solved-gape');
 const massInput=document.querySelector('[data-jaw-mass]');
 const curveInput=document.querySelector('[data-jaw-curve]');
 const positions=['anterior','posterior'];
@@ -67,8 +68,12 @@ if(panel){
  const readout=panel.querySelector('[data-evidence-readout]');
  const table=panel.querySelector('tbody');
  const display=()=>document.querySelector('[data-jaw-display]');
+ const solvedMode=()=>display().value==='bilateral-gape';
  function draw(){
-  slider.value=opening.value;
+  const angleControl=solvedMode()?solvedOpening:opening;
+  slider.min=angleControl.min;
+  slider.step=angleControl.step;
+  slider.value=angleControl.value;
   title.value=`${opening.value}°`;
   const mass=massInput.valueAsNumber;
   if(!Number.isFinite(mass)||mass<=0){
@@ -117,9 +122,17 @@ if(panel){
  });
  const waitForViewer=new MutationObserver(activateStress);
  waitForViewer.observe(display(),{attributes:true,attributeFilter:['disabled']});
+ display().addEventListener('change',draw);
  slider.addEventListener('input',()=>{
+  if(solvedMode())return;
   opening.value=slider.value;
   opening.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ slider.addEventListener('change',()=>{
+  if(!solvedMode()||solvedOpening.value===slider.value)return;
+  solvedOpening.value=slider.value;
+  solvedOpening.dispatchEvent(new Event('input'));
+  solvedOpening.dispatchEvent(new Event('change'));
  });
  jaw.addEventListener('jaw-fit-change',draw);
  new ResizeObserver(draw).observe(panel.querySelector('.jaw-evidence-plots'));

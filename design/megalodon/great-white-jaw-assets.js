@@ -132,10 +132,6 @@ export function preloadJawTooth(){
 }
 
 if(typeof document!=='undefined'){
- // Start the two requests together, while the gateway and the initial view render.
+ // The registered fossil is only needed in the seating view.
  void preloadJawReference().catch(()=>{});
- const network=navigator.connection;
- if(!network?.saveData&&!/2g$/.test(network?.effectiveType||'')&&!(navigator.deviceMemory>0&&navigator.deviceMemory<4)){
-  void preloadJawTooth().catch(()=>{});
- }
 }

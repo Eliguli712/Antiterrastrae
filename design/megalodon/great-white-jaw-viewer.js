@@ -3,7 +3,7 @@ import {jawField} from './great-white-jaw-field.js';
 import {sites as cusp,insertionAxis,installBoundaryStudy} from './great-white-jaw-fit.js';
 import * as THREE from './vendor/three.module.js';
 import {subdivideJaw} from './great-white-jaw-detail.js?v=reference-colour-1';
-import {jawStressAtVertices} from './great-white-jaw-refine.js?v=reference-colour-1';
+import {jawStressAtVertices} from './great-white-jaw-refine.js?v=gape-fem-1';
 import {figure8Placement} from './great-white-jaw-registration.js';
 import {rootSeatSupports} from './great-white-jaw-seats.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
@@ -56,6 +56,29 @@ function decodeGeometry(buffer) {
  });
 }
 
+function posedJaw(geometry,samples,rows){
+ if(rows.length!==3||rows.some(row=>row.length!==4||!row.every(Number.isFinite))){
+  throw new Error('Invalid solved gape transform');
+ }
+ const matrix=new THREE.Matrix4().set(...rows[0],...rows[1],...rows[2],0,0,0,1);
+ const determinant=matrix.determinant();
+ if(!Number.isFinite(determinant)||determinant<=0)throw new Error('Solved gape transform reverses the jaw');
+ const faces=geometry.index.array;
+ if(samples.length!==faces.length/3)throw new Error('Solved stress and boundary face counts differ');
+ const source=geometry.getAttribute('position').array,positions=new Float64Array(source.length);
+ const point=new THREE.Vector3();
+ for(let i=0;i<source.length;i+=3){
+  point.fromArray(source,i).applyMatrix4(matrix).toArray(positions,i);
+ }
+ const stress=jawStressAtVertices(positions,faces,samples);
+ const posed=new THREE.BufferGeometry();
+ posed.setAttribute('position',new THREE.BufferAttribute(new Float32Array(positions),3));
+ posed.setIndex(new THREE.BufferAttribute(faces,1));
+ posed.setAttribute('jawReferenceStress',new THREE.BufferAttribute(stress,1));
+ const anchors=protectedJawPoints.map(point=>point.clone().applyMatrix4(matrix));
+ return {posed,positions,anchors};
+}
+
 function makeJaw(geometry,gape) {
  const material = new THREE.MeshStandardMaterial({color:0xdacdb5,roughness:.68,metalness:.045});
  const colours=new Uint8Array(jawPaperPalette.flatMap(hex=>[(hex>>16)&255,(hex>>8)&255,hex&255,255]));
@@ -82,9 +105,9 @@ function makeJaw(geometry,gape) {
      return (1.0-smoothstep(-0.065,0.022,p.y))*jawAngle;
     }`)
    .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
-    objectNormal.yz=rotateJaw(objectNormal.yz,rotateAmount(position));`)
+    if(jawAngle!=0.0) objectNormal.yz=rotateJaw(objectNormal.yz,rotateAmount(position));`)
    .replace('#include <begin_vertex>',`#include <begin_vertex>
-    transformed.yz=jawHinge+rotateJaw(transformed.yz-jawHinge,rotateAmount(position));
+    if(jawAngle!=0.0) transformed.yz=jawHinge+rotateJaw(transformed.yz-jawHinge,rotateAmount(position));
     jawMpa=jawReferenceStress;`);
   // Match the archived static mesh colours. Keep the paper lookup independent
   // of the camera, lights and the illustrative gape transformation.
@@ -119,11 +142,12 @@ export default function createViewer(host,buffer,archiveSamples) {
  controls.maxDistance = 2.2;
  controls.enableDamping = false;
  const gape = {value:(closeTurn+20)*DEG};
+ const renderAngle = {value:gape.value};
  if(archiveSamples){
   const values=jawStressAtVertices(jawGeometry.attributes.position.array,jawGeometry.index.array,archiveSamples);
   jawGeometry.setAttribute('jawReferenceStress',new THREE.BufferAttribute(values,1));
  }
- const {jaw,reference}=makeJaw(jawGeometry,gape);
+ const {jaw,reference}=makeJaw(jawGeometry,renderAngle);
  scene.add(jaw);
  toothGeometry.computeBoundingBox();
  const originalSize=toothGeometry.boundingBox.getSize(new THREE.Vector3());
@@ -144,10 +168,13 @@ export default function createViewer(host,buffer,archiveSamples) {
  scene.add(testBody);
  let uploaded,highGeometry,detailMode='native',registrationMode=false,samplesVisible=false;
  let requested='native',pending=false,built='native';
+ let gapeMesh,gapePositions;
+ let gapeRequest=0,gapeQueue=Promise.resolve();
  function meshForView(){
   const raw=detailMode==='native'||!highGeometry;
   jaw.geometry=raw?jawGeometry:highGeometry;
-  host.dataset.jawTriangles=String(jaw.geometry.index.count/3);draw();
+  if(!gapeMesh)host.dataset.jawTriangles=String(jaw.geometry.index.count/3);
+  draw();
  }
  async function setDetail(value){
   requested=value;detailMode=value==='native'?'native':'high';
@@ -163,7 +190,8 @@ export default function createViewer(host,buffer,archiveSamples) {
    console.warn('Retaining previous display mesh',error);
    if(requested===value){
     requested=built;detailMode=built==='native'?'native':'high';
-    host.closest('section').querySelector('[data-jaw-detail]').value=built;meshForView();
+    if(!gapeMesh)host.closest('section').querySelector('[data-jaw-detail]').value=built;
+    meshForView();
    }
   }finally{
    pending=false;host.removeAttribute('aria-busy');delete host.dataset.refining;
@@ -242,9 +270,11 @@ export default function createViewer(host,buffer,archiveSamples) {
    frame=undefined;
    const raw=!jaw.visible||detailMode==='native'||!highGeometry;
    if(jaw.visible)jaw.geometry=raw?jawGeometry:highGeometry;
-   host.dataset.jawTriangles=String(raw?jawGeometry.index.count/3:jaw.geometry.index.count/3);
-   reference.value=jaw.geometry.hasAttribute('jawReferenceStress');
-   host.dataset.jawColour=jaw.visible?(reference.value?'archived-reference':'neutral'):'static-fem';
+   const geometry=gapeMesh?.geometry??(raw?jawGeometry:jaw.geometry);
+   host.dataset.jawTriangles=String(geometry.index.count/3);
+   reference.value=geometry.hasAttribute('jawReferenceStress');
+   renderAngle.value=gapeMesh?0:gape.value;
+   host.dataset.jawColour=gapeMesh?'bilateral-gape-fem':jaw.visible?(reference.value?'archived-reference':'neutral'):'static-fem';
    renderer.render(scene,camera);
   });
  }
@@ -261,17 +291,21 @@ export default function createViewer(host,buffer,archiveSamples) {
  let focus=new THREE.Vector3(0,.14,.045),manualView=false,lastClose=false,lastLayout='oblique';
  // Fit the perspective frustum to the articulated scan including the back row.
  function fit(layout){
-  const raw=!jaw.visible;
+  const raw=!jaw.visible&&!gapeMesh;
   const dir=new THREE.Vector3(...(raw?[0,-.03,1]:layout==='front'?[0,1,.24]:layout==='side'?[1,.05,.06]:[.64,1,.48])).normalize();
   const right=new THREE.Vector3().crossVectors(axisZ,dir).normalize();
   const up=new THREE.Vector3().crossVectors(dir,right).normalize();
-  const input=jawGeometry.attributes.position.array;
+  const input=gapePositions??jawGeometry.attributes.position.array;
   const lim=Math.tan(camera.fov*DEG/2),sx=lim*camera.aspect*.84,sy=lim*.74;
   let minU=Infinity,maxU=-Infinity,minV=Infinity,maxV=-Infinity,minD=Infinity,maxD=-Infinity;
   for(let i=0;i<input.length;i+=3){
-   const x=input[i],y=input[i+1]-hinge.x,z=input[i+2]-hinge.y;
-   const ang=raw?0:gape.value*openingFraction(y+hinge.x),sn=Math.sin(ang),cs=Math.cos(ang);
-   const vy=hinge.x+cs*y-sn*z,vz=hinge.y+sn*y+cs*z;
+   const x=input[i];
+   let vy=input[i+1],vz=input[i+2];
+   if(!raw&&!gapeMesh){
+    const y=vy-hinge.x,z=vz-hinge.y;
+    const ang=gape.value*openingFraction(vy),sn=Math.sin(ang),cs=Math.cos(ang);
+    vy=hinge.x+cs*y-sn*z;vz=hinge.y+sn*y+cs*z;
+   }
    const u=right.x*x+right.y*vy,v=up.x*x+up.y*vy+up.z*vz,d=dir.x*x+dir.y*vy+dir.z*vz;
    minU=Math.min(minU,u-sx*d);maxU=Math.max(maxU,u+sx*d);
    minV=Math.min(minV,v-sy*d);maxV=Math.max(maxV,v+sy*d);
@@ -361,10 +395,11 @@ export default function createViewer(host,buffer,archiveSamples) {
  }
  function showSeatSamples(visible){
   samplesVisible=visible;
-  seats.visible=registrationMode&&visible;
+  seats.visible=!gapeMesh&&registrationMode&&visible;
   draw();
  }
  function showContact(model,enabled){
+  if(gapeMesh)return;
   field.lock(registrationMode||!jaw.visible);field.energy(.15+.65*Math.abs(gape.value)/Math.PI+.2*Number(enabled));
   if(!manualView&&!lastClose&&jaw.visible&&host.dataset.fittedAngle!==String(gape.value)){
    host.dataset.fittedAngle=String(gape.value);fit(lastLayout);controls.target.copy(target);controls.update();
@@ -379,7 +414,50 @@ export default function createViewer(host,buffer,archiveSamples) {
  const signedAnchors=[-22,-4,0,4,22];
  const signedColors=[0x143875,0x639bc4,0xf1e9da,0xf39a67,0x9a251e].map(hex=>new THREE.Color(hex));
  const paperColors=jawPaperPalette.map(hex=>new THREE.Color(hex));
+ function clearGape(){
+  gapeRequest++;
+  if(!gapeMesh)return;
+  scene.remove(gapeMesh);
+  gapeMesh.geometry.dispose();
+  gapeMesh=undefined;gapePositions=undefined;
+ }
+ function showGape(samples,rows,isCurrent){
+  const version=++gapeRequest;
+  const current=()=>version===gapeRequest&&isCurrent();
+  const request=gapeQueue.then(async()=>{
+   if(!current())return false;
+   const {posed,positions,anchors}=posedJaw(jawGeometry,samples,rows);
+   const refined=await subdivideJaw(posed,anchors,2);
+   if(!current()){
+    refined.dispose();
+    return false;
+   }
+   if(refined.index.count!==16*jawGeometry.index.count||!refined.hasAttribute('jawReferenceStress')){
+    refined.dispose();
+    throw new Error('Incomplete Taubin HD solved surface');
+   }
+   if(gapeMesh){
+    const previous=gapeMesh.geometry;
+    gapeMesh.geometry=refined;
+    previous.dispose();
+   }else{
+    gapeMesh=new THREE.Mesh(refined,jaw.material);
+    gapeMesh.frustumCulled=false;
+    scene.add(gapeMesh);
+   }
+   gapePositions=positions;
+   if(stressMesh)stressMesh.visible=false;
+   jaw.visible=tooth.visible=attachment.visible=testBody.visible=seats.visible=false;
+   markers.visible=arrow.visible=patch.visible=false;
+   field.lock(true);
+   view(false,lastLayout);
+   return true;
+  });
+  gapeQueue=request.catch(()=>{});
+  return request;
+ }
  function showStress(metric,samples){
+  clearGape();
   const stressMode=metric!=='motion';field.lock(stressMode||registrationMode);
   if(stressMode){
    const count=jawGeometry.index.count/3;
@@ -437,5 +515,5 @@ export default function createViewer(host,buffer,archiveSamples) {
  new ResizeObserver(resize).observe(host);
  resize();
  view(false);
- return {pose,contactGeometry,view,showStress,showContact,showRegistration,showSeatSamples,setBody,setDetail,setSpecimen};
+ return {pose,contactGeometry,view,showStress,showGape,showContact,showRegistration,showSeatSamples,setBody,setDetail,setSpecimen};
 }

@@ -1,11 +1,15 @@
 import {jawPaperLegend} from './great-white-jaw-palette.js';
 import {contactEstimate,fixedContactResponse,fittedJawCapacity} from './great-white-jaw-contact.js?v=gape-fit-1';
-import {isBilateralJawStress,loadBilateralJawStress,preloadJawArchiveStress,preloadJawReference,preloadJawTooth} from './great-white-jaw-assets.js?v=reference-colour-1';
+import {isBilateralJawStress,loadBilateralJawStress,preloadJawArchiveStress,preloadJawReference,preloadJawTooth} from './great-white-jaw-assets.js?v=gape-fem-1';
+import {loadJawGape} from './great-white-jaw-gape.js?v=1';
 
 const section = document.querySelector('#great-white-jaw');
 const model = section.querySelector('[data-jaw-model]');
 const status = section.querySelector('[data-jaw-status]');
 const opening = section.querySelector('#great-white-gape');
+const solvedOpening = section.querySelector('#great-white-solved-gape');
+const solvedControl = section.querySelector('[data-jaw-solved-angle-control]');
+const solvedOutput = section.querySelector('[data-jaw-solved-angle]');
 const insertion = section.querySelector('#great-white-insertion');
 const load = section.querySelector('[data-jaw-load]');
 const play = section.querySelector('[data-jaw-play]');
@@ -23,9 +27,11 @@ field.insertBefore(motionStressNote,archivedStressNote);
 const logStressScale='0.001 · 0.01 · 0.1 · 1 · 10 · 100 MPa · logarithmic';
 const bilateralStressNote=document.createElement('p');
 const bilateralDownload=document.createElement('a');
+const solvedEvidence=document.createElement('a');
+solvedEvidence.hidden=true;
 bilateralStressNote.hidden=bilateralDownload.hidden=true;
 field.insertBefore(bilateralStressNote,archivedStressNote);
-field.append(bilateralDownload);
+field.append(bilateralDownload,document.createTextNode(' '),solvedEvidence);
 field.style.setProperty('--jaw-paper-gradient',jawPaperLegend);
 const forceOutput = section.querySelector('[data-jaw-force]');
 const pick=name=>section.querySelector('[data-jaw-'+name+']');
@@ -70,6 +76,11 @@ const copy = {
   bilateralScope:'10 kPa static reference traction · rigid bilateral supports with basal release. Colours show the adjacent tetrahedron’s von Mises stress on the undeformed jaw.',
   bilateralQuantile:'Volume-weighted Q95',
   bilateralDownload:'Download this surface stress field (Float32, gzip)',
+  solvedLoading:angle=>`Preparing the verified ${angle}° stress field and Taubin HD surface…`,
+  solvedError:angle=>`The ${angle}° stress field could not load.`,
+  solvedShowing:angle=>`Showing the last verified view at ${angle}°.`,
+  solvedScope:'Linear FEM with both lateral patches fixed in each posed reference shape. Each solve uses the same 576.24 N dead load, corresponding to 10 kPa on the original footprint. The gape shapes use a prescribed affine transform.',
+  solvedEvidence:'Download solver verification record',
   play:'Play seating',pause:'Pause seating',loading:'Loading the museum jaw surface and registered tooth…',
   unavailable:'Interactive 3D could not load. The bite-force references and registration paper remain available below.',
  },
@@ -82,8 +93,15 @@ const copy = {
   bilateralLoading:'正在核验所选 10 kPa 双侧固定应力场…',bilateralError:'所选双侧固定应力场加载失败。',
   bilateralScope:'10 kPa 静态参考牵引 · 双侧刚性固定，解除基底约束。未变形的颌骨表面以相邻四面体的冯·米塞斯应力着色。',
   bilateralQuantile:'体积加权 Q95',bilateralDownload:'下载当前表面应力场（Float32，gzip）',
+  solvedGape:'双侧固定有限元 · 指定张角',solvedAngle:'求解参考张角',
+  solvedLoading:angle=>`正在准备 ${angle}° 的已验收应力场和 Taubin HD 表面…`,
+  solvedError:angle=>`${angle}° 的应力场加载失败。`,
+  solvedShowing:angle=>`当前仍显示已验收的 ${angle}° 视图。`,
+  solvedScope:'每个张角的线弹性有限元计算均固定两侧支撑区。各工况使用同一组总计 576.24 N 的恒定节点力，对应原始加载面上的 10 kPa。张角几何由预设仿射变换生成。',
+  solvedEvidence:'下载求解验收记录',
+  fitScope:'咬合力和 BFQ 估计来自下方的参考曲线。有限元颜色显示静态冯·米塞斯应力。',
   jump:'查看大白鲨颌骨三维演示',title:'大白鲨颌骨与化石牙齿就位',
-  intro:'化石牙齿沿论文图 8 的比例和方向就位于两处前部牙根支撑面。前后牙区的力学演示可调整张角、试样及接触参数。',
+  intro:'查看五个指定张角的双侧固定有限元应力。就位与咬合测试使用论文图 8 的化石配准，可调整试样和接触参数。',
   camera:'相机',oblique:'斜视',front:'正视',side:'侧视',detail:'显示网格',native:'存档网格 · 281,280',high:'Taubin · 1,125,120',
   settings:'模型与接触设置',import:'导入本地 OBJ、3MF 或 STL',units:'导入单位',automatic:'自动',
   alignment:'接触测试轴',vertical:'竖轴沿咬合方向',transverse:'宽轴沿咬合方向',longitudinal:'长轴沿咬合方向',sharkMass:'鲨鱼体重（kg）',bodyDensity:'试样密度（g/cm³）',
@@ -184,6 +202,7 @@ let loadState = 'loading';
 let syncOutputs;
 let lastFit;
 let shownBilateral;
+let shownGape;
 function language() {
  const locale = document.documentElement.lang.toLowerCase().split('-')[0];
  return Object.hasOwn(copy,locale) ? locale : 'en';
@@ -209,12 +228,17 @@ function syncLabels() {
   element.textContent = strings[element.dataset.jawCopy] ?? element.dataset.jawEnglish;
  }
  play.textContent = strings[playing ? 'pause' : 'play'] ?? copy.en[playing ? 'pause' : 'play'];
- status.textContent = strings[loadState] ?? copy.en[loadState] ?? '';
+ const statusMessage=strings[loadState]??copy.en[loadState]??'';
+ status.textContent=typeof statusMessage==='function'
+  ?statusMessage(solvedOpening.value)+(shownGape?(' '+(strings.solvedShowing??copy.en.solvedShowing)(shownGape)):'')
+  :statusMessage;
  motionStressNote.textContent = strings.motionStressScope ?? copy.en.motionStressScope;
  if(shownBilateral){
   const quantile=new Intl.NumberFormat(locale,{maximumFractionDigits:6}).format(shownBilateral.volume_weighted_von_mises_q95_mpa);
-  bilateralStressNote.textContent=`${strings.bilateralScope??copy.en.bilateralScope} ${strings.bilateralQuantile??copy.en.bilateralQuantile} ${quantile} MPa.`;
+  const scope=shownBilateral.prescribed_gape_case?'solvedScope':'bilateralScope';
+  bilateralStressNote.textContent=`${strings[scope]??copy.en[scope]} ${strings.bilateralQuantile??copy.en.bilateralQuantile} ${quantile} MPa.`;
   bilateralDownload.textContent=strings.bilateralDownload??copy.en.bilateralDownload;
+  solvedEvidence.textContent=strings.solvedEvidence??copy.en.solvedEvidence;
  }
  refreshFit();
  syncOutputs?.();
@@ -235,13 +259,14 @@ async function initialize() {
  const archiveStress=preloadJawArchiveStress().catch(()=>null);
  const loadStress=metric=>isBilateralJawStress(metric)?loadBilateralJawStress(metric):preloadJawArchiveStress();
  const initialMetric=display.value;
+ if(initialMetric==='bilateral-gape')void loadJawGape(solvedOpening.valueAsNumber).catch(()=>{});
  const initialStress=isBilateralJawStress(initialMetric)?loadStress(initialMetric).catch(()=>null):archiveStress;
  const [{ default:createViewer },referenceBuffer,initialSamples,archiveSamples] = await Promise.all([
-  import('./great-white-jaw-viewer.js?v=reference-colour-1'),preloadJawReference(),initialStress,archiveStress,
+  import('./great-white-jaw-viewer.js?v=gape-fem-1'),preloadJawReference(),initialStress,archiveStress,
  ]);
  const viewer = createViewer(model,referenceBuffer,archiveSamples);
  let startFrame=0,startProgress=0,animationFrame;
- let imported,importRequest,importState='',specimenFailed=false;
+ let imported,importRequest,importState='',specimenFailed=false,specimenRequest;
  const numberFormats=new Map();
  function number(value,maximumFractionDigits=1){
   const locale=language(),key=locale+':'+maximumFractionDigits;
@@ -368,7 +393,8 @@ async function initialize() {
    const next=await loadJawImport(file,{unit:unit.value,signal:ticket.signal});
    if(ticket!==importRequest||ticket.signal.aborted){next.dispose();return;}
    imported?.dispose();imported=next;
-   viewer.setBody(imported.object);importState='';update();viewer.view(true,camera.value);
+   viewer.setBody(imported.object);importState='';update();
+   if(display.value==='motion')viewer.view(true,camera.value);
   }catch(error){
    if(ticket!==importRequest||ticket.signal.aborted)return;
    importState=String(error.message||error);update();
@@ -416,15 +442,49 @@ async function initialize() {
  let viewVersion=0;
  async function applyDisplay(initialData){
   const version=++viewVersion,metric=display.value,stressMode=metric!=='motion';
+  const solved=metric==='bilateral-gape';
   const bilateral=isBilateralJawStress(metric);
-  section.dataset.loadMode=stressMode?'archive':'motion';
+  section.dataset.loadMode=solved?'solved-gape':stressMode?'archive':'motion';
+  solvedControl.hidden=!solved;
+  (solved?solvedControl:model).after(status);
   registration.setAttribute('aria-pressed','false');
   stop();
   for(const control of motionControls)control.disabled=stressMode;
   field.hidden=true;
   shownBilateral=undefined;
-  motionStressNote.hidden=bilateralStressNote.hidden=bilateralDownload.hidden=true;
-  detail.value=stressMode?'native':motionDetail;
+  motionStressNote.hidden=bilateralStressNote.hidden=bilateralDownload.hidden=solvedEvidence.hidden=true;
+  detail.value=solved?'ultra':stressMode?'native':motionDetail;
+  if(solved){
+   const degrees=solvedOpening.valueAsNumber;
+   loadState='solvedLoading';status.hidden=false;syncLabels();
+   try{
+    const data=await loadJawGape(degrees);
+    if(version!==viewVersion)return;
+    if(!await viewer.showGape(data.values,data.record.affine_rows,()=>version===viewVersion))return;
+    if(version!==viewVersion)return;
+    opening.value=String(degrees);
+    shownGape=degrees;
+    preset.value='custom';
+    shownBilateral=data.record;
+    bilateralDownload.href=data.url;
+    bilateralDownload.download=data.record.file;
+    solvedEvidence.href=data.receipt;
+    solvedEvidence.download=data.receipt.pathname.split('/').pop();
+    archivedStressNote.hidden=true;
+    bilateralStressNote.hidden=bilateralDownload.hidden=solvedEvidence.hidden=false;
+    field.dataset.measure='vonMises';
+    scale.value=logStressScale;
+    field.hidden=false;
+    viewer.view(false,camera.value);
+    loadState='ready';status.hidden=true;syncLabels();
+   }catch(error){
+    if(version!==viewVersion)return;
+    console.warn('Prescribed-gape jaw FEM',error);
+    loadState='solvedError';syncLabels();
+   }
+   return;
+  }
+  shownGape=undefined;
   if(!stressMode){
    viewer.showStress('motion');viewer.view(false,camera.value);update();
    void viewer.setDetail(motionDetail);
@@ -434,6 +494,15 @@ async function initialize() {
    field.dataset.measure='vonMises';
    scale.value=logStressScale;
    loadState=archiveSamples?'ready':'motionStressUnavailable';status.hidden=Boolean(archiveSamples);syncLabels();
+   specimenRequest??=preloadJawTooth().then(specimen=>{
+    viewer.setSpecimen(specimen);
+    if(section.dataset.loadMode==='registration')viewer.showRegistration();
+    update();
+   }).catch(error=>{
+    specimenFailed=true;
+    update();
+    console.warn('High-resolution reference tooth',error);
+   });
    return;
   }
   viewer.showStress('motion');
@@ -461,19 +530,11 @@ async function initialize() {
   }
  }
  display.addEventListener('change',()=>{void applyDisplay();});
+ solvedOpening.addEventListener('input',()=>{solvedOutput.value=solvedOpening.value+'°';});
+ solvedOpening.addEventListener('change',()=>{void applyDisplay();});
  for(const control of [...motionControls,camera,reset,registration,display])control.disabled=false;
  usePreset();
  void applyDisplay(display.value===initialMetric?initialSamples:undefined);
- void preloadJawTooth().then(specimen=>{
-  if(!specimen)return;
-  viewer.setSpecimen(specimen);
-  if(section.dataset.loadMode==='registration')viewer.showRegistration();
-  update();
- }).catch(error=>{
-  specimenFailed=true;
-  update();
-  console.warn('High-resolution reference tooth',error);
- });
 }
 const observer = new IntersectionObserver(entries=>{
  if(!entries.some(entry=>entry.isIntersecting))return;

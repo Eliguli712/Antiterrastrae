@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "geometry": {
+    "sha256": "b8b1c4521be2de6ff3496e8ae95fc9eb56f49fd914d94e87409d2679cc483815",
+    "boundary_vertices": 140622,
+    "boundary_faces": 281280,
+    "tetrahedra": 589700,
+    "reference_float32_coordinates": "exact",
+    "ordered_face_indices_and_winding": "exact",
+    "face_owner_incidence": "exact"
+  },
+  "units": "MPa",
+  "encoding": "gzip-compressed little-endian float32, one sample per archived boundary triangle",
+  "scope": "Static linear-elastic sensitivity on affine prescribed reference geometries. The original lateral patch centroids lie on the fixed transform axis. Each angle fixes all three displacement components of the same patch nodes at its posed locations. The nominal 10 kPa dead load is the same archive nodal force vector at every pose. No estimated bite force, motion loading or contact law.",
+  "reference_receipt": "gape-reference-receipt.json",
+  "cases": {
+    "15": {
+      "affine_rows": [
+        [
+          0.9989932535704853,
+          -0.031687444997339456,
+          0.032538871911483594,
+          0.004047688401042507
+        ],
+        [
+          -0.039524796701991875,
+          -0.2440469464884075,
+          1.2774739095265397,
+          0.1589119727411365
+        ],
+        [
+          -0.017181241200983487,
+          -0.5407812926685386,
+          1.5553118345687216,
+          0.06907827898459469
+        ]
+      ],
+      "gape_degrees": 14.999999999999977,
+      "prescribed_gape_case": "15",
+      "status": "independent_verified",
+      "slurm_job": "28615038_1",
+      "file": "gape-15-von-mises.f32.gz",
+      "sha256": "16202ff5fede4dfb3ab7cfff68fafa078a358a914cba0af3a6ccfbcef07853b7",
+      "bytes": 965501,
+      "decoded_sha256": "e57d5de0763b6f8a8d28ff7a85fbd8ab9dfae907ae0f26010f8021b18c7274aa",
+      "decoded_bytes": 1125120,
+      "volume_weighted_von_mises_q95_mpa": 2.664932158511948
+    },
+    "25": {
+      "affine_rows": [
+        [
+          0.9991159262165542,
+          -0.027826311139769327,
+          0.028573991182377315,
+          0.003554475182637826
+        ],
+        [
+          -0.035355732278144106,
+          -0.11282522496238931,
+          1.1427263213540644,
+          0.1421499826144384
+        ],
+        [
+          -0.01919261222897204,
+          -0.6040893978180916,
+          1.6203209990688254,
+          0.0771651248292925
+        ]
+      ],
+      "gape_degrees": 25.000000000000004,
+      "prescribed_gape_case": "25",
+      "status": "independent_verified",
+      "slurm_job": "28615038_2",
+      "file": "gape-25-von-mises.f32.gz",
+      "sha256": "10752451683fc0058026af1b3a2d6595287a4086babe06f296cae4f595c9f21e",
+      "bytes": 964581,
+      "decoded_sha256": "30ed6e70191de22ec7505abf42580187eb26d40cf5d293500cd883f8104f77d6",
+      "decoded_bytes": 1125120,
+      "volume_weighted_von_mises_q95_mpa": 1.7156715870588377
+    },
+    "35": {
+      "affine_rows": [
+        [
+          0.999243163031826,
+          -0.023821519598060954,
+          0.024461592753952988,
+          0.003042911430075032
+        ],
+        [
+          -0.030900776364122105,
+          0.027394959934861043,
+          0.998738485283367,
+          0.12423854746880614
+        ],
+        [
+          -0.020449170527451727,
+          -0.6436396964848914,
+          1.6609339958720695,
+          0.08221719782491628
+        ]
+      ],
+      "gape_degrees": 35.0,
+      "prescribed_gape_case": "35",
+      "status": "independent_verified",
+      "slurm_job": "28615038_3",
+      "file": "gape-35-von-mises.f32.gz",
+      "sha256": "75858309a91e8fa9db65a91386b93c7bf37834256cc541235b15e7bc200e5269",
+      "bytes": 964229,
+      "decoded_sha256": "2cc48b977c515a6b1e0134cf9f71c5bcbe58febef4ba823f0dcc2c4f77cc27fc",
+      "decoded_bytes": 1125120,
+      "volume_weighted_von_mises_q95_mpa": 1.3690350167957839
+    },
+    "45": {
+      "affine_rows": [
+        [
+          0.9993710979900539,
+          -0.019794753936686844,
+          0.02032662977148427,
+          0.002528540749111997
+        ],
+        [
+          -0.026295290541056962,
+          0.17235308884007808,
+          0.8498853988520945,
+          0.1057218971975162
+        ],
+        [
+          -0.02091273620837243,
+          -0.6582304728573644,
+          1.675916819621755,
+          0.08408099328996631
+        ]
+      ],
+      "gape_degrees": 44.999999999999986,
+      "prescribed_gape_case": "45",
+      "status": "independent_verified",
+      "slurm_job": "28615038_4",
+      "file": "gape-45-von-mises.f32.gz",
+      "sha256": "2f93f9e2b658bac918bbd02dd599f2e3f3b22112ee05bd4fb7965a71b162a2cd",
+      "bytes": 964009,
+      "decoded_sha256": "38ab8b212b646873ac22ae5115154a8a6a5a0826e4726d83e34f7860ae5c57f0",
+      "decoded_bytes": 1125120,
+      "volume_weighted_von_mises_q95_mpa": 1.16210010256908
+    },
+    "55": {
+      "affine_rows": [
+        [
+          0.99949584385227,
+          -0.0158683653926261,
+          0.01629474099280124,
+          0.0020269920326056574
+        ],
+        [
+          -0.021679210165194224,
+          0.3176446823588296,
+          0.7006898877681644,
+          0.08716265084918454
+        ],
+        [
+          -0.020569224063094926,
+          -0.6474183935787219,
+          1.664814224799923,
+          0.08269988074236308
+        ]
+      ],
+      "gape_degrees": 55.00000000000001,
+      "prescribed_gape_case": "55",
+      "status": "independent_verified",
+      "slurm_job": "28615038_5",
+      "file": "gape-55-von-mises.f32.gz",
+      "sha256": "d750d4a6b4b14e13d05564dc81165277ea7525b7d43e6433b845a7ec5d3ada23",
+      "bytes": 964032,
+      "decoded_sha256": "114d0066331fc318bb0daa986b12279ba8567c70effb0709960b93acd3640bf1",
+      "decoded_bytes": 1125120,
+      "volume_weighted_von_mises_q95_mpa": 1.0123933611683684
+    }
+  }
+}
