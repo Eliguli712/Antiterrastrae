@@ -1,0 +1,18 @@
+{
+  "vertices": 100000002,
+  "triangles": 200000000,
+  "edges": 300000000,
+  "open_edges": 0,
+  "non_manifold_edges": 0,
+  "inconsistent_winding_edges": 0,
+  "degenerate_faces": 0,
+  "opposite_duplicate_faces": 0,
+  "isolated_vertices": 0,
+  "split_vertex_fans": 0,
+  "vertex_fan_check_complete": true,
+  "aabb_method": "CGAL closed box broad phase, exact triangle predicates on scaled integer coordinates",
+  "self_intersection_check_complete": true,
+  "self_intersections": 0,
+  "first_intersecting_pairs": [],
+  "accepted": true
+}
